@@ -28,19 +28,13 @@ export function Header() {
         id="kt_header"
         {...layoutProps.headerAttributes}
       >
-        {/*begin::Container*/}
         <div className={` ${layoutProps.headerContainerClasses} d-flex align-items-stretch justify-content-between`}>
           <AnimateLoading />
-          {/*begin::Header Menu Wrapper*/}
           {layoutProps.menuHeaderDisplay && <HeaderMenuWrapper />}
           {!layoutProps.menuHeaderDisplay && <div />}
-          {/*end::Header Menu Wrapper*/}
 
-          {/*begin::Topbar*/}
           <Topbar />
-          {/*end::Topbar*/}
         </div>
-        {/*end::Container*/}
       </div>
       {/*end::Header*/}
     </>

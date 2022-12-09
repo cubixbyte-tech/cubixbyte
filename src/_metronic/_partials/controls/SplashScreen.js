@@ -7,6 +7,7 @@ export function SplashScreen() {
     <>
       <div className="splash-screen">
         <img
+        style={{height:"40px",width:"200px"}}
           src={toAbsoluteUrl("/media/logos/logo-mini-md.png")}
           alt="Metronic logo"
         />

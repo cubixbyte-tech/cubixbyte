@@ -19,7 +19,7 @@ export function AsideMenuList({ layoutProps }) {
     <>
       {/* begin::Menu Nav */}
       <ul className={`menu-nav ${layoutProps.ulClasses}`}>
-        {/*begin::1 Level*/}
+        
         <li
           className={`menu-item ${getMenuItemActive("/dashboard", false)}`}
           aria-haspopup="true"
@@ -31,33 +31,33 @@ export function AsideMenuList({ layoutProps }) {
             <span className="menu-text">Dashboard</span>
           </NavLink>
         </li>
-        {/*end::1 Level*/}
+        
 
-        {/*begin::1 Level*/}
+        
         <li
           className={`menu-item ${getMenuItemActive("/builder", false)}`}
           aria-haspopup="true"
         >
-          <NavLink className="menu-link" to="/builder">
+          <NavLink className="menu-link" to="/user-managment">
             <span className="svg-icon menu-icon">
               <SVG src={toAbsoluteUrl("/media/svg/icons/Home/Library.svg")} />
             </span>
-            <span className="menu-text">Layout Builder</span>
+            <span className="menu-text">User Managment</span>
           </NavLink>
         </li>
-        {/*end::1 Level*/}
+        
 
         {/* Components */}
         {/* begin::section */}
-        <li className="menu-section ">
+        {/* <li className="menu-section ">
           <h4 className="menu-text">Components</h4>
           <i className="menu-icon flaticon-more-v2"></i>
-        </li>
+        </li> */}
         {/* end:: section */}
 
         {/* Material-UI */}
-        {/*begin::1 Level*/}
-        <li
+        
+        {/* <li
           className={`menu-item menu-item-submenu ${getMenuItemActive(
             "/google-material",
             true
@@ -81,8 +81,7 @@ export function AsideMenuList({ layoutProps }) {
                 </span>
               </li>
 
-              {/* Inputs */}
-              {/*begin::2 Level*/}
+          
               <li
                 className={`menu-item menu-item-submenu ${getMenuItemActive(
                   "/google-material/inputs",
@@ -104,7 +103,7 @@ export function AsideMenuList({ layoutProps }) {
                 <div className="menu-submenu ">
                   <i className="menu-arrow" />
                   <ul className="menu-subnav">
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item  ${getMenuItemActive(
                         "/google-material/inputs/autocomplete"
@@ -121,9 +120,7 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Autocomplete</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
+                
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/inputs/buttons"
@@ -140,9 +137,7 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Buttons</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
+                 
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/inputs/checkboxes"
@@ -159,9 +154,7 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Checkboxes</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
+                 
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/inputs/pickers"
@@ -178,9 +171,7 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Pickers</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
+           
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/inputs/radio-buttons"
@@ -197,9 +188,7 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Radio Buttons</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
+               
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/inputs/selects"
@@ -216,9 +205,7 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Selects</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
+             
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/inputs/switches"
@@ -235,9 +222,7 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Switches</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
+                 
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/inputs/text-fields"
@@ -254,9 +239,7 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Text Fields</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
+                 
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/inputs/transfer-list"
@@ -273,14 +256,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Transfer List</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
                   </ul>
                 </div>
               </li>
-              {/*end::2 Level*/}
-
-              {/* Navigation */}
-              {/*begin::2 Level*/}
               <li
                 className={`menu-item menu-item-submenu  ${getMenuItemActive(
                   "/google-material/navigation",
@@ -302,7 +280,6 @@ export function AsideMenuList({ layoutProps }) {
                 <div className="menu-submenu">
                   <i className="menu-arrow" />
                   <ul className="menu-subnav">
-                    {/*begin::3 Level*/}
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/navigation/bottom-navigation"
@@ -319,9 +296,6 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Bottom Navigation</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/navigation/breadcrumbs"
@@ -338,9 +312,6 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Breadcrumbs</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/navigation/drawern"
@@ -357,9 +328,6 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Drawers</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/navigation/links"
@@ -376,9 +344,6 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">NavLinks</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/navigation/menus"
@@ -395,9 +360,6 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Menus</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/navigation/steppers"
@@ -414,9 +376,6 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Steppers</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/navigation/tabs"
@@ -433,14 +392,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Tabs</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
                   </ul>
                 </div>
               </li>
-              {/*end::2 Level*/}
-
-              {/* Surfaces */}
-              {/*begin::2 Level*/}
               <li
                 className={`menu-item menu-item-submenu ${getMenuItemActive(
                   "/google-material/surfaces",
@@ -462,7 +416,6 @@ export function AsideMenuList({ layoutProps }) {
                 <div className="menu-submenu">
                   <i className="menu-arrow" />
                   <ul className="menu-subnav">
-                    {/*begin::3 Level*/}
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/surfaces/app-bar"
@@ -479,9 +432,6 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">App Bar</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/surfaces/paper"
@@ -498,9 +448,6 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Paper</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/surfaces/cards"
@@ -517,9 +464,6 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Cards</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/surfaces/expansion-panels"
@@ -536,14 +480,10 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Expansion Panels</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
                   </ul>
                 </div>
               </li>
-              {/*end::2 Level*/}
 
-              {/* Feedback */}
-              {/*begin::2 Level*/}
               <li
                 className={`menu-item menu-item-submenu ${getMenuItemActive(
                   "/google-material/feedback",
@@ -565,7 +505,6 @@ export function AsideMenuList({ layoutProps }) {
                 <div className="menu-submenu">
                   <i className="menu-arrow" />
                   <ul className="menu-subnav">
-                    {/*begin::3 Level*/}
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/feedback/progress"
@@ -582,9 +521,7 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Progress</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
 
-                    {/*begin::3 Level*/}
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/feedback/dialogs"
@@ -601,9 +538,7 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Dialogs</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
 
-                    {/*begin::3 Level*/}
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/feedback/snackbars"
@@ -620,14 +555,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Snackbars</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
                   </ul>
                 </div>
               </li>
-              {/*end::2 Level*/}
-
-              {/* Data Display */}
-              {/*begin::2 Level*/}
               <li
                 className={`menu-item menu-item-submenu ${getMenuItemActive(
                   "/google-material/data-displays",
@@ -649,7 +579,6 @@ export function AsideMenuList({ layoutProps }) {
                 <div className="menu-submenu">
                   <i className="menu-arrow" />
                   <ul className="menu-subnav">
-                    {/*begin::3 Level*/}
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/data-displays/avatars"
@@ -666,9 +595,7 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Avatars</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
-
-                    {/*begin::3 Level*/}
+             
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/data-displays/badges"
@@ -685,9 +612,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Badges</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
 
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/data-displays/chips"
@@ -704,9 +631,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Chips</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
 
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/data-displays/dividers"
@@ -723,9 +650,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Dividers</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
 
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/data-displays/icons"
@@ -742,9 +669,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Icons</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
 
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/data-displays/lists"
@@ -761,9 +688,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Lists</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
 
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/data-displays/tables"
@@ -780,9 +707,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Tables</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
 
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/data-displays/tooltips"
@@ -799,9 +726,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Tooltips</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
 
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/data-displays/typography"
@@ -818,14 +745,12 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Typography</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
                   </ul>
                 </div>
               </li>
-              {/*end::2 Level*/}
 
-              {/* Utils */}
-              {/*begin::2 Level*/}
+           
               <li
                 className={`menu-item menu-item-submenu ${getMenuItemActive(
                   "/google-material/utils",
@@ -847,7 +772,7 @@ export function AsideMenuList({ layoutProps }) {
                 <div className="menu-submenu">
                   <i className="menu-arrow" />
                   <ul className="menu-subnav">
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/utils/click-away-listener"
@@ -864,9 +789,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Click Away Listener</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
 
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/utils/no-ssr"
@@ -883,9 +808,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">No SSR</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
 
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/utils/popover"
@@ -902,9 +827,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Popover</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
 
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/utils/popper"
@@ -921,9 +846,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Popper</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
 
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/utils/portal"
@@ -940,9 +865,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Portal</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
 
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/utils/transitions"
@@ -959,9 +884,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Transitions</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
 
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/utils/use-media-query"
@@ -978,14 +903,11 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">useMediaQuery</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
                   </ul>
                 </div>
               </li>
-              {/*end::2 Level*/}
-
-              {/* Layout */}
-              {/*begin::2 Level*/}
+           
               <li
                 className={`menu-item menu-item-submenu ${getMenuItemActive(
                   "/google-material/layout",
@@ -1007,7 +929,7 @@ export function AsideMenuList({ layoutProps }) {
                 <div className="menu-submenu">
                   <i className="menu-arrow" />
                   <ul className="menu-subnav">
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/layout/box"
@@ -1024,9 +946,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Box</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
 
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/layout/container"
@@ -1043,9 +965,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Container</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
 
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/layout/grid"
@@ -1062,9 +984,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Grid</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
 
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/layout/grid-list"
@@ -1081,9 +1003,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Grid list</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
 
-                    {/*begin::3 Level*/}
+                  
                     <li
                       className={`menu-item ${getMenuItemActive(
                         "/google-material/layout/hidden"
@@ -1100,19 +1022,17 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Hidden</span>
                       </NavLink>
                     </li>
-                    {/*end::3 Level*/}
+                 
                   </ul>
                 </div>
               </li>
-              {/*end::2 Level*/}
             </ul>
           </div>
-        </li>
-        {/*end::1 Level*/}
+        </li> */}
 
         {/* Bootstrap */}
-        {/*begin::1 Level*/}
-        <li
+        
+        {/* <li
           className={`menu-item menu-item-submenu ${getMenuItemActive(
             "/react-bootstrap",
             true
@@ -1139,7 +1059,7 @@ export function AsideMenuList({ layoutProps }) {
                   </span>
                 </li>
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/alert"
@@ -1153,9 +1073,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Alerts</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/badge"
@@ -1169,9 +1089,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Badge</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/breadcrumb"
@@ -1188,9 +1108,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Breadcrumb</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/buttons"
@@ -1204,9 +1124,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Buttons</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/button-group"
@@ -1223,9 +1143,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Button Group</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/cards"
@@ -1239,9 +1159,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Cards</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/carousel"
@@ -1255,9 +1175,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Carousel</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/dropdowns"
@@ -1274,9 +1194,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Dropdowns</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/forms"
@@ -1290,9 +1210,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Forms</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/input-group"
@@ -1309,9 +1229,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Input Group</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/images"
@@ -1325,9 +1245,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Images</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/figures"
@@ -1341,9 +1261,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Figures</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/jumbotron"
@@ -1360,9 +1280,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Jumbotron</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/list-group"
@@ -1379,9 +1299,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">List group</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/modal"
@@ -1395,9 +1315,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Modal</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/navs"
@@ -1411,9 +1331,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Navs</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/navbar"
@@ -1427,9 +1347,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Navbar</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/overlays"
@@ -1443,9 +1363,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Overlays</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/pagination"
@@ -1462,9 +1382,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Pagination</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/popovers"
@@ -1478,9 +1398,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Popovers</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/progress"
@@ -1494,9 +1414,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Progress</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/spinners"
@@ -1510,9 +1430,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Spinners</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/table"
@@ -1526,9 +1446,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Table</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/tabs"
@@ -1542,9 +1462,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Tabs</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/tooltips"
@@ -1558,9 +1478,9 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Tooltips</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
 
-                {/*begin::2 Level*/}
+                
                 <li
                   className={`menu-item ${getMenuItemActive(
                     "/react-bootstrap/toasts"
@@ -1574,23 +1494,23 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Toasts</span>
                   </NavLink>
                 </li>
-                {/*end::2 Level*/}
+                
               </ul>
             </ul>
           </div>
-        </li>
-        {/*end::1 Level*/}
+        </li> */}
+        
 
         {/* Applications */}
         {/* begin::section */}
-        <li className="menu-section ">
+        {/* <li className="menu-section ">
           <h4 className="menu-text">Applications</h4>
           <i className="menu-icon flaticon-more-v2"></i>
-        </li>
+        </li> */}
         {/* end:: section */}
 
         {/* eCommerce */}
-        {/*begin::1 Level*/}
+{/*         
         <li
           className={`menu-item menu-item-submenu ${getMenuItemActive(
             "/e-commerce",
@@ -1613,7 +1533,7 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">eCommerce</span>
                 </span>
               </li>
-              {/*begin::2 Level*/}
+              
               <li
                 className={`menu-item ${getMenuItemActive(
                   "/e-commerce/customers"
@@ -1627,8 +1547,8 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">Customers</span>
                 </NavLink>
               </li>
-              {/*end::2 Level*/}
-              {/*begin::2 Level*/}
+              
+              
               <li
                 className={`menu-item ${getMenuItemActive(
                   "/e-commerce/products"
@@ -1642,14 +1562,14 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">Products</span>
                 </NavLink>
               </li>
-              {/*end::2 Level*/}
+              
             </ul>
           </div>
-        </li>
-        {/*end::1 Level*/}
+        </li> */}
+        
 
-        {/*begin::1 Level*/}
-        <li
+        
+        {/* <li
           className={`menu-item ${getMenuItemActive("/user-profile", false)}`}
           aria-haspopup="true"
         >
@@ -1663,20 +1583,20 @@ export function AsideMenuList({ layoutProps }) {
             </span>
             <span className="menu-text">User Profile</span>
           </NavLink>
-        </li>
-        {/*end::1 Level*/}
+        </li> */}
+        
 
         {/* Custom */}
         {/* begin::section */}
-        <li className="menu-section ">
+        {/* <li className="menu-section ">
           <h4 className="menu-text">Custom</h4>
           <i className="menu-icon flaticon-more-v2"></i>
-        </li>
+        </li> */}
         {/* end:: section */}
 
         {/* Error Pages */}
-        {/*begin::1 Level*/}
-        <li
+        
+        {/* <li
           className={`menu-item menu-item-submenu ${getMenuItemActive(
             "/error",
             true
@@ -1702,7 +1622,7 @@ export function AsideMenuList({ layoutProps }) {
                 </span>
               </li>
 
-              {/*begin::2 Level*/}
+              
               <li
                 className={`menu-item ${getMenuItemActive("/error/error-v1")}`}
                 aria-haspopup="true"
@@ -1714,9 +1634,9 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">Error Page - 1</span>
                 </NavLink>
               </li>
-              {/*end::2 Level*/}
+              
 
-              {/*begin::2 Level*/}
+              
               <li
                 className={`menu-item ${getMenuItemActive("/error/error-v2")}`}
                 aria-haspopup="true"
@@ -1728,9 +1648,9 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">Error Page -2</span>
                 </NavLink>
               </li>
-              {/*end::2 Level*/}
+              
 
-              {/*begin::2 Level*/}
+              
               <li
                 className={`menu-item ${getMenuItemActive("/error/error-v3")}`}
                 aria-haspopup="true"
@@ -1742,9 +1662,9 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">Error Page - 3</span>
                 </NavLink>
               </li>
-              {/*end::2 Level*/}
+              
 
-              {/*begin::2 Level*/}
+              
               <li
                 className={`menu-item ${getMenuItemActive("/error/error-v4")}`}
                 aria-haspopup="true"
@@ -1756,9 +1676,9 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">Error Page - 4</span>
                 </NavLink>
               </li>
-              {/*end::2 Level*/}
+              
 
-              {/*begin::2 Level*/}
+              
               <li
                 className={`menu-item ${getMenuItemActive("/error/error-v5")}`}
                 aria-haspopup="true"
@@ -1770,9 +1690,9 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">Error Page - 5</span>
                 </NavLink>
               </li>
-              {/*end::2 Level*/}
+              
 
-              {/*begin::2 Level*/}
+              
               <li
                 className={`menu-item ${getMenuItemActive("/error/error-v6")}`}
                 aria-haspopup="true"
@@ -1784,11 +1704,11 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">Error Page - 6</span>
                 </NavLink>
               </li>
-              {/*end::2 Level*/}
+              
             </ul>
           </div>
-        </li>
-        {/*end::1 Level*/}
+        </li> */}
+        
       </ul>
 
       {/* end::Menu Nav */}
