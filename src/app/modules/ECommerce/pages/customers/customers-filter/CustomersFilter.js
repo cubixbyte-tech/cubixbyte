@@ -77,15 +77,17 @@ export function CustomersFilter({ listLoading }) {
                   value={values.status}
                 >
                   <option value="">All</option>
-                  <option value="0">Susspended</option>
-                  <option value="1">Active</option>
-                  <option value="2">Pending</option>
+                  <option value="0">Super Admin</option>
+                  <option value="1">LFS Manager</option>
+                  <option value="2">SHL Manager</option>
+                  <option value="3">Studio Staff</option>
+                  <option value="4">Warehouse Staff</option>
                 </select>
                 <small className="form-text text-muted">
-                  <b>Filter</b> by Status
+                  <b>Filter</b> by Role
                 </small>
               </div>
-              <div className="col-lg-2">
+              {/* <div className="col-lg-2">
                 <select
                   className="form-control"
                   placeholder="Filter by Type"
@@ -104,7 +106,7 @@ export function CustomersFilter({ listLoading }) {
                 <small className="form-text text-muted">
                   <b>Filter</b> by Type
                 </small>
-              </div>
+              </div> */}
               <div className="col-lg-2">
                 <input
                   type="text"
