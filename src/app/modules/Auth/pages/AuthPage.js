@@ -21,7 +21,7 @@ export function AuthPage() {
           <div
             className="login-aside d-flex flex-row-auto bgi-size-cover bgi-no-repeat p-10 p-lg-10"
             style={{
-              backgroundImage: `url(${toAbsoluteUrl("/media/bg/bg-4.jpg")})`,
+              backgroundImage: `url(${toAbsoluteUrl("/media/bg/bg4.jpg")})`,
             }}
           >
             {/*begin: Aside Container*/}
@@ -39,11 +39,10 @@ export function AuthPage() {
               {/* start:: Aside content */}
               <div className="flex-column-fluid d-flex flex-column justify-content-center">
                 <h3 className="font-size-h1 mb-5 text-white">
-                  Welcome to Metronic!
+                  Welcome to SHL London!
                 </h3>
                 <p className="font-weight-lighter text-white opacity-80">
-                  The ultimate Bootstrap & React 16 admin theme framework for
-                  next generation web apps.
+                  SHL's solutions and platform provide your organization with the power and scale for your business to thrive because your people thrive
                 </p>
               </div>
               {/* end:: Aside content */}
@@ -51,9 +50,9 @@ export function AuthPage() {
               {/* start:: Aside footer for desktop */}
               <div className="d-none flex-column-auto d-lg-flex justify-content-between mt-10">
                 <div className="opacity-70 font-weight-bold	text-white">
-                  &copy; 2020 Metronic
+                  &copy; 2022 SHL London
                 </div>
-                <div className="d-flex">
+                {/* <div className="d-flex">
                   <Link to="/terms" className="text-white">
                     Privacy
                   </Link>
@@ -63,7 +62,7 @@ export function AuthPage() {
                   <Link to="/terms" className="text-white ml-10">
                     Contact
                   </Link>
-                </div>
+                </div> */}
               </div>
               {/* end:: Aside footer for desktop */}
             </div>
@@ -74,7 +73,7 @@ export function AuthPage() {
           {/*begin::Content*/}
           <div className="d-flex flex-column flex-row-fluid position-relative p-7 overflow-hidden">
             {/*begin::Content header*/}
-            <div className="position-absolute top-0 right-0 text-right mt-5 mb-15 mb-lg-0 flex-column-auto justify-content-center py-5 px-10">
+            {/* <div className="position-absolute top-0 right-0 text-right mt-5 mb-15 mb-lg-0 flex-column-auto justify-content-center py-5 px-10">
               <span className="font-weight-bold text-dark-50">
                 Don't have an account yet?
               </span>
@@ -85,7 +84,7 @@ export function AuthPage() {
               >
                 Sign Up!
               </Link>
-            </div>
+            </div> */}
             {/*end::Content header*/}
 
             {/* begin::Content body */}
@@ -109,9 +108,9 @@ export function AuthPage() {
             {/* begin::Mobile footer */}
             <div className="d-flex d-lg-none flex-column-auto flex-column flex-sm-row justify-content-between align-items-center mt-5 p-5">
               <div className="text-dark-50 font-weight-bold order-2 order-sm-1 my-2">
-                &copy; 2020 Metronic
+                &copy; 2022 SHL London
               </div>
-              <div className="d-flex order-1 order-sm-2 my-2">
+              {/* <div className="d-flex order-1 order-sm-2 my-2">
                 <Link to="/terms" className="text-dark-75 text-hover-primary">
                   Privacy
                 </Link>
@@ -127,7 +126,7 @@ export function AuthPage() {
                 >
                   Contact
                 </Link>
-              </div>
+              </div> */}
             </div>
             {/* end::Mobile footer */}
           </div>
