@@ -125,9 +125,12 @@ export function CustomerEditForm({
                   </div>
                   {/* Type */}
                   <div className="col-lg-4">
-                    <Select name="type" label="Type">
-                      <option value="0">Business</option>
-                      <option value="1">Individual</option>
+                    <Select name="type" label="Role">
+                      <option value="0">Super Admin</option>
+                      <option value="1">LFS Manager</option>
+                      <option value="2">SHL Manager</option>
+                      <option value="3">Studio Staff</option>
+                      <option value="4">Warehouse Staff</option>
                     </Select>
                   </div>
                 </div>

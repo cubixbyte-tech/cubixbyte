@@ -6,6 +6,7 @@ export function PaginationLinks({ paginationProps }) {
   const { totalSize, sizePerPage, page, paginationSize } = paginationProps;
   const pagesCount = getPagesCount(totalSize, sizePerPage);
   const pages = getPages(page, pagesCount, paginationSize);
+  
   const handleFirstPage = ({ onPageChange }) => {
     onPageChange(1);
   };
