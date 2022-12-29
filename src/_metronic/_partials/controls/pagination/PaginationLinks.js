@@ -2,32 +2,46 @@
 import React from "react";
 import { getPages, getPagesCount } from "../../../_helpers";
 
-export function PaginationLinks({ paginationProps }) {
+export function PaginationLinks({ paginationProps,updatingQueryParams }) {
+  
+  console.log('this is pargigjdfkdf',paginationProps)
   const { totalSize, sizePerPage, page, paginationSize } = paginationProps;
+  
   const pagesCount = getPagesCount(totalSize, sizePerPage);
   const pages = getPages(page, pagesCount, paginationSize);
-  
   const handleFirstPage = ({ onPageChange }) => {
     onPageChange(1);
+    updatingQueryParams(1)
+
   };
 
   const handlePrevPage = ({ page, onPageChange }) => {
-    onPageChange(page - 1);
+    if(page>1){
+      onPageChange(page - 1);
+      updatingQueryParams(page - 1)
+
+    }
   };
 
   const handleNextPage = ({ page, onPageChange }) => {
     if (page < pagesCount) {
       onPageChange(page + 1);
+      updatingQueryParams(page + 1)
     }
   };
 
   const handleLastPage = ({ onPageChange }) => {
     onPageChange(pagesCount);
+      updatingQueryParams(pagesCount)
+
   };
 
   const handleSelectedPage = ({ onPageChange }, pageNum) => {
     onPageChange(pageNum);
+      updatingQueryParams(pageNum)
+
   };
+
 
   const disabledClass = pagesCount > 1 ? "" : "disabled";
   return (
@@ -43,7 +57,7 @@ export function PaginationLinks({ paginationProps }) {
               <i className="ki ki-bold-double-arrow-back icon-xs" />
             </a>
             <a
-              onClick={() => handlePrevPage(paginationProps)}
+              onClick={() =>handlePrevPage(paginationProps)}
               className="btn btn-icon btn-sm btn-light btn-hover-primary mr-2 my-1"
             >
               <i className="ki ki-bold-arrow-back icon-xs" />

@@ -67,10 +67,10 @@ export function AsideMenuList({ layoutProps }) {
 
 
               <li
-                className={`menu-item ${getMenuItemActive("/user-managment")}`}
+                className={`menu-item ${getMenuItemActive("/users")}`}
                 aria-haspopup="true"
               >
-                <NavLink className="menu-link" to="/user-managment">
+                <NavLink className="menu-link" to="/users">
                   <i className="menu-bullet menu-bullet-dot">
                     <span />
                   </i>
@@ -78,7 +78,7 @@ export function AsideMenuList({ layoutProps }) {
                 </NavLink>
               </li>
               <li
-                className={`menu-item ${getMenuItemActive("/error/error-v2")}`}
+                className={`menu-item ${getMenuItemActive("/roles")}`}
                 aria-haspopup="true"
               >
                 <NavLink className="menu-link" to="/roles">

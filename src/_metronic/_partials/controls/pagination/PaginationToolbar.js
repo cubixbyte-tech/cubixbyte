@@ -3,7 +3,7 @@ import React from "react";
 import {PaginationTotalStandalone} from "react-bootstrap-table2-paginator";
 
 export function PaginationToolbar(props) {
-  const { isLoading, paginationProps } = props;
+  const { isLoading, paginationProps,onPaginationSelectChange } = props;
   const {
     sizePerPageList,
     sizePerPage,
@@ -21,6 +21,8 @@ export function PaginationToolbar(props) {
   const onSizeChange = event => {
     const newSize = +event.target.value;
     onSizePerPageChange(newSize);
+    onPaginationSelectChange()
+
   };
 
   return (

@@ -36,7 +36,7 @@ export default function BasePage() {
         }
         <ContentRoute path="/dashboard" component={DashboardPage} />
         <ContentRoute path="/builder" component={BuilderPage} />
-        <ContentRoute path="/my-page" component={MyPage} />
+        <ContentRoute path="/users" component={UsersList} />
         <ContentRoute path="/roles" component={Roles} />
         {/* <ContentRoute path="/user-managment" component={UserManagment} /> */}
         <Route path="/user-managment" component={UserManagment} />

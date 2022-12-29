@@ -11,29 +11,16 @@ import {
     Select,
     DatePickerField,
 } from "../../../_metronic/_partials/controls";
-;
 
 // Validation schema
 const CustomerEditSchema = Yup.object().shape({
-    firstName: Yup.string()
-        .min(3, "Minimum 3 symbols")
-        .max(50, "Maximum 50 symbols")
-        .required("Firstname is required"),
-    lastName: Yup.string()
-        .min(3, "Minimum 3 symbols")
-        .max(50, "Maximum 50 symbols")
-        .required("Lastname is required"),
-    email: Yup.string()
-        .email("Invalid email")
-        .required("Email is required"),
-    userName: Yup.string().required("Username is required"),
-    dateOfBbirth: Yup.mixed()
-        .nullable(false)
-        .required("Date of Birth is required"),
-    ipAddress: Yup.string().required("IP Address is required"),
+
+    name: Yup.string()
+        .required("Name is required"),
+
 });
 
-export function AddRole({
+export default function AddRole({
     saveCustomer,
     customer,
     actionsLoading,
@@ -46,7 +33,7 @@ export function AddRole({
                 initialValues={customer}
                 validationSchema={CustomerEditSchema}
                 onSubmit={(values) => {
-                    // saveCustomer(values);
+                    saveCustomer(values);
                 }}
             >
                 {({ handleSubmit }) => (
@@ -57,19 +44,20 @@ export function AddRole({
                                     <div className="spinner spinner-lg spinner-success" />
                                 </div>
                             )}
-                            <Form className="form form-label-right">
+                            <Form onSubmit={handleSubmit} className="form form-label-right">
                                 <div className="form-group row">
                                     {/* First Name */}
 
                                     <div className="col-lg-12 col-md-12 col-sm-12">
                                         <label>Enter roll name</label>
-                                        <input
-                                            className="form-control"
-                                            placeholder="Enter role name"
+                                        <Field
+                                            name="name"
+                                            component={Input}
+                                            placeholder="Enter Role Name"
+                                            maxLength={120}
+    
                                         />
-
-
-
+                       
                                     </div>
                                 </div>
                             </Form>

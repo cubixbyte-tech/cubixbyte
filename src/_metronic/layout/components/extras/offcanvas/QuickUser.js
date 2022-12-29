@@ -40,9 +40,9 @@ export function QuickUser() {
           <div className="symbol symbol-100 mr-5">
             <div
               className="symbol-label"
-              style={{
-                backgroundImage: `url(${user.pic})`,
-              }}
+              // style={{
+              //   backgroundImage: `url(${user.pic})`,
+              // }}
             />
             <i className="symbol-badge bg-success" />
           </div>
@@ -51,9 +51,9 @@ export function QuickUser() {
               href="#"
               className="font-weight-bold font-size-h5 text-dark-75 text-hover-primary"
             >
-              {user.firstname} {user.lastname}
+              {/* {user.firstname} {user.lastname} */}
             </a>
-            <div className="text-muted mt-1">{user.occupation}</div>
+            {/* <div className="text-muted mt-1">{user.occupation}</div> */}
             <div className="navi mt-2">
               <a className="navi-item cursor-pointer">
                 <span className="navi-link p-0 pb-2">
@@ -67,7 +67,7 @@ export function QuickUser() {
                     </span>
                   </span>
                   <span className="navi-text text-muted text-hover-primary">
-                    {user.email}
+                    {/* {user.email} */}
                   </span>
                 </span>
               </a>
