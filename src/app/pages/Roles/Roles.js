@@ -22,6 +22,7 @@ import AddRole from "./AddRole";
 import { headers } from "../../../services/headers";
 import { toast } from "react-hot-toast";
 import DeleteModal from "../../components/DeleteModal/DeleteModal";
+import ReactSelect from 'react-select'
 
 
 const Roles = () => {
@@ -44,7 +45,9 @@ const Roles = () => {
     const [roles, setroles] = useState([])
     const [selectedObj, setSelectedObj] = useState({})
     const [SelectedId, setSelectedId] = useState('')
-
+    const [attachModal, setattachModal] = useState(false)
+    const [list, setList] = useState([])
+    const [selecetedPerm, setselecetedPerm] = useState([])
 
     useEffect(() => {
         getAllBrands()
@@ -114,6 +117,7 @@ const Roles = () => {
             text: "Actions",
             formatter: columnFormatters.ActionsColumnFormatter,
             formatExtraData: {
+                attachPermissions: (item) => openAttachModal(item),
                 openEditCustomerDialog: (item) => openEdit(item),
                 openDeleteCustomerDialog: (id) => opendeleteModal(id),
             },
@@ -124,6 +128,16 @@ const Roles = () => {
             },
         },
     ];
+
+
+
+
+    const openAttachModal = (item) => {
+        getPermissionsbyRole(item.id)
+        setSelectedId(item.id)
+        setattachModal(true)
+
+    }
 
 
     const opendeleteModal = id => {
@@ -171,6 +185,109 @@ const Roles = () => {
     }
 
 
+
+    useEffect(() => {
+        getPermissions()
+    }, [])
+
+
+
+    const getPermissionsbyRole = id => {
+        fetch(`${baseUrl}/admin/roles/${id}/permissions`, {
+            method: 'GET',
+            headers: {
+                Authorization: `Bearer ${authtoken}`,
+            }
+        }).then(res => res.json())
+            .then(data => {
+                let arr = []
+                data.payload.forEach(element => {
+                    arr.push({
+                        label: element.name,
+                        value: element.name
+                    })
+                });
+
+                console.log("List", data.payload);
+                setselecetedPerm(arr)
+                // if (data.metadata.success) {
+
+                // }
+            })
+    }
+
+
+
+
+
+    const getPermissions = () => {
+        setloading(true)
+        fetch(`${baseUrl}/admin/permissions`, {
+            method: "GET",
+            headers: {
+                Accept: "application/json",
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${authtoken}`,
+            },
+        })
+            .then((res) => res.json())
+
+            .then((data) => {
+                setloading(false)
+                let arr = []
+                data.payload.forEach(element => {
+                    arr.push({
+                        label: element.name,
+                        value: element.name
+                    })
+                });
+
+                setList(arr)
+
+
+            })
+            .catch((err) => {
+                setloading(false)
+                console.log(err);
+            });
+    };
+
+
+    const onChangePerm = (perm) => {
+        setselecetedPerm(perm)
+    }
+
+
+    const attachSubmit = () => {
+
+
+        const permissionsList = selecetedPerm.map(item => item.value)
+        const formData = new FormData()
+
+        for (let i = 0; i < permissionsList.length; i++) {
+            formData.append(`permissions[${i}]`, permissionsList[i]);
+        }
+        fetch(`${baseUrl}/admin/roles/${SelectedId}/attach-permissions`, {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${authtoken}`,
+            },
+            body: formData
+        }).then(res => res.json())
+            .then((data) => {
+                if (data.metadata.success) {
+                    setattachModal(false)
+                    toast.success(data.metadata.message)
+                } else if (!data.metadata.success) {
+                    Object.values(data.metadata.message).map(msg => {
+                        toast.error(msg)
+                        setattachModal(false)
+                    })
+                }
+            }).catch(err => {
+                console.log(err)
+            })
+    }
 
     return (
         <div>
@@ -238,6 +355,35 @@ const Roles = () => {
                     saveCustomer={values => saveRole(values)}
                     onHide={() => setaddModal(false)}
                 />
+            </Modal>
+
+
+            <Modal show={attachModal}>
+                <Modal.Header>{'Attach Permission'}</Modal.Header>
+                <Modal.Body>
+                    <ReactSelect
+                        defaultValue={selecetedPerm}
+                        options={list}
+                        isMulti
+                        name="roles"
+                        onChange={e => onChangePerm(e)}
+                        className="basic-multi-select"
+                        classNamePrefix="select"
+                    />
+                </Modal.Body>
+
+                <Modal.Footer>
+                    <button
+                        onClick={() => setattachModal(false)}
+                        className="btn btn-danger">
+                        Cancel
+                    </button>
+                    <button
+                        onClick={() => attachSubmit()}
+                        className="btn btn-primary">
+                        Attach
+                    </button>
+                </Modal.Footer>
             </Modal>
 
             <DeleteModal

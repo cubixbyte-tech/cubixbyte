@@ -12,6 +12,9 @@ const DeleteModal = ({
     method
 }) => {
 
+
+    console.log(url)
+
     const authToken = localStorage.getItem("userToken");
     const [loading, setLoading] = useState(false)
 
@@ -48,17 +51,17 @@ const DeleteModal = ({
     return (
         <Modal show={visible}>
             <Modal.Header>
-                <Modal.Title>Cancel Subscription</Modal.Title>
+                <Modal.Title>Delete</Modal.Title>
             </Modal.Header>
             {
                 loading ?
-                    <div className='d-flex'>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center',padding:10 }}>
                         <Spinner animation='border' color='green' />
                     </div>
                     :
                     <>
                         <Modal.Body>
-                            Are you sure you want to Cancel Subscription?
+                            Are you sure you want to Delete?
                         </Modal.Body>
                         <Modal.Footer>
                             <button

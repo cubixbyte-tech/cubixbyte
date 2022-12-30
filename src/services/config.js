@@ -1,1 +1,1 @@
-export const baseUrl = process.env.NODE_ENV === "production" ? "http://portal.iredhawk.com/api" : "https://6a91-110-39-38-30.ngrok.io/api"
+export const baseUrl = process.env.NODE_ENV === "production" ? "http://api.shllondon.preestore.pk/api" : "http://192.168.137.1:8000/api"

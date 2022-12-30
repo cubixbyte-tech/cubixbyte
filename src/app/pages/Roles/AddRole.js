@@ -2,7 +2,7 @@
 // Data validation is based on Yup
 // Please, be familiar with article first:
 // https://hackernoon.com/react-form-validation-with-formik-and-yup-8b76bda62e10
-import React from "react";
+import React, { useEffect } from "react";
 import { Modal } from "react-bootstrap";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
@@ -11,6 +11,9 @@ import {
     Select,
     DatePickerField,
 } from "../../../_metronic/_partials/controls";
+import ReactSelect from 'react-select'
+import { useState } from "react";
+import { baseUrl } from "../../../services/config";
 
 // Validation schema
 const CustomerEditSchema = Yup.object().shape({
@@ -26,6 +29,63 @@ export default function AddRole({
     actionsLoading,
     onHide,
 }) {
+
+
+
+
+
+
+
+    const [selecetedPerm, setselecetedPerm] = useState([])
+    const [loading, setloading] = useState(false)
+    const [list, setList] = useState([])
+
+    const authtoken = localStorage.getItem("userToken");
+
+    useEffect(() => {
+        getPermissions()
+    }, [])
+
+    const getPermissions = () => {
+        setloading(true)
+        fetch(`${baseUrl}/admin/permissions`, {
+            method: "GET",
+            headers: {
+                Accept: "application/json",
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${authtoken}`,
+            },
+        })
+            .then((res) => res.json())
+
+            .then((data) => {
+                setloading(false)
+                let arr = []
+                data.payload.forEach(element => {
+                    arr.push({
+                        label: element.name,
+                        value: element.name
+                    })
+                });
+
+                console.log("List", data.payload);
+
+                setList(arr)
+
+
+            })
+            .catch((err) => {
+                setloading(false)
+                console.log(err);
+            });
+    };
+
+
+    const onChangePerm = (perm) => {
+        console.log(perm)
+    }
+
+
     return (
         <>
             <Formik
@@ -55,11 +115,23 @@ export default function AddRole({
                                             component={Input}
                                             placeholder="Enter Role Name"
                                             maxLength={120}
-    
+
                                         />
-                       
+
                                     </div>
                                 </div>
+
+                                <div>
+                                    {/* <ReactSelect
+                                        options={list}
+                                        isMulti
+                                        name="roles"
+                                        onChange={e => onChangePerm(e)}
+                                        className="basic-multi-select"
+                                        classNamePrefix="select"
+                                    /> */}
+                                </div>
+
                             </Form>
                         </Modal.Body>
                         <Modal.Footer>

@@ -9,10 +9,21 @@ export function ActionsColumnFormatter(
   cellContent,
   row,
   rowIndex,
-  { openEditCustomerDialog, openDeleteCustomerDialog }
+  {attachPermissions, openEditCustomerDialog, openDeleteCustomerDialog }
 ) {
   return (
     <>
+      <a
+        title="Attach Permissions"
+        className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
+        onClick={() => attachPermissions(row)}
+      >
+        <span className="svg-icon svg-icon-md svg-icon-primary">
+          <SVG
+            src={toAbsoluteUrl("/media/svg/icons/General/Attachment1.svg")}
+          />
+        </span>
+      </a>
       <a
         title="Edit customer"
         className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
@@ -24,7 +35,7 @@ export function ActionsColumnFormatter(
           />
         </span>
       </a>
-      <> </>
+    
 
       <a
         title="Delete customer"

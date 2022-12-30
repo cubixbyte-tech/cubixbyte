@@ -19,6 +19,7 @@ import { useCustomersUIContext } from "../../modules/ECommerce/pages/customers/C
 import { baseUrl } from "../../../services/config";
 import AddUser from "./AddUser";
 import { toast } from "react-hot-toast";
+import DeleteModal from "../../components/DeleteModal/DeleteModal";
 
 
 
@@ -35,12 +36,14 @@ export default function UsersList() {
   const [addModal, setaddModal] = useState(false);
   const [deleteModal, setdeleteModal] = useState(false);
   const [editModal, seteditModal] = useState(false);
+  const [actionsLoading, setactionsLoading] = useState(false);
   const [brands, setBrands] = useState([])
   const [loading, setloading] = useState(false)
-  const [selectedId, setSelectedId] = useState("")
   const [editItem, setEditItem] = useState({})
   const customersUIContext = useCustomersUIContext();
+  const [SelectedId, setSelectedId] = useState('')
 
+  const [role_name, setrole_name] = useState('')
   const [selectedObj, setSelectedObj] = useState({})
 
   useEffect(() => {
@@ -71,13 +74,13 @@ export default function UsersList() {
   };
 
   const columns = [
-    // {
-    //   dataField: "id",
-    //   text: "ID",
-    //   sort: true,
-    //   // sortCaret: sortCaret,
+    {
+      dataField: "id",
+      text: "ID",
+      sort: true,
+      // sortCaret: sortCaret,
 
-    // },
+    },
     // {
     //   dataField: "userName",
     //   text: "Username",
@@ -145,10 +148,11 @@ export default function UsersList() {
     {
       dataField: "action",
       text: "Actions",
-      formatter: columnFormatters.ActionsColumnFormatter,
+      formatter: columnFormatters.ActionsColumnFormatter2,
       formatExtraData: {
         openEditCustomerDialog: (item) => openEdit(item),
         openDeleteCustomerDialog: (id) => {
+     
           setdeleteModal(true)
           setSelectedId(id)
         },
@@ -162,9 +166,6 @@ export default function UsersList() {
   ];
 
 
-
-
-
   const openEdit = (item) => {
     setEditItem(item)
     seteditModal(true)
@@ -174,16 +175,35 @@ export default function UsersList() {
 
   const options = {
     custom: true,
-    totalSize: 10,
+    totalSize: brands.length,
     sizePerPageList: uiHelpers.sizePerPageList,
-    sizePerPage: 3,
-    page: 1,
-  };
-
+    sizePerPage: queryParams.pageSize,
+    page: queryParams.pageNumber,
+};
 
 
 
   const saveRole = values => {
+    setactionsLoading(true)
+    console.log(values.employment_start_date.getDate())
+    let d = values.employment_start_date
+    let ddd = `${new Date(d).getFullYear()}-${new Date(d).getMonth() + 1}-${new Date(d).getDate() - 1}`
+
+
+    const fdata = {
+      username: values.username,
+      first_name: values.first_name,
+      last_name: values.last_name,
+      email: values.email,
+      contact: values.contact,
+      address: values.address,
+      emergency_contact: values.emergency_contact,
+      employment_start_date: ddd,
+      role_name: role_name
+    }
+
+
+
     // console.log(values)
     let url = editModal ? `admin/users/${selectedObj.id}?_method=PUT` : 'admin/users'
 
@@ -193,27 +213,36 @@ export default function UsersList() {
         "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
-      body: JSON.stringify(values)
+      body: JSON.stringify(fdata)
     }).then(res => res.json())
       .then((data) => {
         if (data.metadata.success) {
           setaddModal(false)
           toast.success(data.metadata.message)
+          setactionsLoading(false)
           getAllBrands()
         } else if (!data.metadata.success) {
-          if (Array.isArray(data.metadata.message)) {
-            Object.values(data.metadata.message).map(msg => {
-              toast.error(msg)
-            })
-          } else {
-            toast.error(data.metadata.message)
-          }
+
+          Object.values(data.metadata.message).map(msg => {
+            toast.error(msg)
+          })
+          setactionsLoading(false)
+
+          // if (Array.isArray(data.metadata.message)) {
+          //   Object.values(data.metadata.message).map(msg => {
+          //     toast.error(msg)
+          //   })
+          // } else {
+          //   toast.error(data.metadata.message)
+          // }
 
 
         }
 
       }).catch(err => {
         console.log(err);
+        setactionsLoading(false)
+
       })
   }
 
@@ -249,7 +278,7 @@ export default function UsersList() {
     address: '',
     emergency_contact: '',
     employment_start_date: '',
-    role_name: '2022-10-20'
+    role_name: ''
   }
 
   return (
@@ -320,17 +349,18 @@ export default function UsersList() {
           isEdit={editModal ? true : false}
           saveCustomer={values => saveRole(values)}
           onHide={() => setaddModal(false)}
+          onChangeRole={(val) => setrole_name(val)}
+          actionsLoading={actionsLoading}
         />
       </Modal>
-      {/* <DeleteModel
-        onHide={() => setdeleteModal(false)}
-        show={deleteModal}
+      <DeleteModal
+        HideModal={() => setdeleteModal(false)}
+        visible={deleteModal}
+        // id={SelectedId}
+        method="DELETE"
         reload={getAllBrands}
-        title="Delete Brand"
-        url={`/brands/${selectedId}`
-
-        }
-      /> */}
+        url={`${baseUrl}/admin/users/${SelectedId}`}
+      />
     </>
 
   );
