@@ -134,8 +134,8 @@ const Roles = () => {
 
     const openAttachModal = (item) => {
         getPermissionsbyRole(item.id)
-        setSelectedId(item.id)
-        setattachModal(true)
+        // setSelectedId(item.id)
+        // setattachModal(true)
 
     }
 
@@ -210,6 +210,8 @@ const Roles = () => {
 
                 console.log("List", data.payload);
                 setselecetedPerm(arr)
+                setSelectedId(id)
+                setattachModal(true)
                 // if (data.metadata.success) {
 
                 // }
@@ -365,6 +367,7 @@ const Roles = () => {
                         defaultValue={selecetedPerm}
                         options={list}
                         isMulti
+                        // loading={true}
                         name="roles"
                         onChange={e => onChangePerm(e)}
                         className="basic-multi-select"

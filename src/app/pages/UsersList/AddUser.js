@@ -8,12 +8,18 @@ import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
 import {
     Input,
-    Select,
     DatePickerField,
     TextArea
 } from "../../../_metronic/_partials/controls";
 import { baseUrl } from "../../../services/config";
 import { useState, useEffect } from "react";
+import {
+    MuiPickersUtilsProvider,
+    KeyboardTimePicker,
+    KeyboardDatePicker,
+} from '@material-ui/pickers';
+import { useField, useFormikContext } from "formik";
+import Select from 'react-select';
 
 // Validation schema
 const CustomerEditSchema = Yup.object().shape({
@@ -31,13 +37,43 @@ const CustomerEditSchema = Yup.object().shape({
         .required("Contact is required"),
     address: Yup.string()
         .required('Address in required'),
-    employment_start_date: Yup.string()
+    employment_start_date: Yup.date()
         .required('Start date in required'),
     emergency_contact: Yup.string()
         .required('Emergency Contact number in required'),
-
-
+    role_name: Yup.string()
+        .required('Role in required'),
 });
+
+
+
+
+const colourStyles = {
+    control: styles => ({ ...styles, backgroundColor: 'white', }),
+    option: (styles, { data, isDisabled, isFocused, isSelected }) => {
+        return {
+            ...styles,
+            backgroundColor: isSelected ? '#187DE4d' : 'white',
+            color: '#000000',
+            cursor: isDisabled ? 'not-allowed' : 'default',
+        };
+    },
+
+};
+const colourStylesInvalid = {
+    control: styles => ({ ...styles, backgroundColor: 'white', borderColor: 'red', }),
+    option: (styles, { data, isDisabled, isFocused, isSelected }) => {
+        return {
+            ...styles,
+
+            backgroundColor: isSelected ? '#187DE4d' : 'white',
+            color: '#000000',
+            cursor: isDisabled ? 'not-allowed' : 'default',
+        };
+    },
+
+};
+
 
 export default function AddUser({
     saveCustomer,
@@ -46,6 +82,8 @@ export default function AddUser({
     onHide,
     onChangeRole
 }) {
+
+
 
     const authtoken = localStorage.getItem("userToken");
 
@@ -65,14 +103,21 @@ export default function AddUser({
             }
         }).then(res => res.json())
             .then((data) => {
-                setRoles(data.payload)
+
+                let arr = []
+
+                data.payload.forEach(element => {
+                    arr.push({
+                        id: element.id,
+                        label: element.name,
+                        value: element.name
+                    })
+                });
+                setRoles(arr)
             }).catch(err => {
                 console.log(err)
             })
     }
-
-
-
 
     return (
         <>
@@ -81,11 +126,14 @@ export default function AddUser({
                 initialValues={customer}
                 validationSchema={CustomerEditSchema}
                 onSubmit={(values) => {
+                    // console.log(values)
                     saveCustomer(values);
                 }}
             >
-                {({ handleSubmit, isSubmitting }) => (
+                {({ handleSubmit, isSubmitting, setFieldValue, handleBlur, values, errors, touched }) => (
+
                     <>
+
                         <Modal.Body className="overlay overlay-block cursor-default">
                             {actionsLoading && (
                                 <div className="overlay-layer bg-transparent">
@@ -150,24 +198,24 @@ export default function AddUser({
                                     {/* First Name */}
 
                                     <div className="col-lg-6 col-md-6 col-sm-6">
-                                        <label>Enter Contact</label>
+                                        <label>Contact number</label>
                                         <Field
                                             name="contact"
                                             component={Input}
                                             type="number"
-                                            placeholder="Enter Contact"
+                                            placeholder="Contact number"
                                         // maxLength={120}
 
                                         />
 
                                     </div>
                                     <div className="col-lg-6 col-md-6 col-sm-6">
-                                        <label>Enter Emergency Contact</label>
+                                        <label>Emergency contact number</label>
                                         <Field
                                             name="emergency_contact"
                                             component={Input}
                                             type="number"
-                                            placeholder="Enter Emergency Contact"
+                                            placeholder="Emergency Contact number"
                                         // maxLength={120}
 
                                         />
@@ -199,35 +247,45 @@ export default function AddUser({
                                             label="Date of Birth"
                                         />
 
-
-                                        {/* <Field
-
-                                            name="employment_start_date"
-                                            component={DatePickerField}
-                                            placeholder="Select Employment Start Date"
-                                        /> */}
-
                                     </div>
                                     <div className="col-lg-6 col-md-6 col-sm-6">
-                                        <select
+                                        <label>
+                                            Select Role
+                                        </label>
+                                        {/* old select */}
+                                        {/* <select
                                             onChange={(e) => onChangeRole(e.target.value)}
                                             className="form-control"
                                             as="select"
-                                            name={'role_name'}>
+                                            name={'role_name'}
+                                        >
                                             <option value={''}>{'Select Role'}</option>
 
                                             {roles.map((rol) => (
-                                                <option value={rol.name}>{rol.name}</option>
+                                                <option key={rol.id} value={rol.name}>{rol.name}</option>
                                             ))}
-                                        </select>
-                                        {/* <Select name="role_name" label="Role">
-                                            {
-                                                roles.map(rol => (
-                                                    <option value={rol.name}>{rol.name}</option>
-                                                ))
-                                            }
-                                
-                                        </Select> */}
+                                        </select> */}
+
+                                        <Select
+                                            name="role_name"
+                                            options={roles}
+                                            className="react-select-container"
+                                            classNamePrefix="react-select"
+                                            styles={errors.role_name ? colourStylesInvalid : colourStyles}
+                                            onChange={option => setFieldValue("role_name", option.value)}   // <=== How to get setFieldValue?
+                                            onBlur={handleBlur}
+                                            values={values.role_name}
+                                        />
+                                        {
+                                            errors.role_name ?
+                                                (
+                                                    <div className="text-danger feedback">
+                                                        {errors.role_name}
+                                                    </div>
+                                                )
+                                                :
+                                                null
+                                        }
 
                                     </div>
                                 </div>

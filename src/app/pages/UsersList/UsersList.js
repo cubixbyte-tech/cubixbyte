@@ -2,8 +2,10 @@ import React, { useEffect, useMemo, useState } from "react";
 import BootstrapTable from "react-bootstrap-table-next";
 import paginationFactory, {
   PaginationProvider,
+
 } from "react-bootstrap-table2-paginator";
 import './styles.css'
+import filterFactory, { textFilter } from 'react-bootstrap-table2-filter'
 import * as columnFormatters from "../../modules/ECommerce/pages/customers/customers-table/column-formatters";
 import * as uiHelpers from "../../../app/modules/ECommerce/pages/customers/CustomersUIHelpers";
 import { Pagination } from '../../../../src/_metronic/_partials/controls'
@@ -42,13 +44,46 @@ export default function UsersList() {
   const [editItem, setEditItem] = useState({})
   const customersUIContext = useCustomersUIContext();
   const [SelectedId, setSelectedId] = useState('')
-
+  const [usernameSearch, setusernameSearch] = useState('')
+  const [emailsearch, setemailsearch] = useState('')
   const [role_name, setrole_name] = useState('')
   const [selectedObj, setSelectedObj] = useState({})
 
   useEffect(() => {
     getAllBrands()
   }, [])
+
+
+  const [roles, setRoles] = useState([])
+
+  useEffect(() => {
+    getRoles()
+  }, [])
+
+
+
+  const getRoles = () => {
+    fetch(`${baseUrl}/admin/roles`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      }
+    }).then(res => res.json())
+      .then((data) => {
+        // let arr = []
+
+        // data.payload.forEach(element => {
+        //     arr.push({
+        //         id: element.id,
+        //         label: element.name,
+        //         value: element.name
+        //     })
+        // });
+        setRoles(data.payload)
+      }).catch(err => {
+        console.log(err)
+      })
+  }
 
   const getAllBrands = () => {
     setloading(true)
@@ -80,14 +115,14 @@ export default function UsersList() {
       sort: true,
       // sortCaret: sortCaret,
 
-    },
-    // {
-    //   dataField: "userName",
-    //   text: "Username",
-    //   sort: true,
-    //   // sortCaret: sortCaret,
 
-    // },
+    },
+    {
+      dataField: "username",
+      text: "Username",
+      sort: true,
+      // sortCaret: sortCaret,
+    },
     {
       dataField: "first_name",
       text: "Firstname",
@@ -138,13 +173,13 @@ export default function UsersList() {
       // sortCaret: sortCaret,
 
     },
-    // {
-    //   dataField: "role_name",
-    //   text: "Role",
-    //   sort: true,
-    //   // sortCaret: sortCaret,
+    {
+      dataField: "role[0].name",
+      text: "Role",
+      sort: true,
+      // sortCaret: sortCaret,
 
-    // },
+    },
     {
       dataField: "action",
       text: "Actions",
@@ -152,7 +187,7 @@ export default function UsersList() {
       formatExtraData: {
         openEditCustomerDialog: (item) => openEdit(item),
         openDeleteCustomerDialog: (id) => {
-     
+
           setdeleteModal(true)
           setSelectedId(id)
         },
@@ -179,7 +214,7 @@ export default function UsersList() {
     sizePerPageList: uiHelpers.sizePerPageList,
     sizePerPage: queryParams.pageSize,
     page: queryParams.pageNumber,
-};
+  };
 
 
 
@@ -187,7 +222,9 @@ export default function UsersList() {
     setactionsLoading(true)
     console.log(values.employment_start_date.getDate())
     let d = values.employment_start_date
-    let ddd = `${new Date(d).getFullYear()}-${new Date(d).getMonth() + 1}-${new Date(d).getDate() - 1}`
+    var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2)
+    var curr_date = ("0" + (d.getDate())).slice(-2)
+    let ddd = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`
 
 
     const fdata = {
@@ -199,10 +236,11 @@ export default function UsersList() {
       address: values.address,
       emergency_contact: values.emergency_contact,
       employment_start_date: ddd,
-      role_name: role_name
+      role_name: values.role_name
     }
 
 
+    console.log(fdata)
 
     // console.log(values)
     let url = editModal ? `admin/users/${selectedObj.id}?_method=PUT` : 'admin/users'
@@ -281,6 +319,24 @@ export default function UsersList() {
     role_name: ''
   }
 
+
+
+
+
+  const dataSearch = brands.filter((user) => {
+    // let text = searchText.toLowerCase();
+    // return searchText ? user?.topic?.toLowerCase().includes(text) || user?.section?.toLowerCase().includes(text) || user?.appellant_vs_respondent?.toLowerCase().includes(text) || user?.citations_ref?.toLowerCase().includes(text) : true;
+    let text1 = usernameSearch.toLowerCase()
+    const topicSearchData = text1 ? user?.username?.toLowerCase().includes(text1) : true;
+    let text2 = emailsearch.toLowerCase()
+    const appellantSearchData = text2 ? user?.email?.toLowerCase().includes(text2) : true;
+    let text3 = role_name.toLowerCase()
+    const sectionSearchData = text3 ? user?.role[0]?.name?.toLowerCase().includes(text3) : true;
+    // let text4 = citationtext.toLowerCase()
+    // const citationSearchData = text4 ? user?.citations_ref?.toLowerCase().includes(text4) : true;
+    return topicSearchData && appellantSearchData && sectionSearchData
+  });
+
   return (
     <>
       {loading ? <LinearProgress /> : null}
@@ -303,6 +359,62 @@ export default function UsersList() {
             </CardHeaderToolbar>
           </CardHeader>
           <CardBody>
+            <div className="form-group row">
+              <div className="col-lg-2">
+                <input
+                  type="text"
+                  className="form-control"
+                  name="searchText"
+                  placeholder="Search by username"
+                  value={usernameSearch}
+                  onChange={(e) => {
+                    setusernameSearch(e.target.value);
+                  }}
+                />
+                <small className="form-text text-muted">
+                  <b>Search</b> in username
+                </small>
+              </div>
+              <div className="col-lg-2">
+                <input
+                  type="text"
+                  className="form-control"
+                  name="searchText"
+                  placeholder="Search by email"
+                  value={emailsearch}
+                  onChange={(e) => {
+                    setemailsearch(e.target.value);
+                  }}
+                />
+                <small className="form-text text-muted">
+                  <b>Search</b> in email
+                </small>
+              </div>
+              <div className="col-lg-2">
+                <select
+                  className="form-control"
+                  placeholder="Filter by Role"
+                  name="type"
+                  onChange={(e) => {
+                    setrole_name(e.target.value);
+                  }}
+                  value={role_name}
+                >
+                  <option value="">All</option>
+                  {
+                    roles.map(role => (
+                      <option key={role.isEdit} value={role.name}>{role.name}</option>
+                    ))
+                  }
+                </select>
+                <small className="form-text text-muted">
+                  <b>Filter</b> by Type
+                </small>
+              </div>
+
+            </div>
+
+
             {/* <CustomersFilter />
             {customersUIProps.ids.length > 0 && <CustomersGrouping />}
             <CustomersTable /> */}
@@ -322,10 +434,11 @@ export default function UsersList() {
                         classes="table table-head-custom table-vertical-center overflow-hidden"
                         bootstrap4
                         keyField="id"
-                        data={brands}
+                        data={dataSearch}
                         columns={columns}
                         defaultSorted={uiHelpers.defaultSorted}
                         {...paginationTableProps}
+                        filter={filterFactory()}
                       ></BootstrapTable>
                     </Pagination>
                     {/* )} */}
@@ -349,7 +462,7 @@ export default function UsersList() {
           isEdit={editModal ? true : false}
           saveCustomer={values => saveRole(values)}
           onHide={() => setaddModal(false)}
-          onChangeRole={(val) => setrole_name(val)}
+          // onChangeRole={(val) => setrole_name(val)}
           actionsLoading={actionsLoading}
         />
       </Modal>

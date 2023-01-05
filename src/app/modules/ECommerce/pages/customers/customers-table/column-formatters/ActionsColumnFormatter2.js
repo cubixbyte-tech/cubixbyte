@@ -24,7 +24,7 @@ export function ActionsColumnFormatter2(
           />
         </span>
       </a> */}
-      {/* <a
+      <a
         title="Edit customer"
         className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
         onClick={() => openEditCustomerDialog(row)}
@@ -34,7 +34,7 @@ export function ActionsColumnFormatter2(
             src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
           />
         </span>
-      </a> */}
+      </a>
       <> </>
 
       <a

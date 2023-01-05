@@ -76,6 +76,7 @@ function Login(props) {
       const user = {
         email: values.email,
         password: values.password,
+        device_id:'etstsnbsm'
       };
       fetch(`${baseUrl}/login`, {
         method: "POST",
