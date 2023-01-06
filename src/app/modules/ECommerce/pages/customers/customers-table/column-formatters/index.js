@@ -3,3 +3,5 @@ export {StatusColumnFormatter} from "./StatusColumnFormatter";
 export {TypeColumnFormatter} from "./TypeColumnFormatter";
 export {ActionsColumnFormatter} from "./ActionsColumnFormatter";
 export {ActionsColumnFormatter2} from "./ActionsColumnFormatter2";
+export {ApprovedFormatter} from "./ApprovedFormatter";
+export {RejectFormatter} from "./RejectFormatter";
