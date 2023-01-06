@@ -16,9 +16,9 @@ export function CustomerEditDialogHeader({ id }) {
   const [title, setTitle] = useState("");
   // Title couting
   useEffect(() => {
-    let _title = id ? "" : "New Customer";
+    let _title = id ? "" : "New User";
     if (customerForEdit && id) {
-      _title = `Edit customer '${customerForEdit.firstName} ${customerForEdit.lastName}'`;
+      _title = `Edit User '${customerForEdit.firstName} ${customerForEdit.lastName}'`;
     }
 
     setTitle(_title);

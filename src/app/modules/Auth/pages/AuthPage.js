@@ -96,7 +96,7 @@ export function AuthPage() {
                   component={Registration}
                 />
                 <ContentRoute
-                  path="/auth/forgot-password"
+                  path="/auth/forgot-password/:token/:email"
                   component={ForgotPassword}
                 />
                 <Redirect from="/auth" exact={true} to="/auth/login" />

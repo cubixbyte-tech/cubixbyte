@@ -1,49 +1,73 @@
-/**
- * High level router.
- *
- * Note: It's recommended to compose related routes in internal router
- * components (e.g: `src/app/modules/Auth/pages/AuthPage`, `src/app/BasePage`).
- */
+// /**
+//  * High level router.
+//  *
+//  * Note: It's recommended to compose related routes in internal router
+//  * components (e.g: `src/app/modules/Auth/pages/AuthPage`, `src/app/BasePage`).
+//  */
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Redirect, Switch, Route } from "react-router-dom";
-import { shallowEqual, useSelector } from "react-redux";
+// import { shallowEqual, useSelector } from "react-redux";
 import { Layout } from "../_metronic/layout";
 import BasePage from "./BasePage";
 import { Logout, AuthPage } from "./modules/Auth";
 import ErrorsPage from "./modules/ErrorsExamples/ErrorsPage";
+import { useDispatch, useSelector, connect, shallowEqual } from "react-redux";
+import { FormattedMessage, injectIntl } from "react-intl";
+import * as auth from "../app/modules/Auth/_redux/authRedux";
 
-export function Routes() {
-  const { isAuthorized } = useSelector(
-    ({ auth }) => ({
-      isAuthorized: auth.user != null,
-    }),
-    shallowEqual
-  );
+
+function Routes() {
+
+
+  const dispatch = useDispatch();
+  const [authorized, setauthorized] = useState()
+
+
+  const { isAuthenticated } = useSelector(state => state.user);
+  console.log(isAuthenticated, "isAuthorized=>")
+
+
+  useEffect(() => {
+    console.log(isAuthenticated, "isAuthorized=>")
+    setauthorized(isAuthenticated)
+    if (
+      performance.navigation.type == performance.navigation.TYPE_RELOAD &&
+      localStorage.getItem("userToken")
+    ) {
+      dispatch({
+        type: "ADD_USER",
+        payload: {
+          isAuthenticated: true,
+          authtoken: localStorage.getItem("userToken"),
+          user: JSON.parse(localStorage.getItem("userDetails")),
+        },
+      });
+    }
+  }, []);
 
   return (
     <Switch>
-      {!isAuthorized ? (
-        /*Render auth page when user at `/auth` and not authorized.*/
+      {!localStorage.getItem("userToken") || authorized ? (
+        //Render auth page when user at `/auth` and not authorized.
         <Route>
           <AuthPage />
         </Route>
-      ) : (
-        /*Otherwise redirect to root page (`/`)*/
-        <Redirect from="/auth" to="/" />
-      )}
+      ) : localStorage.getItem("userToken") || authorized ? (
+        <Redirect from="/auth" to="/dashboard" />
+      ) : null}
 
       <Route path="/error" component={ErrorsPage} />
-      <Route path="/logout" component={Logout} />
 
-      {!isAuthorized ? (
-        /*Redirect to `/auth` when user is not authorized*/
-        <Redirect to="/auth/login" />
-      ) : (
+      {localStorage.getItem("userToken") || authorized ? (
         <Layout>
           <BasePage />
         </Layout>
+      ) : (
+        <Redirect to="/auth/login" />
       )}
     </Switch>
   );
 }
+export default injectIntl(connect(null, auth.actions)(Routes));
+

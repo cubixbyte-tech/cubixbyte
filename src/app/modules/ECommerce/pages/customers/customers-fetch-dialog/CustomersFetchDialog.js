@@ -63,7 +63,7 @@ export function CustomersFetchDialog({ show, onHide }) {
             <tr>
               <th>ID</th>
               <th>STATUS</th>
-              <th>CUSTOMER</th>
+              <th>USER</th>
             </tr>
           </thead>
           <tbody>

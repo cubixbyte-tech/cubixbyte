@@ -11,7 +11,7 @@ export function AsideMenuList({ layoutProps }) {
   const getMenuItemActive = (url, hasSubmenu = false) => {
     return checkIsActive(location, url)
       ? ` ${!hasSubmenu &&
-          "menu-item-active"} menu-item-open menu-item-not-hightlighted`
+      "menu-item-active"} menu-item-open menu-item-not-hightlighted`
       : "";
   };
 
@@ -19,7 +19,7 @@ export function AsideMenuList({ layoutProps }) {
     <>
       {/* begin::Menu Nav */}
       <ul className={`menu-nav ${layoutProps.ulClasses}`}>
-        
+
         <li
           className={`menu-item ${getMenuItemActive("/dashboard", false)}`}
           aria-haspopup="true"
@@ -31,11 +31,86 @@ export function AsideMenuList({ layoutProps }) {
             <span className="menu-text">Dashboard</span>
           </NavLink>
         </li>
-        
+        {/* <li className="menu-section ">
+          <h4 className="menu-text">Custom</h4>
+          <i className="menu-icon flaticon-more-v2"></i>
+        </li> */}
+        {/* end:: section */}
 
-        
+        {/* Error Pages */}
+
         <li
-          className={`menu-item ${getMenuItemActive("/builder", false)}`}
+          className={`menu-item menu-item-submenu ${getMenuItemActive(
+            "/error",
+            true
+          )}`}
+          aria-haspopup="true"
+          data-menu-toggle="hover"
+        >
+          <NavLink className="menu-link menu-toggle" to="/user-managment">
+            <span className="svg-icon menu-icon">
+              <SVG
+                src={toAbsoluteUrl("/media/svg/icons/Communication/Add-user.svg")}
+              />
+            </span>
+            <span className="menu-text">User Managment</span>
+            <i className="menu-arrow" />
+          </NavLink>
+          <div className="menu-submenu ">
+            <i className="menu-arrow" />
+            <ul className="menu-subnav">
+              <li className="menu-item  menu-item-parent" aria-haspopup="true">
+                <span className="menu-link">
+                  <span className="menu-text">User Managment</span>
+                </span>
+              </li>
+
+
+              <li
+                className={`menu-item ${getMenuItemActive("/users")}`}
+                aria-haspopup="true"
+              >
+                <NavLink className="menu-link" to="/users">
+                  <i className="menu-bullet menu-bullet-dot">
+                    <span />
+                  </i>
+                  <span className="menu-text">Users</span>
+                </NavLink>
+              </li>
+              <li
+                className={`menu-item ${getMenuItemActive("/roles")}`}
+                aria-haspopup="true"
+              >
+                <NavLink className="menu-link" to="/roles">
+                  <i className="menu-bullet menu-bullet-dot">
+                    <span />
+                  </i>
+                  <span className="menu-text">Roles</span>
+                </NavLink>
+              </li>
+              <li
+                className={`menu-item ${getMenuItemActive("/permissions")}`}
+                aria-haspopup="true"
+              >
+                <NavLink className="menu-link" to="/permissions">
+                  <i className="menu-bullet menu-bullet-dot">
+                    <span />
+                  </i>
+                  <span className="menu-text">Permissions</span>
+                </NavLink>
+              </li>
+
+
+            </ul>
+          </div>
+        </li>
+
+
+        {/* end::Menu Nav */}
+{/* 
+
+        <li
+          className={`menu-item ${getMenuItemActive("/user-managment", false)}`}
           aria-haspopup="true"
         >
           <NavLink className="menu-link" to="/user-managment">
@@ -44,8 +119,9 @@ export function AsideMenuList({ layoutProps }) {
             </span>
             <span className="menu-text">User Managment</span>
           </NavLink>
-        </li>
-        
+        </li> */}
+
+
 
         {/* Components */}
         {/* begin::section */}
@@ -56,7 +132,7 @@ export function AsideMenuList({ layoutProps }) {
         {/* end:: section */}
 
         {/* Material-UI */}
-        
+
         {/* <li
           className={`menu-item menu-item-submenu ${getMenuItemActive(
             "/google-material",
@@ -1031,7 +1107,7 @@ export function AsideMenuList({ layoutProps }) {
         </li> */}
 
         {/* Bootstrap */}
-        
+
         {/* <li
           className={`menu-item menu-item-submenu ${getMenuItemActive(
             "/react-bootstrap",
@@ -1499,7 +1575,7 @@ export function AsideMenuList({ layoutProps }) {
             </ul>
           </div>
         </li> */}
-        
+
 
         {/* Applications */}
         {/* begin::section */}
@@ -1510,7 +1586,7 @@ export function AsideMenuList({ layoutProps }) {
         {/* end:: section */}
 
         {/* eCommerce */}
-{/*         
+        {/*         
         <li
           className={`menu-item menu-item-submenu ${getMenuItemActive(
             "/e-commerce",
@@ -1566,9 +1642,9 @@ export function AsideMenuList({ layoutProps }) {
             </ul>
           </div>
         </li> */}
-        
 
-        
+
+
         {/* <li
           className={`menu-item ${getMenuItemActive("/user-profile", false)}`}
           aria-haspopup="true"
@@ -1584,7 +1660,7 @@ export function AsideMenuList({ layoutProps }) {
             <span className="menu-text">User Profile</span>
           </NavLink>
         </li> */}
-        
+
 
         {/* Custom */}
         {/* begin::section */}
@@ -1595,7 +1671,7 @@ export function AsideMenuList({ layoutProps }) {
         {/* end:: section */}
 
         {/* Error Pages */}
-        
+
         {/* <li
           className={`menu-item menu-item-submenu ${getMenuItemActive(
             "/error",
@@ -1708,7 +1784,7 @@ export function AsideMenuList({ layoutProps }) {
             </ul>
           </div>
         </li> */}
-        
+
       </ul>
 
       {/* end::Menu Nav */}

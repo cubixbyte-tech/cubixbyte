@@ -2,10 +2,11 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { connect } from "react-redux";
+import { connect, useDispatch } from "react-redux";
 import { FormattedMessage, injectIntl } from "react-intl";
 import * as auth from "../_redux/authRedux";
 import { login } from "../_redux/authCrud";
+import { baseUrl } from "../../../../services/config";
 
 /*
   INTL (i18n) docs:
@@ -18,13 +19,16 @@ import { login } from "../_redux/authCrud";
 */
 
 const initialValues = {
-  email: "admin@demo.com",
-  password: "demo",
+  email: "",
+  password: "",
 };
 
 function Login(props) {
+
+  const dispatch = useDispatch();
   const { intl } = props;
   const [loading, setLoading] = useState(false);
+  const [error, seterror] = useState("");
   const LoginSchema = Yup.object().shape({
     email: Yup.string()
       .email("Wrong email format")
@@ -64,32 +68,68 @@ function Login(props) {
 
     return "";
   };
-
   const formik = useFormik({
     initialValues,
     validationSchema: LoginSchema,
     onSubmit: (values, { setStatus, setSubmitting }) => {
       enableLoading();
-      setTimeout(() => {
-        login(values.email, values.password)
-          .then(({ data: { authToken } }) => {
-            disableLoading();
-            props.login(authToken);
-          })
-          .catch(() => {
-            setStatus(
-              intl.formatMessage({
-                id: "AUTH.VALIDATION.INVALID_LOGIN",
-              })
-            );
-          })
-          .finally(() => {
-            disableLoading();
-            setSubmitting(false);
+      const user = {
+        email: values.email,
+        password: values.password,
+        device_id:'etstsnbsm'
+      };
+      fetch(`${baseUrl}/login`, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          // 'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: JSON.stringify(user),
+      })
+        .then((resp) => {
+          resp.json().then((user) => {
+            // console.log(user)
+            if (user.metadata) {
+              if (user.metadata.success == true) {
+                localStorage.setItem(
+                  "userDetails",
+                  JSON.stringify(user.payload.user)
+                );
+                localStorage.setItem("userToken", user.payload.token);
+                disableLoading();
+                console.log(user);
+                dispatch({
+                  type: "ADD_USER",
+                  payload: {
+                    isAuthenticated: true,
+                    authtoken: user.payload.token,
+                    user: user.payload.user,
+                  },
+                });
+
+              } else {
+                setStatus(
+                  intl.formatMessage({
+                    id: "AUTH.VALIDATION.INVALID_LOGIN",
+                  })
+                );
+                disableLoading();
+                setSubmitting(false);
+              }
+
+            }
           });
-      }, 1000);
+        })
+
+        .catch((err) => {
+          console.log(err);
+          seterror("Something went wrong !");
+          disableLoading();
+        });
     },
   });
+
 
   return (
     <div className="login-form login-signin" id="kt_login_signin_form">
@@ -156,13 +196,13 @@ function Login(props) {
           ) : null}
         </div>
         <div className="form-group d-flex flex-wrap justify-content-between align-items-center">
-          <Link
+          {/* <Link
             to="/auth/forgot-password"
             className="text-dark-50 text-hover-primary my-3 mr-2"
             id="kt_login_forgot"
           >
             <FormattedMessage id="AUTH.GENERAL.FORGOT_BUTTON" />
-          </Link>
+          </Link> */}
           <button
             id="kt_login_signin_submit"
             type="submit"

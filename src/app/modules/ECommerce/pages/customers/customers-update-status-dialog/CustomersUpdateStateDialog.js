@@ -78,7 +78,7 @@ export function CustomersUpdateStateDialog({ show, onHide }) {
     >
       <Modal.Header closeButton>
         <Modal.Title id="example-modal-sizes-title-lg">
-          Status has been updated for selected customers
+          Status has been updated for selected Users
         </Modal.Title>
       </Modal.Header>
       <Modal.Body className="overlay overlay-block cursor-default">
@@ -94,7 +94,7 @@ export function CustomersUpdateStateDialog({ show, onHide }) {
             <tr>
               <th>ID</th>
               <th>STATUS</th>
-              <th>CUSTOMER</th>
+              <th>User</th>
             </tr>
           </thead>
           <tbody>
@@ -103,9 +103,8 @@ export function CustomersUpdateStateDialog({ show, onHide }) {
                 <td>{customer.id}</td>
                 <td>
                   <span
-                    className={`label label-lg label-light-${
-                      CustomerStatusCssClasses[customer.status]
-                    } label-inline`}
+                    className={`label label-lg label-light-${CustomerStatusCssClasses[customer.status]
+                      } label-inline`}
                   >
                     {" "}
                     {CustomerStatusTitles[customer.status]}
@@ -128,9 +127,11 @@ export function CustomersUpdateStateDialog({ show, onHide }) {
             value={status}
             onChange={(e) => setStatus(+e.target.value)}
           >
-            <option value="0">Suspended</option>
-            <option value="1">Active</option>
-            <option value="2">Pending</option>
+            <option value="0">Super Admin</option>
+            <option value="1">LFS Manager</option>
+            <option value="2">SHL Manager</option>
+            <option value="3">Studio Staff</option>
+            <option value="4">Warehouse Staff</option>
           </select>
         </div>
         <div className="form-group">
