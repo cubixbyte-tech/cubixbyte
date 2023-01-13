@@ -110,6 +110,17 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">Holiday Planner</span>
                 </NavLink>
               </li>
+              <li
+                className={`menu-item ${getMenuItemActive("/holiday-types")}`}
+                aria-haspopup="true"
+              >
+                <NavLink className="menu-link" to="/holiday-types">
+                  <i className="menu-bullet menu-bullet-dot">
+                    <span />
+                  </i>
+                  <span className="menu-text">Holiday Types</span>
+                </NavLink>
+              </li>
 
 
 
