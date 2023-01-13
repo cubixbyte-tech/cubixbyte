@@ -5,3 +5,4 @@ export {ActionsColumnFormatter} from "./ActionsColumnFormatter";
 export {ActionsColumnFormatter2} from "./ActionsColumnFormatter2";
 export {ApprovedFormatter} from "./ApprovedFormatter";
 export {RejectFormatter} from "./RejectFormatter";
+export {TriActions} from "./TriActions";

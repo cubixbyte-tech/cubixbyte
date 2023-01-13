@@ -300,6 +300,10 @@ export default function AddUser({
                                         </select> */}
 
                                         <Select
+                                          defaultValue={editItem?{
+                                            label: editItem.role[0].name,
+                                            value: editItem.role[0].id,
+                                          }:null}
                                             name="role_name"
                                             options={roles}
                                             className="react-select-container"
