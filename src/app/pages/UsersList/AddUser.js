@@ -80,10 +80,35 @@ export default function AddUser({
     customer,
     actionsLoading,
     onHide,
-    onChangeRole
+    onChangeRole,
+    editItem
 }) {
+    console.log(editItem)
+ 
+    const addinitialValues = {
+        username:'',
+        first_name:'',
+        last_name:'',
+        email:'',
+        contact:'',
+        address:'',
+        employment_start_date:'',
+        emergency_contact:'',
+        role_name:'',
 
+    }
+    const editinitialValues = {
+        username:editItem.username,
+        first_name:editItem.first_name,
+        last_name:editItem.last_name,
+        email:editItem.email,
+        contact:editItem.contact,
+        address:editItem.address,
+        employment_start_date:editItem.employment_start_date,
+        emergency_contact:editItem.emergency_contact,
+        role_name:'',
 
+    }
 
     const authtoken = localStorage.getItem("userToken");
 
@@ -123,7 +148,7 @@ export default function AddUser({
         <>
             <Formik
                 enableReinitialize={true}
-                initialValues={customer}
+                initialValues={editItem !='' ?editinitialValues:addinitialValues}
                 validationSchema={CustomerEditSchema}
                 onSubmit={(values) => {
                     // console.log(values)
@@ -147,6 +172,7 @@ export default function AddUser({
                                     <div className="col-lg-6 col-md-6 col-sm-6">
                                         <label>Enter First Name</label>
                                         <Field
+                                           value={values.first_name}
                                             name="first_name"
                                             component={Input}
                                             placeholder="Enter First Name"
@@ -158,6 +184,8 @@ export default function AddUser({
                                     <div className="col-lg-6 col-md-6 col-sm-6">
                                         <label>Enter Last Name</label>
                                         <Field
+                                           value={values.last_name}
+
                                             name="last_name"
                                             component={Input}
                                             placeholder="Enter Last Name"
@@ -173,6 +201,8 @@ export default function AddUser({
                                     <div className="col-lg-6 col-md-6 col-sm-6">
                                         <label>Enter User Name</label>
                                         <Field
+                                           value={values.username}
+
                                             name="username"
                                             component={Input}
                                             placeholder="Enter User Name"
@@ -185,6 +215,7 @@ export default function AddUser({
                                     <div className="col-lg-6 col-md-6 col-sm-6">
                                         <label>Enter Email Address</label>
                                         <Field
+                                           value={values.email}
                                             name="email"
                                             component={Input}
                                             placeholder="Enter Email Address"
@@ -200,6 +231,7 @@ export default function AddUser({
                                     <div className="col-lg-6 col-md-6 col-sm-6">
                                         <label>Contact number</label>
                                         <Field
+                                           value={values.contact}
                                             name="contact"
                                             component={Input}
                                             type="number"
@@ -212,6 +244,7 @@ export default function AddUser({
                                     <div className="col-lg-6 col-md-6 col-sm-6">
                                         <label>Emergency contact number</label>
                                         <Field
+                                           value={values.emergency_contact}
                                             name="emergency_contact"
                                             component={Input}
                                             type="number"
@@ -226,7 +259,7 @@ export default function AddUser({
                                     <div className="col-lg-12 col-md-12 col-sm-12">
                                         <label>Enter Home Address</label>
                                         <Field
-
+                                           value={values.address}
                                             name="address"
                                             component={TextArea}
                                             placeholder="Enter Home Address"
