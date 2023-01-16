@@ -20,6 +20,7 @@ import {
 import { useCustomersUIContext } from "../../modules/ECommerce/pages/customers/CustomersUIContext";
 import { baseUrl } from "../../../services/config";
 import { toast } from "react-hot-toast";
+import { useHistory } from "react-router-dom";
 
 
 
@@ -82,6 +83,7 @@ export default function Holiday() {
         console.log(err)
       })
   }
+  const history=useHistory()
 
   const getAllBrands = () => {
     setloading(true)
@@ -178,37 +180,51 @@ export default function Holiday() {
       // sortCaret: sortCaret,
 
     },
-    {
-      dataField: "approved",
-      text: "Approve",
-      formatter: columnFormatters.ApprovedFormatter,
-      formatExtraData: {
-        openDeleteCustomerDialog: (id) => {
+    // {
+    //   dataField: "approved",
+    //   text: "Approve",
+    //   formatter: columnFormatters.ApprovedFormatter,
+    //   formatExtraData: {
+           
+    //     openDeleteCustomerDialog: (id) => {
 
-          setdeleteModal(true)
-          setSelectedId(id)
-        },
-      },
-      classes: "text-center pr-0",
-      headerClasses: "text-center pr-3",
-      style: {
-        minWidth: "100px",
-      },
-    },
-    {
-        dataField: "reject",
-        text: "Reject",
-        formatter: columnFormatters.RejectFormatter,
-        formatExtraData: {
-          openDeleteCustomerDialog: (id) => {
+    //       setdeleteModal(true)
+    //       setSelectedId(id)
+    //     },
+    //   },
+    //   classes: "text-center pr-0",
+    //   headerClasses: "text-center pr-3",
+    //   style: {
+    //     minWidth: "100px",
+    //   },
+    // },
+    // {
+    //     dataField: "reject",
+    //     text: "Reject",
+    //     formatter: columnFormatters.RejectFormatter,
+    //     formatExtraData: {
+    //       openDeleteCustomerDialog: (id) => {
   
-            setdeleteModal(true)
-            setSelectedId(id)
-          },
-        },
-        classes: "text-center pr-4",
+    //         setdeleteModal(true)
+    //         setSelectedId(id)
+    //       },
+    //     },
+    //     classes: "text-center pr-4",
         
+    //   },
+    {
+      dataField: "action",
+      text: "Actions",
+      formatter: columnFormatters.TriActions,
+      formatExtraData: {
+        openViewCustomerDialog: (item) => HandleView(item),
       },
+      classes: "text-right pr-0",
+      headerClasses: "text-right pr-3",
+      style: {
+          minWidth: "100px",
+      },
+  },
   ];
 
 
@@ -217,7 +233,9 @@ export default function Holiday() {
     seteditModal(true)
     setaddModal(true)
   }
-
+  const HandleView=(item)=>{
+   history.push('/view-holiday')
+}
 
   const options = {
     custom: true,

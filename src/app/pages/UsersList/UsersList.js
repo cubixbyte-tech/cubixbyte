@@ -243,7 +243,7 @@ export default function UsersList() {
     console.log(fdata)
 
     // console.log(values)
-    let url = editModal ? `admin/users/${selectedObj.id}?_method=PUT` : 'admin/users'
+    let url = editModal ? `admin/users/${editItem.id}?_method=PUT` : 'admin/users'
 
     fetch(`${baseUrl}/${url}`, {
       method: 'POST',

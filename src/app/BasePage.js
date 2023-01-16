@@ -9,7 +9,8 @@ import UsersList from "./pages/UsersList/UsersList";
 import Roles from "./pages/Roles/Roles";
 import Permissions from "./pages/Permissions/Permissions";
 import Holiday from "./pages/Holiday/Holiday.js";
-import HolidayTypes from "./pages/HolidayTypes/HolidayTypes";
+import { HolidayTypes } from "./pages/HolidayTypes/HolidayTypes";
+import ViewHolidays from "./pages/Holiday/ViewHolidays";
 
 const GoogleMaterialPage = lazy(() =>
   import("./modules/GoogleMaterialExamples/GoogleMaterialPage")
@@ -43,6 +44,7 @@ export default function BasePage() {
         <ContentRoute path="/roles" component={Roles} />
         <ContentRoute path="/permissions" component={Permissions} />
         <ContentRoute path="/holiday" component={Holiday} />
+        <ContentRoute path="/view-holiday" component={ViewHolidays} />
         <Route path="/user-managment" component={UserManagment} />
         <Route path="/holiday-types" component={HolidayTypes} />
         <Route path="/google-material" component={GoogleMaterialPage} />
