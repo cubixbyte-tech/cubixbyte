@@ -56,7 +56,7 @@ const Roles = () => {
 
     const getAllBrands = () => {
         setloading(true)
-        fetch(`${baseUrl}/admin/roles`, {
+        fetch(`${baseUrl}/mgmt/roles`, {
             method: "GET",
             headers: {
                 Accept: "application/json",
@@ -157,7 +157,7 @@ const Roles = () => {
 
     const saveRole = values => {
 
-        let url = editModal ? `admin/roles/${selectedObj.id}?_method=PUT` : 'admin/roles'
+        let url = editModal ? `mgmt/roles/${selectedObj.id}?_method=PUT` : 'mgmt/roles'
 
         fetch(`${baseUrl}/${url}`, {
             method: 'POST',
@@ -193,7 +193,7 @@ const Roles = () => {
 
 
     const getPermissionsbyRole = id => {
-        fetch(`${baseUrl}/admin/roles/${id}/permissions`, {
+        fetch(`${baseUrl}/mgmt/roles/${id}/permissions`, {
             method: 'GET',
             headers: {
                 Authorization: `Bearer ${authtoken}`,
@@ -224,7 +224,7 @@ const Roles = () => {
 
     const getPermissions = () => {
         setloading(true)
-        fetch(`${baseUrl}/admin/permissions`, {
+        fetch(`${baseUrl}/mgmt/permissions`, {
             method: "GET",
             headers: {
                 Accept: "application/json",
@@ -269,7 +269,7 @@ const Roles = () => {
         for (let i = 0; i < permissionsList.length; i++) {
             formData.append(`permissions[${i}]`, permissionsList[i]);
         }
-        fetch(`${baseUrl}/admin/roles/${SelectedId}/attach-permissions`, {
+        fetch(`${baseUrl}/mgmt/roles/${SelectedId}/attach-permissions`, {
             method: 'POST',
             headers: {
                 Authorization: `Bearer ${authtoken}`,
@@ -395,7 +395,7 @@ const Roles = () => {
                 // id={SelectedId}
                 method="DELETE"
                 reload={getAllBrands}
-                url={`${baseUrl}/admin/roles/${SelectedId}`}
+                url={`${baseUrl}/mgmt/roles/${SelectedId}`}
             />
 
         </div >

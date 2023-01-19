@@ -45,7 +45,7 @@ export function HolidayTypes() {
     const param=useParams()
       const getHoliDaysTypes = () => {
         setloading(true);
-        fetch(`${baseUrl}/admin/holiday-types`, {
+        fetch(`${baseUrl}/mgmt/holiday-types`, {
           method: "GET",
           headers: {
             Accept: "application/json",
