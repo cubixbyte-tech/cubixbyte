@@ -62,7 +62,7 @@ export default function Holiday() {
 
 
   const getRoles = () => {
-    fetch(`${baseUrl}/admin/roles`, {
+    fetch(`${baseUrl}/mgmt/roles`, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -87,7 +87,7 @@ export default function Holiday() {
 
   const getAllBrands = () => {
     setloading(true)
-    fetch(`${baseUrl}/admin/users`, {
+    fetch(`${baseUrl}/mgmt/users`, {
       method: "GET",
       headers: {
         Accept: "application/json",

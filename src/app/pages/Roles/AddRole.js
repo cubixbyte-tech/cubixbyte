@@ -48,7 +48,7 @@ export default function AddRole({
 
     const getPermissions = () => {
         setloading(true)
-        fetch(`${baseUrl}/admin/permissions`, {
+        fetch(`${baseUrl}/mgmt/permissions`, {
             method: "GET",
             headers: {
                 Accept: "application/json",
