@@ -46,7 +46,7 @@ export default function BasePage() {
         <ContentRoute path="/holiday" component={Holiday} />
         <ContentRoute path="/view-holiday" component={ViewHolidays} />
         <Route path="/user-managment" component={UserManagment} />
-        <Route path="/holiday-types" component={HolidayTypes} />
+        <Route path="/holidaytypes" component={HolidayTypes} />
         <Route path="/google-material" component={GoogleMaterialPage} />
         <Route path="/react-bootstrap" component={ReactBootstrapPage} />
         <Route path="/e-commerce" component={ECommercePage} />
