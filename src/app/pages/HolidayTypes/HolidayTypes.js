@@ -77,7 +77,7 @@ export function HolidayTypes() {
     {
       dataField: "action",
       text: "Actions",
-      formatter: columnFormatters.ActionsColumnFormatter,
+      formatter: columnFormatters.ActionsColumnFormatter2,
       formatExtraData: {
         openEditCustomerDialog: (item) => openEdit(item),
         openDeleteCustomerDialog: (id) => {
@@ -124,8 +124,6 @@ export function HolidayTypes() {
       pageNumber: page,
     });
   };
-
-
 
 
   return (

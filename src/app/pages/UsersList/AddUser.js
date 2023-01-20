@@ -151,7 +151,8 @@ export default function AddUser({
           values,
           errors,
           touched,
-          setFieldError
+          setFieldError,
+          setFieldTouched
         }) => (
           <>
             <Modal.Body className="overlay overlay-block cursor-default">
@@ -221,7 +222,7 @@ export default function AddUser({
                       component={Input}
                       type="number"
                       placeholder="Contact number"
-                      // maxLength={120}
+                    // maxLength={120}
                     />
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6">
@@ -232,7 +233,7 @@ export default function AddUser({
                       component={Input}
                       type="number"
                       placeholder="Emergency Contact number"
-                      // maxLength={120}
+                    // maxLength={120}
                     />
                   </div>
                 </div>
@@ -244,7 +245,7 @@ export default function AddUser({
                       name="address"
                       component={TextArea}
                       placeholder="Enter Home Address"
-                      // maxLength={120}
+                    // maxLength={120}
                     />
                   </div>
                 </div>
@@ -278,9 +279,9 @@ export default function AddUser({
                       defaultValue={
                         editItem
                           ? {
-                              label: editItem.role[0].name,
-                              value: editItem.role[0].id,
-                            }
+                            label: editItem.role[0].name,
+                            value: editItem.role[0].id,
+                          }
                           : null
                       }
                       name="role_name"
@@ -288,20 +289,23 @@ export default function AddUser({
                       className="react-select-container"
                       classNamePrefix="react-select"
                       styles={
-                        errors.role_name ? colourStylesInvalid : colourStyles
+                        errors.role_name && touched.role_name ? colourStylesInvalid : colourStyles
                       }
                       onChange={(option) =>
                         setFieldValue("role_name", option.value)
                       } // <=== How to get setFieldValue?
                       onBlur={handleBlur}
-                      
                       values={values.role_name}
                     />
-                    {errors.role_name && (
+                    {errors.role_name &&
+                      touched.role_name && (
+                        <div style={{ color: 'red', marginTop: '.5rem' }}>{errors.role_name}</div>
+                      )}
+                    {/* {errors.role_name && (
                       <div className="text-danger feedback">
                         {errors.role_name}
                       </div>
-                    ) }
+                    ) } */}
                   </div>
                 </div>
               </Form>

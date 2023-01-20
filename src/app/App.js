@@ -12,6 +12,16 @@ import { I18nProvider } from "../_metronic/i18n";
 import { LayoutSplashScreen, MaterialThemeProvider } from "../_metronic/layout";
 
 export default function App({ store, persistor, basename }) {
+
+
+  // window.addEventListener("load", (event) => {
+  //   const statusDisplay = document.getElementById("status");
+  //   statusDisplay.textContent = navigator.onLine ? "Online" : "OFFline";
+  // });
+
+
+
+
   return (
     /* Provide Redux store */
     <Provider store={store}>

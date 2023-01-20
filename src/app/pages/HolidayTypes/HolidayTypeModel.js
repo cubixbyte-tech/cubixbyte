@@ -5,8 +5,9 @@ import * as Yup from "yup";
 import { useState } from "react";
 import { baseUrl } from "../../../services/config";
 import { toast } from "react-hot-toast";
-import { Input } from "../../../_metronic/_partials/controls";
-
+import { Input, Checkbox } from "../../../_metronic/_partials/controls";
+import SVG from "react-inlinesvg";
+import { toAbsoluteUrl } from "../../../_metronic/_helpers";
 
 
 export function HolidayTypeModel({
@@ -102,7 +103,7 @@ export function HolidayTypeModel({
                                 )}
                                 <div className="form-group row">
                                     {/* First Name */}
-                                    <div className="col-lg-12 col-md-12 col-sm-12">
+                                    <div className="col-lg-6 col-md-6 col-sm-6">
                                         <label>Enter Name</label>
                                         <Field
                                             component={Input}
@@ -111,15 +112,46 @@ export function HolidayTypeModel({
                                             name="name"
                                         />
                                     </div>
-                                    {/* <div className="col-lg-12 col-md-12 col-sm-12 mt-3">
-                                        <label>Enter Leaves</label>
+                                    <div className="col-lg-1 col-md-1 col-sm-1 mt-3">
+                                        <label>Paid
+
+                                        </label>
                                         <Field
-                                            component={Input}
-                                            placeholder="Enter Leaves"
+                                            component={Checkbox}
+                                            // placeholder="Enter Leaves"
                                             value={values.leaves}
-                                            name="leaves"
+                                            name="paid"
                                         />
-                                    </div> */}
+                                    </div>
+                                    <div className="col-md-12 mt-5">
+                                        <label>Please select image</label>
+                                    </div>
+                                    <div className="col-md-12 col-lg-12 col-sm-12">
+                                        
+                                        <label
+                                            htmlFor='fileImage'
+                                            style={{
+                                                marginTop: 10,
+                                                padding: 10,
+                                                borderRadius: 5,
+                                                marginRight:10,
+                                                backgroundColor: '#E6E9EC',
+                                                cursor: 'pointer'
+                                            }}>
+                                            <img
+                                                style={{ height: 100, width: 100 }}
+                                                src={toAbsoluteUrl("/media/logos/upload-icons.png")}
+                                            />
+                                        </label>
+                                        <input
+                                            style={{ display: "none" }}
+                                            type="file"
+                                            id={`fileImage`}
+                                            // ref={fileRef}
+                                            accept="image/png, image/jpeg"
+                                        // onChange={(e) => handleChange(e.target.files[0])}
+                                        />
+                                    </div>
 
                                 </div>
                             </Modal.Body>
