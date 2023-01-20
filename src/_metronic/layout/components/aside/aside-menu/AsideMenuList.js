@@ -31,6 +31,18 @@ export function AsideMenuList({ layoutProps }) {
             <span className="menu-text">Dashboard</span>
           </NavLink>
         </li>
+
+        <li
+          className={`menu-item ${getMenuItemActive("/leave-settings", false)}`}
+          aria-haspopup="true"
+        >
+          <NavLink className="menu-link" to="/leave-settings">
+            <span className="svg-icon menu-icon">
+              <SVG src={toAbsoluteUrl("/media/svg/icons/General/Settings-2.svg")} />
+            </span>
+            <span className="menu-text">Settings</span>
+          </NavLink>
+        </li>
         {/* <li className="menu-section ">
           <h4 className="menu-text">Custom</h4>
           <i className="menu-icon flaticon-more-v2"></i>

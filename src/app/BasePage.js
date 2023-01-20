@@ -11,6 +11,7 @@ import Permissions from "./pages/Permissions/Permissions";
 import Holiday from "./pages/Holiday/Holiday.js";
 import { HolidayTypes } from "./pages/HolidayTypes/HolidayTypes";
 import ViewHolidays from "./pages/Holiday/ViewHolidays";
+import Settings from "./pages/Settings/Settings";
 
 const GoogleMaterialPage = lazy(() =>
   import("./modules/GoogleMaterialExamples/GoogleMaterialPage")
@@ -47,6 +48,7 @@ export default function BasePage() {
         <ContentRoute path="/view-holiday" component={ViewHolidays} />
         <Route path="/user-managment" component={UserManagment} />
         <Route path="/holidaytypes" component={HolidayTypes} />
+        <Route path="/leave-settings" component={Settings} />
         <Route path="/google-material" component={GoogleMaterialPage} />
         <Route path="/react-bootstrap" component={ReactBootstrapPage} />
         <Route path="/e-commerce" component={ECommercePage} />

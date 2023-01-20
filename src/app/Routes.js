@@ -46,6 +46,20 @@ function Routes() {
     }
   }, []);
 
+
+
+  useEffect(() => {
+    dispatch({
+      type: 'NETWORK_CHECK',
+      payload: {
+        networkStatus: navigator.onLine
+      }
+    })
+
+  }, [navigator.onLine])
+
+
+
   return (
     <Switch>
       {!localStorage.getItem("userToken") || authorized ? (

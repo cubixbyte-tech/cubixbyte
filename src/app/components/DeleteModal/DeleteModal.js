@@ -11,13 +11,12 @@ const DeleteModal = ({
     url,
     method
 }) => {
-
-
-    console.log(url)
-
     const authToken = localStorage.getItem("userToken");
     const [loading, setLoading] = useState(false)
 
+    console.log(url)
+
+    
     const cancelSub = () => {
         setLoading(true)
         fetch(url, {
@@ -27,7 +26,6 @@ const DeleteModal = ({
             }
         }).then(res => res.json())
             .then((data) => {
-
                 if (data.metadata.success) {
                     toast.success(data.metadata.message)
                     setLoading(false)
