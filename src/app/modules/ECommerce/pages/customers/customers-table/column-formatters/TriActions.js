@@ -38,7 +38,7 @@ export function TriActions(
       <a
         title="settings"
         className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
-        onClick={() => openViewCustomerDialog(row.id)}
+        onClick={() => openViewCustomerDialog(row)}
       >
         <span className="svg-icon svg-icon-md svg-icon-primary">
           <SVG src={toAbsoluteUrl("/media/svg/icons/Devices/Display2.svg")} />
