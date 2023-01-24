@@ -1,16 +1,100 @@
 import React, { useEffect } from 'react'
 import './styles.css'
-
-
+;
 import { baseUrl } from '../../../services/config';
 import { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useHistory, useLocation, useParams } from "react-router-dom";
 import toast, { Toaster } from 'react-hot-toast';
 import { Spinner } from 'react-bootstrap';
+import { DateRangePicker } from 'react-date-range';
+import DateFnsUtils from "@date-io/date-fns";
+import {
+  MuiPickersUtilsProvider,
+  KeyboardTimePicker,
+  DatePicker,
+} from "@material-ui/pickers";
+import { Calendar, momentLocalizer } from 'react-big-calendar'
+import moment from 'moment'
+import { TextField } from '@material-ui/core';
 const ViewHolidays = () => {
+  const [getstatus,setGetStatus]=useState([]);
+  const [status,setStatus]=useState()
+  const [buttonLoading, setbuttonLoading] = useState(false);
+  let location = useLocation();
+  let params = useParams();
+  const authtoken = localStorage.getItem("userToken");
+
+  const localizer = momentLocalizer(moment)
+  console.log(localizer,"local lizer")
+//   const selectionRange = {
+//     startDate: new Date(location?.state?.state?.Obj.start_date),
+//     endDate: new Date(location?.state?.state?.Obj.end_date),
+//     key: 'selection',
+//   }
+
+// const handleSelect=(ranges)=>{
+//   console.log(ranges);
+// }
+
+useEffect(() => {
+  setStatus(location?.state?.state?.Obj.status)
+  getStatus()
+}, [])
 
 
+const [value,setValue]=useState()
 
+console.log(location?.state?.state?.Obj)
+// function GFG_Fun() {
+//   var date = new Date();
+//   var month = date.getMonth() + 1;
+//   var year = date.getFullYear();
+//   down.innerHTML = "Number of days in " + month
+//               + "th month of the year " + year
+//               +" is "+ daysInMonth(month, year);
+// }
+
+const getStatus = () => {
+  fetch(`${baseUrl}/asset/leave-application-statuses`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${authtoken}`
+    }
+  }).then(res => res.json())
+    .then((data) => {
+      setGetStatus(data.payload)
+    }).catch(err => {
+      console.log(err)
+    })
+}
+const handleChange=()=>{
+  setbuttonLoading(true)
+  fetch(`${baseUrl}/mgmt/leave-applications/${params.id}?_method=PUT`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${authtoken}`,
+    },
+    body:JSON.stringify({status}),
+   
+  })
+  .then((resp) => {
+    resp.json().then((res) => {
+      setbuttonLoading(false)
+
+      if (res.metadata) {
+        if (res.metadata.success == true) {
+          toast.success(res.metadata.message);
+        }
+ 
+        else {
+          toast.error(res.metadata.message);
+        }  
+      }
+    });
+  })
+}
 
 
 
@@ -31,26 +115,53 @@ const ViewHolidays = () => {
               </div>
             </div>
 
-            {/* ////car inquire session//////////////////////////////////// */}
 
  
         
 
  
-            
-                <div className="card-spacer bg-white card-rounded flex-grow-1">
+            <div className='row'>
+                <div className="card-spacer bg-white card-rounded col-md-12">
+                  {/* calender part////// */}
+                  <div>
+                  {/* <DateRangePicker
+        ranges={[selectionRange]}
+        onChange={handleSelect}
+      /> */}
+   {/* <Calendar
+      localizer={localizer}
+      // events={myEventsList}
+      startAccessor="start"
+      endAccessor="end"
+      style={{ height: 500 }}
+    /> */}
+ 
+ 
+    {/* <MuiPickersUtilsProvider utils={DateFnsUtils}>
+    <DatePicker
+  views={['year', 'month']}
+  label="Year and Month"
+  minDate={new Date('2012-03-01')}
+  maxDate={new Date('2023-06-01')}
+  value={value}
+  onChange={setValue}
+  renderInput={(params) => <TextField {...params} helperText={null} />}
+/>
+                      </MuiPickersUtilsProvider> */}
+
+                  </div>
 
                    <div className="row m-0">
                 <div className="col px-8 py-6 mr-8">
                 <div className="font-size-sm text-muted font-weight-bold">Name:</div>
                       <div className="font-size-h6 font-weight-bolder">
-                       Annual
+                      {location?.state?.state?.Obj.type.name}
                       </div>
                     </div>
                 <div className="col px-8 py-6 mr-8" style={{marginLeft:"20px"}}>
-                <div className="font-size-sm text-muted font-weight-bold">Leaves:</div>
+                <div className="font-size-sm text-muted font-weight-bold">Paid:</div>
                       <div className="font-size-h6 font-weight-bolder">
-                     14
+                      {location?.state?.state?.Obj.type.paid==false ? "Yes":"No"}
                       </div>
                     </div>
                 </div>
@@ -62,18 +173,18 @@ const ViewHolidays = () => {
                   <div className="row m-0">
                     <div className="col px-8 py-6 mr-8">
                       <div className="font-size-sm text-muted font-weight-bold">
-                        Pending Leaves:
+                        Start Date:
                       </div>
                       <div className="font-size-p font-weight-bolder mt-3">
-                        24
+                      {location?.state?.state?.Obj.start_date}
                       </div>
                     </div>
                     <div className="col px-8 py-6">
                       <div className="font-size-sm text-muted font-weight-bold">
-                      Details:
+                      End Date:
                       </div>
                       <div className="font-size-p font-weight-bolder mt-3">
-                      Here the details
+                      {location?.state?.state?.Obj.end_date}
                       </div>
                     </div>
                   </div>
@@ -83,13 +194,14 @@ const ViewHolidays = () => {
 
                 <div className="row m-0">
                     <div className="col px-8 py-6 mr-8">
-                    <div className="font-size-sm text-muted font-weight-bold">Description:</div>
+                    <div className="font-size-sm text-muted font-weight-bold">Note:</div>
                       <div className="font-size-p font-weight-bolder mt-3">
-                      Going on the annual leaves
+                      {location?.state?.state?.Obj.note}
 
                       </div>
                     </div>
                   </div>
+          </div>
           </div>
         
           
@@ -117,14 +229,14 @@ const ViewHolidays = () => {
             
                     </div>
          
-                    <div className="card-spacer bg-white rounded-bottom flex-grow-1">
+                    <div className="card-spacer bg-white rounded-bottom flex-grow-2">
                       <div className="m-0">
                       <div className="col px-8 py-0 rolequie">
                           <div className="font-size-sm text-muted font-weight-bold">
                             Name
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                        Brooks
+                          {location?.state?.state?.Obj.user.username}
                           </div>
                         </div>
                         <div className="col px-8 py-3 rolequie">
@@ -132,15 +244,16 @@ const ViewHolidays = () => {
                             Email
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                        something@gmail.com
+                        {location?.state?.state?.Obj.user.email}
                           </div>
                         </div>
                         <div className="col px-8 py-2 rolequie">
                           <div className="font-size-sm text-muted font-weight-bold">
-                           Role
+                          Contact
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                        Manager
+                          {location?.state?.state?.Obj.user.contact}
+
                           </div>
                         </div>
                       </div>
@@ -152,8 +265,24 @@ const ViewHolidays = () => {
                <h4>Actions</h4>
              </div>
              <div className='updatestatusmain'>
-               <button className='btn btn-primary'>Approve</button>
-               <button className='btn btn-danger mx-2'>Reject</button>
+             <select
+             onChange={(e)=>setStatus(e.target.value)}
+              style={{ height: 38 }}
+              className=""
+              value={status}
+              aria-label="Default select example"
+            >
+               {
+               getstatus.map((item)=>(
+                <option value={item.value}>
+               { item.name}
+                </option>
+               ))
+             
+             }
+             
+            </select>
+            <button disabled={buttonLoading} onClick={handleChange} className='updateStatusButton'>Update</button>
              </div>
           </div>
             

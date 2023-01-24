@@ -38,22 +38,21 @@ export default function Holiday() {
   const [deleteModal, setdeleteModal] = useState(false);
   const [editModal, seteditModal] = useState(false);
   const [actionsLoading, setactionsLoading] = useState(false);
-  const [brands, setBrands] = useState([])
+  const [holiday, setHolidays] = useState([])
   const [loading, setloading] = useState(false)
   const [editItem, setEditItem] = useState({})
   const customersUIContext = useCustomersUIContext();
   const [SelectedId, setSelectedId] = useState('')
   const [usernameSearch, setusernameSearch] = useState('')
   const [emailsearch, setemailsearch] = useState('')
-  const [role_name, setrole_name] = useState('')
+  const [status_name, setstatus_name] = useState('')
   const [selectedObj, setSelectedObj] = useState({})
 
   useEffect(() => {
-    getAllBrands()
+    getallLeaves()
   }, [])
 
-
-  const [roles, setRoles] = useState([])
+  const [status, setStatus] = useState([])
 
   useEffect(() => {
     getRoles()
@@ -62,7 +61,7 @@ export default function Holiday() {
 
 
   const getRoles = () => {
-    fetch(`${baseUrl}/mgmt/roles`, {
+    fetch(`${baseUrl}/asset/leave-application-statuses`, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -78,16 +77,16 @@ export default function Holiday() {
         //         value: element.name
         //     })
         // });
-        setRoles(data.payload)
+        setStatus(data.payload)
       }).catch(err => {
         console.log(err)
       })
   }
   const history=useHistory()
 
-  const getAllBrands = () => {
+  const getallLeaves = () => {
     setloading(true)
-    fetch(`${baseUrl}/mgmt/users`, {
+    fetch(`${baseUrl}/mgmt/leave-applications`, {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -100,7 +99,7 @@ export default function Holiday() {
       .then((data) => {
         setloading(false)
         console.log("brands List", data.payload);
-        setBrands(data.payload)
+        setHolidays(data.payload)
       })
       .catch((err) => {
         setloading(false)
@@ -118,68 +117,55 @@ export default function Holiday() {
 
     },
     {
-      dataField: "username",
+      dataField: "user.username",
       text: "Username",
       sort: true,
       // sortCaret: sortCaret,
     },
     {
-      dataField: "first_name",
+      dataField: "user.first_name",
       text: "Firstname",
       sort: true,
       // sortCaret: sortCaret,
 
     },
     {
-      dataField: "last_name",
-      text: "Last Name",
-      sort: true,
-      // sortCaret: sortCaret,
-
-    },
-
-    {
-      dataField: "email",
+      dataField: "user.email",
       text: "Email",
       sort: true,
       // sortCaret: sortCaret,
 
     },
     {
-      dataField: "contact",
-      text: "Contact number ",
+      dataField: "start_date",
+      text: "Holiday Start Date",
       sort: true,
       // sortCaret: sortCaret,
 
     },
     {
-      dataField: "address",
-      text: "Home address",
+      dataField: "end_date",
+      text: "Holiday Start Date",
       sort: true,
       // sortCaret: sortCaret,
 
     },
     {
-      dataField: "emergency_contact",
-      text: "Emergency contact info",
+      dataField: "note",
+      text: "Reason",
       sort: true,
       // sortCaret: sortCaret,
 
     },
     {
-      dataField: "employment_start_date",
-      text: "Employment start date",
+      dataField: "status",
+      text: "Status",
       sort: true,
       // sortCaret: sortCaret,
 
     },
-    {
-      dataField: "role[0].name",
-      text: "Role",
-      sort: true,
-      // sortCaret: sortCaret,
 
-    },
+
     // {
     //   dataField: "approved",
     //   text: "Approve",
@@ -234,12 +220,14 @@ export default function Holiday() {
     setaddModal(true)
   }
   const HandleView=(item)=>{
-   history.push('/view-holiday')
+   history.push(`/view-holiday/${item.id}`,{
+    state: { Obj:item }
+  })
 }
 
   const options = {
     custom: true,
-    totalSize: brands.length,
+    totalSize: holiday.length,
     sizePerPageList: uiHelpers.sizePerPageList,
     sizePerPage: queryParams.pageSize,
     page: queryParams.pageNumber,
@@ -287,7 +275,7 @@ export default function Holiday() {
           setaddModal(false)
           toast.success(data.metadata.message)
           setactionsLoading(false)
-          getAllBrands()
+          getallLeaves()
         } else if (!data.metadata.success) {
 
           Object.values(data.metadata.message).map(msg => {
@@ -352,15 +340,15 @@ export default function Holiday() {
 
 
 
-  const dataSearch = brands.filter((user) => {
+  const dataSearch = holiday.filter((item) => {
     // let text = searchText.toLowerCase();
     // return searchText ? user?.topic?.toLowerCase().includes(text) || user?.section?.toLowerCase().includes(text) || user?.appellant_vs_respondent?.toLowerCase().includes(text) || user?.citations_ref?.toLowerCase().includes(text) : true;
     let text1 = usernameSearch.toLowerCase()
-    const topicSearchData = text1 ? user?.username?.toLowerCase().includes(text1) : true;
+    const topicSearchData = text1 ? item?.user?.username?.toLowerCase().includes(text1) : true;
     let text2 = emailsearch.toLowerCase()
-    const appellantSearchData = text2 ? user?.email?.toLowerCase().includes(text2) : true;
-    let text3 = role_name.toLowerCase()
-    const sectionSearchData = text3 ? user?.role[0]?.name?.toLowerCase().includes(text3) : true;
+    const appellantSearchData = text2 ? item?.user?.email?.toLowerCase().includes(text2) : true;
+    let text3 = status_name.toLowerCase()
+    const sectionSearchData = text3 ? item?.status?.toLowerCase().includes(text3) : true;
     // let text4 = citationtext.toLowerCase()
     // const citationSearchData = text4 ? user?.citations_ref?.toLowerCase().includes(text4) : true;
     return topicSearchData && appellantSearchData && sectionSearchData
@@ -425,14 +413,14 @@ export default function Holiday() {
                   placeholder="Filter by Role"
                   name="type"
                   onChange={(e) => {
-                    setrole_name(e.target.value);
+                    setstatus_name(e.target.value);
                   }}
-                  value={role_name}
+                  value={status_name}
                 >
                   <option value="">All</option>
                   {
-                    roles.map(role => (
-                      <option key={role.isEdit} value={role.name}>{role.name}</option>
+                    status.map(statu => (
+                      <option key={statu.value} value={statu.name}>{statu.name}</option>
                     ))
                   }
                 </select>
