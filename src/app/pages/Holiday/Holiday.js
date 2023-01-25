@@ -82,7 +82,7 @@ export default function Holiday() {
         console.log(err)
       })
   }
-  const history=useHistory()
+  const history = useHistory()
 
   const getallLeaves = () => {
     setloading(true)
@@ -117,53 +117,53 @@ export default function Holiday() {
 
     },
     {
-      dataField: "user.username",
+      dataField: "username",
       text: "Username",
       sort: true,
       // sortCaret: sortCaret,
     },
     {
-      dataField: "user.first_name",
+      dataField: "first_name",
       text: "Firstname",
       sort: true,
       // sortCaret: sortCaret,
 
     },
     {
-      dataField: "user.email",
+      dataField: "email",
       text: "Email",
       sort: true,
       // sortCaret: sortCaret,
 
     },
     {
-      dataField: "start_date",
-      text: "Holiday Start Date",
+      dataField: "employment_start_date",
+      text: "Employment Start Date",
       sort: true,
-      // sortCaret: sortCaret,
-
     },
-    {
-      dataField: "end_date",
-      text: "Holiday Start Date",
-      sort: true,
-      // sortCaret: sortCaret,
+    // {
+    //   dataField: "leave_applications",
+    //   text: "Holiday Start Date",
+    //   sort: true,
 
-    },
-    {
-      dataField: "note",
-      text: "Reason",
-      sort: true,
-      // sortCaret: sortCaret,
+    // },
+    // {
+    //   dataField: "leave_applications",
+    //   text: "Reason",
+    //   sort: true,
+    //   formatter: (cell) => {
+    //     return <>{cell.map(label => <li>{label.note}</li>)}</>
+    //   },
 
-    },
-    {
-      dataField: "status",
-      text: "Status",
-      sort: true,
-      // sortCaret: sortCaret,
-
-    },
+    // },
+    // {
+    //   dataField: "leave_applications",
+    //   text: "Status",
+    //   sort: true,
+    //   formatter: (cell) => {
+    //     return <>{cell.map(label => <li>{label.status}</li>)}</>
+    //   },
+    // },
 
 
     // {
@@ -171,7 +171,7 @@ export default function Holiday() {
     //   text: "Approve",
     //   formatter: columnFormatters.ApprovedFormatter,
     //   formatExtraData: {
-           
+
     //     openDeleteCustomerDialog: (id) => {
 
     //       setdeleteModal(true)
@@ -190,13 +190,13 @@ export default function Holiday() {
     //     formatter: columnFormatters.RejectFormatter,
     //     formatExtraData: {
     //       openDeleteCustomerDialog: (id) => {
-  
+
     //         setdeleteModal(true)
     //         setSelectedId(id)
     //       },
     //     },
     //     classes: "text-center pr-4",
-        
+
     //   },
     {
       dataField: "action",
@@ -208,9 +208,9 @@ export default function Holiday() {
       classes: "text-right pr-0",
       headerClasses: "text-right pr-3",
       style: {
-          minWidth: "100px",
+        minWidth: "100px",
       },
-  },
+    },
   ];
 
 
@@ -219,11 +219,11 @@ export default function Holiday() {
     seteditModal(true)
     setaddModal(true)
   }
-  const HandleView=(item)=>{
-   history.push(`/view-holiday/${item.id}`,{
-    state: { Obj:item }
-  })
-}
+  const HandleView = (item) => {
+    history.push(`/view-holiday/${item.id}`, {
+      state: { Obj: item }
+    })
+  }
 
   const options = {
     custom: true,
@@ -467,7 +467,7 @@ export default function Holiday() {
         </>
       </Card>
 
-   
+
     </>
 
   );

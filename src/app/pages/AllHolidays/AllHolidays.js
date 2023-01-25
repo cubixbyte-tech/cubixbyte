@@ -10,10 +10,21 @@ import {
 } from "@material-ui/pickers";
 import { Table } from "react-bootstrap";
 import { payload } from './data.json'
-import { Tooltip } from '@material-ui/core';
+// import { Tooltip } from '@material-ui/core';
+import { baseUrl } from "../../../services/config";
+import { toast } from "react-hot-toast";
+import { GiPalmTree } from 'react-icons/gi'
+import { BsFillCircleFill, BsCircleHalf } from 'react-icons/bs'
+import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
+import Tooltip from 'react-bootstrap/Tooltip';
+import { Avatar } from '@material-ui/core';
+
+
 
 const AllHolidays = () => {
 
+
+  const authtoken = localStorage.getItem("userToken");
 
 
   let testingArrayList = [
@@ -61,70 +72,62 @@ const AllHolidays = () => {
 
   const [value, setValue] = useState();
   const [getDays, setGetDays] = useState([])
-  const [tempList, settempList] = useState([
-    // {
-    //   userName:"sami",
-    //   date:10,
+  const [tempList, settempList] = useState([])
 
-    // }
-  ])
-
+  const [holidaysList, setHolidaysList] = useState([])
 
   // structure that we have to do.
 
-  // [
-  //   {
-  //     date: 10,
-  //     day: "mon",
-  //     leave: true,
-  //     userName: "sami",
-
-  //   }
 
 
-  // {
-  //     date: 11,
-  //     day: "tues",
-  //     leave: true,
-  //     userName: "sami",
+  useEffect(() => {
 
-  //   }
+
+    let d = new Date()
+    var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2)
+    var curr_date = ("0" + (d.getDate())).slice(-2)
+    let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`
+
+    getHolidaysCalendar(enddate)
+
+
+  }, [])
 
 
 
-  // ]
+  const getHolidaysCalendar = (date) => {
+
+    fetch(`${baseUrl}/mgmt/leave-calendar/${date}`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      }
+    }).then(res => res.json())
+      .then((data) => {
+        if (data.metadata.success) {
+          // setHolidaysList(data.payload)
+          let list = data.payload
+          data.payload.forEach((element, index) => {
+            element.leaves.map((leav, i) => {
+              leav['holi'] = new Date(leav.day).getDate()
+              list[index].leaves[i] = leav
+            })
+          });
+
+          setHolidaysList(list)
 
 
-  // structure that we have in api.
-
-  // [
-  //   {
-  //     "username": "system admin",
-  //     "first_name": "System",
-  //     "last_name": "Admin",
-  //     "email": "admin@system.com",
-  //     leave_applications: [
-  //       {
-  //         "start_date": "2023-05-16",
-  //         "end_date": "2023-05-17",
-  //         "note": "This is a note",
-  //         "leaves": [
-  //           {
-  //             "id": 3,
-  //             "day": "2023-05-16",
-  //             "duration": "FIRST_HALF"
-  //           },
-  //           {
-  //             "id": 4,
-  //             "day": "2023-05-17",
-  //             "duration": "SECOND_HALF"
-  //           }
-  //         ]
-  //       },
-
-  //     ]
-  //   }
-  // ]
+        } else if (!data.metadata.success) {
+          Object.values(data.metadata.message).map(msg => {
+            toast.error(msg)
+          })
+        } else {
+          toast.error('Something went wrong! 😔')
+        }
+      }).catch(err => {
+        console.log(err)
+      })
+  }
 
 
   useEffect(() => {
@@ -133,8 +136,12 @@ const AllHolidays = () => {
 
     const date = new Date(year, month, 1);
 
-    const customDateArray = [];
+    let d = new Date()
+    var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2)
+    var curr_date = ("0" + (d.getDate())).slice(-2)
+    let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`
 
+    const customDateArray = [];
 
 
     while (date.getMonth() === month) {
@@ -142,9 +149,7 @@ const AllHolidays = () => {
         date: new Date(date).getDate(),
         day: moment(date).format("dd"),
         leave: 0,
-        userName: "sami",
-        leaveType: "sickleave",
-        userName: 'smai',
+        fulldate: enddate.toString(),
         leave: true
       });
       date.setDate(date.getDate() + 1);
@@ -232,28 +237,12 @@ const AllHolidays = () => {
 
   }
 
-
-
-  const users = [
-    {
-      name: "fahad"
-    },
-    {
-      name: "Admin"
-    },
-    {
-      name: "Ahmad"
-    }
-  ]
-
-
-
   const getColor = item => {
     let bgColor = ''
-    if (item.leaveType == "Sickness") {
+    if (item.type.name == "Sickness") {
       bgColor = 'red'
-    } else if (item.leaveType == 'Annual leave') {
-      bgColor = 'green'
+    } else if (item.type.name == 'Annual leave') {
+      bgColor = 'purple'
     }
 
     return bgColor
@@ -263,49 +252,109 @@ const AllHolidays = () => {
 
 
 
+  const getIcon = type => {
+
+    let icon;
+
+    if (type == 'Annual leave') {
+      icon = (<GiPalmTree />)
+    }
+    else if (type == 'FULL_DAY') {
+      icon = <BsFillCircleFill />
+    }
+    else if (type == 'FIRST_HALF') {
+      icon = <BsCircleHalf />
+    }
+    else if (type == 'SECOND_HALF') {
+      icon = <BsCircleHalf />
+    }
+    else if (type == 'FULL_DAY') {
+      icon = <BsFillCircleFill />
+    }
+
+
+    return icon
+  }
+
+
 
   console.log("getDays==>", tempList)
+
+  function userExists(username, arr) {
+    return arr.some(function (el) {
+      return el.fulldate == username;
+    });
+  }
+
+
+
+
   return (
     <>
       <Paper
         style={{ marginTop: "10px", marginBottom: "10px", padding: "15px" }}
       >
-        <MuiPickersUtilsProvider utils={DateFnsUtils}>
-          <DatePicker
-            views={["year", "month"]}
-            label="Year and Month"
-            minDate={new Date("2012-03-01")}
-            maxDate={new Date()}
-            value={value}
-            onChange={(dateee) => {
-              setValue(dateee);
-              console.log("date===>", dateee);
-              let year = new Date(dateee).getFullYear();
-              let month = new Date(dateee).getMonth();
+        <div className="row">
+          <div className="col-md-6">
+            <MuiPickersUtilsProvider utils={DateFnsUtils}>
+              <DatePicker
+                views={["year", "month"]}
+                label="Year and Month"
+                minDate={new Date("2012-03-01")}
+                maxDate={new Date()}
+                value={value}
+                onChange={(dateee) => {
+                  setValue(dateee);
+                  console.log("date===>", dateee);
+                  let year = new Date(dateee).getFullYear();
+                  let month = new Date(dateee).getMonth();
 
-              const date = new Date(year, month, 1);
+                  const date = new Date(year, month, 1);
+                  // get Data from api
 
-              const dates = [];
+                  let d = new Date(dateee)
+                  var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2)
+                  var curr_date = ("0" + (d.getDate())).slice(-2)
+                  let ddd = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`
+                  getHolidaysCalendar(ddd)
 
-              while (date.getMonth() === month) {
-                dates.push({
-                  date: new Date(date).getDate(),
-                  day: moment(date).format("dd"),
-                  leave: 0,
-                  userName: "sami",
-                  leaveType: "annual",
-                });
-                date.setDate(date.getDate() + 1);
-              }
+                  const dates = [];
 
-              console.log("arrayyyy ===>", dates);
-              setGetDays(dates)
-            }}
-            renderInput={(params) => (
-              <TextField {...params} helperText={null} />
-            )}
-          />
-        </MuiPickersUtilsProvider>
+                  while (date.getMonth() === month) {
+                    dates.push({
+                      date: new Date(date).getDate(),
+                      day: moment(date).format("dd"),
+                      leave: 0,
+                      fulldate: ddd.toString(),
+                    });
+                    date.setDate(date.getDate() + 1);
+                  }
+
+                  console.log("arrayyyy ===>", dates);
+                  setGetDays(dates)
+                }}
+                renderInput={(params) => (
+                  <TextField {...params} helperText={null} />
+                )}
+              />
+            </MuiPickersUtilsProvider>
+          </div>
+          <div className="col-md-6 d-flex justify-content-end">
+            <div className="m-3">
+              <b>Annual leave:</b>
+              <GiPalmTree className="ml-2" size={25} color="green" />
+            </div>
+            <div className="m-3">
+              <b>Sickness:</b>
+              <BsFillCircleFill className="ml-2" size={25} color="#FF6771" />
+            </div>
+            <div className="m-3">
+              <b>Half Day:</b>
+              <BsCircleHalf className="ml-2" size={25} color="#FF6771" />
+            </div>
+          </div>
+
+        </div>
         <div className="row">
 
           <div className="col-md-2">
@@ -313,8 +362,8 @@ const AllHolidays = () => {
               <h4>Users</h4>
               <div className="mt-7">
                 {
-                  tempList.map((user) => (
-                    <p className="userNameStyling">{user.name}</p>
+                  holidaysList.map((user) => (
+                    <div className="userNameStyling"><Avatar sizes={20} alt={user.first_name} /><p>{`${user.first_name} ${user.last_name}`}</p></div>
                   ))
                 }
               </div>
@@ -330,6 +379,7 @@ const AllHolidays = () => {
                       <th key={item.id} style={{ border: "1px solid lightGray" }}>
                         {item.date}
                         <span className="tableDays">{item.day}</span>
+
                       </th>
                     ))
                   }
@@ -337,16 +387,37 @@ const AllHolidays = () => {
               </thead>
               <tbody>
                 {
-                  tempList.map(use => (
+                  holidaysList.map(use => (
                     <tr>
                       {
-                        use.leave?.map((item) => (
-                          <Tooltip title={item.leaveType} arrow>
-                            <td key={item.id} style={{ border: "1px solid lightGray", backgroundColor: getColor(item), height: "40px" }}>
-                              <span className="tableDays text-white">{item.leaveType}</span>
+                        // getDays.map((day) => (
+                        use.leaves?.map((item) => (
+                          userExists(item.day,use.leaves) ?
+                            <OverlayTrigger
+                              key={item.id}
+                              placement={'top'}
+                              overlay={
+                                <Tooltip id={`tooltip-${item.type.name}`}>
+                                  <strong>{item.type.name}</strong>.
+                                </Tooltip>
+                              }
+                            >
+                              <td className="text-center" key={item.id} style={{ border: "1px solid lightGray", height: "40px" }}>
+                                {/* <span className="tableDays text-black">{item.type?.name}</span> */}
+
+                                {
+                                  item.type.name == 'Annual leave' ?
+                                    <GiPalmTree color="green" /> : null
+                                }
+                              </td>
+                            </OverlayTrigger>
+
+                            : <td className="text-center" key={item.id} style={{ border: "1px solid lightGray", height: "40px" }}>
+
                             </td>
-                          </Tooltip>
+
                         ))
+                        // ))
                       }
                     </tr>
                   ))

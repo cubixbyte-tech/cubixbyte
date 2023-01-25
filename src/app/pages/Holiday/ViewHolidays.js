@@ -25,34 +25,39 @@ const ViewHolidays = () => {
   const authtoken = localStorage.getItem("userToken");
 
   const localizer = momentLocalizer(moment)
-  console.log(localizer, "local lizer")
-  //   const selectionRange = {
-  //     startDate: new Date(location?.state?.state?.Obj.start_date),
-  //     endDate: new Date(location?.state?.state?.Obj.end_date),
-  //     key: 'selection',
-  //   }
-
-  // const handleSelect=(ranges)=>{
-  //   console.log(ranges);
-  // }
 
   useEffect(() => {
-    setStatus(location?.state?.state?.Obj.status)
     getStatus()
   }, [])
 
 
   const [value, setValue] = useState()
 
-  console.log(location?.state?.state?.Obj)
-  // function GFG_Fun() {
-  //   var date = new Date();
-  //   var month = date.getMonth() + 1;
-  //   var year = date.getFullYear();
-  //   down.innerHTML = "Number of days in " + month
-  //               + "th month of the year " + year
-  //               +" is "+ daysInMonth(month, year);
-  // }
+  const { id } = params
+  const { Obj } = location.state.state
+
+
+
+
+  useEffect(() => {
+    getLeaveDetails()
+  }, [])
+
+
+  const getLeaveDetails = () => {
+    fetch(`${baseUrl}/mgmt/leave-applications/${id}`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${authtoken}`
+      }
+    }).then(res => res.json())
+      .then((data) => {
+        console.log(data.payload)
+      }).catch(err => {
+        console.log(err)
+      })
+  }
+
 
   const getStatus = () => {
     fetch(`${baseUrl}/asset/leave-application-statuses`, {
@@ -147,13 +152,13 @@ const ViewHolidays = () => {
                   <div className="col px-8 py-6 mr-8">
                     <div className="font-size-sm text-muted font-weight-bold">Name:</div>
                     <div className="font-size-h6 font-weight-bolder">
-                      {location?.state?.state?.Obj.type.name}
+                      {/* {location?.state?.state?.Obj.type.name} */}
                     </div>
                   </div>
                   <div className="col px-8 py-6 mr-8" style={{ marginLeft: "20px" }}>
                     <div className="font-size-sm text-muted font-weight-bold">Paid:</div>
                     <div className="font-size-h6 font-weight-bolder">
-                      {location?.state?.state?.Obj.type.paid == false ? "Yes" : "No"}
+                      {/* {location?.state?.state?.Obj.type.paid == false ? "Yes" : "No"} */}
                     </div>
                   </div>
                 </div>
@@ -168,7 +173,7 @@ const ViewHolidays = () => {
                       Start Date:
                     </div>
                     <div className="font-size-p font-weight-bolder mt-3">
-                      {location?.state?.state?.Obj.start_date}
+                      {/* {location?.state?.state?.Obj.start_date} */}
                     </div>
                   </div>
                   <div className="col px-8 py-6">
@@ -176,7 +181,7 @@ const ViewHolidays = () => {
                       End Date:
                     </div>
                     <div className="font-size-p font-weight-bolder mt-3">
-                      {location?.state?.state?.Obj.end_date}
+                      {/* {location?.state?.state?.Obj.end_date} */}
                     </div>
                   </div>
                 </div>
@@ -188,7 +193,7 @@ const ViewHolidays = () => {
                   <div className="col px-8 py-6 mr-8">
                     <div className="font-size-sm text-muted font-weight-bold">Note:</div>
                     <div className="font-size-p font-weight-bolder mt-3">
-                      {location?.state?.state?.Obj.note}
+                      {/* {location?.state?.state?.Obj.note} */}
 
                     </div>
                   </div>
@@ -228,7 +233,7 @@ const ViewHolidays = () => {
                         Name
                       </div>
                       <div className="font-size-h5 font-weight-bolder">
-                        {location?.state?.state?.Obj.user.username}
+                        {/* {location?.state?.state?.Obj.user.username} */}
                       </div>
                     </div>
                     <div className="col px-8 py-3 rolequie">
@@ -236,7 +241,7 @@ const ViewHolidays = () => {
                         Email
                       </div>
                       <div className="font-size-h5 font-weight-bolder">
-                        {location?.state?.state?.Obj.user.email}
+                        {/* {location?.state?.state?.Obj.user.email} */}
                       </div>
                     </div>
                     <div className="col px-8 py-2 rolequie">
@@ -244,7 +249,7 @@ const ViewHolidays = () => {
                         Contact
                       </div>
                       <div className="font-size-h5 font-weight-bolder">
-                        {location?.state?.state?.Obj.user.contact}
+                        {/* {location?.state?.state?.Obj.user.contact} */}
 
                       </div>
                     </div>
@@ -266,7 +271,7 @@ const ViewHolidays = () => {
                 >
                   {
                     getstatus.map((item) => (
-                      <option value={item.value}>
+                      <option key={item.value} value={item.value}>
                         {item.name}
                       </option>
                     ))
