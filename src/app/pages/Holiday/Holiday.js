@@ -17,6 +17,7 @@ import {
   CardHeader,
   CardHeaderToolbar,
 } from "../../../_metronic/_partials/controls";
+import {DatePicker} from 'antd'
 import { useCustomersUIContext } from "../../modules/ECommerce/pages/customers/CustomersUIContext";
 import { baseUrl } from "../../../services/config";
 import { toast } from "react-hot-toast";
@@ -32,6 +33,7 @@ export default function Holiday() {
   };
 
   const authtoken = localStorage.getItem("userToken");
+  const {RangePicker}=DatePicker
 
   const [queryParams, setQueryParamsBase] = useState(initialFilter);
   const [addModal, setaddModal] = useState(false);
@@ -354,6 +356,36 @@ export default function Holiday() {
     return topicSearchData && appellantSearchData && sectionSearchData
   });
 
+
+  const dateSearch=(value)=>{
+    if(value !=null){
+      const startDate=value[0].$d
+    const endDate=value[1].$d
+    var curr_moth = ("0" + (startDate.getMonth() + 1)).slice(-2)
+    var curr_date = ("0" + (startDate.getDate())).slice(-2)
+    let newStartdate = `${startDate.getFullYear()}-${curr_moth }-${curr_date}`
+    
+    
+    
+    var moth = ("0" + (endDate.getMonth() + 1)).slice(-2)
+    var date = ("0" + (endDate.getDate())).slice(-2)
+    let newendDate = `${endDate.getFullYear()}-${moth }-${date}`
+    
+    
+    fetch(`${baseUrl}/mgmt/applied-leave-users/start-date/${newStartdate}/end-date/${newendDate}`,{
+      method:"GET",
+      headers:{
+      Authorization: `Bearer ${authtoken}`,
+      },
+    }).then((res)=>res.json().then((res)=>{
+      console.log(res)
+      setHolidays(res.payload)
+    }))
+    }else{
+      getallLeaves()
+    }
+    }
+
   return (
     <>
       {loading ? <LinearProgress /> : null}
@@ -426,6 +458,15 @@ export default function Holiday() {
                 </select>
                 <small className="form-text text-muted">
                   <b>Filter</b> by Type
+                </small>
+              </div>
+
+              <div className="col-lg-3">
+                <RangePicker
+                onChange={(values)=>{dateSearch(values)}}
+                />
+                 <small className="form-text text-muted">
+                  <b>Filter</b> by Start Date and End Date
                 </small>
               </div>
 
