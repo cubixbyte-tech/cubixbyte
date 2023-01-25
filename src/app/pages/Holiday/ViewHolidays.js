@@ -11,11 +11,11 @@ import DateFnsUtils from "@date-io/date-fns";
 import {
   MuiPickersUtilsProvider,
   KeyboardTimePicker,
-  DatePicker,
+  DatePicker
 } from "@material-ui/pickers";
 import { Calendar, momentLocalizer } from 'react-big-calendar'
 import moment from 'moment'
-import { TextField } from '@material-ui/core';
+import { Paper, TextField } from '@material-ui/core';
 const ViewHolidays = () => {
   const [getstatus, setGetStatus] = useState([]);
   const [status, setStatus] = useState()
@@ -23,9 +23,10 @@ const ViewHolidays = () => {
   let location = useLocation();
   let params = useParams();
   const authtoken = localStorage.getItem("userToken");
-
+  console.log(location?.state?.state?.Obj)
   const localizer = momentLocalizer(moment)
-
+ const [filterMonth,setfilterMonth]=useState("")
+ const [filterYear,setfilterYear]=useState("")
   useEffect(() => {
     getStatus()
   }, [])
@@ -100,112 +101,169 @@ const ViewHolidays = () => {
         });
       })
   }
+  const dataSearch = location?.state?.state?.Obj?.leave_applications?.filter((item) => {
+    // console.log("start date month", moment(item.start_date, "YYYY-MM-DD").year())
+    let startMonth = moment(item.start_date, "YYYY-MM-DD").month() + 1
+    let endMonth = moment(item.end_date, "YYYY-MM-DD").month() + 1
+    let startYear = moment(item.start_date, "YYYY-MM-DD").year()
+    let endYear = moment(item.start_date, "YYYY-MM-DD").year()
+    if (filterMonth != '' && filterYear != '') {
+        if (startMonth.toString() == filterMonth && startYear.toString() == filterYear) {
+            // console.log("search filter in if 1", item)
+            return item
+        }
+        else if (endMonth.toString() == filterMonth && endYear.toString() == filterYear) {
+            // console.log("search filter in if 2", item)
+            return item
+        }
+    }
+    else {
+        // console.log("search filter in else", item)
+        return item
+    }
+})
 
   return (
     <>
       <Toaster />
-      <div className="card-body d-flex flex-column p-0">
-        <div className="row mainqui">
-          <div className="col-lg-8 col-xxl-8 ">
-            <div className="row m-0 rounded-top" style={{ backgroundColor: "#1e1e2d" }}>
-              <div className="col px-8 py-6 mr-8 d-flex justify-content-between">
-                <div className="font-size-h5 font-weight-bolder text-light ">
-                  Holiday Detail
-                </div>
-                <div className="font-size-h5 font-weight-bolder text-light ">
 
-                </div>
+       <div className=''>
+       <div className='row' style={{paddingBottom:"20px",paddingTop:"10px"}}>
+         <div className='col-md-3'>
+         <MuiPickersUtilsProvider utils={DateFnsUtils}>
+              <DatePicker
+                views={["year", "month"]}
+                label="Year and Month"
+             
+                value={value}
+                onChange={(dateee) => {
+                  setValue(dateee)
+                  console.log("date===>", dateee);
+                  let year = new Date(dateee).getFullYear();
+                  let month = new Date(dateee).getMonth();
+                  setfilterMonth(month)
+                  setfilterYear(year)
+                }}
+                renderInput={(params) => (
+                  <TextField {...params} helperText={null} />
+                )}
+              />
+            </MuiPickersUtilsProvider>
+         </div>
+       </div>
+       </div>
+      <div className='row'>
+      <div className="col-md-8 m-0 rounded-top" style={{ backgroundColor: "#1e1e2d" }}>
+            <div style={{paddingTop:"20px",paddingBottom:"20px"}} className="col-md-12  d-flex justify-content-between">
+              <div className="font-size-h5 font-weight-bolder text-light ">
+                Holiday Detail
               </div>
+
             </div>
-            <div className='row'>
-              <div className="card-spacer bg-white card-rounded col-md-12">
-                {/* calender part////// */}
-                <div>
-                  {/* <DateRangePicker
-        ranges={[selectionRange]}
-        onChange={handleSelect}
-      /> */}
-                  {/* <Calendar
-      localizer={localizer}
-      // events={myEventsList}
-      startAccessor="start"
-      endAccessor="end"
-      style={{ height: 500 }}
-    /> */}
-
-
-                  {/* <MuiPickersUtilsProvider utils={DateFnsUtils}>
-    <DatePicker
-  views={['year', 'month']}
-  label="Year and Month"
-  minDate={new Date('2012-03-01')}
-  maxDate={new Date('2023-06-01')}
-  value={value}
-  onChange={setValue}
-  renderInput={(params) => <TextField {...params} helperText={null} />}
-/>
-                      </MuiPickersUtilsProvider> */}
-
-                </div>
-
-                <div className="row m-0">
-                  <div className="col px-8 py-6 mr-8">
-                    <div className="font-size-sm text-muted font-weight-bold">Name:</div>
-                    <div className="font-size-h6 font-weight-bolder">
-                      {/* {location?.state?.state?.Obj.type.name} */}
-                    </div>
-                  </div>
-                  <div className="col px-8 py-6 mr-8" style={{ marginLeft: "20px" }}>
-                    <div className="font-size-sm text-muted font-weight-bold">Paid:</div>
-                    <div className="font-size-h6 font-weight-bolder">
-                      {/* {location?.state?.state?.Obj.type.paid == false ? "Yes" : "No"} */}
-                    </div>
-                  </div>
-                </div>
-
-
-
-
-
-                <div className="row m-0">
-                  <div className="col px-8 py-6 mr-8">
-                    <div className="font-size-sm text-muted font-weight-bold">
-                      Start Date:
-                    </div>
-                    <div className="font-size-p font-weight-bolder mt-3">
-                      {/* {location?.state?.state?.Obj.start_date} */}
-                    </div>
-                  </div>
-                  <div className="col px-8 py-6">
-                    <div className="font-size-sm text-muted font-weight-bold">
-                      End Date:
-                    </div>
-                    <div className="font-size-p font-weight-bolder mt-3">
-                      {/* {location?.state?.state?.Obj.end_date} */}
-                    </div>
-                  </div>
-                </div>
-
-
-
-
-                <div className="row m-0">
-                  <div className="col px-8 py-6 mr-8">
-                    <div className="font-size-sm text-muted font-weight-bold">Note:</div>
-                    <div className="font-size-p font-weight-bolder mt-3">
-                      {/* {location?.state?.state?.Obj.note} */}
-
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-
           </div>
+
+
+      </div>
+      <div  className="card-body row  p-0">
+        <div className='col-md-8'>
+       {
+        dataSearch.map((item)=>(
+        <div className="row mainqui mt-5">
+          <div className="col-lg-12 col-xxl-12 ">
+          <div className='row'>
+            <div className="card-spacer bg-white card-rounded col-md-12">
+              {/* calender part////// */}
+              <div>
+                {/* <DateRangePicker
+      ranges={[selectionRange]}
+      onChange={handleSelect}
+    /> */}
+                {/* <Calendar
+    localizer={localizer}
+    // events={myEventsList}
+    startAccessor="start"
+    endAccessor="end"
+    style={{ height: 500 }}
+  /> */}
+
+
+                {/* <MuiPickersUtilsProvider utils={DateFnsUtils}>
+  <DatePicker
+views={['year', 'month']}
+label="Year and Month"
+minDate={new Date('2012-03-01')}
+maxDate={new Date('2023-06-01')}
+value={value}
+onChange={setValue}
+renderInput={(params) => <TextField {...params} helperText={null} />}
+/>
+                    </MuiPickersUtilsProvider> */}
+
+              </div>
+
+              <div className="row m-0">
+                <div className="col px-8 py-6 mr-8">
+                  <div className="font-size-sm text-muted font-weight-bold">Name:</div>
+                  <div className="font-size-h6 font-weight-bolder">
+                    {item.type.name}
+                  </div>
+                </div>
+                <div className="col px-8 py-6 mr-8" style={{ marginLeft: "20px" }}>
+                  <div className="font-size-sm text-muted font-weight-bold">Status:</div>
+                  <div className="font-size-h6 font-weight-bolder">
+                   {item.status}
+                  </div>
+                </div>
+              </div>
+
+
+
+
+
+              <div className="row m-0">
+                <div className="col px-8 py-6 mr-8">
+                  <div className="font-size-sm text-muted font-weight-bold">
+                    Start Date:
+                  </div>
+                  <div className="font-size-p font-weight-bolder mt-3">
+                    {item.start_date}
+                  </div>
+                </div>
+                <div className="col px-8 py-6">
+                  <div className="font-size-sm text-muted font-weight-bold">
+                    End Date:
+                  </div>
+                  <div className="font-size-p font-weight-bolder mt-3">
+                    {item.end_date}
+                  </div>
+                </div>
+              </div>
+
+
+
+
+              <div className="row m-0">
+                <div className="col px-8 py-6 mr-8">
+                  <div className="font-size-sm text-muted font-weight-bold">Note:</div>
+                  <div className="font-size-p font-weight-bolder mt-3">
+                    {item.note}
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+        </div>
+
+        ))
+       }
+       </div>
           <div className="col-lg-4 col-xxl-4 ">
             <div className="row userCardquri">
-              <div className="col ">
+              <div style={{position:"absolute",top:"-63px"}} className="col ">
                 <div
 
                   className="d-flex rounded-top"
@@ -233,7 +291,7 @@ const ViewHolidays = () => {
                         Name
                       </div>
                       <div className="font-size-h5 font-weight-bolder">
-                        {/* {location?.state?.state?.Obj.user.username} */}
+                        {location?.state?.state?.Obj.username}
                       </div>
                     </div>
                     <div className="col px-8 py-3 rolequie">
@@ -241,7 +299,7 @@ const ViewHolidays = () => {
                         Email
                       </div>
                       <div className="font-size-h5 font-weight-bolder">
-                        {/* {location?.state?.state?.Obj.user.email} */}
+                        {location?.state?.state?.Obj.email}
                       </div>
                     </div>
                     <div className="col px-8 py-2 rolequie">
@@ -249,7 +307,25 @@ const ViewHolidays = () => {
                         Contact
                       </div>
                       <div className="font-size-h5 font-weight-bolder">
-                        {/* {location?.state?.state?.Obj.user.contact} */}
+                        {location?.state?.state?.Obj.contact}
+
+                      </div>
+                    </div>
+                    <div className="col px-8 py-2 rolequie">
+                      <div className="font-size-sm text-muted font-weight-bold">
+                        Joined At
+                      </div>
+                      <div className="font-size-h5 font-weight-bolder">
+                        {location?.state?.state?.Obj.employment_start_date}
+
+                      </div>
+                    </div>
+                    <div className="col px-8 py-2 rolequie">
+                      <div className="font-size-sm text-muted font-weight-bold">
+                      Address
+                      </div>
+                      <div className="font-size-h5 font-weight-bolder">
+                        {location?.state?.state?.Obj.address}
 
                       </div>
                     </div>
@@ -257,7 +333,7 @@ const ViewHolidays = () => {
                 </div>
               </div>
             </div>
-            <div className=' status-card'>
+            {/* <div className=' status-card'>
               <div className='headingstatus'>
                 <h4>Actions</h4>
               </div>
@@ -281,10 +357,9 @@ const ViewHolidays = () => {
                 </select>
                 <button disabled={buttonLoading} onClick={handleChange} className='updateStatusButton'>Update</button>
               </div>
-            </div>
+            </div> */}
 
           </div>
-        </div>
 
 
       </div>
