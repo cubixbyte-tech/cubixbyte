@@ -439,7 +439,7 @@ const AllHolidays = () => {
                                   <td className="text-center" key={item.id} style={{ border: "1px solid lightGray", height: "40px" }}>
                                     {/* <span className="tableDays text-black">{item.type?.name}</span> */}
 
-                                    <GiPalmTree color="green" />
+                                    <GiPalmTree size={20} color="green" />
 
                                     {
 
