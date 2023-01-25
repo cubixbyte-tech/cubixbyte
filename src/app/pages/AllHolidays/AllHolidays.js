@@ -73,10 +73,16 @@ const AllHolidays = () => {
   const [value, setValue] = useState();
   const [getDays, setGetDays] = useState([])
   const [tempList, settempList] = useState([])
+  const [dataCounter, setDataCounter] = useState(false)
 
   const [holidaysList, setHolidaysList] = useState([])
+  const [dateIndexList, setdateIndexList] = useState([])
 
   // structure that we have to do.
+
+  // useEffect(() => {
+
+  // }, [dataCounter])
 
 
 
@@ -93,6 +99,9 @@ const AllHolidays = () => {
 
   }, [])
 
+
+  console.log(holidaysList)
+  console.log(getDays)
 
 
   const getHolidaysCalendar = (date) => {
@@ -142,6 +151,7 @@ const AllHolidays = () => {
     let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`
 
     const customDateArray = [];
+    const customDateArray2 = [];
 
 
     while (date.getMonth() === month) {
@@ -149,14 +159,17 @@ const AllHolidays = () => {
         date: new Date(date).getDate(),
         day: moment(date).format("dd"),
         leave: 0,
-        fulldate: enddate.toString(),
+        fulldate: moment(date).format("YYYY-MM-DD"),
         leave: true
       });
       date.setDate(date.getDate() + 1);
+      customDateArray2.push(moment(date).format("YYYY-MM-DD"))
     }
+
 
     console.log("arrayyyy ===>", customDateArray);
     setGetDays(customDateArray)
+    setdateIndexList(customDateArray2)
 
     let dataList = [...payload]
 
@@ -280,12 +293,29 @@ const AllHolidays = () => {
 
   console.log("getDays==>", tempList)
 
-  function userExists(username, arr) {
-    return arr.some(function (el) {
-      return el.fulldate == username;
-    });
+  function userExists(item) {
+    // let array = [...getDays]
+
+    // let apiDate = new Date(item.day)
+    // console.log("hey baby this is month", apiDate)
+
+
+    // array.map((data) => {
+    //   let currentDate = new Date(data.fulldate)
+    //   console.log("date matched baby", moment(apiDate).isSame(currentDate))
+    //   if (moment(data.fulldate, "YYYY-MM-DD").isSame(moment(item.day, "YYYY-MM-DD"))) {
+    //     return true
+    //   }
+    //   else {
+    //     return false
+    //   }
+    // })
+
+
   }
 
+
+  console.log("data counter", dataCounter)
 
 
 
@@ -387,40 +417,55 @@ const AllHolidays = () => {
               </thead>
               <tbody>
                 {
-                  holidaysList.map(use => (
-                    <tr>
-                      {
-                        // getDays.map((day) => (
-                        use.leaves?.map((item) => (
-                          userExists(item.day,use.leaves) ?
-                            <OverlayTrigger
-                              key={item.id}
-                              placement={'top'}
-                              overlay={
-                                <Tooltip id={`tooltip-${item.type.name}`}>
-                                  <strong>{item.type.name}</strong>.
-                                </Tooltip>
-                              }
-                            >
-                              <td className="text-center" key={item.id} style={{ border: "1px solid lightGray", height: "40px" }}>
-                                {/* <span className="tableDays text-black">{item.type?.name}</span> */}
+                  holidaysList.map((use) => {
+                    let dataArray = []
+                    return (
+                      <tr>
+                        {
+                          // getDays.map((day) => (
+                          use.leaves?.map((item, dataIndex) => {
+                            // userExists(item)
+                            return (
+                              dateIndexList.includes(item.day) ?
+                                <OverlayTrigger
+                                  key={item.id}
+                                  placement={'top'}
+                                  overlay={
+                                    <Tooltip id={`tooltip-${item.type.name}`}>
+                                      <strong>{item.type.name}</strong>.
+                                    </Tooltip>
+                                  }
+                                >
+                                  <td className="text-center" key={item.id} style={{ border: "1px solid lightGray", height: "40px" }}>
+                                    {/* <span className="tableDays text-black">{item.type?.name}</span> */}
 
-                                {
-                                  item.type.name == 'Annual leave' ?
-                                    <GiPalmTree color="green" /> : null
-                                }
-                              </td>
-                            </OverlayTrigger>
+                                    <GiPalmTree color="green" />
 
-                            : <td className="text-center" key={item.id} style={{ border: "1px solid lightGray", height: "40px" }}>
+                                    {
 
-                            </td>
+                                      console.log("item.type", item)
 
-                        ))
-                        // ))
-                      }
-                    </tr>
-                  ))
+
+                                      // dateIndexList.includes(item.day) ?
+                                      // <GiPalmTree color="green" />
+                                      //  : null
+                                    }
+                                  </td>
+                                </OverlayTrigger>
+                                :
+                                <td className="text-center" key={dataIndex} style={{ border: "1px solid lightGray", height: "40px" }}>
+
+                                </td>
+
+                            )
+
+                          })
+
+                        }
+
+                      </tr>
+                    )
+                  })
                 }
               </tbody>
             </Table>
