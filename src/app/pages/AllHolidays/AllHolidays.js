@@ -13,11 +13,12 @@ import { payload } from './data.json'
 // import { Tooltip } from '@material-ui/core';
 import { baseUrl } from "../../../services/config";
 import { toast } from "react-hot-toast";
-import { GiPalmTree } from 'react-icons/gi'
+import { GiPalmTree } from 'react-icons/gi' 
 import { BsFillCircleFill, BsCircleHalf } from 'react-icons/bs'
 import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import Tooltip from 'react-bootstrap/Tooltip';
 import { Avatar } from '@material-ui/core';
+import { hahaleaves } from "./haha";
 
 
 
@@ -25,47 +26,6 @@ const AllHolidays = () => {
 
 
   const authtoken = localStorage.getItem("userToken");
-
-
-  let testingArrayList = [
-    {
-      name: "kamran",
-      leave: [
-        {
-          date: 10,
-          day: "monday",
-          leave: true,
-          type: {
-            name: "",
-            icon: ""
-          },
-          duration: null,
-        }, {
-          date: 10,
-          day: "monday",
-          leave: false,
-          duration: null,
-        }
-      ]
-    },
-    {
-      name: "Haseeb",
-      leave: [
-        {
-          date: 10,
-          day: "tue",
-          leave: true,
-          duration: null,
-        }, {
-          date: 10,
-          day: "wed",
-          leave: false,
-          duration: null,
-        }
-      ]
-    }
-  ]
-
 
 
 
@@ -77,14 +37,6 @@ const AllHolidays = () => {
 
   const [holidaysList, setHolidaysList] = useState([])
   const [dateIndexList, setdateIndexList] = useState([])
-
-  // structure that we have to do.
-
-  // useEffect(() => {
-
-  // }, [dataCounter])
-
-
 
   useEffect(() => {
 
@@ -104,9 +56,199 @@ const AllHolidays = () => {
   console.log(getDays)
 
 
-  const getHolidaysCalendar = (date) => {
+  let laa = [
+    {
+      id: 12,
+      date: '2023-01-01',
+      isShown: true,
+    },
+    {
+      id: 13,
+      date: '2023-01-02',
+      isShown: true,
+    },
+    {
+      id: 14,
+      date: '2023-01-03',
+      isShown: true,
+    },
+    {
+      id: 15,
+      date: '2023-01-04',
+      isShown: false,
+    },
+    {
+      id: 16,
+      date: '2023-01-05',
+      isShown: false,
+    },
+    {
+      id: 17,
+      date: '2023-01-06',
+      isShown: true,
+    },
+    {
+      id: 18,
+      date: '2023-01-07',
+      isShown: true,
+    },
+    {
+      id: 16,
+      date: '2023-01-09',
+      isShown: false,
+    },
+    {
+      id: 16,
+      date: '2023-01-10',
+      isShown: true,
+    },
+    {
+      id: 16,
+      date: '2023-01-11',
+      isShown: true,
+    },
+    {
+      id: 16,
+      date: '2023-01-12',
+      isShown: true,
+    },
+    {
+      id: 16,
+      date: '2023-01-13',
+      isShown: true,
+    },
+    {
+      id: 16,
+      date: '2023-01-14',
+      isShown: true,
+    },
+    {
+      id: 16,
+      date: '2023-01-15',
+      isShown: true,
+    },
+    {
+      id: 16,
+      date: '2023-01-16',
+      isShown: true,
+    },
+    {
+      id: 16,
+      date: '2023-01-17',
+      isShown: true,
+    },
+    {
+      id: 16,
+      date: '2023-01-18',
+      isShown: true,
+    },
+    {
+      id: 16,
+      date: '2023-01-19',
+      isShown: true,
+    },
+    {
+      id: 163,
+      date: '2023-01-20',
+      isShown: true,
+    },
+    {
+      id: 216,
+      date: '2023-01-21',
+      isShown: false,
+    },
+    {
+      id: 162,
+      date: '2023-01-22',
+      isShown: true,
+    },
+    {
+      id: 126,
+      date: '2023-01-23',
+      isShown: true,
+    },
+    {
+      id: 1621,
+      date: '2023-01-24',
+      isShown: false,
+    },
+    {
+      id: 16,
+      date: '2023-01-25',
+      isShown: true,
+    },
+    {
+      id: 16,
+      date: '2023-01-26',
+      isShown: true,
+    },
+    {
+      id: 16,
+      date: '2023-01-27',
+      isShown: false,
+    },
+    {
+      id: 16,
+      date: '2023-01-28',
+      isShown: true,
+    },
+    {
+      id: 16,
+      date: '2023-01-29',
+      isShown: true,
+    },
+    {
+      id: 16,
+      date: '2023-01-30',
+      isShown: false,
+    },
+    {
+      id: 16,
+      date: '2023-01-31',
+      isShown: true,
+    },
+    {
+      id: 16,
+      date: '2023-01-05',
+      isShown: true,
+    },
+  ]
 
-    fetch(`${baseUrl}/mgmt/leave-calendar/${date}`, {
+  const getHolidaysCalendar = (apidate) => {
+
+    let year = new Date().getFullYear();
+    let month = new Date().getMonth();
+
+    const date = new Date(year, month, 1);
+
+    let d = new Date()
+    var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2)
+    var curr_date = ("0" + (d.getDate())).slice(-2)
+    let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`
+
+    const customDateArray = [];
+    const customDateArray2 = [];
+
+
+    while (date.getMonth() === month) {
+      customDateArray.push({
+        date: new Date(date).getDate(),
+        day: moment(date).format("dd"),
+        leave: 0,
+        fulldate: moment(date).format("YYYY-MM-DD"),
+        leave: true
+      });
+      date.setDate(date.getDate() + 1);
+      customDateArray2.push(moment(date).format("YYYY-MM-DD"))
+    }
+
+
+    console.log(customDateArray)
+
+    let myarr = []
+
+
+    fetch(`${baseUrl}/mgmt/leave-calendar/${apidate}`, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -116,14 +258,43 @@ const AllHolidays = () => {
         if (data.metadata.success) {
           // setHolidaysList(data.payload)
           let list = data.payload
+          let newarr = []
+
+          // first array manipulate
           data.payload.forEach((element, index) => {
             element.leaves.map((leav, i) => {
-              leav['holi'] = new Date(leav.day).getDate()
+              // let d1 = `${new Date(customdate.fulldate).getFullYear()}-${new Date(customdate.fulldate).getMonth() + 1}-${new Date(customdate.fulldate).getDate()}`
+              // let d2 = `${new Date(leav.day).getFullYear()}-${new Date(leav.day).getMonth() + 1}-${new Date(leav.day).getDate()}`
+
+              // leav['holi'] = new Date(leav.day).getDate()
+              // // leav['holi_leaves'] = laa
+              leav['isShown'] = false
+              // leav['kanjardate'] = customdate.fulldate
               list[index].leaves[i] = leav
             })
           });
 
+          /// 2nd calculation :p 
+
+          list.forEach((payloaddata, listIndex) => {
+            payloaddata.leaves.map((liston, listonIndex) => {
+              customDateArray.forEach((dayone, index) => {
+                let d1 = `${new Date(dayone.fulldate).getFullYear()}-${new Date(dayone.fulldate).getMonth() + 1}-${new Date(dayone.fulldate).getDate()}`
+                let d2 = `${new Date(liston.day).getFullYear()}-${new Date(liston.day).getMonth() + 1}-${new Date(liston.day).getDate()}`
+                if (d1 == d2) {
+                  list[listIndex].leaves[listonIndex].isShown = true
+                  // myarr.push({
+                  //   ...liston,
+                  //   isShown: true
+                  // })
+                }
+              })
+            })
+          })
+
           setHolidaysList(list)
+
+          console.log("my list", list)
 
 
         } else if (!data.metadata.success) {
@@ -137,6 +308,9 @@ const AllHolidays = () => {
         console.log(err)
       })
   }
+
+
+  // const getStatus
 
 
   useEffect(() => {
@@ -198,7 +372,6 @@ const AllHolidays = () => {
       }
 
     })
-
     settempList(arrayList)
     console.log("arrayList", arrayList)
     // settempList(arrayList)
@@ -423,16 +596,16 @@ const AllHolidays = () => {
                       <tr>
                         {
                           // getDays.map((day) => (
-                          use.leaves?.map((item, dataIndex) => {
+                          hahaleaves?.map((item, dataIndex) => {
                             // userExists(item)
                             return (
-                              dateIndexList.includes(item.day) ?
+                              item.isShown ?
                                 <OverlayTrigger
                                   key={item.id}
                                   placement={'top'}
                                   overlay={
-                                    <Tooltip id={`tooltip-${item.type.name}`}>
-                                      <strong>{item.type.name}</strong>.
+                                    <Tooltip id={`tooltip-${item.date}`}>
+                                      <strong>{item.date}</strong>.
                                     </Tooltip>
                                   }
                                 >
@@ -441,15 +614,12 @@ const AllHolidays = () => {
 
                                     <GiPalmTree size={20} color="green" />
 
-                                    {
-
-                                      console.log("item.type", item)
 
 
-                                      // dateIndexList.includes(item.day) ?
-                                      // <GiPalmTree color="green" />
-                                      //  : null
-                                    }
+                                    {/* dateIndexList.includes(item.day) ?
+                                      <GiPalmTree color="green" />
+                                       : null */}
+
                                   </td>
                                 </OverlayTrigger>
                                 :

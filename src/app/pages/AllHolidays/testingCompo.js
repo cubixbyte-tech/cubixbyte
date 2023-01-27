@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import moment from "moment";
 
 
-let apiData =  [
+let apiData = [
     {
         "first_name": "System",
         "last_name": "User",
@@ -161,46 +161,97 @@ let apiData =  [
 function TestingCompo() {
 
 
+    const yearsListArray = ["1", '2', '3', '4', '5', '6']
+
+    let apiList = [
+        {
+            userName: "sami",
+            leaves: [
+                {
+                    day: '2',
+                },
+                {
+                    day: '10'
+                }
+            ]
+        },
+        {
+            userName: "ahmad",
+            leaves: [
+                {
+                    day: '14',
+                },
+                {
+                    day: '3'
+                }
+            ]
+        }
+    ]
+
+
     const [getDays, setGetDays] = useState([])
 
 
 
     useEffect(() => {
+
+    }, [])
+
+
+    const datePusher = async () => {
         let year = new Date().getFullYear();
         let month = new Date().getMonth();
-    
+
         const date = new Date(year, month, 1);
-    
+
         let d = new Date()
         var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2)
         var curr_date = ("0" + (d.getDate())).slice(-2)
         let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`
-    
+
         const customDateArray = [];
         const customDateArray2 = [];
-    
-    
+
+
         while (date.getMonth() === month) {
-          customDateArray.push({
-            date: new Date(date).getDate(),
-            day: moment(date).format("dd"),
-            leave: 0,
-            fulldate: moment(date).format("YYYY-MM-DD"),
-            leave: true
-          });
-          date.setDate(date.getDate() + 1);
-          customDateArray2.push(moment(date).format("YYYY-MM-DD"))
+            customDateArray.push({
+                date: new Date(date).getDate(),
+                day: moment(date).format("dd"),
+                leave: 0,
+                fulldate: moment(date).format("YYYY-MM-DD"),
+                leave: true
+            });
+            date.setDate(date.getDate() + 1);
+            customDateArray2.push(moment(date).format("YYYY-MM-DD"))
         }
-    
-    
+
+
         console.log("arrayyyy ===>", customDateArray);
         setGetDays(customDateArray)
-    }, [])
+    }
+
+
+    const dataExtractor = async () => {
+
+        let lengthCounter = apiList.length
+
+
+        yearsListArray.map((item) => {
+
+        })
+
+
+    }
+
+
+    const dataSetter = async () => {
+
+    }
 
 
     return (
         <div>
-            
+
         </div>
     )
 }
