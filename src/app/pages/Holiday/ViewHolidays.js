@@ -37,7 +37,7 @@ const ViewHolidays = () => {
   const { id } = params
   const { Obj } = location.state.state
 
-
+const [chapi,setChapi]=useState(true)
 
 
   useEffect(() => {
@@ -130,17 +130,21 @@ const ViewHolidays = () => {
        <div className=''>
        <div className='row' style={{paddingBottom:"20px",paddingTop:"10px"}}>
          <div className='col-md-3'>
+        {chapi?  <div style={{position:"absolute",backgroundColor:"#F0F0F0",height:"18px",width:"90px",top:"20px",zIndex:1}}>
+
+          </div>:null}
          <MuiPickersUtilsProvider utils={DateFnsUtils}>
               <DatePicker
+               
                 views={["year", "month"]}
                 label="Year and Month"
-             
                 value={value}
                 onChange={(dateee) => {
                   setValue(dateee)
+                  setChapi(false)
                   console.log("date===>", dateee);
                   let year = new Date(dateee).getFullYear();
-                  let month = new Date(dateee).getMonth();
+                  let month = new Date(dateee).getMonth()+1;
                   setfilterMonth(month)
                   setfilterYear(year)
                 }}
@@ -167,7 +171,7 @@ const ViewHolidays = () => {
       <div  className="card-body row  p-0">
         <div className='col-md-8'>
        {
-        dataSearch.map((item)=>(
+       dataSearch.length>0? dataSearch.map((item)=>(
         <div className="row mainqui mt-5">
           <div className="col-lg-12 col-xxl-12 ">
           <div className='row'>
@@ -258,7 +262,7 @@ renderInput={(params) => <TextField {...params} helperText={null} />}
         </div>
         </div>
 
-        ))
+        )):<h3 className='text-center mt-7'>No Data Found</h3>
        }
        </div>
           <div className="col-lg-4 col-xxl-4 ">
