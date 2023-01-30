@@ -251,7 +251,70 @@ function TestingCompo() {
 
     return (
         <div>
+   <div className="col-md-10">
+            <Table responsive className="mt-5">
+              <thead>
+                <tr id="tbl">
+                  {
+                    getDays?.map((item) => (
+                      <th key={item.id} style={{ border: "1px solid lightGray" }}>
+                        {item.date}
+                        <span className="tableDays">{item.day}</span>
 
+                      </th>
+                    ))
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  holidaysList.map((use) => {
+                    let dataArray = []
+                    return (
+                      <tr>
+                        {
+                          // getDays.map((day) => (
+                          hahaleaves?.map((item, dataIndex) => {
+                            // userExists(item)
+                            return (
+                              item.isShown ?
+                                <OverlayTrigger
+                                  key={item.id}
+                                  placement={'top'}
+                                  overlay={
+                                    <Tooltip id={`tooltip-${item.date}`}>
+                                      <strong>{item.date}</strong>.
+                                    </Tooltip>
+                                  }
+                                >
+                                  <td className="text-center" key={item.id} style={{ border: "1px solid lightGray", height: "40px" }}>
+                                    {/* <span className="tableDays text-black">{item.type?.name}</span> */}
+
+                                    <GiPalmTree size={20} color="green" />
+                                    {/* dateIndexList.includes(item.day) ?
+                                      <GiPalmTree color="green" />
+                                       : null */}
+
+                                  </td>
+                                </OverlayTrigger>
+                                :
+                                <td className="text-center" key={dataIndex} style={{ border: "1px solid lightGray", height: "40px" }}>
+
+                                </td>
+
+                            )
+
+                          })
+
+                        }
+
+                      </tr>
+                    )
+                  })
+                }
+              </tbody>
+            </Table>
+          </div>
         </div>
     )
 }

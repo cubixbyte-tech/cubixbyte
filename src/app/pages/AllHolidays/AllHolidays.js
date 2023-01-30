@@ -13,13 +13,13 @@ import { payload } from './data.json'
 // import { Tooltip } from '@material-ui/core';
 import { baseUrl } from "../../../services/config";
 import { toast } from "react-hot-toast";
-import { GiPalmTree } from 'react-icons/gi' 
+import { GiPalmTree } from 'react-icons/gi'
 import { BsFillCircleFill, BsCircleHalf } from 'react-icons/bs'
 import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import Tooltip from 'react-bootstrap/Tooltip';
 import { Avatar } from '@material-ui/core';
 import { hahaleaves } from "./haha";
-
+import { DatePicker as AntdDatePicker } from 'antd';
 
 
 const AllHolidays = () => {
@@ -261,36 +261,35 @@ const AllHolidays = () => {
           let newarr = []
 
           // first array manipulate
-          data.payload.forEach((element, index) => {
-            element.leaves.map((leav, i) => {
-              // let d1 = `${new Date(customdate.fulldate).getFullYear()}-${new Date(customdate.fulldate).getMonth() + 1}-${new Date(customdate.fulldate).getDate()}`
-              // let d2 = `${new Date(leav.day).getFullYear()}-${new Date(leav.day).getMonth() + 1}-${new Date(leav.day).getDate()}`
+          // data.payload.forEach((element, index) => {
+          //   element.leaves.map((leav, i) => {
+          //     leav['isShown'] = false
+          //     list[index].leaves[i] = leav
+          //   })
+          // });
+          data.payload.map((element, index) => {
+            element['header'] = customDateArray
 
-              // leav['holi'] = new Date(leav.day).getDate()
-              // // leav['holi_leaves'] = laa
-              leav['isShown'] = false
-              // leav['kanjardate'] = customdate.fulldate
-              list[index].leaves[i] = leav
-            })
+            list[index] = element
+            // element.leaves.map((leav, i) => {
+            //   leav['isShown'] = false
+            //   list[index].leaves[i] = leav
+            // })
           });
 
           /// 2nd calculation :p 
+          // list.forEach((payloaddata, listIndex) => {
+          //   payloaddata.leaves.map((liston, listonIndex) => {
+          //     customDateArray.forEach((dayone, index) => {
+          //       let d1 = `${new Date(dayone.fulldate).getFullYear()}-${new Date(dayone.fulldate).getMonth() + 1}-${new Date(dayone.fulldate).getDate()}`
+          //       let d2 = `${new Date(liston.day).getFullYear()}-${new Date(liston.day).getMonth() + 1}-${new Date(liston.day).getDate()}`
+          //       if (d1 == d2) {
+          //         list[listIndex].leaves[listonIndex].isShown = true
 
-          list.forEach((payloaddata, listIndex) => {
-            payloaddata.leaves.map((liston, listonIndex) => {
-              customDateArray.forEach((dayone, index) => {
-                let d1 = `${new Date(dayone.fulldate).getFullYear()}-${new Date(dayone.fulldate).getMonth() + 1}-${new Date(dayone.fulldate).getDate()}`
-                let d2 = `${new Date(liston.day).getFullYear()}-${new Date(liston.day).getMonth() + 1}-${new Date(liston.day).getDate()}`
-                if (d1 == d2) {
-                  list[listIndex].leaves[listonIndex].isShown = true
-                  // myarr.push({
-                  //   ...liston,
-                  //   isShown: true
-                  // })
-                }
-              })
-            })
-          })
+          //       }
+          //     })
+          //   })
+          // })
 
           setHolidaysList(list)
 
@@ -490,7 +489,9 @@ const AllHolidays = () => {
 
   console.log("data counter", dataCounter)
 
-
+  const onChangeDate = (date, dateString) => {
+    console.log(date, dateString);
+  };
 
   return (
     <>
@@ -498,7 +499,7 @@ const AllHolidays = () => {
         style={{ marginTop: "10px", marginBottom: "10px", padding: "15px" }}
       >
         <div className="row">
-          <div className="col-md-6">
+          <div className="col-md-3">
             <MuiPickersUtilsProvider utils={DateFnsUtils}>
               <DatePicker
                 views={["year", "month"]}
@@ -542,7 +543,41 @@ const AllHolidays = () => {
               />
             </MuiPickersUtilsProvider>
           </div>
-          <div className="col-md-6 d-flex justify-content-end">
+
+          <div className="col-lg-2">
+            <small className="form-text text-muted">
+              <b>Filter</b> by holiday Type
+            </small>
+            <select
+              className="form-control"
+              placeholder="Filter by Role"
+              name="type"
+            // onChange={(e) => {
+            //   setstatus_name(e.target.value);
+            // }}
+            // value={status_name}
+            >
+              <option value="">All</option>
+              {
+                ['Annual Leaves', 'Sickness', 'WFH'].map(statu => (
+                  <option key={statu} value={statu}>{statu}</option>
+                ))
+              }
+            </select>
+
+          </div>
+
+
+          <div className="col-md-2">
+            <small className="form-text text-muted">
+              <b>Filter</b> by date
+            </small>
+            <AntdDatePicker style={{ height: 38 }} onChange={onChangeDate} />
+          </div>
+
+
+
+          <div className="col-md-5 d-flex justify-content-end">
             <div className="m-3">
               <b>Annual leave:</b>
               <GiPalmTree className="ml-2" size={25} color="green" />
@@ -578,11 +613,14 @@ const AllHolidays = () => {
               <thead>
                 <tr id="tbl">
                   {
-                    getDays?.map((item) => (
+                    holidaysList?.map((item) => (
                       <th key={item.id} style={{ border: "1px solid lightGray" }}>
-                        {item.date}
-                        <span className="tableDays">{item.day}</span>
-
+                        {
+                          item.header.map(head => (
+                            <span className="tableDays">{head.date}</span>
+                          ))
+                        }
+                        {/* {item.date} */}
                       </th>
                     ))
                   }
@@ -596,36 +634,33 @@ const AllHolidays = () => {
                       <tr>
                         {
                           // getDays.map((day) => (
-                          hahaleaves?.map((item, dataIndex) => {
+                          use.leaves?.map((item, dataIndex) => {
                             // userExists(item)
                             return (
-                              item.isShown ?
-                                <OverlayTrigger
-                                  key={item.id}
-                                  placement={'top'}
-                                  overlay={
-                                    <Tooltip id={`tooltip-${item.date}`}>
-                                      <strong>{item.date}</strong>.
-                                    </Tooltip>
-                                  }
-                                >
-                                  <td className="text-center" key={item.id} style={{ border: "1px solid lightGray", height: "40px" }}>
-                                    {/* <span className="tableDays text-black">{item.type?.name}</span> */}
 
-                                    <GiPalmTree size={20} color="green" />
+                              <OverlayTrigger
+                                key={item.id}
+                                placement={'top'}
+                                overlay={
+                                  <Tooltip id={`tooltip-${item.date}`}>
+                                    <strong>{item.date}</strong>.
+                                  </Tooltip>
+                                }
+                              >
+                                <td className="text-center" key={item.id} style={{ border: "1px solid lightGray", height: "40px" }}>
+                                  {/* <span className="tableDays text-black">{item.type?.name}</span> */}
 
-
-
-                                    {/* dateIndexList.includes(item.day) ?
+                                  <GiPalmTree size={20} color="green" />
+                                  {/* dateIndexList.includes(item.day) ?
                                       <GiPalmTree color="green" />
                                        : null */}
 
-                                  </td>
-                                </OverlayTrigger>
-                                :
-                                <td className="text-center" key={dataIndex} style={{ border: "1px solid lightGray", height: "40px" }}>
-
                                 </td>
+                              </OverlayTrigger>
+                              // :
+                              // <td className="text-center" key={dataIndex} style={{ border: "1px solid lightGray", height: "40px" }}>
+
+                              // </td>
 
                             )
 
@@ -641,6 +676,54 @@ const AllHolidays = () => {
             </Table>
           </div>
         </div>
+
+
+        <p>Next game</p>
+
+        {
+          holidaysList.map((item, index) => (
+            <div>
+              <div>
+                <p>{item.first_name}</p>
+              </div>
+              <div className="col-md-3 d-flex">
+                {
+                  item.header.map((head, headIndex) => (
+                    <div>
+                      {head.date}
+                    </div>
+                  ))
+                }
+              </div>
+                {
+                  item.leaves.map((leav, leavIndex) => (
+                    <div className="d-flex">
+                      {
+                        item.header.includes(leav.day) ?
+                          <td className="text-center" key={leavIndex} style={{ border: "1px solid lightGray", height: "40px" }}>
+                            {leav.day}
+                          </td>
+                          :
+                          <td className="text-center" key={leavIndex} style={{ border: "1px solid lightGray", height: "40px" }}>
+                              kuch bni
+                          </td>
+                      }
+                    </div>
+                  ))
+                }
+            </div>
+          ))
+        }
+
+
+
+
+
+
+
+
+
+
       </Paper>
     </>
   );

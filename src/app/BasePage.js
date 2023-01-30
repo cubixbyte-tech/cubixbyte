@@ -13,6 +13,8 @@ import { HolidayTypes } from "./pages/HolidayTypes/HolidayTypes";
 import ViewHolidays from "./pages/Holiday/ViewHolidays";
 import Settings from "./pages/Settings/Settings";
 import AllHolidays from "./pages/AllHolidays/AllHolidays";
+import Equipments from "./pages/Equipments/Equipments";
+import Orders from "./pages/Orders/Orders";
 
 const GoogleMaterialPage = lazy(() =>
   import("./modules/GoogleMaterialExamples/GoogleMaterialPage")
@@ -48,6 +50,8 @@ export default function BasePage() {
         <ContentRoute path="/holiday" component={Holiday} />
         <ContentRoute path="/view-holiday/:id" component={ViewHolidays} />
         <ContentRoute path="/allHolidays" component={AllHolidays} />
+        <ContentRoute path="/equipments" component={Equipments} />
+        <ContentRoute path="/manage-orders" component={Orders} />
         <Route path="/user-managment" component={UserManagment} />
         <Route path="/holidaytypes" component={HolidayTypes} />
         <Route path="/leave-settings" component={Settings} />

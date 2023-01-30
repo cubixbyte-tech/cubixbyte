@@ -324,19 +324,31 @@ export function AsideMenuList({ layoutProps }) {
 
 
         {/* end::Menu Nav */}
-        {/* 
+        
 
         <li
-          className={`menu-item ${getMenuItemActive("/user-managment", false)}`}
+          className={`menu-item ${getMenuItemActive("/equipments", false)}`}
           aria-haspopup="true"
         >
-          <NavLink className="menu-link" to="/user-managment">
+          <NavLink className="menu-link" to="/equipments">
             <span className="svg-icon menu-icon">
               <SVG src={toAbsoluteUrl("/media/svg/icons/Home/Library.svg")} />
             </span>
-            <span className="menu-text">User Managment</span>
+            <span className="menu-text">Equipments</span>
           </NavLink>
-        </li> */}
+        </li>
+
+        <li
+          className={`menu-item ${getMenuItemActive("/manage-orders", false)}`}
+          aria-haspopup="true"
+        >
+          <NavLink className="menu-link" to="/manage-orders">
+            <span className="svg-icon menu-icon">
+              <SVG src={toAbsoluteUrl("/media/svg/icons/Home/Library.svg")} />
+            </span>
+            <span className="menu-text">Orders</span>
+          </NavLink>
+        </li>
 
 
 
