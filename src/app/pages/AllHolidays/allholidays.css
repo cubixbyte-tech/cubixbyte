@@ -107,3 +107,18 @@ html {
     text-transform: none;
     font-family: Arial, helvetica, sans-serif;
 }
+
+
+.box{
+    height: 50px;
+    width: 50px;
+    border: 1px solid #C6C5C9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* padding: 9px; */
+}
+.aqalsay{
+    position: absolute;
+    left: 20px;
+}

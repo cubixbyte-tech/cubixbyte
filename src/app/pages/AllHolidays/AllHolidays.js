@@ -269,13 +269,28 @@ const AllHolidays = () => {
           // });
           data.payload.map((element, index) => {
             element['header'] = customDateArray
-
             list[index] = element
             // element.leaves.map((leav, i) => {
             //   leav['isShown'] = false
             //   list[index].leaves[i] = leav
             // })
           });
+
+
+          //2nd function 
+
+
+          let secondList = list
+
+
+          list.map((pehli, pehliIndex) => {
+            pehli.leaves.map((leav, i) => {
+              leav['subHeader'] = customDateArray
+              leav['thisday'] = new Date(leav.day).getDate()
+              secondList[pehliIndex].leaves[i] = leav
+            })
+
+          })
 
           /// 2nd calculation :p 
           // list.forEach((payloaddata, listIndex) => {
@@ -291,9 +306,9 @@ const AllHolidays = () => {
           //   })
           // })
 
-          setHolidaysList(list)
+          setHolidaysList(secondList)
 
-          console.log("my list", list)
+          console.log("my list", secondList)
 
 
         } else if (!data.metadata.success) {
@@ -493,6 +508,20 @@ const AllHolidays = () => {
     console.log(date, dateString);
   };
 
+
+
+  function checkandBalance(arr, name) {
+
+    const { length } = arr;
+    const id = length + 1;
+    const found = arr.some(el => el.day === name);
+
+    // if (!found) arr.push({ id, day: name });
+    return found;
+  }
+
+
+
   return (
     <>
       <Paper
@@ -593,7 +622,7 @@ const AllHolidays = () => {
           </div>
 
         </div>
-        <div className="row">
+        {/* <div className="row">
 
           <div className="col-md-2">
             <div className="mt-8 mx-5">
@@ -620,7 +649,7 @@ const AllHolidays = () => {
                             <span className="tableDays">{head.date}</span>
                           ))
                         }
-                        {/* {item.date} */}
+
                       </th>
                     ))
                   }
@@ -633,11 +662,8 @@ const AllHolidays = () => {
                     return (
                       <tr>
                         {
-                          // getDays.map((day) => (
                           use.leaves?.map((item, dataIndex) => {
-                            // userExists(item)
                             return (
-
                               <OverlayTrigger
                                 key={item.id}
                                 placement={'top'}
@@ -648,20 +674,9 @@ const AllHolidays = () => {
                                 }
                               >
                                 <td className="text-center" key={item.id} style={{ border: "1px solid lightGray", height: "40px" }}>
-                                  {/* <span className="tableDays text-black">{item.type?.name}</span> */}
-
                                   <GiPalmTree size={20} color="green" />
-                                  {/* dateIndexList.includes(item.day) ?
-                                      <GiPalmTree color="green" />
-                                       : null */}
-
                                 </td>
                               </OverlayTrigger>
-                              // :
-                              // <td className="text-center" key={dataIndex} style={{ border: "1px solid lightGray", height: "40px" }}>
-
-                              // </td>
-
                             )
 
                           })
@@ -675,47 +690,85 @@ const AllHolidays = () => {
               </tbody>
             </Table>
           </div>
+        </div> */}
+
+
+        {/* <p>Next game</p> */}
+        <div className="row">
+          <div className="con1 col-md-1 mt-2">
+            <h5>Users</h5>
+          </div>
+          <div className="con2 col-md-11 d-flex">
+            {
+              getDays.map((head, headIndex) => (
+                <div className="box">
+                  <b>{head.date}</b>
+                </div>
+              ))
+            }
+          </div>
+
+
+        </div>
+        {/* <div className="d-flex">
+       
+        </div> */}
+
+        <div className="row">
+
+          <div className="con1 col-md-1 mt-2">
+            {
+              holidaysList.map((user, i) => (
+                <h5 style={{ height: 50, width: 50 }}>{user.first_name}</h5>
+              ))
+            }
+          </div>
+          <div className="con2 col-md-11">
+            {
+              holidaysList.map((item, index) => (
+                <div>
+                  <div className="d-flex">
+                    {/* <div className="aqalsay">
+                      <p>{item.first_name}</p>
+                    </div> */}
+                    {
+                      getDays.map((leav, leavIndex) => (
+                        <div className="d-flex box">
+                          {
+                            checkandBalance(item.leaves, leav.fulldate)
+                              ?
+                              <OverlayTrigger
+                                key={item.id}
+                                placement={'top'}
+                                overlay={
+                                  <Tooltip id={`tooltip-${leav.day}`}>
+                                    <strong>{leav.fulldate}</strong>.
+                                  </Tooltip>
+                                }
+                              >
+                                <GiPalmTree size={20} color="green" />
+
+                              </OverlayTrigger>
+                              :
+                              ''
+                          }
+                        </div>
+                      ))
+                    }
+                  </div>
+                </div>
+              ))
+            }
+
+          </div>
+
+
         </div>
 
 
-        <p>Next game</p>
-
-        {
-          holidaysList.map((item, index) => (
-            <div>
-              <div>
-                <p>{item.first_name}</p>
-              </div>
-              <div className="col-md-3 d-flex">
-                {
-                  item.header.map((head, headIndex) => (
-                    <div>
-                      {head.date}
-                    </div>
-                  ))
-                }
-              </div>
-                {
-                  item.leaves.map((leav, leavIndex) => (
-                    <div className="d-flex">
-                      {
-                        item.header.includes(leav.day) ?
-                          <td className="text-center" key={leavIndex} style={{ border: "1px solid lightGray", height: "40px" }}>
-                            {leav.day}
-                          </td>
-                          :
-                          <td className="text-center" key={leavIndex} style={{ border: "1px solid lightGray", height: "40px" }}>
-                              kuch bni
-                          </td>
-                      }
-                    </div>
-                  ))
-                }
-            </div>
-          ))
-        }
 
 
+        {/* NOw we will check if item is already exits in array then show box otherwise show date */}
 
 
 

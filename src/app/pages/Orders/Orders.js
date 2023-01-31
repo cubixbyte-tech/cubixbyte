@@ -22,7 +22,9 @@ import { baseUrl } from "../../../services/config";
 import { toast } from "react-hot-toast";
 import { getSelectRow } from "../../../_metronic/_helpers";
 import ToolkitProvider, { CSVExport } from 'react-bootstrap-table2-toolkit';
-
+import { CustomersGrouping } from "../../modules/ECommerce/pages/customers/customers-grouping/CustomersGrouping";
+import GroupingTable from "./GroupingTable/GroupingTable";
+import UpdateStatus from "../../components/UpdateStatus/UpdateStatus";
 
 export default function Orders() {
 
@@ -52,7 +54,7 @@ export default function Orders() {
     const [selectedObj, setSelectedObj] = useState({})
 
     const [ids, setIds] = useState([])
-
+    const [updateModal, setUpdateModal] = useState(false)
     useEffect(() => {
         getAllBrands()
     }, [])
@@ -387,9 +389,14 @@ export default function Orders() {
                         </div>
 
 
-                        {/* <CustomersFilter />
-            {customersUIProps.ids.length > 0 && <CustomersGrouping />}
-            <CustomersTable /> */}
+                        {/* <CustomersFilter /> */}
+                        {ids.length > 0 && 
+                        <GroupingTable
+                            list={ids}
+                            onUpdateStatusDialog={() => setUpdateModal(true)}
+                            openDeleteDialog={() => alert('workd')}
+                        />}
+                        {/* <CustomersTable /> */}
                         <ToolkitProvider
                             keyField="id"
                             data={dataSearch}
@@ -443,6 +450,17 @@ export default function Orders() {
                     </CardBody>
                 </>
             </Card>
+
+
+            <UpdateStatus
+                show={updateModal}
+                onHide={() => setUpdateModal(false)}
+                list={dataSearch}
+                ids={ids}
+
+            />
+
+
             {/* 
       <DeleteModal
         HideModal={() => setdeleteModal(false)}
