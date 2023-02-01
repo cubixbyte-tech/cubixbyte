@@ -247,8 +247,9 @@ const AllHolidays = () => {
 
     let myarr = []
 
+    let dd = '2023-05-05'
 
-    fetch(`${baseUrl}/mgmt/leave-calendar/${apidate}`, {
+    fetch(`${baseUrl}/mgmt/leave-calendar/${dd}`, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${authtoken}`,
