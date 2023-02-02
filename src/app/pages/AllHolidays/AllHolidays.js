@@ -52,9 +52,6 @@ const AllHolidays = () => {
   }, [])
 
 
-  console.log(holidaysList)
-  console.log(getDays)
-
 
   let laa = [
     {
@@ -348,7 +345,7 @@ const AllHolidays = () => {
         date: new Date(date).getDate(),
         day: moment(date).format("dd"),
         leave: 0,
-        fulldate: moment(date).format("YYYY-MM-DD"),
+        fulldate: moment(date).format("DD-MM-YYYY"),
         leave: true
       });
       date.setDate(date.getDate() + 1);
@@ -365,29 +362,29 @@ const AllHolidays = () => {
     let arrayList = []
     let usersList = []
 
-    payload.map((item, index) => {
-      if (item.leave_applications.length > 0) {
-        arrayList.push({
-          name: item.username,
-          leave: getLeaves(item.leave_applications)
-        })
-        // usersList.push({
-        //   userName: item.first_name + " " + item?.last_name
-        // })
+    // payload.map((item, index) => {
+    //   if (item.leave_applications.length > 0) {
+    //     arrayList.push({
+    //       name: item.username,
+    //       leave: getLeaves(item.leave_applications)
+    //     })
+    //     // usersList.push({
+    //     //   userName: item.first_name + " " + item?.last_name
+    //     // })
 
-        // item.leave_applications.forEach((data, dataIndex) => {
-        //   arrayList.push({
-        //     usersList: usersList,
-        //     start_date: item.leave_applications[item.leave_applications.length - 1].start_date,
-        //     end_date: item.leave_applications[item.leave_applications.length - 1].end_date
-        //   })
+    //     // item.leave_applications.forEach((data, dataIndex) => {
+    //     //   arrayList.push({
+    //     //     usersList: usersList,
+    //     //     start_date: item.leave_applications[item.leave_applications.length - 1].start_date,
+    //     //     end_date: item.leave_applications[item.leave_applications.length - 1].end_date
+    //     //   })
 
-        // })
+    //     // })
 
-      }
+    //   }
 
-    })
-    settempList(arrayList)
+    // })
+    // settempList(arrayList)
     console.log("arrayList", arrayList)
     // settempList(arrayList)
   }, [])
@@ -478,33 +475,6 @@ const AllHolidays = () => {
   }
 
 
-
-  console.log("getDays==>", tempList)
-
-  function userExists(item) {
-    // let array = [...getDays]
-
-    // let apiDate = new Date(item.day)
-    // console.log("hey baby this is month", apiDate)
-
-
-    // array.map((data) => {
-    //   let currentDate = new Date(data.fulldate)
-    //   console.log("date matched baby", moment(apiDate).isSame(currentDate))
-    //   if (moment(data.fulldate, "YYYY-MM-DD").isSame(moment(item.day, "YYYY-MM-DD"))) {
-    //     return true
-    //   }
-    //   else {
-    //     return false
-    //   }
-    // })
-
-
-  }
-
-
-  console.log("data counter", dataCounter)
-
   const onChangeDate = (date, dateString) => {
     console.log(date, dateString);
   };
@@ -520,6 +490,31 @@ const AllHolidays = () => {
     // if (!found) arr.push({ id, day: name });
     return found;
   }
+
+
+  let payload = [
+    {
+      name: 'sami',
+      leaves: ['20-02-2023', '21-02-2023', '22-02-2023', '23-02-2023', '24-02-2023']
+    },
+    {
+      name: 'test user',
+      leaves: ['10-02-2023', '11-02-2023', '12-02-2023', '13-02-2023', '14-02-2023']
+
+    },
+    {
+      name: 'ahmad',
+      leaves: ['01-02-2023', '02-02-2023', '03-02-2023', '04-02-2023', '05-02-2023']
+
+    },
+    {
+      name: 'khali penywa',
+      leaves: []
+
+    }
+  ]
+
+
 
 
 
@@ -695,7 +690,7 @@ const AllHolidays = () => {
 
 
         {/* <p>Next game</p> */}
-        <div className="row">
+        {/* <div className="row">
           <div className="con1 col-md-1 mt-2">
             <h5>Users</h5>
           </div>
@@ -710,53 +705,38 @@ const AllHolidays = () => {
           </div>
 
 
-        </div>
+        </div> */}
         {/* <div className="d-flex">
        
         </div> */}
-
+        {/* 
         <div className="row">
 
           <div className="con1 col-md-1 mt-2">
             {
               holidaysList.map((user, i) => (
-                <h5 style={{ height: 50, width: 50 }}>{user.first_name}</h5>
+                <h5 style={{ height: 50, width: 50 }}>{user.first_name.slice(0, 5)}</h5>
               ))
             }
           </div>
           <div className="con2 col-md-11">
-            {
-              holidaysList.map((item, index) => (
-                <div>
-                  <div className="d-flex">
-                    {/* <div className="aqalsay">
-                      <p>{item.first_name}</p>
-                    </div> */}
-                    {
-                      getDays.map((leav, leavIndex) => (
-                        <div className="d-flex box">
-                          {
-                            checkandBalance(item.leaves, leav.fulldate)
-                              ?
-                              <OverlayTrigger
-                                key={item.id}
-                                placement={'top'}
-                                overlay={
-                                  <Tooltip id={`tooltip-${leav.day}`}>
-                                    <strong>{leav.fulldate}</strong>.
-                                  </Tooltip>
-                                }
-                              >
-                                <GiPalmTree size={20} color="green" />
+          
 
-                              </OverlayTrigger>
-                              :
-                              ''
-                          }
-                        </div>
-                      ))
-                    }
-                  </div>
+          </div>
+
+
+        </div> */}
+        <div className="row mt-3">
+
+          <div className="col-md-2" style={{ display: 'flex', alignItems: 'center' }}>
+            <h3 style={{ color: '#C6C5C9' }}>Users</h3>
+          </div>
+          <div className="col-md-10 d-flex">
+            {
+              getDays.map((dayo, i) => (
+                <div className="box">
+                  <span className="">{dayo.day}</span>
+                  <span className="tableDays text-black">{dayo.date}</span>
                 </div>
               ))
             }
@@ -765,6 +745,57 @@ const AllHolidays = () => {
 
 
         </div>
+
+
+        {
+          payload.map((user, i) => {
+            return (
+              <div className="row">
+                {/* <div className="" style={{ display: 'flex', alignItems: 'center' }}> */}
+                <div className="col-md-2 d-flex align-items-center">
+                  <h3>{user.name}</h3>
+                </div>
+                <div className="col-md-10 d-flex">
+                  {
+                    getDays.map((date, dateIndex) => {
+
+                      if (user.leaves.includes(date.fulldate)) {
+                        return (
+                          <OverlayTrigger
+                            key={date.id}
+                            placement={'top'}
+                            overlay={
+                              <Tooltip id={`tooltip-${date.fulldate}`}>
+                                <strong>{date.fulldate}</strong>.
+                              </Tooltip>
+                            }
+                          >
+                            <div className="box">
+                              <GiPalmTree size={20} color="green" />
+                            </div>
+                          </OverlayTrigger>
+                        )
+                      }
+
+                      else {
+                        return (
+
+                          <div className="box">
+
+                          </div>
+
+                        )
+                      }
+
+                    })
+                  }
+                </div>
+                {/* </div> */}
+              </div>
+            )
+          })
+        }
+
 
 
 
