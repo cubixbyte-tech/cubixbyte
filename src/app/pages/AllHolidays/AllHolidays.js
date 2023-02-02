@@ -213,8 +213,8 @@ const AllHolidays = () => {
 
   const getHolidaysCalendar = (apidate) => {
 
-    let year = new Date().getFullYear();
-    let month = new Date().getMonth();
+    let year = new Date(apidate).getFullYear();
+    let month = new Date(apidate).getMonth();
 
     const date = new Date(year, month, 1);
 
@@ -225,6 +225,9 @@ const AllHolidays = () => {
 
     const customDateArray = [];
     const customDateArray2 = [];
+
+
+    console.log('ye date arhi h bhai month', date)
 
 
     while (date.getMonth() === month) {
@@ -240,13 +243,16 @@ const AllHolidays = () => {
     }
 
 
+    setGetDays(customDateArray)
+
+
     console.log(customDateArray)
 
     let myarr = []
 
     let dd = '2023-05-05'
 
-    fetch(`${baseUrl}/mgmt/leave-calendar/${dd}`, {
+    fetch(`${baseUrl}/mgmt/leave-calendar/${apidate}`, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -254,59 +260,33 @@ const AllHolidays = () => {
     }).then(res => res.json())
       .then((data) => {
         if (data.metadata.success) {
-          // setHolidaysList(data.payload)
-          let list = data.payload
-          let newarr = []
 
-          // first array manipulate
-          // data.payload.forEach((element, index) => {
-          //   element.leaves.map((leav, i) => {
-          //     leav['isShown'] = false
-          //     list[index].leaves[i] = leav
-          //   })
-          // });
-          data.payload.map((element, index) => {
-            element['header'] = customDateArray
-            list[index] = element
-            // element.leaves.map((leav, i) => {
-            //   leav['isShown'] = false
-            //   list[index].leaves[i] = leav
-            // })
-          });
+          //@do not remove please 
 
-
-          //2nd function 
-
-
-          let secondList = list
-
-
-          list.map((pehli, pehliIndex) => {
-            pehli.leaves.map((leav, i) => {
-              leav['subHeader'] = customDateArray
-              leav['thisday'] = new Date(leav.day).getDate()
-              secondList[pehliIndex].leaves[i] = leav
-            })
-
-          })
-
-          /// 2nd calculation :p 
-          // list.forEach((payloaddata, listIndex) => {
-          //   payloaddata.leaves.map((liston, listonIndex) => {
-          //     customDateArray.forEach((dayone, index) => {
-          //       let d1 = `${new Date(dayone.fulldate).getFullYear()}-${new Date(dayone.fulldate).getMonth() + 1}-${new Date(dayone.fulldate).getDate()}`
-          //       let d2 = `${new Date(liston.day).getFullYear()}-${new Date(liston.day).getMonth() + 1}-${new Date(liston.day).getDate()}`
-          //       if (d1 == d2) {
-          //         list[listIndex].leaves[listonIndex].isShown = true
-
-          //       }
-          //     })
-          //   })
+          // let newData = data.payload
+          // data.payload.map((userone, userIndex) => {
+          //   userone['thisLeaves'] = userone?.leaves?.reduce(function (map, obj, i) {
+          //     map[i] = obj.day;
+          //     return Object.values(map);
+          //   }, {});
+          //   newData[userIndex] = userone
           // })
 
-          setHolidaysList(secondList)
+          // data.payload.map((user) => {
+          //   customDateArray.map((date, i) => {
+          //     console.log(date.fulldate)
+          //     if(user.leaves_days.includes(date.fulldate)){
+          //       console.log('yes')
+          //     }else{
+          //       console.log('no')
+          //     }
+          //   })
 
-          console.log("my list", secondList)
+          // })
+
+          setHolidaysList(data.payload)
+
+          // console.log("my list", newData)
 
 
         } else if (!data.metadata.success) {
@@ -345,7 +325,7 @@ const AllHolidays = () => {
         date: new Date(date).getDate(),
         day: moment(date).format("dd"),
         leave: 0,
-        fulldate: moment(date).format("DD-MM-YYYY"),
+        fulldate: moment(date).format("YYYY-MM-DD"),
         leave: true
       });
       date.setDate(date.getDate() + 1);
@@ -357,36 +337,9 @@ const AllHolidays = () => {
     setGetDays(customDateArray)
     setdateIndexList(customDateArray2)
 
-    let dataList = [...payload]
 
-    let arrayList = []
-    let usersList = []
 
-    // payload.map((item, index) => {
-    //   if (item.leave_applications.length > 0) {
-    //     arrayList.push({
-    //       name: item.username,
-    //       leave: getLeaves(item.leave_applications)
-    //     })
-    //     // usersList.push({
-    //     //   userName: item.first_name + " " + item?.last_name
-    //     // })
 
-    //     // item.leave_applications.forEach((data, dataIndex) => {
-    //     //   arrayList.push({
-    //     //     usersList: usersList,
-    //     //     start_date: item.leave_applications[item.leave_applications.length - 1].start_date,
-    //     //     end_date: item.leave_applications[item.leave_applications.length - 1].end_date
-    //     //   })
-
-    //     // })
-
-    //   }
-
-    // })
-    // settempList(arrayList)
-    console.log("arrayList", arrayList)
-    // settempList(arrayList)
   }, [])
 
 
@@ -450,29 +403,7 @@ const AllHolidays = () => {
 
 
 
-  const getIcon = type => {
 
-    let icon;
-
-    if (type == 'Annual leave') {
-      icon = (<GiPalmTree />)
-    }
-    else if (type == 'FULL_DAY') {
-      icon = <BsFillCircleFill />
-    }
-    else if (type == 'FIRST_HALF') {
-      icon = <BsCircleHalf />
-    }
-    else if (type == 'SECOND_HALF') {
-      icon = <BsCircleHalf />
-    }
-    else if (type == 'FULL_DAY') {
-      icon = <BsFillCircleFill />
-    }
-
-
-    return icon
-  }
 
 
   const onChangeDate = (date, dateString) => {
@@ -492,7 +423,7 @@ const AllHolidays = () => {
   }
 
 
-  let payload = [
+  let payload2 = [
     {
       name: 'sami',
       leaves: ['20-02-2023', '21-02-2023', '22-02-2023', '23-02-2023', '24-02-2023']
@@ -508,11 +439,40 @@ const AllHolidays = () => {
 
     },
     {
-      name: 'khali penywa',
+      name: 'khali ',
       leaves: []
 
     }
   ]
+
+
+
+
+
+  // let newData = payload
+
+  // payload.map((userone, userIndex) => {
+  //   userone['thisLeaves'] = userone?.leaves?.reduce(function (map, obj, i) {
+  //                                 map[i] = obj.day;
+  //                                 return Object.values(map);
+  //                               }, {});
+  //   newData[userIndex] = userone
+  // })
+
+
+
+  const getFunc = (arr) => {
+    var res = arr.reduce(function (map, obj, i) {
+      map[i] = obj.day;
+      return map;
+    }, {});
+    return Object.values(res)
+  }
+
+
+  console.log("get days?", getDays)
+
+  // getFunc(payload[0].leaves)
 
 
 
@@ -529,8 +489,8 @@ const AllHolidays = () => {
               <DatePicker
                 views={["year", "month"]}
                 label="Year and Month"
-                minDate={new Date("2012-03-01")}
-                maxDate={new Date()}
+                // minDate={new Date("2012-03-01")}
+                // maxDate={new Date()}
                 value={value}
                 onChange={(dateee) => {
                   setValue(dateee);
@@ -554,7 +514,7 @@ const AllHolidays = () => {
                       date: new Date(date).getDate(),
                       day: moment(date).format("dd"),
                       leave: 0,
-                      fulldate: ddd.toString(),
+                      fulldate: moment(date).format("YYYY-MM-DD"),
                     });
                     date.setDate(date.getDate() + 1);
                   }
@@ -735,8 +695,9 @@ const AllHolidays = () => {
             {
               getDays.map((dayo, i) => (
                 <div className="box">
-                  <span className="">{dayo.day}</span>
-                  <span className="tableDays text-black">{dayo.date}</span>
+                  {/* <span className="">{dayo.day}</span> */}
+                  {dayo.day}
+                  {/* <span className="tableDays text-black">{dayo.date}</span> */}
                 </div>
               ))
             }
@@ -748,18 +709,17 @@ const AllHolidays = () => {
 
 
         {
-          payload.map((user, i) => {
+          holidaysList.map((user, i) => {
             return (
               <div className="row">
                 {/* <div className="" style={{ display: 'flex', alignItems: 'center' }}> */}
                 <div className="col-md-2 d-flex align-items-center">
-                  <h3>{user.name}</h3>
+                  <h3>{user.first_name}</h3>
                 </div>
                 <div className="col-md-10 d-flex">
                   {
                     getDays.map((date, dateIndex) => {
-
-                      if (user.leaves.includes(date.fulldate)) {
+                      if (user.leaves_days.includes(date.fulldate)) {
                         return (
                           <OverlayTrigger
                             key={date.id}
@@ -771,6 +731,7 @@ const AllHolidays = () => {
                             }
                           >
                             <div className="box">
+
                               <GiPalmTree size={20} color="green" />
                             </div>
                           </OverlayTrigger>

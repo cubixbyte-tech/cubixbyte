@@ -6,130 +6,948 @@
     },
     "payload": [
         {
-            "id": 1,
-            "username": "system admin",
-            "first_name": "System",
-            "last_name": "Admin",
-            "email": "admin@system.com",
-            "contact": "03123456789",
-            "address": "Kupri Amazai",
-            "emergency_contact": "03123456789",
-            "employment_start_date": "2023-01-23",
-            "leave_applications": [
+            "first_name": "John 0",
+            "last_name": "Deo 0",
+            "leaves": [
                 {
-                    "id": 2,
+                    "day": "2023-05-16",
+                    "duration": "FIRST_HALF",
                     "type": {
-                        "id": 1,
                         "name": "Annual leave",
-                        "paid": true,
-                        "image": {
-                            "id": 1,
-                            "uuid": "51ed9e6e-a0a5-4baa-b170-684485984da8",
-                            "name": "leave-application",
-                            "file_name": "leave-application.png",
-                            "mime_type": "image\/png",
-                            "size": "6011",
-                            "url": "http:\/\/api.shllondon.preestore.pk\/storage\/c4ca4238a0b923820dcc509a6f75849b\/leave-application.png"
-                        },
-                        "icon":{
-                            "url":"bvjv"
-                        }
-                    },
-                    "start_date": "2023-05-16",
-                    "end_date": "2023-05-17",
-                    "note": "This is a note",
-                    "status": "PENDING",
-                    "leaves": [
-                        {
-                            "id": 3,
-                            "day": "2023-05-16",
-                            "duration": "FIRST_HALF"
-                        },
-                        {
-                            "id": 4,
-                            "day": "2023-05-17",
-                            "duration": "SECOND_HALF"
-                        }
-                    ]
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
                 },
                 {
-                    "id": 3,
+                    "day": "2023-05-17",
+                    "duration": "FIRST_HALF",
                     "type": {
-                        "id": 1,
                         "name": "Annual leave",
-                        "paid": true,
-                        "image": {
-                            "id": 1,
-                            "uuid": "51ed9e6e-a0a5-4baa-b170-684485984da8",
-                            "name": "leave-application",
-                            "file_name": "leave-application.png",
-                            "mime_type": "image\/png",
-                            "size": "6011",
-                            "url": "http:\/\/api.shllondon.preestore.pk\/storage\/c4ca4238a0b923820dcc509a6f75849b\/leave-application.png"
-                        }
-                    },
-                    "start_date": "2023-05-20",
-                    "end_date": "2023-05-21",
-                    "note": "This is a note second",
-                    "status": "PENDING",
-                    "leaves": [
-                        {
-                            "id": 5,
-                            "day": "2023-05-20",
-                            "duration": "FULL_DAY"
-                        },
-                        {
-                            "id": 6,
-                            "day": "2023-05-21",
-                            "duration": "FULL_DAY"
-                        }
-                    ]
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-18",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-19",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-20",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-21",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-22",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-23",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-24",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-25",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
                 }
             ]
         },
         {
-            "id": 3,
-            "username": "system user",
-            "first_name": "System",
-            "last_name": "User",
-            "email": "user@system.com",
-            "contact": "03123456789",
-            "address": "Kupri Amazai",
-            "emergency_contact": "03123456789",
-            "employment_start_date": "2023-01-23",
-            "leave_applications": [
+            "first_name": "John 1",
+            "last_name": "Deo 1",
+            "leaves": [
                 {
-                    "id": 1,
+                    "day": "2023-05-16",
+                    "duration": "FIRST_HALF",
                     "type": {
-                        "id": 3,
-                        "name": "Sickness",
-                        "paid": false,
-                        "image": {
-                            "id": 3,
-                            "uuid": "c406c54e-dc3b-4dd3-bb05-9d52ede66b0c",
-                            "name": "leave-application",
-                            "file_name": "leave-application.png",
-                            "mime_type": "image\/png",
-                            "size": "6011",
-                            "url": "http:\/\/api.shllondon.preestore.pk\/storage\/eccbc87e4b5ce2fe28308fd9f2a7baf3\/leave-application.png"
-                        }
-                    },
-                    "start_date": "2023-05-16",
-                    "end_date": "2023-05-17",
-                    "note": "This is a note",
-                    "status": "APPROVED",
-                    "leaves": [
-                        {
-                            "id": 1,
-                            "day": "2023-05-16",
-                            "duration": "FIRST_HALF"
-                        },
-                        {
-                            "id": 2,
-                            "day": "2023-05-17",
-                            "duration": "SECOND_HALF"
-                        }
-                    ]
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-17",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-18",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-19",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-20",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-21",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-22",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-23",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-24",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-25",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                }
+            ]
+        },
+        {
+            "first_name": "John 2",
+            "last_name": "Deo 2",
+            "leaves": [
+                {
+                    "day": "2023-05-16",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-17",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-18",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-19",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-20",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-21",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-22",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-23",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-24",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-25",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                }
+            ]
+        },
+        {
+            "first_name": "John 3",
+            "last_name": "Deo 3",
+            "leaves": [
+                {
+                    "day": "2023-05-16",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-17",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-18",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-19",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-20",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-21",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-22",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-23",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-24",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-25",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                }
+            ]
+        },
+        {
+            "first_name": "John 4",
+            "last_name": "Deo 4",
+            "leaves": [
+                {
+                    "day": "2023-05-16",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-17",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-18",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-19",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-20",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-21",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-22",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-23",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-24",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-25",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                }
+            ]
+        },
+        {
+            "first_name": "John 5",
+            "last_name": "Deo 5",
+            "leaves": [
+                {
+                    "day": "2023-05-16",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-17",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-18",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-19",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-20",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-21",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-22",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-23",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-24",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-25",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                }
+            ]
+        },
+        {
+            "first_name": "John 6",
+            "last_name": "Deo 6",
+            "leaves": [
+                {
+                    "day": "2023-05-16",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-17",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-18",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-19",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-20",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-21",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-22",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-23",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-24",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-25",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                }
+            ]
+        },
+        {
+            "first_name": "John 7",
+            "last_name": "Deo 7",
+            "leaves": [
+                {
+                    "day": "2023-05-16",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-17",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-18",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-19",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-20",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-21",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-22",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-23",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-24",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-25",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                }
+            ]
+        },
+        {
+            "first_name": "John 8",
+            "last_name": "Deo 8",
+            "leaves": [
+                {
+                    "day": "2023-05-16",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-17",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-18",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-19",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-20",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-21",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-22",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-23",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-24",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-25",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                }
+            ]
+        },
+        {
+            "first_name": "John 9",
+            "last_name": "Deo 9",
+            "leaves": [
+                {
+                    "day": "2023-05-16",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-17",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-18",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-19",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-20",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-21",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-22",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-23",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-24",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-25",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                }
+            ]
+        },
+        {
+            "first_name": "John 10",
+            "last_name": "Deo 10",
+            "leaves": [
+                {
+                    "day": "2023-05-16",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-17",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-18",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-19",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-20",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-21",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-22",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-23",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-24",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
+                },
+                {
+                    "day": "2023-05-25",
+                    "duration": "FIRST_HALF",
+                    "type": {
+                        "name": "Annual leave",
+                        "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
+                    }
                 }
             ]
         }
