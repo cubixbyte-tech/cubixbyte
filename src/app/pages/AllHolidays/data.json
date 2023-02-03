@@ -870,10 +870,10 @@
             "last_name": "Deo 10",
             "leaves": [
                 {
-                    "day": "2023-05-16",
+                    "day": "2023-05-15",
                     "duration": "FIRST_HALF",
                     "type": {
-                        "name": "Annual leave",
+                        "name": "Half Day",
                         "icon_url": "http://api.shllondon.preestore.pk/storage/c81e728d9d4c2f636f067f89cc14862c/icon.png"
                     }
                 },

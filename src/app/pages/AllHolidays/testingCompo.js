@@ -731,13 +731,17 @@ const AllHolidays = () => {
                             placement={'top'}
                             overlay={
                               <Tooltip id={`tooltip-${date.fulldate}`}>
-                                <strong>{date.fulldate} {getTypeForLeave(user.leaves, date.fulldate).duration}</strong>
+                                <strong>{date.fulldate} {getTypeForLeave(user.leaves, date.fulldate).type.name}</strong>
                               </Tooltip>
                             }
                           >
                             <div className="box">
-
-                              <GiPalmTree size={20} color="green" />
+                                <img 
+                                  height={20}
+                                  width={20}
+                                  src={getTypeForLeave(user.leaves, date.fulldate).type.icon_url}
+                                />
+                              {/* <GiPalmTree size={20} color="red" /> */}
                             </div>
                           </OverlayTrigger>
                         )

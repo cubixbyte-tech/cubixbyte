@@ -50,7 +50,7 @@ export function Topbar() {
 
       {layoutProps.viewCartDisplay && <MyCartDropdown />} */}
 
-      {/* {layoutProps.viewQuickPanelDisplay && (
+      {layoutProps.viewQuickPanelDisplay && (
         <OverlayTrigger
           placement="bottom"
           overlay={<Tooltip id="quick-panel-tooltip">Quick panel</Tooltip>}
@@ -75,7 +75,7 @@ export function Topbar() {
             </div>
           </div>
         </OverlayTrigger>
-      )} */}
+      )}
 
       {/* {layoutProps.viewLanguagesDisplay && <LanguageSelectorDropdown />} */}
 

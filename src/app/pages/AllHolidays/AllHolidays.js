@@ -1,4 +1,4 @@
-import { Paper, TextField } from "@material-ui/core";
+import { Box, Paper, TextField } from "@material-ui/core";
 import React, { useEffect, useState } from "react";
 import moment from "moment";
 import './allholidays.css'
@@ -19,7 +19,13 @@ import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import Tooltip from 'react-bootstrap/Tooltip';
 import { Avatar } from '@material-ui/core';
 import { hahaleaves } from "./haha";
+import DoneIcon from '@material-ui/icons/Done';
 import { DatePicker as AntdDatePicker } from 'antd';
+import Drawer from '@material-ui/core/Drawer';
+import { QuickPanel } from "../../../_metronic/layout/components/extras/offcanvas/QuickPanel";
+import { Tab, Nav } from "react-bootstrap";
+import SVG from "react-inlinesvg";
+import { toAbsoluteUrl } from "../../../_metronic/_helpers";
 
 
 const AllHolidays = () => {
@@ -27,7 +33,11 @@ const AllHolidays = () => {
 
   const authtoken = localStorage.getItem("userToken");
 
+  const [selectedTab, setSelectedTab] = useState("AuditLogs");
 
+  const setTab = _tabName => {
+    setSelectedTab(_tabName);
+  };
 
 
   const [value, setValue] = useState();
@@ -37,6 +47,20 @@ const AllHolidays = () => {
 
   const [holidaysList, setHolidaysList] = useState([])
   const [dateIndexList, setdateIndexList] = useState([])
+
+  const [leaveDetails, setleaveDetails] = useState({})
+
+
+
+  const [drawerModal, setdrawerModal] = useState(false)
+
+
+
+
+
+
+
+
 
   useEffect(() => {
 
@@ -53,163 +77,6 @@ const AllHolidays = () => {
 
 
 
-  let laa = [
-    {
-      id: 12,
-      date: '2023-01-01',
-      isShown: true,
-    },
-    {
-      id: 13,
-      date: '2023-01-02',
-      isShown: true,
-    },
-    {
-      id: 14,
-      date: '2023-01-03',
-      isShown: true,
-    },
-    {
-      id: 15,
-      date: '2023-01-04',
-      isShown: false,
-    },
-    {
-      id: 16,
-      date: '2023-01-05',
-      isShown: false,
-    },
-    {
-      id: 17,
-      date: '2023-01-06',
-      isShown: true,
-    },
-    {
-      id: 18,
-      date: '2023-01-07',
-      isShown: true,
-    },
-    {
-      id: 16,
-      date: '2023-01-09',
-      isShown: false,
-    },
-    {
-      id: 16,
-      date: '2023-01-10',
-      isShown: true,
-    },
-    {
-      id: 16,
-      date: '2023-01-11',
-      isShown: true,
-    },
-    {
-      id: 16,
-      date: '2023-01-12',
-      isShown: true,
-    },
-    {
-      id: 16,
-      date: '2023-01-13',
-      isShown: true,
-    },
-    {
-      id: 16,
-      date: '2023-01-14',
-      isShown: true,
-    },
-    {
-      id: 16,
-      date: '2023-01-15',
-      isShown: true,
-    },
-    {
-      id: 16,
-      date: '2023-01-16',
-      isShown: true,
-    },
-    {
-      id: 16,
-      date: '2023-01-17',
-      isShown: true,
-    },
-    {
-      id: 16,
-      date: '2023-01-18',
-      isShown: true,
-    },
-    {
-      id: 16,
-      date: '2023-01-19',
-      isShown: true,
-    },
-    {
-      id: 163,
-      date: '2023-01-20',
-      isShown: true,
-    },
-    {
-      id: 216,
-      date: '2023-01-21',
-      isShown: false,
-    },
-    {
-      id: 162,
-      date: '2023-01-22',
-      isShown: true,
-    },
-    {
-      id: 126,
-      date: '2023-01-23',
-      isShown: true,
-    },
-    {
-      id: 1621,
-      date: '2023-01-24',
-      isShown: false,
-    },
-    {
-      id: 16,
-      date: '2023-01-25',
-      isShown: true,
-    },
-    {
-      id: 16,
-      date: '2023-01-26',
-      isShown: true,
-    },
-    {
-      id: 16,
-      date: '2023-01-27',
-      isShown: false,
-    },
-    {
-      id: 16,
-      date: '2023-01-28',
-      isShown: true,
-    },
-    {
-      id: 16,
-      date: '2023-01-29',
-      isShown: true,
-    },
-    {
-      id: 16,
-      date: '2023-01-30',
-      isShown: false,
-    },
-    {
-      id: 16,
-      date: '2023-01-31',
-      isShown: true,
-    },
-    {
-      id: 16,
-      date: '2023-01-05',
-      isShown: true,
-    },
-  ]
 
   const getHolidaysCalendar = (apidate) => {
 
@@ -336,10 +203,6 @@ const AllHolidays = () => {
     console.log("arrayyyy ===>", customDateArray);
     setGetDays(customDateArray)
     setdateIndexList(customDateArray2)
-
-
-
-
   }, [])
 
 
@@ -372,8 +235,8 @@ const AllHolidays = () => {
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
     duration = diffDays
-
-    return duration
+    let nrr = duration == 1 ? `${duration + 1} Day` : `${duration + 1} Days`
+    return nrr
   }
 
   // get date from object when user request leave
@@ -423,32 +286,6 @@ const AllHolidays = () => {
   }
 
 
-  let payload2 = [
-    {
-      name: 'sami',
-      leaves: ['20-02-2023', '21-02-2023', '22-02-2023', '23-02-2023', '24-02-2023']
-    },
-    {
-      name: 'test user',
-      leaves: ['10-02-2023', '11-02-2023', '12-02-2023', '13-02-2023', '14-02-2023']
-
-    },
-    {
-      name: 'ahmad',
-      leaves: ['01-02-2023', '02-02-2023', '03-02-2023', '04-02-2023', '05-02-2023']
-
-    },
-    {
-      name: 'khali ',
-      leaves: []
-
-    }
-  ]
-
-
-
-
-
   // let newData = payload
 
   // payload.map((userone, userIndex) => {
@@ -477,6 +314,52 @@ const AllHolidays = () => {
 
 
 
+  const getLeaveDetails = (userId, date) => {
+
+    console.log(userId)
+    console.log(date)
+
+    fetch(`${baseUrl}/mgmt/users/${userId}/leave-date/${date}/application`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      }
+    }).then(res => res.json())
+      .then((data) => {
+
+        if (data.metadata.success) {
+          setleaveDetails(data.payload)
+          setdrawerModal(true)
+        }
+
+      }).catch(err => {
+        console.log(err)
+      })
+  }
+
+
+
+
+
+
+
+
+  // const getDuration = (d1, d2) => {
+
+  //   let duration = ''
+  //   const date1 = new Date(d1);
+  //   const date2 = new Date(d2);
+  //   const diffTime = Math.abs(date2 - date1);
+  //   const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+  //   duration = diffDays
+
+  //   return duration
+  // }
+
+
+
+
 
   return (
     <>
@@ -491,6 +374,7 @@ const AllHolidays = () => {
                 label="Year and Month"
                 // minDate={new Date("2012-03-01")}
                 // maxDate={new Date()}
+
                 value={value}
                 onChange={(dateee) => {
                   setValue(dateee);
@@ -529,7 +413,7 @@ const AllHolidays = () => {
             </MuiPickersUtilsProvider>
           </div>
 
-          <div className="col-lg-2">
+          {/* <div className="col-lg-2">
             <small className="form-text text-muted">
               <b>Filter</b> by holiday Type
             </small>
@@ -537,10 +421,7 @@ const AllHolidays = () => {
               className="form-control"
               placeholder="Filter by Role"
               name="type"
-            // onChange={(e) => {
-            //   setstatus_name(e.target.value);
-            // }}
-            // value={status_name}
+        
             >
               <option value="">All</option>
               {
@@ -550,7 +431,7 @@ const AllHolidays = () => {
               }
             </select>
 
-          </div>
+          </div> */}
 
 
           <div className="col-md-2">
@@ -562,7 +443,7 @@ const AllHolidays = () => {
 
 
 
-          <div className="col-md-5 d-flex justify-content-end">
+          {/* <div className="col-md-5 d-flex justify-content-end">
             <div className="m-3">
               <b>Annual leave:</b>
               <GiPalmTree className="ml-2" size={25} color="green" />
@@ -575,7 +456,7 @@ const AllHolidays = () => {
               <b>Half Day:</b>
               <BsCircleHalf className="ml-2" size={25} color="#FF6771" />
             </div>
-          </div>
+          </div> */}
 
         </div>
         {/* <div className="row">
@@ -713,7 +594,7 @@ const AllHolidays = () => {
               <div className="row">
                 {/* <div className="" style={{ display: 'flex', alignItems: 'center' }}> */}
                 <div className="col-md-2 d-flex align-items-center">
-                  <h3>{user.first_name}</h3>
+                  <h6>{user.first_name}</h6>
                 </div>
                 <div className="col-md-10 d-flex">
                   {
@@ -729,9 +610,12 @@ const AllHolidays = () => {
                               </Tooltip>
                             }
                           >
-                            <div className="box2">
 
-                              <GiPalmTree size={20} color="green" />
+                            <div
+                              style={{ cursor: 'pointer' }}
+                              onClick={() => getLeaveDetails(user.id, date.fulldate)} className="box2">
+
+                              <DoneIcon size={20} color="green" />
                             </div>
                           </OverlayTrigger>
                         )
@@ -756,16 +640,99 @@ const AllHolidays = () => {
           })
         }
 
-
-
-
-
         {/* NOw we will check if item is already exits in array then show box otherwise show date */}
 
+        <Drawer
+          anchor={'right'}
+          open={drawerModal}
+          onClose={() => setdrawerModal(false)}
+        >
+
+          <div style={{ minWidth: '400px' }}>
+
+            <div className="row" style={{ justifyContent: 'flex-end', margin: 10 }}>
+
+              <div onClick={() => setdrawerModal(false)} className="offcanvas-close mt-n1 pr-5">
+                <a
+                  href="#"
+                  className="btn btn-xs btn-icon btn-light btn-hover-primary"
+                  id="kt_quick_panel_close"
+                >
+                  <i className="ki ki-close icon-xs text-muted"></i>
+                </a>
+              </div>
+
+            </div>
+
+
+            <div className="mt-5 text-center">
+              <span className="font-weight-bolder">Leave Detail</span>
+            </div>
 
 
 
+            <div className="row p-4">
+              <div className="col-md-6">
+                <label><strong>Name</strong></label>
+              </div>
+              <div className="col-md-6">
+                <span>{leaveDetails?.type?.name}</span>
+              </div>
+            </div>
+            <div className="row p-4">
+              <div className="col-md-6">
+                <label><strong>Paid</strong></label>
+              </div>
+              <div className="col-md-6">
+                <span>{leaveDetails?.type?.paid ? 'Yes' : 'No'}</span>
+              </div>
+            </div>
+            <div className="row p-4">
+              <div className="col-md-6">
+                <label><strong>Status</strong></label>
+              </div>
+              <div className="col-md-6">
+                <span>{leaveDetails?.status}</span>
+              </div>
+            </div>
 
+            <div className="row p-4">
+              <div className="col-md-6">
+                <div className="row">
+                  <div className="col-md-5">
+                    <label><strong>Start Date:</strong></label>
+                  </div>
+                  <div className="col-md-7">
+                    <span>{leaveDetails?.start_date}</span>
+                  </div>
+                </div>
+
+              </div>
+              <div className="col-md-6">
+                <div className="row">
+                  <div className="col-md-5">
+                    <label><strong>End Date:</strong></label>
+                  </div>
+                  <div className="col-md-7">
+                    <span>{leaveDetails?.end_date}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="row p-4">
+              <div className="col-md-6">
+                <label><strong>Duration</strong></label>
+              </div>
+              <div className="col-md-6">
+                {/* <span>{getDuration(leaveDetails.start_date, leaveDetails.end_date)}</span> */}
+                <span>{Math.round(moment.duration(moment(leaveDetails?.end_date, "YYYY-MM-DD").diff(moment(leaveDetails?.start_date, "YYYY-MM-DD"))).asDays() + 1) || 1}</span>
+              </div>
+            </div>
+
+
+          </div>
+        </Drawer>
 
 
 

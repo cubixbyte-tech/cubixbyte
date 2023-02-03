@@ -54,6 +54,7 @@ export default function BasePage() {
         <ContentRoute path="/equipments" component={Equipments} />
         <ContentRoute path="/manage-orders" component={Orders} />
         <ContentRoute path="/rota-groups" component={RutaGroup} />
+        <ContentRoute path="/rota-groups" component={RutaGroup} />
         <Route path="/user-managment" component={UserManagment} />
         <Route path="/holidaytypes" component={HolidayTypes} />
         <Route path="/leave-settings" component={Settings} />
