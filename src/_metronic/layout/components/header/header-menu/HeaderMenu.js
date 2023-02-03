@@ -27,8 +27,7 @@ export function HeaderMenu({ layoutProps }) {
             </li>
             
 
-            
-            
+    
             {/* <li
                 data-menu-toggle={layoutProps.menuDesktopToggle}
                 aria-haspopup="true"

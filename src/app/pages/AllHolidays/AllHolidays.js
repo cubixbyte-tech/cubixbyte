@@ -1,4 +1,4 @@
-import { Box, Paper, TextField } from "@material-ui/core";
+import { Paper, TextField } from "@material-ui/core";
 import React, { useEffect, useState } from "react";
 import moment from "moment";
 import './allholidays.css'
@@ -19,13 +19,8 @@ import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import Tooltip from 'react-bootstrap/Tooltip';
 import { Avatar } from '@material-ui/core';
 import { hahaleaves } from "./haha";
-import DoneIcon from '@material-ui/icons/Done';
 import { DatePicker as AntdDatePicker } from 'antd';
-import Drawer from '@material-ui/core/Drawer';
-import { QuickPanel } from "../../../_metronic/layout/components/extras/offcanvas/QuickPanel";
-import { Tab, Nav } from "react-bootstrap";
-import SVG from "react-inlinesvg";
-import { toAbsoluteUrl } from "../../../_metronic/_helpers";
+import UsePagination from "../../components/UsePagination/UsePagination";
 
 
 const AllHolidays = () => {
@@ -33,33 +28,16 @@ const AllHolidays = () => {
 
   const authtoken = localStorage.getItem("userToken");
 
-  const [selectedTab, setSelectedTab] = useState("AuditLogs");
 
-  const setTab = _tabName => {
-    setSelectedTab(_tabName);
-  };
 
 
   const [value, setValue] = useState();
   const [getDays, setGetDays] = useState([])
   const [tempList, settempList] = useState([])
-  const [dataCounter, setDataCounter] = useState(false)
-
+  const [currenetSelectedDate, setcurrenetSelectedDate] = useState('')
+  const [links, setLinks] = useState([])
   const [holidaysList, setHolidaysList] = useState([])
   const [dateIndexList, setdateIndexList] = useState([])
-
-  const [leaveDetails, setleaveDetails] = useState({})
-
-
-
-  const [drawerModal, setdrawerModal] = useState(false)
-
-
-
-
-
-
-
 
 
   useEffect(() => {
@@ -70,7 +48,10 @@ const AllHolidays = () => {
     var curr_date = ("0" + (d.getDate())).slice(-2)
     let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`
 
-    getHolidaysCalendar(enddate)
+
+    let url = `${baseUrl}/mgmt/leave-calendar`
+
+    getHolidaysCalendar(enddate, url)
 
 
   }, [])
@@ -78,7 +59,7 @@ const AllHolidays = () => {
 
 
 
-  const getHolidaysCalendar = (apidate) => {
+  const getHolidaysCalendar = (apidate, url) => {
 
     let year = new Date(apidate).getFullYear();
     let month = new Date(apidate).getMonth();
@@ -93,8 +74,6 @@ const AllHolidays = () => {
     const customDateArray = [];
     const customDateArray2 = [];
 
-
-    console.log('ye date arhi h bhai month', date)
 
 
     while (date.getMonth() === month) {
@@ -113,13 +92,10 @@ const AllHolidays = () => {
     setGetDays(customDateArray)
 
 
-    console.log(customDateArray)
+    setcurrenetSelectedDate(apidate)
 
-    let myarr = []
 
-    let dd = '2023-05-05'
-
-    fetch(`${baseUrl}/mgmt/leave-calendar/${apidate}`, {
+    fetch(`${url}/${apidate}`, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -130,14 +106,14 @@ const AllHolidays = () => {
 
           //@do not remove please 
 
-          // let newData = data.payload
-          // data.payload.map((userone, userIndex) => {
-          //   userone['thisLeaves'] = userone?.leaves?.reduce(function (map, obj, i) {
-          //     map[i] = obj.day;
-          //     return Object.values(map);
-          //   }, {});
-          //   newData[userIndex] = userone
-          // })
+          let newData = data.payload.data
+          data.payload.data.map((userone, userIndex) => {
+            userone['thisLeaves'] = userone?.leaves?.reduce(function (map, obj, i) {
+              map[i] = obj.day;
+              return Object.values(map);
+            }, {});
+            newData[userIndex] = userone
+          })
 
           // data.payload.map((user) => {
           //   customDateArray.map((date, i) => {
@@ -151,9 +127,11 @@ const AllHolidays = () => {
 
           // })
 
-          setHolidaysList(data.payload)
+          setLinks(data.payload.links)
+          setHolidaysList(newData)
 
-          // console.log("my list", newData)
+
+          console.log("my list", newData)
 
 
         } else if (!data.metadata.success) {
@@ -198,11 +176,13 @@ const AllHolidays = () => {
       date.setDate(date.getDate() + 1);
       customDateArray2.push(moment(date).format("YYYY-MM-DD"))
     }
-
-
     console.log("arrayyyy ===>", customDateArray);
     setGetDays(customDateArray)
     setdateIndexList(customDateArray2)
+
+
+
+
   }, [])
 
 
@@ -235,8 +215,8 @@ const AllHolidays = () => {
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
     duration = diffDays
-    let nrr = duration == 1 ? `${duration + 1} Day` : `${duration + 1} Days`
-    return nrr
+
+    return duration
   }
 
   // get date from object when user request leave
@@ -286,15 +266,41 @@ const AllHolidays = () => {
   }
 
 
-  // let newData = payload
+  let payload2 = [
+    {
+      name: 'sami',
+      leaves: ['20-02-2023', '21-02-2023', '22-02-2023', '23-02-2023', '24-02-2023']
+    },
+    {
+      name: 'test user',
+      leaves: ['10-02-2023', '11-02-2023', '12-02-2023', '13-02-2023', '14-02-2023']
 
-  // payload.map((userone, userIndex) => {
-  //   userone['thisLeaves'] = userone?.leaves?.reduce(function (map, obj, i) {
-  //                                 map[i] = obj.day;
-  //                                 return Object.values(map);
-  //                               }, {});
-  //   newData[userIndex] = userone
-  // })
+    },
+    {
+      name: 'ahmad',
+      leaves: ['01-02-2023', '02-02-2023', '03-02-2023', '04-02-2023', '05-02-2023']
+
+    },
+    {
+      name: 'khali ',
+      leaves: []
+
+    }
+  ]
+
+
+
+
+
+  let newData = payload
+
+  payload.map((userone, userIndex) => {
+    userone['thisLeaves'] = userone?.leaves?.reduce(function (map, obj, i) {
+      map[i] = obj.day;
+      return Object.values(map);
+    }, {});
+    newData[userIndex] = userone
+  })
 
 
 
@@ -314,50 +320,15 @@ const AllHolidays = () => {
 
 
 
-  const getLeaveDetails = (userId, date) => {
-
-    console.log(userId)
-    console.log(date)
-
-    fetch(`${baseUrl}/mgmt/users/${userId}/leave-date/${date}/application`, {
-      method: 'GET',
-      headers: {
-        Authorization: `Bearer ${authtoken}`,
-      }
-    }).then(res => res.json())
-      .then((data) => {
-
-        if (data.metadata.success) {
-          setleaveDetails(data.payload)
-          setdrawerModal(true)
-        }
-
-      }).catch(err => {
-        console.log(err)
-      })
+  const getTypeForLeave = (arr, dd) => {
+    return arr.find(item => item.day == dd)
   }
 
 
 
-
-
-
-
-
-  // const getDuration = (d1, d2) => {
-
-  //   let duration = ''
-  //   const date1 = new Date(d1);
-  //   const date2 = new Date(d2);
-  //   const diffTime = Math.abs(date2 - date1);
-  //   const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-  //   duration = diffDays
-
-  //   return duration
-  // }
-
-
+  const onPaginate = (link) => {
+    getHolidaysCalendar(currenetSelectedDate, link.url)
+  }
 
 
 
@@ -374,7 +345,6 @@ const AllHolidays = () => {
                 label="Year and Month"
                 // minDate={new Date("2012-03-01")}
                 // maxDate={new Date()}
-
                 value={value}
                 onChange={(dateee) => {
                   setValue(dateee);
@@ -413,7 +383,7 @@ const AllHolidays = () => {
             </MuiPickersUtilsProvider>
           </div>
 
-          {/* <div className="col-lg-2">
+          <div className="col-lg-2">
             <small className="form-text text-muted">
               <b>Filter</b> by holiday Type
             </small>
@@ -421,7 +391,10 @@ const AllHolidays = () => {
               className="form-control"
               placeholder="Filter by Role"
               name="type"
-        
+            // onChange={(e) => {
+            //   setstatus_name(e.target.value);
+            // }}
+            // value={status_name}
             >
               <option value="">All</option>
               {
@@ -431,7 +404,7 @@ const AllHolidays = () => {
               }
             </select>
 
-          </div> */}
+          </div>
 
 
           <div className="col-md-2">
@@ -443,7 +416,7 @@ const AllHolidays = () => {
 
 
 
-          {/* <div className="col-md-5 d-flex justify-content-end">
+          <div className="col-md-5 d-flex justify-content-end">
             <div className="m-3">
               <b>Annual leave:</b>
               <GiPalmTree className="ml-2" size={25} color="green" />
@@ -456,7 +429,7 @@ const AllHolidays = () => {
               <b>Half Day:</b>
               <BsCircleHalf className="ml-2" size={25} color="#FF6771" />
             </div>
-          </div> */}
+          </div>
 
         </div>
         {/* <div className="row">
@@ -576,8 +549,9 @@ const AllHolidays = () => {
             {
               getDays.map((dayo, i) => (
                 <div className="box">
-                  <span >{dayo.day}</span>
-                  <span >{dayo.date}</span>
+                  {/* <span className="">{dayo.day}</span> */}
+                  {dayo.day}
+                  {/* <span className="tableDays text-black">{dayo.date}</span> */}
                 </div>
               ))
             }
@@ -594,28 +568,29 @@ const AllHolidays = () => {
               <div className="row">
                 {/* <div className="" style={{ display: 'flex', alignItems: 'center' }}> */}
                 <div className="col-md-2 d-flex align-items-center">
-                  <h6>{user.first_name}</h6>
+                  <h3>{user.first_name}</h3>
                 </div>
                 <div className="col-md-10 d-flex">
                   {
                     getDays.map((date, dateIndex) => {
-                      if (user.leaves_days.includes(date.fulldate)) {
+                      if (user.thisLeaves.includes(date.fulldate)) {
                         return (
                           <OverlayTrigger
                             key={date.id}
                             placement={'top'}
                             overlay={
                               <Tooltip id={`tooltip-${date.fulldate}`}>
-                                <strong>{date.fulldate}</strong>
+                                <strong>{date.fulldate} {getTypeForLeave(user.leaves, date.fulldate).type.name}</strong>
                               </Tooltip>
                             }
                           >
-
-                            <div
-                              style={{ cursor: 'pointer' }}
-                              onClick={() => getLeaveDetails(user.id, date.fulldate)} className="box2">
-
-                              <DoneIcon size={20} color="green" />
+                            <div className="box">
+                              <img
+                                height={20}
+                                width={20}
+                                src={getTypeForLeave(user.leaves, date.fulldate).type.icon_url}
+                              />
+                              {/* <GiPalmTree size={20} color="red" /> */}
                             </div>
                           </OverlayTrigger>
                         )
@@ -624,7 +599,7 @@ const AllHolidays = () => {
                       else {
                         return (
 
-                          <div className="box2">
+                          <div className="box">
 
                           </div>
 
@@ -640,100 +615,14 @@ const AllHolidays = () => {
           })
         }
 
+
         {/* NOw we will check if item is already exits in array then show box otherwise show date */}
 
-        <Drawer
-          anchor={'right'}
-          open={drawerModal}
-          onClose={() => setdrawerModal(false)}
-        >
 
-          <div style={{ minWidth: '400px' }}>
-
-            <div className="row" style={{ justifyContent: 'flex-end', margin: 10 }}>
-
-              <div onClick={() => setdrawerModal(false)} className="offcanvas-close mt-n1 pr-5">
-                <a
-                  href="#"
-                  className="btn btn-xs btn-icon btn-light btn-hover-primary"
-                  id="kt_quick_panel_close"
-                >
-                  <i className="ki ki-close icon-xs text-muted"></i>
-                </a>
-              </div>
-
-            </div>
-
-
-            <div className="mt-5 text-center">
-              <span className="font-weight-bolder">Leave Detail</span>
-            </div>
-
-
-
-            <div className="row p-4">
-              <div className="col-md-6">
-                <label><strong>Name</strong></label>
-              </div>
-              <div className="col-md-6">
-                <span>{leaveDetails?.type?.name}</span>
-              </div>
-            </div>
-            <div className="row p-4">
-              <div className="col-md-6">
-                <label><strong>Paid</strong></label>
-              </div>
-              <div className="col-md-6">
-                <span>{leaveDetails?.type?.paid ? 'Yes' : 'No'}</span>
-              </div>
-            </div>
-            <div className="row p-4">
-              <div className="col-md-6">
-                <label><strong>Status</strong></label>
-              </div>
-              <div className="col-md-6">
-                <span>{leaveDetails?.status}</span>
-              </div>
-            </div>
-
-            <div className="row p-4">
-              <div className="col-md-6">
-                <div className="row">
-                  <div className="col-md-5">
-                    <label><strong>Start Date:</strong></label>
-                  </div>
-                  <div className="col-md-7">
-                    <span>{leaveDetails?.start_date}</span>
-                  </div>
-                </div>
-
-              </div>
-              <div className="col-md-6">
-                <div className="row">
-                  <div className="col-md-5">
-                    <label><strong>End Date:</strong></label>
-                  </div>
-                  <div className="col-md-7">
-                    <span>{leaveDetails?.end_date}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="row p-4">
-              <div className="col-md-6">
-                <label><strong>Duration</strong></label>
-              </div>
-              <div className="col-md-6">
-                {/* <span>{getDuration(leaveDetails.start_date, leaveDetails.end_date)}</span> */}
-                <span>{Math.round(moment.duration(moment(leaveDetails?.end_date, "YYYY-MM-DD").diff(moment(leaveDetails?.start_date, "YYYY-MM-DD"))).asDays() + 1) || 1}</span>
-              </div>
-            </div>
-
-
-          </div>
-        </Drawer>
-
+        <UsePagination
+          links={links}
+          onPaginate={onPaginate}
+        />
 
 
       </Paper>
