@@ -16,8 +16,10 @@
 .tableDays {
     position: relative;
     bottom: 10px;
-    left: 1px;
-    /* font-size: 3px; */
+    right: 2px;
+    /* left: 1px; */
+    font-size: 6px;
+    font-weight: bold;
 }
 
 
@@ -114,6 +116,17 @@ html {
     width: 50px;
     border: 1px solid #C6C5C9;
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* padding: 9px; */
+}
+.box2{
+    height: 50px;
+    width: 50px;
+    border: 1px solid #C6C5C9;
+    display: flex;
+
     align-items: center;
     justify-content: center;
     /* padding: 9px; */

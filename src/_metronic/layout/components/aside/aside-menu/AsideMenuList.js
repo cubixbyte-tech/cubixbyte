@@ -163,7 +163,7 @@ export function AsideMenuList({ layoutProps }) {
           aria-haspopup="true"
           data-menu-toggle="hover"
         >
-          <NavLink className="menu-link menu-toggle" to="/user-managment">
+          <NavLink className="menu-link menu-toggle" to="/rota-groups">
             <span className="svg-icon menu-icon">
               <SVG
                 src={toAbsoluteUrl("/media/svg/icons/Communication/Add-user.svg")}
@@ -175,20 +175,20 @@ export function AsideMenuList({ layoutProps }) {
           <div className="menu-submenu">
             <i className="menu-arrow" />
             <ul className="menu-subnav">
-              <li className="menu-item  menu-item-parent" aria-haspopup="true">
+              {/* <li className="menu-item  menu-item-parent" aria-haspopup="true">
                 <span className="menu-link">
                   <span className="menu-text">Rota Planner</span>
                 </span>
-              </li>
+              </li> */}
               <li
-                className={`menu-item ${getMenuItemActive("/users")}`}
+                className={`menu-item ${getMenuItemActive("/rota-groups")}`}
                 aria-haspopup="true"
               >
-                <NavLink className="menu-link" to="/users">
+                <NavLink className="menu-link" to="/rota-groups">
                   <i className="menu-bullet menu-bullet-dot">
                     <span />
                   </i>
-                  <span className="menu-text">Rota Planner's</span>
+                  <span className="menu-text">Rota Planner</span>
                 </NavLink>
               </li>
             </ul>

@@ -695,9 +695,8 @@ const AllHolidays = () => {
             {
               getDays.map((dayo, i) => (
                 <div className="box">
-                  {/* <span className="">{dayo.day}</span> */}
-                  {dayo.day}
-                  {/* <span className="tableDays text-black">{dayo.date}</span> */}
+                  <span >{dayo.day}</span>
+                  <span >{dayo.date}</span>
                 </div>
               ))
             }
@@ -726,11 +725,11 @@ const AllHolidays = () => {
                             placement={'top'}
                             overlay={
                               <Tooltip id={`tooltip-${date.fulldate}`}>
-                                <strong>{date.fulldate}</strong>.
+                                <strong>{date.fulldate}</strong>
                               </Tooltip>
                             }
                           >
-                            <div className="box">
+                            <div className="box2">
 
                               <GiPalmTree size={20} color="green" />
                             </div>
@@ -741,7 +740,7 @@ const AllHolidays = () => {
                       else {
                         return (
 
-                          <div className="box">
+                          <div className="box2">
 
                           </div>
 
