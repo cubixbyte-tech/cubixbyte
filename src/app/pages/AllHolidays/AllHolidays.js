@@ -21,6 +21,7 @@ import { Avatar } from '@material-ui/core';
 import { hahaleaves } from "./haha";
 import { DatePicker as AntdDatePicker } from 'antd';
 import UsePagination from "../../components/UsePagination/UsePagination";
+import set from "date-fns/fp/set/index.js";
 
 
 const AllHolidays = () => {
@@ -39,6 +40,7 @@ const AllHolidays = () => {
   const [holidaysList, setHolidaysList] = useState([])
   const [dateIndexList, setdateIndexList] = useState([])
 
+  const [leaveTypes, setLeaveTypes] = useState([])
 
   useEffect(() => {
 
@@ -52,9 +54,21 @@ const AllHolidays = () => {
     let url = `${baseUrl}/mgmt/leave-calendar`
 
     getHolidaysCalendar(enddate, url)
-
+    getLeavesTypes()
 
   }, [])
+
+
+
+  const getLeavesTypes = () => {
+    fetch(`${baseUrl}/asset/leave-types`)
+      .then(res => res.json())
+      .then((data) => {
+        setLeaveTypes(data.payload)
+      }).catch(err => {
+        console.log(err)
+      })
+  }
 
 
 
@@ -266,27 +280,7 @@ const AllHolidays = () => {
   }
 
 
-  let payload2 = [
-    {
-      name: 'sami',
-      leaves: ['20-02-2023', '21-02-2023', '22-02-2023', '23-02-2023', '24-02-2023']
-    },
-    {
-      name: 'test user',
-      leaves: ['10-02-2023', '11-02-2023', '12-02-2023', '13-02-2023', '14-02-2023']
-
-    },
-    {
-      name: 'ahmad',
-      leaves: ['01-02-2023', '02-02-2023', '03-02-2023', '04-02-2023', '05-02-2023']
-
-    },
-    {
-      name: 'khali ',
-      leaves: []
-
-    }
-  ]
+ 
 
 
 
@@ -398,8 +392,8 @@ const AllHolidays = () => {
             >
               <option value="">All</option>
               {
-                ['Annual Leaves', 'Sickness', 'WFH'].map(statu => (
-                  <option key={statu} value={statu}>{statu}</option>
+                leaveTypes && leaveTypes.map(statu => (
+                  <option key={statu.id} value={statu.id}>{statu.name}</option>
                 ))
               }
             </select>
@@ -426,7 +420,7 @@ const AllHolidays = () => {
               <BsFillCircleFill className="ml-2" size={25} color="#FF6771" />
             </div>
             <div className="m-3">
-              <b>Half Day:</b>
+              <b>Lateness:</b>
               <BsCircleHalf className="ml-2" size={25} color="#FF6771" />
             </div>
           </div>
@@ -585,12 +579,17 @@ const AllHolidays = () => {
                             }
                           >
                             <div className="box">
+                              {/* {
+                                getTypeForLeave(user.leaves, date.fulldate).type.name == 'Annual leave' ?
+
+                                  <GiPalmTree size={20} color="green" /> : getTypeForLeave(user.leaves, date.fulldate).type.name == 'Sickness' ?
+                                    <BsFillCircleFill className="ml-2" size={25} color="#FF6771" /> : null
+                              } */}
                               <img
                                 height={20}
                                 width={20}
                                 src={getTypeForLeave(user.leaves, date.fulldate).type.icon_url}
                               />
-                              {/* <GiPalmTree size={20} color="red" /> */}
                             </div>
                           </OverlayTrigger>
                         )

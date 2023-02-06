@@ -42,7 +42,7 @@ export function HolidayTypeModel({
     fdata.append("name", values.name);
     fdata.append("paid", checked == true ? 1 : 0);
     if (logo) {
-      fdata.append("image", logo);
+      fdata.append("icon", logo);
     }
 
     const editUrl = `mgmt/leave-types/${editItem.id}?_method=PUT`;

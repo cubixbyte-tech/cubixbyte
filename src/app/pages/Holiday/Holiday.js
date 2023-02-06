@@ -22,6 +22,9 @@ import { useCustomersUIContext } from "../../modules/ECommerce/pages/customers/C
 import { baseUrl } from "../../../services/config";
 import { toast } from "react-hot-toast";
 import { useHistory } from "react-router-dom";
+import { getSelectRow } from "../../../_metronic/_helpers";
+import GroupingTable from "../Orders/GroupingTable/GroupingTable";
+import UpdateLeaveStatus from "../../components/UpdateLeaveStatus/UpdateLeaveStatus";
 
 
 
@@ -49,6 +52,8 @@ export default function Holiday() {
   const [emailsearch, setemailsearch] = useState('')
   const [status_name, setstatus_name] = useState('')
   const [selectedObj, setSelectedObj] = useState({})
+  const [ids, setIds] = useState([])
+  const [updateModal, setUpdateModal] = useState(false)
 
   useEffect(() => {
     getallLeaves()
@@ -222,6 +227,7 @@ export default function Holiday() {
     setaddModal(true)
   }
   const HandleView = (item) => {
+    console.log("clicked", item)
     history.push(`/view-holiday/${item.id}`, {
       state: { Obj: item }
     })
@@ -472,10 +478,19 @@ export default function Holiday() {
 
             </div>
 
-
+          
             {/* <CustomersFilter />
             {customersUIProps.ids.length > 0 && <CustomersGrouping />}
             <CustomersTable /> */}
+            {ids.length > 0 &&
+              <GroupingTable
+                isDel={false}
+                list={ids}
+                onUpdateStatusDialog={() => setUpdateModal(true)}
+                // openDeleteDialog={() => alert('workd')}
+              />}
+
+
             <PaginationProvider pagination={paginationFactory(options)}>
               {({ paginationProps, paginationTableProps }) => {
                 return (
@@ -497,6 +512,11 @@ export default function Holiday() {
                         defaultSorted={uiHelpers.defaultSorted}
                         {...paginationTableProps}
                         filter={filterFactory()}
+                        selectRow={getSelectRow({
+                          entities: dataSearch,
+                          ids,
+                          setIds,
+                        })}
                       ></BootstrapTable>
                     </Pagination>
                     {/* )} */}
@@ -508,6 +528,13 @@ export default function Holiday() {
         </>
       </Card>
 
+      <UpdateLeaveStatus
+        show={updateModal}
+        onHide={() => setUpdateModal(false)}
+        list={dataSearch}
+        ids={ids}
+
+      />
 
     </>
 

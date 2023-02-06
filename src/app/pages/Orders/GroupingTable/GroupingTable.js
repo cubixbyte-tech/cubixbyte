@@ -3,7 +3,8 @@ import React from 'react'
 const GroupingTable = ({
     list,
     onUpdateStatusDialog,
-    openDeleteDialog
+    openDeleteDialog,
+    isDel
 
 }) => {
     return (
@@ -22,13 +23,18 @@ const GroupingTable = ({
                             </label>
                         </div>
                         <div>
-                            <button
-                                type="button"
-                                className="btn btn-danger font-weight-bolder font-size-sm"
-                                onClick={openDeleteDialog}
-                            >
-                                <i className="fa fa-trash"></i> Delete All
-                            </button>
+                            {
+                                isDel ?
+
+                                    <button
+                                        type="button"
+                                        className="btn btn-danger font-weight-bolder font-size-sm"
+                                        onClick={openDeleteDialog}
+                                    >
+                                        <i className="fa fa-trash"></i> Delete All
+                                    </button>
+                                    : null
+                            }
                             &nbsp;
                             {/* <button
                                 type="button"
@@ -38,6 +44,8 @@ const GroupingTable = ({
                                 <i className="fa fa-stream"></i> Fetch Selected
                             </button> */}
                             &nbsp;
+
+
                             <button
                                 type="button"
                                 className="btn btn-light-primary font-weight-bolder font-size-sm"
@@ -45,6 +53,9 @@ const GroupingTable = ({
                             >
                                 <i className="fa fa-sync-alt"></i> Update Status
                             </button>
+
+
+
                         </div>
                     </div>
                 </div>

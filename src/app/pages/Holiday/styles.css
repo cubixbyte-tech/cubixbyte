@@ -147,6 +147,10 @@
     background-color: #ffffff;
     margin-top: 20px;
     height: 116px;
+    border-radius: 5px;
+    /* display: flex; */
+    padding: 10px;
+ 
   }
   .headingstatus{
     height: 40px;
@@ -185,4 +189,11 @@
     width: 100px;
     height: 38px;
     margin-left: 5px;
+  }
+
+
+  .uperr-status-card{
+    margin-top: 330px;
+    
+    /* top: 100px; */
   }
