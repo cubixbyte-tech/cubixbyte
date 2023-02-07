@@ -15,6 +15,14 @@ import {
 import { Calendar, momentLocalizer } from 'react-big-calendar'
 import moment from 'moment'
 import { Paper, TextField } from '@material-ui/core';
+import { DatePicker as antDatePicker } from 'antd'
+import { Dropdown } from "react-bootstrap";
+import { DropdownCustomToggler, DropdownMenu1 } from '../../../_metronic/_partials/dropdowns';
+import { StatusDropdown } from './StatusDropdown/StatusDropdown';
+
+
+
+
 const ViewHolidays = () => {
   const [getstatus, setGetStatus] = useState([]);
   const [status, setStatus] = useState()
@@ -34,15 +42,23 @@ const ViewHolidays = () => {
   }, [])
 
 
+  const { RangePicker } = antDatePicker
+
+
   const [value, setValue] = useState()
 
   const { id } = params
   const { Obj } = location.state.state
 
+
   const [chapi, setChapi] = useState(true)
 
 
+  const [userLeaveApplications, setUserLeaveApplications] = useState(location?.state?.state?.Obj?.leave_applications)
+
+
   const [leaveDetail, setleaveDetail] = useState({})
+  const [loading, setLoading] = useState(false)
 
   useEffect(() => {
     getLeaveDetails()
@@ -50,6 +66,7 @@ const ViewHolidays = () => {
 
 
   const getLeaveDetails = () => {
+    setLoading(true)
     fetch(`${baseUrl}/mgmt/leave-applications/${id}`, {
       method: 'GET',
       headers: {
@@ -58,7 +75,9 @@ const ViewHolidays = () => {
     }).then(res => res.json())
       .then((data) => {
         setleaveDetail(data.payload)
+        setLoading(false)
       }).catch(err => {
+        setLoading(false)
         console.log(err)
       })
   }
@@ -96,17 +115,46 @@ const ViewHolidays = () => {
             if (res.metadata.success == true) {
               toast.success(res.metadata.message);
               getLeaveDetails()
+              setbuttonLoading(false)
             }
             else if (res.metadata.success == false) {
               Object.values(res.metadata.message).map(msg => {
                 toast.error(msg);
+                setbuttonLoading(false)
+
               })
             }
           }
         });
       })
   }
-  const dataSearch = location?.state?.state?.Obj?.leave_applications?.filter((item) => {
+
+
+
+
+  const onPickerChange = (value) => {
+    const startDate = value[0].$d
+    const endDate = value[1].$d
+    var curr_moth = ("0" + (startDate.getMonth() + 1)).slice(-2)
+    var curr_date = ("0" + (startDate.getDate())).slice(-2)
+    let newStartdate = `${startDate.getFullYear()}-${curr_moth}-${curr_date}`
+
+    var moth = ("0" + (endDate.getMonth() + 1)).slice(-2)
+    var date = ("0" + (endDate.getDate())).slice(-2)
+    let newendDate = `${endDate.getFullYear()}-${moth}-${date}`
+
+    setfilterMonth(moth)
+    setfilterYear(startDate.getFullYear())
+
+    console.log(startDate.getFullYear());
+    console.log(moth);
+
+
+  }
+
+
+
+  const dataSearch = userLeaveApplications.filter((item) => {
     // console.log("start date month", moment(item.start_date, "YYYY-MM-DD").year())
     let startMonth = moment(item.start_date, "YYYY-MM-DD").month() + 1
     let endMonth = moment(item.end_date, "YYYY-MM-DD").month() + 1
@@ -128,19 +176,61 @@ const ViewHolidays = () => {
     }
   })
 
+
+
+
+  const dataSearch2 = userLeaveApplications?.filter((item) => {
+    // console.log("start date month", moment(item.start_date, "YYYY-MM-DD").year())
+    let startMonth = moment(item.start_date, "YYYY-MM-DD").month() + 1
+    let endMonth = moment(item.end_date, "YYYY-MM-DD").month() + 1
+    let startYear = moment(item.start_date, "YYYY-MM-DD").year()
+    let endYear = moment(item.start_date, "YYYY-MM-DD").year()
+    if (filterMonth != '' && filterYear != '') {
+      if (startMonth.toString() == filterMonth && startYear.toString() == filterYear) {
+        // console.log("search filter in if 1", item)
+        return item
+      }
+      else if (endMonth.toString() == filterMonth && endYear.toString() == filterYear) {
+        // console.log("search filter in if 2", item)
+        return item
+      }
+    }
+    else {
+      console.log("search filter in else", item)
+      return item
+    }
+  })
+
+
+
+
+
+
+
+
+
   return (
-    <>
+    <div>
       <Toaster />
 
       <div className=''>
         <div className='row' style={{ paddingBottom: "20px", paddingTop: "10px" }}>
-          <div className='col-md-3'>
+          <div className="col-lg-3">
+            <small className="form-text text-muted">
+              <b>Filter</b> by Start Date and End Date
+            </small>
+            <RangePicker
+              onChange={(value) => onPickerChange(value)}
+            />
+          </div>
+
+
+          {/* <div className='col-md-3'>
             {chapi ? <div style={{ position: "absolute", backgroundColor: "#F0F0F0", height: "18px", width: "90px", top: "20px", zIndex: 1 }}>
 
             </div> : null}
             <MuiPickersUtilsProvider utils={DateFnsUtils}>
               <DatePicker
-
                 views={["year", "month"]}
                 label="Year and Month"
                 value={value}
@@ -158,202 +248,250 @@ const ViewHolidays = () => {
                 )}
               />
             </MuiPickersUtilsProvider>
-          </div>
+          </div> */}
         </div>
       </div>
-      <div className='row'>
-        <div className="col-md-8 m-0 rounded-top" style={{ backgroundColor: "#1e1e2d" }}>
-          <div style={{ paddingTop: "20px", paddingBottom: "20px" }} className="col-md-12  d-flex justify-content-between">
-            <div className="font-size-h5 font-weight-bolder text-light ">
-              Holiday Detail
-            </div>
 
+      {
+        loading ?
+          <div className="d-flex align-items-center justify-content-center mt-4">
+            <Spinner animation="border" />
           </div>
-        </div>
+          :
+          <>
 
-
-      </div>
-      <div className="card-body row  p-0">
-        <div className='col-md-8'>
-          {
-            // dataSearch.length > 0 ? dataSearch.map((item) => (
-            <div className="row mainqui mt-5">
-              <div className="col-lg-12 col-xxl-12 ">
-                <div className='row'>
-                  <div className="card-spacer bg-white card-rounded col-md-12">
-                    {/* calender part////// */}
-                    <div>
-                    </div>
-
-                    <div className="row m-0">
-                      <div className="col px-8 py-6 mr-8">
-                        <div className="font-size-sm text-muted font-weight-bold">Name:</div>
-                        <div className="font-size-h6 font-weight-bolder">
-                          {leaveDetail?.type?.name}
-                        </div>
-                      </div>
-                      <div className="col px-8 py-6 mr-8" style={{ marginLeft: "20px" }}>
-                        <div className="font-size-sm text-muted font-weight-bold">Status:</div>
-                        <div className="font-size-h6 font-weight-bolder">
-                          {leaveDetail.status}
-                        </div>
-                      </div>
-                    </div>
-
-
-
-
-
-                    <div className="row m-0">
-                      <div className="col px-8 py-6 mr-8">
-                        <div className="font-size-sm text-muted font-weight-bold">
-                          Start Date:
-                        </div>
-                        <div className="font-size-p font-weight-bolder mt-3">
-                          {leaveDetail.start_date}
-                        </div>
-                      </div>
-                      <div className="col px-8 py-6">
-                        <div className="font-size-sm text-muted font-weight-bold">
-                          End Date:
-                        </div>
-                        <div className="font-size-p font-weight-bolder mt-3">
-                          {leaveDetail.end_date}
-                        </div>
-                      </div>
-                    </div>
-
-
-
-
-                    <div className="row m-0">
-                      <div className="col px-8 py-6 mr-8">
-                        <div className="font-size-sm text-muted font-weight-bold">Note:</div>
-                        <div className="font-size-p font-weight-bolder mt-3">
-                          {leaveDetail.note}
-
-                        </div>
-                      </div>
-                    </div>
+            <div className='row'>
+              <div className="col-md-8 m-0 rounded-top" style={{ backgroundColor: "#1e1e2d" }}>
+                <div style={{ paddingTop: "20px", paddingBottom: "20px" }} className="col-md-12  d-flex justify-content-between">
+                  <div className="font-size-h5 font-weight-bolder text-light ">
+                    Leave Applications
                   </div>
                 </div>
+              </div>
 
+              <div>
 
               </div>
+
             </div>
+            <div className="card-body row p-0">
+              <div className='col-md-8'>
+                {
+                  dataSearch2.length > 0 ? dataSearch2.map((item, index) => (
+                    <div className="row mainqui mt-5">
+                      <div className="col-lg-12 col-xxl-12 ">
+                        <div className='row'>
+                          <div className="card-spacer bg-white card-rounded col-md-12">
+                            {/* calender part////// */}
+                            <div className="card-toolbar">
+                              <Dropdown className="dropdown-inline" alignRight>
+                                <Dropdown.Toggle
+                                  id="dropdown-toggle-top"
+                                  as={DropdownCustomToggler}
+                                >
+                                  <i className="ki ki-bold-more-hor" />
+                                </Dropdown.Toggle>
+                                <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
+                                  <StatusDropdown
+                                    statusList={getstatus}
+                                    leaveApps={userLeaveApplications}
+                                    updateStatus={(arr) => setUserLeaveApplications(arr)}
+                                    reload={() => getLeaveDetails()}
+                                    item={item}
+                                    index={index}
+                                  />
+                                </Dropdown.Menu>
+                              </Dropdown>
+                            </div>
 
-            // )) : <h3 className='text-center mt-7'>No Data Found</h3>
-          }
-        </div>
-        <div className="col-lg-4 col-xxl-4 h-100">
-          <div className="row userCardquri">
-            <div style={{ position: "absolute", top: "-63px" }} className="col ">
-              <div
+                            <div className="row m-0">
+                              <div className="col px-8 py-6 mr-8">
+                                <div className="font-size-sm text-muted font-weight-bold">Name:</div>
+                                <div className="font-size-h6 font-weight-bolder  ml-5">
+                                  {item?.type?.name}
+                                </div>
+                              </div>
+                              <div className="col px-8 py-6 mr-8" style={{ marginLeft: "20px" }}>
+                                <div className="font-size-sm text-muted font-weight-bold">Status:</div>
+                                <div className="font-size-h6 font-weight-bolder  ml-5">
+                                  {item.status}
+                                </div>
+                              </div>
+                            </div>
+                            <div className="row m-0">
+                              <div className="col px-8 py-6 mr-8">
+                                <div className="font-size-sm text-muted font-weight-bold">
+                                  Start Date:
+                                </div>
+                                <div className="font-size-p font-weight-bolder mt-3  ml-5">
+                                  {item.start_date}
+                                </div>
+                              </div>
+                              <div className="col px-8 py-6">
+                                <div className="font-size-sm text-muted font-weight-bold">
+                                  End Date:
+                                </div>
+                                <div className="font-size-p font-weight-bolder mt-3  ml-5">
+                                  {item.end_date}
+                                </div>
+                              </div>
+                            </div>
+                            <div className="row m-0">
+                              <div className="col px-8 py-6 mr-8">
+                                <div className="font-size-sm text-muted font-weight-bold">Note:</div>
+                                <div className="font-size-p font-weight-bolder mt-3 ml-5">
+                                  {item.note}
+                                </div>
+                              </div>
+                            </div>
+                            {/* leaves */}
+                            <div className=" m-0">
+                              <div className='col px-8 mr-8'>
+                                <div className="font-size-sm text-muted font-weight-bold">Duration:</div>
+                                <div className="font-size-p font-weight-bolder mt-3">
+                                  <div className='row ml-3'>
+                                    {
+                                      item.leaves.map(leave => (
+                                        <div className=' col-md-2'>
+                                          <p style={{ marginBottom: '0px' }}>{leave.duration}</p>
 
-                className="d-flex rounded-top"
-                style={{ height: "65px", minHeight: "65px", background: "#1e1e2d" }}
-              >
-                <div className="d-flex align-items-center">
-                  <div className="symbol symbol-60 symbol-xxl-100 mr-5 align-self-start align-self-xxl-center">
-                  </div>
-                  <div>
+                                          <b>{leave.day}</b>
+                                        </div>
+                                      ))
+                                    }
+
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                        </div>
+
+
+
+                      </div>
+                    </div>
+
+                  )) : <h3 className='text-center mt-7'>No Data Found</h3>
+                }
+              </div>
+              <div style={{ marginTop: -66 }} className="col-lg-4 col-xxl-4 col-md-4">
+                <div className="row userCardquri">
+                  <div className="col">
                     <div
-                      className="font-weight-bolder font-size-h5 text-light"
+
+                      className="d-flex rounded-top"
+                      style={{ height: "65px", minHeight: "65px", background: "#1e1e2d" }}
                     >
-                      User Detail
+                      <div className="d-flex align-items-center">
+                        <div className="symbol symbol-60 symbol-xxl-100 mr-5 align-self-start align-self-xxl-center">
+                        </div>
+                        <div>
+                          <div
+                            className="font-weight-bolder font-size-h5 text-light"
+                          >
+                            User Detail
 
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+
+                    <div className="card-spacer bg-white rounded-bottom flex-grow-2">
+                      <div className="m-0">
+                        <div className="col px-8 py-0 rolequie">
+                          <div className="font-size-sm text-muted font-weight-bold">
+                            Name
+                          </div>
+                          <div className="font-size-h5 font-weight-bolder">
+                            {location?.state?.state?.Obj.username}
+                          </div>
+                        </div>
+                        <div className="col px-8 py-3 rolequie">
+                          <div className="font-size-sm text-muted font-weight-bold">
+                            Email
+                          </div>
+                          <div className="font-size-h5 font-weight-bolder">
+                            {location?.state?.state?.Obj.email}
+                          </div>
+                        </div>
+                        <div className="col px-8 py-2 rolequie">
+                          <div className="font-size-sm text-muted font-weight-bold">
+                            Contact
+                          </div>
+                          <div className="font-size-h5 font-weight-bolder">
+                            {location?.state?.state?.Obj.contact}
+
+                          </div>
+                        </div>
+                        <div className="col px-8 py-2 rolequie">
+                          <div className="font-size-sm text-muted font-weight-bold">
+                            Joined At
+                          </div>
+                          <div className="font-size-h5 font-weight-bolder">
+                            {location?.state?.state?.Obj.employment_start_date}
+
+                          </div>
+                        </div>
+                        <div className="col px-8 py-2 rolequie">
+                          <div className="font-size-sm text-muted font-weight-bold">
+                            Address
+                          </div>
+                          <div className="font-size-h5 font-weight-bolder">
+                            {location?.state?.state?.Obj.address}
+
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
+                {/* <div className='uperr-status-card'>
+                  <div className='status-card'>
+                    <div className='headingstatus'>
+                      <h4>Actions</h4>
+                    </div>
+                    <div className='updatestatusmain'>
+                      <select
+                        onChange={(e) => setStatus(e.target.value)}
+                        style={{ height: 38 }}
+                        className=""
+                        value={status}
+                        aria-label="Default select example"
+                      >
+                        <option value="">
+                          {'Select Status'}
+                        </option>
+                        {
+                          getstatus.map((item) => (
+                            <option key={item.value} value={item.value}>
+                              {item.name}
+                            </option>
+                          ))
 
+                        }
+
+                      </select>
+                      {
+                        buttonLoading ? <Spinner animation='border' /> :
+                          <button onClick={handleChange} className='updateStatusButton'>Update</button>
+                      }
+                    </div>
+                  </div>
+
+                </div> */}
               </div>
 
-              <div className="card-spacer bg-white rounded-bottom flex-grow-2">
-                <div className="m-0">
-                  <div className="col px-8 py-0 rolequie">
-                    <div className="font-size-sm text-muted font-weight-bold">
-                      Name
-                    </div>
-                    <div className="font-size-h5 font-weight-bolder">
-                      {location?.state?.state?.Obj.username}
-                    </div>
-                  </div>
-                  <div className="col px-8 py-3 rolequie">
-                    <div className="font-size-sm text-muted font-weight-bold">
-                      Email
-                    </div>
-                    <div className="font-size-h5 font-weight-bolder">
-                      {location?.state?.state?.Obj.email}
-                    </div>
-                  </div>
-                  <div className="col px-8 py-2 rolequie">
-                    <div className="font-size-sm text-muted font-weight-bold">
-                      Contact
-                    </div>
-                    <div className="font-size-h5 font-weight-bolder">
-                      {location?.state?.state?.Obj.contact}
 
-                    </div>
-                  </div>
-                  <div className="col px-8 py-2 rolequie">
-                    <div className="font-size-sm text-muted font-weight-bold">
-                      Joined At
-                    </div>
-                    <div className="font-size-h5 font-weight-bolder">
-                      {location?.state?.state?.Obj.employment_start_date}
 
-                    </div>
-                  </div>
-                  <div className="col px-8 py-2 rolequie">
-                    <div className="font-size-sm text-muted font-weight-bold">
-                      Address
-                    </div>
-                    <div className="font-size-h5 font-weight-bolder">
-                      {location?.state?.state?.Obj.address}
-
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
-          </div>
-          <div className='uperr-status-card'>
-            <div className='status-card'>
-              <div className='headingstatus'>
-                <h4>Actions</h4>
-              </div>
-              <div className='updatestatusmain'>
-                <select
-                  onChange={(e) => setStatus(e.target.value)}
-                  style={{ height: 38 }}
-                  className=""
-                  value={status}
-                  aria-label="Default select example"
-                >
-                  <option value="">
-                    {'Select Status'}
-                  </option>
-                  {
-                    getstatus.map((item) => (
-                      <option key={item.value} value={item.value}>
-                        {item.name}
-                      </option>
-                    ))
-
-                  }
-
-                </select>
-                <button disabled={buttonLoading} onClick={handleChange} className='updateStatusButton'>Update</button>
-              </div>
-            </div>
-
-          </div>
-        </div>
+          </>
+      }
 
 
-
-      </div>
-    </>
+    </div>
   )
 }
 

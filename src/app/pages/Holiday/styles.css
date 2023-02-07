@@ -191,9 +191,10 @@
     margin-left: 5px;
   }
 
-
-  .uperr-status-card{
-    margin-top: 330px;
-    
-    /* top: 100px; */
+  .card-toolbar{
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
   }
+
+

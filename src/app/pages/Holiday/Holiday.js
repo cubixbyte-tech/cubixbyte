@@ -55,6 +55,9 @@ export default function Holiday() {
   const [ids, setIds] = useState([])
   const [updateModal, setUpdateModal] = useState(false)
 
+  
+
+
   useEffect(() => {
     getallLeaves()
   }, [])
@@ -136,18 +139,18 @@ export default function Holiday() {
       // sortCaret: sortCaret,
 
     },
-    {
-      dataField: "email",
-      text: "Email",
-      sort: true,
-      // sortCaret: sortCaret,
+    // {
+    //   dataField: "email",
+    //   text: "Email",
+    //   sort: true,
+    //   // sortCaret: sortCaret,
 
-    },
-    {
-      dataField: "employment_start_date",
-      text: "Employment Start Date",
-      sort: true,
-    },
+    // },
+    // {
+    //   dataField: "employment_start_date",
+    //   text: "Employment Start Date",
+    //   sort: true,
+    // },
     // {
     //   dataField: "leave_applications",
     //   text: "Holiday Start Date",
@@ -416,6 +419,9 @@ export default function Holiday() {
           <CardBody>
             <div className="form-group row">
               <div className="col-lg-3">
+                <small className="form-text text-muted">
+                  <b>Search</b> in username
+                </small>
                 <input
                   type="text"
                   className="form-control"
@@ -426,11 +432,9 @@ export default function Holiday() {
                     setusernameSearch(e.target.value);
                   }}
                 />
-                <small className="form-text text-muted">
-                  <b>Search</b> in username
-                </small>
+
               </div>
-              <div className="col-lg-3">
+              {/* <div className="col-lg-3">
                 <input
                   type="text"
                   className="form-control"
@@ -444,8 +448,11 @@ export default function Holiday() {
                 <small className="form-text text-muted">
                   <b>Search</b> in email
                 </small>
-              </div>
+              </div> */}
               <div className="col-lg-3">
+                <small className="form-text text-muted">
+                  <b>Filter</b> by Type
+                </small>
                 <select
                   className="form-control"
                   placeholder="Filter by Role"
@@ -462,23 +469,21 @@ export default function Holiday() {
                     ))
                   }
                 </select>
-                <small className="form-text text-muted">
-                  <b>Filter</b> by Type
-                </small>
+
               </div>
 
               <div className="col-lg-3">
-                <RangePicker
-                  onChange={(values) => { dateSearch(values) }}
-                />
                 <small className="form-text text-muted">
                   <b>Filter</b> by Start Date and End Date
                 </small>
+                <RangePicker
+                  onChange={(values) => { dateSearch(values) }}
+                />
               </div>
 
             </div>
 
-          
+
             {/* <CustomersFilter />
             {customersUIProps.ids.length > 0 && <CustomersGrouping />}
             <CustomersTable /> */}
@@ -487,7 +492,7 @@ export default function Holiday() {
                 isDel={false}
                 list={ids}
                 onUpdateStatusDialog={() => setUpdateModal(true)}
-                // openDeleteDialog={() => alert('workd')}
+              // openDeleteDialog={() => alert('workd')}
               />}
 
 

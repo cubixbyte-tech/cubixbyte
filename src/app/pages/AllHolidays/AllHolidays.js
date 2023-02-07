@@ -8,7 +8,7 @@ import {
   KeyboardTimePicker,
   DatePicker,
 } from "@material-ui/pickers";
-import { Table } from "react-bootstrap";
+import { Spinner, Table } from "react-bootstrap";
 import { payload } from './data.json'
 // import { Tooltip } from '@material-ui/core';
 import { baseUrl } from "../../../services/config";
@@ -39,6 +39,7 @@ const AllHolidays = () => {
   const [links, setLinks] = useState([])
   const [holidaysList, setHolidaysList] = useState([])
   const [dateIndexList, setdateIndexList] = useState([])
+  const [loading, setLoading] = useState(false)
 
   const [leaveTypes, setLeaveTypes] = useState([])
 
@@ -109,6 +110,7 @@ const AllHolidays = () => {
     setcurrenetSelectedDate(apidate)
 
 
+    setLoading(true)
     fetch(`${url}/${apidate}`, {
       method: 'GET',
       headers: {
@@ -143,6 +145,8 @@ const AllHolidays = () => {
 
           setLinks(data.payload.links)
           setHolidaysList(newData)
+          setLoading(false)
+
 
 
           console.log("my list", newData)
@@ -152,11 +156,17 @@ const AllHolidays = () => {
           Object.values(data.metadata.message).map(msg => {
             toast.error(msg)
           })
+          setLoading(false)
+
         } else {
           toast.error('Something went wrong! 😔')
+          setLoading(false)
+
         }
       }).catch(err => {
         console.log(err)
+        setLoading(false)
+
       })
   }
 
@@ -280,7 +290,7 @@ const AllHolidays = () => {
   }
 
 
- 
+
 
 
 
@@ -323,6 +333,14 @@ const AllHolidays = () => {
   const onPaginate = (link) => {
     getHolidaysCalendar(currenetSelectedDate, link.url)
   }
+
+
+
+  // const dataSearch = brands.filter((user) => {
+
+
+
+  // });
 
 
 
@@ -555,63 +573,68 @@ const AllHolidays = () => {
 
         </div>
 
-
         {
-          holidaysList.map((user, i) => {
-            return (
-              <div className="row">
-                {/* <div className="" style={{ display: 'flex', alignItems: 'center' }}> */}
-                <div className="col-md-2 d-flex align-items-center">
-                  <h3>{user.first_name}</h3>
-                </div>
-                <div className="col-md-10 d-flex">
-                  {
-                    getDays.map((date, dateIndex) => {
-                      if (user.thisLeaves.includes(date.fulldate)) {
-                        return (
-                          <OverlayTrigger
-                            key={date.id}
-                            placement={'top'}
-                            overlay={
-                              <Tooltip id={`tooltip-${date.fulldate}`}>
-                                <strong>{date.fulldate} {getTypeForLeave(user.leaves, date.fulldate).type.name}</strong>
-                              </Tooltip>
-                            }
-                          >
-                            <div className="box">
-                              {/* {
+
+          loading ?
+            <div className="d-flex align-items-center justify-content-center mt-4">
+              <Spinner animation="border" />
+            </div>
+            :
+            holidaysList.map((user, i) => {
+              return (
+                <div className="row">
+                  {/* <div className="" style={{ display: 'flex', alignItems: 'center' }}> */}
+                  <div className="col-md-2 d-flex align-items-center">
+                    <h3>{user.first_name}</h3>
+                  </div>
+                  <div className="col-md-10 d-flex">
+                    {
+                      getDays.map((date, dateIndex) => {
+                        if (user.thisLeaves.includes(date.fulldate)) {
+                          return (
+                            <OverlayTrigger
+                              key={date.id}
+                              placement={'top'}
+                              overlay={
+                                <Tooltip id={`tooltip-${date.fulldate}`}>
+                                  <strong>{date.fulldate} {getTypeForLeave(user.leaves, date.fulldate).type.name}</strong>
+                                </Tooltip>
+                              }
+                            >
+                              <div className="box">
+                                {/* {
                                 getTypeForLeave(user.leaves, date.fulldate).type.name == 'Annual leave' ?
 
                                   <GiPalmTree size={20} color="green" /> : getTypeForLeave(user.leaves, date.fulldate).type.name == 'Sickness' ?
                                     <BsFillCircleFill className="ml-2" size={25} color="#FF6771" /> : null
                               } */}
-                              <img
-                                height={20}
-                                width={20}
-                                src={getTypeForLeave(user.leaves, date.fulldate).type.icon_url}
-                              />
+                                <img
+                                  height={20}
+                                  width={20}
+                                  src={getTypeForLeave(user.leaves, date.fulldate).type.icon_url}
+                                />
+                              </div>
+                            </OverlayTrigger>
+                          )
+                        }
+
+                        else {
+                          return (
+
+                            <div className="box">
+
                             </div>
-                          </OverlayTrigger>
-                        )
-                      }
 
-                      else {
-                        return (
+                          )
+                        }
 
-                          <div className="box">
-
-                          </div>
-
-                        )
-                      }
-
-                    })
-                  }
+                      })
+                    }
+                  </div>
+                  {/* </div> */}
                 </div>
-                {/* </div> */}
-              </div>
-            )
-          })
+              )
+            })
         }
 
 
