@@ -22,7 +22,8 @@ import { hahaleaves } from "./haha";
 import { DatePicker as AntdDatePicker } from 'antd';
 import UsePagination from "../../components/UsePagination/UsePagination";
 import set from "date-fns/fp/set/index.js";
-
+import collect from 'collect.js';
+import { CSSTransition, TransitionGroup } from 'react-transition-group';
 
 const AllHolidays = () => {
 
@@ -40,8 +41,12 @@ const AllHolidays = () => {
   const [holidaysList, setHolidaysList] = useState([])
   const [dateIndexList, setdateIndexList] = useState([])
   const [loading, setLoading] = useState(false)
-
   const [leaveTypes, setLeaveTypes] = useState([])
+
+  const [searchText, setSearchText] = useState('')
+  const [isHighlighted, setIsHighlighted] = useState(false)
+  const [selectedId, setSelectedId] = useState('')
+
 
   useEffect(() => {
 
@@ -70,8 +75,6 @@ const AllHolidays = () => {
         console.log(err)
       })
   }
-
-
 
 
   const getHolidaysCalendar = (apidate, url) => {
@@ -334,13 +337,34 @@ const AllHolidays = () => {
     getHolidaysCalendar(currenetSelectedDate, link.url)
   }
 
-
-
   // const dataSearch = brands.filter((user) => {
-
-
-
   // });
+
+
+
+
+  // let filteredArray = holidaysList.filter(function(outerObject) {
+  //   outerObject.leaves = outerObject.leaves.filter(function(innerObject) {
+  //     return innerObject?.type?.name == searchText;
+  //   });
+  //   return outerObject.leaves.length > 0;
+  // });
+
+
+  // console.log("filterrd ", filteredArray);
+
+
+
+
+  const onDayClick = (item) => {
+
+    const holidaysCollection = collect(holidaysList)
+    const sortedHolidays = holidaysCollection.sortBy((user, key) => !user.thisLeaves.includes(item.fulldate));
+    setHolidaysList(sortedHolidays)
+    setSelectedId(item.fulldate)
+
+
+  }
 
 
 
@@ -395,7 +419,7 @@ const AllHolidays = () => {
             </MuiPickersUtilsProvider>
           </div>
 
-          <div className="col-lg-2">
+          {/* <div className="col-lg-2">
             <small className="form-text text-muted">
               <b>Filter</b> by holiday Type
             </small>
@@ -403,28 +427,28 @@ const AllHolidays = () => {
               className="form-control"
               placeholder="Filter by Role"
               name="type"
-            // onChange={(e) => {
-            //   setstatus_name(e.target.value);
-            // }}
-            // value={status_name}
+              onChange={(e) => {
+                setSearchText(e.target.value);
+              }}
+              value={searchText}
             >
               <option value="">All</option>
               {
                 leaveTypes && leaveTypes.map(statu => (
-                  <option key={statu.id} value={statu.id}>{statu.name}</option>
+                  <option key={statu.id} value={statu.name}>{statu.name}</option>
                 ))
               }
             </select>
 
-          </div>
+          </div> */}
 
 
-          <div className="col-md-2">
+          {/* <div className="col-md-2">
             <small className="form-text text-muted">
               <b>Filter</b> by date
             </small>
             <AntdDatePicker style={{ height: 38 }} onChange={onChangeDate} />
-          </div>
+          </div> */}
 
 
 
@@ -546,11 +570,7 @@ const AllHolidays = () => {
             }
           </div>
           <div className="con2 col-md-11">
-          
-
           </div>
-
-
         </div> */}
         <div className="row mt-3">
 
@@ -560,9 +580,10 @@ const AllHolidays = () => {
           <div className="col-md-10 d-flex">
             {
               getDays.map((dayo, i) => (
-                <div className="box">
+                <div onClick={() => onDayClick(dayo, i)} style={{ cursor: 'pointer', }} className={`box ${dayo.fulldate == selectedId ? 'boxOuter' : ''}`}>
                   {/* <span className="">{dayo.day}</span> */}
-                  {dayo.day}
+                  <p style={{ marginBottom: 0 }}>{dayo.date}</p>
+                  <b>{dayo.day}</b>
                   {/* <span className="tableDays text-black">{dayo.date}</span> */}
                 </div>
               ))
@@ -580,10 +601,10 @@ const AllHolidays = () => {
               <Spinner animation="border" />
             </div>
             :
+
             holidaysList.map((user, i) => {
               return (
                 <div className="row">
-                  {/* <div className="" style={{ display: 'flex', alignItems: 'center' }}> */}
                   <div className="col-md-2 d-flex align-items-center">
                     <h3>{user.first_name}</h3>
                   </div>
@@ -602,12 +623,6 @@ const AllHolidays = () => {
                               }
                             >
                               <div className="box">
-                                {/* {
-                                getTypeForLeave(user.leaves, date.fulldate).type.name == 'Annual leave' ?
-
-                                  <GiPalmTree size={20} color="green" /> : getTypeForLeave(user.leaves, date.fulldate).type.name == 'Sickness' ?
-                                    <BsFillCircleFill className="ml-2" size={25} color="#FF6771" /> : null
-                              } */}
                                 <img
                                   height={20}
                                   width={20}
@@ -620,9 +635,7 @@ const AllHolidays = () => {
 
                         else {
                           return (
-
                             <div className="box">
-
                             </div>
 
                           )
@@ -631,13 +644,11 @@ const AllHolidays = () => {
                       })
                     }
                   </div>
-                  {/* </div> */}
                 </div>
+
               )
             })
         }
-
-
         {/* NOw we will check if item is already exits in array then show box otherwise show date */}
 
 

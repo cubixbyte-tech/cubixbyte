@@ -96,6 +96,9 @@ const ViewHolidays = () => {
         console.log(err)
       })
   }
+
+
+
   const handleChange = () => {
     setbuttonLoading(true)
     fetch(`${baseUrl}/mgmt/leave-applications/${params.id}?_method=PUT`, {
@@ -133,53 +136,23 @@ const ViewHolidays = () => {
 
 
   const onPickerChange = (value) => {
+    // setfilterMonth(0)
+
     const startDate = value[0].$d
-    const endDate = value[1].$d
-    var curr_moth = ("0" + (startDate.getMonth() + 1)).slice(-2)
-    var curr_date = ("0" + (startDate.getDate())).slice(-2)
-    let newStartdate = `${startDate.getFullYear()}-${curr_moth}-${curr_date}`
+    // const endDate = value[1].$d
 
-    var moth = ("0" + (endDate.getMonth() + 1)).slice(-2)
-    var date = ("0" + (endDate.getDate())).slice(-2)
-    let newendDate = `${endDate.getFullYear()}-${moth}-${date}`
-
-    setfilterMonth(moth)
+    setfilterMonth(startDate.getMonth() + 1)
     setfilterYear(startDate.getFullYear())
-
-    console.log(startDate.getFullYear());
-    console.log(moth);
 
 
   }
 
 
 
-  const dataSearch = userLeaveApplications.filter((item) => {
-    // console.log("start date month", moment(item.start_date, "YYYY-MM-DD").year())
-    let startMonth = moment(item.start_date, "YYYY-MM-DD").month() + 1
-    let endMonth = moment(item.end_date, "YYYY-MM-DD").month() + 1
-    let startYear = moment(item.start_date, "YYYY-MM-DD").year()
-    let endYear = moment(item.start_date, "YYYY-MM-DD").year()
-    if (filterMonth != '' && filterYear != '') {
-      if (startMonth.toString() == filterMonth && startYear.toString() == filterYear) {
-        // console.log("search filter in if 1", item)
-        return item
-      }
-      else if (endMonth.toString() == filterMonth && endYear.toString() == filterYear) {
-        // console.log("search filter in if 2", item)
-        return item
-      }
-    }
-    else {
-      // console.log("search filter in else", item)
-      return item
-    }
-  })
-
-
 
 
   const dataSearch2 = userLeaveApplications?.filter((item) => {
+
     // console.log("start date month", moment(item.start_date, "YYYY-MM-DD").year())
     let startMonth = moment(item.start_date, "YYYY-MM-DD").month() + 1
     let endMonth = moment(item.end_date, "YYYY-MM-DD").month() + 1
@@ -187,16 +160,30 @@ const ViewHolidays = () => {
     let endYear = moment(item.start_date, "YYYY-MM-DD").year()
     if (filterMonth != '' && filterYear != '') {
       if (startMonth.toString() == filterMonth && startYear.toString() == filterYear) {
-        // console.log("search filter in if 1", item)
+        console.log("search filter in if 1", item)
+        console.log("search filter in start mont", startMonth)
+        console.log("search filter in start year", startYear)
+        console.log("search filter in start selected", filterMonth)
+        console.log("search filter in start selected", filterYear)
         return item
       }
       else if (endMonth.toString() == filterMonth && endYear.toString() == filterYear) {
-        // console.log("search filter in if 2", item)
+        console.log("search filter in if 2", item)
+        console.log("search filter in start mont", startMonth)
+        console.log("search filter in start year", startYear)
+        console.log("search filter in start selected", filterMonth)
+        console.log("search filter in start selected", filterYear)
+
         return item
       }
+
     }
     else {
       console.log("search filter in else", item)
+      console.log("search filter in else", startMonth)
+      console.log("search filter in else", startYear)
+      console.log("search filter in else", filterMonth)
+      console.log("search filter in else", filterYear)
       return item
     }
   })
@@ -205,6 +192,10 @@ const ViewHolidays = () => {
 
 
 
+
+  const getDurationDays = (start_date, end_date) => {
+    return Math.round(moment.duration(moment(end_date, "YYYY-MM-DD").diff(moment(start_date, "YYYY-MM-DD"))).asDays()) || 1
+  }
 
 
 
@@ -215,20 +206,20 @@ const ViewHolidays = () => {
 
       <div className=''>
         <div className='row' style={{ paddingBottom: "20px", paddingTop: "10px" }}>
-          <div className="col-lg-3">
+          {/* <div className="col-lg-3">
             <small className="form-text text-muted">
               <b>Filter</b> by Start Date and End Date
             </small>
             <RangePicker
               onChange={(value) => onPickerChange(value)}
             />
-          </div>
+          </div> */}
 
 
-          {/* <div className='col-md-3'>
-            {chapi ? <div style={{ position: "absolute", backgroundColor: "#F0F0F0", height: "18px", width: "90px", top: "20px", zIndex: 1 }}>
+          <div className='col-md-3'>
+            {/* {chapi ? <div style={{ position: "absolute", backgroundColor: "#F0F0F0", height: "18px", width: "90px", top: "20px", zIndex: 1 }}>
 
-            </div> : null}
+            </div> : null} */}
             <MuiPickersUtilsProvider utils={DateFnsUtils}>
               <DatePicker
                 views={["year", "month"]}
@@ -248,7 +239,7 @@ const ViewHolidays = () => {
                 )}
               />
             </MuiPickersUtilsProvider>
-          </div> */}
+          </div>
         </div>
       </div>
 
@@ -343,7 +334,14 @@ const ViewHolidays = () => {
                                   {item.note}
                                 </div>
                               </div>
+                              <div className="col px-8 py-6 ">
+                                <div className="font-size-sm text-muted font-weight-bold">Total Leaves:</div>
+                                <div className="font-size-p font-weight-bolder mt-3 ml-5">
+                                  {getDurationDays(item.start_date, item.end_date) + 1}
+                                </div>
+                              </div>
                             </div>
+                         
                             {/* leaves */}
                             <div className=" m-0">
                               <div className='col px-8 mr-8'>

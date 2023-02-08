@@ -136,3 +136,27 @@ html {
     left: 20px;
 }
 
+
+
+.item-exit-active {
+    opacity: 0;
+    transition: opacity 700ms ease-out;
+  }
+
+
+  @keyframes boxOuter {
+    from {
+      background: white;
+    }
+    to {
+      background: green;
+      color: white;
+    }
+  }
+  
+  .boxOuter {
+    animation: boxOuter 0.5s;
+    background-color: green;
+    color: white;
+  }
+  
