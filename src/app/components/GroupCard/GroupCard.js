@@ -1,6 +1,10 @@
 import React from 'react';
 import { EditOutlined, DeleteOutlined, SettingOutlined } from '@ant-design/icons';
 import { Avatar, Card, Skeleton } from 'antd';
+
+import { Dropdown } from "react-bootstrap";
+
+
 const { Meta } = Card;
 const GroupCard = ({
     loading,
@@ -22,9 +26,9 @@ const GroupCard = ({
             />
         }
         actions={[
+            groupDown(),
             <SettingOutlined onClick={() => alert('aah')} key="setting" />,
             <EditOutlined onClick={() => onEditClick(item)} key="edit" />,
-            <DeleteOutlined onClick={() => onDeleteClick(item)} key="ellipsis" />,
         ]}
         loading={loading}
     >
@@ -34,8 +38,39 @@ const GroupCard = ({
                 title={item.name}
                 description="Job Scheduling"
             />
+
         </Skeleton>
 
     </Card>
 );
 export default GroupCard;
+
+
+
+
+const groupDown = () => {
+    return (
+        <Dropdown className="dropdown-inline" drop="down" alignRight>
+            <Dropdown.Toggle
+                className="btn btn-transparent-white btn-sm font-weight-bolder dropdown-toggle px-5"
+                variant="transparent"
+                id="dropdown-toggle-top">
+                
+            </Dropdown.Toggle>
+            <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
+                <ul className="navi navi-hover">
+                    <li className="navi-header pb-1">
+                        <span className="text-primary text-uppercase font-weight-bold font-size-sm">Setting:</span>
+                    </li>
+                    <li className="navi-item">
+                        <a href="#" className="navi-link">
+                            <span className="navi-icon"><i className="flaticon2-shopping-cart-1"></i></span>
+                            <span className="navi-text">Edit assignments</span>
+                        </a>
+                    </li>
+      
+                </ul>
+            </Dropdown.Menu>
+        </Dropdown>
+    )
+}

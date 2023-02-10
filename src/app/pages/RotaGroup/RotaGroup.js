@@ -15,7 +15,7 @@ import DeleteModal from '../../components/DeleteModal/DeleteModal';
 
 
 
-const RutaGroup = () => {
+const RotaGroup = () => {
 
     const authtoken = localStorage.getItem("userToken");
 
@@ -56,7 +56,7 @@ const RutaGroup = () => {
         validationSchema: LoginSchema,
         onSubmit: (values, { setStatus, setSubmitting, resetForm }) => {
             enableLoading();
-            fetch(`${baseUrl}/mgmt/ruta-groups`, {
+            fetch(`${baseUrl}/mgmt/rotas`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -109,8 +109,11 @@ const RutaGroup = () => {
 
     const getRotaGroups = () => {
 
-        fetch(`${baseUrl}/asset/ruta-groups`, {
+        fetch(`${baseUrl}/mgmt/rotas`, {
             method: "GET",
+            headers:{
+                Authorization: `Bearer ${authtoken}`,
+            }
         }).then((res) => res.json().then((data) => {
             console.log(data)
             setgroupList(data.payload)
@@ -224,7 +227,7 @@ const RutaGroup = () => {
                 visible={deleteModal}
                 HideModal={() => setdeleteModal(false)}
                 method={'DELETE'}
-                url={`${baseUrl}/mgmt/ruta-groups/${selectedObject.id}`}
+                url={`${baseUrl}/mgmt/rotas/${selectedObject.id}`}
                 reload={getRotaGroups}
 
             />
@@ -232,4 +235,4 @@ const RutaGroup = () => {
     )
 }
 
-export default RutaGroup
+export default RotaGroup

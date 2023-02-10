@@ -43,7 +43,8 @@ const UpdateGroup = ({
         validationSchema: LoginSchema,
         onSubmit: (values, { setStatus, setSubmitting, resetForm }) => {
             enableLoading();
-            fetch(`${baseUrl}/mgmt/ruta-groups/${selectedObject.id}?_method=PUT`, {
+         
+            fetch(`${baseUrl}/mgmt/rotas/${selectedObject.id}?_method=PUT`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

@@ -105,14 +105,8 @@ const AllHolidays = () => {
       date.setDate(date.getDate() + 1);
       customDateArray2.push(moment(date).format("YYYY-MM-DD"))
     }
-
-
     setGetDays(customDateArray)
-
-
     setcurrenetSelectedDate(apidate)
-
-
     setLoading(true)
     fetch(`${url}/${apidate}`, {
       method: 'GET',
@@ -122,9 +116,7 @@ const AllHolidays = () => {
     }).then(res => res.json())
       .then((data) => {
         if (data.metadata.success) {
-
           //@do not remove please 
-
           let newData = data.payload.data
           data.payload.data.map((userone, userIndex) => {
             userone['thisLeaves'] = userone?.leaves?.reduce(function (map, obj, i) {
@@ -149,9 +141,6 @@ const AllHolidays = () => {
           setLinks(data.payload.links)
           setHolidaysList(newData)
           setLoading(false)
-
-
-
           console.log("my list", newData)
 
 
@@ -354,6 +343,20 @@ const AllHolidays = () => {
   // console.log("filterrd ", filteredArray);
 
 
+  // let filteredArray = holidaysList.filter(function (outerObject) {
+  //   outerObject.items = outerObject.leaves.filter(function (innerObject) {
+  //     return innerObject?.type?.name === searchText;
+  //   });
+  //   return holidaysList;
+  // });
+
+
+
+
+
+  // console.log('filteredArray',filteredArray);
+
+
 
 
   const onDayClick = (item) => {
@@ -364,6 +367,115 @@ const AllHolidays = () => {
     setSelectedId(item.fulldate)
 
 
+  }
+
+  const dataSearchLast = holidaysList.map((item) => {
+    item.leaves.filter((leave) => {
+      if (searchText != '') {
+        if (leave?.type?.name == searchText) {
+          console.log('found', item)
+          return item
+        }
+      } else {
+        console.log('No text found', item)
+        return item
+      }
+    })
+  })
+
+
+  // const filteredEmployees = holidaysList.filter(employee => {
+  //   return employee.leaves.some(leave => leave.type.name === "Annual leave");
+  // });
+
+
+
+
+  function filterEmployees() {
+    if (!searchText) {
+      return holidaysList;
+    }
+    else {
+      let array = []
+      holidaysList.map((employee, emplIndex) => {
+
+        console.log("employee", employee)
+
+        employee.leaves.find((leave, index) => {
+          if (leave?.type?.name == searchText) {
+            array.push({
+              ...employee,
+              ...holidaysList[emplIndex].leaves[index]
+            })
+          }
+        })
+      })
+
+      console.log("datatatatatttattatta", array)
+      return array
+
+
+
+    }
+  }
+
+
+
+
+
+  const onChangeType = (leaveType) => {
+    setLoading(true)
+    fetch(`${baseUrl}/mgmt/leave-calendar/${currenetSelectedDate}?leave_type_id=${leaveType}`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      }
+    }).then(res => res.json())
+      .then((data) => {
+        if (data.metadata.success) {
+          //@do not remove please 
+          let newData = data.payload.data
+          data.payload.data.map((userone, userIndex) => {
+            userone['thisLeaves'] = userone?.leaves?.reduce(function (map, obj, i) {
+              map[i] = obj.day;
+              return Object.values(map);
+            }, {});
+            newData[userIndex] = userone
+          })
+
+          // data.payload.map((user) => {
+          //   customDateArray.map((date, i) => {
+          //     console.log(date.fulldate)
+          //     if(user.leaves_days.includes(date.fulldate)){
+          //       console.log('yes')
+          //     }else{
+          //       console.log('no')
+          //     }
+          //   })
+
+          // })
+
+          setLinks(data.payload.links)
+          setHolidaysList(newData)
+          setLoading(false)
+          console.log("my list", newData)
+
+        } else if (!data.metadata.success) {
+          Object.values(data.metadata.message).map(msg => {
+            toast.error(msg)
+          })
+          setLoading(false)
+
+        } else {
+          toast.error('Something went wrong! 😔')
+          setLoading(false)
+
+        }
+      }).catch(err => {
+        console.log(err)
+        setLoading(false)
+
+      })
   }
 
 
@@ -419,7 +531,7 @@ const AllHolidays = () => {
             </MuiPickersUtilsProvider>
           </div>
 
-          {/* <div className="col-lg-2">
+          <div className="col-lg-2">
             <small className="form-text text-muted">
               <b>Filter</b> by holiday Type
             </small>
@@ -428,6 +540,7 @@ const AllHolidays = () => {
               placeholder="Filter by Role"
               name="type"
               onChange={(e) => {
+                onChangeType(e.target.value)
                 setSearchText(e.target.value);
               }}
               value={searchText}
@@ -435,12 +548,12 @@ const AllHolidays = () => {
               <option value="">All</option>
               {
                 leaveTypes && leaveTypes.map(statu => (
-                  <option key={statu.id} value={statu.name}>{statu.name}</option>
+                  <option key={statu.id} value={statu.id}>{statu.name}</option>
                 ))
               }
             </select>
 
-          </div> */}
+          </div>
 
 
           {/* <div className="col-md-2">
@@ -468,110 +581,7 @@ const AllHolidays = () => {
           </div>
 
         </div>
-        {/* <div className="row">
 
-          <div className="col-md-2">
-            <div className="mt-8 mx-5">
-              <h4>Users</h4>
-              <div className="mt-7">
-                {
-                  holidaysList.map((user) => (
-                    <div className="userNameStyling"><Avatar sizes={20} alt={user.first_name} /><p>{`${user.first_name} ${user.last_name}`}</p></div>
-                  ))
-                }
-              </div>
-            </div>
-          </div>
-
-          <div className="col-md-10">
-            <Table responsive className="mt-5">
-              <thead>
-                <tr id="tbl">
-                  {
-                    holidaysList?.map((item) => (
-                      <th key={item.id} style={{ border: "1px solid lightGray" }}>
-                        {
-                          item.header.map(head => (
-                            <span className="tableDays">{head.date}</span>
-                          ))
-                        }
-
-                      </th>
-                    ))
-                  }
-                </tr>
-              </thead>
-              <tbody>
-                {
-                  holidaysList.map((use) => {
-                    let dataArray = []
-                    return (
-                      <tr>
-                        {
-                          use.leaves?.map((item, dataIndex) => {
-                            return (
-                              <OverlayTrigger
-                                key={item.id}
-                                placement={'top'}
-                                overlay={
-                                  <Tooltip id={`tooltip-${item.date}`}>
-                                    <strong>{item.date}</strong>.
-                                  </Tooltip>
-                                }
-                              >
-                                <td className="text-center" key={item.id} style={{ border: "1px solid lightGray", height: "40px" }}>
-                                  <GiPalmTree size={20} color="green" />
-                                </td>
-                              </OverlayTrigger>
-                            )
-
-                          })
-
-                        }
-
-                      </tr>
-                    )
-                  })
-                }
-              </tbody>
-            </Table>
-          </div>
-        </div> */}
-
-
-        {/* <p>Next game</p> */}
-        {/* <div className="row">
-          <div className="con1 col-md-1 mt-2">
-            <h5>Users</h5>
-          </div>
-          <div className="con2 col-md-11 d-flex">
-            {
-              getDays.map((head, headIndex) => (
-                <div className="box">
-                  <b>{head.date}</b>
-                </div>
-              ))
-            }
-          </div>
-
-
-        </div> */}
-        {/* <div className="d-flex">
-       
-        </div> */}
-        {/* 
-        <div className="row">
-
-          <div className="con1 col-md-1 mt-2">
-            {
-              holidaysList.map((user, i) => (
-                <h5 style={{ height: 50, width: 50 }}>{user.first_name.slice(0, 5)}</h5>
-              ))
-            }
-          </div>
-          <div className="con2 col-md-11">
-          </div>
-        </div> */}
         <div className="row mt-3">
 
           <div className="col-md-2" style={{ display: 'flex', alignItems: 'center' }}>
@@ -605,40 +615,48 @@ const AllHolidays = () => {
             holidaysList.map((user, i) => {
               return (
                 <div className="row">
+                  {/* {
+                    user.leaves.length > 0 ? */}
                   <div className="col-md-2 d-flex align-items-center">
                     <h3>{user.first_name}</h3>
                   </div>
+                   {/* : null
+
+                  } */}
                   <div className="col-md-10 d-flex">
                     {
                       getDays.map((date, dateIndex) => {
-                        if (user.thisLeaves.includes(date.fulldate)) {
-                          return (
-                            <OverlayTrigger
-                              key={date.id}
-                              placement={'top'}
-                              overlay={
-                                <Tooltip id={`tooltip-${date.fulldate}`}>
-                                  <strong>{date.fulldate} {getTypeForLeave(user.leaves, date.fulldate).type.name}</strong>
-                                </Tooltip>
-                              }
-                            >
+                        if (user.thisLeaves.length > 0) {
+                          if (user.thisLeaves.includes(date.fulldate)) {
+                            return (
+                              <OverlayTrigger
+                                key={date.id}
+                                placement={'top'}
+                                overlay={
+                                  <Tooltip id={`tooltip-${date.fulldate}`}>
+                                    <strong>{date.fulldate} {getTypeForLeave(user.leaves, date.fulldate).type.name}</strong>
+                                  </Tooltip>
+                                }
+                              >
+                                <div className="box">
+                                  <img
+                                    height={20}
+                                    width={20}
+                                    src={getTypeForLeave(user.leaves, date.fulldate).type.icon_url}
+                                  />
+                                </div>
+                              </OverlayTrigger>
+                            )
+                          }
+
+                          else {
+                            return (
                               <div className="box">
-                                <img
-                                  height={20}
-                                  width={20}
-                                  src={getTypeForLeave(user.leaves, date.fulldate).type.icon_url}
-                                />
                               </div>
-                            </OverlayTrigger>
-                          )
-                        }
 
-                        else {
-                          return (
-                            <div className="box">
-                            </div>
+                            )
+                          }
 
-                          )
                         }
 
                       })

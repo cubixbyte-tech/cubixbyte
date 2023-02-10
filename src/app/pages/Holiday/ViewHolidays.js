@@ -34,7 +34,8 @@ const ViewHolidays = () => {
   const localizer = momentLocalizer(moment)
   const [filterMonth, setfilterMonth] = useState("")
   const [filterYear, setfilterYear] = useState("")
-
+  const [filterType, setFilterType] = useState("")
+  const [leaveTypes, setLeaveTypes] = useState([])
 
 
   useEffect(() => {
@@ -62,6 +63,7 @@ const ViewHolidays = () => {
 
   useEffect(() => {
     getLeaveDetails()
+    getLeavesTypes()
   }, [])
 
 
@@ -78,6 +80,18 @@ const ViewHolidays = () => {
         setLoading(false)
       }).catch(err => {
         setLoading(false)
+        console.log(err)
+      })
+  }
+
+
+
+  const getLeavesTypes = () => {
+    fetch(`${baseUrl}/asset/leave-types`)
+      .then(res => res.json())
+      .then((data) => {
+        setLeaveTypes(data.payload)
+      }).catch(err => {
         console.log(err)
       })
   }
@@ -178,6 +192,13 @@ const ViewHolidays = () => {
       }
 
     }
+
+    else if (filterType != '') {
+      if (item.type.name == filterType) {
+        return item
+      }
+    }
+
     else {
       console.log("search filter in else", item)
       console.log("search filter in else", startMonth)
@@ -239,6 +260,29 @@ const ViewHolidays = () => {
                 )}
               />
             </MuiPickersUtilsProvider>
+          </div>
+
+          <div className="col-lg-3">
+            <small className="form-text text-muted">
+              <b>Filter</b> by holiday Type
+            </small>
+            <select
+              className="form-control"
+              placeholder="Filter by Role"
+              name="type"
+              onChange={(e) => {
+                setFilterType(e.target.value);
+              }}
+              value={filterType}
+            >
+              <option value="">All</option>
+              {
+                leaveTypes && leaveTypes.map(statu => (
+                  <option key={statu.id} value={statu.name}>{statu.name}</option>
+                ))
+              }
+            </select>
+
           </div>
         </div>
       </div>
@@ -341,7 +385,7 @@ const ViewHolidays = () => {
                                 </div>
                               </div>
                             </div>
-                         
+
                             {/* leaves */}
                             <div className=" m-0">
                               <div className='col px-8 mr-8'>
