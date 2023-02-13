@@ -10,6 +10,7 @@ import { useEffect } from 'react';
 import GroupCard from '../../components/GroupCard/GroupCard';
 import UpdateGroup from '../../components/UpdateGroup/UpdateGroup';
 import DeleteModal from '../../components/DeleteModal/DeleteModal';
+import { Spinner } from 'react-bootstrap';
 
 
 
@@ -19,6 +20,7 @@ const RotaGroup = () => {
 
     const authtoken = localStorage.getItem("userToken");
 
+    const [fetchLoading, setFetchloading] = useState(false)
     const [modal1Open, setModal1Open] = useState(false);
     const [editModal, setEditModal] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -108,17 +110,19 @@ const RotaGroup = () => {
 
 
     const getRotaGroups = () => {
-
+        setFetchloading(true)
         fetch(`${baseUrl}/mgmt/rotas`, {
             method: "GET",
-            headers:{
+            headers: {
                 Authorization: `Bearer ${authtoken}`,
             }
         }).then((res) => res.json().then((data) => {
             console.log(data)
             setgroupList(data.payload)
+            setFetchloading(false)
         })).catch(err => {
             console.log(err)
+            setFetchloading(false)
         })
 
 
@@ -155,27 +159,39 @@ const RotaGroup = () => {
                     </CardHeaderToolbar>
                 </CardHeader>
                 <CardBody>
-                    {
-                        groupList.length == 0 ?
-                            <div className='d-flex align-items-center justify-content-center flex-wrap'>
-                                <span className='text-warning font-weight-bold'>No Shift scheduling</span>
-                            </div>
-                            : null
-                    }
-                    <div className='row d-flex justify-content-center'>
-                        {
-                            groupList && groupList.map((item, index) => {
-                                return <GroupCard
-                                    onEditClick={(item) => onEditClick(item)}
-                                    onDeleteClick={(item) => onDeleteClick(item)}
-                                    loading={loading}
-                                    index={index}
-                                    item={item}
-                                />
-                            })
-                        }
 
-                    </div>
+                    {
+                        fetchLoading ?
+                            <div className='d-flex justify-content-center align-items-center'>
+                                <Spinner animation='border' />
+                            </div>
+                            :
+
+                            <>
+
+                                {
+                                    groupList.length == 0 ?
+                                        <div className='d-flex align-items-center justify-content-center flex-wrap'>
+                                            <span className='text-warning font-weight-bold'>No Shift scheduling</span>
+                                        </div>
+                                        : null
+                                }
+                                <div className='row d-flex justify-content-center'>
+                                    {
+                                        groupList && groupList.map((item, index) => {
+                                            return <GroupCard
+                                                onEditClick={(item) => onEditClick(item)}
+                                                onDeleteClick={(item) => onDeleteClick(item)}
+                                                loading={loading}
+                                                index={index}
+                                                item={item}
+                                            />
+                                        })
+                                    }
+
+                                </div>
+                            </>
+                    }
                 </CardBody>
             </Card>
 

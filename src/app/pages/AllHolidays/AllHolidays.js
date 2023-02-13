@@ -24,6 +24,8 @@ import UsePagination from "../../components/UsePagination/UsePagination";
 import set from "date-fns/fp/set/index.js";
 import collect from 'collect.js';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
+import Drawer from '@material-ui/core/Drawer';
+
 
 const AllHolidays = () => {
 
@@ -31,7 +33,7 @@ const AllHolidays = () => {
   const authtoken = localStorage.getItem("userToken");
 
 
-
+  const [drawerModal, setdrawerModal] = useState(false)
 
   const [value, setValue] = useState();
   const [getDays, setGetDays] = useState([])
@@ -47,6 +49,11 @@ const AllHolidays = () => {
   const [isHighlighted, setIsHighlighted] = useState(false)
   const [selectedId, setSelectedId] = useState('')
 
+  const [leaveDetails, setleaveDetails] = useState({})
+
+
+
+  const [currentUserLeaves, setCurrentUserLeaves] = useState([])
 
   useEffect(() => {
 
@@ -78,6 +85,9 @@ const AllHolidays = () => {
 
 
   const getHolidaysCalendar = (apidate, url) => {
+
+    console.log(apidate);
+
 
     let year = new Date(apidate).getFullYear();
     let month = new Date(apidate).getMonth();
@@ -480,6 +490,46 @@ const AllHolidays = () => {
 
 
 
+  const getLeaveDetails = (user) => {
+
+    setCurrentUserLeaves(user.leaves)
+
+    setdrawerModal(true)
+
+
+    // fetch(`${baseUrl}/mgmt/users/${userId}/leave-date/${date}/application`, {
+    //   method: 'GET',
+    //   headers: {
+    //     Authorization: `Bearer ${authtoken}`,
+    //   }
+    // }).then(res => res.json())
+    //   .then((data) => {
+
+    //     if (data.metadata.success) {
+    //       setleaveDetails(data.payload)
+    //       setdrawerModal(true)
+    //     }
+
+    //   }).catch(err => {
+    //     console.log(err)
+    //   })
+
+  }
+
+
+
+  const clearFilter = () => {
+    let url = `${baseUrl}/mgmt/leave-calendar`
+    let d = new Date()
+    var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2)
+    var curr_date = ("0" + (d.getDate())).slice(-2)
+    let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`
+    setValue(new Date())
+    getHolidaysCalendar(enddate, url)
+  }
+
+
+
   return (
     <>
       <Paper
@@ -580,6 +630,15 @@ const AllHolidays = () => {
             </div>
           </div>
 
+
+
+          <div style={{ cursor: 'pointer', }} onClick={() => clearFilter()} className="col-md-2 mt-3">
+            <strong className="form-text text-muted">
+              Clear filter
+            </strong>
+
+          </div>
+
         </div>
 
         <div className="row mt-3">
@@ -617,10 +676,10 @@ const AllHolidays = () => {
                 <div className="row">
                   {/* {
                     user.leaves.length > 0 ? */}
-                  <div className="col-md-2 d-flex align-items-center">
+                  <div style={{ cursor: 'pointer' }} onClick={() => getLeaveDetails(user)} className="col-md-2 d-flex align-items-center">
                     <h3>{user.first_name}</h3>
                   </div>
-                   {/* : null
+                  {/* : null
 
                   } */}
                   <div className="col-md-10 d-flex">
@@ -674,9 +733,116 @@ const AllHolidays = () => {
           links={links}
           onPaginate={onPaginate}
         />
-
-
       </Paper>
+      <Drawer
+        anchor={'right'}
+        open={drawerModal}
+        onClose={() => setdrawerModal(false)}
+      >
+
+        <div style={{ minWidth: '400px' }}>
+
+          <div className="row" style={{ justifyContent: 'flex-end', margin: 10 }}>
+
+            {/* NOw we will check if item is already exits in array then show box otherwise show date */}
+            <div onClick={() => setdrawerModal(false)} className="offcanvas-close mt-n1 pr-5">
+              <a
+                href="#"
+                className="btn btn-xs btn-icon btn-light btn-hover-primary"
+                id="kt_quick_panel_close"
+              >
+                <i className="ki ki-close icon-xs text-muted"></i>
+              </a>
+            </div>
+
+          </div>
+
+
+          <div className="mt-5 text-center">
+            <span className="font-weight-bolder">Leave Details</span>
+          </div>
+          {
+            currentUserLeaves && currentUserLeaves.map(leav => (
+              <>
+                <div className="row p-4">
+                  <div className="col-md-6">
+                    <label><strong>Name</strong></label>
+                  </div>
+                  <div className="col-md-6">
+                    <span>{leav?.type?.name}</span>
+                  </div>
+                </div>
+
+                <div className="row p-4">
+                  <div className="col-md-6">
+                    <label><strong>Duration</strong></label>
+                  </div>
+                  <div className="col-md-6">
+                    <span>{leav?.duration}</span>
+                  </div>
+                </div>
+                <hr />
+              </>
+
+            ))
+          }
+
+
+
+          {/* <div className="row p-4">
+            <div className="col-md-6">
+              <label><strong>Paid</strong></label>
+            </div>
+            <div className="col-md-6">
+              <span>{leaveDetails?.type?.paid ? 'Yes' : 'No'}</span>
+            </div>
+          </div>
+          <div className="row p-4">
+            <div className="col-md-6">
+              <label><strong>Status</strong></label>
+            </div>
+            <div className="col-md-6">
+              <span>{leaveDetails?.status}</span>
+            </div>
+          </div> */}
+          {/* 
+          <div className="row p-4">
+            <div className="col-md-6">
+              <div className="row">
+                <div className="col-md-5">
+                  <label><strong>Start Date:</strong></label>
+                </div>
+                <div className="col-md-7">
+                  <span>{leaveDetails?.start_date}</span>
+                </div>
+              </div>
+
+            </div>
+            <div className="col-md-6">
+              <div className="row">
+                <div className="col-md-5">
+                  <label><strong>End Date:</strong></label>
+                </div>
+                <div className="col-md-7">
+                  <span>{leaveDetails?.end_date}</span>
+                </div>
+              </div>
+            </div>
+          </div> */}
+
+          {/* <div className="row p-4">
+            <div className="col-md-6">
+              <label><strong>Duration</strong></label>
+            </div>
+            <div className="col-md-6">
+           
+              <span>{Math.round(moment.duration(moment(leaveDetails?.end_date, "YYYY-MM-DD").diff(moment(leaveDetails?.start_date, "YYYY-MM-DD"))).asDays() + 1) || 1}</span>
+            </div>
+          </div> */}
+
+
+        </div>
+      </Drawer>
     </>
   );
 };

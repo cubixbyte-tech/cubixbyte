@@ -55,7 +55,7 @@ export default function Holiday() {
   const [ids, setIds] = useState([])
   const [updateModal, setUpdateModal] = useState(false)
 
-  
+
 
 
   useEffect(() => {
@@ -348,20 +348,19 @@ export default function Holiday() {
   }
 
 
+  console.log(holiday);
 
 
 
   const dataSearch = holiday.filter((item) => {
-    // let text = searchText.toLowerCase();
-    // return searchText ? user?.topic?.toLowerCase().includes(text) || user?.section?.toLowerCase().includes(text) || user?.appellant_vs_respondent?.toLowerCase().includes(text) || user?.citations_ref?.toLowerCase().includes(text) : true;
+
     let text1 = usernameSearch.toLowerCase()
-    const topicSearchData = text1 ? item?.user?.username?.toLowerCase().includes(text1) : true;
+    const topicSearchData = text1 ? item?.username?.toLowerCase().includes(text1) : true;
     let text2 = emailsearch.toLowerCase()
-    const appellantSearchData = text2 ? item?.user?.email?.toLowerCase().includes(text2) : true;
+    const appellantSearchData = text2 ? item?.email?.toLowerCase().includes(text2) : true;
     let text3 = status_name.toLowerCase()
     const sectionSearchData = text3 ? item?.status?.toLowerCase().includes(text3) : true;
-    // let text4 = citationtext.toLowerCase()
-    // const citationSearchData = text4 ? user?.citations_ref?.toLowerCase().includes(text4) : true;
+
     return topicSearchData && appellantSearchData && sectionSearchData
   });
 
@@ -516,12 +515,12 @@ export default function Holiday() {
                         columns={columns}
                         defaultSorted={uiHelpers.defaultSorted}
                         {...paginationTableProps}
-                        filter={filterFactory()}
-                        selectRow={getSelectRow({
-                          entities: dataSearch,
-                          ids,
-                          setIds,
-                        })}
+                      // filter={filterFactory()}
+                      // selectRow={getSelectRow({
+                      //   entities: dataSearch,
+                      //   ids,
+                      //   setIds,
+                      // })}
                       ></BootstrapTable>
                     </Pagination>
                     {/* )} */}

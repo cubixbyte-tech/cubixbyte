@@ -1,76 +1,148 @@
 import React from 'react';
 import { EditOutlined, DeleteOutlined, SettingOutlined } from '@ant-design/icons';
-import { Avatar, Card, Skeleton } from 'antd';
+import { Card, Skeleton } from 'antd';
 
 import { Dropdown } from "react-bootstrap";
+import AssignUsers from '../AssignUsers/AssignUsers';
+import { useState } from 'react';
+import Avatar from '@material-ui/core/Avatar';
+import AvatarGroup from '@material-ui/lab/AvatarGroup';
+import { deepOrange, deepPurple } from '@material-ui/core/colors';
+import { makeStyles } from '@material-ui/core/styles';
+
+
+const useStyles = makeStyles((theme) => ({
+    root: {
+        display: 'flex',
+        '& > *': {
+            margin: theme.spacing(1),
+        },
+    },
+    orange: {
+        color: theme.palette.getContrastText(deepOrange[500]),
+        backgroundColor: deepOrange[500],
+    },
+    purple: {
+        color: theme.palette.getContrastText(deepPurple[500]),
+        backgroundColor: `#${Math.floor(Math.random() * 16777215).toString(16)}`,
+    },
+}));
 
 
 const { Meta } = Card;
+
+
 const GroupCard = ({
     loading,
     item,
     onEditClick,
     onDeleteClick
-}) => (
-    <Card
-        hoverable
-        // onClick={()=> alert('showwW?')}
-        style={{
-            width: 250,
-            margin: 10
-        }}
-        cover={
-            <img
-                alt="example"
-                src="https://app.connecteam.com/images/categories/shift-scheduler/calendar-icon@2x.svg"
-            />
-        }
-        actions={[
-            groupDown(),
-            <SettingOutlined onClick={() => alert('aah')} key="setting" />,
-            <EditOutlined onClick={() => onEditClick(item)} key="edit" />,
-        ]}
-        loading={loading}
-    >
-        <Skeleton loading={loading} avatar active>
-            <Meta
-                // avatar={<Avatar src="https://joeschmoe.io/api/v1/random" />}
-                title={item.name}
-                description="Job Scheduling"
-            />
+}) => {
 
-        </Skeleton>
-
-    </Card>
-);
-export default GroupCard;
+    const classes = useStyles();
+    const [assignModal, setAssignModal] = useState(false)
 
 
+    console.log('rota group', item)
 
+    const groupDropDown = () => {
 
-const groupDown = () => {
-    return (
-        <Dropdown className="dropdown-inline" drop="down" alignRight>
-            <Dropdown.Toggle
-                className="btn btn-transparent-white btn-sm font-weight-bolder dropdown-toggle px-5"
-                variant="transparent"
-                id="dropdown-toggle-top">
-                
-            </Dropdown.Toggle>
-            <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
-                <ul className="navi navi-hover">
-                    <li className="navi-header pb-1">
+        return (
+            <Dropdown className="dropdown-inline" drop="down" alignRight>
+                <Dropdown.Toggle
+                    className="btn btn-sm font-weight-bolder dropdown-toggle px-5"
+                    variant="transparent"
+                    id="dropdown-toggle-top">
+                </Dropdown.Toggle>
+                <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
+                    <ul className="navi navi-hover">
+                        {/* <li className="navi-header pb-1">
                         <span className="text-primary text-uppercase font-weight-bold font-size-sm">Setting:</span>
-                    </li>
-                    <li className="navi-item">
-                        <a href="#" className="navi-link">
-                            <span className="navi-icon"><i className="flaticon2-shopping-cart-1"></i></span>
-                            <span className="navi-text">Edit assignments</span>
-                        </a>
-                    </li>
-      
-                </ul>
-            </Dropdown.Menu>
-        </Dropdown>
+                    </li> */}
+                        <li className="navi-item">
+                            <div
+                                onClick={() => setAssignModal(true)}
+                                className="navi-link">
+                                {/* <span className="navi-icon"><i className="flaticon2-shopping-cart-1"></i></span> */}
+                                <span className="navi-text">Edit assignments</span>
+                            </div>
+                        </li>
+
+                    </ul>
+                </Dropdown.Menu>
+
+                <AssignUsers
+                    rotaId={item.id}
+                    visible={assignModal}
+                    setModalVisibility={(bol) => setAssignModal(bol)}
+
+                />
+
+            </Dropdown>
+        )
+    }
+
+
+
+
+    const getColor = () => {
+        let color = ''
+
+        color = Math.floor(Math.random() * 16777215).toString(16)
+        return color
+    }
+
+    return (
+        <Card
+            hoverable
+            // onClick={()=> alert('showwW?')}
+            style={{
+                width: 270,
+                margin: 10
+            }}
+            cover={
+                <img
+                    alt="example"
+                    src="https://app.connecteam.com/images/categories/shift-scheduler/calendar-icon@2x.svg"
+                />
+            }
+            actions={[
+                groupDropDown(),
+                <EditOutlined onClick={() => onEditClick(item)} key="edit" />,
+                <DeleteOutlined onClick={() => onDeleteClick(item)} key="delete" />,
+            ]}
+            loading={loading}
+        >
+            <Skeleton loading={loading} avatar active>
+                <Meta
+                    // avatar={<Avatar src="https://joeschmoe.io/api/v1/random" />}
+                    title={item.name}
+                    description="Job Scheduling"
+                />
+
+                <div className='d-flex align-items-center justify-content-between'>
+                    <div>
+                        <h6>Assigned:</h6>
+                    </div>
+                    <div>
+                        <AvatarGroup max={4}>
+                            {
+                                item.users.map((usr) => (
+                                    <Avatar style={{ backgroundColor: `#${getColor()}` }} alt={usr?.username?.toUpperCase()} src="#" />
+                                ))
+                            }
+                            {/* <Avatar className={classes.orange} alt="Travis Howard" src="/static/images/avatar/2.jpg" /> */}
+                            {/* <Avatar className={classes.purple} alt="Agnes Walker" src="/static/images/avatar/4.jpg" /> */}
+
+                        </AvatarGroup>
+                    </div>
+
+                </div>
+
+            </Skeleton>
+
+        </Card>
     )
 }
+export default GroupCard;
+
