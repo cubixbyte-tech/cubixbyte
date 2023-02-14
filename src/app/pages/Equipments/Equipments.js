@@ -22,6 +22,7 @@ import { baseUrl } from "../../../services/config";
 import { toast } from "react-hot-toast";
 import { getSelectRow } from "../../../_metronic/_helpers";
 import ToolkitProvider, { CSVExport } from 'react-bootstrap-table2-toolkit';
+import EquipmentCard from "../../components/EquipmentCard/EquipmentCard";
 
 
 export default function Equipments() {
@@ -362,7 +363,7 @@ export default function Equipments() {
                                     <b>Search</b> in email
                                 </small>
                             </div>
-                            <div className="col-lg-2">
+                            {/* <div className="col-lg-2">
                                 <select
                                     className="form-control"
                                     placeholder="Filter by Role"
@@ -382,15 +383,20 @@ export default function Equipments() {
                                 <small className="form-text text-muted">
                                     <b>Filter</b> by Type
                                 </small>
-                            </div>
+                            </div> */}
+
+                        </div>
+                        <div className="row">
+                            {
+                                [1, 2, 3, 4, 5].map((item, i) => {
+                                    return <div key={i} className="col-md-4"><EquipmentCard item={item} /></div>
+                                })
+                            }
 
                         </div>
 
 
-                        {/* <CustomersFilter />
-            {customersUIProps.ids.length > 0 && <CustomersGrouping />}
-            <CustomersTable /> */}
-                        <ToolkitProvider
+                        {/* <ToolkitProvider
                             keyField="id"
                             data={dataSearch}
                             columns={columns}
@@ -429,7 +435,7 @@ export default function Equipments() {
                                                         ></BootstrapTable>
 
                                                     </Pagination>
-                                                    {/* )} */}
+                                              
                                                 </>
                                             );
                                         }}
@@ -440,6 +446,9 @@ export default function Equipments() {
 
 
                         </ToolkitProvider>
+                   */}
+
+
                     </CardBody>
                 </>
             </Card>

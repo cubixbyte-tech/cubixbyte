@@ -75,7 +75,7 @@ const UpdateStatus = ({
                                         ID: {product.id}
                                     </span>{" "}
                                     <span className="ml-5">
-                                        {product.username}, {product.role[0].name}
+                                        {product.user.first_name},
                                     </span>
                                 </span>
                             </div>
@@ -90,8 +90,8 @@ const UpdateStatus = ({
                         value={status}
                         onChange={(e) => setStatus(+e.target.value)}
                     >
-                        <option value="0">Selling</option>
-                        <option value="1">Sold</option>
+                        <option value="0">Approve</option>
+                        <option value="1">Rejected</option>
                     </select>
                 </div>
                 <div className="form-group">

@@ -67,9 +67,6 @@ export default function Orders() {
     }, [])
 
 
-
-    console.log(ids);
-
     const getRoles = () => {
         fetch(`${baseUrl}/mgmt/roles`, {
             method: 'GET',
@@ -95,7 +92,7 @@ export default function Orders() {
 
     const getAllBrands = () => {
         setloading(true)
-        fetch(`${baseUrl}/mgmt/users`, {
+        fetch(`${baseUrl}/mgmt/orders`, {
             method: "GET",
             headers: {
                 Accept: "application/json",
@@ -116,32 +113,63 @@ export default function Orders() {
             });
     };
 
+
+
+    const getClassOrder = (row) => {
+        let classname = ''
+        if (row == 'PENDING') {
+            classname = 'info'
+        }
+        else if (row == 'COMPLETED') {
+            classname = 'success'
+        } else if (row == 'REJECTED') {
+            classname = 'danger'
+        }
+
+        return classname
+    }
+
+
     const columns = [
 
         {
-            dataField: "username",
-            text: "Order",
+            dataField: "user",
+            text: "User Name",
             sort: true,
+            formatter: (row, cell) => (
+                <span>
+
+                    {row?.first_name}   {row?.last_name}
+                </span>
+            )
+
             // sortCaret: sortCaret,
         },
         {
-            dataField: "first_name",
-            text: "Date",
+            dataField: "total_amount",
+            text: "Total Amount",
             sort: true,
             // sortCaret: sortCaret,
 
         },
         {
-            dataField: "last_name",
+            dataField: "status",
             text: "Status",
             sort: true,
+            formatter: (row, cell) => (
+                <span
+                    className={`label label-lg label-light-${getClassOrder(row)} label-inline`}
+                >
+                    {row}
+                </span>
+            )
             // sortCaret: sortCaret,
 
         },
 
         {
-            dataField: "email",
-            text: "Total",
+            dataField: "placing_date",
+            text: "Placing Date",
             sort: true,
             // sortCaret: sortCaret,
 
@@ -161,24 +189,24 @@ export default function Orders() {
 
         // },
 
-        {
-            dataField: "action",
-            text: "Actions",
-            formatter: columnFormatters.ActionsColumnFormatter2,
-            formatExtraData: {
-                openEditCustomerDialog: (item) => openEdit(item),
-                openDeleteCustomerDialog: (id) => {
+        // {
+        //     dataField: "action",
+        //     text: "Actions",
+        //     formatter: columnFormatters.ActionsColumnFormatter2,
+        //     formatExtraData: {
+        //         openEditCustomerDialog: (item) => openEdit(item),
+        //         openDeleteCustomerDialog: (id) => {
 
-                    setdeleteModal(true)
-                    setSelectedId(id)
-                },
-            },
-            classes: "text-right pr-0",
-            headerClasses: "text-right pr-3",
-            style: {
-                minWidth: "100px",
-            },
-        },
+        //             setdeleteModal(true)
+        //             setSelectedId(id)
+        //         },
+        //     },
+        //     classes: "text-right pr-0",
+        //     headerClasses: "text-right pr-3",
+        //     style: {
+        //         minWidth: "100px",
+        //     },
+        // },
     ];
 
 
@@ -305,7 +333,7 @@ export default function Orders() {
         let text2 = emailsearch.toLowerCase()
         const appellantSearchData = text2 ? user?.email?.toLowerCase().includes(text2) : true;
         let text3 = role_name.toLowerCase()
-        const sectionSearchData = text3 ? user?.role[0]?.name?.toLowerCase().includes(text3) : true;
+        const sectionSearchData = text3 ? user?.status?.toLowerCase().includes(text3) : true;
         // let text4 = citationtext.toLowerCase()
         // const citationSearchData = text4 ? user?.citations_ref?.toLowerCase().includes(text4) : true;
         return topicSearchData && appellantSearchData && sectionSearchData
@@ -335,6 +363,9 @@ export default function Orders() {
                     <CardBody>
                         <div className="form-group row">
                             <div className="col-lg-2">
+                                <small className="form-text text-muted">
+                                    <b>Search</b> in Order No
+                                </small>
                                 <input
                                     type="text"
                                     className="form-control"
@@ -345,11 +376,12 @@ export default function Orders() {
                                         setusernameSearch(e.target.value);
                                     }}
                                 />
-                                <small className="form-text text-muted">
-                                    <b>Search</b> in Order No
-                                </small>
+
                             </div>
-                            <div className="col-lg-2">
+                            {/* <div className="col-lg-2">
+                                <small className="form-text text-muted">
+                                    <b>Search</b> in order
+                                </small>
                                 <input
                                     type="text"
                                     className="form-control"
@@ -360,11 +392,11 @@ export default function Orders() {
                                         setemailsearch(e.target.value);
                                     }}
                                 />
-                                <small className="form-text text-muted">
-                                    <b>Search</b> in order
-                                </small>
-                            </div>
+                            </div> */}
                             <div className="col-lg-2">
+                                <small className="form-text text-muted">
+                                    <b>Filter</b> by Type
+                                </small>
                                 <select
                                     className="form-control"
                                     placeholder="Filter by Role"
@@ -376,26 +408,24 @@ export default function Orders() {
                                 >
                                     <option value="">All</option>
                                     {
-                                        roles.map(role => (
-                                            <option key={role.isEdit} value={role.name}>{role.name}</option>
+                                        ['PENDING','APPROVE','REJECTED'].map(role => (
+                                            <option key={role} value={role}>{role}</option>
                                         ))
                                     }
                                 </select>
-                                <small className="form-text text-muted">
-                                    <b>Filter</b> by Type
-                                </small>
+
                             </div>
 
                         </div>
 
 
                         {/* <CustomersFilter /> */}
-                        {ids.length > 0 && 
-                        <GroupingTable
-                            list={ids}
-                            onUpdateStatusDialog={() => setUpdateModal(true)}
-                            openDeleteDialog={() => alert('workd')}
-                        />}
+                        {ids.length > 0 &&
+                            <GroupingTable
+                                list={ids}
+                                onUpdateStatusDialog={() => setUpdateModal(true)}
+                                openDeleteDialog={() => alert('workd')}
+                            />}
                         {/* <CustomersTable /> */}
                         <ToolkitProvider
                             keyField="id"
