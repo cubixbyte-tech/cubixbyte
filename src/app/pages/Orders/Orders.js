@@ -25,10 +25,11 @@ import ToolkitProvider, { CSVExport } from 'react-bootstrap-table2-toolkit';
 import { CustomersGrouping } from "../../modules/ECommerce/pages/customers/customers-grouping/CustomersGrouping";
 import GroupingTable from "./GroupingTable/GroupingTable";
 import UpdateStatus from "../../components/UpdateStatus/UpdateStatus";
+import { useHistory } from "react-router-dom";
 
 export default function Orders() {
 
-
+    const history = useHistory()
     const { ExportCSVButton } = CSVExport;
 
     const initialFilter = {
@@ -189,31 +190,27 @@ export default function Orders() {
 
         // },
 
-        // {
-        //     dataField: "action",
-        //     text: "Actions",
-        //     formatter: columnFormatters.ActionsColumnFormatter2,
-        //     formatExtraData: {
-        //         openEditCustomerDialog: (item) => openEdit(item),
-        //         openDeleteCustomerDialog: (id) => {
+        {
+            dataField: "action",
+            text: "Actions",
+            formatter: columnFormatters.ActionsColumnFormatterOrder,
+            formatExtraData: {
+                ViewOrder: (item) => ViewOrderDetails(item),
 
-        //             setdeleteModal(true)
-        //             setSelectedId(id)
-        //         },
-        //     },
-        //     classes: "text-right pr-0",
-        //     headerClasses: "text-right pr-3",
-        //     style: {
-        //         minWidth: "100px",
-        //     },
-        // },
+            },
+            classes: "text-right pr-0",
+            headerClasses: "text-right pr-3",
+            style: {
+                minWidth: "100px",
+            },
+        },
     ];
 
 
-    const openEdit = (item) => {
-        setEditItem(item)
-        seteditModal(true)
-        setaddModal(true)
+    const ViewOrderDetails = (item) => {
+
+        history.push(`/view-order/${1}`)
+
     }
 
 
@@ -408,7 +405,7 @@ export default function Orders() {
                                 >
                                     <option value="">All</option>
                                     {
-                                        ['PENDING','APPROVE','REJECTED'].map(role => (
+                                        ['PENDING', 'APPROVE', 'REJECTED'].map(role => (
                                             <option key={role} value={role}>{role}</option>
                                         ))
                                     }

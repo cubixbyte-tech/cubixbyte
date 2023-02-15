@@ -1,0 +1,511 @@
+import React, { useState } from 'react';
+import '@mobiscroll/react/dist/css/mobiscroll.min.css';
+import { Eventcalendar } from '@mobiscroll/react';
+// import { Drawer } from '@material-ui/core';
+import './styles.css'
+import { PlusOutlined } from '@ant-design/icons';
+import { TimePicker, Switch, Col, DatePicker, Drawer, Form, Input, Spin, Select, Space, Button } from 'antd';
+import dayjs from 'dayjs';
+import { useEffect } from 'react';
+import { baseUrl } from '../../../services/config';
+import { toast } from 'react-hot-toast';
+
+
+
+const { Option } = Select;
+const { TextArea } = Input;
+
+
+function RotaCalendarMobi({ rotaId }) {
+
+
+    const authtoken = localStorage.getItem("userToken");
+
+
+    //loading states
+
+    const [isLoading, setIsLoading] = useState(false)
+    const [addLoading, setAddLoading] = useState(false)
+
+
+    // shift states
+    const [title, setTitle] = useState('')
+    const [isDrawerOpen, setIsDrawerOpen] = useState(false)
+    const [shiftDate, setShiftdate] = useState('')
+    const [startTime, setstartTime] = useState('')
+    const [endTime, setendTime] = useState('')
+    const [isfullDay, setIsFullday] = useState(false)
+    const [selectedResource, setSelectedResource] = useState('')
+    const [isEdit, setIsEdit] = useState()
+    const [type, setType] = useState('month')
+    const [theme, setTheme] = useState('light')
+
+    const [currentDate, setCurrentDate] = useState('')
+
+
+
+    // api data states
+
+    const [eventList, setEventList] = useState([])
+
+    const [usersList, setUsersList] = useState([])
+
+
+
+    useEffect(() => {
+        getRotaCalendar()
+    }, [])
+
+
+
+    const getRotaCalendar = () => {
+        setIsLoading(true)
+        fetch(`${baseUrl}/mgmt/rotas/${rotaId}/start-date/2023-01-01/end-date/2023-03-20/calendar`, {
+            method: 'GET',
+            headers: {
+                Authorization: `Bearer ${authtoken}`,
+            }
+        }).then(res => res.json())
+            .then((data) => {
+
+                console.log('api list', data.payload);
+                const eventsArray = data.payload.flatMap(user => {
+                    console.log('user arha h?',user);
+                    const shifts = (user.rota_shifts.length > 0 && user.rota_shifts[0].shifts) || [];
+                    return shifts.map(shift => ({
+                        start: `${shift.date}T${shift.start_time}`,
+                        end: shift.full_day ? null : `${shift.date}T${shift.end_time}`,
+                        title: shift.title,
+                        resource: user.id
+                    }));
+                });
+
+                const usersArray = data.payload.map(user => ({
+                    id: user.id,
+                    name: `${user.first_name} ${user.last_name}`,
+                    color: user.color
+                }));
+                console.log('eventsArray', eventsArray);
+                console.log('usersArray', usersArray);
+
+                setEventList(eventsArray)
+                setUsersList(usersArray)
+                setIsLoading(false)
+
+
+
+            }).catch(err => {
+                console.log(err);
+                setIsLoading(false)
+
+            })
+
+    }
+
+
+    const [myEvents, setMyEvents] = useState([
+        {
+            start: '2023-02-02T00:00',
+            end: '2023-02-05T00:00',
+            title: 'Shift one',
+            resource: 1,
+        },
+        {
+            start: '2023-02-10T09:00',
+            end: '2023-02-15T15:00',
+            title: 'Event 2',
+            resource: 3
+        }, {
+            start: '2023-02-12T00:00',
+            end: '2023-02-14T00:00',
+            title: 'Event 3',
+            resource: 4
+        }, {
+            start: '2023-02-15T07:00',
+            end: '2023-02-20T12:00',
+            title: 'Event 4',
+            resource: 5
+        }, {
+            start: '2023-02-03T00:00',
+            end: '2023-02-10T00:00',
+            title: 'Event 5',
+            resource: 6
+        }, {
+            start: '2023-02-10T08:00',
+            end: '2023-02-11T20:00',
+            title: 'Event 6',
+            resource: 7
+        }, {
+            start: '2023-02-22T00:00',
+            end: '2023-02-28T00:00',
+            title: 'Event 7',
+            resource: 7
+        }, {
+            start: '2023-02-08T00:00',
+            end: '2023-02-13T00:00',
+            title: 'Event 8',
+            resource: 15
+        }, {
+            start: '2023-02-25T00:00',
+            end: '2023-02-27T00:00',
+            title: 'Event 9',
+            resource: 10
+        }, {
+            start: '2023-02-20T00:00',
+            end: '2023-02-23T00:00',
+            title: 'Event 10',
+            resource: 12
+        }])
+
+
+    const [myResources, setMyResources] = useState([
+        {
+            id: 1,
+            name: 'Muhammad Ahmad',
+            color: '#e20000'
+        }, {
+            id: 2,
+            name: 'Samiullah',
+            color: '#76e083'
+        }, {
+            id: 3,
+            name: 'Malik Ali',
+            color: '#4981d6'
+        }, {
+            id: 4,
+            name: 'Kamran shabbir',
+            color: '#e25dd2'
+        }, {
+            id: 5,
+            name: 'Gulraiz Zafar',
+            color: '#1dab2f'
+        }, {
+            id: 6,
+            name: 'Ghiyas Ch',
+            color: '#d6d145'
+        }, {
+            id: 7,
+            name: 'Resource G',
+            color: '#34c8e0'
+        }, {
+            id: 8,
+            name: 'Resource H',
+            color: '#9dde46'
+        }, {
+            id: 9,
+            name: 'Resource I',
+            color: '#166f6f'
+        }, {
+            id: 10,
+            name: 'Resource J',
+            color: '#f7961e'
+        }, {
+            id: 11,
+            name: 'Resource K',
+            color: '#34c8e0'
+        }, {
+            id: 12,
+            name: 'Resource L',
+            color: '#af0000'
+        }, {
+            id: 13,
+            name: 'Resource M',
+            color: '#446f1c'
+        }, {
+            id: 14,
+            name: 'Resource N',
+            color: '#073138'
+        }, {
+            id: 15,
+            name: 'Resource O',
+            color: '#4caf00'
+        }])
+
+
+    const onEventClick = React.useCallback((args) => {
+        const event = args.event;
+        console.log(event);
+        setIsEdit(true)
+        setIsDrawerOpen(true)
+
+    }, [])
+
+    const onClickCell = React.useCallback((args) => {
+        setIsEdit(false)
+        console.log(args.resource);
+        setSelectedResource(args.resource)
+        let dd = new Date(args.date)
+        let fd = new Intl.DateTimeFormat('en-us', {
+            dateStyle: 'full',
+        })
+        setCurrentDate(fd.format(dd))
+        setIsDrawerOpen(true)
+    }, [])
+
+
+
+    const onChangeDate = (date, dateString) => {
+        console.log(date, dateString);
+        setShiftdate(dateString)
+    }
+
+    const onChangeStartTime = (time, timeString) => {
+        console.log(time, timeString);
+        setstartTime(timeString)
+    };
+
+
+    const onChangeEndTime = (time, timeString) => {
+        console.log(time, timeString);
+        setendTime(timeString)
+
+    };
+
+
+
+
+    const saveEvent = () => {
+        // let arr = [...myEvents]
+        // // let findUser = myResources.find(user=>user.id == )
+        // let start1 = `${shiftDate}T${startTime}`
+        // let end1 = `${shiftDate}T${endTime}`
+        // arr.push({
+        //     start: start1,
+        //     end: end1,
+        //     title: title,
+        //     resource: selectedResource
+        // })
+
+
+        // setMyEvents(arr)
+        // setIsDrawerOpen(false)
+        // clearStates()
+        setAddLoading(true)
+        const data = {
+            user_id: selectedResource,
+            title: title,
+            date: shiftDate,
+            full_day: isfullDay ? 1 : 0,
+            start_time: startTime,
+            end_time: endTime
+        }
+
+        fetch(`${baseUrl}/mgmt/rotas/${rotaId}/rota-shifts`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${authtoken}`,
+            },
+            body: JSON.stringify(data)
+        }).then(res => res.json())
+            .then((data) => {
+                if (data.metadata.success) {
+                    toast.success(data.metadata.message)
+                    setAddLoading(false)
+                    getRotaCalendar()
+                } else if (!data.metadata.success) {
+                    Object.values(data.metadata.message).map(msg => {
+                        toast.error(msg)
+                        setAddLoading(false)
+                    })
+                } else {
+                    toast.error(`Something went wrong`)
+                    setAddLoading(false)
+
+                }
+            }).catch(err => {
+                console.log(err)
+                setAddLoading(false)
+            })
+
+    }
+
+    const removeEvent = () => {
+        let arr = [...myEvents]
+        // let findUser = myResources.find(user=>user.id == )
+        // arr.push({
+        //     start: '2023-02-15T09:00',
+        //     end: '2023-02-15T06:00',
+        //     title: title,
+        //     resource: 1
+        // })
+        // setMyEvents(arr)
+        // setIsDrawerOpen(false)
+    }
+
+
+
+
+
+    const clearStates = () => {
+        setShiftdate('')
+        setstartTime('')
+        setendTime('')
+    }
+
+
+
+
+
+
+
+    return (
+        <div className='container-fluid'>
+
+            <div className='row'>
+                <div className='col-md-2 m-2'>
+                    <label><strong>Search</strong></label>
+                    <input placeholder='Search Users' className='form-control' />
+                </div>
+                <div className='col-md-2 m-2'>
+                    <label><strong>View</strong></label>
+                    <select
+                        className='form-control'
+                        defaultValue={'month'}
+                        onChange={(e) => setType(e.target.value)}
+                    >
+                        <option value={'day'}>Day</option>
+                        <option value={'week'}>Week</option>
+                        <option value={'month'}>Month</option>
+                    </select>
+                </div>
+                <div className='col-md-2 m-2'>
+                    <label><strong>Theme</strong></label>
+                    <select
+                        className='form-control'
+                        onChange={(e) => setTheme(e.target.value)}
+                    >
+                        <option value={''}>Select Theme</option>
+                        <option value={'dark'}>Dark</option>
+                        <option value={'light'}>Light</option>
+                    </select>
+                </div>
+
+            </div>
+
+            {
+                isLoading ?
+                    <div>
+
+                        <Spin tip="Loading" size="large">
+                            <div className="content" />
+                        </Spin>
+                    </div>
+                    :
+                    <Eventcalendar
+                        theme="ios"
+                        themeVariant={theme}
+                        view={{
+                            timeline: {
+                                type: type,
+
+                            },
+
+                        }}
+                        onCellClick={onClickCell}
+                        data={eventList}
+                        // dragToMove
+                        // dragToResize
+                        // dragToCreate
+                        // clickToCreate
+                        dragTimeStep={2}
+                        eventDelete={true}
+                        onEventClick={onEventClick}
+                        // onCellClick={(args)=>console.log(args.)}
+                        resources={usersList}
+
+                    />
+
+            }
+
+            <Drawer
+                // title={currentDate}
+                width={420}
+                onClose={() => setIsDrawerOpen(false)}
+                open={isDrawerOpen}
+                bodyStyle={{
+                    paddingBottom: 50,
+                }}
+                extra={
+                    <Space>
+                        <h3 className='text-center'>{currentDate}</h3>
+                    </Space>
+                }
+            >
+
+                {
+
+                    addLoading ?
+                        <div>
+                            <Spin tip="Loading" size="large">
+                                <div className="content" />
+                            </Spin>
+                        </div>
+
+                        :
+                        <>
+
+                            <div className='row d-flex justify-content-around m-3'>
+                                <div className='d-flex align-items-center col-md-6'>
+                                    <span>Date</span>
+                                    <DatePicker className='ml-3' onChange={onChangeDate} />
+                                </div>
+                                <div className='d-flex align-items-center col-md-6'>
+                                    <span>All day</span>
+                                    <Switch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} />
+
+                                </div>
+                            </div>
+                            <div className='row d-flex justify-content-around m-3 mt-5'>
+                                <div className='d-flex align-items-center col-md-6'>
+                                    <span>Start:</span>
+                                    <TimePicker
+                                        placeholder='Start Time'
+                                        className='ml-3' onChange={onChangeStartTime} defaultOpenValue={dayjs('00:00', 'HH:mm')} />
+                                </div>
+                                <div className='d-flex align-items-center col-md-6'>
+                                    <span>End:</span>
+                                    <TimePicker
+                                        placeholder='End Time'
+                                        className='ml-3' onChange={onChangeEndTime} defaultOpenValue={dayjs('00:00', 'HH:mm')} />
+                                </div>
+                            </div>
+
+                            <div className='row d-flex justify-content-around m-3 mt-5'>
+                                <div className='col-md-12'>
+                                    <label>Title</label>
+                                    <TextArea onChange={(e) => setTitle(e.target.value)} rows={4} placeholder="Shift title" />
+                                </div>
+                            </div>
+                            <div className='row d-flex justify-content-around m-3 mt-5'>
+                                <Button
+                                    onClick={() => saveEvent()}
+                                    type="primary" success>
+                                    Save
+                                </Button>
+                                {
+                                    isEdit &&
+                                    <Button
+                                        onClick={() => removeEvent()}
+                                        type="ghost" success>
+                                        Delete
+                                    </Button>
+                                }
+                                <Button
+                                    onClick={() => setIsDrawerOpen(false)}
+                                    type="link" danger>
+                                    Cancel
+                                </Button>
+                            </div>
+                        </>
+                }
+
+
+            </Drawer>
+
+
+        </div>
+    );
+}
+
+export default RotaCalendarMobi;

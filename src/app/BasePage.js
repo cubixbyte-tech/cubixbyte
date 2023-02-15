@@ -17,6 +17,8 @@ import Equipments from "./pages/Equipments/Equipments";
 import Orders from "./pages/Orders/Orders";
 import RotaGroup from "./pages/RotaGroup/RotaGroup";
 import EquipmentDetails from "./pages/EquipmentDetails/EquipmentDetails";
+import OrderDetails from "./pages/OrderDetails/OrderDetails";
+import RotaCalendar from "./pages/RotaCalendar/RotaCalendar";
 
 const GoogleMaterialPage = lazy(() =>
   import("./modules/GoogleMaterialExamples/GoogleMaterialPage")
@@ -56,6 +58,8 @@ export default function BasePage() {
         <ContentRoute path="/manage-orders" component={Orders} />
         <ContentRoute path="/rota-groups" component={RotaGroup} />
         <ContentRoute path="/view-equipment/:id" component={EquipmentDetails} />
+        <ContentRoute path="/view-order/:id" component={OrderDetails} />
+        <ContentRoute path="/rota-calendar/:id" component={RotaCalendar} />
         <Route path="/user-managment" component={UserManagment} />
         <Route path="/holidaytypes" component={HolidayTypes} />
         <Route path="/leave-settings" component={Settings} />

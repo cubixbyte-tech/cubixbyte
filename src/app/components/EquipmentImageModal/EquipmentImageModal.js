@@ -3,17 +3,19 @@ import { Modal, Spinner } from 'react-bootstrap'
 import { PlusOutlined, LoadingOutlined } from '@ant-design/icons';
 import { useState } from 'react';
 import { baseUrl } from '../../../services/config';
+import { toast } from 'react-hot-toast';
 
 
 const EquipmentImageModal = ({
     object,
     visible,
-    hideModal
+    hideModal,
+    id,
+    reloadfunc
 }) => {
 
 
     const authtoken = localStorage.getItem("userToken");
-
 
 
     const [loading, setLoading] = useState(false);
@@ -32,7 +34,7 @@ const EquipmentImageModal = ({
 
         formdata.append('image', imageUrl)
 
-        fetch(`${baseUrl}/upload`, {
+        fetch(`${baseUrl}/mgmt/equipment/${id}?_method=PUT`, {
             method: 'POST',
             headers: {
                 Authorization: `Bearer ${authtoken}`,
@@ -40,21 +42,26 @@ const EquipmentImageModal = ({
             body: formdata
         }).then(res => res.json())
             .then((data) => {
-                console.log(data)
-                setLoading(false)
+                if (data.metadata.success) {
+                    console.log(data)
+                    setLoading(false)
+                    hideModal()
+                    reloadfunc()
+                    toast.success(data.metadata.message)
+                } else if (!data.metadata.success) {
+                    Object.values(data.metadata.message).map((msg) => {
+                        toast.error(msg)
+                    })
+                } else {
+                    toast.error(`Something went wrong :(`)
+
+                }
             }).catch(err => {
                 setLoading(false)
                 console.log(err)
             })
 
-
-
-
-
     }
-
-
-
 
 
     return (
@@ -94,9 +101,6 @@ const EquipmentImageModal = ({
                     />
 
                 </>
-
-
-
             </Modal.Body>
             <Modal.Footer>
                 {

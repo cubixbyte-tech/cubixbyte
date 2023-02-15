@@ -292,12 +292,6 @@ const AllHolidays = () => {
   }
 
 
-
-
-
-
-
-
   let newData = payload
 
   payload.map((userone, userIndex) => {

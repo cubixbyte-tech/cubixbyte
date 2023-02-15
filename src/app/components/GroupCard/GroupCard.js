@@ -9,6 +9,7 @@ import Avatar from '@material-ui/core/Avatar';
 import AvatarGroup from '@material-ui/lab/AvatarGroup';
 import { deepOrange, deepPurple } from '@material-ui/core/colors';
 import { makeStyles } from '@material-ui/core/styles';
+import { useHistory } from 'react-router-dom';
 
 
 const useStyles = makeStyles((theme) => ({
@@ -40,6 +41,7 @@ const GroupCard = ({
 }) => {
 
     const classes = useStyles();
+    const history = useHistory()
     const [assignModal, setAssignModal] = useState(false)
 
 
@@ -92,10 +94,17 @@ const GroupCard = ({
         return color
     }
 
+
+
+
+    const gotToCalendar =(url)=>{
+        history.push(url)
+    }
+
     return (
         <Card
             hoverable
-            // onClick={()=> alert('showwW?')}
+            onClick={()=> gotToCalendar(`/rota-calendar/${item.id}`)}
             style={{
                 width: 270,
                 margin: 10

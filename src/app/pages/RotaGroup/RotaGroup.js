@@ -168,7 +168,6 @@ const RotaGroup = () => {
                             :
 
                             <>
-
                                 {
                                     groupList.length == 0 ?
                                         <div className='d-flex align-items-center justify-content-center flex-wrap'>

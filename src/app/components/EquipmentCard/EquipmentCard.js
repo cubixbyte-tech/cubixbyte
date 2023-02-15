@@ -18,7 +18,7 @@ const useStyles = makeStyles({
     },
 });
 
-export default function EquipmentCard({ item }) {
+export default function EquipmentCard({ item,reload }) {
     const classes = useStyles();
     const history = useHistory()
 
@@ -30,24 +30,27 @@ export default function EquipmentCard({ item }) {
         history.push(`/view-equipment/${id}`)
     }
 
+
+
+
     return (
         <>
             <Card className={classes.root}>
                 <CardActionArea onClick={() => goToView()}>
                     <CardMedia
                         component="img"
-                        alt="Contemplative Reptile"
+                        alt={item.name}
                         height="140"
-                        image="https://os.alipayobjects.com/rmsportal/QBnOOoLaAfKPirc.png"
-                        title="Contemplative Reptile"
+                        loading={'lazy'}
+                        image={item?.image?.url}
+                        title={item.name}
                     />
                     <CardContent>
                         <Typography gutterBottom variant="h5" component="h2">
-                            Lizard
+                            {item.name}
                         </Typography>
                         <Typography variant="body2" color="textSecondary" component="p">
-                            Lizards are a widespread group of squamate reptiles, with over 6,000 species, ranging
-                            across all continents except Antarctica
+                          {item.price}
                         </Typography>
                     </CardContent>
                 </CardActionArea>
@@ -63,6 +66,8 @@ export default function EquipmentCard({ item }) {
                 </CardActions>
             </Card>
             <EquipmentImageModal
+                reloadfunc={reload}
+                id={item.id}
                 visible={modalVisible}
                 hideModal={() => setModalVisible(false)}
             // item}
