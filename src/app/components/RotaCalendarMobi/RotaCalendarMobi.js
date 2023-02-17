@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import '@mobiscroll/react/dist/css/mobiscroll.min.css';
 import { Eventcalendar } from '@mobiscroll/react';
 // import { Drawer } from '@material-ui/core';
@@ -9,6 +9,7 @@ import dayjs from 'dayjs';
 import { useEffect } from 'react';
 import { baseUrl } from '../../../services/config';
 import { toast } from 'react-hot-toast';
+import collect from 'collect.js';
 
 
 
@@ -43,6 +44,8 @@ function RotaCalendarMobi({ rotaId }) {
     const [currentDate, setCurrentDate] = useState('')
 
 
+    const [dataPayload, setDataPayload] = useState([])
+
 
     // api data states
 
@@ -60,36 +63,53 @@ function RotaCalendarMobi({ rotaId }) {
 
     const getRotaCalendar = () => {
         setIsLoading(true)
-        fetch(`${baseUrl}/mgmt/rotas/${rotaId}/start-date/2023-01-01/end-date/2023-03-20/calendar`, {
+        fetch(`${baseUrl}/mgmt/rotas/${rotaId}/start-date/2023-01-01/end-date/2023-03-20/web-calendar`, {
             method: 'GET',
             headers: {
                 Authorization: `Bearer ${authtoken}`,
             }
         }).then(res => res.json())
             .then((data) => {
+                console.log('api list', data.payload)
+                setDataPayload(data.payload)
+                // const eventsArray = data.payload.flatMap(user => {
+                //     const shifts = (user.rota_shifts.length > 0 && user.rota_shifts[0].shifts) || [];
+                //     return shifts.map(shift => ({
+                //         start: `${shift.date}T${shift.start_time}`,
+                //         end: shift.full_day ? null : `${shift.date}T${shift.end_time}`,
+                //         title: shift.title,
+                //         resource: user.id
+                //     }));
+                // });
+                // const usersArray = data.payload.map(user => ({
+                //     id: user.id,
+                //     name: `${user.first_name} ${user.last_name}`,
+                //     color: user.color
+                // }));
 
-                console.log('api list', data.payload);
-                const eventsArray = data.payload.flatMap(user => {
-                    console.log('user arha h?',user);
-                    const shifts = (user.rota_shifts.length > 0 && user.rota_shifts[0].shifts) || [];
-                    return shifts.map(shift => ({
-                        start: `${shift.date}T${shift.start_time}`,
-                        end: shift.full_day ? null : `${shift.date}T${shift.end_time}`,
-                        title: shift.title,
-                        resource: user.id
-                    }));
-                });
 
-                const usersArray = data.payload.map(user => ({
-                    id: user.id,
-                    name: `${user.first_name} ${user.last_name}`,
-                    color: user.color
-                }));
-                console.log('eventsArray', eventsArray);
-                console.log('usersArray', usersArray);
+                let newShifts = data.payload.shifts
 
-                setEventList(eventsArray)
-                setUsersList(usersArray)
+                data.payload.shifts.map((userone, userIndex) => {
+                    userone['resource'] = parseInt(userone.user_id)
+                    userone['start'] = `${userone.date}T${userone.start_time}`
+                    userone['end'] = `${userone.date}T${userone.end_time}`
+                    newShifts[userIndex] = userone
+                })
+                let newUsers = data.payload.users
+
+                data.payload.users.map((userone, userIndex) => {
+                    userone['color'] = '#FF6771'
+                    userone['name'] = `${userone.first_name} ${userone.last_name}`
+                    newUsers[userIndex] = userone
+                })
+
+
+                console.log("ye shifts hain", newShifts);
+                console.log("ye users hain", newUsers);
+
+                setEventList(newShifts)
+                setUsersList(newUsers)
                 setIsLoading(false)
 
 
@@ -101,6 +121,7 @@ function RotaCalendarMobi({ rotaId }) {
             })
 
     }
+
 
 
     const [myEvents, setMyEvents] = useState([
@@ -227,18 +248,19 @@ function RotaCalendarMobi({ rotaId }) {
         console.log(event);
         setIsEdit(true)
         setIsDrawerOpen(true)
-
     }, [])
 
     const onClickCell = React.useCallback((args) => {
         setIsEdit(false)
-        console.log(args.resource);
+        console.log(new Date(args.date).getDate());
         setSelectedResource(args.resource)
         let dd = new Date(args.date)
         let fd = new Intl.DateTimeFormat('en-us', {
             dateStyle: 'full',
         })
         setCurrentDate(fd.format(dd))
+        let newD = `${new Date(args.date).getFullYear()}-${new Date(args.date).getMonth() + 1}-${new Date(args.date).getDate()}`
+
         setIsDrawerOpen(true)
     }, [])
 
@@ -365,7 +387,7 @@ function RotaCalendarMobi({ rotaId }) {
                         onChange={(e) => setType(e.target.value)}
                     >
                         <option value={'day'}>Day</option>
-                        <option value={'week'}>Week</option>
+                        <option value={'weekly'}>Week</option>
                         <option value={'month'}>Month</option>
                     </select>
                 </div>
@@ -400,7 +422,6 @@ function RotaCalendarMobi({ rotaId }) {
                                 type: type,
 
                             },
-
                         }}
                         onCellClick={onClickCell}
                         data={eventList}
@@ -463,12 +484,19 @@ function RotaCalendarMobi({ rotaId }) {
                                         placeholder='Start Time'
                                         className='ml-3' onChange={onChangeStartTime} defaultOpenValue={dayjs('00:00', 'HH:mm')} />
                                 </div>
-                                <div className='d-flex align-items-center col-md-6'>
-                                    <span>End:</span>
-                                    <TimePicker
-                                        placeholder='End Time'
-                                        className='ml-3' onChange={onChangeEndTime} defaultOpenValue={dayjs('00:00', 'HH:mm')} />
-                                </div>
+                                {
+                                    !isfullDay ?
+                                        <div className='d-flex align-items-center col-md-6'>
+                                            <span>End:</span>
+                                            <TimePicker
+                                                placeholder='End Time'
+                                                className='ml-3' onChange={onChangeEndTime} defaultOpenValue={dayjs('00:00', 'HH:mm')} />
+                                        </div>
+
+                                        : null
+
+
+                                }
                             </div>
 
                             <div className='row d-flex justify-content-around m-3 mt-5'>
