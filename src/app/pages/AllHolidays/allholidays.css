@@ -160,3 +160,9 @@ html {
     color: white;
   }
   
+
+
+  .user-box:hover{
+    background-color: rgb(190, 179, 179);
+    color: white;
+  }

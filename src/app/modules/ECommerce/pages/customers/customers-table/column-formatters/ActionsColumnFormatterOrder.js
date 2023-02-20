@@ -9,11 +9,11 @@ export function ActionsColumnFormatterOrder(
   cellContent,
   row,
   rowIndex,
-  {ViewOrder, openEditCustomerDialog, openDeleteCustomerDialog }
+  {ViewOrder, openDeleteCustomerDialog }
 ) {
   return (
     <>
-      <a
+      {/* <a
         title="View Order"
         className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
         onClick={() => ViewOrder(row)}
@@ -23,18 +23,18 @@ export function ActionsColumnFormatterOrder(
             src={toAbsoluteUrl("/media/svg/icons/General/Attachment1.svg")}
           />
         </span>
-      </a>
-      {/* <a
-        title="Edit customer"
+      </a> */}
+      <a
+        title="View Order"
         className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
-        onClick={() => openEditCustomerDialog(row)}
+        onClick={() => ViewOrder(row)}
       >
         <span className="svg-icon svg-icon-md svg-icon-primary">
           <SVG
-            src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
+            src={toAbsoluteUrl("/media/svg/icons/Devices/Display2.svg")}
           />
         </span>
-      </a> */}
+      </a>
       <> </>
 
       {/* <a

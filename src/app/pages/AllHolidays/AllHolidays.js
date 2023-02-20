@@ -52,6 +52,34 @@ const AllHolidays = () => {
   const [leaveDetails, setleaveDetails] = useState({})
 
 
+  const [usersList, setUsersList] = useState([])
+
+
+  useEffect(() => {
+    getAllBrands()
+  }, [])
+
+  const getAllBrands = () => {
+
+    fetch(`${baseUrl}/mgmt/users`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+
+      .then((data) => {
+        setUsersList(data.payload)
+      })
+      .catch((err) => {
+
+        console.log(err);
+      });
+  };
+
 
   const [currentUserLeaves, setCurrentUserLeaves] = useState([])
 
@@ -482,31 +510,30 @@ const AllHolidays = () => {
       })
   }
 
-
-
   const getLeaveDetails = (user) => {
+    console.log(user);
+    if (usersList.length > 0) {
+      const found = usersList.find(item => item.first_name == user.first_name && item.last_name == user.last_name)
+      fetch(`${baseUrl}/mgmt/users/${found.id}/leave-applications`, {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${authtoken}`,
+        }
+      }).then(res => res.json())
+        .then((data) => {
+          console.log(data);
+          if (data.metadata.success) {
+            setCurrentUserLeaves(data.payload)
+            setdrawerModal(true)
+          }
 
-    setCurrentUserLeaves(user.leaves)
+        }).catch(err => {
+          console.log(err)
+        })
 
-    setdrawerModal(true)
+    }
 
 
-    // fetch(`${baseUrl}/mgmt/users/${userId}/leave-date/${date}/application`, {
-    //   method: 'GET',
-    //   headers: {
-    //     Authorization: `Bearer ${authtoken}`,
-    //   }
-    // }).then(res => res.json())
-    //   .then((data) => {
-
-    //     if (data.metadata.success) {
-    //       setleaveDetails(data.payload)
-    //       setdrawerModal(true)
-    //     }
-
-    //   }).catch(err => {
-    //     console.log(err)
-    //   })
 
   }
 
@@ -520,6 +547,11 @@ const AllHolidays = () => {
     let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`
     setValue(new Date())
     getHolidaysCalendar(enddate, url)
+  }
+
+
+  const getDurationDays = (start_date, end_date) => {
+    return Math.round(moment.duration(moment(end_date, "YYYY-MM-DD").diff(moment(start_date, "YYYY-MM-DD"))).asDays()) || 1
   }
 
 
@@ -670,7 +702,7 @@ const AllHolidays = () => {
                 <div className="row">
                   {/* {
                     user.leaves.length > 0 ? */}
-                  <div style={{ cursor: 'pointer' }} onClick={() => getLeaveDetails(user)} className="col-md-2 d-flex align-items-center">
+                  <div style={{ cursor: 'pointer' }} onClick={() => getLeaveDetails(user)} className="col-md-2 d-flex align-items-center user-box">
                     <h3>{user.first_name}</h3>
                   </div>
                   {/* : null
@@ -734,7 +766,7 @@ const AllHolidays = () => {
         onClose={() => setdrawerModal(false)}
       >
 
-        <div style={{ minWidth: '400px' }}>
+        <div style={{ width: '400px' }}>
 
           <div className="row" style={{ justifyContent: 'flex-end', margin: 10 }}>
 
@@ -760,19 +792,56 @@ const AllHolidays = () => {
               <>
                 <div className="row p-4">
                   <div className="col-md-6">
-                    <label><strong>Name</strong></label>
+                    <label><strong>Name: {' '}</strong></label>
+
                   </div>
                   <div className="col-md-6">
                     <span>{leav?.type?.name}</span>
                   </div>
                 </div>
-
                 <div className="row p-4">
                   <div className="col-md-6">
-                    <label><strong>Duration</strong></label>
+                    <label><strong>Status: {' '}</strong></label>
+
                   </div>
                   <div className="col-md-6">
-                    <span>{leav?.duration}</span>
+                    <span>{leav?.status}</span>
+                  </div>
+                </div>
+                <div className="row p-4">
+                  <div className="col-md-6">
+                    <label><strong>Start Date: {' '}</strong></label>
+                  </div>
+                  <div className="col-md-6">
+                    <span>{leav?.start_date}</span>
+
+                  </div>
+                </div>
+                <div className="row p-4">
+                  <div className="col-md-6">
+                    <label><strong>End Date: {' '}</strong></label>
+                  </div>
+                  <div className="col-md-6">
+                    <span>{leav?.end_date}</span>
+
+                  </div>
+                </div>
+                {/* <div className="row p-4">
+                  <div className="col-md-6">
+                    <label><strong>Duration: {' '}</strong></label>
+                  </div>
+                  <div className="col-md-6">
+                    <span>{getDurationDays(leav.start_date, leav?.end_date) + 1}</span>
+
+                  </div>
+                </div> */}
+                <div className="row p-4">
+                  <div className="col-md-6">
+                    <label><strong>Note: {' '}</strong></label>
+                  </div>
+                  <div className="col-md-6">
+                    <p style={{ textAlign: 'justify' }}>{leav?.note}</p>
+
                   </div>
                 </div>
                 <hr />

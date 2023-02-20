@@ -85,6 +85,7 @@ export default function AddUser({
     employment_start_date: "",
     emergency_contact: "",
     role_name: "",
+    emergency_contact_name: ""
   };
 
   const editinitialValues = {
@@ -96,6 +97,7 @@ export default function AddUser({
     address: editItem.address,
     employment_start_date: editItem.employment_start_date,
     emergency_contact: editItem.emergency_contact,
+    emergency_contact_name: editItem.emergency_contact_name,
     role_name: editItem ? editItem?.role[0]?.id : "",
   };
 
@@ -246,6 +248,17 @@ export default function AddUser({
                       component={TextArea}
                       placeholder="Enter Home Address"
                     // maxLength={120}
+                    />
+                  </div>
+                </div>
+                <div className="form-group row">
+                  <div className="col-lg-12 col-md-12 col-sm-12">
+                    <label>Enter Emergency Contact Name</label>
+                    <Field
+                      value={values.emergency_contact_name}
+                      name="emergency_contact_name"
+                      component={Input}
+                      placeholder="EnterEmergency Contact Name"
                     />
                   </div>
                 </div>

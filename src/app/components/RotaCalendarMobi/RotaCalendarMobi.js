@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import '@mobiscroll/react/dist/css/mobiscroll.min.css';
-import { Eventcalendar } from '@mobiscroll/react';
+import { Eventcalendar, SegmentedGroup, SegmentedItem, } from '@mobiscroll/react';
 // import { Drawer } from '@material-ui/core';
 import './styles.css'
 import { PlusOutlined } from '@ant-design/icons';
@@ -22,7 +22,50 @@ function RotaCalendarMobi({ rotaId }) {
 
     const authtoken = localStorage.getItem("userToken");
 
+    const [view, setView] = React.useState('month');
 
+    const [calView, setCalView] = React.useState(
+        {
+            calendar: { labels: true }
+        }
+    );
+
+
+    const changeView = (event) => {
+        let calView;
+
+        switch (event.target.value) {
+            case 'year':
+                calView = {
+                    calendar: { type: 'year' }
+                }
+                break;
+            case 'month':
+                calView = {
+                    calendar: { labels: true }
+                }
+                break;
+            case 'week':
+                calView = {
+                    schedule: { type: 'week' }
+                }
+                break;
+            case 'day':
+                calView = {
+                    schedule: { type: 'day' }
+                }
+                break;
+            case 'agenda':
+                calView = {
+                    calendar: { type: 'week' },
+                    agenda: { type: 'week' }
+                }
+                break;
+        }
+
+        setView(event.target.value);
+        setCalView(calView);
+    }
     //loading states
 
     const [isLoading, setIsLoading] = useState(false)
@@ -387,7 +430,7 @@ function RotaCalendarMobi({ rotaId }) {
                         onChange={(e) => setType(e.target.value)}
                     >
                         <option value={'day'}>Day</option>
-                        <option value={'weekly'}>Week</option>
+                        <option value={'week'}>Week</option>
                         <option value={'month'}>Month</option>
                     </select>
                 </div>
@@ -420,8 +463,12 @@ function RotaCalendarMobi({ rotaId }) {
                         view={{
                             timeline: {
                                 type: type,
+                                eventList: true,
 
                             },
+                            // schedule:{
+                            //     type:'week'
+                            // }
                         }}
                         onCellClick={onClickCell}
                         data={eventList}

@@ -209,7 +209,7 @@ export default function Orders() {
 
     const ViewOrderDetails = (item) => {
 
-        history.push(`/view-order/${1}`)
+        history.push(`/view-order/${item.id}`)
 
     }
 
