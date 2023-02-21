@@ -96,60 +96,7 @@ const OrderDetail = () => {
                         </div>
                     </div>
                 </div>
-                <div>
-                    <h2 style={{ padding: '33px' }}>Equipments</h2>
-                    {
-                        orderDetails?.equipment && orderDetails?.equipment.map((equ) => (
-                            <div className='row m-3'>
-                                <div className='col-md-6 d-flex m-2'>
-                                    <div className='col-md-6'>
-                                        <strong>Name</strong>
-                                    </div>
-                                    <div className='col-md-6'>
-                                        {equ.name}
-                                    </div>
-                                </div>
-                                <div className='col-md-6 d-flex m-2 '>
-                                    <div className='col-md-6'>
-                                        <strong>Order Price</strong>
-
-                                    </div>
-                                    <div className='col-md-6'>
-                                        {equ.order_price}
-                                    </div>
-                                </div>
-                                <div className='col-md-6 d-flex m-2'>
-                                    <div className='col-md-6'>
-                                        <strong>Order Total Amount</strong>
-
-                                    </div>
-                                    <div className='col-md-6'>
-                                        {equ.order_total_amount}
-                                    </div>
-                                </div>
-                                <div className='col-md-6 d-flex m-2'>
-                                    <div className='col-md-6'>
-                                        <strong>Rental Cost</strong>
-
-                                    </div>
-                                    <div className='col-md-6'>
-                                        {equ.rental_cost}
-                                    </div>
-                                </div>
-                                <div className='col-md-6 d-flex m-2'>
-                                    <div className='col-md-6'>
-                                        <strong>Order Quantity</strong>
-
-                                    </div>
-                                    <div className='col-md-6'>
-                                        {equ.order_quantity}
-                                    </div>
-                                </div>
-                            </div>
-                        ))
-                    }
-
-                </div>
+          
                 <hr />
                 {/* billing details */}
                 <div>
@@ -417,6 +364,60 @@ const OrderDetail = () => {
                             </div>
                         </div> */}
                     </div>
+                </div>
+                <div>
+                    <h2 style={{ padding: '33px' }}>Equipments</h2>
+                    {
+                        orderDetails?.equipment && orderDetails?.equipment.map((equ) => (
+                            <div className='row m-3'>
+                                <div className='col-md-6 d-flex m-2'>
+                                    <div className='col-md-6'>
+                                        <strong>Name</strong>
+                                    </div>
+                                    <div className='col-md-6'>
+                                        {equ.name}
+                                    </div>
+                                </div>
+                                {/* <div className='col-md-6 d-flex m-2 '>
+                                    <div className='col-md-6'>
+                                        <strong>Order Price</strong>
+
+                                    </div>
+                                    <div className='col-md-6'>
+                                        {equ.order_price}
+                                    </div>
+                                </div> */}
+                                {/* <div className='col-md-6 d-flex m-2'>
+                                    <div className='col-md-6'>
+                                        <strong>Order Total Amount</strong>
+
+                                    </div>
+                                    <div className='col-md-6'>
+                                        {equ.order_total_amount}
+                                    </div>
+                                </div> */}
+                                {/* <div className='col-md-6 d-flex m-2'>
+                                    <div className='col-md-6'>
+                                        <strong>Rental Cost</strong>
+
+                                    </div>
+                                    <div className='col-md-6'>
+                                        {equ.rental_cost}
+                                    </div>
+                                </div> */}
+                                <div className='col-md-6 d-flex m-2'>
+                                    <div className='col-md-6'>
+                                        <strong>Order Quantity</strong>
+
+                                    </div>
+                                    <div className='col-md-6'>
+                                        {equ.order_quantity}
+                                    </div>
+                                </div>
+                            </div>
+                        ))
+                    }
+
                 </div>
 
             </Paper>

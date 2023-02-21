@@ -111,7 +111,41 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">Permissions</span>
                 </NavLink>
               </li>
-              <li
+        
+
+
+
+            </ul>
+          </div>
+        </li>
+
+
+        <li
+          className={`menu-item menu-item-submenu ${getMenuItemActive(
+            "/error",
+            true
+          )}`}
+          aria-haspopup="true"
+          data-menu-toggle="hover"
+        >
+          <NavLink className="menu-link menu-toggle" to="/holiday">
+            <span className="svg-icon menu-icon">
+              <SVG
+                src={toAbsoluteUrl("/media/svg/icons/Communication/Add-user.svg")}
+              />
+            </span>
+            <span className="menu-text">Holiday</span>
+            <i className="menu-arrow" />
+          </NavLink>
+          <div className="menu-submenu">
+            <i className="menu-arrow" />
+            <ul className="menu-subnav">
+              {/* <li className="menu-item  menu-item-parent" aria-haspopup="true">
+                <span className="menu-link">
+                  <span className="menu-text">Rota Planner</span>
+                </span>
+              </li> */}
+                    <li
                 className={`menu-item ${getMenuItemActive("/holiday")}`}
                 aria-haspopup="true"
               >
@@ -144,13 +178,9 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">Holiday Types</span>
                 </NavLink>
               </li>
-
-
-
             </ul>
           </div>
         </li>
-
 
         {/* @@Rota Planner links */}
 

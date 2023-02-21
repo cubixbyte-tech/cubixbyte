@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import '@mobiscroll/react/dist/css/mobiscroll.min.css';
-import { Eventcalendar, SegmentedGroup, SegmentedItem, } from '@mobiscroll/react';
+import { Eventcalendar, SegmentedGroup, SegmentedItem, toast as mobiToast } from '@mobiscroll/react';
 // import { Drawer } from '@material-ui/core';
 import './styles.css'
 import { PlusOutlined } from '@ant-design/icons';
@@ -10,6 +10,7 @@ import { useEffect } from 'react';
 import { baseUrl } from '../../../services/config';
 import { toast } from 'react-hot-toast';
 import collect from 'collect.js';
+import EditDrawer from '../EditDrawer/EditDrawer';
 
 
 
@@ -22,8 +23,10 @@ function RotaCalendarMobi({ rotaId }) {
 
     const authtoken = localStorage.getItem("userToken");
 
+    const [selectedId, setSelectedId] = useState('')
     const [view, setView] = React.useState('month');
-
+    const [selectedObject, setSelectedObject] = useState({})
+    const [editDrawerModal, setEditDrawerModal] = useState(false)
     const [calView, setCalView] = React.useState(
         {
             calendar: { labels: true }
@@ -104,7 +107,7 @@ function RotaCalendarMobi({ rotaId }) {
 
 
 
-    const getRotaCalendar = () => {
+    const getRotaCalendar = (start_date, end_date) => {
         setIsLoading(true)
         fetch(`${baseUrl}/mgmt/rotas/${rotaId}/start-date/2023-01-01/end-date/2023-03-20/web-calendar`, {
             method: 'GET',
@@ -129,14 +132,14 @@ function RotaCalendarMobi({ rotaId }) {
                 //     name: `${user.first_name} ${user.last_name}`,
                 //     color: user.color
                 // }));
-
-
                 let newShifts = data.payload.shifts
 
                 data.payload.shifts.map((userone, userIndex) => {
                     userone['resource'] = parseInt(userone.user_id)
                     userone['start'] = `${userone.date}T${userone.start_time}`
                     userone['end'] = `${userone.date}T${userone.end_time}`
+                    userone['isFullDay'] = userone.full_day == "1" ? Boolean(true) : Boolean(false)
+                    userone['allDay'] = userone.full_day == "1" ? Boolean(true) : Boolean(false)
                     newShifts[userIndex] = userone
                 })
                 let newUsers = data.payload.users
@@ -289,8 +292,16 @@ function RotaCalendarMobi({ rotaId }) {
     const onEventClick = React.useCallback((args) => {
         const event = args.event;
         console.log(event);
+
         setIsEdit(true)
-        setIsDrawerOpen(true)
+        setSelectedId(event.id)
+        setSelectedObject(event)
+        // setShiftdate(event.date)
+        // setstartTime(event.start)
+        // setendTime(event.end)
+        // setTitle(event.title)
+        setEditDrawerModal(true)
+
     }, [])
 
     const onClickCell = React.useCallback((args) => {
@@ -355,13 +366,31 @@ function RotaCalendarMobi({ rotaId }) {
             end_time: endTime
         }
 
-        fetch(`${baseUrl}/mgmt/rotas/${rotaId}/rota-shifts`, {
+        let s = `${new Date(startTime).getHours()}:${new Date(startTime).getMinutes()}:${new Date(startTime).getSeconds()}`
+        let e = `${new Date(endTime).getHours()}:${new Date(endTime).getMinutes()}:${new Date(endTime).getSeconds()}`
+
+        const data2 = {
+            user_id: selectedId,
+            title: title,
+            date: shiftDate,
+            full_day: isfullDay ? 1 : 0,
+            start_time: startTime,
+            end_time: endTime
+        }
+
+        console.log(data);
+        console.log(data2);
+
+        let url = isEdit ? `${baseUrl}/mgmt/rota-shifts/${rotaId}?_method=PUT` : `${baseUrl}/mgmt/rotas/${rotaId}/rota-shifts`
+
+        console.log(url);
+        fetch(url, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
                 Authorization: `Bearer ${authtoken}`,
             },
-            body: JSON.stringify(data)
+            body: isEdit ? JSON.stringify(data2) : JSON.stringify(data)
         }).then(res => res.json())
             .then((data) => {
                 if (data.metadata.success) {
@@ -402,11 +431,13 @@ function RotaCalendarMobi({ rotaId }) {
 
 
 
-    const clearStates = () => {
-        setShiftdate('')
-        setstartTime('')
-        setendTime('')
-    }
+    // const clearStates = () => {
+    //     setShiftdate('')
+    //     setstartTime('')
+    //     setendTime('')
+    // }
+
+
 
 
 
@@ -415,7 +446,7 @@ function RotaCalendarMobi({ rotaId }) {
 
 
     return (
-        <div className='container-fluid'>
+        <div className=''>
 
             <div className='row'>
                 <div className='col-md-2 m-2'>
@@ -457,32 +488,40 @@ function RotaCalendarMobi({ rotaId }) {
                         </Spin>
                     </div>
                     :
-                    <Eventcalendar
-                        theme="ios"
-                        themeVariant={theme}
-                        view={{
-                            timeline: {
-                                type: type,
-                                eventList: true,
+                    <div
+                        style={{ width: '100%', height: '73vh' }}
+                    >
 
-                            },
-                            // schedule:{
-                            //     type:'week'
-                            // }
-                        }}
-                        onCellClick={onClickCell}
-                        data={eventList}
-                        // dragToMove
-                        // dragToResize
-                        // dragToCreate
-                        // clickToCreate
-                        dragTimeStep={2}
-                        eventDelete={true}
-                        onEventClick={onEventClick}
-                        // onCellClick={(args)=>console.log(args.)}
-                        resources={usersList}
+                        <Eventcalendar
+                            // height={'100%'}
+                            width={'100%'}
+                            theme="ios"
+                            calendarHeight={200}
+                            themeVariant={theme}
+                            view={{
+                                timeline: {
+                                    type: type,
+                                    eventList: true,
 
-                    />
+                                },
+                                // schedule:{
+                                //     type:'week'
+                                // }
+                            }}
+                            onCellClick={onClickCell}
+                            data={eventList}
+                            // dragToMove
+                            // dragToResize
+                            // dragToCreate
+                            // clickToCreate
+                            dragTimeStep={2}
+                            eventDelete={true}
+                            onEventClick={onEventClick}
+                            // onCellClick={(args)=>console.log(args.)}
+                            resources={usersList}
+
+                        />
+                    </div>
 
             }
 
@@ -529,15 +568,20 @@ function RotaCalendarMobi({ rotaId }) {
                                     <span>Start:</span>
                                     <TimePicker
                                         placeholder='Start Time'
-                                        className='ml-3' onChange={onChangeStartTime} defaultOpenValue={dayjs('00:00', 'HH:mm')} />
+                                        className='ml-3'
+                                        onChange={onChangeStartTime}
+                                        defaultOpenValue={dayjs('00:00', 'HH:mm')}
+                                    />
                                 </div>
                                 {
                                     !isfullDay ?
                                         <div className='d-flex align-items-center col-md-6'>
                                             <span>End:</span>
                                             <TimePicker
+                                                // value={dayjs(`${endTime}`, `HH:mm`)}
                                                 placeholder='End Time'
-                                                className='ml-3' onChange={onChangeEndTime} defaultOpenValue={dayjs('00:00', 'HH:mm')} />
+                                                className='ml-3' onChange={onChangeEndTime}
+                                                defaultOpenValue={dayjs('00:00', 'HH:mm')} />
                                         </div>
 
                                         : null
@@ -549,7 +593,7 @@ function RotaCalendarMobi({ rotaId }) {
                             <div className='row d-flex justify-content-around m-3 mt-5'>
                                 <div className='col-md-12'>
                                     <label>Title</label>
-                                    <TextArea onChange={(e) => setTitle(e.target.value)} rows={4} placeholder="Shift title" />
+                                    <TextArea value={title} onChange={(e) => setTitle(e.target.value)} rows={4} placeholder="Shift title" />
                                 </div>
                             </div>
                             <div className='row d-flex justify-content-around m-3 mt-5'>
@@ -558,14 +602,6 @@ function RotaCalendarMobi({ rotaId }) {
                                     type="primary" success>
                                     Save
                                 </Button>
-                                {
-                                    isEdit &&
-                                    <Button
-                                        onClick={() => removeEvent()}
-                                        type="ghost" success>
-                                        Delete
-                                    </Button>
-                                }
                                 <Button
                                     onClick={() => setIsDrawerOpen(false)}
                                     type="link" danger>
@@ -577,6 +613,20 @@ function RotaCalendarMobi({ rotaId }) {
 
 
             </Drawer>
+
+
+            {/* edit drawer majburi wala drawer */}
+
+
+            <EditDrawer
+                drawerVisible={editDrawerModal}
+                hideDrawer={() => setEditDrawerModal(false)}
+                object={selectedObject}
+                reload={getRotaCalendar}
+                rotaId={rotaId}
+
+            />
+
 
 
         </div>

@@ -97,14 +97,14 @@ const GroupCard = ({
 
 
 
-    const gotToCalendar =(url)=>{
+    const gotToCalendar = (url) => {
         history.push(url)
     }
 
     return (
         <Card
             hoverable
-            onClick={()=> gotToCalendar(`/rota-calendar/${item.id}`)}
+
             style={{
                 width: 270,
                 margin: 10
@@ -129,7 +129,7 @@ const GroupCard = ({
                     description="Job Scheduling"
                 />
 
-                <div className='d-flex align-items-center justify-content-between'>
+                <div onClick={() => gotToCalendar(`/rota-calendar/${item.id}`)} className='d-flex align-items-center justify-content-between'>
                     <div>
                         <h6>Assigned:</h6>
                     </div>
