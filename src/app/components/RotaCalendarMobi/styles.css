@@ -25,3 +25,16 @@
     font-size: 50px;
     cursor: pointer;
 }
+
+
+.event-card{
+    border-radius: 7px;
+    padding: 8px;
+    color: white;
+    /* width: 205px; */
+}
+
+
+/* .mbsc-timeline-column{
+    width: 205px !important;
+} */

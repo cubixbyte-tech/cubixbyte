@@ -4,7 +4,14 @@ import { Modal, Spinner } from 'react-bootstrap'
 import { toast } from 'react-hot-toast';
 import { baseUrl } from '../../../services/config';
 import MultipleSelect from '../common/MultipleSelect/MultipleSelect';
+import { Checkbox, Divider } from 'antd';
 
+
+
+
+const CheckboxGroup = Checkbox.Group;
+const plainOptions = ['Apple', 'Pear', 'Orange'];
+const defaultCheckedList = ['Apple', 'Orange'];
 
 const AssignUsers = ({
     visible,
@@ -18,8 +25,54 @@ const AssignUsers = ({
     const [loading, setloading] = useState(false)
     const [usersList, setUsersList] = useState([])
     const [assignLoading, setAssignLoading] = useState(false)
-
     const [selectedUsers, setSelectedUsers] = useState([])
+
+
+    const [checkallcheckbox, setcheckallcheckbox] = useState(false);
+    const [allcampusstudent, setallcampusstudent] = useState([]);
+
+
+
+
+    const [checkedList, setCheckedList] = useState(defaultCheckedList);
+    const [indeterminate, setIndeterminate] = useState(true);
+    const [checkAll, setCheckAll] = useState(false);
+    const onChange = (list) => {
+        setCheckedList(list);
+        setIndeterminate(!!list.length && list.length < plainOptions.length);
+        setCheckAll(list.length === plainOptions.length);
+    };
+    const onCheckAllChange = (e) => {
+        setCheckedList(e.target.checked ? plainOptions : []);
+        setIndeterminate(false);
+        setCheckAll(e.target.checked);
+    };
+
+
+
+    const allcheckboxChecked = () => {
+        let middlearray = [];
+        let studentarray = [];
+        if (checkallcheckbox) {
+            setcheckallcheckbox(false);
+            usersList.map((item, i) => {
+                item.checked = false;
+                middlearray.push(item);
+            });
+
+        } else {
+            setcheckallcheckbox(true);
+            usersList.map((item, i) => {
+                item.checked = true;
+                studentarray.push(item.id);
+                middlearray.push(item);
+            });
+
+        }
+
+        setallcampusstudent([...middlearray]);
+    };
+
 
     useEffect(() => {
         getAllUsers()
@@ -40,17 +93,23 @@ const AssignUsers = ({
 
             .then((data) => {
                 setloading(false)
-                let arr = []
-                data.payload.forEach(element => {
-                    arr.push({
-                        // ...element,
-                        value: element.id,
-                        label: element.username
+                // let arr = []
+                // data.payload.forEach(element => {
+                //     arr.push({
+                //         // ...element,
+                //         value: element.id,
+                //         label: element.username
 
-                    })
+                //     })
+                // });
+
+                let checkboxes = data.payload;
+                data.payload.map((item, index) => {
+                    item["checked"] = false;
+                    checkboxes[index] = item;
                 });
 
-                setUsersList(arr)
+                setUsersList(checkboxes)
             })
             .catch((err) => {
                 setloading(false)
@@ -58,13 +117,13 @@ const AssignUsers = ({
             });
     };
 
-
-
+    console.log("ye selected", allcampusstudent);
 
     const assignUsersToGroup = () => {
 
         setAssignLoading(true)
-        let ids = selectedUsers.map(item => item.value)
+        let filterdUsers = allcampusstudent.filter(item => item.checked == true)
+        let ids = filterdUsers.map(item => item.id)
         console.log(ids)
 
 
@@ -76,7 +135,7 @@ const AssignUsers = ({
         fetch(`${baseUrl}/mgmt/rotas/${rotaId}/assign-users`, {
             method: 'POST',
             headers: {
- 
+
                 Authorization: `Bearer ${authtoken}`,
             },
             body: formData
@@ -105,12 +164,41 @@ const AssignUsers = ({
     }
 
 
+    const onChangeText = (e) => {
+        console.log(`checked = ${e.target.checked}`);
+    };
 
+
+
+
+    const checkBoxClick = (e, index) => {
+        setcheckallcheckbox(true);
+        let middlearray = [];
+        let studentarray = [];
+        allcampusstudent.map((item, i) => {
+            if (item.id == index) {
+                item.checked = !item.checked;
+            }
+            if (!item.checked) {
+                setcheckallcheckbox(false);
+            }
+            if (item.checked) {
+                studentarray.push(item.id);
+            }
+            middlearray.push(item);
+        });
+
+        setallcampusstudent([...middlearray]);
+    };
+
+
+    console.log("usersList", usersList)
 
     return (
         <Modal
             show={visible}
             onHide={() => setModalVisibility(true)}
+            size='lg'
 
         >
             <Modal.Header>
@@ -126,13 +214,49 @@ const AssignUsers = ({
                     isMulti
                 /> */}
 
-                <MultipleSelect
+                {/* <MultipleSelect
                     options={usersList}
                     value={selectedUsers}
                     handleChange={setSelectedUsers}
                     multi={true}
                     isLoading={loading}
-                />
+                /> */}
+
+
+                {
+                    loading ?
+                        <div style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center'
+                        }}>
+                            <Spinner animation='border' />
+                        </div>
+                        :
+                        <>
+                            <Checkbox onChange={allcheckboxChecked}>Check All</Checkbox>
+
+                            <Divider />
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    flexWrap: 'wrap',
+
+                                }}
+                            >
+                                {
+                                    usersList.map((user, i) => (
+                                        <div style={{ width: '25%' }}>
+
+                                            <Checkbox checked={user.checked} onChange={() => checkBoxClick(user, user.id)}>{user.username}</Checkbox>
+                                        </div>
+                                    ))
+                                }
+
+                            </div>
+                        </>
+                }
+
 
             </Modal.Body>
             <Modal.Footer>

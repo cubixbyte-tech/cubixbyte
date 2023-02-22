@@ -134,6 +134,7 @@ const EditDrawer = ({
                 if (data.metadata.success) {
                     toast.success(data.metadata.message)
                     setAddLoading(false)
+                    hideDrawer()
                     reload()
                 } else if (!data.metadata.success) {
                     Object.values(data.metadata.message).map(msg => {
@@ -263,12 +264,13 @@ const EditDrawer = ({
                             </div>
                             <div className='row d-flex justify-content-around m-3 mt-5'>
 
-                                {
-                                    !isfullDay ?
-                                        <>
+                                {/* {
+                                    !isfullDay ? */}
+                                        {/* <> */}
 
                                             <div className='d-flex align-items-center col-md-6'>
                                                 <KeyboardTimePicker
+                                                    disabled={isfullDay}
                                                     margin="normal"
                                                     id="start-time-picker"
                                                     label="Start Time"
@@ -281,6 +283,7 @@ const EditDrawer = ({
                                             </div>
                                             <div className='d-flex align-items-center col-md-6'>
                                                 <KeyboardTimePicker
+                                                    disabled={isfullDay}
                                                     margin="normal"
                                                     id="end-time-picker"
                                                     label="End Time"
@@ -291,12 +294,12 @@ const EditDrawer = ({
                                                     }}
                                                 />
                                             </div>
-                                        </>
-
+                                        {/* </> */}
+{/* 
                                         : null
 
 
-                                }
+                                } */}
                             </div>
 
                             <div className='row d-flex justify-content-around m-3 mt-5'>

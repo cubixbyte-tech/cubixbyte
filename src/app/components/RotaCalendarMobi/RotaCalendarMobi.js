@@ -1,18 +1,25 @@
 import React, { useState, useMemo } from 'react';
 import '@mobiscroll/react/dist/css/mobiscroll.min.css';
-import { Eventcalendar, SegmentedGroup, SegmentedItem, toast as mobiToast } from '@mobiscroll/react';
+import { Eventcalendar, } from '@mobiscroll/react';
 // import { Drawer } from '@material-ui/core';
 import './styles.css'
 import { PlusOutlined } from '@ant-design/icons';
-import { TimePicker, Switch, Col, DatePicker, Drawer, Form, Input, Spin, Select, Space, Button } from 'antd';
+import { TimePicker, Switch as AntdSwitch, Col, DatePicker, Drawer, Popover, Input, Spin, Select, Space, Button } from 'antd';
 import dayjs from 'dayjs';
 import { useEffect } from 'react';
 import { baseUrl } from '../../../services/config';
 import { toast } from 'react-hot-toast';
 import collect from 'collect.js';
 import EditDrawer from '../EditDrawer/EditDrawer';
-
-
+import {
+    MuiPickersUtilsProvider,
+    KeyboardTimePicker,
+    KeyboardDatePicker,
+} from '@material-ui/pickers';
+import DateFnsUtils from '@date-io/date-fns';
+import moment from 'moment';
+import FormControlLabel from '@material-ui/core/FormControlLabel';
+import Switch from '@material-ui/core/Switch';
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -78,13 +85,13 @@ function RotaCalendarMobi({ rotaId }) {
     // shift states
     const [title, setTitle] = useState('')
     const [isDrawerOpen, setIsDrawerOpen] = useState(false)
-    const [shiftDate, setShiftdate] = useState('')
-    const [startTime, setstartTime] = useState('')
-    const [endTime, setendTime] = useState('')
+    const [shiftDate, setShiftdate] = useState()
+    const [startTime, setstartTime] = useState(new Date())
+    const [endTime, setendTime] = useState(new Date())
     const [isfullDay, setIsFullday] = useState(false)
     const [selectedResource, setSelectedResource] = useState('')
     const [isEdit, setIsEdit] = useState()
-    const [type, setType] = useState('month')
+    const [type, setType] = useState('week')
     const [theme, setTheme] = useState('light')
 
     const [currentDate, setCurrentDate] = useState('')
@@ -106,6 +113,12 @@ function RotaCalendarMobi({ rotaId }) {
     }, [])
 
 
+    const getColor = () => {
+        let color = ''
+
+        color = Math.floor(Math.random() * 16777215).toString(16)
+        return color
+    }
 
     const getRotaCalendar = (start_date, end_date) => {
         setIsLoading(true)
@@ -139,6 +152,9 @@ function RotaCalendarMobi({ rotaId }) {
                     userone['start'] = `${userone.date}T${userone.start_time}`
                     userone['end'] = `${userone.date}T${userone.end_time}`
                     userone['isFullDay'] = userone.full_day == "1" ? Boolean(true) : Boolean(false)
+                    userone['color'] = `#${getColor()}`
+
+                    // userone['timeShow'] = `${userone.title}`
                     userone['allDay'] = userone.full_day == "1" ? Boolean(true) : Boolean(false)
                     newShifts[userIndex] = userone
                 })
@@ -313,6 +329,7 @@ function RotaCalendarMobi({ rotaId }) {
             dateStyle: 'full',
         })
         setCurrentDate(fd.format(dd))
+        setShiftdate(args.date)
         let newD = `${new Date(args.date).getFullYear()}-${new Date(args.date).getMonth() + 1}-${new Date(args.date).getDate()}`
         console.log(dayjs(args.date, 'YYYY:MM:DD'));
         setIsDrawerOpen(true)
@@ -325,15 +342,15 @@ function RotaCalendarMobi({ rotaId }) {
         setShiftdate(dateString)
     }
 
-    const onChangeStartTime = (time, timeString) => {
-        console.log(time, timeString);
-        setstartTime(timeString)
+    const onChangeStartTime = (time) => {
+
+        setstartTime(time)
     };
 
 
-    const onChangeEndTime = (time, timeString) => {
-        console.log(time, timeString);
-        setendTime(timeString)
+    const onChangeEndTime = (time) => {
+        console.log(time);
+        setendTime(time)
 
     };
 
@@ -357,13 +374,20 @@ function RotaCalendarMobi({ rotaId }) {
         // setIsDrawerOpen(false)
         // clearStates()
         setAddLoading(true)
+
+
+        let formatedDate = moment(shiftDate).format('YYYY-MM-DD')
+        let formatedStartTime = moment(startTime).format('HH:mm:ss')
+        let formatedEndTime = moment(endTime).format('HH:mm:ss')
+
+
         const data = {
             user_id: selectedResource,
             title: title,
-            date: shiftDate,
+            date: formatedDate,
             full_day: 0,
-            start_time: startTime,
-            end_time: endTime
+            start_time: formatedStartTime,
+            end_time: formatedEndTime
         }
 
         let s = `${new Date(startTime).getHours()}:${new Date(startTime).getMinutes()}:${new Date(startTime).getSeconds()}`
@@ -372,7 +396,7 @@ function RotaCalendarMobi({ rotaId }) {
         const data2 = {
             user_id: selectedResource,
             title: title,
-            date: shiftDate,
+            date: formatedDate,
             full_day: 1,
             // start_time: startTime,
             // end_time: !isfullDay && endTime
@@ -381,7 +405,7 @@ function RotaCalendarMobi({ rotaId }) {
         console.log(data);
         console.log(data2);
 
-        let url = isEdit ? `${baseUrl}/mgmt/rota-shifts/${rotaId}?_method=PUT` : `${baseUrl}/mgmt/rotas/${rotaId}/rota-shifts`
+        let url = `${baseUrl}/mgmt/rotas/${rotaId}/rota-shifts`
 
         console.log(url);
         fetch(url, {
@@ -397,6 +421,7 @@ function RotaCalendarMobi({ rotaId }) {
                     toast.success(data.metadata.message)
                     setAddLoading(false)
                     getRotaCalendar()
+                    setIsDrawerOpen(false)
                     setShiftdate('')
                     setIsFullday(false)
                     setstartTime('')
@@ -434,20 +459,27 @@ function RotaCalendarMobi({ rotaId }) {
 
 
 
-
-
     // const clearStates = () => {
     //     setShiftdate('')
     //     setstartTime('')
     //     setendTime('')
     // }
 
+    const handleDateChange = (date) => {
+        console.log(date);
+        setShiftdate(date);
+    };
 
 
-
-
-
-
+    function renderEventContent(event) {
+        // Customize this function to render your own component for each event
+        return (
+            <div>
+                <p>{event.title}2</p>
+                <p>{event.start.toLocaleString()}</p>
+            </div>
+        );
+    }
 
 
     return (
@@ -462,7 +494,7 @@ function RotaCalendarMobi({ rotaId }) {
                     <label><strong>View</strong></label>
                     <select
                         className='form-control'
-                        defaultValue={'month'}
+                        defaultValue={'week'}
                         onChange={(e) => setType(e.target.value)}
                     >
                         <option value={'day'}>Day</option>
@@ -515,15 +547,38 @@ function RotaCalendarMobi({ rotaId }) {
                             }}
                             onCellClick={onClickCell}
                             data={eventList}
+
                             // dragToMove
                             // dragToResize
                             // dragToCreate
                             // clickToCreate
                             dragTimeStep={2}
                             eventDelete={true}
+                            renderScheduleEvent={(eventdata) => (
+                                <div style={{ backgroundColor: eventdata.color }} className='event-card'>
+                                    <p> {eventdata.allDay ? eventdata.allDayText : `${eventdata.start}-${eventdata.end}`}</p>
+                                    <strong>{eventdata.title.slice(0, 10)}</strong>
+                                </div>
+
+                            )}
+                            renderResource={(resource) => (
+                                <Popover
+                                    placement={'right'}
+                                    content={<span>{resource.name}</span>}
+                                    title="Info"
+                                    trigger="hover"
+
+                                >
+                                    <div>
+                                        <span>{resource.name}</span>
+                                    </div>
+                                </Popover>
+
+                            )}
                             onEventClick={onEventClick}
                             // onCellClick={(args)=>console.log(args.)}
                             resources={usersList}
+                            onMonthChange={(event) => console.log(event)}
 
                         />
                     </div>
@@ -556,68 +611,101 @@ function RotaCalendarMobi({ rotaId }) {
 
                         :
                         <>
+                            <MuiPickersUtilsProvider utils={DateFnsUtils}>
 
-                            <div className='row d-flex justify-content-around m-3'>
-                                <div className='d-flex align-items-center col-md-6'>
-                                    <span>Date</span>
-                                    <DatePicker value={dayjs(shiftDate, 'YYYY:MM:DD')} className='ml-3' onChange={onChangeDate} />
+                                <div className='row d-flex justify-content-around m-3'>
+                                    <div className='d-flex align-items-center col-md-6'>
+
+
+                                        {/* <span>Date</span> */}
+                                        <KeyboardDatePicker
+                                            disableToolbar
+                                            variant="inline"
+                                            format="MM/dd/yyyy"
+                                            margin="normal"
+                                            id="date-picker-inline"
+                                            label="Date"
+                                            value={shiftDate}
+                                            // defaultValue={new Date(object.date}
+                                            // value={shiftDate ? shiftDate : new Date(object.start)}
+                                            onChange={handleDateChange}
+                                            KeyboardButtonProps={{
+                                                'aria-label': 'change date',
+                                            }}
+                                        />
+                                    </div>
+                                    <div className='d-flex align-items-center col-md-6'>
+                                        {/* <span>All day</span> */}
+                                        {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
+                                        <FormControlLabel
+                                            value="start"
+                                            control={<Switch value={isfullDay} onChange={check => {
+                                                console.log('Checking', check.target.checked)
+                                                setIsFullday(check.target.checked)
+                                            }}
+                                                color="primary" />}
+                                            label="All Day"
+                                            labelPlacement="start"
+                                        />
+
+                                    </div>
                                 </div>
-                                <div className='d-flex align-items-center col-md-6'>
-                                    <span>All day</span>
-                                    <Switch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} />
+                                <div className='row d-flex justify-content-around m-3 mt-5'>
+                                    <div className='d-flex align-items-center col-md-6'>
+                                        <KeyboardTimePicker
+                                            disabled={isfullDay}
+                                            margin="normal"
+                                            id="start-time-picker"
+                                            label="Start Time"
+                                            value={startTime}
+                                            onChange={(date) => onChangeStartTime(date)}
+                                            KeyboardButtonProps={{
+                                                'aria-label': 'change time',
+                                            }}
+                                        />
+                                    </div>
+                                    <div className='d-flex align-items-center col-md-6'>
+                                        <KeyboardTimePicker
+                                            margin="normal"
+                                            disabled={isfullDay}
+                                            id="end-time-picker"
+                                            label="End Time"
+                                            value={endTime}
+                                            onChange={(date) => onChangeEndTime(date)}
+                                            KeyboardButtonProps={{
+                                                'aria-label': 'change time',
+                                            }}
+                                        />
+                                    </div>
 
                                 </div>
-                            </div>
-                            <div className='row d-flex justify-content-around m-3 mt-5'>
 
-                                {
-
-                                    <>
-                                        <div className='d-flex align-items-center col-md-6'>
-                                            <span>Start:</span>
-                                            <TimePicker
-                                                disabled={isfullDay}
-                                                placeholder='Start Time'
-                                                className='ml-3'
-                                                onChange={onChangeStartTime}
-                                                defaultOpenValue={dayjs('00:00', 'HH:mm')}
-                                            />
-                                        </div>
-                                        <div className='d-flex align-items-center col-md-6'>
-                                            <span>End:</span>
-                                            <TimePicker
-                                                disabled={isfullDay}
-                                                // value={dayjs(`${endTime}`, `HH:mm`)}
-                                                placeholder='End Time'
-                                                className='ml-3' onChange={onChangeEndTime}
-                                                defaultOpenValue={dayjs('00:00', 'HH:mm')} />
-                                        </div>
-
-                                    </>
-
-
-
-                                }
-                            </div>
-
-                            <div className='row d-flex justify-content-around m-3 mt-5'>
-                                <div className='col-md-12'>
-                                    <label>Title</label>
-                                    <TextArea value={title} onChange={(e) => setTitle(e.target.value)} rows={4} placeholder="Shift title" />
+                                <div className='row d-flex justify-content-around m-3 mt-5'>
+                                    <div className='col-md-12'>
+                                        <label>Title</label>
+                                        <textarea
+                                            value={title}
+                                            onChange={(e) => setTitle(e.target.value)}
+                                            rows={4}
+                                            className="form-control"
+                                            placeholder="Shift title" />
+                                    </div>
                                 </div>
-                            </div>
-                            <div className='row d-flex justify-content-around m-3 mt-5'>
-                                <Button
-                                    onClick={() => saveEvent()}
-                                    type="primary" success>
-                                    Save
-                                </Button>
-                                <Button
-                                    onClick={() => setIsDrawerOpen(false)}
-                                    type="link" danger>
-                                    Cancel
-                                </Button>
-                            </div>
+                                <div className='row d-flex justify-content-around m-3 mt-5'>
+                                    <Button
+                                        onClick={() => saveEvent()}
+                                        type="primary" success>
+                                        Save
+                                    </Button>
+
+
+                                    <Button
+                                        onClick={() => setIsDrawerOpen(false)}
+                                        type="link" danger>
+                                        Cancel
+                                    </Button>
+                                </div>
+                            </MuiPickersUtilsProvider>
                         </>
                 }
 
@@ -644,3 +732,6 @@ function RotaCalendarMobi({ rotaId }) {
 }
 
 export default RotaCalendarMobi;
+
+
+
