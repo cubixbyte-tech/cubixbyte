@@ -306,7 +306,7 @@ function RotaCalendarMobi({ rotaId }) {
 
     const onClickCell = React.useCallback((args) => {
         setIsEdit(false)
-        console.log(new Date(args.date).getDate());
+        console.log(new Date(args.date));
         setSelectedResource(args.resource)
         let dd = new Date(args.date)
         let fd = new Intl.DateTimeFormat('en-us', {
@@ -314,14 +314,14 @@ function RotaCalendarMobi({ rotaId }) {
         })
         setCurrentDate(fd.format(dd))
         let newD = `${new Date(args.date).getFullYear()}-${new Date(args.date).getMonth() + 1}-${new Date(args.date).getDate()}`
-
+        console.log(dayjs(args.date, 'YYYY:MM:DD'));
         setIsDrawerOpen(true)
     }, [])
 
 
 
     const onChangeDate = (date, dateString) => {
-        console.log(date, dateString);
+        console.log(date);
         setShiftdate(dateString)
     }
 
@@ -361,7 +361,7 @@ function RotaCalendarMobi({ rotaId }) {
             user_id: selectedResource,
             title: title,
             date: shiftDate,
-            full_day: isfullDay ? 1 : 0,
+            full_day: 0,
             start_time: startTime,
             end_time: endTime
         }
@@ -370,12 +370,12 @@ function RotaCalendarMobi({ rotaId }) {
         let e = `${new Date(endTime).getHours()}:${new Date(endTime).getMinutes()}:${new Date(endTime).getSeconds()}`
 
         const data2 = {
-            user_id: selectedId,
+            user_id: selectedResource,
             title: title,
             date: shiftDate,
-            full_day: isfullDay ? 1 : 0,
-            start_time: startTime,
-            end_time: endTime
+            full_day: 1,
+            // start_time: startTime,
+            // end_time: !isfullDay && endTime
         }
 
         console.log(data);
@@ -390,13 +390,18 @@ function RotaCalendarMobi({ rotaId }) {
                 'Content-Type': 'application/json',
                 Authorization: `Bearer ${authtoken}`,
             },
-            body: isEdit ? JSON.stringify(data2) : JSON.stringify(data)
+            body: isfullDay ? JSON.stringify(data2) : JSON.stringify(data)
         }).then(res => res.json())
             .then((data) => {
                 if (data.metadata.success) {
                     toast.success(data.metadata.message)
                     setAddLoading(false)
                     getRotaCalendar()
+                    setShiftdate('')
+                    setIsFullday(false)
+                    setstartTime('')
+                    setendTime('')
+                    setTitle('')
                 } else if (!data.metadata.success) {
                     Object.values(data.metadata.message).map(msg => {
                         toast.error(msg)
@@ -555,7 +560,7 @@ function RotaCalendarMobi({ rotaId }) {
                             <div className='row d-flex justify-content-around m-3'>
                                 <div className='d-flex align-items-center col-md-6'>
                                     <span>Date</span>
-                                    <DatePicker className='ml-3' onChange={onChangeDate} />
+                                    <DatePicker value={dayjs(shiftDate, 'YYYY:MM:DD')} className='ml-3' onChange={onChangeDate} />
                                 </div>
                                 <div className='d-flex align-items-center col-md-6'>
                                     <span>All day</span>
@@ -564,27 +569,32 @@ function RotaCalendarMobi({ rotaId }) {
                                 </div>
                             </div>
                             <div className='row d-flex justify-content-around m-3 mt-5'>
-                                <div className='d-flex align-items-center col-md-6'>
-                                    <span>Start:</span>
-                                    <TimePicker
-                                        placeholder='Start Time'
-                                        className='ml-3'
-                                        onChange={onChangeStartTime}
-                                        defaultOpenValue={dayjs('00:00', 'HH:mm')}
-                                    />
-                                </div>
+
                                 {
-                                    !isfullDay ?
+
+                                    <>
+                                        <div className='d-flex align-items-center col-md-6'>
+                                            <span>Start:</span>
+                                            <TimePicker
+                                                disabled={isfullDay}
+                                                placeholder='Start Time'
+                                                className='ml-3'
+                                                onChange={onChangeStartTime}
+                                                defaultOpenValue={dayjs('00:00', 'HH:mm')}
+                                            />
+                                        </div>
                                         <div className='d-flex align-items-center col-md-6'>
                                             <span>End:</span>
                                             <TimePicker
+                                                disabled={isfullDay}
                                                 // value={dayjs(`${endTime}`, `HH:mm`)}
                                                 placeholder='End Time'
                                                 className='ml-3' onChange={onChangeEndTime}
                                                 defaultOpenValue={dayjs('00:00', 'HH:mm')} />
                                         </div>
 
-                                        : null
+                                    </>
+
 
 
                                 }

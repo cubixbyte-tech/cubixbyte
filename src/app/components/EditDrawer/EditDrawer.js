@@ -25,7 +25,7 @@ const EditDrawer = ({
     const authtoken = localStorage.getItem("userToken");
 
 
-    console.log(object)
+    console.log("this is ", object)
 
     const [title, setTitle] = useState(object.title)
     const [shiftDate, setShiftdate] = useState(object.date)
@@ -72,8 +72,6 @@ const EditDrawer = ({
     const saveEvent = () => {
 
         setAddLoading(true)
-
-
         // let stime = `${new Date(startTime).getHours()}:${new Date(startTime).getMinutes()}:${new Date(startTime).getSeconds()}`
 
         // let etime = `${new Date(endTime).getHours()}:${new Date(endTime).getMinutes()}:${new Date(endTime).getSeconds()}`
@@ -87,16 +85,25 @@ const EditDrawer = ({
 
         // let lastStartTime = startTime2.split(":").map((part, index) => index === 0 && part.length === 1 ? "0" + part : part).join(":");
         // let lastEndTime = endTime2.split(":").map((part, index) => index === 0 && part.length === 1 ? "0" + part : part).join(":");
-
-
         const data = {
             user_id: object.user_id,
             title: title ? title : object.title,
             date: selectedDate,
-            full_day: isfullDay ? 1 : 0,
-            start_time: startTime ? formetTime(startTime) : object.start_time,
-            end_time: object.end_time !== null ? formetTime(endTime) : object.end_time,
+            full_day: 0,
+            start_time: !isfullDay && formetTime(startTime),
+            end_time: !isfullDay && formetTime(endTime),
         }
+        const data2 = {
+            user_id: object.user_id,
+            title: title ? title : object.title,
+            date: selectedDate,
+            full_day: 1,
+            // start_time: startTime ? formetTime(startTime) : object.start_time,
+            // end_time: endTime ? formetTime(endTime) : object.end_time,
+        }
+
+
+
 
         // let s = `${new Date(startTime).getHours()}:${new Date(startTime).getMinutes()}:${new Date(startTime).getSeconds()}`
         // let e = `${new Date(endTime).getHours()}:${new Date(endTime).getMinutes()}:${new Date(endTime).getSeconds()}`
@@ -110,6 +117,7 @@ const EditDrawer = ({
         //     end_time: endTime
         // }
         console.log("form data", data);
+        console.log("form data2", data2);
 
         let url = `${baseUrl}/mgmt/rota-shifts/${object.id}?_method=PUT`
 
@@ -120,7 +128,7 @@ const EditDrawer = ({
                 'Content-Type': 'application/json',
                 Authorization: `Bearer ${authtoken}`,
             },
-            body: JSON.stringify(data)
+            body: isfullDay ? JSON.stringify(data2) : JSON.stringify(data)
         }).then(res => res.json())
             .then((data) => {
                 if (data.metadata.success) {
@@ -147,11 +155,12 @@ const EditDrawer = ({
 
 
     const formetTime = (date) => {
+
         let dd = new Date(date)
+        
         const fd = new Intl.DateTimeFormat('en-us', {
             timeStyle: 'medium',
             hour12: false
-
         })
         return fd.format(dd)
     }
@@ -171,6 +180,7 @@ const EditDrawer = ({
                 if (data.metadata.success) {
                     toast.success(data.metadata.message)
                     hideDrawer()
+                    reload()
                 } else if (!data.metadata.success) {
                     Object.values(data.metadata.message).map(msg => {
                         toast.error(msg)
@@ -252,35 +262,38 @@ const EditDrawer = ({
                                 </div>
                             </div>
                             <div className='row d-flex justify-content-around m-3 mt-5'>
-                                <div className='d-flex align-items-center col-md-6'>
-                                    <KeyboardTimePicker
-                                        margin="normal"
-                                        id="start-time-picker"
-                                        label="Start Time"
-                                        value={startTime}
-                                        onChange={(date) => onChangeStartTime(date)}
-                                        KeyboardButtonProps={{
-                                            'aria-label': 'change time',
-                                        }}
-                                    />
-                                </div>
+
                                 {
                                     !isfullDay ?
-                                        <div className='d-flex align-items-center col-md-6'>
-                                            <KeyboardTimePicker
-                                                margin="normal"
-                                                id="end-time-picker"
-                                                label="End Time"
-                                                value={endTime}
-                                                onChange={(date) => onChangeEndTime(date)}
-                                                KeyboardButtonProps={{
-                                                    'aria-label': 'change time',
-                                                }}
-                                            />
-                                        </div>
+                                        <>
 
-                                        : <div className='d-flex align-items-center col-md-6'>
-                                        </div>
+                                            <div className='d-flex align-items-center col-md-6'>
+                                                <KeyboardTimePicker
+                                                    margin="normal"
+                                                    id="start-time-picker"
+                                                    label="Start Time"
+                                                    value={startTime}
+                                                    onChange={(date) => onChangeStartTime(date)}
+                                                    KeyboardButtonProps={{
+                                                        'aria-label': 'change time',
+                                                    }}
+                                                />
+                                            </div>
+                                            <div className='d-flex align-items-center col-md-6'>
+                                                <KeyboardTimePicker
+                                                    margin="normal"
+                                                    id="end-time-picker"
+                                                    label="End Time"
+                                                    value={endTime}
+                                                    onChange={(date) => onChangeEndTime(date)}
+                                                    KeyboardButtonProps={{
+                                                        'aria-label': 'change time',
+                                                    }}
+                                                />
+                                            </div>
+                                        </>
+
+                                        : null
 
 
                                 }
