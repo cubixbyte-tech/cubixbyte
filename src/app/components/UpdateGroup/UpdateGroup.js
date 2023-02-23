@@ -6,6 +6,7 @@ import { baseUrl } from '../../../services/config';
 import { Modal } from 'antd';
 import { toast } from 'react-hot-toast';
 import { Input } from '../../../_metronic/_partials/controls';
+import { useEffect } from 'react';
 
 
 const UpdateGroup = ({
@@ -20,6 +21,14 @@ const UpdateGroup = ({
 
     const authtoken = localStorage.getItem("userToken");
 
+
+
+    useEffect(() => {
+        formik.setValues({
+            name: name
+        })
+    }, [name])
+
     const enableLoading = () => {
         setLoading(true);
     };
@@ -29,7 +38,7 @@ const UpdateGroup = ({
     };
 
     const initialValues = {
-        name: '',
+        name: name,
     };
 
     const LoginSchema = Yup.object().shape({
@@ -43,7 +52,7 @@ const UpdateGroup = ({
         validationSchema: LoginSchema,
         onSubmit: (values, { setStatus, setSubmitting, resetForm }) => {
             enableLoading();
-         
+
             fetch(`${baseUrl}/mgmt/rotas/${selectedObject.id}?_method=PUT`, {
                 method: 'POST',
                 headers: {
@@ -115,7 +124,7 @@ const UpdateGroup = ({
                 <div className="form-group fv-plugins-icon-container">
                     <input
                         placeholder="Group Name"
-                        defaultValue={name}
+                        value={initialValues.name}
                         type="text"
                         className={`form-control form-control-solid h-auto py-5 px-6 ${getInputClasses(
                             "name"

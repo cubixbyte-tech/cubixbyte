@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import '@mobiscroll/react/dist/css/mobiscroll.min.css';
 import { Eventcalendar, } from '@mobiscroll/react';
 // import { Drawer } from '@material-ui/core';
@@ -20,6 +20,8 @@ import DateFnsUtils from '@date-io/date-fns';
 import moment from 'moment';
 import FormControlLabel from '@material-ui/core/FormControlLabel';
 import Switch from '@material-ui/core/Switch';
+import GooglePlacesAutocomplete, { geocodeByPlaceId } from 'react-google-places-autocomplete';
+
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -28,8 +30,32 @@ const { TextArea } = Input;
 function RotaCalendarMobi({ rotaId }) {
 
 
+
+    // useRef to create a reference for the autoComplete component
+    const autoCompleteRef = useRef();
+
+    // useRef to create a reference for the input component
+    const inputRef = useRef();
+
+
+    // location options 
+    const options = {
+        componentRestrictions: { country: "us" },
+        fields: ["address_components", "geometry", "icon", "name"],
+        types: ["establishment"]
+    };
+
+
+
+
+
+
     const authtoken = localStorage.getItem("userToken");
 
+    const [latitude, setLatitude] = useState(null)
+    const [longitude, setLongitude] = useState(null)
+    const [address, setAddress] = useState('')
+    const [color, setColor] = useState('')
     const [selectedId, setSelectedId] = useState('')
     const [view, setView] = React.useState('month');
     const [selectedObject, setSelectedObject] = useState({})
@@ -80,7 +106,7 @@ function RotaCalendarMobi({ rotaId }) {
 
     const [isLoading, setIsLoading] = useState(false)
     const [addLoading, setAddLoading] = useState(false)
-
+    const [isGeoFence, setIsGeoFence] = useState(false)
 
     // shift states
     const [title, setTitle] = useState('')
@@ -152,7 +178,7 @@ function RotaCalendarMobi({ rotaId }) {
                     userone['start'] = `${userone.date}T${userone.start_time}`
                     userone['end'] = `${userone.date}T${userone.end_time}`
                     userone['isFullDay'] = userone.full_day == "1" ? Boolean(true) : Boolean(false)
-                    userone['color'] = `#${getColor()}`
+                    // userone['color'] = `#${getColor()}`
 
                     // userone['timeShow'] = `${userone.title}`
                     userone['allDay'] = userone.full_day == "1" ? Boolean(true) : Boolean(false)
@@ -387,7 +413,12 @@ function RotaCalendarMobi({ rotaId }) {
             date: formatedDate,
             full_day: 0,
             start_time: formatedStartTime,
-            end_time: formatedEndTime
+            end_time: formatedEndTime,
+            color: color,
+            geo_fence: isGeoFence ? 1 : 0,
+            latitude: isGeoFence ? latitude : null,
+            longitude: isGeoFence ? longitude : null,
+            address: isGeoFence ? address : null,
         }
 
         let s = `${new Date(startTime).getHours()}:${new Date(startTime).getMinutes()}:${new Date(startTime).getSeconds()}`
@@ -398,6 +429,11 @@ function RotaCalendarMobi({ rotaId }) {
             title: title,
             date: formatedDate,
             full_day: 1,
+            color: color,
+            geo_fence: isGeoFence ? 1 : 0,
+            latitude: isGeoFence ? latitude : null,
+            longitude: isGeoFence ? longitude : null,
+            address: isGeoFence ? address : null,
             // start_time: startTime,
             // end_time: !isfullDay && endTime
         }
@@ -480,6 +516,44 @@ function RotaCalendarMobi({ rotaId }) {
             </div>
         );
     }
+
+
+
+
+    console.log('address', address);
+
+    const handleSelect = (result) => {
+        console.log(result.value.place_id);
+        geocodeByPlaceId(result.value.place_id)
+            .then((results) => {
+                const { lat, lng } = results[0].geometry.location;
+
+                console.log(results)
+                setAddress(results[0].formatted_address)
+                setLatitude(lat())
+                setLongitude(lng())
+                console.log(`Latitude: ${lat()}, Longitude: ${lng()}`);
+            })
+            .catch((error) => {
+                console.log("Error", error);
+            });
+    };
+
+
+    const renderCurrentLocationSuggestion = () => {
+        return (
+            <div className="autocomplete-item" onClick={() => navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const { latitude, longitude } = position.coords;
+                    console.log(`Latitude: ${latitude}, Longitude: ${longitude}`);
+                },
+                (error) => console.log("Error", error)
+            )}>
+                <span className="autocomplete-icon">&#9679;</span>
+                <span className="autocomplete-text">Use current location</span>
+            </div>
+        );
+    };
 
 
     return (
@@ -692,6 +766,68 @@ function RotaCalendarMobi({ rotaId }) {
                                     </div>
                                 </div>
                                 <div className='row d-flex justify-content-around m-3 mt-5'>
+                                    <div className='d-flex align-items-center col-md-6'>
+                                        {/* <span>All day</span> */}
+                                        {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
+                                        <FormControlLabel
+                                            value="start"
+                                            control={<Switch value={isGeoFence} onChange={check => {
+                                                console.log('Checking', check.target.checked)
+                                                setIsGeoFence(check.target.checked)
+                                            }}
+                                                color="primary" />}
+                                            label="Geo Fence"
+                                            labelPlacement="start"
+                                        />
+
+                                    </div>
+
+                                    <div className='d-flex align-items-center col-md-6'>
+                                        {/* <span>All day</span> */}
+                                        {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
+                                        <span>Shift Color</span>
+                                        <input onChange={(e) => setColor(e.target.value)} type={'color'} />
+                                    </div>
+                                </div>
+                                {
+                                    isGeoFence &&
+                                    <div className='row d-flex justify-content-around m-3 mt-5'>
+                                        <div className='d-flex align-items-center col-md-12'>
+                                            <GooglePlacesAutocomplete
+                                                apiKey="AIzaSyAwElRh57Tzj0OJJDr1VzLGXF1Xm6pcnUg"
+                                                selectProps={{
+                                                    renderSuggestions: () => {
+                                                        return (
+                                                            <div>
+                                                                <label>Current location</label>
+                                                            </div>
+                                                        )
+                                                    },
+                                                    address,
+                                                    onChange: handleSelect,
+
+                                                    styles: {
+                                                        input: (provided) => ({
+                                                            ...provided,
+                                                            color: 'blue',
+                                                            width: 300
+
+                                                        }),
+                                                        option: (provided) => ({
+                                                            ...provided,
+                                                            color: 'blue',
+                                                        }),
+                                                        singleValue: (provided) => ({
+                                                            ...provided,
+                                                            color: 'blue',
+                                                        }),
+                                                    },
+                                                }}
+                                            />
+                                        </div>
+                                    </div>
+                                }
+                                <div className='row d-flex justify-content-around m-3 mt-5'>
                                     <Button
                                         onClick={() => saveEvent()}
                                         type="primary" success>
@@ -710,13 +846,13 @@ function RotaCalendarMobi({ rotaId }) {
                 }
 
 
-            </Drawer>
+            </Drawer >
 
 
             {/* edit drawer majburi wala drawer */}
 
 
-            <EditDrawer
+            < EditDrawer
                 drawerVisible={editDrawerModal}
                 hideDrawer={() => setEditDrawerModal(false)}
                 object={selectedObject}
@@ -727,7 +863,8 @@ function RotaCalendarMobi({ rotaId }) {
 
 
 
-        </div>
+
+        </div >
     );
 }
 
