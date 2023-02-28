@@ -21,6 +21,8 @@ import moment from 'moment';
 import FormControlLabel from '@material-ui/core/FormControlLabel';
 import Switch from '@material-ui/core/Switch';
 import GooglePlacesAutocomplete, { geocodeByPlaceId } from 'react-google-places-autocomplete';
+import ConfirmModal from '../ConfirmModal/ConfirmModal';
+import ColorPicker from '../ColorPicker/ColorPicker';
 
 
 const { Option } = Select;
@@ -29,7 +31,7 @@ const { TextArea } = Input;
 
 function RotaCalendarMobi({ rotaId }) {
 
-
+    console.log("ye id ",rotaId);
 
     // useRef to create a reference for the autoComplete component
     const autoCompleteRef = useRef();
@@ -47,11 +49,26 @@ function RotaCalendarMobi({ rotaId }) {
 
 
 
+    var currentDate1 = new Date();
+
+    currentDate1.setHours(9);
+    currentDate1.setMinutes(0);
+    currentDate1.setSeconds(0);
+
+    var currentDate2 = new Date();
+
+    currentDate2.setHours(18);
+    currentDate2.setMinutes(0);
+    currentDate2.setSeconds(0);
+
 
 
 
     const authtoken = localStorage.getItem("userToken");
 
+
+    const [onLeaveToday, setOnLeaveToday] = useState(false)
+    const [confirmModal, setConfirmModal] = useState(false)
     const [latitude, setLatitude] = useState(null)
     const [longitude, setLongitude] = useState(null)
     const [address, setAddress] = useState('')
@@ -112,8 +129,8 @@ function RotaCalendarMobi({ rotaId }) {
     const [title, setTitle] = useState('')
     const [isDrawerOpen, setIsDrawerOpen] = useState(false)
     const [shiftDate, setShiftdate] = useState()
-    const [startTime, setstartTime] = useState(new Date())
-    const [endTime, setendTime] = useState(new Date())
+    const [startTime, setstartTime] = useState(new Date(currentDate1.getTime()))
+    const [endTime, setendTime] = useState(new Date(currentDate2.getTime()))
     const [isfullDay, setIsFullday] = useState(false)
     const [selectedResource, setSelectedResource] = useState('')
     const [isEdit, setIsEdit] = useState()
@@ -175,9 +192,10 @@ function RotaCalendarMobi({ rotaId }) {
 
                 data.payload.shifts.map((userone, userIndex) => {
                     userone['resource'] = parseInt(userone.user_id)
-                    userone['start'] = `${userone.date}T${userone.start_time}`
-                    userone['end'] = `${userone.date}T${userone.end_time}`
+                    userone['start'] = `${userone.date}T${userone.start_time ? userone.start_time : '00:00:00'}`
+                    userone['end'] = `${userone.date}T${userone.end_time ? userone.end_time : '00:00:00'}`
                     userone['isFullDay'] = userone.full_day == "1" ? Boolean(true) : Boolean(false)
+                    userone['isGeoFense'] = userone.geo_fence == "1" ? Boolean(true) : Boolean(false)
                     // userone['color'] = `#${getColor()}`
 
                     // userone['timeShow'] = `${userone.title}`
@@ -347,6 +365,7 @@ function RotaCalendarMobi({ rotaId }) {
     }, [])
 
     const onClickCell = React.useCallback((args) => {
+        checkIfUseronLeave(args)
         setIsEdit(false)
         console.log(new Date(args.date));
         setSelectedResource(args.resource)
@@ -361,6 +380,25 @@ function RotaCalendarMobi({ rotaId }) {
         setIsDrawerOpen(true)
     }, [])
 
+
+
+    const checkIfUseronLeave = (event) => {
+
+
+        let newDate = moment(event.date).format('YYYY-MM-DD')
+        fetch(`${baseUrl}/mgmt/asset/users/${event.resource}/on-leave/date/${newDate}`, {
+            method: 'GET',
+            headers: {
+                Authorization: `Bearer ${authtoken}`,
+            }
+        }).then(res => res.json())
+            .then((data) => {
+                setOnLeaveToday(data?.payload?.has_leave)
+            }).catch(err => {
+                console.log(err)
+            })
+
+    }
 
 
     const onChangeDate = (date, dateString) => {
@@ -381,9 +419,24 @@ function RotaCalendarMobi({ rotaId }) {
     };
 
 
+    const CheckerEvent = () => {
+
+        if (onLeaveToday) {
+            setConfirmModal(true)
+        } else {
+            setConfirmModal(false)
+            saveEvent()
+        }
+
+    }
+
+
+
 
 
     const saveEvent = () => {
+
+        setConfirmModal(false)
         // let arr = [...myEvents]
         // // let findUser = myResources.find(user=>user.id == )
         // let start1 = `${shiftDate}T${startTime}`
@@ -460,9 +513,10 @@ function RotaCalendarMobi({ rotaId }) {
                     setIsDrawerOpen(false)
                     setShiftdate('')
                     setIsFullday(false)
-                    setstartTime('')
-                    setendTime('')
+                    setstartTime(currentDate1.getTime())
+                    setendTime(currentDate2.getTime())
                     setTitle('')
+                    setConfirmModal(false)
                 } else if (!data.metadata.success) {
                     Object.values(data.metadata.message).map(msg => {
                         toast.error(msg)
@@ -556,6 +610,15 @@ function RotaCalendarMobi({ rotaId }) {
     };
 
 
+    const getHourseToString = () => {
+        const sTime = moment(startTime);
+        const eTime = moment(endTime);
+
+        const duration = moment.duration(eTime.diff(sTime));
+        const formattedDuration = moment.utc(duration.asMilliseconds()).format('HH:mm [hours]');
+        return formattedDuration
+    }
+
     return (
         <div className=''>
 
@@ -616,7 +679,8 @@ function RotaCalendarMobi({ rotaId }) {
 
                                 },
                                 // schedule:{
-                                //     type:'week'
+                                //     type:'week',
+                                //     days:true,
                                 // }
                             }}
                             onCellClick={onClickCell}
@@ -631,7 +695,7 @@ function RotaCalendarMobi({ rotaId }) {
                             renderScheduleEvent={(eventdata) => (
                                 <div style={{ backgroundColor: eventdata.color }} className='event-card'>
                                     <p> {eventdata.allDay ? eventdata.allDayText : `${eventdata.start}-${eventdata.end}`}</p>
-                                    <strong>{eventdata.title.slice(0, 10)}</strong>
+                                    <strong>{eventdata.title.slice(0, 15)}</strong>
                                 </div>
 
                             )}
@@ -661,7 +725,7 @@ function RotaCalendarMobi({ rotaId }) {
 
             <Drawer
                 // title={currentDate}
-                width={420}
+                width={450}
                 onClose={() => setIsDrawerOpen(false)}
                 open={isDrawerOpen}
                 bodyStyle={{
@@ -689,8 +753,6 @@ function RotaCalendarMobi({ rotaId }) {
 
                                 <div className='row d-flex justify-content-around m-3'>
                                     <div className='d-flex align-items-center col-md-6'>
-
-
                                         {/* <span>Date</span> */}
                                         <KeyboardDatePicker
                                             disableToolbar
@@ -723,11 +785,13 @@ function RotaCalendarMobi({ rotaId }) {
                                         />
 
                                     </div>
+
+
                                 </div>
                                 <div className='row d-flex justify-content-around m-3 mt-5'>
-                                    <div className='d-flex align-items-center col-md-6'>
+                                    <div className='d-flex align-items-center col-md-5'>
                                         <KeyboardTimePicker
-                                            disabled={isfullDay}
+                                            // disabled={isfullDay}
                                             margin="normal"
                                             id="start-time-picker"
                                             label="Start Time"
@@ -738,7 +802,7 @@ function RotaCalendarMobi({ rotaId }) {
                                             }}
                                         />
                                     </div>
-                                    <div className='d-flex align-items-center col-md-6'>
+                                    <div className='d-flex align-items-center col-md-5'>
                                         <KeyboardTimePicker
                                             margin="normal"
                                             disabled={isfullDay}
@@ -751,7 +815,9 @@ function RotaCalendarMobi({ rotaId }) {
                                             }}
                                         />
                                     </div>
-
+                                    <div className='d-flex align-items-center col-md-2'>
+                                        <b>{getHourseToString().toLocaleUpperCase()}</b>
+                                    </div>
                                 </div>
 
                                 <div className='row d-flex justify-content-around m-3 mt-5'>
@@ -786,7 +852,13 @@ function RotaCalendarMobi({ rotaId }) {
                                         {/* <span>All day</span> */}
                                         {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
                                         <span>Shift Color</span>
+
                                         <input onChange={(e) => setColor(e.target.value)} type={'color'} />
+                                        {/* <ColorPicker
+                                            // selectedColor={color}
+                                            onChange={(e) => setColor(e)}
+
+                                        /> */}
                                     </div>
                                 </div>
                                 {
@@ -805,7 +877,6 @@ function RotaCalendarMobi({ rotaId }) {
                                                     },
                                                     address,
                                                     onChange: handleSelect,
-
                                                     styles: {
                                                         input: (provided) => ({
                                                             ...provided,
@@ -829,7 +900,7 @@ function RotaCalendarMobi({ rotaId }) {
                                 }
                                 <div className='row d-flex justify-content-around m-3 mt-5'>
                                     <Button
-                                        onClick={() => saveEvent()}
+                                        onClick={() => CheckerEvent()}
                                         type="primary" success>
                                         Save
                                     </Button>
@@ -852,12 +923,20 @@ function RotaCalendarMobi({ rotaId }) {
             {/* edit drawer majburi wala drawer */}
 
 
-            < EditDrawer
+            <EditDrawer
                 drawerVisible={editDrawerModal}
                 hideDrawer={() => setEditDrawerModal(false)}
                 object={selectedObject}
                 reload={getRotaCalendar}
                 rotaId={rotaId}
+
+            />
+
+
+            <ConfirmModal
+                modalVisible={confirmModal}
+                hideModal={() => setConfirmModal(false)}
+                onClickAnyWay={saveEvent}
 
             />
 

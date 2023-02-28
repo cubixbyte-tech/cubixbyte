@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { TimePicker, Switch, Col, DatePicker, Drawer, Form, Input, Spin, Select, Space, Button } from 'antd';
 import dayjs from 'dayjs';
 import { useState } from 'react';
@@ -10,7 +10,9 @@ import {
     KeyboardTimePicker,
     KeyboardDatePicker,
 } from '@material-ui/pickers';
-
+import GooglePlacesAutocomplete, { geocodeByPlaceId, getLatLng } from 'react-google-places-autocomplete';
+import FormControlLabel from '@material-ui/core/FormControlLabel';
+import { Switch as MuiSwitch } from '@material-ui/core';
 
 const { TextArea } = Input;
 
@@ -22,20 +24,56 @@ const EditDrawer = ({
     rotaId
 }) => {
 
-    const authtoken = localStorage.getItem("userToken");
 
+    const isInitialMount = useRef(true);
+
+    const googleInputRef = useRef()
+    const authtoken = localStorage.getItem("userToken");
+    var currentDate1 = new Date();
+
+    currentDate1.setHours(9);
+    currentDate1.setMinutes(0);
+    currentDate1.setSeconds(0);
+
+    var currentDate2 = new Date();
+
+    currentDate2.setHours(18);
+    currentDate2.setMinutes(0);
+    currentDate2.setSeconds(0);
 
     console.log("this is ", object)
-
+    const [latitude, setLatitude] = useState(null)
+    const [longitude, setLongitude] = useState(null)
+    const [address, setAddress] = useState(object.address)
+    const [address2, setAddress2] = useState({
+        label: object.address,
+        value: { description: object.address },
+    })
+    const [color, setColor] = useState(object.color)
     const [title, setTitle] = useState(object.title)
     const [shiftDate, setShiftdate] = useState(object.date)
-    const [startTime, setstartTime] = useState(object.start)
-    const [endTime, setendTime] = useState(object.end)
+    const [startTime, setstartTime] = useState(object.start ? object.start : new Date(currentDate1))
+    const [endTime, setendTime] = useState(object.end ? object.end : new Date(currentDate2))
     const [isfullDay, setIsFullday] = useState(object.isFullDay)
+    const [isGeoFence, setIsGeoFence] = useState(object.isGeoFense)
 
     const [addLoading, setAddLoading] = useState(false)
 
     const [selectedDate, setSelectedDate] = React.useState(object.date);
+
+
+
+    useEffect(() => {
+        // This code will only run once on the initial mount of the component
+        if (isInitialMount.current) {
+          setAddress({
+            label: 'New York City, NY, USA',
+            value: { description: 'New York City, NY, USA' },
+          });
+          isInitialMount.current = false;
+        }
+      }, []);
+
 
     useEffect(() => {
         setSelectedDate(object.date);
@@ -43,8 +81,20 @@ const EditDrawer = ({
         setendTime(object.end)
         setIsFullday(object.isFullDay)
         setTitle(object.title)
-    }, [object.date, object.start, object.end, object.title, object.isFullDay]);
+        setIsGeoFence(object.isGeoFense)
+        setAddress(object.address)
+        setColor(object.color)
+    }, [object.date, object.start, object.end, object.title, object.isFullDay, object.isGeoFense, object.address, object.color]);
     // On changes events
+
+
+
+    // useEffect(async () => {
+    //     const results = await geocodeByAddress(value.label);
+    //     const latLng = await getLatLng(results[0]);
+    //     setAddress2(value);
+    // }, [])
+
 
 
     const onChangeDate = (date, dateString) => {
@@ -92,12 +142,22 @@ const EditDrawer = ({
             full_day: 0,
             start_time: !isfullDay && formetTime(startTime),
             end_time: !isfullDay && formetTime(endTime),
+            geo_fence: isGeoFence ? 1 : 0,
+            color: color,
+            latitude: isGeoFence ? latitude : null,
+            longitude: isGeoFence ? longitude : null,
+            address: isGeoFence ? address : null,
         }
         const data2 = {
             user_id: object.user_id,
             title: title ? title : object.title,
             date: selectedDate,
             full_day: 1,
+            color: color,
+            geo_fence: isGeoFence ? 1 : 0,
+            latitude: isGeoFence ? latitude : null,
+            longitude: isGeoFence ? longitude : null,
+            address: isGeoFence ? address : null,
             // start_time: startTime ? formetTime(startTime) : object.start_time,
             // end_time: endTime ? formetTime(endTime) : object.end_time,
         }
@@ -158,7 +218,7 @@ const EditDrawer = ({
     const formetTime = (date) => {
 
         let dd = new Date(date)
-        
+
         const fd = new Intl.DateTimeFormat('en-us', {
             timeStyle: 'medium',
             hour12: false
@@ -204,7 +264,21 @@ const EditDrawer = ({
     console.log("shiftDate", shiftDate);
 
 
-
+    const handleSelect = (result) => {
+        console.log(result.value.place_id);
+        geocodeByPlaceId(result.value.place_id)
+            .then((results) => {
+                const { lat, lng } = results[0].geometry.location;
+                console.log(results)
+                setAddress(results[0].formatted_address)
+                setLatitude(lat())
+                setLongitude(lng())
+                console.log(`Latitude: ${lat()}, Longitude: ${lng()}`);
+            })
+            .catch((error) => {
+                console.log("Error", error);
+            });
+    };
 
     return (
         <Drawer
@@ -237,8 +311,6 @@ const EditDrawer = ({
 
                             <div className='row d-flex justify-content-around m-3'>
                                 <div className='d-flex align-items-center col-md-6'>
-
-
                                     {/* <span>Date</span> */}
                                     <KeyboardDatePicker
                                         disableToolbar
@@ -266,36 +338,36 @@ const EditDrawer = ({
 
                                 {/* {
                                     !isfullDay ? */}
-                                        {/* <> */}
+                                {/* <> */}
 
-                                            <div className='d-flex align-items-center col-md-6'>
-                                                <KeyboardTimePicker
-                                                    disabled={isfullDay}
-                                                    margin="normal"
-                                                    id="start-time-picker"
-                                                    label="Start Time"
-                                                    value={startTime}
-                                                    onChange={(date) => onChangeStartTime(date)}
-                                                    KeyboardButtonProps={{
-                                                        'aria-label': 'change time',
-                                                    }}
-                                                />
-                                            </div>
-                                            <div className='d-flex align-items-center col-md-6'>
-                                                <KeyboardTimePicker
-                                                    disabled={isfullDay}
-                                                    margin="normal"
-                                                    id="end-time-picker"
-                                                    label="End Time"
-                                                    value={endTime}
-                                                    onChange={(date) => onChangeEndTime(date)}
-                                                    KeyboardButtonProps={{
-                                                        'aria-label': 'change time',
-                                                    }}
-                                                />
-                                            </div>
-                                        {/* </> */}
-{/* 
+                                <div className='d-flex align-items-center col-md-6'>
+                                    <KeyboardTimePicker
+                                        // disabled={isfullDay}
+                                        margin="normal"
+                                        id="start-time-picker"
+                                        label="Start Time"
+                                        value={startTime ? startTime : new Date(currentDate1)}
+                                        onChange={(date) => onChangeStartTime(date)}
+                                        KeyboardButtonProps={{
+                                            'aria-label': 'change time',
+                                        }}
+                                    />
+                                </div>
+                                <div className='d-flex align-items-center col-md-6'>
+                                    <KeyboardTimePicker
+                                        disabled={isfullDay}
+                                        margin="normal"
+                                        id="end-time-picker"
+                                        label="End Time"
+                                        value={endTime ? endTime : new Date(currentDate2)}
+                                        onChange={(date) => onChangeEndTime(date)}
+                                        KeyboardButtonProps={{
+                                            'aria-label': 'change time',
+                                        }}
+                                    />
+                                </div>
+                                {/* </> */}
+                                {/* 
                                         : null
 
 
@@ -313,6 +385,72 @@ const EditDrawer = ({
                                         placeholder="Shift title" />
                                 </div>
                             </div>
+                            <div className='row d-flex justify-content-around m-3 mt-5'>
+                                <div className='d-flex align-items-center col-md-6'>
+                                    <span>Geo Fence</span>
+                                    {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
+                                    {/* <FormControlLabel
+                                        value={'start'}
+                                        control={<MuiSwitch
+                                            value={isGeoFence}
+                                            onChange={check => {
+                                                setIsGeoFence(check.target.checked)
+                                            }}
+                                            color="primary" />}
+                                        label="Geo Fence"
+                                        labelPlacement="start"
+                                    /> */}
+                                    <Switch checked={isGeoFence} className='ml-3' onChange={(checked) => setIsGeoFence(checked)} />
+
+
+                                </div>
+
+                                <div className='d-flex align-items-center col-md-6'>
+                                    {/* <span>All day</span> */}
+                                    {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
+                                    <span>Shift Color</span>
+                                    <input value={color} onChange={(e) => setColor(e.target.value)} type={'color'} />
+                                </div>
+                            </div>
+                            {
+                                isGeoFence &&
+                                <div className='row d-flex justify-content-around m-3 mt-5'>
+                                    <div className='d-flex align-items-center col-md-12'>
+                                        <GooglePlacesAutocomplete
+                                            apiKey="AIzaSyAwElRh57Tzj0OJJDr1VzLGXF1Xm6pcnUg"
+                                            ref={googleInputRef}
+                                            selectProps={{
+                                                renderSuggestions: () => {
+                                                    return (
+                                                        <div>
+                                                            <label>Current location</label>
+                                                        </div>
+                                                    )
+                                                },
+                                                // value:address,
+                                                address,
+                                                onChange: handleSelect,
+                                        styles: {
+                                            input: (provided) => ({
+                                            ...provided,
+                                            color: 'blue',
+                                        width: 300
+
+                                                    }),
+                                                    option: (provided) => ({
+                                            ...provided,
+                                            color: 'blue',
+                                                    }),
+                                                    singleValue: (provided) => ({
+                                            ...provided,
+                                            color: 'blue',
+                                                    }),
+                                                },
+                                            }}
+                                        />
+                                    </div>
+                                </div>
+                            }
                             <div className='row d-flex justify-content-around m-3 mt-5'>
                                 <Button
                                     onClick={() => saveEvent()}
