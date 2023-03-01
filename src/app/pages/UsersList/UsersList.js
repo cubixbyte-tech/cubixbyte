@@ -63,7 +63,7 @@ export default function UsersList() {
 
 
   const getRoles = () => {
-    fetch(`${baseUrl}/admin/roles`, {
+    fetch(`${baseUrl}/mgmt/roles`, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -87,7 +87,7 @@ export default function UsersList() {
 
   const getAllBrands = () => {
     setloading(true)
-    fetch(`${baseUrl}/admin/users`, {
+    fetch(`${baseUrl}/mgmt/users`, {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -220,8 +220,9 @@ export default function UsersList() {
 
   const saveRole = values => {
     setactionsLoading(true)
-    console.log(values.employment_start_date.getDate())
-    let d = values.employment_start_date
+    console.log(values)
+    // console.log(values.employment_start_date.getDate())
+    let d = new Date(values.employment_start_date)
     var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2)
     var curr_date = ("0" + (d.getDate())).slice(-2)
     let ddd = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`
@@ -236,14 +237,12 @@ export default function UsersList() {
       address: values.address,
       emergency_contact: values.emergency_contact,
       employment_start_date: ddd,
-      role_name: values.role_name
+      role_id: values.role_name
     }
 
 
-    console.log(fdata)
-
-    // console.log(values)
-    let url = editModal ? `admin/users/${selectedObj.id}?_method=PUT` : 'admin/users'
+    console.log(fdata,"this is formdata")
+    let url = editModal ? `mgmt/users/${editItem.id}?_method=PUT` : 'mgmt/users'
 
     fetch(`${baseUrl}/${url}`, {
       method: 'POST',
@@ -266,13 +265,7 @@ export default function UsersList() {
           })
           setactionsLoading(false)
 
-          // if (Array.isArray(data.metadata.message)) {
-          //   Object.values(data.metadata.message).map(msg => {
-          //     toast.error(msg)
-          //   })
-          // } else {
-          //   toast.error(data.metadata.message)
-          // }
+      
 
 
         }
@@ -472,7 +465,7 @@ export default function UsersList() {
         // id={SelectedId}
         method="DELETE"
         reload={getAllBrands}
-        url={`${baseUrl}/admin/users/${SelectedId}`}
+        url={`${baseUrl}/mgmt/users/${SelectedId}`}
       />
     </>
 

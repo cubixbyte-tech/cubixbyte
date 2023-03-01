@@ -8,6 +8,17 @@ import UserManagment from "./pages/UserManagment/UserManagment";
 import UsersList from "./pages/UsersList/UsersList";
 import Roles from "./pages/Roles/Roles";
 import Permissions from "./pages/Permissions/Permissions";
+import Holiday from "./pages/Holiday/Holiday.js";
+import { HolidayTypes } from "./pages/HolidayTypes/HolidayTypes";
+import ViewHolidays from "./pages/Holiday/ViewHolidays";
+import Settings from "./pages/Settings/Settings";
+import AllHolidays from "./pages/AllHolidays/AllHolidays";
+import Equipments from "./pages/Equipments/Equipments";
+import Orders from "./pages/Orders/Orders";
+import RotaGroup from "./pages/RotaGroup/RotaGroup";
+import EquipmentDetails from "./pages/EquipmentDetails/EquipmentDetails";
+import RotaCalendar from "./pages/RotaCalendar/RotaCalendar";
+import OrderDetail from "./pages/OrderDetail/OrderDetail";
 
 const GoogleMaterialPage = lazy(() =>
   import("./modules/GoogleMaterialExamples/GoogleMaterialPage")
@@ -40,7 +51,18 @@ export default function BasePage() {
         <ContentRoute path="/users" component={UsersList} />
         <ContentRoute path="/roles" component={Roles} />
         <ContentRoute path="/permissions" component={Permissions} />
+        <ContentRoute path="/holiday" component={Holiday} />
+        <ContentRoute path="/view-holiday/:id" component={ViewHolidays} />
+        <ContentRoute path="/allHolidays" component={AllHolidays} />
+        <ContentRoute path="/equipments" component={Equipments} />
+        <ContentRoute path="/manage-orders" component={Orders} />
+        <ContentRoute path="/rota-groups" component={RotaGroup} />
+        <ContentRoute path="/view-equipment/:id" component={EquipmentDetails} />
+        <ContentRoute path="/view-order/:id" component={OrderDetail} />
+        <ContentRoute path="/rota-calendar/:id" component={RotaCalendar} />
         <Route path="/user-managment" component={UserManagment} />
+        <Route path="/holidaytypes" component={HolidayTypes} />
+        <Route path="/leave-settings" component={Settings} />
         <Route path="/google-material" component={GoogleMaterialPage} />
         <Route path="/react-bootstrap" component={ReactBootstrapPage} />
         <Route path="/e-commerce" component={ECommercePage} />

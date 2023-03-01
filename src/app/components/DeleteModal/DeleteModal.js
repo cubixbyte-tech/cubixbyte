@@ -11,12 +11,11 @@ const DeleteModal = ({
     url,
     method
 }) => {
-
+    const authToken = localStorage.getItem("userToken");
+    const [loading, setLoading] = useState(false)
 
     console.log(url)
 
-    const authToken = localStorage.getItem("userToken");
-    const [loading, setLoading] = useState(false)
 
     const cancelSub = () => {
         setLoading(true)
@@ -27,7 +26,6 @@ const DeleteModal = ({
             }
         }).then(res => res.json())
             .then((data) => {
-
                 if (data.metadata.success) {
                     toast.success(data.metadata.message)
                     setLoading(false)
@@ -49,13 +47,15 @@ const DeleteModal = ({
 
 
     return (
-        <Modal show={visible}>
+        <Modal
+            centered
+            show={visible}>
             <Modal.Header>
                 <Modal.Title>Delete</Modal.Title>
             </Modal.Header>
             {
                 loading ?
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center',padding:10 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 10 }}>
                         <Spinner animation='border' color='green' />
                     </div>
                     :

@@ -31,6 +31,18 @@ export function AsideMenuList({ layoutProps }) {
             <span className="menu-text">Dashboard</span>
           </NavLink>
         </li>
+
+        <li
+          className={`menu-item ${getMenuItemActive("/leave-settings", false)}`}
+          aria-haspopup="true"
+        >
+          <NavLink className="menu-link" to="/leave-settings">
+            <span className="svg-icon menu-icon">
+              <SVG src={toAbsoluteUrl("/media/svg/icons/General/Settings-2.svg")} />
+            </span>
+            <span className="menu-text">Settings</span>
+          </NavLink>
+        </li>
         {/* <li className="menu-section ">
           <h4 className="menu-text">Custom</h4>
           <i className="menu-icon flaticon-more-v2"></i>
@@ -56,7 +68,7 @@ export function AsideMenuList({ layoutProps }) {
             <span className="menu-text">User Managment</span>
             <i className="menu-arrow" />
           </NavLink>
-          <div className="menu-submenu ">
+          <div className="menu-submenu">
             <i className="menu-arrow" />
             <ul className="menu-subnav">
               <li className="menu-item  menu-item-parent" aria-haspopup="true">
@@ -99,6 +111,8 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">Permissions</span>
                 </NavLink>
               </li>
+        
+
 
 
             </ul>
@@ -106,18 +120,316 @@ export function AsideMenuList({ layoutProps }) {
         </li>
 
 
-        {/* end::Menu Nav */}
-{/* 
+        <li
+          className={`menu-item menu-item-submenu ${getMenuItemActive(
+            "/error",
+            true
+          )}`}
+          aria-haspopup="true"
+          data-menu-toggle="hover"
+        >
+          <NavLink className="menu-link menu-toggle" to="/holiday">
+            <span className="svg-icon menu-icon">
+              <SVG
+                src={toAbsoluteUrl("/media/svg/icons/Communication/Add-user.svg")}
+              />
+            </span>
+            <span className="menu-text">Holiday</span>
+            <i className="menu-arrow" />
+          </NavLink>
+          <div className="menu-submenu">
+            <i className="menu-arrow" />
+            <ul className="menu-subnav">
+              {/* <li className="menu-item  menu-item-parent" aria-haspopup="true">
+                <span className="menu-link">
+                  <span className="menu-text">Rota Planner</span>
+                </span>
+              </li> */}
+                    <li
+                className={`menu-item ${getMenuItemActive("/holiday")}`}
+                aria-haspopup="true"
+              >
+                <NavLink className="menu-link" to="/holiday">
+                  <i className="menu-bullet menu-bullet-dot">
+                    <span />
+                  </i>
+                  <span className="menu-text">Holiday Planner</span>
+                </NavLink>
+              </li>
+              <li
+                className={`menu-item ${getMenuItemActive("/holiday")}`}
+                aria-haspopup="true"
+              >
+                <NavLink className="menu-link" to="/allHolidays">
+                  <i className="menu-bullet menu-bullet-dot">
+                    <span />
+                  </i>
+                  <span className="menu-text">Holidays</span>
+                </NavLink>
+              </li>
+              <li
+                className={`menu-item ${getMenuItemActive("/holidaytypes")}`}
+                aria-haspopup="true"
+              >
+                <NavLink className="menu-link" to="/holidaytypes">
+                  <i className="menu-bullet menu-bullet-dot">
+                    <span />
+                  </i>
+                  <span className="menu-text">Holiday Types</span>
+                </NavLink>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        {/* @@Rota Planner links */}
+
 
         <li
-          className={`menu-item ${getMenuItemActive("/user-managment", false)}`}
+          className={`menu-item menu-item-submenu ${getMenuItemActive(
+            "/error",
+            true
+          )}`}
+          aria-haspopup="true"
+          data-menu-toggle="hover"
+        >
+          <NavLink className="menu-link menu-toggle" to="/rota-groups">
+            <span className="svg-icon menu-icon">
+              <SVG
+                src={toAbsoluteUrl("/media/svg/icons/Communication/Add-user.svg")}
+              />
+            </span>
+            <span className="menu-text">Rota Planner</span>
+            <i className="menu-arrow" />
+          </NavLink>
+          <div className="menu-submenu">
+            <i className="menu-arrow" />
+            <ul className="menu-subnav">
+              {/* <li className="menu-item  menu-item-parent" aria-haspopup="true">
+                <span className="menu-link">
+                  <span className="menu-text">Rota Planner</span>
+                </span>
+              </li> */}
+              <li
+                className={`menu-item ${getMenuItemActive("/rota-groups")}`}
+                aria-haspopup="true"
+              >
+                <NavLink className="menu-link" to="/rota-groups">
+                  <i className="menu-bullet menu-bullet-dot">
+                    <span />
+                  </i>
+                  <span className="menu-text">Rota Planner</span>
+                </NavLink>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+
+        {/* @clock in out links */}
+        <li
+          className={`menu-item menu-item-submenu ${getMenuItemActive(
+            "/error",
+            true
+          )}`}
+          aria-haspopup="true"
+          data-menu-toggle="hover"
+        >
+          <NavLink className="menu-link menu-toggle" to="/user-managment">
+            <span className="svg-icon menu-icon">
+              <SVG
+                src={toAbsoluteUrl("/media/svg/icons/Communication/Add-user.svg")}
+              />
+            </span>
+            <span className="menu-text">Clock in/out</span>
+            <i className="menu-arrow" />
+          </NavLink>
+          <div className="menu-submenu">
+            <i className="menu-arrow" />
+            <ul className="menu-subnav">
+              <li className="menu-item  menu-item-parent" aria-haspopup="true">
+                <span className="menu-link">
+                  <span className="menu-text">Clock in/out</span>
+                </span>
+              </li>
+              <li
+                className={`menu-item ${getMenuItemActive("/users")}`}
+                aria-haspopup="true"
+              >
+                <NavLink className="menu-link" to="/users">
+                  <i className="menu-bullet menu-bullet-dot">
+                    <span />
+                  </i>
+                  <span className="menu-text">Clock in/out</span>
+                </NavLink>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+
+
+        {/* @DVLA Drivers section*/}
+
+        <li
+          className={`menu-item menu-item-submenu ${getMenuItemActive(
+            "/error",
+            true
+          )}`}
+          aria-haspopup="true"
+          data-menu-toggle="hover"
+        >
+          <NavLink className="menu-link menu-toggle" to="/user-managment">
+            <span className="svg-icon menu-icon">
+              <SVG
+                src={toAbsoluteUrl("/media/svg/icons/Communication/Add-user.svg")}
+              />
+            </span>
+            <span className="menu-text">DVLA Drivers</span>
+            <i className="menu-arrow" />
+          </NavLink>
+          <div className="menu-submenu">
+            <i className="menu-arrow" />
+            <ul className="menu-subnav">
+              <li className="menu-item  menu-item-parent" aria-haspopup="true">
+                <span className="menu-link">
+                  <span className="menu-text">DVLA Drivers</span>
+                </span>
+              </li>
+              <li
+                className={`menu-item ${getMenuItemActive("/users")}`}
+                aria-haspopup="true"
+              >
+                <NavLink className="menu-link" to="/users">
+                  <i className="menu-bullet menu-bullet-dot">
+                    <span />
+                  </i>
+                  <span className="menu-text">DVLA Drivers</span>
+                </NavLink>
+              </li>
+            </ul>
+          </div>
+        </li>
+        {/* @staff Announcement */}
+
+        <li
+          className={`menu-item menu-item-submenu ${getMenuItemActive(
+            "/error",
+            true
+          )}`}
+          aria-haspopup="true"
+          data-menu-toggle="hover"
+        >
+          <NavLink className="menu-link menu-toggle" to="/user-managment">
+            <span className="svg-icon menu-icon">
+              <SVG
+                src={toAbsoluteUrl("/media/svg/icons/Communication/Add-user.svg")}
+              />
+            </span>
+            <span className="menu-text">Staff Announcement </span>
+            <i className="menu-arrow" />
+          </NavLink>
+          <div className="menu-submenu">
+            <i className="menu-arrow" />
+            <ul className="menu-subnav">
+              <li className="menu-item  menu-item-parent" aria-haspopup="true">
+                <span className="menu-link">
+                  <span className="menu-text">Staff Announcement </span>
+                </span>
+              </li>
+              <li
+                className={`menu-item ${getMenuItemActive("/users")}`}
+                aria-haspopup="true"
+              >
+                <NavLink className="menu-link" to="/users">
+                  <i className="menu-bullet menu-bullet-dot">
+                    <span />
+                  </i>
+                  <span className="menu-text">Staff Announcement </span>
+                </NavLink>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+
+        {/* @orders  */}
+        <li
+          className={`menu-item menu-item-submenu ${getMenuItemActive(
+            "/error",
+            true
+          )}`}
+          aria-haspopup="true"
+          data-menu-toggle="hover"
+        >
+          <NavLink className="menu-link menu-toggle" to="/user-managment">
+            <span className="svg-icon menu-icon">
+              <SVG
+                src={toAbsoluteUrl("/media/svg/icons/Communication/Add-user.svg")}
+              />
+            </span>
+            <span className="menu-text">Orders</span>
+            <i className="menu-arrow" />
+          </NavLink>
+          <div className="menu-submenu">
+            <i className="menu-arrow" />
+            <ul className="menu-subnav">
+              <li className="menu-item  menu-item-parent" aria-haspopup="true">
+                <span className="menu-link">
+                  <span className="menu-text">Orders</span>
+                </span>
+              </li>
+              <li
+                className={`menu-item ${getMenuItemActive("/manage-orders")}`}
+                aria-haspopup="true"
+              >
+                <NavLink className="menu-link" to="/manage-orders">
+                  <i className="menu-bullet menu-bullet-dot">
+                    <span />
+                  </i>
+                  <span className="menu-text">App Orders</span>
+                </NavLink>
+              </li>
+              <li
+                className={`menu-item ${getMenuItemActive("/users")}`}
+                aria-haspopup="true"
+              >
+                <NavLink className="menu-link" to="/users">
+                  <i className="menu-bullet menu-bullet-dot">
+                    <span />
+                  </i>
+                  <span className="menu-text">Web Orders</span>
+                </NavLink>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+
+        {/* end::Menu Nav */}
+
+
+        <li
+          className={`menu-item ${getMenuItemActive("/equipments", false)}`}
           aria-haspopup="true"
         >
-          <NavLink className="menu-link" to="/user-managment">
+          <NavLink className="menu-link" to="/equipments">
             <span className="svg-icon menu-icon">
               <SVG src={toAbsoluteUrl("/media/svg/icons/Home/Library.svg")} />
             </span>
-            <span className="menu-text">User Managment</span>
+            <span className="menu-text">Equipments</span>
+          </NavLink>
+        </li>
+
+        {/* <li
+          className={`menu-item ${getMenuItemActive("/manage-orders", false)}`}
+          aria-haspopup="true"
+        >
+          <NavLink className="menu-link" to="/manage-orders">
+            <span className="svg-icon menu-icon">
+              <SVG src={toAbsoluteUrl("/media/svg/icons/Home/Library.svg")} />
+            </span>
+            <span className="menu-text">Orders</span>
           </NavLink>
         </li> */}
 

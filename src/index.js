@@ -26,9 +26,14 @@ import {
 } from "./_metronic/layout";
 import { MetronicI18nProvider } from "./_metronic/i18n";
 import { Toaster } from 'react-hot-toast';
+import 'react-date-range/dist/styles.css'; // main style file
+import 'react-date-range/dist/theme/default.css'; // theme css file
+import "react-big-calendar/lib/css/react-big-calendar.css"
+import 'react-bootstrap-table2-toolkit/dist/react-bootstrap-table2-toolkit.min.css';
 
 /**
  * Base URL of the website.
+ * 
  *
  * @see https://facebook.github.io/create-react-app/docs/using-the-public-folder
  */
