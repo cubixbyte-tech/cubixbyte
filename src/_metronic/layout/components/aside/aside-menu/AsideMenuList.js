@@ -256,7 +256,7 @@ export function AsideMenuList({ layoutProps }) {
                 className={`menu-item ${getMenuItemActive("/users")}`}
                 aria-haspopup="true"
               >
-                <NavLink className="menu-link" to="/users">
+                <NavLink className="menu-link" to="/In-Out">
                   <i className="menu-bullet menu-bullet-dot">
                     <span />
                   </i>
