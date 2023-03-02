@@ -1,4 +1,4 @@
-import { Paper, TextField } from "@material-ui/core";
+import { Card, CardContent, Paper, TextField } from "@material-ui/core";
 import React, { useEffect, useState } from "react";
 import moment from "moment";
 import './allholidays.css'
@@ -513,8 +513,8 @@ const AllHolidays = () => {
   const getLeaveDetails = (user) => {
     console.log(user);
     if (usersList.length > 0) {
-      const found = usersList.find(item => item.first_name == user.first_name && item.last_name == user.last_name)
-      fetch(`${baseUrl}/mgmt/users/${found.id}/leave-applications`, {
+      // const found = usersList.find(item => item.first_name == user.first_name && item.last_name == user.last_name)
+      fetch(`${baseUrl}/mgmt/users/${user.id}/leave-applications`, {
         method: 'GET',
         headers: {
           Authorization: `Bearer ${authtoken}`,
@@ -790,7 +790,27 @@ const AllHolidays = () => {
           {
             currentUserLeaves && currentUserLeaves.map(leav => (
               <>
-                <div className="row p-4">
+   <div className="mt-2" style={{display:"flex",justifyContent:"center"}}>
+   <Card  className="allholiCard" variant="outlined">
+      <CardContent style={{paddingTop:"0px",paddingLeft:"15px",paddingBottom:"5px",paddingRight:"0px"}} className='text-center'>
+       <div className="">
+       <div className="row">
+            <div className="col-md-8 text-left pt-2">
+                <h6>Name</h6>
+                <p style={{marginBottom:"0"}}>{leav?.type?.name}</p>
+            </div>
+            <div className="col-md-4 text-center">
+                <p className={
+                  leav?.status=="PENDING"?"bg-warning":leav?.status=="REJECTED"?"bg-danger":"bg-primary"
+                } style={{marginBottom:"0",color:"white"}}>{leav?.status}</p>
+            </div>
+         </div> 
+       </div>
+      </CardContent>
+
+    </Card>
+   </div>
+                {/* <div className="row p-4">
                   <div className="col-md-6">
                     <label><strong>Name: {' '}</strong></label>
 
@@ -798,8 +818,8 @@ const AllHolidays = () => {
                   <div className="col-md-6">
                     <span>{leav?.type?.name}</span>
                   </div>
-                </div>
-                <div className="row p-4">
+                </div> */}
+                {/* <div className="row p-4">
                   <div className="col-md-6">
                     <label><strong>Status: {' '}</strong></label>
 
@@ -807,103 +827,12 @@ const AllHolidays = () => {
                   <div className="col-md-6">
                     <span>{leav?.status}</span>
                   </div>
-                </div>
-                <div className="row p-4">
-                  <div className="col-md-6">
-                    <label><strong>Start Date: {' '}</strong></label>
-                  </div>
-                  <div className="col-md-6">
-                    <span>{leav?.start_date}</span>
-
-                  </div>
-                </div>
-                <div className="row p-4">
-                  <div className="col-md-6">
-                    <label><strong>End Date: {' '}</strong></label>
-                  </div>
-                  <div className="col-md-6">
-                    <span>{leav?.end_date}</span>
-
-                  </div>
-                </div>
-                {/* <div className="row p-4">
-                  <div className="col-md-6">
-                    <label><strong>Duration: {' '}</strong></label>
-                  </div>
-                  <div className="col-md-6">
-                    <span>{getDurationDays(leav.start_date, leav?.end_date) + 1}</span>
-
-                  </div>
                 </div> */}
-                <div className="row p-4">
-                  <div className="col-md-6">
-                    <label><strong>Note: {' '}</strong></label>
-                  </div>
-                  <div className="col-md-6">
-                    <p style={{ textAlign: 'justify' }}>{leav?.note}</p>
-
-                  </div>
-                </div>
-                <hr />
+                {/* <hr /> */}
               </>
 
             ))
           }
-
-
-
-          {/* <div className="row p-4">
-            <div className="col-md-6">
-              <label><strong>Paid</strong></label>
-            </div>
-            <div className="col-md-6">
-              <span>{leaveDetails?.type?.paid ? 'Yes' : 'No'}</span>
-            </div>
-          </div>
-          <div className="row p-4">
-            <div className="col-md-6">
-              <label><strong>Status</strong></label>
-            </div>
-            <div className="col-md-6">
-              <span>{leaveDetails?.status}</span>
-            </div>
-          </div> */}
-          {/* 
-          <div className="row p-4">
-            <div className="col-md-6">
-              <div className="row">
-                <div className="col-md-5">
-                  <label><strong>Start Date:</strong></label>
-                </div>
-                <div className="col-md-7">
-                  <span>{leaveDetails?.start_date}</span>
-                </div>
-              </div>
-
-            </div>
-            <div className="col-md-6">
-              <div className="row">
-                <div className="col-md-5">
-                  <label><strong>End Date:</strong></label>
-                </div>
-                <div className="col-md-7">
-                  <span>{leaveDetails?.end_date}</span>
-                </div>
-              </div>
-            </div>
-          </div> */}
-
-          {/* <div className="row p-4">
-            <div className="col-md-6">
-              <label><strong>Duration</strong></label>
-            </div>
-            <div className="col-md-6">
-           
-              <span>{Math.round(moment.duration(moment(leaveDetails?.end_date, "YYYY-MM-DD").diff(moment(leaveDetails?.start_date, "YYYY-MM-DD"))).asDays() + 1) || 1}</span>
-            </div>
-          </div> */}
-
-
         </div>
       </Drawer>
     </>

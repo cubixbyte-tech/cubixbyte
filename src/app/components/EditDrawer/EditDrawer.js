@@ -56,6 +56,7 @@ const EditDrawer = ({
     const [endTime, setendTime] = useState(object.end ? object.end : new Date(currentDate2))
     const [isfullDay, setIsFullday] = useState(object.isFullDay)
     const [isGeoFence, setIsGeoFence] = useState(object.isGeoFense)
+    const [draft, setDraft] = useState(object.isGeoFense)
 
     const [addLoading, setAddLoading] = useState(false)
 
@@ -147,6 +148,7 @@ const EditDrawer = ({
             latitude: isGeoFence ? latitude : null,
             longitude: isGeoFence ? longitude : null,
             address: isGeoFence ? address : null,
+            draft:draft?1:0
         }
         const data2 = {
             user_id: object.user_id,
@@ -158,6 +160,7 @@ const EditDrawer = ({
             latitude: isGeoFence ? latitude : null,
             longitude: isGeoFence ? longitude : null,
             address: isGeoFence ? address : null,
+            draft:draft?1:0
             // start_time: startTime ? formetTime(startTime) : object.start_time,
             // end_time: endTime ? formetTime(endTime) : object.end_time,
         }
@@ -386,7 +389,7 @@ const EditDrawer = ({
                                 </div>
                             </div>
                             <div className='row d-flex justify-content-around m-3 mt-5'>
-                                <div className='d-flex align-items-center col-md-6'>
+                                <div className='d-flex align-items-center col-md-4'>
                                     <span>Geo Fence</span>
                                     {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
                                     {/* <FormControlLabel
@@ -405,11 +408,29 @@ const EditDrawer = ({
 
                                 </div>
 
-                                <div className='d-flex align-items-center col-md-6'>
+                                <div className='d-flex align-items-center col-md-4'>
                                     {/* <span>All day</span> */}
                                     {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
                                     <span>Shift Color</span>
                                     <input value={color} onChange={(e) => setColor(e.target.value)} type={'color'} />
+                                </div>
+                                <div className='d-flex align-items-center col-md-4'>
+                                    <span>Draft</span>
+                                    {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
+                                    {/* <FormControlLabel
+                                        value={'start'}
+                                        control={<MuiSwitch
+                                            value={isGeoFence}
+                                            onChange={check => {
+                                                setIsGeoFence(check.target.checked)
+                                            }}
+                                            color="primary" />}
+                                        label="Geo Fence"
+                                        labelPlacement="start"
+                                    /> */}
+                                    <Switch checked={draft} className='ml-3' onChange={(checked) => setDraft(checked)} />
+
+
                                 </div>
                             </div>
                             {

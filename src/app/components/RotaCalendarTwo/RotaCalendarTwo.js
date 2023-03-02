@@ -110,6 +110,7 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
     const [isLoading, setIsLoading] = useState(false)
     const [addLoading, setAddLoading] = useState(false)
     const [isGeoFence, setIsGeoFence] = useState(false)
+    const [draft, setDraft] = useState(false)
 
     // shift states
     const [title, setTitle] = useState('')
@@ -458,6 +459,8 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
             latitude: isGeoFence ? latitude : null,
             longitude: isGeoFence ? longitude : null,
             address: isGeoFence ? address : null,
+            draft:draft?1:0
+
         }
 
         let s = `${new Date(startTime).getHours()}:${new Date(startTime).getMinutes()}:${new Date(startTime).getSeconds()}`
@@ -473,6 +476,7 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
             latitude: isGeoFence ? latitude : null,
             longitude: isGeoFence ? longitude : null,
             address: isGeoFence ? address : null,
+            draft:draft?1:0
             // start_time: startTime,
             // end_time: !isfullDay && endTime
         }
@@ -819,7 +823,7 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
                                     </div>
                                 </div>
                                 <div className='row d-flex justify-content-around m-3 mt-5'>
-                                    <div className='d-flex align-items-center col-md-6'>
+                                    <div className='d-flex align-items-center col-md-4'>
                                         {/* <span>All day</span> */}
                                         {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
                                         <FormControlLabel
@@ -835,7 +839,7 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
 
                                     </div>
 
-                                    <div className='d-flex align-items-center col-md-6'>
+                                    <div className='d-flex align-items-center col-md-4'>
                                         {/* <span>All day</span> */}
                                         {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
                                         <span>Shift Color</span>
@@ -846,6 +850,25 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
                                             onChange={(e) => setColor(e)}
 
                                         /> */}
+                                    </div>
+                                    <div className='d-flex align-items-center col-md-4'>
+                                        {/* <span>All day</span> */}
+                                        {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
+                                        <FormControlLabel
+                                            value="start"
+                                            control={<Switch 
+                                                color="primary"
+                                                value={draft} onChange={check => {
+                                                    console.log('Checking', check.target.checked)
+                                                    setDraft(check.target.checked)
+                                                }}
+                                                />
+                                            
+                                            }
+                                            label="Draft"
+                                            labelPlacement="start"
+                                        />
+
                                     </div>
                                 </div>
                                 {
