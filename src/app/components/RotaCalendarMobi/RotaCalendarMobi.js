@@ -208,6 +208,8 @@ function RotaCalendarMobi({ rotaId }) {
           // userone['timeShow'] = `${userone.title}`
           userone["allDay"] =
             userone.full_day == "1" ? Boolean(true) : Boolean(false);
+            userone["draft"] =
+            userone.draft == 1 ? Boolean(true) : Boolean(false);
           newShifts[userIndex] = userone;
         });
         let newUsers = data.payload.users;
@@ -654,6 +656,8 @@ function RotaCalendarMobi({ rotaId }) {
       latitude: some.latitude != null ? some.latitude : "",
       longitude: some.longitude != null ? some.longitude : "",
       address: some.address != null ? some.address : "",
+      draft:draft?1:0
+
     };
     const data2 = {
       user_id: some.resource,
@@ -667,6 +671,8 @@ function RotaCalendarMobi({ rotaId }) {
       latitude: some.latitude != null ? some.latitude : "",
       longitude: some.longitude != null ? some.longitude : "",
       address: some.address != null ? some.address : "",
+      draft:some.draft
+
     };
     console.log(data, "this is api data");
     fetch(`${baseUrl}/mgmt/rota-shifts/${some.id}?_method=PUT `, {
@@ -775,17 +781,22 @@ function RotaCalendarMobi({ rotaId }) {
             dragTimeStep={2}
             eventDelete={true}
             renderScheduleEvent={(eventdata) => (
+               
               <div
-                style={{ backgroundColor: eventdata.color }}
+                style={eventdata?.original.draft?{ backgroundColor: eventdata.color }:{ backgroundColor:"#fff",border:"1px solid red"}}
                 className="event-card"
               >
-                <p>
+                {console.log(eventdata)}
+                <p 
+                  style={eventdata?.original.draft?{ color: "#fff" }:{color:"black"}}
+                >
                   {" "}
                   {eventdata.allDay
                     ? eventdata.allDayText
                     : `${eventdata.start}-${eventdata.end}`}
                 </p>
-                <strong>{eventdata.title.slice(0, 15)}</strong>
+                <strong   style={eventdata?.original.draft?{ color: "#fff" }:{color:"black"}}>{eventdata.title.slice(0, 15)}</strong>
+                {/* <strong>{eventdata.draft}</strong> */}
               </div>
             )}
             renderResource={(resource) => (
