@@ -23,6 +23,7 @@ import Switch from '@material-ui/core/Switch';
 import GooglePlacesAutocomplete, { geocodeByPlaceId } from 'react-google-places-autocomplete';
 import ConfirmModal from '../ConfirmModal/ConfirmModal';
 import ColorPicker from '../ColorPicker/ColorPicker';
+import { Avatar } from '@material-ui/core';
 
 
 const { Option } = Select;
@@ -692,16 +693,18 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
                             )}
                             renderResource={(resource) => (
                                 <Popover
-                                    placement={'right'}
-                                    content={<span>{resource.name}</span>}
-                                    title="Info"
-                                    trigger="hover"
-
-                                >
-                                    <div>
-                                        <span>{resource.name}</span>
-                                    </div>
-                                </Popover>
+                                placement={"right"}
+                                content={<span>{resource.name}</span>}
+                                title="Info"
+                                trigger="hover"
+                              >
+                                <div className="mt-9">
+                                <div className="d-flex">
+                                <Avatar style={{ backgroundColor: `#${getColor()}`, }} alt={resource?.name?.toUpperCase()} src="#" />
+                                  <span className="mx-1 mt-3">{resource.name}</span>
+                                </div>
+                                </div>
+                              </Popover>
 
                             )}
                             onEventClick={onEventClick}

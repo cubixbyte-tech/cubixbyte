@@ -420,6 +420,17 @@ export function AsideMenuList({ layoutProps }) {
             <span className="menu-text">Equipments</span>
           </NavLink>
         </li>
+        <li
+          className={`menu-item ${getMenuItemActive("/staff-matrix", false)}`}
+          aria-haspopup="true"
+        >
+          <NavLink className="menu-link" to="/staff-matrix">
+            <span className="svg-icon menu-icon">
+              <SVG src={toAbsoluteUrl("/media/svg/icons/Home/Library.svg")} />
+            </span>
+            <span className="menu-text">Staff Matrix</span>
+          </NavLink>
+        </li>
 
         {/* <li
           className={`menu-item ${getMenuItemActive("/manage-orders", false)}`}

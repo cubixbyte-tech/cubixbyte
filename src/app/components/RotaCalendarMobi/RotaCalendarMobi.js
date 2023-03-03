@@ -37,6 +37,7 @@ import GooglePlacesAutocomplete, {
 } from "react-google-places-autocomplete";
 import ConfirmModal from "../ConfirmModal/ConfirmModal";
 import ColorPicker from "../ColorPicker/ColorPicker";
+import { Avatar } from "@material-ui/core";
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -208,8 +209,7 @@ function RotaCalendarMobi({ rotaId }) {
           // userone['timeShow'] = `${userone.title}`
           userone["allDay"] =
             userone.full_day == "1" ? Boolean(true) : Boolean(false);
-            userone["draft"] =
-            userone.draft == 1 ? Boolean(true) : Boolean(false);
+            userone["draft"] =userone.draft 
           newShifts[userIndex] = userone;
         });
         let newUsers = data.payload.users;
@@ -783,19 +783,19 @@ function RotaCalendarMobi({ rotaId }) {
             renderScheduleEvent={(eventdata) => (
                
               <div
-                style={eventdata?.original.draft?{ backgroundColor: eventdata.color }:{ backgroundColor:"#fff",border:"1px solid red"}}
+                style={eventdata?.original.draft?{ backgroundColor:"#fff",border:"1px solid red"}:{ backgroundColor: eventdata.color }}
                 className="event-card"
               >
-                {console.log(eventdata)}
+                {/* {console.log(eventdata)} */}
                 <p 
-                  style={eventdata?.original.draft?{ color: "#fff" }:{color:"black"}}
+                  style={eventdata?.original.draft?{color:"black"}:{ color: "#fff" }}
                 >
                   {" "}
                   {eventdata.allDay
                     ? eventdata.allDayText
                     : `${eventdata.start}-${eventdata.end}`}
                 </p>
-                <strong   style={eventdata?.original.draft?{ color: "#fff" }:{color:"black"}}>{eventdata.title.slice(0, 15)}</strong>
+                <strong   style={eventdata?.original.draft?{color:"black"}:{ color: "#fff" }}>{eventdata.title.slice(0, 15)}</strong>
                 {/* <strong>{eventdata.draft}</strong> */}
               </div>
             )}
@@ -806,8 +806,11 @@ function RotaCalendarMobi({ rotaId }) {
                 title="Info"
                 trigger="hover"
               >
-                <div>
-                  <span>{resource.name}</span>
+                <div className="mt-9">
+                <div className="d-flex">
+                <Avatar style={{ backgroundColor: `#${getColor()}`, }} alt={resource?.name?.toUpperCase()} src="#" />
+                  <span className="mx-1 mt-3">{resource.name}</span>
+                </div>
                 </div>
               </Popover>
             )}
