@@ -1,953 +1,1055 @@
-import React, { useState, useMemo, useRef } from 'react';
-import '@mobiscroll/react/dist/css/mobiscroll.min.css';
-import { Eventcalendar, } from '@mobiscroll/react';
+import React, { useState, useMemo, useRef } from "react";
+import "@mobiscroll/react/dist/css/mobiscroll.min.css";
+import { Eventcalendar } from "@mobiscroll/react";
 // import { Drawer } from '@material-ui/core';
-import './styles.css'
-import { PlusOutlined } from '@ant-design/icons';
-import { TimePicker, Switch as AntdSwitch, Col, DatePicker, Drawer, Popover, Input, Spin, Select, Space, Button } from 'antd';
-import dayjs from 'dayjs';
-import { useEffect } from 'react';
-import { baseUrl } from '../../../services/config';
-import { toast } from 'react-hot-toast';
-import collect from 'collect.js';
-import EditDrawer from '../EditDrawer/EditDrawer';
+import "./styles.css";
+import { PlusOutlined } from "@ant-design/icons";
 import {
-    MuiPickersUtilsProvider,
-    KeyboardTimePicker,
-    KeyboardDatePicker,
-} from '@material-ui/pickers';
-import DateFnsUtils from '@date-io/date-fns';
-import moment from 'moment';
-import FormControlLabel from '@material-ui/core/FormControlLabel';
-import Switch from '@material-ui/core/Switch';
-import GooglePlacesAutocomplete, { geocodeByPlaceId } from 'react-google-places-autocomplete';
-import ConfirmModal from '../ConfirmModal/ConfirmModal';
-import ColorPicker from '../ColorPicker/ColorPicker';
-
+  TimePicker,
+  Switch as AntdSwitch,
+  Col,
+  DatePicker,
+  Drawer,
+  Popover,
+  Input,
+  Spin,
+  Select,
+  Space,
+  Button,
+} from "antd";
+import dayjs from "dayjs";
+import { useEffect } from "react";
+import { baseUrl } from "../../../services/config";
+import { toast } from "react-hot-toast";
+import collect from "collect.js";
+import EditDrawer from "../EditDrawer/EditDrawer";
+import {
+  MuiPickersUtilsProvider,
+  KeyboardTimePicker,
+  KeyboardDatePicker,
+} from "@material-ui/pickers";
+import DateFnsUtils from "@date-io/date-fns";
+import moment from "moment";
+import FormControlLabel from "@material-ui/core/FormControlLabel";
+import Switch from "@material-ui/core/Switch";
+import GooglePlacesAutocomplete, {
+  geocodeByPlaceId,
+} from "react-google-places-autocomplete";
+import ConfirmModal from "../ConfirmModal/ConfirmModal";
+import ColorPicker from "../ColorPicker/ColorPicker";
+import { Avatar } from "@material-ui/core";
 
 const { Option } = Select;
 const { TextArea } = Input;
 
-
 function RotaCalendarMobi({ rotaId }) {
+  console.log("ye id ", rotaId);
 
-    console.log("ye id ",rotaId);
+  // useRef to create a reference for the autoComplete component
+  const autoCompleteRef = useRef();
 
-    // useRef to create a reference for the autoComplete component
-    const autoCompleteRef = useRef();
+  // useRef to create a reference for the input component
+  const inputRef = useRef();
 
-    // useRef to create a reference for the input component
-    const inputRef = useRef();
+  // location options
+  const options = {
+    componentRestrictions: { country: "us" },
+    fields: ["address_components", "geometry", "icon", "name"],
+    types: ["establishment"],
+  };
 
+  var currentDate1 = new Date();
 
-    // location options 
-    const options = {
-        componentRestrictions: { country: "us" },
-        fields: ["address_components", "geometry", "icon", "name"],
-        types: ["establishment"]
-    };
+  currentDate1.setHours(9);
+  currentDate1.setMinutes(0);
+  currentDate1.setSeconds(0);
 
+  var currentDate2 = new Date();
 
+  currentDate2.setHours(18);
+  currentDate2.setMinutes(0);
+  currentDate2.setSeconds(0);
 
-    var currentDate1 = new Date();
+  const authtoken = localStorage.getItem("userToken");
 
-    currentDate1.setHours(9);
-    currentDate1.setMinutes(0);
-    currentDate1.setSeconds(0);
+  const [onLeaveToday, setOnLeaveToday] = useState(false);
+  const [confirmModal, setConfirmModal] = useState(false);
+  const [latitude, setLatitude] = useState(null);
+  const [longitude, setLongitude] = useState(null);
+  const [address, setAddress] = useState("");
+  const [color, setColor] = useState("");
+  const [selectedId, setSelectedId] = useState("");
+  const [view, setView] = React.useState("month");
+  const [selectedObject, setSelectedObject] = useState({});
+  const [editDrawerModal, setEditDrawerModal] = useState(false);
+  const [calView, setCalView] = React.useState({
+    calendar: { labels: true },
+  });
 
-    var currentDate2 = new Date();
+  const changeView = (event) => {
+    let calView;
 
-    currentDate2.setHours(18);
-    currentDate2.setMinutes(0);
-    currentDate2.setSeconds(0);
-
-
-
-
-    const authtoken = localStorage.getItem("userToken");
-
-
-    const [onLeaveToday, setOnLeaveToday] = useState(false)
-    const [confirmModal, setConfirmModal] = useState(false)
-    const [latitude, setLatitude] = useState(null)
-    const [longitude, setLongitude] = useState(null)
-    const [address, setAddress] = useState('')
-    const [color, setColor] = useState('')
-    const [selectedId, setSelectedId] = useState('')
-    const [view, setView] = React.useState('month');
-    const [selectedObject, setSelectedObject] = useState({})
-    const [editDrawerModal, setEditDrawerModal] = useState(false)
-    const [calView, setCalView] = React.useState(
-        {
-            calendar: { labels: true }
-        }
-    );
-
-
-    const changeView = (event) => {
-        let calView;
-
-        switch (event.target.value) {
-            case 'year':
-                calView = {
-                    calendar: { type: 'year' }
-                }
-                break;
-            case 'month':
-                calView = {
-                    calendar: { labels: true }
-                }
-                break;
-            case 'week':
-                calView = {
-                    schedule: { type: 'week' }
-                }
-                break;
-            case 'day':
-                calView = {
-                    schedule: { type: 'day' }
-                }
-                break;
-            case 'agenda':
-                calView = {
-                    calendar: { type: 'week' },
-                    agenda: { type: 'week' }
-                }
-                break;
-        }
-
-        setView(event.target.value);
-        setCalView(calView);
-    }
-    //loading states
-
-    const [isLoading, setIsLoading] = useState(false)
-    const [addLoading, setAddLoading] = useState(false)
-    const [isGeoFence, setIsGeoFence] = useState(false)
-
-    // shift states
-    const [title, setTitle] = useState('')
-    const [isDrawerOpen, setIsDrawerOpen] = useState(false)
-    const [shiftDate, setShiftdate] = useState()
-    const [startTime, setstartTime] = useState(new Date(currentDate1.getTime()))
-    const [endTime, setendTime] = useState(new Date(currentDate2.getTime()))
-    const [isfullDay, setIsFullday] = useState(false)
-    const [selectedResource, setSelectedResource] = useState('')
-    const [isEdit, setIsEdit] = useState()
-    const [type, setType] = useState('week')
-    const [theme, setTheme] = useState('light')
-
-    const [currentDate, setCurrentDate] = useState('')
-
-
-    const [dataPayload, setDataPayload] = useState([])
-
-
-    // api data states
-
-    const [eventList, setEventList] = useState([])
-
-    const [usersList, setUsersList] = useState([])
-
-
-
-    useEffect(() => {
-        getRotaCalendar()
-    }, [])
-
-
-    const getColor = () => {
-        let color = ''
-
-        color = Math.floor(Math.random() * 16777215).toString(16)
-        return color
+    switch (event.target.value) {
+      case "year":
+        calView = {
+          calendar: { type: "year" },
+        };
+        break;
+      case "month":
+        calView = {
+          calendar: { labels: true },
+        };
+        break;
+      case "week":
+        calView = {
+          schedule: { type: "week" },
+        };
+        break;
+      case "day":
+        calView = {
+          schedule: { type: "day" },
+        };
+        break;
+      case "agenda":
+        calView = {
+          calendar: { type: "week" },
+          agenda: { type: "week" },
+        };
+        break;
     }
 
-    const getRotaCalendar = (start_date, end_date) => {
-        setIsLoading(true)
-        fetch(`${baseUrl}/mgmt/rotas/${rotaId}/start-date/2023-01-01/end-date/2023-03-20/web-calendar`, {
-            method: 'GET',
-            headers: {
-                Authorization: `Bearer ${authtoken}`,
-            }
-        }).then(res => res.json())
-            .then((data) => {
-                console.log('api list', data.payload)
-                setDataPayload(data.payload)
-                // const eventsArray = data.payload.flatMap(user => {
-                //     const shifts = (user.rota_shifts.length > 0 && user.rota_shifts[0].shifts) || [];
-                //     return shifts.map(shift => ({
-                //         start: `${shift.date}T${shift.start_time}`,
-                //         end: shift.full_day ? null : `${shift.date}T${shift.end_time}`,
-                //         title: shift.title,
-                //         resource: user.id
-                //     }));
-                // });
-                // const usersArray = data.payload.map(user => ({
-                //     id: user.id,
-                //     name: `${user.first_name} ${user.last_name}`,
-                //     color: user.color
-                // }));
-                let newShifts = data.payload.shifts
+    setView(event.target.value);
+    setCalView(calView);
+  };
+  //loading states
 
-                data.payload.shifts.map((userone, userIndex) => {
-                    userone['resource'] = parseInt(userone.user_id)
-                    userone['start'] = `${userone.date}T${userone.start_time ? userone.start_time : '00:00:00'}`
-                    userone['end'] = `${userone.date}T${userone.end_time ? userone.end_time : '00:00:00'}`
-                    userone['isFullDay'] = userone.full_day == "1" ? Boolean(true) : Boolean(false)
-                    userone['isGeoFense'] = userone.geo_fence == "1" ? Boolean(true) : Boolean(false)
-                    // userone['color'] = `#${getColor()}`
+  const [isLoading, setIsLoading] = useState(false);
+  const [addLoading, setAddLoading] = useState(false);
+  const [isGeoFence, setIsGeoFence] = useState(false);
 
-                    // userone['timeShow'] = `${userone.title}`
-                    userone['allDay'] = userone.full_day == "1" ? Boolean(true) : Boolean(false)
-                    newShifts[userIndex] = userone
-                })
-                let newUsers = data.payload.users
+  // shift states
+  const [title, setTitle] = useState("");
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [shiftDate, setShiftdate] = useState();
+  const [startTime, setstartTime] = useState(new Date(currentDate1.getTime()));
+  const [endTime, setendTime] = useState(new Date(currentDate2.getTime()));
+  const [isfullDay, setIsFullday] = useState(false);
+  const [selectedResource, setSelectedResource] = useState("");
+  const [isEdit, setIsEdit] = useState();
+  const [type, setType] = useState("week");
+  const [theme, setTheme] = useState("light");
+  const [draft, setDraft] = useState(false)
 
-                data.payload.users.map((userone, userIndex) => {
-                    userone['color'] = '#FF6771'
-                    userone['name'] = `${userone.first_name} ${userone.last_name}`
-                    newUsers[userIndex] = userone
-                })
+  const [currentDate, setCurrentDate] = useState("");
 
+  const [dataPayload, setDataPayload] = useState([]);
 
-                console.log("ye shifts hain", newShifts);
-                console.log("ye users hain", newUsers);
+  // api data states
 
-                setEventList(newShifts)
-                setUsersList(newUsers)
-                setIsLoading(false)
+  const [eventList, setEventList] = useState([]);
 
+  const [usersList, setUsersList] = useState([]);
 
+  useEffect(() => {
+    getRotaCalendar();
+  }, []);
 
-            }).catch(err => {
-                console.log(err);
-                setIsLoading(false)
+  const getColor = () => {
+    let color = "";
 
-            })
+    color = Math.floor(Math.random() * 16777215).toString(16);
+    return color;
+  };
 
-    }
-
-
-
-    const [myEvents, setMyEvents] = useState([
-        {
-            start: '2023-02-02T00:00',
-            end: '2023-02-05T00:00',
-            title: 'Shift one',
-            resource: 1,
+  const getRotaCalendar = (start_date, end_date) => {
+    setIsLoading(true);
+    fetch(
+      `${baseUrl}/mgmt/rotas/${rotaId}/start-date/2023-01-01/end-date/2023-03-20/web-calendar`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${authtoken}`,
         },
-        {
-            start: '2023-02-10T09:00',
-            end: '2023-02-15T15:00',
-            title: 'Event 2',
-            resource: 3
-        }, {
-            start: '2023-02-12T00:00',
-            end: '2023-02-14T00:00',
-            title: 'Event 3',
-            resource: 4
-        }, {
-            start: '2023-02-15T07:00',
-            end: '2023-02-20T12:00',
-            title: 'Event 4',
-            resource: 5
-        }, {
-            start: '2023-02-03T00:00',
-            end: '2023-02-10T00:00',
-            title: 'Event 5',
-            resource: 6
-        }, {
-            start: '2023-02-10T08:00',
-            end: '2023-02-11T20:00',
-            title: 'Event 6',
-            resource: 7
-        }, {
-            start: '2023-02-22T00:00',
-            end: '2023-02-28T00:00',
-            title: 'Event 7',
-            resource: 7
-        }, {
-            start: '2023-02-08T00:00',
-            end: '2023-02-13T00:00',
-            title: 'Event 8',
-            resource: 15
-        }, {
-            start: '2023-02-25T00:00',
-            end: '2023-02-27T00:00',
-            title: 'Event 9',
-            resource: 10
-        }, {
-            start: '2023-02-20T00:00',
-            end: '2023-02-23T00:00',
-            title: 'Event 10',
-            resource: 12
-        }])
+      }
+    )
+      .then((res) => res.json())
+      .then((data) => {
+        console.log("api list", data.payload);
+        setDataPayload(data.payload);
+        // const eventsArray = data.payload.flatMap(user => {
+        //     const shifts = (user.rota_shifts.length > 0 && user.rota_shifts[0].shifts) || [];
+        //     return shifts.map(shift => ({
+        //         start: `${shift.date}T${shift.start_time}`,
+        //         end: shift.full_day ? null : `${shift.date}T${shift.end_time}`,
+        //         title: shift.title,
+        //         resource: user.id
+        //     }));
+        // });
+        // const usersArray = data.payload.map(user => ({
+        //     id: user.id,
+        //     name: `${user.first_name} ${user.last_name}`,
+        //     color: user.color
+        // }));
+        let newShifts = data.payload.shifts;
 
+        data.payload.shifts.map((userone, userIndex) => {
+          userone["resource"] = parseInt(userone.user_id);
+          userone["start"] = `${userone.date}T${
+            userone.start_time ? userone.start_time : "00:00:00"
+          }`;
+          userone["end"] = `${userone.date}T${
+            userone.end_time ? userone.end_time : "00:00:00"
+          }`;
+          userone["isFullDay"] =
+            userone.full_day == "1" ? Boolean(true) : Boolean(false);
+          userone["isGeoFense"] =
+            userone.geo_fence == "1" ? Boolean(true) : Boolean(false);
+          // userone['color'] = `#${getColor()}`
 
-    const [myResources, setMyResources] = useState([
-        {
-            id: 1,
-            name: 'Muhammad Ahmad',
-            color: '#e20000'
-        }, {
-            id: 2,
-            name: 'Samiullah',
-            color: '#76e083'
-        }, {
-            id: 3,
-            name: 'Malik Ali',
-            color: '#4981d6'
-        }, {
-            id: 4,
-            name: 'Kamran shabbir',
-            color: '#e25dd2'
-        }, {
-            id: 5,
-            name: 'Gulraiz Zafar',
-            color: '#1dab2f'
-        }, {
-            id: 6,
-            name: 'Ghiyas Ch',
-            color: '#d6d145'
-        }, {
-            id: 7,
-            name: 'Resource G',
-            color: '#34c8e0'
-        }, {
-            id: 8,
-            name: 'Resource H',
-            color: '#9dde46'
-        }, {
-            id: 9,
-            name: 'Resource I',
-            color: '#166f6f'
-        }, {
-            id: 10,
-            name: 'Resource J',
-            color: '#f7961e'
-        }, {
-            id: 11,
-            name: 'Resource K',
-            color: '#34c8e0'
-        }, {
-            id: 12,
-            name: 'Resource L',
-            color: '#af0000'
-        }, {
-            id: 13,
-            name: 'Resource M',
-            color: '#446f1c'
-        }, {
-            id: 14,
-            name: 'Resource N',
-            color: '#073138'
-        }, {
-            id: 15,
-            name: 'Resource O',
-            color: '#4caf00'
-        }])
+          // userone['timeShow'] = `${userone.title}`
+          userone["allDay"] =
+            userone.full_day == "1" ? Boolean(true) : Boolean(false);
+            userone["draft"] =userone.draft 
+          newShifts[userIndex] = userone;
+        });
+        let newUsers = data.payload.users;
 
+        data.payload.users.map((userone, userIndex) => {
+          userone["color"] = "#FF6771";
+          userone["name"] = `${userone.first_name} ${userone.last_name}`;
+          newUsers[userIndex] = userone;
+        });
 
-    const onEventClick = React.useCallback((args) => {
-        const event = args.event;
-        console.log(event);
+        console.log("ye shifts hain", newShifts);
+        console.log("ye users hain", newUsers);
 
-        setIsEdit(true)
-        setSelectedId(event.id)
-        setSelectedObject(event)
-        // setShiftdate(event.date)
-        // setstartTime(event.start)
-        // setendTime(event.end)
-        // setTitle(event.title)
-        setEditDrawerModal(true)
+        setEventList(newShifts);
+        setUsersList(newUsers);
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        console.log(err);
+        setIsLoading(false);
+      });
+  };
 
-    }, [])
+  const [myEvents, setMyEvents] = useState([
+    {
+      start: "2023-02-02T00:00",
+      end: "2023-02-05T00:00",
+      title: "Shift one",
+      resource: 1,
+    },
+    {
+      start: "2023-02-10T09:00",
+      end: "2023-02-15T15:00",
+      title: "Event 2",
+      resource: 3,
+    },
+    {
+      start: "2023-02-12T00:00",
+      end: "2023-02-14T00:00",
+      title: "Event 3",
+      resource: 4,
+    },
+    {
+      start: "2023-02-15T07:00",
+      end: "2023-02-20T12:00",
+      title: "Event 4",
+      resource: 5,
+    },
+    {
+      start: "2023-02-03T00:00",
+      end: "2023-02-10T00:00",
+      title: "Event 5",
+      resource: 6,
+    },
+    {
+      start: "2023-02-10T08:00",
+      end: "2023-02-11T20:00",
+      title: "Event 6",
+      resource: 7,
+    },
+    {
+      start: "2023-02-22T00:00",
+      end: "2023-02-28T00:00",
+      title: "Event 7",
+      resource: 7,
+    },
+    {
+      start: "2023-02-08T00:00",
+      end: "2023-02-13T00:00",
+      title: "Event 8",
+      resource: 15,
+    },
+    {
+      start: "2023-02-25T00:00",
+      end: "2023-02-27T00:00",
+      title: "Event 9",
+      resource: 10,
+    },
+    {
+      start: "2023-02-20T00:00",
+      end: "2023-02-23T00:00",
+      title: "Event 10",
+      resource: 12,
+    },
+  ]);
 
-    const onClickCell = React.useCallback((args) => {
-        checkIfUseronLeave(args)
-        setIsEdit(false)
-        console.log(new Date(args.date));
-        setSelectedResource(args.resource)
-        let dd = new Date(args.date)
-        let fd = new Intl.DateTimeFormat('en-us', {
-            dateStyle: 'full',
-        })
-        setCurrentDate(fd.format(dd))
-        setShiftdate(args.date)
-        let newD = `${new Date(args.date).getFullYear()}-${new Date(args.date).getMonth() + 1}-${new Date(args.date).getDate()}`
-        console.log(dayjs(args.date, 'YYYY:MM:DD'));
-        setIsDrawerOpen(true)
-    }, [])
+  const [myResources, setMyResources] = useState([
+    {
+      id: 1,
+      name: "Muhammad Ahmad",
+      color: "#e20000",
+    },
+    {
+      id: 2,
+      name: "Samiullah",
+      color: "#76e083",
+    },
+    {
+      id: 3,
+      name: "Malik Ali",
+      color: "#4981d6",
+    },
+    {
+      id: 4,
+      name: "Kamran shabbir",
+      color: "#e25dd2",
+    },
+    {
+      id: 5,
+      name: "Gulraiz Zafar",
+      color: "#1dab2f",
+    },
+    {
+      id: 6,
+      name: "Ghiyas Ch",
+      color: "#d6d145",
+    },
+    {
+      id: 7,
+      name: "Resource G",
+      color: "#34c8e0",
+    },
+    {
+      id: 8,
+      name: "Resource H",
+      color: "#9dde46",
+    },
+    {
+      id: 9,
+      name: "Resource I",
+      color: "#166f6f",
+    },
+    {
+      id: 10,
+      name: "Resource J",
+      color: "#f7961e",
+    },
+    {
+      id: 11,
+      name: "Resource K",
+      color: "#34c8e0",
+    },
+    {
+      id: 12,
+      name: "Resource L",
+      color: "#af0000",
+    },
+    {
+      id: 13,
+      name: "Resource M",
+      color: "#446f1c",
+    },
+    {
+      id: 14,
+      name: "Resource N",
+      color: "#073138",
+    },
+    {
+      id: 15,
+      name: "Resource O",
+      color: "#4caf00",
+    },
+  ]);
 
+  const onEventClick = React.useCallback((args) => {
+    const event = args.event;
+    console.log(event);
 
+    setIsEdit(true);
+    setSelectedId(event.id);
+    setSelectedObject(event);
+    // setShiftdate(event.date)
+    // setstartTime(event.start)
+    // setendTime(event.end)
+    // setTitle(event.title)
+    setEditDrawerModal(true);
+  }, []);
 
-    const checkIfUseronLeave = (event) => {
+  const onClickCell = React.useCallback((args) => {
+    checkIfUseronLeave(args);
+    setIsEdit(false);
+    console.log(new Date(args.date));
+    setSelectedResource(args.resource);
+    let dd = new Date(args.date);
+    let fd = new Intl.DateTimeFormat("en-us", {
+      dateStyle: "full",
+    });
+    setCurrentDate(fd.format(dd));
+    setShiftdate(args.date);
+    let newD = `${new Date(args.date).getFullYear()}-${new Date(
+      args.date
+    ).getMonth() + 1}-${new Date(args.date).getDate()}`;
+    console.log(dayjs(args.date, "YYYY:MM:DD"));
+    setIsDrawerOpen(true);
+  }, []);
 
+  const checkIfUseronLeave = (event) => {
+    let newDate = moment(event.date).format("YYYY-MM-DD");
+    fetch(
+      `${baseUrl}/mgmt/asset/users/${event.resource}/on-leave/date/${newDate}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${authtoken}`,
+        },
+      }
+    )
+      .then((res) => res.json())
+      .then((data) => {
+        setOnLeaveToday(data?.payload?.has_leave);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
 
-        let newDate = moment(event.date).format('YYYY-MM-DD')
-        fetch(`${baseUrl}/mgmt/asset/users/${event.resource}/on-leave/date/${newDate}`, {
-            method: 'GET',
-            headers: {
-                Authorization: `Bearer ${authtoken}`,
-            }
-        }).then(res => res.json())
-            .then((data) => {
-                setOnLeaveToday(data?.payload?.has_leave)
-            }).catch(err => {
-                console.log(err)
-            })
+  const onChangeDate = (date, dateString) => {
+    console.log(date);
+    setShiftdate(dateString);
+  };
 
+  const onChangeStartTime = (time) => {
+    setstartTime(time);
+  };
+
+  const onChangeEndTime = (time) => {
+    console.log(time);
+    setendTime(time);
+  };
+
+  const CheckerEvent = () => {
+    if (onLeaveToday) {
+      setConfirmModal(true);
+    } else {
+      setConfirmModal(false);
+      saveEvent();
     }
+  };
 
+  const saveEvent = () => {
+    setConfirmModal(false);
+    // let arr = [...myEvents]
+    // // let findUser = myResources.find(user=>user.id == )
+    // let start1 = `${shiftDate}T${startTime}`
+    // let end1 = `${shiftDate}T${endTime}`
+    // arr.push({
+    //     start: start1,
+    //     end: end1,
+    //     title: title,
+    //     resource: selectedResource
+    // })
 
-    const onChangeDate = (date, dateString) => {
-        console.log(date);
-        setShiftdate(dateString)
-    }
+    // setMyEvents(arr)
+    // setIsDrawerOpen(false)
+    // clearStates()
+    setAddLoading(true);
 
-    const onChangeStartTime = (time) => {
+    let formatedDate = moment(shiftDate).format("YYYY-MM-DD");
+    let formatedStartTime = moment(startTime).format("HH:mm:ss");
+    let formatedEndTime = moment(endTime).format("HH:mm:ss");
 
-        setstartTime(time)
+    const data = {
+      user_id: selectedResource,
+      title: title,
+      date: formatedDate,
+      full_day: 0,
+      start_time: formatedStartTime,
+      end_time: formatedEndTime,
+      color: color,
+      geo_fence: isGeoFence ? 1 : 0,
+      latitude: isGeoFence ? latitude : null,
+      longitude: isGeoFence ? longitude : null,
+      address: isGeoFence ? address : null,
+      draft:draft?1:0
     };
 
+    let s = `${new Date(startTime).getHours()}:${new Date(
+      startTime
+    ).getMinutes()}:${new Date(startTime).getSeconds()}`;
+    let e = `${new Date(endTime).getHours()}:${new Date(
+      endTime
+    ).getMinutes()}:${new Date(endTime).getSeconds()}`;
 
-    const onChangeEndTime = (time) => {
-        console.log(time);
-        setendTime(time)
-
+    const data2 = {
+      user_id: selectedResource,
+      title: title,
+      date: formatedDate,
+      full_day: 1,
+      color: color,
+      geo_fence: isGeoFence ? 1 : 0,
+      latitude: isGeoFence ? latitude : null,
+      longitude: isGeoFence ? longitude : null,
+      address: isGeoFence ? address : null,
+      draft:draft?1:0
+      // start_time: startTime,
+      // end_time: !isfullDay && endTime
     };
 
+    console.log(data);
+    console.log(data2);
 
-    const CheckerEvent = () => {
+    let url = `${baseUrl}/mgmt/rotas/${rotaId}/rota-shifts`;
 
-        if (onLeaveToday) {
-            setConfirmModal(true)
+    console.log(url);
+    fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+      body: isfullDay ? JSON.stringify(data2) : JSON.stringify(data),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.metadata.success) {
+          toast.success(data.metadata.message);
+          setAddLoading(false);
+          getRotaCalendar();
+          setIsDrawerOpen(false);
+          setShiftdate("");
+          setIsFullday(false);
+          setstartTime(currentDate1.getTime());
+          setendTime(currentDate2.getTime());
+          setTitle("");
+          setConfirmModal(false);
+        } else if (!data.metadata.success) {
+          Object.values(data.metadata.message).map((msg) => {
+            toast.error(msg);
+            setAddLoading(false);
+          });
         } else {
-            setConfirmModal(false)
-            saveEvent()
+          toast.error(`Something went wrong`);
+          setAddLoading(false);
         }
+      })
+      .catch((err) => {
+        console.log(err);
+        setAddLoading(false);
+      });
+  };
 
-    }
+  const removeEvent = () => {
+    let arr = [...myEvents];
+    // let findUser = myResources.find(user=>user.id == )
+    // arr.push({
+    //     start: '2023-02-15T09:00',
+    //     end: '2023-02-15T06:00',
+    //     title: title,
+    //     resource: 1
+    // })
+    // setMyEvents(arr)
+    // setIsDrawerOpen(false)
+  };
 
+  // const clearStates = () => {
+  //     setShiftdate('')
+  //     setstartTime('')
+  //     setendTime('')
+  // }
 
+  const handleDateChange = (date) => {
+    console.log(date);
+    setShiftdate(date);
+  };
 
-
-
-    const saveEvent = () => {
-
-        setConfirmModal(false)
-        // let arr = [...myEvents]
-        // // let findUser = myResources.find(user=>user.id == )
-        // let start1 = `${shiftDate}T${startTime}`
-        // let end1 = `${shiftDate}T${endTime}`
-        // arr.push({
-        //     start: start1,
-        //     end: end1,
-        //     title: title,
-        //     resource: selectedResource
-        // })
-
-
-        // setMyEvents(arr)
-        // setIsDrawerOpen(false)
-        // clearStates()
-        setAddLoading(true)
-
-
-        let formatedDate = moment(shiftDate).format('YYYY-MM-DD')
-        let formatedStartTime = moment(startTime).format('HH:mm:ss')
-        let formatedEndTime = moment(endTime).format('HH:mm:ss')
-
-
-        const data = {
-            user_id: selectedResource,
-            title: title,
-            date: formatedDate,
-            full_day: 0,
-            start_time: formatedStartTime,
-            end_time: formatedEndTime,
-            color: color,
-            geo_fence: isGeoFence ? 1 : 0,
-            latitude: isGeoFence ? latitude : null,
-            longitude: isGeoFence ? longitude : null,
-            address: isGeoFence ? address : null,
-        }
-
-        let s = `${new Date(startTime).getHours()}:${new Date(startTime).getMinutes()}:${new Date(startTime).getSeconds()}`
-        let e = `${new Date(endTime).getHours()}:${new Date(endTime).getMinutes()}:${new Date(endTime).getSeconds()}`
-
-        const data2 = {
-            user_id: selectedResource,
-            title: title,
-            date: formatedDate,
-            full_day: 1,
-            color: color,
-            geo_fence: isGeoFence ? 1 : 0,
-            latitude: isGeoFence ? latitude : null,
-            longitude: isGeoFence ? longitude : null,
-            address: isGeoFence ? address : null,
-            // start_time: startTime,
-            // end_time: !isfullDay && endTime
-        }
-
-        console.log(data);
-        console.log(data2);
-
-        let url = `${baseUrl}/mgmt/rotas/${rotaId}/rota-shifts`
-
-        console.log(url);
-        fetch(url, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${authtoken}`,
-            },
-            body: isfullDay ? JSON.stringify(data2) : JSON.stringify(data)
-        }).then(res => res.json())
-            .then((data) => {
-                if (data.metadata.success) {
-                    toast.success(data.metadata.message)
-                    setAddLoading(false)
-                    getRotaCalendar()
-                    setIsDrawerOpen(false)
-                    setShiftdate('')
-                    setIsFullday(false)
-                    setstartTime(currentDate1.getTime())
-                    setendTime(currentDate2.getTime())
-                    setTitle('')
-                    setConfirmModal(false)
-                } else if (!data.metadata.success) {
-                    Object.values(data.metadata.message).map(msg => {
-                        toast.error(msg)
-                        setAddLoading(false)
-                    })
-                } else {
-                    toast.error(`Something went wrong`)
-                    setAddLoading(false)
-
-                }
-            }).catch(err => {
-                console.log(err)
-                setAddLoading(false)
-            })
-
-    }
-
-    const removeEvent = () => {
-        let arr = [...myEvents]
-        // let findUser = myResources.find(user=>user.id == )
-        // arr.push({
-        //     start: '2023-02-15T09:00',
-        //     end: '2023-02-15T06:00',
-        //     title: title,
-        //     resource: 1
-        // })
-        // setMyEvents(arr)
-        // setIsDrawerOpen(false)
-    }
-
-
-
-    // const clearStates = () => {
-    //     setShiftdate('')
-    //     setstartTime('')
-    //     setendTime('')
-    // }
-
-    const handleDateChange = (date) => {
-        console.log(date);
-        setShiftdate(date);
-    };
-
-
-    function renderEventContent(event) {
-        // Customize this function to render your own component for each event
-        return (
-            <div>
-                <p>{event.title}2</p>
-                <p>{event.start.toLocaleString()}</p>
-            </div>
-        );
-    }
-
-
-
-
-    console.log('address', address);
-
-    const handleSelect = (result) => {
-        console.log(result.value.place_id);
-        geocodeByPlaceId(result.value.place_id)
-            .then((results) => {
-                const { lat, lng } = results[0].geometry.location;
-
-                console.log(results)
-                setAddress(results[0].formatted_address)
-                setLatitude(lat())
-                setLongitude(lng())
-                console.log(`Latitude: ${lat()}, Longitude: ${lng()}`);
-            })
-            .catch((error) => {
-                console.log("Error", error);
-            });
-    };
-
-
-    const renderCurrentLocationSuggestion = () => {
-        return (
-            <div className="autocomplete-item" onClick={() => navigator.geolocation.getCurrentPosition(
-                (position) => {
-                    const { latitude, longitude } = position.coords;
-                    console.log(`Latitude: ${latitude}, Longitude: ${longitude}`);
-                },
-                (error) => console.log("Error", error)
-            )}>
-                <span className="autocomplete-icon">&#9679;</span>
-                <span className="autocomplete-text">Use current location</span>
-            </div>
-        );
-    };
-
-
-    const getHourseToString = () => {
-        const sTime = moment(startTime);
-        const eTime = moment(endTime);
-
-        const duration = moment.duration(eTime.diff(sTime));
-        const formattedDuration = moment.utc(duration.asMilliseconds()).format('HH:mm [hours]');
-        return formattedDuration
-    }
-
+  function renderEventContent(event) {
+    // Customize this function to render your own component for each event
     return (
-        <div className=''>
+      <div>
+        <p>{event.title}2</p>
+        <p>{event.start.toLocaleString()}</p>
+      </div>
+    );
+  }
 
-            <div className='row'>
-                <div className='col-md-2 m-2'>
-                    <label><strong>Search</strong></label>
-                    <input placeholder='Search Users' className='form-control' />
-                </div>
-                <div className='col-md-2 m-2'>
-                    <label><strong>View</strong></label>
-                    <select
-                        className='form-control'
-                        defaultValue={'week'}
-                        onChange={(e) => setType(e.target.value)}
-                    >
-                        <option value={'day'}>Day</option>
-                        <option value={'week'}>Week</option>
-                        <option value={'month'}>Month</option>
-                    </select>
-                </div>
-                <div className='col-md-2 m-2'>
-                    <label><strong>Theme</strong></label>
-                    <select
-                        className='form-control'
-                        onChange={(e) => setTheme(e.target.value)}
-                    >
-                        <option value={''}>Select Theme</option>
-                        <option value={'dark'}>Dark</option>
-                        <option value={'light'}>Light</option>
-                    </select>
-                </div>
+  console.log("address", address);
 
-            </div>
+  const handleSelect = (result) => {
+    console.log(result.value.place_id);
+    geocodeByPlaceId(result.value.place_id)
+      .then((results) => {
+        const { lat, lng } = results[0].geometry.location;
 
-            {
-                isLoading ?
-                    <div>
+        console.log(results);
+        setAddress(results[0].formatted_address);
+        setLatitude(lat());
+        setLongitude(lng());
+        console.log(`Latitude: ${lat()}, Longitude: ${lng()}`);
+      })
+      .catch((error) => {
+        console.log("Error", error);
+      });
+  };
 
-                        <Spin tip="Loading" size="large">
-                            <div className="content" />
-                        </Spin>
-                    </div>
-                    :
-                    <div
-                        style={{ width: '100%', height: '73vh' }}
-                    >
+  const renderCurrentLocationSuggestion = () => {
+    return (
+      <div
+        className="autocomplete-item"
+        onClick={() =>
+          navigator.geolocation.getCurrentPosition(
+            (position) => {
+              const { latitude, longitude } = position.coords;
+              console.log(`Latitude: ${latitude}, Longitude: ${longitude}`);
+            },
+            (error) => console.log("Error", error)
+          )
+        }
+      >
+        <span className="autocomplete-icon">&#9679;</span>
+        <span className="autocomplete-text">Use current location</span>
+      </div>
+    );
+  };
 
-                        <Eventcalendar
-                            // height={'100%'}
-                            width={'100%'}
-                            theme="ios"
-                            calendarHeight={200}
-                            themeVariant={theme}
-                            view={{
-                                timeline: {
-                                    type: type,
-                                    eventList: true,
+  const getHourseToString = () => {
+    const sTime = moment(startTime);
+    const eTime = moment(endTime);
 
-                                },
-                                // schedule:{
-                                //     type:'week',
-                                //     days:true,
-                                // }
-                            }}
-                            onCellClick={onClickCell}
-                            data={eventList}
+    const duration = moment.duration(eTime.diff(sTime));
+    const formattedDuration = moment
+      .utc(duration.asMilliseconds())
+      .format("HH:mm [hours]");
+    return formattedDuration;
+  };
+  const formetTime = (date) => {
+    let d = new Date(date);
 
-                            // dragToMove
-                            // dragToResize
-                            // dragToCreate
-                            // clickToCreate
-                            dragTimeStep={2}
-                            eventDelete={true}
-                            renderScheduleEvent={(eventdata) => (
-                                <div style={{ backgroundColor: eventdata.color }} className='event-card'>
-                                    <p> {eventdata.allDay ? eventdata.allDayText : `${eventdata.start}-${eventdata.end}`}</p>
-                                    <strong>{eventdata.title.slice(0, 15)}</strong>
-                                </div>
+    var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2);
+    var curr_date = ("0" + d.getDate()).slice(-2);
+    let newdate = `${d.getFullYear()}-${curr_moth}-${curr_date}`;
+    return newdate;
+  };
 
-                            )}
-                            renderResource={(resource) => (
-                                <Popover
-                                    placement={'right'}
-                                    content={<span>{resource.name}</span>}
-                                    title="Info"
-                                    trigger="hover"
+  const handleDrage = (some) => {
+    const data = {
+      user_id: some.resource,
+      title: some.title,
+      date: formetTime(some.end),
+      full_day: some.full_day,
+      start_time: some.start_time != null ? some.start_time : "00:00:00",
+      end_time: some.end_time != null ? some.end_time : "00:00:00",
+      color: some.color != null ? some.color : "",
+      geo_fence: some.geo_fence,
+      latitude: some.latitude != null ? some.latitude : "",
+      longitude: some.longitude != null ? some.longitude : "",
+      address: some.address != null ? some.address : "",
+      draft:draft?1:0
 
-                                >
-                                    <div>
-                                        <span>{resource.name}</span>
-                                    </div>
-                                </Popover>
+    };
+    const data2 = {
+      user_id: some.resource,
+      title: some.title,
+      date: formetTime(some.end),
+      full_day: some.full_day,
+      // start_time:some.start_time !=null ?some.start_time:"00:00:00",
+      // end_time: some.end_time !=null?some.end_time:"00:00:00" ,
+      color: some.color != null ? some.color : "",
+      geo_fence: some.geo_fence,
+      latitude: some.latitude != null ? some.latitude : "",
+      longitude: some.longitude != null ? some.longitude : "",
+      address: some.address != null ? some.address : "",
+      draft:some.draft
 
-                            )}
-                            onEventClick={onEventClick}
-                            // onCellClick={(args)=>console.log(args.)}
-                            resources={usersList}
-                            onMonthChange={(event) => console.log(event)}
-
-                        />
-                    </div>
-
+    };
+    console.log(data, "this is api data");
+    fetch(`${baseUrl}/mgmt/rota-shifts/${some.id}?_method=PUT `, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+      body: JSON.stringify(some.full_day == "1" ? data2 : data),
+    })
+      .then((resp) => {
+        resp.json().then((data) => {
+          if (data.metadata) {
+            if (data.metadata.success) {
+              toast.success(data.metadata.message);
+            } else if (!data.metadata.success) {
+              Object.values(data.metadata.message).map((msg) => {
+                console.log(msg);
+              });
             }
+          }
+        });
+      })
+      .catch((err) => {
+        console.log(err);
+        toast.error("Opps something wents wronge");
+      });
+  };
 
-            <Drawer
-                // title={currentDate}
-                width={450}
-                onClose={() => setIsDrawerOpen(false)}
-                open={isDrawerOpen}
-                bodyStyle={{
-                    paddingBottom: 50,
-                }}
-                extra={
-                    <Space>
-                        <h3 className='text-center'>{currentDate}</h3>
-                    </Space>
-                }
-            >
+  return (
+    <div className="">
+      <div className="row">
+        <div className="col-md-2 m-2">
+          <label>
+            <strong>Search</strong>
+          </label>
+          <input placeholder="Search Users" className="form-control" />
+        </div>
+        <div className="col-md-2 m-2">
+          <label>
+            <strong>View</strong>
+          </label>
+          <select
+            className="form-control"
+            defaultValue={"week"}
+            onChange={(e) => setType(e.target.value)}
+          >
+            <option value={"day"}>Day</option>
+            <option value={"week"}>Week</option>
+            <option value={"month"}>Month</option>
+          </select>
+        </div>
+        <div className="col-md-2 m-2">
+          <label>
+            <strong>Theme</strong>
+          </label>
+          <select
+            className="form-control"
+            onChange={(e) => setTheme(e.target.value)}
+          >
+            <option value={""}>Select Theme</option>
+            <option value={"dark"}>Dark</option>
+            <option value={"light"}>Light</option>
+          </select>
+        </div>
 
-                {
+        <div className="col-md-5 text-right mt-7">
+          <button className="btn btn-primary">Publish</button>
+        </div>
+      </div>
 
-                    addLoading ?
-                        <div>
-                            <Spin tip="Loading" size="large">
-                                <div className="content" />
-                            </Spin>
-                        </div>
+      {isLoading ? (
+        <div>
+          <Spin tip="Loading" size="large">
+            <div className="content" />
+          </Spin>
+        </div>
+      ) : (
+        <div style={{ width: "100%", height: "73vh" }}>
+          <Eventcalendar
+            // height={'100%'}
+            width={"100%"}
+            theme="ios"
+            calendarHeight={200}
+            themeVariant={theme}
+            view={{
+              timeline: {
+                type: type,
+                eventList: true,
+              },
+              // schedule:{
+              //     type:'week',
+              //     days:true,
+              // }
+            }}
+            onCellClick={onClickCell}
+            data={eventList}
+            dragToMove
+            // dragToResize
+            // dragToCreate
+            // clickToCreate
+            onEventDragStart={(e) =>
+              console.log(e, "sth discription likh dena koi")
+            }
+            onEventDragEnd={(e) => handleDrage(e.event)}
+            dragTimeStep={2}
+            eventDelete={true}
+            renderScheduleEvent={(eventdata) => (
+               
+              <div
+                style={eventdata?.original.draft?{ backgroundColor:"#fff",border:"1px solid red"}:{ backgroundColor: eventdata.color }}
+                className="event-card"
+              >
+                {/* {console.log(eventdata)} */}
+                <p 
+                  style={eventdata?.original.draft?{color:"black"}:{ color: "#fff" }}
+                >
+                  {" "}
+                  {eventdata.allDay
+                    ? eventdata.allDayText
+                    : `${eventdata.start}-${eventdata.end}`}
+                </p>
+                <strong   style={eventdata?.original.draft?{color:"black"}:{ color: "#fff" }}>{eventdata.title.slice(0, 15)}</strong>
+                {/* <strong>{eventdata.draft}</strong> */}
+              </div>
+            )}
+            renderResource={(resource) => (
+              <Popover
+                placement={"right"}
+                content={<span>{resource.name}</span>}
+                title="Info"
+                trigger="hover"
+              >
+                <div className="mt-9">
+                <div className="d-flex">
+                <Avatar style={{ backgroundColor: `#${getColor()}`, }} alt={resource?.name?.toUpperCase()} src="#" />
+                  <span className="mx-1 mt-3">{resource.name}</span>
+                </div>
+                </div>
+              </Popover>
+            )}
+            onEventClick={onEventClick}
+            // onCellClick={(args)=>console.log(args.)}
+            resources={usersList}
+            onMonthChange={(event) => console.log(event)}
+          />
+        </div>
+      )}
 
-                        :
-                        <>
-                            <MuiPickersUtilsProvider utils={DateFnsUtils}>
+      <Drawer
+        // title={currentDate}
+        width={450}
+        onClose={() => setIsDrawerOpen(false)}
+        open={isDrawerOpen}
+        bodyStyle={{
+          paddingBottom: 50,
+        }}
+        extra={
+          <Space>
+            <h3 className="text-center">{currentDate}</h3>
+          </Space>
+        }
+      >
+        {addLoading ? (
+          <div>
+            <Spin tip="Loading" size="large">
+              <div className="content" />
+            </Spin>
+          </div>
+        ) : (
+          <>
+            <MuiPickersUtilsProvider utils={DateFnsUtils}>
+              <div className="row d-flex justify-content-around m-3">
+                <div className="d-flex align-items-center col-md-6">
+                  {/* <span>Date</span> */}
+                  <KeyboardDatePicker
+                    disableToolbar
+                    variant="inline"
+                    format="MM/dd/yyyy"
+                    margin="normal"
+                    id="date-picker-inline"
+                    label="Date"
+                    value={shiftDate}
+                    // defaultValue={new Date(object.date}
+                    // value={shiftDate ? shiftDate : new Date(object.start)}
+                    onChange={handleDateChange}
+                    KeyboardButtonProps={{
+                      "aria-label": "change date",
+                    }}
+                  />
+                </div>
+                <div className="d-flex align-items-center col-md-6">
+                  {/* <span>All day</span> */}
+                  {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
+                  <FormControlLabel
+                    value="start"
+                    control={
+                      <Switch
+                        value={isfullDay}
+                        onChange={(check) => {
+                          console.log("Checking", check.target.checked);
+                          setIsFullday(check.target.checked);
+                        }}
+                        color="primary"
+                      />
+                    }
+                    label="All Day"
+                    labelPlacement="start"
+                  />
+                </div>
+              </div>
+              <div className="row d-flex justify-content-around m-3 mt-5">
+                <div className="d-flex align-items-center col-md-5">
+                  <KeyboardTimePicker
+                    // disabled={isfullDay}
+                    margin="normal"
+                    id="start-time-picker"
+                    label="Start Time"
+                    value={startTime}
+                    onChange={(date) => onChangeStartTime(date)}
+                    KeyboardButtonProps={{
+                      "aria-label": "change time",
+                    }}
+                  />
+                </div>
+                <div className="d-flex align-items-center col-md-5">
+                  <KeyboardTimePicker
+                    margin="normal"
+                    disabled={isfullDay}
+                    id="end-time-picker"
+                    label="End Time"
+                    value={endTime}
+                    onChange={(date) => onChangeEndTime(date)}
+                    KeyboardButtonProps={{
+                      "aria-label": "change time",
+                    }}
+                  />
+                </div>
+                <div className="d-flex align-items-center col-md-2">
+                  <b>{getHourseToString().toLocaleUpperCase()}</b>
+                </div>
+              </div>
 
-                                <div className='row d-flex justify-content-around m-3'>
-                                    <div className='d-flex align-items-center col-md-6'>
-                                        {/* <span>Date</span> */}
-                                        <KeyboardDatePicker
-                                            disableToolbar
-                                            variant="inline"
-                                            format="MM/dd/yyyy"
-                                            margin="normal"
-                                            id="date-picker-inline"
-                                            label="Date"
-                                            value={shiftDate}
-                                            // defaultValue={new Date(object.date}
-                                            // value={shiftDate ? shiftDate : new Date(object.start)}
-                                            onChange={handleDateChange}
-                                            KeyboardButtonProps={{
-                                                'aria-label': 'change date',
-                                            }}
-                                        />
-                                    </div>
-                                    <div className='d-flex align-items-center col-md-6'>
-                                        {/* <span>All day</span> */}
-                                        {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
-                                        <FormControlLabel
-                                            value="start"
-                                            control={<Switch value={isfullDay} onChange={check => {
-                                                console.log('Checking', check.target.checked)
-                                                setIsFullday(check.target.checked)
-                                            }}
-                                                color="primary" />}
-                                            label="All Day"
-                                            labelPlacement="start"
-                                        />
+              <div className="row d-flex justify-content-around m-3 mt-5">
+                <div className="col-md-12">
+                  <label>Title</label>
+                  <textarea
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    rows={4}
+                    className="form-control"
+                    placeholder="Shift title"
+                  />
+                </div>
+              </div>
+              <div className="row d-flex justify-content-around m-3 mt-5">
+                <div className="d-flex align-items-center col-md-4">
+                  {/* <span>All day</span> */}
+                  {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
+                  <FormControlLabel
+                    value="start"
+                    control={
+                      <Switch
+                        value={isGeoFence}
+                        onChange={(check) => {
+                          console.log("Checking", check.target.checked);
+                          setIsGeoFence(check.target.checked);
+                        }}
+                        color="primary"
+                      />
+                    }
+                    label="Geo Fence"
+                    labelPlacement="start"
+                  />
+                </div>
 
-                                    </div>
+                <div className="d-flex align-items-center col-md-4">
+                  {/* <span>All day</span> */}
+                  {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
+                  <span>Shift Color</span>
 
-
-                                </div>
-                                <div className='row d-flex justify-content-around m-3 mt-5'>
-                                    <div className='d-flex align-items-center col-md-5'>
-                                        <KeyboardTimePicker
-                                            // disabled={isfullDay}
-                                            margin="normal"
-                                            id="start-time-picker"
-                                            label="Start Time"
-                                            value={startTime}
-                                            onChange={(date) => onChangeStartTime(date)}
-                                            KeyboardButtonProps={{
-                                                'aria-label': 'change time',
-                                            }}
-                                        />
-                                    </div>
-                                    <div className='d-flex align-items-center col-md-5'>
-                                        <KeyboardTimePicker
-                                            margin="normal"
-                                            disabled={isfullDay}
-                                            id="end-time-picker"
-                                            label="End Time"
-                                            value={endTime}
-                                            onChange={(date) => onChangeEndTime(date)}
-                                            KeyboardButtonProps={{
-                                                'aria-label': 'change time',
-                                            }}
-                                        />
-                                    </div>
-                                    <div className='d-flex align-items-center col-md-2'>
-                                        <b>{getHourseToString().toLocaleUpperCase()}</b>
-                                    </div>
-                                </div>
-
-                                <div className='row d-flex justify-content-around m-3 mt-5'>
-                                    <div className='col-md-12'>
-                                        <label>Title</label>
-                                        <textarea
-                                            value={title}
-                                            onChange={(e) => setTitle(e.target.value)}
-                                            rows={4}
-                                            className="form-control"
-                                            placeholder="Shift title" />
-                                    </div>
-                                </div>
-                                <div className='row d-flex justify-content-around m-3 mt-5'>
-                                    <div className='d-flex align-items-center col-md-6'>
-                                        {/* <span>All day</span> */}
-                                        {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
-                                        <FormControlLabel
-                                            value="start"
-                                            control={<Switch value={isGeoFence} onChange={check => {
-                                                console.log('Checking', check.target.checked)
-                                                setIsGeoFence(check.target.checked)
-                                            }}
-                                                color="primary" />}
-                                            label="Geo Fence"
-                                            labelPlacement="start"
-                                        />
-
-                                    </div>
-
-                                    <div className='d-flex align-items-center col-md-6'>
-                                        {/* <span>All day</span> */}
-                                        {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
-                                        <span>Shift Color</span>
-
-                                        <input onChange={(e) => setColor(e.target.value)} type={'color'} />
-                                        {/* <ColorPicker
+                  <input
+                    onChange={(e) => setColor(e.target.value)}
+                    type={"color"}
+                  />
+                  {/* <ColorPicker
                                             // selectedColor={color}
                                             onChange={(e) => setColor(e)}
 
                                         /> */}
-                                    </div>
-                                </div>
-                                {
-                                    isGeoFence &&
-                                    <div className='row d-flex justify-content-around m-3 mt-5'>
-                                        <div className='d-flex align-items-center col-md-12'>
-                                            <GooglePlacesAutocomplete
-                                                apiKey="AIzaSyAwElRh57Tzj0OJJDr1VzLGXF1Xm6pcnUg"
-                                                selectProps={{
-                                                    renderSuggestions: () => {
-                                                        return (
-                                                            <div>
-                                                                <label>Current location</label>
-                                                            </div>
-                                                        )
-                                                    },
-                                                    address,
-                                                    onChange: handleSelect,
-                                                    styles: {
-                                                        input: (provided) => ({
-                                                            ...provided,
-                                                            color: 'blue',
-                                                            width: 300
+                </div>
+                <div className="d-flex align-items-center col-md-4">
+                  {/* <span>All day</span> */}
+                  {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
+                  <FormControlLabel
+                    value="start"
+                    control={<Switch color="primary" 
+                    value={draft} onChange={check => {
+                      console.log('Checking', check.target.checked)
+                      setDraft(check.target.checked)
+                  }}
+                    />}
+                    label="Draft"
+                    labelPlacement="start"
+                  />
+                </div>
+              </div>
+              {isGeoFence && (
+                <div className="row d-flex justify-content-around m-3 mt-5">
+                  <div className="d-flex align-items-center col-md-12">
+                    <GooglePlacesAutocomplete
+                      apiKey="AIzaSyAwElRh57Tzj0OJJDr1VzLGXF1Xm6pcnUg"
+                      selectProps={{
+                        renderSuggestions: () => {
+                          return (
+                            <div>
+                              <label>Current location</label>
+                            </div>
+                          );
+                        },
+                        address,
+                        onChange: handleSelect,
+                        styles: {
+                          input: (provided) => ({
+                            ...provided,
+                            color: "blue",
+                            width: 300,
+                          }),
+                          option: (provided) => ({
+                            ...provided,
+                            color: "blue",
+                          }),
+                          singleValue: (provided) => ({
+                            ...provided,
+                            color: "blue",
+                          }),
+                        },
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
+              <div className="row d-flex justify-content-around m-3 mt-5">
+                <Button onClick={() => CheckerEvent()} type="primary" success>
+                  Save
+                </Button>
 
-                                                        }),
-                                                        option: (provided) => ({
-                                                            ...provided,
-                                                            color: 'blue',
-                                                        }),
-                                                        singleValue: (provided) => ({
-                                                            ...provided,
-                                                            color: 'blue',
-                                                        }),
-                                                    },
-                                                }}
-                                            />
-                                        </div>
-                                    </div>
-                                }
-                                <div className='row d-flex justify-content-around m-3 mt-5'>
-                                    <Button
-                                        onClick={() => CheckerEvent()}
-                                        type="primary" success>
-                                        Save
-                                    </Button>
+                <Button
+                  onClick={() => setIsDrawerOpen(false)}
+                  type="link"
+                  danger
+                >
+                  Cancel
+                </Button>
+              </div>
+            </MuiPickersUtilsProvider>
+          </>
+        )}
+      </Drawer>
 
+      {/* edit drawer majburi wala drawer */}
 
-                                    <Button
-                                        onClick={() => setIsDrawerOpen(false)}
-                                        type="link" danger>
-                                        Cancel
-                                    </Button>
-                                </div>
-                            </MuiPickersUtilsProvider>
-                        </>
-                }
+      <EditDrawer
+        drawerVisible={editDrawerModal}
+        hideDrawer={() => setEditDrawerModal(false)}
+        object={selectedObject}
+        reload={getRotaCalendar}
+        rotaId={rotaId}
+      />
 
-
-            </Drawer >
-
-
-            {/* edit drawer majburi wala drawer */}
-
-
-            <EditDrawer
-                drawerVisible={editDrawerModal}
-                hideDrawer={() => setEditDrawerModal(false)}
-                object={selectedObject}
-                reload={getRotaCalendar}
-                rotaId={rotaId}
-
-            />
-
-
-            <ConfirmModal
-                modalVisible={confirmModal}
-                hideModal={() => setConfirmModal(false)}
-                onClickAnyWay={saveEvent}
-
-            />
-
-
-
-
-        </div >
-    );
+      <ConfirmModal
+        modalVisible={confirmModal}
+        hideModal={() => setConfirmModal(false)}
+        onClickAnyWay={saveEvent}
+      />
+    </div>
+  );
 }
 
 export default RotaCalendarMobi;
-
-
-

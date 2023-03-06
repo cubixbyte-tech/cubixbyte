@@ -20,6 +20,7 @@ import {
 } from "@material-ui/pickers";
 import { useField, useFormikContext } from "formik";
 import Select from "react-select";
+import { Switch } from "antd";
 
 // Validation schema
 const CustomerEditSchema = Yup.object().shape({
@@ -32,6 +33,7 @@ const CustomerEditSchema = Yup.object().shape({
   contact: Yup.string().required("Contact is required"),
   address: Yup.string().required("Address in required"),
   employment_start_date: Yup.date().required("Start date in required"),
+  date_of_birth: Yup.date().required("Date of birth in required"),
   emergency_contact: Yup.string().required(
     "Emergency Contact number in required"
   ),
@@ -74,7 +76,7 @@ export default function AddUser({
   editItem,
 }) {
   console.log(editItem);
-
+const [status,setStatus]=useState(false)
   const addinitialValues = {
     username: "",
     first_name: "",
@@ -85,9 +87,11 @@ export default function AddUser({
     employment_start_date: "",
     emergency_contact: "",
     role_name: "",
-    emergency_contact_name: ""
+    emergency_contact_name: "",
+    date_of_birth:"",
+    status:status?1:0
   };
-
+console.log(status)
   const editinitialValues = {
     username: editItem.username,
     first_name: editItem.first_name,
@@ -96,9 +100,11 @@ export default function AddUser({
     contact: editItem.contact,
     address: editItem.address,
     employment_start_date: editItem.employment_start_date,
+    date_of_birth: editItem?.dob,
     emergency_contact: editItem.emergency_contact,
     emergency_contact_name: editItem.emergency_contact_name,
     role_name: editItem ? editItem?.role[0]?.id : "",
+    status:status?1:0
   };
 
   const authtoken = localStorage.getItem("userToken");
@@ -154,7 +160,7 @@ export default function AddUser({
           errors,
           touched,
           setFieldError,
-          setFieldTouched
+          setFieldTouched,
         }) => (
           <>
             <Modal.Body className="overlay overlay-block cursor-default">
@@ -224,7 +230,7 @@ export default function AddUser({
                       component={Input}
                       type="number"
                       placeholder="Contact number"
-                    // maxLength={120}
+                      // maxLength={120}
                     />
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6">
@@ -235,7 +241,7 @@ export default function AddUser({
                       component={Input}
                       type="number"
                       placeholder="Emergency Contact number"
-                    // maxLength={120}
+                      // maxLength={120}
                     />
                   </div>
                 </div>
@@ -247,7 +253,7 @@ export default function AddUser({
                       name="address"
                       component={TextArea}
                       placeholder="Enter Home Address"
-                    // maxLength={120}
+                      // maxLength={120}
                     />
                   </div>
                 </div>
@@ -292,9 +298,9 @@ export default function AddUser({
                       defaultValue={
                         editItem
                           ? {
-                            label: editItem.role[0].name,
-                            value: editItem.role[0].id,
-                          }
+                              label: editItem.role[0].name,
+                              value: editItem.role[0].id,
+                            }
                           : null
                       }
                       name="role_name"
@@ -302,7 +308,9 @@ export default function AddUser({
                       className="react-select-container"
                       classNamePrefix="react-select"
                       styles={
-                        errors.role_name && touched.role_name ? colourStylesInvalid : colourStyles
+                        errors.role_name && touched.role_name
+                          ? colourStylesInvalid
+                          : colourStyles
                       }
                       onChange={(option) =>
                         setFieldValue("role_name", option.value)
@@ -310,16 +318,35 @@ export default function AddUser({
                       onBlur={handleBlur}
                       values={values.role_name}
                     />
-                    {errors.role_name &&
-                      touched.role_name && (
-                        <div style={{ color: 'red', marginTop: '.5rem' }}>{errors.role_name}</div>
-                      )}
+                    {errors.role_name && touched.role_name && (
+                      <div style={{ color: "red", marginTop: ".5rem" }}>
+                        {errors.role_name}
+                      </div>
+                    )}
                     {/* {errors.role_name && (
                       <div className="text-danger feedback">
                         {errors.role_name}
                       </div>
                     ) } */}
                   </div>
+                </div>
+                <div className="row">
+                <div className="col-lg-6 col-md-6 col-sm-6">
+                    <label>Select Date of Birth</label>
+                  <div>
+                  <DatePickerField
+                      name="date_of_birth"
+                      label="Date of Birth"
+                    />
+                  </div>
+                  </div>
+                  <div className="col-lg-6 col-md-6 col-sm-6">
+                    <label>Check Verification</label>
+                   <div className="mt-2">
+                   <Switch defaultChecked={editItem?.ttc_verified}  onChange={(e)=>setStatus(e)}  />
+                   </div>
+                  </div>
+               
                 </div>
               </Form>
             </Modal.Body>

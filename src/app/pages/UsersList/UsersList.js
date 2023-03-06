@@ -227,6 +227,11 @@ export default function UsersList() {
     var curr_date = ("0" + (d.getDate())).slice(-2)
     let ddd = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`
 
+    let d2 = new Date(values.date_of_birth)
+    var curr_moth2 = ("0" + (d2.getMonth() + 1)).slice(-2)
+    var curr_date2= ("0" + (d2.getDate())).slice(-2)
+    let ddd2 = `${new Date(d2).getFullYear()}-${curr_moth2}-${curr_date2}`
+
 
     const fdata = {
       username: values.username,
@@ -236,8 +241,11 @@ export default function UsersList() {
       contact: values.contact,
       address: values.address,
       emergency_contact: values.emergency_contact,
+      emergency_contact_name:values.emergency_contact_name,
       employment_start_date: ddd,
-      role_id: values.role_name
+      role_id: values.role_name,
+      dob:ddd2,
+      is_verifying:values.status
     }
 
 
