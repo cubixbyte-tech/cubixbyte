@@ -109,7 +109,9 @@ const AssignUsers = ({
                     checkboxes[index] = item;
                 });
 
-                setUsersList(checkboxes)
+                // setUsersList(checkboxes)
+                setUsersList(data.payload.map(item => ({ ...item, selected: false })));
+                setloading(false)
             })
             .catch((err) => {
                 setloading(false)
@@ -117,12 +119,12 @@ const AssignUsers = ({
             });
     };
 
-    console.log("ye selected", allcampusstudent);
+    console.log("ye selected", usersList);
 
     const assignUsersToGroup = () => {
 
         setAssignLoading(true)
-        let filterdUsers = allcampusstudent.filter(item => item.checked == true)
+        let filterdUsers = usersList.filter(item => item.checked == true)
         let ids = filterdUsers.map(item => item.id)
         console.log(ids)
 
@@ -194,6 +196,28 @@ const AssignUsers = ({
 
     console.log("usersList", usersList)
 
+
+
+
+    const handleCheckboxChange = (itemId) => {
+        setUsersList(prevData => {
+            const newData = [...prevData];
+            const itemIndex = newData.findIndex(item => item.id === itemId);
+            newData[itemIndex].checked = !newData[itemIndex].checked;
+            return newData;
+        });
+    };
+
+    const handleCheckAllChange = (event) => {
+        setUsersList(prevData => {
+            const newData = [...prevData];
+            newData.forEach(item => item.checked = event.target.checked);
+            return newData;
+        });
+    };
+
+
+
     return (
         <Modal
             show={visible}
@@ -234,7 +258,7 @@ const AssignUsers = ({
                         </div>
                         :
                         <>
-                            <Checkbox onChange={allcheckboxChecked}>Check All</Checkbox>
+                            <Checkbox onChange={handleCheckAllChange}>Check All</Checkbox>
 
                             <Divider />
                             <div
@@ -248,7 +272,7 @@ const AssignUsers = ({
                                     usersList.map((user, i) => (
                                         <div style={{ width: '25%' }}>
 
-                                            <Checkbox checked={user.checked} onChange={() => checkBoxClick(user, user.id)}>{user.username}</Checkbox>
+                                            <Checkbox checked={user.checked} onChange={(event) => handleCheckboxChange(user.id)}>{user.username}</Checkbox>
                                         </div>
                                     ))
                                 }
