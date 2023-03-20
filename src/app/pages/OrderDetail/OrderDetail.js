@@ -31,7 +31,7 @@ const OrderDetail = () => {
             }
         }).then(res => res.json())
             .then((data) => {
-                console.log(data);
+                console.log(data,"this is data");
                 setOrderDetails(data.payload)
                 setIsloading(false)
             }).catch(err => {
@@ -365,6 +365,7 @@ const OrderDetail = () => {
                         </div> */}
                     </div>
                 </div>
+             
                 <div>
                     <h2 style={{ padding: '33px' }}>Equipments</h2>
                     {
@@ -412,6 +413,34 @@ const OrderDetail = () => {
                                     </div>
                                     <div className='col-md-6'>
                                         {equ.order_quantity}
+                                    </div>
+                                </div>
+                            </div>
+                        ))
+                    }
+
+                </div>
+                <div>
+                    <h2 style={{ padding: '33px' }}>Accessories</h2>
+                    {
+                        orderDetails?.accessories && orderDetails?.accessories.map((acc) => (
+                            <div className='row m-3'>
+                                <div className='col-md-6 d-flex m-2'>
+                                    <div className='col-md-6'>
+                                        <strong>Name</strong>
+                                    </div>
+                                    <div className='col-md-6'>
+                                        {acc.name}
+                                    </div>
+                                </div>
+                       
+                                <div className='col-md-6 d-flex m-2'>
+                                    <div className='col-md-6'>
+                                        <strong>Order Quantity</strong>
+
+                                    </div>
+                                    <div className='col-md-6'>
+                                        {acc.order_quantity}
                                     </div>
                                 </div>
                             </div>

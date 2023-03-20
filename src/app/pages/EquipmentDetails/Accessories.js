@@ -48,7 +48,6 @@ const [uploadLoading,setuploadLoading]=useState(false)
       .catch((err) => {
         console.log(err);
     setuploadLoading(false)
-
       });
   };
   const classes = useStyles();
