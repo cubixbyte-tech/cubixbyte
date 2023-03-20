@@ -9,6 +9,7 @@ import {
 } from "../../../_metronic/_partials/controls";
 import { baseUrl } from "../../../services/config";
 import EquipmentCard from "../../components/EquipmentCard/EquipmentCard";
+import UsePagination from "../../components/Pagination/UsePagination";
 
 
 export default function Equipments() {
@@ -17,6 +18,7 @@ export default function Equipments() {
     const authtoken = localStorage.getItem("userToken");
    
     const [brands, setBrands] = useState([])
+    const [links, setLinks] = useState([])
     const [loading, setloading] = useState(false)
 
     const [usernameSearch, setusernameSearch] = useState('')
@@ -24,13 +26,13 @@ export default function Equipments() {
     const [ids, setIds] = useState([])
 
     useEffect(() => {
-        getAllBrands()
+        getAllBrands(`${baseUrl}/mgmt/equipment`)
     }, [])
 
 
-    const getAllBrands = () => {
+    const getAllBrands = (url) => {
         setloading(true)
-        fetch(`${baseUrl}/mgmt/equipment`, {
+        fetch(url, {
             method: "GET",
             headers: {
 
@@ -41,7 +43,8 @@ export default function Equipments() {
 
             .then((data) => {
                 setloading(false)
-                setBrands(data.payload)
+                setBrands(data.payload.data)
+                setLinks(data.payload.links)
             })
             .catch((err) => {
                 setloading(false)
@@ -55,6 +58,9 @@ export default function Equipments() {
         const topicSearchData = text1 ? user?.name?.toLowerCase().includes(text1) : true;
         return topicSearchData
     });
+    const onPaginate=(link)=>{
+        getAllBrands(link.url)
+    }
 
     return (
         <>
@@ -100,7 +106,10 @@ export default function Equipments() {
                     </CardBody>
                 </>
             </Card>
-
+            <UsePagination
+            links={links}
+            onPaginate={onPaginate}
+          />
         </>
 
     );

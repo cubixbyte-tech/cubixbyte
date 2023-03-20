@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { makeStyles } from '@material-ui/core/styles';
 import Paper from '@material-ui/core/Paper';
 import Tabs from '@material-ui/core/Tabs';
@@ -6,6 +6,9 @@ import Tab from '@material-ui/core/Tab';
 import Typography from '@material-ui/core/Typography';
 import Box from '@material-ui/core/Box';
 import BuildIcon from '@material-ui/icons/Build';
+import Accessories from './Accessories';
+import { useParams } from 'react-router-dom';
+import { baseUrl } from '../../../services/config';
 
 const useStyles = makeStyles({
     root: {
@@ -15,8 +18,40 @@ const useStyles = makeStyles({
 
 export default function EquipmentDetails() {
 
+ const params=useParams()
+ const [loading,setloading]=useState(false)
+ const [accData,setAccData]=useState([])
+ const authtoken = localStorage.getItem("userToken");
 
+ useEffect(() => {
+     getAllAcc(params.id)
+ }, [])
+ 
+ 
+ const getAllAcc = (id) => {
+     setloading(true)
+     fetch(`${baseUrl}/mgmt/equipment/${id}/accessories`, {
+         method: "GET",
+         headers: {
 
+             Authorization: `Bearer ${authtoken}`,
+         },
+     })
+         .then((res) => res.json())
+
+         .then((data) => {
+             setloading(false)
+             if(data.metadata){
+                 if(data.metadata.success){
+                    setAccData(data.payload)
+                 }
+             }
+         })
+         .catch((err) => {
+             setloading(false)
+             console.log(err);
+         });
+ };
     const classes = useStyles();
     const [value, setValue] = React.useState(0);
 
@@ -66,7 +101,7 @@ export default function EquipmentDetails() {
                 Tools
             </TabPanel>
             <TabPanel value={value} index={1}>
-                Accessories
+                <Accessories id={params.id} accdata={accData} reload={getAllAcc}/>
             </TabPanel>
         </>
     );
