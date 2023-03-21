@@ -23,6 +23,7 @@ import ClockInOut from "./pages/ClockInOut/ClockInOut";
 import ClockDetails from "./pages/ClockInOut/ClockDetails";
 import StaffMatrix from "./pages/StaffMatrix/StaffMatrix";
 import ViewMatrix from "./pages/StaffMatrix/ViewMatrix";
+import Dvla from "./pages/Dvla/Dvla";
 
 const GoogleMaterialPage = lazy(() =>
   import("./modules/GoogleMaterialExamples/GoogleMaterialPage")
@@ -61,6 +62,7 @@ export default function BasePage() {
         <ContentRoute path="/equipments" component={Equipments} />
         <ContentRoute path="/manage-orders" component={Orders} />
         <ContentRoute path="/rota-groups" component={RotaGroup} />
+        <ContentRoute path="/dvla" component={Dvla} />
         <ContentRoute path="/In-Out" component={ClockInOut} />
         <ContentRoute path="/In-Out-details" component={ClockDetails} />
         <ContentRoute path="/view-equipment/:id" component={EquipmentDetails} />

@@ -297,10 +297,10 @@ export function AsideMenuList({ layoutProps }) {
                 </span>
               </li>
               <li
-                className={`menu-item ${getMenuItemActive("/users")}`}
+                className={`menu-item ${getMenuItemActive("/dvla")}`}
                 aria-haspopup="true"
               >
-                <NavLink className="menu-link" to="/users">
+                <NavLink className="menu-link" to="/dvla">
                   <i className="menu-bullet menu-bullet-dot">
                     <span />
                   </i>

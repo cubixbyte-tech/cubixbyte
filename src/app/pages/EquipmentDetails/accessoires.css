@@ -7,7 +7,7 @@
   border-radius: 5px;
 }
 
-.overlay {
+.overlayss {
   position: absolute;
   top: 0;
   left: 0;
@@ -17,7 +17,7 @@
   transition: background 0.5s ease;
 }
 
-.containerr:hover .overlay {
+.containerr:hover .overlayss {
   display: block;
   background: rgba(0, 0, 0, 0.5);
   height: 230px;
