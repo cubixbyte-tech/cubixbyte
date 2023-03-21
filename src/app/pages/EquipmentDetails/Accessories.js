@@ -73,7 +73,7 @@ const [uploadLoading,setuploadLoading]=useState(false)
               <div class="containerr">
                 <img className="cardimg" src={item.image.url} alt="" />
                 <div></div>
-                <div class="overlay"></div>
+                <div class="overlayss"></div>
                 <div class="button">
                   <Tooltip placement="top" title="Update Image">
                     {/* <Button style={{height:"50px",width:"50px"}} icon={<UploadOutlined />}></Button> */}
