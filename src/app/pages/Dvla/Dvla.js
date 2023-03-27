@@ -120,42 +120,40 @@ export default function Dvla() {
       sort: true,
       // sortCaret: sortCaret,
     },
-    {
-      dataField: "first_name",
-      text: "Firstname",
-      sort: true,
-      // sortCaret: sortCaret,
+    // {
+    //   dataField: "first_name",
+    //   text: "Firstname",
+    //   sort: true,
+    //   // sortCaret: sortCaret,
 
-    },
-    {
-      dataField: "last_name",
-      text: "Last Name",
-      sort: true,
-      // sortCaret: sortCaret,
+    // },
+    // {
+    //   dataField: "last_name",
+    //   text: "Last Name",
+    //   sort: true,
+    //   // sortCaret: sortCaret,
 
-    },
+    // },
 
     {
       dataField: "email",
       text: "Email",
       sort: true,
       // sortCaret: sortCaret,
-
     },
     {
-        dataField: "ttc_verified",
-        text: "Status",
-        sort: true,
-        
-        formatter: (row, cell) => (
-            <span
-                className={`label label-lg label-light-${getClassOrder(row)} label-inline`}
-            >
-               
-                {row?"Verified":"Not Verified"}
-            </span>
-        )
-        // sortCaret: sortCaret,
+      dataField: "ttc_verified",
+      text: "TTC Verified",
+      sort: true,
+
+      formatter: (row, cell) => (
+        <span
+          className={`label label-lg label-light-${getClassOrder(row)} label-inline`}
+        >
+          {row ? "Yes" : "No"}
+        </span>
+      )
+      // sortCaret: sortCaret,
 
     },
     {
@@ -172,20 +170,20 @@ export default function Dvla() {
       // sortCaret: sortCaret,
 
     },
-    {
-      dataField: "emergency_contact",
-      text: "Emergency contact info",
-      sort: true,
-      // sortCaret: sortCaret,
+    // {
+    //   dataField: "emergency_contact",
+    //   text: "Emergency contact info",
+    //   sort: true,
+    //   // sortCaret: sortCaret,
 
-    },
-    {
-      dataField: "employment_start_date",
-      text: "Employment start date",
-      sort: true,
-      // sortCaret: sortCaret,
+    // },
+    // {
+    //   dataField: "employment_start_date",
+    //   text: "Employment start date",
+    //   sort: true,
+    //   // sortCaret: sortCaret,
 
-    },
+    // },
     {
       dataField: "role[0].name",
       text: "Role",
@@ -233,14 +231,14 @@ export default function Dvla() {
 
   const getClassOrder = (row) => {
     let classname = ''
-    if (row == 'true') {
-        classname = 'success'
-    } else if (row == 'false') {
-        classname = 'danger'
+    if (row) {
+      classname = 'success'
+    } else if (!row) {
+      classname = 'danger'
     }
 
     return classname
-}
+  }
 
 
 
@@ -263,13 +261,6 @@ export default function Dvla() {
 
   //end   
 
-
-
-
-
-
-
-
   const dataSearch = brands.filter((user) => {
     // let text = searchText.toLowerCase();
     // return searchText ? user?.topic?.toLowerCase().includes(text) || user?.section?.toLowerCase().includes(text) || user?.appellant_vs_respondent?.toLowerCase().includes(text) || user?.citations_ref?.toLowerCase().includes(text) : true;
@@ -284,6 +275,8 @@ export default function Dvla() {
     return topicSearchData && appellantSearchData && sectionSearchData
   });
 
+
+
   return (
     <>
       {loading ? <LinearProgress /> : null}
@@ -292,7 +285,7 @@ export default function Dvla() {
         <>
 
           <CardHeader title="Dvla">
-       
+
           </CardHeader>
           <CardBody>
             <div className="form-group row">

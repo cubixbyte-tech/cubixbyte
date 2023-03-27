@@ -341,7 +341,7 @@ console.log(status)
                   </div>
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Check Verification</label>
+                    <label>Dvla Check</label>
                    <div className="mt-2">
                    <Switch defaultChecked={editItem?.ttc_verified}  onChange={(e)=>setStatus(e)}  />
                    </div>

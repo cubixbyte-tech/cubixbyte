@@ -99,7 +99,7 @@ export default function UsersList() {
 
       .then((data) => {
         setloading(false)
-        console.log("brands List", data.payload);
+        console.log("brands List", data);
         setBrands(data.payload)
       })
       .catch((err) => {
