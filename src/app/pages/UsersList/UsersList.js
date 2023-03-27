@@ -245,7 +245,7 @@ export default function UsersList() {
       employment_start_date: ddd,
       role_id: values.role_name,
       dob:ddd2,
-      is_verifying:values.status
+      ttc_check:values.status
     }
 
 
