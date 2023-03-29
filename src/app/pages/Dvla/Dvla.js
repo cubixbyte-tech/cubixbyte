@@ -97,7 +97,9 @@ export default function Dvla() {
       .then((data) => {
         setloading(false)
         console.log("brands List", data.payload);
-        setBrands(data.payload)
+        let filterd = data.payload.filter(item => item.ttc_verified == true)
+        console.log(filterd)
+        setBrands(filterd)
       })
       .catch((err) => {
         setloading(false)
