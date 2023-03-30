@@ -64,7 +64,7 @@ export default function BasePage() {
         <ContentRoute path="/rota-groups" component={RotaGroup} />
         <ContentRoute path="/dvla" component={Dvla} />
         <ContentRoute path="/In-Out" component={ClockInOut} />
-        <ContentRoute path="/In-Out-details" component={ClockDetails} />
+        <ContentRoute path="/In-Out-details/:id/:name" component={ClockDetails} />
         <ContentRoute path="/view-equipment/:id" component={EquipmentDetails} />
         <ContentRoute path="/view-order/:id" component={OrderDetail} />
         <ContentRoute path="/rota-calendar/:id" component={RotaCalendar} />
