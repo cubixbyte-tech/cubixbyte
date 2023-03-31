@@ -71,7 +71,7 @@ export default function BasePage() {
         <ContentRoute role={'admin'} path="/rota-calendar/:id" component={RotaCalendar} />
         <ContentRoute role={'admin'} path="/staff-matrix" component={StaffMatrix} />
         <ContentRoute role={'admin'} path="/view-matrix" component={ViewMatrix} />
-        <ContentRoute role={'staff'} path="/email-verify/:id/:hash" component={EmailVerify} />
+        <ContentRoute path="/email-verify/:id/:hash" component={EmailVerify} />
         <Route path="/user-managment" component={UserManagment} />
         <Route path="/holidaytypes" component={HolidayTypes} />
         <Route path="/leave-settings" component={Settings} />
