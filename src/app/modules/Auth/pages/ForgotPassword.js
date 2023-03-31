@@ -10,25 +10,19 @@ import { baseUrl } from "../../../../services/config";
 import { toast, Toaster } from "react-hot-toast";
 import { useParams } from "react-router-dom";
 const initialValues = {
-  password: "",
-  cPassword:"",
+  email: "",
 };
 function ForgotPassword(props) {
-  const params=useParams()
+  const params = useParams()
   const { intl } = props;
   const [isRequested, setIsRequested] = useState(false);
   const ForgotPasswordSchema = Yup.object().shape({
-    password: Yup.string().required("New Password is required"),
-    cPassword: Yup.string()
-      .required("Password confirmation is required")
-      .when("password", {
-        is: (val) => (val && val.length > 0 ? true : false),
-        then: Yup.string().oneOf(
-          [Yup.ref("password")],
-          "Password and Confirm Password didn't match"
-        ),
-      }),
+    email: Yup.string().required("Email is required"),
+
   });
+
+
+  console.log(params)
 
   const getInputClasses = (fieldname) => {
     if (formik.touched[fieldname] && formik.errors[fieldname]) {
@@ -45,7 +39,7 @@ function ForgotPassword(props) {
   const formik = useFormik({
     initialValues,
     validationSchema: ForgotPasswordSchema,
-    onSubmit: (values, { setStatus, setSubmitting }) => {
+    onSubmit: (values, { setStatus, setSubmitting, resetForm }) => {
       // requestPassword(values.email)
       //   .then(() => setIsRequested(true))
       //   .catch(() => {
@@ -58,37 +52,29 @@ function ForgotPassword(props) {
       //       )
       //     );
       //   });
-
-      const user = {
-        token:params.token,
-        email:params.email,
-        password: values.password,
-        password_confirmation: values.cPassword,
-
-      };
-      console.log(user)
-      fetch(`${baseUrl}/password/reset`, {
+      fetch(`${baseUrl}/password/forget`, {
         method: "POST",
         headers: {
           Accept: "application/json",
           "Content-Type": "application/json",
           // 'X-Requested-With': 'XMLHttpRequest'
         },
-        body: JSON.stringify(user),
+        body: JSON.stringify(values),
       })
         .then((resp) => {
           resp.json().then((user) => {
             setSubmitting(false);
             console.log(user)
-           if(user.metadata){
-            if (user.metadata.success) {
-              setSubmitting(false);
-              toast.success(user.metadata.message)
-              //  alert(user.metadata.message)
-            } else if (!user.metadata.success) {
-              setStatus(user.metadata.message);
+            if (user.metadata) {
+              if (user.metadata.success) {
+                setSubmitting(false);
+                toast.success(user.metadata.message)
+                resetForm()
+                //  alert(user.metadata.message)
+              } else if (!user.metadata.success) {
+                setStatus(user.metadata.message);
+              }
             }
-           }
           });
         })
 
@@ -100,14 +86,14 @@ function ForgotPassword(props) {
 
   return (
     <>
-    <Toaster/>
+      <Toaster />
       {isRequested && <Redirect to="/auth" />}
       {!isRequested && (
         <div className="login-form login-forgot" style={{ display: "block" }}>
           <div className="text-center mb-10 mb-lg-20">
             <h3 className="font-size-h1">Reset Password </h3>
             <div className="text-muted font-weight-bold">
-              Enter your reset password and password
+              Enter your email to reset password
             </div>
           </div>
           <form
@@ -122,14 +108,14 @@ function ForgotPassword(props) {
               </div>
             )}
             <div className="form-group fv-plugins-icon-container">
-            <input
-                type="password"
-                placeholder="New Password"
+              <input
+                type="email"
+                placeholder="Email"
                 className={`form-control form-control-lg form-control-solid ${getInputClasses(
-                  "password"
+                  "email"
                 )}`}
-                name="password"
-                {...formik.getFieldProps("password")}
+                name="email"
+                {...formik.getFieldProps("email")}
               />
               {formik.touched.password && formik.errors.password ? (
                 <div className="invalid-feedback">{formik.errors.password}</div>
@@ -137,7 +123,7 @@ function ForgotPassword(props) {
             </div>
 
 
-
+            {/* 
 
             <div className="form-group fv-plugins-icon-container">
             <input
@@ -154,10 +140,10 @@ function ForgotPassword(props) {
                   {formik.errors.cPassword}
                 </div>
               ) : null}
-            </div>
+            </div> */}
 
 
-            
+
             <div className="form-group d-flex flex-wrap flex-center">
               <button
                 id="kt_login_forgot_submit"
@@ -165,7 +151,7 @@ function ForgotPassword(props) {
                 className="btn btn-primary font-weight-bold px-9 py-4 my-3 mx-4"
                 disabled={formik.isSubmitting}
               >
-                Reset Password
+                Send Link
               </button>
               {/* <Link to="/auth">
                 <button

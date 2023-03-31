@@ -89,7 +89,7 @@ function Login(props) {
         .then((resp) => {
           resp.json().then((user) => {
             // console.log(user)
-            if (user.metadata) {
+            // if (user.payload.user.email_verified) {
               if (user.metadata.success == true) {
                 localStorage.setItem(
                   "userDetails",
@@ -117,7 +117,14 @@ function Login(props) {
                 setSubmitting(false);
               }
 
-            }
+            // }
+            // else{
+            //   setStatus(
+            //     intl.formatMessage('Your email is not verifed please verify first')
+            //   );
+            //   disableLoading();
+            //   setSubmitting(false);
+            // }
           });
         })
 
@@ -195,13 +202,13 @@ function Login(props) {
           ) : null}
         </div>
         <div className="form-group d-flex flex-wrap justify-content-between align-items-center">
-          {/* <Link
+          <Link
             to="/auth/forgot-password"
             className="text-dark-50 text-hover-primary my-3 mr-2"
             id="kt_login_forgot"
           >
             <FormattedMessage id="AUTH.GENERAL.FORGOT_BUTTON" />
-          </Link> */}
+          </Link>
           <button
             id="kt_login_signin_submit"
             type="submit"
