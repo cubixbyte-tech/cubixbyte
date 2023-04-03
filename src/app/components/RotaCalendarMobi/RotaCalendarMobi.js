@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useRef } from "react";
-import "@mobiscroll/react/dist/css/mobiscroll.min.css";
+// import '@mobiscroll/react/dist/css/mobiscroll.min.css';
 import { Eventcalendar } from "@mobiscroll/react";
 // import { Drawer } from '@material-ui/core';
 import "./styles.css";
@@ -38,6 +38,7 @@ import GooglePlacesAutocomplete, {
 import ConfirmModal from "../ConfirmModal/ConfirmModal";
 import ColorPicker from "../ColorPicker/ColorPicker";
 import { Avatar } from "@material-ui/core";
+import '@mobiscroll/react/dist/css/mobiscroll.min.css';
 
 const { Option } = Select;
 const { TextArea } = Input;
