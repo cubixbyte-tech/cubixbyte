@@ -41,6 +41,7 @@
         "@material-ui/pickers": "3.2.10",
         "@material-ui/styles": "4.9.14",
         "@mobiscroll/react": "https://npm.mobiscroll.com/@mobiscroll/react-trial/-/react-trial-5.22.3.tgz",
+        "@mobiscroll/react-lite": "^4.10.9",
         "@reduxjs/toolkit": "1.3.6",
         "@tanem/svg-injector": "8.0.50",
         "antd": "^5.1.6",

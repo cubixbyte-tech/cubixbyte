@@ -58,6 +58,11 @@ const ViewHolidays = () => {
   const [userLeaveApplications, setUserLeaveApplications] = useState(location?.state?.state?.Obj?.leave_applications)
 
 
+
+
+  console.log("userLeaveApplications", userLeaveApplications)
+
+
   const [leaveDetail, setleaveDetail] = useState({})
   const [loading, setLoading] = useState(false)
 
@@ -434,7 +439,6 @@ const ViewHolidays = () => {
                             className="font-weight-bolder font-size-h5 text-light"
                           >
                             User Detail
-
                           </div>
                         </div>
                       </div>
@@ -443,14 +447,30 @@ const ViewHolidays = () => {
 
                     <div className="card-spacer bg-white rounded-bottom flex-grow-2">
                       <div className="m-0">
-                        <div className="col px-8 py-0 rolequie">
-                          <div className="font-size-sm text-muted font-weight-bold">
-                            Name
+
+                        <div className='row'>
+                          <div className="col px-8 py-0 rolequie">
+                            <div className="font-size-sm text-muted font-weight-bold">
+                              Name
+                            </div>
+                            <div className="font-size-h5 font-weight-bolder">
+                              {location?.state?.state?.Obj.username}
+                            </div>
                           </div>
-                          <div className="font-size-h5 font-weight-bolder">
-                            {location?.state?.state?.Obj.username}
+                          <div className="col px-8 py-0 rolequie">
+                            <div className="font-size-sm text-muted font-weight-bold">
+                              Remaining Leaves
+                            </div>
+                            <div className="font-size-h5 font-weight-bolder">
+                              {userLeaveApplications.leaves.length - 10}
+                            </div>
                           </div>
+
                         </div>
+
+
+
+
                         <div className="col px-8 py-3 rolequie">
                           <div className="font-size-sm text-muted font-weight-bold">
                             Email
