@@ -796,7 +796,7 @@ const AllHolidays = () => {
        <div className="">
        <div className="row">
             <div className="col-md-8 text-left pt-2">
-                <h6>Name</h6>
+                <p>{leav.start_date} to {leav.end_date}</p>
                 <p style={{marginBottom:"0"}}>{leav?.type?.name}</p>
             </div>
             <div className="col-md-4 text-center">
