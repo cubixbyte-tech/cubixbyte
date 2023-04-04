@@ -48,6 +48,7 @@ export default function UsersList() {
   const [emailsearch, setemailsearch] = useState('')
   const [role_name, setrole_name] = useState('')
   const [selectedObj, setSelectedObj] = useState({})
+  const [status, setStatus] = useState(false)
 
   useEffect(() => {
     getAllBrands()
@@ -219,6 +220,7 @@ export default function UsersList() {
 
 
   const saveRole = values => {
+
     setactionsLoading(true)
     console.log(values)
     // console.log(values.employment_start_date.getDate())
@@ -229,7 +231,7 @@ export default function UsersList() {
 
     let d2 = new Date(values.date_of_birth)
     var curr_moth2 = ("0" + (d2.getMonth() + 1)).slice(-2)
-    var curr_date2= ("0" + (d2.getDate())).slice(-2)
+    var curr_date2 = ("0" + (d2.getDate())).slice(-2)
     let ddd2 = `${new Date(d2).getFullYear()}-${curr_moth2}-${curr_date2}`
 
 
@@ -241,15 +243,15 @@ export default function UsersList() {
       contact: values.contact,
       address: values.address,
       emergency_contact: values.emergency_contact,
-      emergency_contact_name:values.emergency_contact_name,
+      emergency_contact_name: values.emergency_contact_name,
       employment_start_date: ddd,
       role_id: values.role_name,
-      dob:ddd2,
-      ttc_check:values.status
+      dob: ddd2,
+      ttc_check: status ? 1 : 0
     }
 
 
-    console.log(fdata,"this is formdata")
+    console.log(fdata, "this is formdata")
     let url = editModal ? `mgmt/users/${editItem.id}?_method=PUT` : 'mgmt/users'
 
     fetch(`${baseUrl}/${url}`, {
@@ -273,7 +275,7 @@ export default function UsersList() {
           })
           setactionsLoading(false)
 
-      
+
 
 
         }
@@ -453,6 +455,7 @@ export default function UsersList() {
       <Modal
         size="lg"
         show={addModal}
+        onHide={() => setaddModal(true)}
       >
         <Modal.Header><h4>
           {editModal ? 'Edit User' : 'Add New User'}
@@ -462,6 +465,8 @@ export default function UsersList() {
           editItem={editModal ? editItem : ''}
           isEdit={editModal ? true : false}
           saveCustomer={values => saveRole(values)}
+          status={status}
+          setStatus={(bol) => setStatus(bol)}
           onHide={() => setaddModal(false)}
           // onChangeRole={(val) => setrole_name(val)}
           actionsLoading={actionsLoading}
