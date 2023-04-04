@@ -462,7 +462,7 @@ const ViewHolidays = () => {
                               Remaining Leaves
                             </div>
                             <div className="font-size-h5 font-weight-bolder">
-                              {userLeaveApplications.leaves.length - 10}
+                              {userLeaveApplications?.leaves?.length - 10}
                             </div>
                           </div>
 

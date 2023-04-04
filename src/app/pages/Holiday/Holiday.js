@@ -238,7 +238,7 @@ export default function Holiday() {
 
   const options = {
     custom: true,
-    totalSize: holiday.length,
+    totalSize: dataSearch?.length,
     sizePerPageList: uiHelpers.sizePerPageList,
     sizePerPage: queryParams.pageSize,
     page: queryParams.pageNumber,
@@ -353,13 +353,16 @@ export default function Holiday() {
 
 
   const dataSearch = holiday.filter((item) => {
-
+  console.log(item)
     let text1 = usernameSearch.toLowerCase()
     const topicSearchData = text1 ? item?.username?.toLowerCase().includes(text1) : true;
     let text2 = emailsearch.toLowerCase()
     const appellantSearchData = text2 ? item?.email?.toLowerCase().includes(text2) : true;
     let text3 = status_name.toLowerCase()
-    const sectionSearchData = text3 ? item?.status?.toLowerCase().includes(text3) : true;
+    for (let i = 0; i < item?.leave_applications.length; i++) {
+      var sectionSearchData = text3 ? item?.leave_applications[i].status?.toLowerCase().includes(text3) : true;
+      
+    }
 
     return topicSearchData && appellantSearchData && sectionSearchData
   });
