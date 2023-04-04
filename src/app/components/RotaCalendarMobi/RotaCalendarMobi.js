@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useRef } from "react";
-import "@mobiscroll/react/dist/css/mobiscroll.min.css";
+// import '@mobiscroll/react/dist/css/mobiscroll.min.css';
 import { Eventcalendar } from "@mobiscroll/react";
 // import { Drawer } from '@material-ui/core';
 import "./styles.css";
@@ -38,6 +38,7 @@ import GooglePlacesAutocomplete, {
 import ConfirmModal from "../ConfirmModal/ConfirmModal";
 import ColorPicker from "../ColorPicker/ColorPicker";
 import { Avatar } from "@material-ui/core";
+import '@mobiscroll/react/dist/css/mobiscroll.min.css';
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -164,7 +165,7 @@ function RotaCalendarMobi({ rotaId }) {
   const getRotaCalendar = (start_date, end_date) => {
     setIsLoading(true);
     fetch(
-      `${baseUrl}/mgmt/rotas/${rotaId}/start-date/2023-01-01/end-date/2023-03-20/web-calendar`,
+      `${baseUrl}/mgmt/rotas/${rotaId}/start-date/2022-01-01/end-date/2024-03-20/web-calendar`,
       {
         method: "GET",
         headers: {

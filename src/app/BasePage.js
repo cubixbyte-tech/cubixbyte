@@ -24,6 +24,7 @@ import ClockDetails from "./pages/ClockInOut/ClockDetails";
 import StaffMatrix from "./pages/StaffMatrix/StaffMatrix";
 import ViewMatrix from "./pages/StaffMatrix/ViewMatrix";
 import Dvla from "./pages/Dvla/Dvla";
+import EmailVerify from "./pages/EmailVerify/EmailVerify";
 
 const GoogleMaterialPage = lazy(() =>
   import("./modules/GoogleMaterialExamples/GoogleMaterialPage")
@@ -52,24 +53,25 @@ export default function BasePage() {
           <Redirect exact from="/" to="/dashboard" />
         }
         <ContentRoute path="/dashboard" component={DashboardPage} />
-        <ContentRoute path="/builder" component={BuilderPage} />
-        <ContentRoute path="/users" component={UsersList} />
-        <ContentRoute path="/roles" component={Roles} />
-        <ContentRoute path="/permissions" component={Permissions} />
-        <ContentRoute path="/holiday" component={Holiday} />
-        <ContentRoute path="/view-holiday/:id" component={ViewHolidays} />
-        <ContentRoute path="/allHolidays" component={AllHolidays} />
-        <ContentRoute path="/equipments" component={Equipments} />
-        <ContentRoute path="/manage-orders" component={Orders} />
-        <ContentRoute path="/rota-groups" component={RotaGroup} />
-        <ContentRoute path="/dvla" component={Dvla} />
-        <ContentRoute path="/In-Out" component={ClockInOut} />
-        <ContentRoute path="/In-Out-details" component={ClockDetails} />
-        <ContentRoute path="/view-equipment/:id" component={EquipmentDetails} />
-        <ContentRoute path="/view-order/:id" component={OrderDetail} />
-        <ContentRoute path="/rota-calendar/:id" component={RotaCalendar} />
-        <ContentRoute path="/staff-matrix" component={StaffMatrix} />
-        <ContentRoute path="/view-matrix" component={ViewMatrix} />
+        <ContentRoute role={'admin'} path="/builder" component={BuilderPage} />
+        <ContentRoute role={'admin'} path="/users" component={UsersList} />
+        <ContentRoute role={'admin'} path="/roles" component={Roles} />
+        <ContentRoute role={'admin'} path="/permissions" component={Permissions} />
+        <ContentRoute role={'admin'} path="/holiday" component={Holiday} />
+        <ContentRoute role={'admin'} path="/view-holiday/:id" component={ViewHolidays} />
+        <ContentRoute role={'admin'} path="/allHolidays" component={AllHolidays} />
+        <ContentRoute role={'admin'} path="/equipments" component={Equipments} />
+        <ContentRoute role={'admin'} path="/manage-orders" component={Orders} />
+        <ContentRoute role={'admin'} path="/rota-groups" component={RotaGroup} />
+        <ContentRoute role={'admin'} path="/dvla" component={Dvla} />
+        <ContentRoute role={'admin'} path="/In-Out" component={ClockInOut} />
+        <ContentRoute role={'admin'} path="/In-Out-details/:id/:name" component={ClockDetails} />
+        <ContentRoute role={'admin'} path="/view-equipment/:id" component={EquipmentDetails} />
+        <ContentRoute role={'admin'} path="/view-order/:id" component={OrderDetail} />
+        <ContentRoute role={'admin'} path="/rota-calendar/:id" component={RotaCalendar} />
+        <ContentRoute role={'admin'} path="/staff-matrix" component={StaffMatrix} />
+        <ContentRoute role={'admin'} path="/view-matrix" component={ViewMatrix} />
+        <ContentRoute path="/email-verify/:id/:hash" component={EmailVerify} />
         <Route path="/user-managment" component={UserManagment} />
         <Route path="/holidaytypes" component={HolidayTypes} />
         <Route path="/leave-settings" component={Settings} />

@@ -11,7 +11,7 @@ import { DropdownTopbarItemToggler } from "../../../../_partials/dropdowns";
 
 export function UserProfileDropdown() {
   const dispatch = useDispatch()
-  const { user } = useSelector((state) => state.auth);
+  // const { user } = useSelector((state) => state.auth);
   const uiService = useHtmlClassService();
   const layoutProps = useMemo(() => {
     return {
@@ -39,6 +39,13 @@ export function UserProfileDropdown() {
 
 
 
+  let user;
+  if (localStorage.getItem("userDetails")) {
+    user = JSON.parse(localStorage.getItem("userDetails"));
+  }
+
+
+
 
 
   return (
@@ -56,7 +63,7 @@ export function UserProfileDropdown() {
             Hi,
           </span>{" "}
           <span className="text-dark-50 font-weight-bolder font-size-base d-none d-md-inline mr-3">
-            Admin
+            {user.username}
           </span>
           <span className="symbol symbol-35 symbol-light-success">
             <span className="symbol-label font-size-h5 font-weight-bold">
@@ -110,7 +117,7 @@ export function UserProfileDropdown() {
         </>
 
         <div className="navi navi-spacer-x-0 pt-5">
-          <Link to="/user-profile" className="navi-item px-8 cursor-pointer">
+          {/* <Link to="/user-profile" className="navi-item px-8 cursor-pointer">
             <div className="navi-link">
               <div className="navi-icon mr-2">
                 <i className="flaticon2-calendar-3 text-success" />
@@ -119,15 +126,9 @@ export function UserProfileDropdown() {
                 <div className="font-weight-bold cursor-pointer">
                   My Profile
                 </div>
-                {/* <div className="text-muted">
-                  Account settings and more
-                  <span className="label label-light-danger label-inline font-weight-bold">
-                    update
-                  </span>
-                </div> */}
               </div>
             </div>
-          </Link>
+          </Link> */}
 
           {/* <a className="navi-item px-8">
             <div className="navi-link">

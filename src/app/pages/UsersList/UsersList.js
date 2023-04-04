@@ -99,7 +99,7 @@ export default function UsersList() {
 
       .then((data) => {
         setloading(false)
-        console.log("brands List", data.payload);
+        console.log("brands List", data);
         setBrands(data.payload)
       })
       .catch((err) => {
@@ -245,7 +245,7 @@ export default function UsersList() {
       employment_start_date: ddd,
       role_id: values.role_name,
       dob:ddd2,
-      is_verifying:values.status
+      ttc_check:values.status
     }
 
 

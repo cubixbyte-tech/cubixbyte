@@ -75,8 +75,12 @@ export default function AddUser({
   onChangeRole,
   editItem,
 }) {
-  console.log(editItem);
-const [status,setStatus]=useState(false)
+
+
+
+  const [status, setStatus] = useState(false)
+
+
   const addinitialValues = {
     username: "",
     first_name: "",
@@ -88,10 +92,10 @@ const [status,setStatus]=useState(false)
     emergency_contact: "",
     role_name: "",
     emergency_contact_name: "",
-    date_of_birth:"",
-    status:status?1:0
+    date_of_birth: "",
+    // status: status ? 1 : 0
   };
-console.log(status)
+  console.log(status)
   const editinitialValues = {
     username: editItem.username,
     first_name: editItem.first_name,
@@ -104,7 +108,7 @@ console.log(status)
     emergency_contact: editItem.emergency_contact,
     emergency_contact_name: editItem.emergency_contact_name,
     role_name: editItem ? editItem?.role[0]?.id : "",
-    status:status?1:0
+    status: status ? 1 : 0
   };
 
   const authtoken = localStorage.getItem("userToken");
@@ -230,7 +234,7 @@ console.log(status)
                       component={Input}
                       type="number"
                       placeholder="Contact number"
-                      // maxLength={120}
+                    // maxLength={120}
                     />
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6">
@@ -241,7 +245,7 @@ console.log(status)
                       component={Input}
                       type="number"
                       placeholder="Emergency Contact number"
-                      // maxLength={120}
+                    // maxLength={120}
                     />
                   </div>
                 </div>
@@ -253,7 +257,7 @@ console.log(status)
                       name="address"
                       component={TextArea}
                       placeholder="Enter Home Address"
-                      // maxLength={120}
+                    // maxLength={120}
                     />
                   </div>
                 </div>
@@ -298,9 +302,9 @@ console.log(status)
                       defaultValue={
                         editItem
                           ? {
-                              label: editItem.role[0].name,
-                              value: editItem.role[0].id,
-                            }
+                            label: editItem.role[0].name,
+                            value: editItem.role[0].id,
+                          }
                           : null
                       }
                       name="role_name"
@@ -331,22 +335,28 @@ console.log(status)
                   </div>
                 </div>
                 <div className="row">
-                <div className="col-lg-6 col-md-6 col-sm-6">
+                  <div className="col-lg-6 col-md-6 col-sm-6">
                     <label>Select Date of Birth</label>
-                  <div>
-                  <DatePickerField
-                      name="date_of_birth"
-                      label="Date of Birth"
-                    />
-                  </div>
+                    <div>
+                      <DatePickerField
+                        name="date_of_birth"
+                        label="Date of Birth"
+                      />
+                    </div>
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Check Verification</label>
-                   <div className="mt-2">
-                   <Switch defaultChecked={editItem?.ttc_verified}  onChange={(e)=>setStatus(e)}  />
-                   </div>
+                    <label>Dvla Check</label>
+                    <div className="mt-2">
+                      <Switch defaultChecked={editItem?.ttc_verified} onChange={(e) => setStatus(e)} />
+                      {/* <input
+                        defaultChecked={editItem.ttc_verified}
+                        type="checkbox"
+                        onChange={e => setStatus(e.target.checked)}
+                      /> */}
+
+                    </div>
                   </div>
-               
+
                 </div>
               </Form>
             </Modal.Body>

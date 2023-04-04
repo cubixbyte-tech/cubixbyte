@@ -32,7 +32,6 @@ const Settings = () => {
             })
     }
 
-
     const updateSettings = () => {
         setloading(true)
         const data = {

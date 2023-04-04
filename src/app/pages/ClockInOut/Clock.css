@@ -1,10 +1,12 @@
-.usersCard{
+.usersCard {
     min-width: 245px;
-    box-shadow:  rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;;
+    box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+    ;
     box-sizing: border-box;
+    filter: drop-shadow(0 0.2rem 0.25rem rgba(0, 0, 0, 0.2));
 }
 
-.title-price{
+.title-price {
     font-weight: 600;
     color: #B5B5C3 !important;
     font-size: 0.9rem;
