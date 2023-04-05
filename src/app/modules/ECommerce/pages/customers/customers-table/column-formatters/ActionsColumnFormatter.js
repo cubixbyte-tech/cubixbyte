@@ -4,6 +4,7 @@
 import React from "react";
 import SVG from "react-inlinesvg";
 import { toAbsoluteUrl } from "../../../../../../../_metronic/_helpers";
+import { Spinner } from "react-bootstrap";
 
 export function ActionsColumnFormatter(
   cellContent,
@@ -13,16 +14,27 @@ export function ActionsColumnFormatter(
 ) {
 
 
+  //console.log('ye row', row)
+
   return (
     <>
-      <button
-        title="Attach Permissions"
-        className="btn btn-primary"
-        onClick={() => attachPermissions(row)}
-      >
-        Permissions
+      {
+        row.isLoading ?
 
-      </button>
+          <Spinner animation="border" />
+          :
+
+          <button
+            title="Attach Permissions"
+            className="btn btn-primary"
+            disabled={row.isLoading}
+            onClick={() => attachPermissions(row, rowIndex)}
+          >
+            Permissions
+
+          </button>
+
+      }
       <a
         title="Edit customer"
         className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"

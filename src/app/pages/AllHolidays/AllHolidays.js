@@ -47,6 +47,10 @@ const AllHolidays = () => {
 
   const [leaveDetails, setleaveDetails] = useState({});
 
+
+  const [searchLeave, setsearchLeave] = useState('')
+  const [searchRole, setsearchRole] = useState('')
+
   const [usersList, setUsersList] = useState([]);
   const [roles, setroles] = useState([]);
 
@@ -121,8 +125,33 @@ const AllHolidays = () => {
 
     console.log("ye call huya?");
 
-    let year = new Date(apidate).getFullYear();
-    let month = new Date(apidate).getMonth();
+    // let year = new Date(apidate).getFullYear();
+    // let month = new Date(apidate).getMonth();
+
+    // const date = new Date(year, month, 1);
+
+    // let d = new Date();
+    // var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2);
+    // var curr_date = ("0" + d.getDate()).slice(-2);
+    // let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`;
+
+    // const customDateArray = [];
+    // const customDateArray2 = [];
+
+    // while (date.getMonth() === month) {
+    //   customDateArray.push({
+    //     date: new Date(date).getDate(),
+    //     day: moment(date).format("dd"),
+    //     leave: 0,
+    //     fulldate: moment(date).format("YYYY-MM-DD"),
+    //     leave: true,
+    //   });
+    //   date.setDate(date.getDate() + 1);
+    //   customDateArray2.push(moment(date).format("YYYY-MM-DD"));
+    // }
+
+    let year = new Date().getFullYear();
+    let month = new Date().getMonth();
 
     const date = new Date(year, month, 1);
 
@@ -145,6 +174,13 @@ const AllHolidays = () => {
       date.setDate(date.getDate() + 1);
       customDateArray2.push(moment(date).format("YYYY-MM-DD"));
     }
+    console.log("arrayyyy ===>", customDateArray);
+    setGetDays(customDateArray);
+    setdateIndexList(customDateArray2);
+
+
+
+    console.log("customDateArray", customDateArray)
     setGetDays(customDateArray);
     console.log(apidate, "this is api");
     setcurrenetSelectedDate(apidate);
@@ -153,9 +189,9 @@ const AllHolidays = () => {
     const onPaginate = url;
 
 
-    
 
-    
+
+
     fetch(url.includes("page") ? onPaginate : first, {
       method: "GET",
       headers: {
@@ -168,7 +204,7 @@ const AllHolidays = () => {
           //@do not remove please
           let newData = data.payload.data;
           data.payload.data.map((userone, userIndex) => {
-            userone["thisLeaves"] = userone?.leaves?.reduce(function(
+            userone["thisLeaves"] = userone?.leaves?.reduce(function (
               map,
               obj,
               i
@@ -176,21 +212,9 @@ const AllHolidays = () => {
               map[i] = obj.day;
               return Object.values(map);
             },
-            {});
+              {});
             newData[userIndex] = userone;
           });
-
-          // data.payload.map((user) => {
-          //   customDateArray.map((date, i) => {
-          //     console.log(date.fulldate)
-          //     if(user.leaves_days.includes(date.fulldate)){
-          //       console.log('yes')
-          //     }else{
-          //       console.log('no')
-          //     }
-          //   })
-
-          // })
 
           setLinks(data.payload.links);
           setHolidaysList(newData);
@@ -221,40 +245,40 @@ const AllHolidays = () => {
   useEffect(() => {
     getDaysFunction()
   }, []);
-const getDaysFunction=()=>{
-  let year = new Date().getFullYear();
-  let month = new Date().getMonth();
+  const getDaysFunction = () => {
+    let year = new Date().getFullYear();
+    let month = new Date().getMonth();
 
-  const date = new Date(year, month, 1);
+    const date = new Date(year, month, 1);
 
-  let d = new Date();
-  var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2);
-  var curr_date = ("0" + d.getDate()).slice(-2);
-  let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`;
+    let d = new Date();
+    var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2);
+    var curr_date = ("0" + d.getDate()).slice(-2);
+    let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`;
 
-  const customDateArray = [];
-  const customDateArray2 = [];
+    const customDateArray = [];
+    const customDateArray2 = [];
 
-  while (date.getMonth() === month) {
-    customDateArray.push({
-      date: new Date(date).getDate(),
-      day: moment(date).format("dd"),
-      leave: 0,
-      fulldate: moment(date).format("YYYY-MM-DD"),
-      leave: true,
-    });
-    date.setDate(date.getDate() + 1);
-    customDateArray2.push(moment(date).format("YYYY-MM-DD"));
+    while (date.getMonth() === month) {
+      customDateArray.push({
+        date: new Date(date).getDate(),
+        day: moment(date).format("dd"),
+        leave: 0,
+        fulldate: moment(date).format("YYYY-MM-DD"),
+        leave: true,
+      });
+      date.setDate(date.getDate() + 1);
+      customDateArray2.push(moment(date).format("YYYY-MM-DD"));
+    }
+    console.log("arrayyyy ===>", customDateArray);
+    setGetDays(customDateArray);
+    setdateIndexList(customDateArray2);
   }
-  console.log("arrayyyy ===>", customDateArray);
-  setGetDays(customDateArray);
-  setdateIndexList(customDateArray2);
-}
 
 
 
 
-  console.log("getDays",getDays)
+  console.log("getDays", getDays)
 
 
   //get particular leaves according to user
@@ -324,7 +348,7 @@ const getDaysFunction=()=>{
   let newData = payload;
 
   payload.map((userone, userIndex) => {
-    userone["thisLeaves"] = userone?.leaves?.reduce(function(map, obj, i) {
+    userone["thisLeaves"] = userone?.leaves?.reduce(function (map, obj, i) {
       map[i] = obj.day;
       return Object.values(map);
     }, {});
@@ -332,7 +356,7 @@ const getDaysFunction=()=>{
   });
 
   const getFunc = (arr) => {
-    var res = arr.reduce(function(map, obj, i) {
+    var res = arr.reduce(function (map, obj, i) {
       map[i] = obj.day;
       return map;
     }, {});
@@ -352,6 +376,7 @@ const getDaysFunction=()=>{
     getDaysFunction()
     var date = link.url.split("/").pop();
     getHolidaysCalendar(date, link.url);
+
   };
 
   // const dataSearch = brands.filter((user) => {
@@ -425,10 +450,13 @@ const getDaysFunction=()=>{
     }
   }
 
-  const onChangeType = (leaveType) => {
+  const onChangeType = (leaveType, roleId) => {
+
+    
+
     setLoading(true);
     fetch(
-      `${baseUrl}/mgmt/leave-calendar/${currenetSelectedDate}?leave_type_id=${leaveType}`,
+      `${baseUrl}/mgmt/leave-calendar/${currenetSelectedDate}?leave_type_id=${leaveType}&?role_id=${roleId}`,
       {
         method: "GET",
         headers: {
@@ -442,7 +470,7 @@ const getDaysFunction=()=>{
           //@do not remove please
           let newData = data.payload.data;
           data.payload.data.map((userone, userIndex) => {
-            userone["thisLeaves"] = userone?.leaves?.reduce(function(
+            userone["thisLeaves"] = userone?.leaves?.reduce(function (
               map,
               obj,
               i
@@ -450,7 +478,7 @@ const getDaysFunction=()=>{
               map[i] = obj.day;
               return Object.values(map);
             },
-            {});
+              {});
             newData[userIndex] = userone;
           });
 
@@ -596,10 +624,10 @@ const getDaysFunction=()=>{
               placeholder="Filter by Role"
               name="type"
               onChange={(e) => {
-                onChangeType(e.target.value);
-                setSearchText(e.target.value);
+                onChangeType(e.target.value, "");
+                setsearchRole(e.target.value)
               }}
-              value={searchText}
+              value={searchRole}
             >
               <option value="">All</option>
               {leaveTypes &&
@@ -618,6 +646,12 @@ const getDaysFunction=()=>{
               className="form-control"
               placeholder="Filter by Role"
               name="type"
+              onChange={(e) => {
+                onChangeType("", e.target.value);
+                setsearchLeave(e.target.value)
+
+              }}
+              value={searchLeave}
             >
               <option value="">All</option>
               {roles &&
@@ -672,9 +706,8 @@ const getDaysFunction=()=>{
               <div
                 onClick={() => onDayClick(dayo, i)}
                 style={{ cursor: "pointer" }}
-                className={`box ${
-                  dayo.fulldate == selectedId ? "boxOuter" : ""
-                }`}
+                className={`box ${dayo.fulldate == selectedId ? "boxOuter" : ""
+                  }`}
               >
                 {/* <span className="">{dayo.day}</span> */}
                 <p style={{ marginBottom: 0 }}>{dayo.date}</p>
@@ -812,8 +845,8 @@ const getDaysFunction=()=>{
                                 leav?.status == "PENDING"
                                   ? "bg-warning"
                                   : leav?.status == "REJECTED"
-                                  ? "bg-danger"
-                                  : "bg-primary"
+                                    ? "bg-danger"
+                                    : "bg-primary"
                               }
                               style={{ marginBottom: "0", color: "white" }}
                             >

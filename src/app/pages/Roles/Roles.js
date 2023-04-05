@@ -69,7 +69,15 @@ const Roles = () => {
             .then((data) => {
                 setloading(false)
                 console.log("brands List", data.payload);
-                setroles(data.payload)
+
+                let newShifts = data.payload
+
+                data.payload.map((item, i) => {
+                    item['isLoading'] = false
+                    newShifts[i] = item
+                })
+
+                setroles(newShifts)
             })
             .catch((err) => {
                 setloading(false)
@@ -117,7 +125,7 @@ const Roles = () => {
             text: "Actions",
             formatter: columnFormatters.ActionsColumnFormatter,
             formatExtraData: {
-                attachPermissions: (item) => openAttachModal(item),
+                attachPermissions: (item, i) => openAttachModal(item, i),
                 openEditCustomerDialog: (item) => openEdit(item),
                 openDeleteCustomerDialog: (id) => opendeleteModal(id),
             },
@@ -132,8 +140,15 @@ const Roles = () => {
 
 
 
-    const openAttachModal = (item) => {
-        getPermissionsbyRole(item.id)
+    const openAttachModal = (item, index) => {
+        let arr = [...roles]
+
+
+        arr[index].isLoading = true
+
+        setroles(arr)
+
+        getPermissionsbyRole(item.id, index)
         // setSelectedId(item.id)
         // setattachModal(true)
 
@@ -192,7 +207,9 @@ const Roles = () => {
 
 
 
-    const getPermissionsbyRole = id => {
+    const getPermissionsbyRole = (id, index) => {
+
+        let arrCopy = [...roles]
         fetch(`${baseUrl}/mgmt/roles/${id}/permissions`, {
             method: 'GET',
             headers: {
@@ -211,6 +228,9 @@ const Roles = () => {
                 console.log("List", data.payload);
                 setselecetedPerm(arr)
                 setSelectedId(id)
+                arrCopy[index].isLoading = false
+
+                setroles(arrCopy)
                 setattachModal(true)
                 // if (data.metadata.success) {
 
@@ -290,6 +310,12 @@ const Roles = () => {
                 console.log(err)
             })
     }
+
+
+
+
+    console.log(roles)
+
 
     return (
         <div>
