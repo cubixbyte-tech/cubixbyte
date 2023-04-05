@@ -74,11 +74,16 @@ export default function AddUser({
   onHide,
   onChangeRole,
   editItem,
+  setStatus,
+  status
 }) {
 
 
 
-  const [status, setStatus] = useState(false)
+
+
+
+  console.log(editItem);
 
 
   const addinitialValues = {
@@ -95,7 +100,6 @@ export default function AddUser({
     date_of_birth: "",
     // status: status ? 1 : 0
   };
-  console.log(status)
   const editinitialValues = {
     username: editItem.username,
     first_name: editItem.first_name,
@@ -108,7 +112,7 @@ export default function AddUser({
     emergency_contact: editItem.emergency_contact,
     emergency_contact_name: editItem.emergency_contact_name,
     role_name: editItem ? editItem?.role[0]?.id : "",
-    status: status ? 1 : 0
+    // status: status ? 1 : 0
   };
 
   const authtoken = localStorage.getItem("userToken");
@@ -144,6 +148,29 @@ export default function AddUser({
       });
   };
 
+
+
+  function generateUsername(name) {
+    // Remove any spaces and convert name to lowercase
+    const username = name.replace(/\s+/g, '').toLowerCase();
+
+    // Generate random number between 100 and 999 (for 3 digits)
+    // or between 10 and 99 (for 2 digits)
+    const randomNumber = Math.floor(Math.random() * (900) + 100);
+
+    // Combine username and random number to form final username
+    const finalUsername = username + randomNumber.toString();
+
+    return finalUsername;
+  }
+
+
+
+
+
+
+
+
   return (
     <>
       <Formik
@@ -165,6 +192,7 @@ export default function AddUser({
           touched,
           setFieldError,
           setFieldTouched,
+          setValues
         }) => (
           <>
             <Modal.Body className="overlay overlay-block cursor-default">
@@ -183,6 +211,11 @@ export default function AddUser({
                       value={values.first_name}
                       name="first_name"
                       component={Input}
+                      // onChange={(e) => {
+                      //   setValues('first_name', e.target.value)
+                      //   console.log(e.target.value)
+                      // }
+                      // }
                       placeholder="Enter First Name"
                       maxLength={120}
                     />
@@ -193,6 +226,11 @@ export default function AddUser({
                       value={values.last_name}
                       name="last_name"
                       component={Input}
+                      onChange={(e) => {
+                        setFieldValue("last_name", e.target.value)
+                        console.log(e.target.value)
+                        setFieldValue("username", generateUsername(`${values.first_name} ${e.target.value}`))
+                      }}
                       placeholder="Enter Last Name"
                       maxLength={120}
                     />
@@ -344,18 +382,19 @@ export default function AddUser({
                       />
                     </div>
                   </div>
-                  <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Dvla Check</label>
-                    <div className="mt-2">
-                      <Switch defaultChecked={editItem?.ttc_verified} onChange={(e) => setStatus(e)} />
-                      {/* <input
-                        defaultChecked={editItem.ttc_verified}
-                        type="checkbox"
-                        onChange={e => setStatus(e.target.checked)}
-                      /> */}
+                  {
+                    Object.values(editItem).length !== 0 ?
+                      <div className="col-lg-6 col-md-6 col-sm-6">
+                        <label>Dvla Check</label>
+                        <div className="mt-2">
+                          <Switch defaultChecked={editItem?.ttc_check} onChange={(e) => setStatus(e)} />
 
-                    </div>
-                  </div>
+
+                        </div>
+                      </div>
+                      :
+                      null
+                  }
 
                 </div>
               </Form>
