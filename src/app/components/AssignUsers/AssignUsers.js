@@ -5,6 +5,7 @@ import { toast } from 'react-hot-toast';
 import { baseUrl } from '../../../services/config';
 import MultipleSelect from '../common/MultipleSelect/MultipleSelect';
 import { Checkbox, Divider } from 'antd';
+import UsersList from '../../pages/UsersList/UsersList';
 
 
 
@@ -112,13 +113,50 @@ const AssignUsers = ({
                 // setUsersList(checkboxes)
                 setUsersList(data.payload.map(item => ({ ...item, selected: false })));
                 setloading(false)
+                getAssignedUsers()
             })
             .catch((err) => {
                 setloading(false)
                 console.log(err);
             });
     };
+    const getAssignedUsers = () => {
+        setloading(true)
+        fetch(`${baseUrl}/mgmt/rotas/${rotaId}/assigned-users`, {
+            method: "GET",
+            headers: {
+                // Accept: "application/json",
+                // "Content-Type": "application/json",
+                Authorization: `Bearer ${authtoken}`,
+            },
+        })
+            .then((res) => res.json())
 
+            .then((data) => {
+    
+            console.log(data.payload,"this is yrr")
+            // let dummy=[]
+            // for (let i = 0; i < data.payload.length; i++) {
+            //      dummy[i]=data.payload[i].id
+            // }
+            // console.log(dummy,"this is dummy")
+            console.log(usersList,"yaha per userlist")
+            let arr=[70,21]
+            // setUsersList(prevData => {
+            //     const newData = [...prevData];
+            //      newData.map((item,itemIndex) =>{
+            //         if( arr.includes(item.id)){
+            //             newData[itemIndex].checked = !newData[itemIndex].checked;
+            //             return newData;
+            //         }
+            //     } );
+              
+            // });
+            })
+            .catch((err) => {
+                console.log(err);
+            });
+    };
     console.log("ye selected", usersList);
 
     const assignUsersToGroup = () => {
@@ -215,7 +253,7 @@ const AssignUsers = ({
             return newData;
         });
     };
-
+console.log(UsersList,"this is userlist ")
 
 
     return (

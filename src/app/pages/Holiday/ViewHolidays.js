@@ -57,7 +57,7 @@ const ViewHolidays = () => {
 
   const [userLeaveApplications, setUserLeaveApplications] = useState(location?.state?.state?.Obj?.leave_applications)
 
-
+const [remaingLeaves,setRemainingLeaves]=useState()
 
 
   console.log("userLeaveApplications", userLeaveApplications)
@@ -69,6 +69,7 @@ const ViewHolidays = () => {
   useEffect(() => {
     getLeaveDetails()
     getLeavesTypes()
+    getTotalLeaves()
   }, [])
 
 
@@ -223,7 +224,26 @@ const ViewHolidays = () => {
     return Math.round(moment.duration(moment(end_date, "YYYY-MM-DD").diff(moment(start_date, "YYYY-MM-DD"))).asDays()) || 1
   }
 
-
+  const getTotalLeaves = async () => {
+    await fetch(`${baseUrl}/asset/setting`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if(data.metadata){
+          if(data.metadata.success){
+            setRemainingLeaves( data.payload.leaves-parseInt(dataSearch2.length))
+            //  setRemainingLeaves()
+          }
+        }
+      })
+      .catch((err) => {
+        console.log("vehicle", err);
+      });
+  };
 
 
   return (
@@ -462,7 +482,7 @@ const ViewHolidays = () => {
                               Remaining Leaves
                             </div>
                             <div className="font-size-h5 font-weight-bolder">
-                              {userLeaveApplications?.leaves?.length - 10}
+                              {remaingLeaves}
                             </div>
                           </div>
 

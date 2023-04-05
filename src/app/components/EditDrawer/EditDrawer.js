@@ -51,12 +51,13 @@ const EditDrawer = ({
     })
     const [color, setColor] = useState(object.color)
     const [title, setTitle] = useState(object.title)
+    const [viewTitle, setviewTitle] = useState(object.title)
     const [shiftDate, setShiftdate] = useState(object.date)
     const [startTime, setstartTime] = useState(object.start ? object.start : new Date(currentDate1))
     const [endTime, setendTime] = useState(object.end ? object.end : new Date(currentDate2))
     const [isfullDay, setIsFullday] = useState(object.isFullDay)
     const [isGeoFence, setIsGeoFence] = useState(object.isGeoFense)
-    const [draft, setDraft] = useState(object.isGeoFense)
+    const [draft, setDraft] = useState(object.draft=="1"?true:false)
 
     const [addLoading, setAddLoading] = useState(false)
 
@@ -82,8 +83,10 @@ const EditDrawer = ({
         setendTime(object.end)
         setIsFullday(object.isFullDay)
         setTitle(object.title)
+        setviewTitle(object.title)
         setIsGeoFence(object.isGeoFense)
         setAddress(object.address)
+        setDraft(object.draft=="1"?true:false)
         setColor(object.color)
     }, [object.date, object.start, object.end, object.title, object.isFullDay, object.isGeoFense, object.address, object.color]);
     // On changes events
@@ -294,7 +297,7 @@ const EditDrawer = ({
             }}
             extra={
                 <Space>
-                    <h3 className='text-center'>{`Edit `}</h3>
+                    <h3 className='text-center'>{`Edit:${viewTitle}`}</h3>
                 </Space>
             }
         >

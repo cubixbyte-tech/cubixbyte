@@ -31,7 +31,16 @@ const { TextArea } = Input;
 
 
 function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
-
+ const [userDataList,setUserDataList]=useState([])
+useEffect(() => {
+    let newUsers = usersList;
+    usersList.map((userone, userIndex) => {
+        userone["name"] = `${userone.first_name} ${userone.last_name}`;
+        userone["colors"] = Math.floor(Math.random() * 16777215).toString(16);
+        newUsers[userIndex] = userone;
+      });
+      setUserDataList(newUsers)
+}, [])
 
 
 
@@ -193,10 +202,10 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
                 let newUsers = data.payload.users
 
                 data.payload.users.map((userone, userIndex) => {
-                    userone['color'] = '#FF6771'
-                    userone['name'] = `${userone.first_name} ${userone.last_name}`
-                    newUsers[userIndex] = userone
-                })
+                    userone["name"] = `${userone.first_name} ${userone.last_name}`;
+                    userone["colors"] = Math.floor(Math.random() * 16777215).toString(16);
+                    newUsers[userIndex] = userone;
+                  });
 
 
                 console.log("ye shifts hain", newShifts);
@@ -685,10 +694,24 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
                             dragTimeStep={2}
                             eventDelete={true}
                             renderScheduleEvent={(eventdata) => (
-                                <div style={{ backgroundColor: eventdata.color }} className='event-card'>
-                                    <p> {eventdata.allDay ? eventdata.allDayText : `${eventdata.start}-${eventdata.end}`}</p>
-                                    <strong>{eventdata.title.slice(0, 15)}</strong>
-                                </div>
+                                <div
+                                style={eventdata?.original.draft=="1"?{backgroundColor:"#fff",border:"1px solid red"}:{ backgroundColor: eventdata.color[0] !="#" ?"black":eventdata.color}}
+                                className="event-card"
+                              >
+                               {console.log(eventdata,"this is draf")}
+                
+                                {/* {console.log(eventdata)} */}
+                                <p 
+                                  style={eventdata?.original.draft=="1"?{color:"black"}:{ color: "#fff" }}
+                                >
+                                  {" "}
+                                  {eventdata.allDay
+                                    ? eventdata.allDayText
+                                    : `${eventdata.start}-${eventdata.end}`}
+                                </p>
+                                <strong   style={eventdata?.original.draft=="1"?{color:"black"}:{ color: "#fff" }}>{eventdata.title.slice(0, 15)}</strong>
+                                {/* <strong>{eventdata.draft}</strong> */}
+                              </div>
 
                             )}
                             renderResource={(resource) => (
@@ -700,7 +723,8 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
                               >
                                 <div className="mt-9">
                                 <div className="d-flex">
-                                <Avatar style={{ backgroundColor: `#${getColor()}`, }} alt={resource?.name?.toUpperCase()} src="#" />
+                                <Avatar style={{ backgroundColor: `#${resource.colors}`, }} alt={resource?.name?.toUpperCase()} src="#" />
+                                {console.log(resource?.colors,"this is color")}
                                   <span className="mx-1 mt-3">{resource.name}</span>
                                 </div>
                                 </div>
@@ -709,7 +733,7 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
                             )}
                             onEventClick={onEventClick}
                             // onCellClick={(args)=>console.log(args.)}
-                            resources={usersList}
+                            resources={userDataList}
                             onMonthChange={(event) => console.log(event)}
 
                         />
@@ -727,7 +751,7 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
                 }}
                 extra={
                     <Space>
-                        <h3 className='text-center'>{currentDate}</h3>
+                        <h3 className="text-center">New Shift:{currentDate}</h3>
                     </Space>
                 }
             >

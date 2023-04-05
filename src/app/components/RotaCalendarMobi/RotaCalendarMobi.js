@@ -155,12 +155,12 @@ function RotaCalendarMobi({ rotaId }) {
     getRotaCalendar();
   }, []);
 
-  const getColor = () => {
-    let color = "";
+  // const getColor = () => {
+  //   let color = "";
 
-    color = Math.floor(Math.random() * 16777215).toString(16);
-    return color;
-  };
+  //   color = Math.floor(Math.random() * 16777215).toString(16);
+  //   return color;
+  // };
 
   const getRotaCalendar = (start_date, end_date) => {
     setIsLoading(true);
@@ -190,9 +190,11 @@ function RotaCalendarMobi({ rotaId }) {
         //     id: user.id,
         //     name: `${user.first_name} ${user.last_name}`,
         //     color: user.color
-        // }));
-        let newShifts = data.payload.shifts;
+        // })); 
 
+        console.log(data.payload.shifts,"sfaf data")
+        let newShifts = data.payload.shifts;
+    
         data.payload.shifts.map((userone, userIndex) => {
           userone["resource"] = parseInt(userone.user_id);
           userone["start"] = `${userone.date}T${
@@ -211,12 +213,13 @@ function RotaCalendarMobi({ rotaId }) {
           userone["allDay"] =
             userone.full_day == "1" ? Boolean(true) : Boolean(false);
             userone["draft"] =userone.draft 
+           
           newShifts[userIndex] = userone;
         });
         let newUsers = data.payload.users;
 
         data.payload.users.map((userone, userIndex) => {
-          userone["color"] = "#FF6771";
+          userone["color"] = Math.floor(Math.random() * 16777215).toString(16);;
           userone["name"] = `${userone.first_name} ${userone.last_name}`;
           newUsers[userIndex] = userone;
         });
@@ -782,21 +785,22 @@ function RotaCalendarMobi({ rotaId }) {
             dragTimeStep={2}
             eventDelete={true}
             renderScheduleEvent={(eventdata) => (
-               
               <div
-                style={eventdata?.original.draft?{ backgroundColor:"#fff",border:"1px solid red"}:{ backgroundColor: eventdata.color }}
+                style={eventdata?.original.draft=="1"?{backgroundColor:"#fff",border:"1px solid red"}:{ backgroundColor: eventdata.color[0] !="#" ?"black":eventdata.color}}
                 className="event-card"
               >
+               {console.log(eventdata,"this is draf")}
+
                 {/* {console.log(eventdata)} */}
                 <p 
-                  style={eventdata?.original.draft?{color:"black"}:{ color: "#fff" }}
+                  style={eventdata?.original.draft=="1"?{color:"black"}:{ color: "#fff" }}
                 >
                   {" "}
                   {eventdata.allDay
                     ? eventdata.allDayText
                     : `${eventdata.start}-${eventdata.end}`}
                 </p>
-                <strong   style={eventdata?.original.draft?{color:"black"}:{ color: "#fff" }}>{eventdata.title.slice(0, 15)}</strong>
+                <strong   style={eventdata?.original.draft=="1"?{color:"black"}:{ color: "#fff" }}>{eventdata.title.slice(0, 15)}</strong>
                 {/* <strong>{eventdata.draft}</strong> */}
               </div>
             )}
@@ -809,7 +813,7 @@ function RotaCalendarMobi({ rotaId }) {
               >
                 <div className="mt-9">
                 <div className="d-flex">
-                <Avatar style={{ backgroundColor: `#${getColor()}`, }} alt={resource?.name?.toUpperCase()} src="#" />
+                <Avatar style={{ backgroundColor: `#${resource?.color}`, }} alt={resource?.name?.toUpperCase()} src="#" />
                   <span className="mx-1 mt-3">{resource.name}</span>
                 </div>
                 </div>
@@ -833,7 +837,7 @@ function RotaCalendarMobi({ rotaId }) {
         }}
         extra={
           <Space>
-            <h3 className="text-center">{currentDate}</h3>
+            <h3 className="text-center">New Shift:{currentDate}</h3>
           </Space>
         }
       >
@@ -1022,7 +1026,13 @@ function RotaCalendarMobi({ rotaId }) {
                 </Button>
 
                 <Button
-                  onClick={() => setIsDrawerOpen(false)}
+                  onClick={() => {
+                    // setDraft(false)
+                    // setIsFullday(false)
+                    // setIsGeoFence(false)
+                    setIsDrawerOpen(false)
+                  
+                  }}
                   type="link"
                   danger
                 >
