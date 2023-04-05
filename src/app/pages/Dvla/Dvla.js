@@ -193,24 +193,24 @@ export default function Dvla() {
       // sortCaret: sortCaret,
 
     },
-    {
-      dataField: "action",
-      text: "Actions",
-      formatter: columnFormatters.ActionsColumnFormatter2,
-      formatExtraData: {
-        openEditCustomerDialog: (item) => openEdit(item),
-        openDeleteCustomerDialog: (id) => {
+    // {
+    //   dataField: "action",
+    //   text: "Actions",
+    //   formatter: columnFormatters.ActionsColumnFormatter2,
+    //   formatExtraData: {
+    //     openEditCustomerDialog: (item) => openEdit(item),
+    //     openDeleteCustomerDialog: (id) => {
 
-          setdeleteModal(true)
-          setSelectedId(id)
-        },
-      },
-      classes: "text-right pr-0",
-      headerClasses: "text-right pr-3",
-      style: {
-        minWidth: "100px",
-      },
-    },
+    //       setdeleteModal(true)
+    //       setSelectedId(id)
+    //     },
+    //   },
+    //   classes: "text-right pr-0",
+    //   headerClasses: "text-right pr-3",
+    //   style: {
+    //     minWidth: "100px",
+    //   },
+    // },
   ];
 
 
