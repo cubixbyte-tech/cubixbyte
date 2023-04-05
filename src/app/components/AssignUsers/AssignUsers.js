@@ -93,35 +93,17 @@ const AssignUsers = ({
             .then((res) => res.json())
 
             .then((data) => {
+       
+                // setUsersList(data.payload);
+                getAssignedUsers(data.payload)
                 setloading(false)
-                // let arr = []
-                // data.payload.forEach(element => {
-                //     arr.push({
-                //         // ...element,
-                //         value: element.id,
-                //         label: element.username
-
-                //     })
-                // });
-
-                let checkboxes = data.payload;
-                data.payload.map((item, index) => {
-                    item["checked"] = false;
-                    checkboxes[index] = item;
-                });
-
-                // setUsersList(checkboxes)
-                setUsersList(data.payload.map(item => ({ ...item, selected: false })));
-                setloading(false)
-                getAssignedUsers()
             })
             .catch((err) => {
                 setloading(false)
                 console.log(err);
             });
     };
-    const getAssignedUsers = () => {
-        setloading(true)
+    const getAssignedUsers = (array) => {
         fetch(`${baseUrl}/mgmt/rotas/${rotaId}/assigned-users`, {
             method: "GET",
             headers: {
@@ -135,23 +117,29 @@ const AssignUsers = ({
             .then((data) => {
     
             console.log(data.payload,"this is yrr")
-            // let dummy=[]
-            // for (let i = 0; i < data.payload.length; i++) {
-            //      dummy[i]=data.payload[i].id
-            // }
+            let dummy=[]
+            for (let i = 0; i < data.payload.length; i++) {
+                 dummy[i]=data.payload[i].id
+            }
             // console.log(dummy,"this is dummy")
-            console.log(usersList,"yaha per userlist")
-            let arr=[70,21]
-            // setUsersList(prevData => {
-            //     const newData = [...prevData];
-            //      newData.map((item,itemIndex) =>{
-            //         if( arr.includes(item.id)){
-            //             newData[itemIndex].checked = !newData[itemIndex].checked;
-            //             return newData;
-            //         }
-            //     } );
-              
-            // });
+            // console.log(array,"yaha per userlist")
+            // let arr=[70,21]
+              let checkboxes = array;
+                 array.map((item, index) => {
+                if(dummy.includes(item.id)){
+                    item["checked"] = true;
+                    item["selected"] = true;
+                    checkboxes[index] = item;
+                   }else{
+                    item["checked"] = false;
+                    item["selected"] = false;
+                    checkboxes[index] = item;
+                   }
+            });
+  console.log(checkboxes,"checkbox")
+            setUsersList(checkboxes)
+
+    
             })
             .catch((err) => {
                 console.log(err);
