@@ -789,7 +789,7 @@ function RotaCalendarMobi({ rotaId }) {
                 style={eventdata?.original.draft=="1"?{backgroundColor:"#fff",border:"1px solid red"}:{ backgroundColor: eventdata.color[0] !="#" ?"black":eventdata.color}}
                 className="event-card"
               >
-               {console.log(eventdata,"this is draf")}
+               {/* {console.log(eventdata,"this is draf")} */}
 
                 {/* {console.log(eventdata)} */}
                 <p 
