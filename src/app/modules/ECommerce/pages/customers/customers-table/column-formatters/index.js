@@ -7,3 +7,4 @@ export { ActionsColumnFormatterOrder } from "./ActionsColumnFormatterOrder";
 export { ApprovedFormatter } from "./ApprovedFormatter";
 export { RejectFormatter } from "./RejectFormatter";
 export { TriActions } from "./TriActions";
+export { Leavetype } from "./Leavetype";
