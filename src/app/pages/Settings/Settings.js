@@ -35,7 +35,7 @@ const Settings = () => {
     const updateSettings = () => {
         setloading(true)
         const data = {
-            leaves
+            allow_leaves:leaves
         }
 
         fetch(`${baseUrl}/mgmt/setting/update?_method=PUT`, {
@@ -90,7 +90,7 @@ const Settings = () => {
                             <th>Actions</th>
                         </tr>
                         <tr>
-                            <td>{settingObj.leaves}</td>
+                            <td>{settingObj.allow_leaves}</td>
                             <td>
                                 <button
                                     type="button"
@@ -113,6 +113,7 @@ const Settings = () => {
                 </Modal.Header>
 
                 <Modal.Body>
+       
                     <input
                         className='form-control'
                         placeholder={`Type leaves`}
