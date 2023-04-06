@@ -77,7 +77,7 @@ export function HolidayTypes() {
     {
       dataField: "action",
       text: "Actions",
-      formatter: columnFormatters.ActionsColumnFormatter2,
+      formatter: columnFormatters.Leavetype,
       formatExtraData: {
         openEditCustomerDialog: (item) => openEdit(item),
         openDeleteCustomerDialog: (id) => {
