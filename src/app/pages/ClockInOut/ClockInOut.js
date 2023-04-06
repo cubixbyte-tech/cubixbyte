@@ -6,7 +6,8 @@ import './Clock.css'
 import { ClockCircleOutlined } from '@ant-design/icons'
 import { Link } from 'react-router-dom';
 import { baseUrl } from '../../../services/config';
-import { Spinner } from 'react-bootstrap';
+import { Spinner, Table } from 'react-bootstrap';
+import { Checkbox } from 'antd';
 const ClockInOut = () => {
 
 
@@ -62,7 +63,12 @@ const ClockInOut = () => {
       }
     }).then(res => res.json())
       .then((data) => {
-        setUsersList(data.payload)
+        let newUsers = data.payload
+        data.payload.map((userone, userIndex) => {
+          userone["color"] = Math.floor(Math.random() * 16777215).toString(16);;
+          newUsers[userIndex] = userone;
+        });
+        setUsersList(newUsers)
         setisLoading(false)
 
       }).catch(err => {
@@ -95,7 +101,101 @@ const ClockInOut = () => {
             <Spinner animation='border' />
           </div>}
 
-          <div className='row'>
+          <div id="tableboot">
+                <Table responsive>
+                  <thead>
+                    <tr id="tbl">
+                      <th>
+                      <Checkbox ></Checkbox>
+                      </th>
+                      <th  className="text-start">First name</th>
+                      <th className="text-center">Job</th>
+                      <th className="text-center">Clock in</th>
+                      <th className="text-center">Clock out</th>
+                      <th className="text-center">Total Hours</th>
+                      <th className="text-center">Regulrar Hours</th>
+                      <th className="text-center">Overtime</th>
+                      <th className="text-center">Paid time off</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+               {
+              usersList &&  usersList.map((user)=>(
+                  
+                  <tr id="clockinrow">
+                  <td className='starttworows'  style={{ textAlign: "start", }}>
+                  <Checkbox ></Checkbox>
+                  </td>
+                  <td
+                    style={{ color: "black" }}
+                    className="text-start d-flex starttworows"
+                  >
+                     <Avatar style={{ backgroundColor: `#${user?.color}`,height:"30px",width:"30px" }} alt={user?.first_name?.toUpperCase()} src="#" />
+                    <p style={{margin:"5px" , fontSize:"1.2rem"}}>{user.first_name}</p>
+                  </td>
+                  <td
+                    style={{ color: "black" }}
+                    className="text-center"
+                  >
+                        -
+                  </td>
+                  <td
+                    style={{ color: "black" }}
+                    className="text-center"
+                  >
+                        -
+               
+                  </td>
+
+                  <td
+                    style={{ color: "black" }}
+                    className="text-center"
+                  >
+                        -
+            
+                  </td>
+                  <td
+                    style={{ color: "black" }}
+                    className="text-center"
+                  >
+                        -
+             
+                  </td>
+                  <td
+                    style={{ color: "black" }}
+                    className="text-center"
+                  >
+                        -
+             
+                  </td>
+                  <td
+                    style={{ color: "black" }}
+                    className="text-center"
+                  >
+                        -
+             
+                  </td>
+                  <td
+                    style={{ color: "black" }}
+                    className="text-center"
+                  >
+                        -
+             
+                  </td>
+
+
+
+           
+                </tr>
+                ))
+               }
+               
+                  </tbody>
+                </Table>
+              </div>
+
+          {/* <div className='row'>
 
 
 
@@ -126,47 +226,8 @@ const ClockInOut = () => {
               ))
 
             }
-            {/* <div className='col-md-4'>
-              <Carder className="usersCard" variant="outlined">
-                <CardContent className='text-center'>
-                  <div style={{ display: "flex", justifyContent: "center" }}>
-                    <Avatar style={{ backgroundColor: `#${getColor()}`, height: "60px", width: "66px" }} alt={"G"} src="#" />
-                  </div>
-
-                  <h5 style={{ paddingTop: "10px" }}>
-                    Gimmi Nishim
-                  </h5>
-                  <div className='d-flex justify-content-center'>
-                    <ClockCircleOutlined style={{ marginTop: "3px", marginRight: "3px" }} />
-                    <Typography className={classes.title} color="textSecondary" gutterBottom>
-                      Clock In/Out
-                    </Typography>
-                  </div>
-                </CardContent>
-
-              </Carder>
-            </div>
-            <div className='col-md-4'>
-              <Carder className="usersCard" variant="outlined">
-                <CardContent className='text-center'>
-                  <div style={{ display: "flex", justifyContent: "center" }}>
-                    <Avatar style={{ backgroundColor: `#${getColor()}`, height: "60px", width: "66px" }} alt={"F"} src="#" />
-                  </div>
-
-                  <h5 style={{ paddingTop: "10px" }}>
-                    Fablous Forgoson
-                  </h5>
-                  <div className='d-flex justify-content-center jbss'>
-                    <ClockCircleOutlined style={{ marginTop: "3px", marginRight: "3px" }} />
-                    <Typography className={classes.title} color="textSecondary" gutterBottom>
-                      Clock In/Out
-                    </Typography>
-                  </div>
-                </CardContent>
-
-              </Carder>
-            </div> */}
-          </div>
+        
+          </div> */}
         </CardBody>
       </Card>
     </>
