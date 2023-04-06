@@ -270,7 +270,7 @@ export default function AddUser({
                       value={values.contact}
                       name="contact"
                       component={Input}
-                      type="number"
+                      type="text"
                       placeholder="Contact number"
                     // maxLength={120}
                     />
@@ -281,7 +281,7 @@ export default function AddUser({
                       value={values.emergency_contact}
                       name="emergency_contact"
                       component={Input}
-                      type="number"
+                      type="text"
                       placeholder="Emergency Contact number"
                     // maxLength={120}
                     />
@@ -383,7 +383,9 @@ export default function AddUser({
                     </div>
                   </div>
                   {
-                    Object.values(editItem).length !== 0 ?
+                    editItem ?
+                      null
+                      :
                       <div className="col-lg-6 col-md-6 col-sm-6">
                         <label>Dvla Check</label>
                         <div className="mt-2">
@@ -392,8 +394,7 @@ export default function AddUser({
 
                         </div>
                       </div>
-                      :
-                      null
+
                   }
 
                 </div>

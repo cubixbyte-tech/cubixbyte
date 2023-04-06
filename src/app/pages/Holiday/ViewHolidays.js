@@ -57,7 +57,7 @@ const ViewHolidays = () => {
 
   const [userLeaveApplications, setUserLeaveApplications] = useState(location?.state?.state?.Obj?.leave_applications)
 
-const [remaingLeaves,setRemainingLeaves]=useState()
+  const [remaingLeaves, setRemainingLeaves] = useState()
 
 
   console.log("userLeaveApplications", userLeaveApplications)
@@ -233,9 +233,9 @@ const [remaingLeaves,setRemainingLeaves]=useState()
     })
       .then((res) => res.json())
       .then((data) => {
-        if(data.metadata){
-          if(data.metadata.success){
-            setRemainingLeaves( data.payload.leaves-parseInt(dataSearch2.length))
+        if (data.metadata) {
+          if (data.metadata.success) {
+            setRemainingLeaves(data.payload.allow_leaves - parseInt(dataSearch2.length))
             //  setRemainingLeaves()
           }
         }
@@ -249,7 +249,6 @@ const [remaingLeaves,setRemainingLeaves]=useState()
   return (
     <div>
       <Toaster />
-
       <div className=''>
         <div className='row' style={{ paddingBottom: "20px", paddingTop: "10px" }}>
           {/* <div className="col-lg-3">
@@ -468,26 +467,22 @@ const [remaingLeaves,setRemainingLeaves]=useState()
                     <div className="card-spacer bg-white rounded-bottom flex-grow-2">
                       <div className="m-0">
 
-                        <div className='row'>
-                          <div className="col px-8 py-0 rolequie">
-                            <div className="font-size-sm text-muted font-weight-bold">
-                              Name
-                            </div>
-                            <div className="font-size-h5 font-weight-bolder">
-                              {location?.state?.state?.Obj.username}
-                            </div>
+                        <div className="col px-8 py-0 rolequie">
+                          <div className="font-size-sm text-muted font-weight-bold">
+                            Name
                           </div>
-                          <div className="col px-8 py-0 rolequie">
-                            <div className="font-size-sm text-muted font-weight-bold">
-                              Remaining Leaves
-                            </div>
-                            <div className="font-size-h5 font-weight-bolder">
-                              {remaingLeaves}
-                            </div>
+                          <div className="font-size-h5 font-weight-bolder">
+                            {location?.state?.state?.Obj.username}
                           </div>
-
                         </div>
-
+                        <div className="col px-8 py-0 rolequie mt-2">
+                          <div className="font-size-sm text-muted font-weight-bold">
+                            Remaining Leaves
+                          </div>
+                          <div className="font-size-h5 font-weight-bolder">
+                            {remaingLeaves}
+                          </div>
+                        </div>
 
 
 
@@ -508,6 +503,8 @@ const [remaingLeaves,setRemainingLeaves]=useState()
 
                           </div>
                         </div>
+
+
                         <div className="col px-8 py-2 rolequie">
                           <div className="font-size-sm text-muted font-weight-bold">
                             Joined At
