@@ -14,3 +14,12 @@
     letter-spacing: 0.1rem;
     margin-bottom: 1px;
 }
+.starttworows{
+    background-color: #f8f5f8 !important;
+}
+#clockinrow:hover .starttworows{
+    background-color: #f0eef1 !important;
+}
+#clockinrow:hover{
+    background-color: #f0eef1 !important;
+}
