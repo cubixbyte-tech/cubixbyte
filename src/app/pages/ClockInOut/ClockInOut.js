@@ -56,7 +56,7 @@ const ClockInOut = () => {
 
   const getUsers = () => {
     setisLoading(true)
-    fetch(`${baseUrl}/mgmt/users`, {
+    fetch(`${baseUrl}/mgmt/attendance-report`, {
       headers: {
         Authorization: `Bearer ${authtoken}`
 
@@ -65,7 +65,8 @@ const ClockInOut = () => {
       .then((data) => {
         let newUsers = data.payload
         data.payload.map((userone, userIndex) => {
-          userone["color"] = Math.floor(Math.random() * 16777215).toString(16);;
+          userone["color"] = Math.floor(Math.random() * 16777215).toString(16);
+          userone["checked"] = false;
           newUsers[userIndex] = userone;
         });
         setUsersList(newUsers)
@@ -102,98 +103,98 @@ const ClockInOut = () => {
           </div>}
 
           <div id="tableboot">
-                <Table responsive>
-                  <thead>
-                    <tr id="tbl">
-                      <th>
-                      <Checkbox ></Checkbox>
-                      </th>
-                      <th  className="text-start">First name</th>
-                      <th className="text-center">Job</th>
-                      <th className="text-center">Clock in</th>
-                      <th className="text-center">Clock out</th>
-                      <th className="text-center">Total Hours</th>
-                      <th className="text-center">Regulrar Hours</th>
-                      <th className="text-center">Overtime</th>
-                      <th className="text-center">Paid time off</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-               {
-              usersList &&  usersList.map((user)=>(
-                  
-                  <tr id="clockinrow">
-                  <td className='starttworows'  style={{ textAlign: "start", }}>
-                  <Checkbox ></Checkbox>
-                  </td>
-                  <td
-                    style={{ color: "black" }}
-                    className="text-start d-flex starttworows"
-                  >
-                     <Avatar style={{ backgroundColor: `#${user?.color}`,height:"30px",width:"30px" }} alt={user?.first_name?.toUpperCase()} src="#" />
-                    <p style={{margin:"5px" , fontSize:"1.2rem"}}>{user.first_name}</p>
-                  </td>
-                  <td
-                    style={{ color: "black" }}
-                    className="text-center"
-                  >
-                        -
-                  </td>
-                  <td
-                    style={{ color: "black" }}
-                    className="text-center"
-                  >
-                        -
-               
-                  </td>
-
-                  <td
-                    style={{ color: "black" }}
-                    className="text-center"
-                  >
-                        -
-            
-                  </td>
-                  <td
-                    style={{ color: "black" }}
-                    className="text-center"
-                  >
-                        -
-             
-                  </td>
-                  <td
-                    style={{ color: "black" }}
-                    className="text-center"
-                  >
-                        -
-             
-                  </td>
-                  <td
-                    style={{ color: "black" }}
-                    className="text-center"
-                  >
-                        -
-             
-                  </td>
-                  <td
-                    style={{ color: "black" }}
-                    className="text-center"
-                  >
-                        -
-             
-                  </td>
-
-
-
-           
+            <Table responsive>
+              <thead>
+                <tr id="tbl">
+                  <th>
+                    <Checkbox ></Checkbox>
+                  </th>
+                  <th className="text-start">First name</th>
+                  <th className="text-center">Job</th>
+                  <th className="text-center">Clock in</th>
+                  <th className="text-center">Clock out</th>
+                  <th className="text-center">Total Hours</th>
+                  <th className="text-center">Regulrar Hours</th>
+                  <th className="text-center">Overtime</th>
+                  <th className="text-center">Paid time off</th>
                 </tr>
-                ))
-               }
-               
-                  </tbody>
-                </Table>
-              </div>
+              </thead>
+
+              <tbody>
+                {
+                  usersList && usersList.map((user) => (
+
+                    <tr id="clockinrow">
+                      <td className='starttworows' style={{ textAlign: "start", }}>
+                        <Checkbox ></Checkbox>
+                      </td>
+                      <td
+                        style={{ color: "black" }}
+                        className="text-start d-flex starttworows"
+                      >
+                        <Avatar style={{ backgroundColor: `#${user?.color}`, height: "30px", width: "30px" }} alt={user?.first_name?.toUpperCase()} src="#" />
+                        <p style={{ margin: "5px", fontSize: "1.2rem" }}>{user.first_name}</p>
+                      </td>
+                      <td
+                        style={{ color: "black" }}
+                        className="text-center"
+                      >
+                        -
+                      </td>
+                      <td
+                        style={{ color: "black" }}
+                        className="text-center"
+                      >
+                        -
+
+                      </td>
+
+                      <td
+                        style={{ color: "black" }}
+                        className="text-center"
+                      >
+                        -
+
+                      </td>
+                      <td
+                        style={{ color: "black" }}
+                        className="text-center"
+                      >
+                        -
+
+                      </td>
+                      <td
+                        style={{ color: "black" }}
+                        className="text-center"
+                      >
+                        -
+
+                      </td>
+                      <td
+                        style={{ color: "black" }}
+                        className="text-center"
+                      >
+                        -
+
+                      </td>
+                      <td
+                        style={{ color: "black" }}
+                        className="text-center"
+                      >
+                        -
+
+                      </td>
+
+
+
+
+                    </tr>
+                  ))
+                }
+
+              </tbody>
+            </Table>
+          </div>
 
           {/* <div className='row'>
 
