@@ -562,6 +562,13 @@ const AllHolidays = () => {
     );
   };
 
+  const getNumberofdays=(st,ed)=>{
+    var start_date = moment(st);
+var end_date = moment(ed);
+var num_days = end_date.diff(start_date, 'days');
+return Number(num_days)+1
+  }
+
   return (
     <>
       <Paper
@@ -833,7 +840,7 @@ const AllHolidays = () => {
                         <div className="row">
                           <div className="col-md-8 text-left pt-2">
                             <p>
-                              {leav.start_date} to {leav.end_date}
+                           Duration:<b>{getNumberofdays(leav.start_date,leav.end_date)} day</b>
                             </p>
                             <p style={{ marginBottom: "0" }}>
                               {leav?.type?.name}

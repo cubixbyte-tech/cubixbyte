@@ -83,6 +83,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [view, setView] = React.useState("month");
   const [selectedObject, setSelectedObject] = useState({});
   const [editDrawerModal, setEditDrawerModal] = useState(false);
+  const [search,setSearch]=useState("")
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
   });
@@ -380,16 +381,29 @@ function RotaCalendarMobi({ rotaId }) {
 
   const onEventClick = React.useCallback((args) => {
     const event = args.event;
-    console.log(event);
+    console.log(event,"this is event");
+    if(event?.completed=="1"){
+      toast('Shif is completed you cannot edit it',
+      {
+        icon: '👏',
+        style: {
+          borderRadius: '10px',
+          background: event.color ==null?"black":event.color,
+          color: '#fff',
+        },
+      }
+    );
+    }else{
 
-    setIsEdit(true);
-    setSelectedId(event.id);
-    setSelectedObject(event);
-    // setShiftdate(event.date)
-    // setstartTime(event.start)
-    // setendTime(event.end)
-    // setTitle(event.title)
-    setEditDrawerModal(true);
+      setIsEdit(true);
+      setSelectedId(event.id);
+      setSelectedObject(event);
+      // setShiftdate(event.date)
+      // setstartTime(event.start)
+      // setendTime(event.end)
+      // setTitle(event.title)
+      setEditDrawerModal(true);
+    }
   }, []);
 
   const onClickCell = React.useCallback((args) => {
@@ -705,7 +719,13 @@ function RotaCalendarMobi({ rotaId }) {
         toast.error("Opps something wents wronge");
       });
   };
+  const dataSearch = usersList.filter((user) => {
+    let text2=search.toLowerCase()
+    const usered=text2 ? user?.name?.toLowerCase().includes(text2): true;
 
+      return  usered
+
+  });
   return (
     <div className="">
       <div className="row">
@@ -713,7 +733,7 @@ function RotaCalendarMobi({ rotaId }) {
           <label>
             <strong>Search</strong>
           </label>
-          <input placeholder="Search Users" className="form-control" />
+          <input onChange={(e)=>setSearch(e.target.value)} placeholder="Search Users" className="form-control" />
         </div>
         <div className="col-md-2 m-2">
           <label>
@@ -821,7 +841,7 @@ function RotaCalendarMobi({ rotaId }) {
             )}
             onEventClick={onEventClick}
             // onCellClick={(args)=>console.log(args.)}
-            resources={usersList}
+            resources={dataSearch}
             onMonthChange={(event) => console.log(event)}
           />
         </div>

@@ -348,8 +348,20 @@ useEffect(() => {
 
     const onEventClick = React.useCallback((args) => {
         const event = args.event;
-        console.log(event);
 
+        console.log(event);
+ if(event?.completed=="1"){
+      toast('Shif is completed you cannot edit it',
+      {
+        icon: '👏',
+        style: {
+          borderRadius: '10px',
+          background: event.color ==null?"black":event.color,
+          color: '#fff',
+        },
+      }
+    );
+    }else{
         setIsEdit(true)
         setSelectedId(event.id)
         setSelectedObject(event)
@@ -358,7 +370,7 @@ useEffect(() => {
         // setendTime(event.end)
         // setTitle(event.title)
         setEditDrawerModal(true)
-
+    }
     }, [])
 
     const onClickCell = React.useCallback((args) => {

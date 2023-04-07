@@ -245,7 +245,7 @@ const ViewHolidays = () => {
       });
   };
 
-
+console.log(location?.state?.state?.Obj)
   return (
     <div>
       <Toaster />
@@ -480,7 +480,8 @@ const ViewHolidays = () => {
                             Remaining Leaves
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {remaingLeaves}
+                          {location?.state?.state?.Obj.remaining_leaves}
+
                           </div>
                         </div>
 

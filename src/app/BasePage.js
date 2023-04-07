@@ -25,6 +25,8 @@ import StaffMatrix from "./pages/StaffMatrix/StaffMatrix";
 import ViewMatrix from "./pages/StaffMatrix/ViewMatrix";
 import Dvla from "./pages/Dvla/Dvla";
 import EmailVerify from "./pages/EmailVerify/EmailVerify";
+import {Announcement} from "./pages/Announcement/Announcement";
+
 
 const GoogleMaterialPage = lazy(() =>
   import("./modules/GoogleMaterialExamples/GoogleMaterialPage")
@@ -71,6 +73,7 @@ export default function BasePage() {
         <ContentRoute role={'admin'} path="/rota-calendar/:id" component={RotaCalendar} />
         <ContentRoute role={'admin'} path="/staff-matrix" component={StaffMatrix} />
         <ContentRoute role={'admin'} path="/view-matrix" component={ViewMatrix} />
+        <ContentRoute role={'admin'} path="/announcement" component={Announcement} />
         <ContentRoute path="/email-verify/:id/:hash" component={EmailVerify} />
         <Route path="/user-managment" component={UserManagment} />
         <Route path="/holidaytypes" component={HolidayTypes} />
