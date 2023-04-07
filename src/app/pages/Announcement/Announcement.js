@@ -4,23 +4,26 @@ import {
   CardBody,
   CardHeader,
   CardHeaderToolbar,
-} from "../../../../_metronic/_partials/controls";
+} from "../../../_metronic/_partials/controls";
 
 import { Modal, Spinner } from "react-bootstrap";
 
 import LinearProgress from "@material-ui/core/LinearProgress";
+import Addannouncement from "./Addannouncement";
 
 export function Announcement() {
-  
+
 
   const [addModal, setaddModal] = useState(false);
 
   const [editModal, seteditModal] = useState(false);
-  
-  
+  const [loading, setloading] = useState(false);
+
+
   const [selectedId, setSelectedId] = useState("");
   const [editItem, setEditItem] = useState({});
- 
+
+
 
 
 
@@ -38,7 +41,7 @@ export function Announcement() {
       {loading ? <LinearProgress /> : null}
       <Card>
         <>
-          <CardHeader title="Brands list">
+          <CardHeader title="Announcements">
             <CardHeaderToolbar>
               <button
                 type="button"
@@ -53,22 +56,26 @@ export function Announcement() {
             </CardHeaderToolbar>
           </CardHeader>
           <CardBody>
-    
+
           </CardBody>
         </>
       </Card>
       <Modal show={addModal}>
         <Modal.Header>
-          <h4>{editModal ? "Edit Brand" : "Add New Brand"}</h4>
+          <h4>{editModal ? "Edit Announcements" : "Add New Announcements"}</h4>
         </Modal.Header>
-        {/* <Addannouncement
-          editItem={editModal ? editItem : ""}
-          isEdit={editModal ? true : false}
-          saveCustomer={(values) => console.log(values)}
-          onHide={() => setaddModal(false)}
-        /> */}
+        <Addannouncement
+        // editItem={editModal ? editItem : ""}
+        // isEdit={editModal ? true : false}
+        // saveCustomer={(values) => console.log(values)}
+        // onHide={() => setaddModal(false)}
+        />
+        <Modal.Footer>
+          <button>Cancel</button>
+          <button>Add</button>
+        </Modal.Footer>
       </Modal>
- 
+
     </>
   );
 }
