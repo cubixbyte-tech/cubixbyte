@@ -8,6 +8,11 @@ import { Link } from 'react-router-dom';
 import { baseUrl } from '../../../services/config';
 import { Spinner, Table } from 'react-bootstrap';
 import { Checkbox } from 'antd';
+import moment from "moment";
+
+
+
+
 const ClockInOut = () => {
 
 
@@ -63,14 +68,15 @@ const ClockInOut = () => {
       }
     }).then(res => res.json())
       .then((data) => {
-        let newUsers = data.payload
-        data.payload.map((userone, userIndex) => {
+        let newUsers = data.payload.data
+        data.payload.data.map((userone, userIndex) => {
           userone["color"] = Math.floor(Math.random() * 16777215).toString(16);
           userone["checked"] = false;
           newUsers[userIndex] = userone;
         });
         setUsersList(newUsers)
         setisLoading(false)
+        console.log("description", newUsers)
 
       }).catch(err => {
         console.log(err)
@@ -81,10 +87,37 @@ const ClockInOut = () => {
 
 
 
+  const getHourseToString = (sT, eT) => {
+
+    const sTime = moment(sT);
+    const eTime = moment(eT);
+
+    const duration = moment.duration(eTime.diff(sTime));
+    const formattedDuration = moment
+      .utc(duration.asMilliseconds())
+      .format("HH:mm [hours]");
+    return formattedDuration;
+  };
+
+
+
+  const getOverTime = (totalHours, regularHours) => {
+
+
+    let result = 0
+    const regularDuration = moment.duration(regularHours);
+    const totalDuration = moment.duration(totalHours);
+
+    const overtimeDuration = totalDuration.subtract(regularDuration);
+    const overtimeHours = overtimeDuration.asHours();
+
+    result = overtimeHours
+    return result
+  }
+
   return (
     <>
       <Card>
-
         <CardHeader title="Clock in/out">
           <CardHeaderToolbar>
 
@@ -124,7 +157,7 @@ const ClockInOut = () => {
                 {
                   usersList && usersList.map((user) => (
 
-                    <tr id="clockinrow">
+                    <tr key={user.id} id="clockinrow">
                       <td className='starttworows' style={{ textAlign: "start", }}>
                         <Checkbox ></Checkbox>
                       </td>
@@ -139,13 +172,48 @@ const ClockInOut = () => {
                         style={{ color: "black" }}
                         className="text-center"
                       >
-                        -
+                        {
+                          user.rota_shifts.map((shift) => (
+                            <div key={shift.id}>
+                              <span>{shift.title}</span>
+                              {/* {
+                                shift.attendance.map(atten => (
+                                  <>
+                                    <span>{atten.action} at {atten.time}</span>
+                                    <span>{atten.action} at {atten.time}</span>
+                                  </>
+                                ))
+                              } */}
+
+                            </div>
+                          ))
+                        }
                       </td>
                       <td
                         style={{ color: "black" }}
                         className="text-center"
                       >
-                        -
+                        {
+                          user.rota_shifts.map((shift) => (
+                            <div key={shift.id}>
+                              {
+                                shift.full_day ?
+                                  'All day'
+                                  :
+                                  shift.attendance[0]?.action + " " + shift.attendance[0]?.time
+                              }
+                              {/* {
+                                shift.attendance.map(atten => (
+                                  <>
+                                    <span>{atten.action} at {atten.time}</span>
+                  
+                                  </>
+                                ))
+                              } */}
+
+                            </div>
+                          ))
+                        }
 
                       </td>
 
@@ -153,28 +221,75 @@ const ClockInOut = () => {
                         style={{ color: "black" }}
                         className="text-center"
                       >
-                        -
+                        {
+                          user.rota_shifts.map((shift) => (
+                            <div key={shift.id}>
+                              {
+                                shift.full_day ?
+                                  'All day'
+                                  :
+                                  shift.attendance[1]?.action + " " + shift.attendance[1]?.time
+                              }
+                            </div>
+                          ))
+                        }
 
                       </td>
                       <td
                         style={{ color: "black" }}
                         className="text-center"
                       >
-                        -
+                        {
+                          user.rota_shifts.map((shift) => (
+                            <div key={shift.id}>
+                              {
+                                shift.full_day ?
+                                  'All day'
+                                  :
+                                  getHourseToString(`${shift.date}T${shift.attendance[0]?.time}`, `${shift.date}T${shift.attendance[1]?.time}`)
+
+                              }
+                            </div>
+                          ))
+                        }
+
 
                       </td>
                       <td
                         style={{ color: "black" }}
                         className="text-center"
                       >
-                        -
+                        {
+                          user.rota_shifts.map((shift) => (
+                            <div key={shift.id}>
+                              {
+                                shift.full_day ?
+                                  'All day'
+                                  :
+                                  getHourseToString(`${shift.date}T${shift.start_time}`, `${shift.date}T${shift.end_time}`)
+
+                              }
+                            </div>
+                          ))
+                        }
 
                       </td>
                       <td
                         style={{ color: "black" }}
                         className="text-center"
                       >
-                        -
+                        {
+                          user.rota_shifts.map((shift) => (
+                            <div key={shift.id}>
+                              {
+                                shift.full_day ?
+                                  'All day'
+                                  :
+                                  getOverTime(getHourseToString(`${shift.date}T${shift.attendance[0]?.time}`, `${shift.date}T${shift.attendance[1]?.time}`), getHourseToString(`${shift.date}T${shift.start_time}`, `${shift.date}T${shift.end_time}`))
+                              }
+                            </div>
+                          ))
+                        }
 
                       </td>
                       <td

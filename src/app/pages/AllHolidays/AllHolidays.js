@@ -452,7 +452,7 @@ const AllHolidays = () => {
 
   const onChangeType = (leaveType, roleId) => {
 
-    
+
 
     setLoading(true);
     fetch(
@@ -562,11 +562,11 @@ const AllHolidays = () => {
     );
   };
 
-  const getNumberofdays=(st,ed)=>{
+  const getNumberofdays = (st, ed) => {
     var start_date = moment(st);
-var end_date = moment(ed);
-var num_days = end_date.diff(start_date, 'days');
-return Number(num_days)+1
+    var end_date = moment(ed);
+    var num_days = end_date.diff(start_date, 'days');
+    return Number(num_days) + 1
   }
 
   return (
@@ -840,7 +840,8 @@ return Number(num_days)+1
                         <div className="row">
                           <div className="col-md-8 text-left pt-2">
                             <p>
-                           Duration:<b>{getNumberofdays(leav.start_date,leav.end_date)} day</b>
+                              {/* Duration: */}
+                              <b>{getNumberofdays(leav.start_date, leav.end_date)} {getNumberofdays(leav.start_date, leav.end_date) == 1 ? 'day' : 'days'}</b>
                             </p>
                             <p style={{ marginBottom: "0" }}>
                               {leav?.type?.name}

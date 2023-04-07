@@ -1,8 +1,19 @@
 import React from 'react'
 
 const Addannouncement = () => {
+
+
+
+  
+
+
+
   return (
-    <div>Addannouncement</div>
+    <div>
+      <div className='col-md-12'>
+          <input placeholder='enter' />
+      </div>
+    </div>
   )
 }
 
