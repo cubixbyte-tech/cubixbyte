@@ -20,8 +20,9 @@ const ClockInOut = () => {
   const authtoken = localStorage.getItem("userToken");
 
   const [isLoading, setisLoading] = useState(false)
-  const [shiftDate,setShiftDate]=useState("")
+  const [shiftDate, setShiftDate] = useState("")
 
+  const [searchDate, setsearchDate] = useState([])
 
 
 
@@ -116,12 +117,32 @@ const ClockInOut = () => {
   }
   const dateFiltration = (date, dateString) => {
     setShiftDate(dateString)
-  // console.log(newData, dateString);
-};
+    setsearchDate(dateString)
+    console.log(dateString);
+  };
 
 
 
 
+  console.log(searchDate)
+
+  const filteredData = usersList.filter(user => {
+    const shifts = user.rota_shifts;
+    for (let i = 0; i < shifts.length; i++) {
+      if (shifts[i].date == searchDate) {
+        return true;
+      }
+    }
+    return false;
+  });
+  
+  const filteredUsers = searchDate ? 
+  usersList.filter(user =>
+    user.rota_shifts.some(shift => shift.date === searchDate)
+  ) : 
+  usersList;
+
+  console.log("filteredArr",filteredUsers)
 
   return (
     <>
@@ -131,13 +152,13 @@ const ClockInOut = () => {
 
           </CardHeaderToolbar>
         </CardHeader>
-       
+
         <CardBody>
-           <div className='row'>
-          <div className='col-md-3'>
-          <DatePicker onChange={dateFiltration} />
+          <div className='row'>
+            <div className='col-md-3'>
+              <DatePicker onChange={dateFiltration} />
+            </div>
           </div>
-        </div>
           {isLoading && <div
             style={{
               display: 'flex',
