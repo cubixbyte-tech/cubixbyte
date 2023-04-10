@@ -25,11 +25,6 @@ export function Announcement() {
 
 
 
-
-
-
-
-
   const openEdit = (item) => {
     setEditItem(item);
     seteditModal(true);
@@ -60,7 +55,9 @@ export function Announcement() {
           </CardBody>
         </>
       </Card>
-      <Modal show={addModal}>
+      <Modal
+        animation={true}
+        show={addModal}>
         <Modal.Header>
           <h4>{editModal ? "Edit Announcements" : "Add New Announcements"}</h4>
         </Modal.Header>
@@ -71,8 +68,8 @@ export function Announcement() {
         // onHide={() => setaddModal(false)}
         />
         <Modal.Footer>
-          <button>Cancel</button>
-          <button>Add</button>
+          <button onClick={() => setaddModal(false)} className="btn btn-danger">Cancel</button>
+          <button className="btn btn-success">Add</button>
         </Modal.Footer>
       </Modal>
 
