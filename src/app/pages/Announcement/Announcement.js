@@ -5,13 +5,36 @@ import {
   CardHeader,
   CardHeaderToolbar,
 } from "../../../_metronic/_partials/controls";
-
+// import './announce.scss'
 import { Modal, Spinner } from "react-bootstrap";
+import { makeStyles } from '@material-ui/core/styles';
+import {Card as Muicard}  from '@material-ui/core';
+import CardActionArea from '@material-ui/core/CardActionArea';
+import CardActions from '@material-ui/core/CardActions';
+import CardContent from '@material-ui/core/CardContent';
+import CardMedia from '@material-ui/core/CardMedia';
+import Button from '@material-ui/core/Button';
+import Typography from '@material-ui/core/Typography';
+import SVG from "react-inlinesvg";
+
+
 
 import LinearProgress from "@material-ui/core/LinearProgress";
 import Addannouncement from "./Addannouncement";
+import { baseUrl } from "../../../services/config";
+import { toAbsoluteUrl } from "../../../_metronic/_helpers";
 
 export function Announcement() {
+  const useStyles = makeStyles({
+    root: {
+      maxWidth: 345,
+      height: 330,
+    },
+    media: {
+      height: 200,
+    },
+  });
+  const authtoken = localStorage.getItem("userToken");
 
 
   const [addModal, setaddModal] = useState(false);
@@ -22,7 +45,11 @@ export function Announcement() {
 
   const [selectedId, setSelectedId] = useState("");
   const [editItem, setEditItem] = useState({});
+  const [announce, setAnnounce] = useState([]);
 
+useEffect(() => {
+  getAnnounce()
+}, [])
 
 
   const openEdit = (item) => {
@@ -31,6 +58,25 @@ export function Announcement() {
     setaddModal(true);
   };
 
+  const getAnnounce = async () => {
+    await fetch(`${baseUrl}/mgmt/announcements`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        console.log(data,"======")
+        setAnnounce(data.payload)
+      })
+      .catch((err) => {
+        console.log("", err);
+      });
+  };
+
+
+  const classes = useStyles();
   return (
     <>
       {loading ? <LinearProgress /> : null}
@@ -51,7 +97,53 @@ export function Announcement() {
             </CardHeaderToolbar>
           </CardHeader>
           <CardBody>
+              <div className="row">
+           {
+            announce && announce.map((item)=>(
+              <div className="col-md-4">
+   <Muicard className={classes.root}>
+      <CardActionArea>
+        <CardMedia
+          className={classes.media}
+          image={item?.image?.url}
+          title="Contemplative Reptile"
+        />
+        <CardContent>
+          <Typography gutterBottom variant="h5" component="h2">
+          { item.title}
 
+          </Typography>
+          <Typography variant="body2" color="textSecondary" component="p">
+         { item.description}
+          </Typography>
+        </CardContent>
+
+      </CardActionArea>
+      <CardActions style={{justifyContent:"center"}}>
+      <a
+        className="btn btn-icon btn-light btn-hover-danger btn-sm"
+      >
+        <span className="svg-icon svg-icon-md svg-icon-danger">
+          <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
+        </span>
+      </a>
+      <a
+        className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
+      >
+        <span className="svg-icon svg-icon-md svg-icon-primary">
+          <SVG
+            src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
+          />
+        </span>
+      </a>
+        
+      </CardActions>
+
+    </Muicard>
+             </div> 
+            ))
+           } 
+                </div>  
           </CardBody>
         </>
       </Card>
@@ -62,15 +154,11 @@ export function Announcement() {
           <h4>{editModal ? "Edit Announcements" : "Add New Announcements"}</h4>
         </Modal.Header>
         <Addannouncement
-        // editItem={editModal ? editItem : ""}
-        // isEdit={editModal ? true : false}
-        // saveCustomer={(values) => console.log(values)}
-        // onHide={() => setaddModal(false)}
+      editItem={editModal ? editItem : ""}
+      reload={getAnnounce}
+      isEdit={editModal ? true : false}
+      onHide={() => setaddModal(false)}
         />
-        <Modal.Footer>
-          <button onClick={() => setaddModal(false)} className="btn btn-danger">Cancel</button>
-          <button className="btn btn-success">Add</button>
-        </Modal.Footer>
       </Modal>
 
     </>
