@@ -104,16 +104,17 @@ const GroupCard = ({
     return (
         <Card
             hoverable
-
             style={{
                 width: 270,
                 margin: 10
             }}
             cover={
                 <img
+                    onClick={() => gotToCalendar(`/rota-calendar/${item.id}`)}
                     alt="example"
                     src="https://app.connecteam.com/images/categories/shift-scheduler/calendar-icon@2x.svg"
                 />
+
             }
             actions={[
                 groupDropDown(),
@@ -123,11 +124,16 @@ const GroupCard = ({
             loading={loading}
         >
             <Skeleton loading={loading} avatar active>
-                <Meta
-                    // avatar={<Avatar src="https://joeschmoe.io/api/v1/random" />}
-                    title={item.name}
-                    description="Job Scheduling"
-                />
+                <div
+                    onClick={() => gotToCalendar(`/rota-calendar/${item.id}`)}
+                >
+                    <Meta
+
+                        // avatar={<Avatar src="https://joeschmoe.io/api/v1/random" />}
+                        title={item.name}
+                        description="Job Scheduling"
+                    />
+                </div>
 
                 <div onClick={() => gotToCalendar(`/rota-calendar/${item.id}`)} className='d-flex align-items-center justify-content-between'>
                     <div>

@@ -83,7 +83,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [view, setView] = React.useState("month");
   const [selectedObject, setSelectedObject] = useState({});
   const [editDrawerModal, setEditDrawerModal] = useState(false);
-  const [search,setSearch]=useState("")
+  const [search, setSearch] = useState("")
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
   });
@@ -193,17 +193,15 @@ function RotaCalendarMobi({ rotaId }) {
         //     color: user.color
         // })); 
 
-        console.log(data.payload.shifts,"sfaf data")
+        console.log(data.payload.shifts, "sfaf data")
         let newShifts = data.payload.shifts;
-    
+
         data.payload.shifts.map((userone, userIndex) => {
           userone["resource"] = parseInt(userone.user_id);
-          userone["start"] = `${userone.date}T${
-            userone.start_time ? userone.start_time : "00:00:00"
-          }`;
-          userone["end"] = `${userone.date}T${
-            userone.end_time ? userone.end_time : "00:00:00"
-          }`;
+          userone["start"] = `${userone.date}T${userone.start_time ? userone.start_time : "00:00:00"
+            }`;
+          userone["end"] = `${userone.date}T${userone.end_time ? userone.end_time : "00:00:00"
+            }`;
           userone["isFullDay"] =
             userone.full_day == "1" ? Boolean(true) : Boolean(false);
           userone["isGeoFense"] =
@@ -213,8 +211,8 @@ function RotaCalendarMobi({ rotaId }) {
           // userone['timeShow'] = `${userone.title}`
           userone["allDay"] =
             userone.full_day == "1" ? Boolean(true) : Boolean(false);
-            userone["draft"] =userone.draft 
-           
+          userone["draft"] = userone.draft
+
           newShifts[userIndex] = userone;
         });
         let newUsers = data.payload.users;
@@ -381,19 +379,19 @@ function RotaCalendarMobi({ rotaId }) {
 
   const onEventClick = React.useCallback((args) => {
     const event = args.event;
-    console.log(event,"this is event");
-    if(event?.completed=="1"){
+    console.log(event, "this is event");
+    if (event?.completed == "1") {
       toast('Shif is completed you cannot edit it',
-      {
-        icon: '👏',
-        style: {
-          borderRadius: '10px',
-          background: event.color ==null?"black":event.color,
-          color: '#fff',
-        },
-      }
-    );
-    }else{
+        {
+          icon: '👏',
+          style: {
+            borderRadius: '10px',
+            background: event.color == null ? "black" : event.color,
+            color: '#fff',
+          },
+        }
+      );
+    } else {
 
       setIsEdit(true);
       setSelectedId(event.id);
@@ -501,7 +499,7 @@ function RotaCalendarMobi({ rotaId }) {
       latitude: isGeoFence ? latitude : null,
       longitude: isGeoFence ? longitude : null,
       address: isGeoFence ? address : null,
-      draft:draft?1:0
+      draft: draft ? 1 : 0
     };
 
     let s = `${new Date(startTime).getHours()}:${new Date(
@@ -521,8 +519,8 @@ function RotaCalendarMobi({ rotaId }) {
       latitude: isGeoFence ? latitude : null,
       longitude: isGeoFence ? longitude : null,
       address: isGeoFence ? address : null,
-      draft:draft?1:0
-      // start_time: startTime,
+      draft: draft ? 1 : 0,
+      start_time: formatedStartTime,
       // end_time: !isfullDay && endTime
     };
 
@@ -674,7 +672,7 @@ function RotaCalendarMobi({ rotaId }) {
       latitude: some.latitude != null ? some.latitude : "",
       longitude: some.longitude != null ? some.longitude : "",
       address: some.address != null ? some.address : "",
-      draft:draft?1:0
+      draft: draft ? 1 : 0
 
     };
     const data2 = {
@@ -682,17 +680,18 @@ function RotaCalendarMobi({ rotaId }) {
       title: some.title,
       date: formetTime(some.end),
       full_day: some.full_day,
-      // start_time:some.start_time !=null ?some.start_time:"00:00:00",
+      start_time: some.start_time != null ? some.start_time : "00:00:00",
       // end_time: some.end_time !=null?some.end_time:"00:00:00" ,
       color: some.color != null ? some.color : "",
       geo_fence: some.geo_fence,
       latitude: some.latitude != null ? some.latitude : "",
       longitude: some.longitude != null ? some.longitude : "",
       address: some.address != null ? some.address : "",
-      draft:some.draft
+      draft: some.draft
 
     };
-    console.log(data, "this is api data");
+    // console.log(data, "this is api data");
+    // console.log(data, "this is api data");
     fetch(`${baseUrl}/mgmt/rota-shifts/${some.id}?_method=PUT `, {
       method: "POST",
       headers: {
@@ -720,12 +719,19 @@ function RotaCalendarMobi({ rotaId }) {
       });
   };
   const dataSearch = usersList.filter((user) => {
-    let text2=search.toLowerCase()
-    const usered=text2 ? user?.name?.toLowerCase().includes(text2): true;
-
-      return  usered
+    let text2 = search.toLowerCase()
+    const usered = text2 ? user?.name?.toLowerCase().includes(text2) : true;
+    return usered
 
   });
+
+
+
+
+
+  console.log(dataSearch)
+
+
   return (
     <div className="">
       <div className="row">
@@ -733,7 +739,7 @@ function RotaCalendarMobi({ rotaId }) {
           <label>
             <strong>Search</strong>
           </label>
-          <input onChange={(e)=>setSearch(e.target.value)} placeholder="Search Users" className="form-control" />
+          <input onChange={(e) => setSearch(e.target.value)} placeholder="Search Users" className="form-control" />
         </div>
         <div className="col-md-2 m-2">
           <label>
@@ -806,21 +812,21 @@ function RotaCalendarMobi({ rotaId }) {
             eventDelete={true}
             renderScheduleEvent={(eventdata) => (
               <div
-                style={eventdata?.original.draft=="1"?{backgroundColor:"#fff",border:"1px solid red"}:{ backgroundColor: eventdata.color[0] !="#" ?"black":eventdata.color}}
+                style={eventdata?.original.draft == "1" ? { backgroundColor: "#fff", border: "1px solid red" } : { backgroundColor: eventdata.color[0] != "#" ? "black" : eventdata.color }}
                 className="event-card"
               >
-               {/* {console.log(eventdata,"this is draf")} */}
+                {/* {console.log(eventdata,"this is draf")} */}
 
                 {/* {console.log(eventdata)} */}
-                <p 
-                  style={eventdata?.original.draft=="1"?{color:"black"}:{ color: "#fff" }}
+                <p
+                  style={eventdata?.original.draft == "1" ? { color: "black" } : { color: "#fff" }}
                 >
                   {" "}
                   {eventdata.allDay
                     ? eventdata.allDayText
                     : `${eventdata.start}-${eventdata.end}`}
                 </p>
-                <strong   style={eventdata?.original.draft=="1"?{color:"black"}:{ color: "#fff" }}>{eventdata.title.slice(0, 15)}</strong>
+                <strong style={eventdata?.original.draft == "1" ? { color: "black" } : { color: "#fff" }}>{eventdata.title.slice(0, 15)}</strong>
                 {/* <strong>{eventdata.draft}</strong> */}
               </div>
             )}
@@ -832,10 +838,10 @@ function RotaCalendarMobi({ rotaId }) {
                 trigger="hover"
               >
                 <div className="mt-9">
-                <div className="d-flex">
-                <Avatar style={{ backgroundColor: `#${resource?.color}`, }} alt={resource?.name?.toUpperCase()} src="#" />
-                  <span className="mx-1 mt-3">{resource.name}</span>
-                </div>
+                  <div className="d-flex">
+                    <Avatar style={{ backgroundColor: `#${resource?.color}`, }} alt={resource?.name?.toUpperCase()} src="#" />
+                    <span className="mx-1 mt-3">{resource.name}</span>
+                  </div>
                 </div>
               </Popover>
             )}
@@ -994,11 +1000,11 @@ function RotaCalendarMobi({ rotaId }) {
                   {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
                   <FormControlLabel
                     value="start"
-                    control={<Switch color="primary" 
-                    value={draft} onChange={check => {
-                      console.log('Checking', check.target.checked)
-                      setDraft(check.target.checked)
-                  }}
+                    control={<Switch color="primary"
+                      value={draft} onChange={check => {
+                        console.log('Checking', check.target.checked)
+                        setDraft(check.target.checked)
+                      }}
                     />}
                     label="Draft"
                     labelPlacement="start"
@@ -1051,7 +1057,7 @@ function RotaCalendarMobi({ rotaId }) {
                     // setIsFullday(false)
                     // setIsGeoFence(false)
                     setIsDrawerOpen(false)
-                  
+
                   }}
                   type="link"
                   danger
