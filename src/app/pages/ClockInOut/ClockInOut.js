@@ -7,7 +7,7 @@ import { ClockCircleOutlined } from '@ant-design/icons'
 import { Link } from 'react-router-dom';
 import { baseUrl } from '../../../services/config';
 import { Spinner, Table } from 'react-bootstrap';
-import { Checkbox } from 'antd';
+import { Checkbox, DatePicker } from 'antd';
 import moment from "moment";
 
 
@@ -20,7 +20,7 @@ const ClockInOut = () => {
   const authtoken = localStorage.getItem("userToken");
 
   const [isLoading, setisLoading] = useState(false)
-
+  const [shiftDate,setShiftDate]=useState("")
 
 
 
@@ -114,6 +114,14 @@ const ClockInOut = () => {
     result = overtimeHours
     return result
   }
+  const dateFiltration = (date, dateString) => {
+    setShiftDate(dateString)
+  // console.log(newData, dateString);
+};
+
+
+
+
 
   return (
     <>
@@ -123,7 +131,13 @@ const ClockInOut = () => {
 
           </CardHeaderToolbar>
         </CardHeader>
+       
         <CardBody>
+           <div className='row'>
+          <div className='col-md-3'>
+          <DatePicker onChange={dateFiltration} />
+          </div>
+        </div>
           {isLoading && <div
             style={{
               display: 'flex',
