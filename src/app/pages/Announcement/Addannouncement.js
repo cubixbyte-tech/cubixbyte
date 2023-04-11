@@ -1,5 +1,5 @@
 
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useState } from 'react'
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
@@ -9,18 +9,15 @@ import { baseUrl } from '../../../services/config';
 import { toast } from 'react-hot-toast';
 
 const Addannouncement = ({
-  onHide,reload,editItem 
+  onHide,reload,editItem
+   
 }) => {
-
+console.log(editItem)
   const [loading, setloading] = useState(false)
-  const [description, setDescription] = useState('')
-  const [link, setlink] = useState('')
-  const [type, settype] = useState('')
   const [image, setimage] = useState('')
   const [imgShow, setimgShow] = useState('')
   const [imgError, setimgError] = useState('')
   const authtoken = localStorage.getItem("userToken");
-
 
   const CustomerEditSchema = Yup.object().shape({
     title: Yup.string().required("title is required"),
@@ -86,8 +83,8 @@ setloading(false)
   });
   }
   const options = [
-    { value: '1', label: 'Static' },
-    { value: '2', label: 'Slider' },
+    { value: '1', label: 'STATIC' },
+    { value: '2', label: 'SLIDER' },
   ];
   
   return (
@@ -151,10 +148,13 @@ setloading(false)
       </div>
       
       {
-        imgShow &&
-        <img style={{ border: '2px solid black', padding: 10 }} src={imgShow} height={100} width={100} />
+        imgShow ?
+        <img style={{ border: '2px solid black', padding: 10 }} src={imgShow} height={100} width={100} />:
+        editItem ?
+        <img style={{ border: '2px solid black', padding: 10 }} src={editItem.image.url} height={100} width={100} />:''
 
       }
+     
 
 <div className='col-md-12 mt-4'>
 <label htmlFor="type">Select an option:</label>
@@ -192,7 +192,7 @@ setloading(false)
   </button>
   <> </>
   <button
-    // disabled={loading}
+    disabled={loading}
     type="submit"
     // onClick={() =>  handleSubmit(values)}
     className="btn btn-primary btn-elevate"

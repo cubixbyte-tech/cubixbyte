@@ -5,7 +5,7 @@ import {
   CardHeader,
   CardHeaderToolbar,
 } from "../../../_metronic/_partials/controls";
-// import './announce.scss'
+import './announce.scss'
 import { Modal, Spinner } from "react-bootstrap";
 import { makeStyles } from '@material-ui/core/styles';
 import {Card as Muicard}  from '@material-ui/core';
@@ -16,6 +16,8 @@ import CardMedia from '@material-ui/core/CardMedia';
 import Button from '@material-ui/core/Button';
 import Typography from '@material-ui/core/Typography';
 import SVG from "react-inlinesvg";
+import DeleteModal from "../../components/DeleteModal/DeleteModal";
+
 
 
 
@@ -26,10 +28,7 @@ import { toAbsoluteUrl } from "../../../_metronic/_helpers";
 
 export function Announcement() {
   const useStyles = makeStyles({
-    root: {
-      maxWidth: 345,
-      height: 330,
-    },
+   
     media: {
       height: 200,
     },
@@ -38,7 +37,7 @@ export function Announcement() {
 
 
   const [addModal, setaddModal] = useState(false);
-
+  const [deleteModal, setdeleteModal] = useState(false);
   const [editModal, seteditModal] = useState(false);
   const [loading, setloading] = useState(false);
 
@@ -59,6 +58,7 @@ useEffect(() => {
   };
 
   const getAnnounce = async () => {
+    setloading(true)
     await fetch(`${baseUrl}/mgmt/announcements`, {
       method: "GET",
       headers: {
@@ -67,10 +67,13 @@ useEffect(() => {
     })
       .then((res) => res.json())
       .then((data) => {
+    setloading(false)
         console.log(data,"======")
         setAnnounce(data.payload)
       })
       .catch((err) => {
+    setloading(false)
+
         console.log("", err);
       });
   };
@@ -101,26 +104,31 @@ useEffect(() => {
            {
             announce && announce.map((item)=>(
               <div className="col-md-4">
-   <Muicard className={classes.root}>
+   <div className="annouccard">
       <CardActionArea>
         <CardMedia
           className={classes.media}
           image={item?.image?.url}
-          title="Contemplative Reptile"
+          // title="Contemplative Reptile"
         />
-        <CardContent>
+        <CardContent style={{height:"100px"}}>
           <Typography gutterBottom variant="h5" component="h2">
           { item.title}
 
           </Typography>
           <Typography variant="body2" color="textSecondary" component="p">
-         { item.description}
+         {item?.description.length > 70
+														? item?.description.substr(0, 70) + "..."
+														: item?.description}
           </Typography>
         </CardContent>
 
       </CardActionArea>
       <CardActions style={{justifyContent:"center"}}>
       <a
+      onClick={()=>{
+        setSelectedId(item.id)
+        setdeleteModal(true)}}
         className="btn btn-icon btn-light btn-hover-danger btn-sm"
       >
         <span className="svg-icon svg-icon-md svg-icon-danger">
@@ -128,6 +136,7 @@ useEffect(() => {
         </span>
       </a>
       <a
+      onClick={()=>openEdit(item)}
         className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
       >
         <span className="svg-icon svg-icon-md svg-icon-primary">
@@ -139,7 +148,7 @@ useEffect(() => {
         
       </CardActions>
 
-    </Muicard>
+    </div>
              </div> 
             ))
            } 
@@ -160,6 +169,14 @@ useEffect(() => {
       onHide={() => setaddModal(false)}
         />
       </Modal>
+      <DeleteModal
+        HideModal={() => setdeleteModal(false)}
+        visible={deleteModal}
+        // id={SelectedId}
+        method="DELETE"
+        reload={getAnnounce}
+        url={`${baseUrl}/mgmt/announcements/${selectedId}`}
+      />
 
     </>
   );
