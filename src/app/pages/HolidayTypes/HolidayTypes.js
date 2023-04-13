@@ -13,7 +13,7 @@ import { useCustomersUIContext } from "../../modules/ECommerce/pages/customers/C
 import * as columnFormatters from "../../modules/ECommerce/pages/customers/customers-table/column-formatters";
 import * as uiHelpers from "../../modules/ECommerce/pages/customers/CustomersUIHelpers";
 import { Pagination } from '../../../_metronic/_partials/controls'
-import { Modal } from "react-bootstrap";
+import { Modal,Spinner } from "react-bootstrap";
 import { HolidayTypeModel } from "./HolidayTypeModel";
 import { useHistory, useParams } from "react-router-dom";
 import { useEffect } from "react";
@@ -21,9 +21,10 @@ import { LinearProgress } from "@material-ui/core";
 import { debounce } from "lodash";
 import { baseUrl } from "../../../services/config";
 import DeleteModal from "../../components/DeleteModal/DeleteModal";
+import { toast } from 'react-hot-toast'
 
 export function HolidayTypes() {
-  
+
   const authtoken = localStorage.getItem("userToken");
   const [addModal, setaddModal] = useState(false);
   const [deleteModal, setdeleteModal] = useState(false);
@@ -32,6 +33,11 @@ export function HolidayTypes() {
   const [loading, setloading] = useState(false)
   const [list, setList] = useState([])
   const [selectedId, setSelectedId] = useState("")
+  const [leaves, setleaves] = useState('')
+
+  const [leaveModal,setleaveModal] = useState(false)
+
+
   ////for pagination
   const initialFilter = {
     pageNumber: 1,
@@ -40,6 +46,8 @@ export function HolidayTypes() {
 
   const [queryParams, setQueryParamsBase] = useState(initialFilter);
   const customersUIContext = useCustomersUIContext();
+  const [settingObj, setsettingObj] = useState({})
+
   useEffect(() => {
     getHoliDaysTypes();
   }, []);
@@ -125,6 +133,56 @@ export function HolidayTypes() {
     });
   };
 
+  useEffect(() => {
+    getSettings()
+}, [])
+
+
+const getSettings = () => {
+    fetch(`${baseUrl}/asset/setting`)
+        .then(res => res.json())
+        .then(data => {
+            setsettingObj(data.payload)
+        })
+        .catch(err => {
+            console.log(err)
+        })
+}
+
+
+  
+  const updateSettings = () => {
+    setloading(true)
+    const data = {
+        allow_leaves:leaves
+    }
+
+    fetch(`${baseUrl}/mgmt/setting/update?_method=PUT`, {
+        method: 'POST',
+        headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${authtoken}`,
+        },
+        body: JSON.stringify(data)
+    })
+        .then(res => res.json())
+        .then(data => {
+            if (data.metadata.success) {
+                toast.success(data.metadata.message)
+                setaddModal(false)
+                getSettings()
+                setloading(false)
+            }
+            // setsettingObj(data.payload)
+        })
+        .catch(err => {
+            console.log(err)
+            setloading(false)
+
+        })
+}
+
 
   return (
     <>
@@ -141,6 +199,17 @@ export function HolidayTypes() {
               }}
             >
               New Type
+            </button>
+
+            <button
+              type="button"
+              className="btn btn-primary ml-2"
+              onClick={() => {
+                setleaveModal(true)
+            
+              }}
+            >
+              Annual Leave
             </button>
           </CardHeaderToolbar>
         </CardHeader>
@@ -196,6 +265,48 @@ export function HolidayTypes() {
         url={`${baseUrl}/mgmt/leave-types/${selectedId}`}
         reload={getHoliDaysTypes}
       />
+
+      <Modal
+        onHide={() => setleaveModal(false)}
+        show={leaveModal}>
+        <Modal.Header>
+          <Modal.Title>Update Leaves</Modal.Title>
+        </Modal.Header>
+
+        <Modal.Body>
+
+          <input
+            className='form-control'
+            placeholder={`Type leaves`}
+            defaultValue={settingObj.leaves}
+
+            onChange={(e) => setleaves(e.target.value)}
+          />
+
+
+        </Modal.Body>
+        <Modal.Footer>
+          {
+            loading ?
+              <Spinner color='green' animation='border' />
+              : <>
+
+                <button
+                  onClick={() => setleaveModal(false)}
+                  className='btn btn-danger'>
+                  Cancel
+                </button>
+
+                <button
+                  onClick={() => updateSettings()}
+                  className='btn btn-primary'>
+                  Update
+                </button>
+
+              </>
+          }
+        </Modal.Footer>
+      </Modal>
 
     </>
 

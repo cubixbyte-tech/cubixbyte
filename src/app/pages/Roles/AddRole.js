@@ -144,6 +144,7 @@ export default function AddRole({
                             </button>
                             <> </>
                             <button
+                                disabled={actionsLoading}
                                 type="submit"
                                 onClick={() => handleSubmit()}
                                 className="btn btn-primary btn-elevate"
@@ -154,6 +155,7 @@ export default function AddRole({
                     </>
                 )}
             </Formik>
+
         </>
     );
 }

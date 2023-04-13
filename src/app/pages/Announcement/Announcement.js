@@ -8,7 +8,7 @@ import {
 import './announce.scss'
 import { Modal, Spinner } from "react-bootstrap";
 import { makeStyles } from '@material-ui/core/styles';
-import {Card as Muicard}  from '@material-ui/core';
+import { Card as Muicard } from '@material-ui/core';
 import CardActionArea from '@material-ui/core/CardActionArea';
 import CardActions from '@material-ui/core/CardActions';
 import CardContent from '@material-ui/core/CardContent';
@@ -28,7 +28,7 @@ import { toAbsoluteUrl } from "../../../_metronic/_helpers";
 
 export function Announcement() {
   const useStyles = makeStyles({
-   
+
     media: {
       height: 200,
     },
@@ -46,9 +46,9 @@ export function Announcement() {
   const [editItem, setEditItem] = useState({});
   const [announce, setAnnounce] = useState([]);
 
-useEffect(() => {
-  getAnnounce()
-}, [])
+  useEffect(() => {
+    getAnnounce()
+  }, [])
 
 
   const openEdit = (item) => {
@@ -67,12 +67,12 @@ useEffect(() => {
     })
       .then((res) => res.json())
       .then((data) => {
-    setloading(false)
-        console.log(data,"======")
+        setloading(false)
+        console.log(data, "======")
         setAnnounce(data.payload)
       })
       .catch((err) => {
-    setloading(false)
+        setloading(false)
 
         console.log("", err);
       });
@@ -100,59 +100,60 @@ useEffect(() => {
             </CardHeaderToolbar>
           </CardHeader>
           <CardBody>
-              <div className="row">
-           {
-            announce && announce.map((item)=>(
-              <div className="col-md-4">
-   <div className="annouccard">
-      <CardActionArea>
-        <CardMedia
-          className={classes.media}
-          image={item?.image?.url}
-          // title="Contemplative Reptile"
-        />
-        <CardContent style={{height:"100px"}}>
-          <Typography gutterBottom variant="h5" component="h2">
-          { item.title}
+            <div className="row">
+              {
+                announce && announce.map((item) => (
+                  <div className="col-md-4">
+                    <div className="annouccard">
+                      <CardActionArea>
+                        <CardMedia
+                          className={classes.media}
+                          image={item?.image?.url}
+                        // title="Contemplative Reptile"
+                        />
+                        <CardContent style={{ height: "100px" }}>
+                          <Typography gutterBottom variant="h5" component="h2">
+                            {item.title}
 
-          </Typography>
-          <Typography variant="body2" color="textSecondary" component="p">
-         {item?.description.length > 70
-														? item?.description.substr(0, 70) + "..."
-														: item?.description}
-          </Typography>
-        </CardContent>
+                          </Typography>
+                          <Typography variant="body2" color="textSecondary" component="p">
+                            {item?.description.length > 70
+                              ? item?.description.substr(0, 70) + "..."
+                              : item?.description}
+                          </Typography>
+                        </CardContent>
 
-      </CardActionArea>
-      <CardActions style={{justifyContent:"center"}}>
-      <a
-      onClick={()=>{
-        setSelectedId(item.id)
-        setdeleteModal(true)}}
-        className="btn btn-icon btn-light btn-hover-danger btn-sm"
-      >
-        <span className="svg-icon svg-icon-md svg-icon-danger">
-          <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
-        </span>
-      </a>
-      <a
-      onClick={()=>openEdit(item)}
-        className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
-      >
-        <span className="svg-icon svg-icon-md svg-icon-primary">
-          <SVG
-            src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
-          />
-        </span>
-      </a>
-        
-      </CardActions>
+                      </CardActionArea>
+                      <CardActions style={{ justifyContent: "center" }}>
+                        <a
+                          onClick={() => {
+                            setSelectedId(item.id)
+                            setdeleteModal(true)
+                          }}
+                          className="btn btn-icon btn-light btn-hover-danger btn-sm"
+                        >
+                          <span className="svg-icon svg-icon-md svg-icon-danger">
+                            <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
+                          </span>
+                        </a>
+                        <a
+                          onClick={() => openEdit(item)}
+                          className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
+                        >
+                          <span className="svg-icon svg-icon-md svg-icon-primary">
+                            <SVG
+                              src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
+                            />
+                          </span>
+                        </a>
 
-    </div>
-             </div> 
-            ))
-           } 
-                </div>  
+                      </CardActions>
+
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
           </CardBody>
         </>
       </Card>
@@ -163,10 +164,10 @@ useEffect(() => {
           <h4>{editModal ? "Edit Announcements" : "Add New Announcements"}</h4>
         </Modal.Header>
         <Addannouncement
-      editItem={editModal ? editItem : ""}
-      reload={getAnnounce}
-      isEdit={editModal ? true : false}
-      onHide={() => setaddModal(false)}
+          editItem={editModal ? editItem : ""}
+          reload={getAnnounce}
+          isEdit={editModal ? true : false}
+          onHide={() => setaddModal(false)}
         />
       </Modal>
       <DeleteModal

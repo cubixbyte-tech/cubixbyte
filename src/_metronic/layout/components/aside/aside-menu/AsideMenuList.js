@@ -112,7 +112,7 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Roles</span>
                       </NavLink>
                     </li>
-                    <li
+                    {/* <li
                       className={`menu-item ${getMenuItemActive("/permissions")}`}
                       aria-haspopup="true"
                     >
@@ -122,7 +122,7 @@ export function AsideMenuList({ layoutProps }) {
                         </i>
                         <span className="menu-text">Permissions</span>
                       </NavLink>
-                    </li>
+                    </li> */}
 
 
 
@@ -169,7 +169,7 @@ export function AsideMenuList({ layoutProps }) {
                       </NavLink>
                     </li>
                     <li
-                      className={`menu-item ${getMenuItemActive("/holiday")}`}
+                      className={`menu-item ${getMenuItemActive("/allHolidays")}`}
                       aria-haspopup="true"
                     >
                       <NavLink className="menu-link" to="/allHolidays">

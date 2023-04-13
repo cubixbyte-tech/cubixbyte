@@ -10,7 +10,7 @@ import {
 import { baseUrl } from "../../../services/config";
 import EquipmentCard from "../../components/EquipmentCard/EquipmentCard";
 import UsePagination from "../../components/Pagination/UsePagination";
-
+import { Pagination } from 'antd';
 
 export default function Equipments() {
 
@@ -110,6 +110,7 @@ export default function Equipments() {
             links={links}
             onPaginate={onPaginate}
           />
+
         </>
 
     );

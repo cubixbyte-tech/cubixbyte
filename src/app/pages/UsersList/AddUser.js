@@ -77,14 +77,7 @@ export default function AddUser({
   setStatus,
   status
 }) {
-
-
-
-
-
-
   console.log(editItem);
-
 
   const addinitialValues = {
     username: "",
