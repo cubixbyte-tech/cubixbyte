@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Modal } from "react-bootstrap";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
@@ -36,6 +36,26 @@ export function HolidayTypeModel({
   const addinitialValues = {
     name: "",
   };
+
+
+
+  useEffect(() => {
+    getSettings()
+}, [])
+
+
+const getSettings = () => {
+    fetch(`${baseUrl}/asset/setting`)
+        .then(res => res.json())
+        .then(data => {
+            setsettingObj(data.payload)
+            setleaves(data?.payload?.allow_leaves)
+        })
+        .catch(err => {
+            console.log(err)
+        })
+}
+
 
   const handleSubmit = (values) => {
     // setLoading(true)
@@ -179,8 +199,7 @@ export function HolidayTypeModel({
                         <input
                           className='form-control'
                           placeholder={`Type leaves`}
-                          defaultValue={settingObj.leaves}
-
+                          value={leaves}
                           onChange={(e) => setleaves(e.target.value)}
                         />
 
