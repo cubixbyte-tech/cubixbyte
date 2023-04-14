@@ -184,6 +184,7 @@ const RotaGroup = () => {
                                                 loading={loading}
                                                 index={index}
                                                 item={item}
+                                                refresh={getRotaGroups}
                                             />
                                         })
                                     }

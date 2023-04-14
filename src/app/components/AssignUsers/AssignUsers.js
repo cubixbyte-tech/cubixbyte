@@ -18,7 +18,8 @@ const AssignUsers = ({
     visible,
     reload,
     rotaId,
-    setModalVisibility
+    setModalVisibility,
+    refresh
 }) => {
 
 
@@ -93,7 +94,7 @@ const AssignUsers = ({
             .then((res) => res.json())
 
             .then((data) => {
-       
+
                 // setUsersList(data.payload);
                 getAssignedUsers(data.payload)
                 setloading(false)
@@ -115,31 +116,31 @@ const AssignUsers = ({
             .then((res) => res.json())
 
             .then((data) => {
-    
-            console.log(data.payload,"this is yrr")
-            let dummy=[]
-            for (let i = 0; i < data.payload.length; i++) {
-                 dummy[i]=data.payload[i].id
-            }
-            // console.log(dummy,"this is dummy")
-            // console.log(array,"yaha per userlist")
-            // let arr=[70,21]
-              let checkboxes = array;
-                 array.map((item, index) => {
-                if(dummy.includes(item.id)){
-                    item["checked"] = true;
-                    item["selected"] = true;
-                    checkboxes[index] = item;
-                   }else{
-                    item["checked"] = false;
-                    item["selected"] = false;
-                    checkboxes[index] = item;
-                   }
-            });
-  console.log(checkboxes,"checkbox")
-            setUsersList(checkboxes)
 
-    
+                console.log(data.payload, "this is yrr")
+                let dummy = []
+                for (let i = 0; i < data.payload.length; i++) {
+                    dummy[i] = data.payload[i].id
+                }
+                // console.log(dummy,"this is dummy")
+                // console.log(array,"yaha per userlist")
+                // let arr=[70,21]
+                let checkboxes = array;
+                array.map((item, index) => {
+                    if (dummy.includes(item.id)) {
+                        item["checked"] = true;
+                        item["selected"] = true;
+                        checkboxes[index] = item;
+                    } else {
+                        item["checked"] = false;
+                        item["selected"] = false;
+                        checkboxes[index] = item;
+                    }
+                });
+                console.log(checkboxes, "checkbox")
+                setUsersList(checkboxes)
+
+
             })
             .catch((err) => {
                 console.log(err);
@@ -173,6 +174,7 @@ const AssignUsers = ({
                     toast.success(data.metadata.message)
                     setAssignLoading(false)
                     setModalVisibility(false)
+                    refresh()
                 } else if (data.metadata.success) {
                     Object.values(data.metadata.message).map(msg => {
                         toast.error(msg)
@@ -241,7 +243,7 @@ const AssignUsers = ({
             return newData;
         });
     };
-console.log(UsersList,"this is userlist ")
+    console.log(UsersList, "this is userlist ")
 
 
     return (

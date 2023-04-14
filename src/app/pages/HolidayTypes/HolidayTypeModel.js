@@ -23,6 +23,8 @@ export function HolidayTypeModel({
   const [logo, setlogo] = useState();
   const [checked, setChecked] = useState();
   const authtoken = localStorage.getItem("userToken");
+  const [leaves, setleaves] = useState('')
+  const [settingObj, setsettingObj] = useState({})
 
   const CustomerEditSchema = Yup.object().shape({
     name: Yup.string().required("Name is required"),
@@ -60,10 +62,20 @@ export function HolidayTypeModel({
         resp.json().then((data) => {
           if (data.metadata) {
             if (data.metadata.success) {
-              reload();
-              onHide();
-              setlogo("");
-              toast.success(data.metadata.message);
+              if (editItem.name == 'Annual leave') {
+
+                updateSettings()
+                reload();
+                onHide();
+                setlogo("");
+                toast.success(data.metadata.message);
+              } else {
+                reload();
+                onHide();
+                setlogo("");
+                toast.success(data.metadata.message);
+
+              }
             } else if (!data.metadata.success) {
               Object.values(data.metadata.message).map((msg) => {
                 toast.error(msg);
@@ -79,6 +91,43 @@ export function HolidayTypeModel({
         onHide();
       });
   };
+
+
+
+
+  const updateSettings = () => {
+
+    const data = {
+      allow_leaves: leaves
+    }
+
+    setTimeout(() => {
+      fetch(`${baseUrl}/mgmt/setting/update?_method=PUT`, {
+        method: 'POST',
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authtoken}`,
+        },
+        body: JSON.stringify(data)
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.metadata.success) {
+            toast.success(data.metadata.message)
+            // getSettings()
+
+          }
+          // setsettingObj(data.payload)
+        })
+        .catch(err => {
+          console.log(err)
+
+
+        })
+    }, 2000);
+
+  }
 
   return (
     <>
@@ -110,7 +159,7 @@ export function HolidayTypeModel({
                       name="name"
                     />
                   </div>
-                  <div className="col-lg-1 col-md-1 col-sm-1 mt-3">
+                  <div className="col-lg-1 col-md-1 col-sm-1 mt-1">
                     <label>Paid</label>
                     <input type="checkbox" style={{ display: "none" }} />
                     <label className="checkbox checkbox-lg checkbox-single">
@@ -123,6 +172,22 @@ export function HolidayTypeModel({
                       <span />
                     </label>
                   </div>
+                  {
+                    editItem.name == 'Annual leave' ?
+                      <div className="col-lg-6 col-md-6 col-sm-6 mt-3">
+                        <label>Leaves</label>
+                        <input
+                          className='form-control'
+                          placeholder={`Type leaves`}
+                          defaultValue={settingObj.leaves}
+
+                          onChange={(e) => setleaves(e.target.value)}
+                        />
+
+                      </div>
+                      : null
+
+                  }
                   <div className="col-md-12 mt-5">
                     <label>Please select image</label>
                   </div>
@@ -139,15 +204,21 @@ export function HolidayTypeModel({
                       }}
                     >
                       <img
-                        style={{ height: 100, width: 100 }}
+                        style={{
+                          height: 100,
+                          width: 100,
+                          // aspectRatio:3/2,
+                          // objectFit:'contain',
+                          // mixBlendMode:'color-burn'
+                        }}
                         // src={toAbsoluteUrl("/media/logos/upload-icons.png")}
                         src={
                           logo
                             ? URL.createObjectURL(logo)
                             : editItem
-                            ? editItem.image?.url
-                            : `${toAbsoluteUrl(
-                                "/media/logos/upload-icons.png"
+                              ? editItem.icon?.url
+                              : `${toAbsoluteUrl(
+                                "https://www.pngarts.com/files/2/Upload-Transparent-Images.png"
                               )}`
                         }
                       />
@@ -161,7 +232,7 @@ export function HolidayTypeModel({
                       onChange={(e) => {
                         setlogo(e.target.files[0]);
                       }}
-                      // onChange={(e) => handleChange(e.target.files[0])}
+                    // onChange={(e) => handleChange(e.target.files[0])}
                     />
                   </div>
                 </div>

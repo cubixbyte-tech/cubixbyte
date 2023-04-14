@@ -211,7 +211,7 @@ export default function UsersList() {
 
   const options = {
     custom: true,
-    totalSize: brands.length,
+    totalSize: dataSearch?.length,
     sizePerPageList: uiHelpers.sizePerPageList,
     sizePerPage: queryParams.pageSize,
     page: queryParams.pageNumber,
@@ -339,6 +339,10 @@ export default function UsersList() {
     // const citationSearchData = text4 ? user?.citations_ref?.toLowerCase().includes(text4) : true;
     return topicSearchData && appellantSearchData && sectionSearchData
   });
+
+
+
+  console.log("after searched ",dataSearch)
 
   return (
     <>

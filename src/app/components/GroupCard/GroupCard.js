@@ -37,7 +37,8 @@ const GroupCard = ({
     loading,
     item,
     onEditClick,
-    onDeleteClick
+    onDeleteClick,
+    refresh
 }) => {
 
     const classes = useStyles();
@@ -77,6 +78,7 @@ const GroupCard = ({
                     rotaId={item.id}
                     visible={assignModal}
                     setModalVisibility={(bol) => setAssignModal(bol)}
+                    refresh={refresh}
 
                 />
 

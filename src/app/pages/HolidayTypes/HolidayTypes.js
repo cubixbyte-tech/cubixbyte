@@ -201,7 +201,7 @@ const getSettings = () => {
               New Type
             </button>
 
-            <button
+            {/* <button
               type="button"
               className="btn btn-primary ml-2"
               onClick={() => {
@@ -210,7 +210,7 @@ const getSettings = () => {
               }}
             >
               Annual Leave
-            </button>
+            </button> */}
           </CardHeaderToolbar>
         </CardHeader>
 

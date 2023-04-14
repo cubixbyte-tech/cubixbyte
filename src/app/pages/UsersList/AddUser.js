@@ -22,22 +22,32 @@ import { useField, useFormikContext } from "formik";
 import Select from "react-select";
 import { Switch } from "antd";
 
+
+//regx 
+
+const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
+
+
+
 // Validation schema
 const CustomerEditSchema = Yup.object().shape({
   username: Yup.string().required("Username is required"),
   first_name: Yup.string().required("First Name is required"),
   last_name: Yup.string().required("Last Name is required"),
   email: Yup.string()
+    .matches(emailRegex,'Must be correct Email')
     .email("Email must be correct")
     .required("Email is required"),
-  contact: Yup.string().required("Contact is required"),
-  address: Yup.string().required("Address in required"),
-  employment_start_date: Yup.date().required("Start date in required"),
-  date_of_birth: Yup.date().required("Date of birth in required"),
+  contact: Yup.string().required("Contact number is required"),
+  address: Yup.string().required("Address is required"),
+  employment_start_date: Yup.date().required("Start date is required"),
+  date_of_birth: Yup.date().required("Date of birth is required"),
   emergency_contact: Yup.string().required(
-    "Emergency Contact number in required"
+    "Emergency Contact number is required"
   ),
-  role_name: Yup.string().required("Role in required"),
+  role_name: Yup.string().required("Role is required"),
+  emergency_contact_name: Yup.string().required("Emergency Contact Name is required"),
+
 });
 
 const colourStyles = {
@@ -299,7 +309,7 @@ export default function AddUser({
                       value={values.emergency_contact_name}
                       name="emergency_contact_name"
                       component={Input}
-                      placeholder="EnterEmergency Contact Name"
+                      placeholder="Enter Emergency Contact Name"
                     />
                   </div>
                 </div>
@@ -354,9 +364,9 @@ export default function AddUser({
                       values={values.role_name}
                     />
                     {errors.role_name && touched.role_name && (
-                      <div style={{ color: "red", marginTop: ".5rem" }}>
+                      <span style={{ color: "red", marginTop: ".5rem" }}>
                         {errors.role_name}
-                      </div>
+                      </span>
                     )}
                     {/* {errors.role_name && (
                       <div className="text-danger feedback">
@@ -401,7 +411,7 @@ export default function AddUser({
                   <button
                     type="button"
                     onClick={onHide}
-                    className="btn btn-light btn-elevate"
+                    className="btn btn-light btn-danger"
                   >
                     Cancel
                   </button>

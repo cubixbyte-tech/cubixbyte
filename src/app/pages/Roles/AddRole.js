@@ -6,6 +6,7 @@ import React, { useEffect } from "react";
 import { Modal } from "react-bootstrap";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
+import { debounce } from 'lodash';
 import {
     Input,
     Select,
@@ -86,6 +87,13 @@ export default function AddRole({
     }
 
 
+    const handleSubmit = debounce((values, actions) => {
+        // Your API call or form submission logic here
+        saveCustomer(values)
+      }, 500); // Adjust the delay time (in milliseconds) as needed
+      
+
+
     return (
         <>
             <Formik
@@ -93,10 +101,10 @@ export default function AddRole({
                 initialValues={customer}
                 validationSchema={CustomerEditSchema}
                 onSubmit={(values) => {
-                    saveCustomer(values);
+                    handleSubmit(values);
                 }}
             >
-                {({ handleSubmit }) => (
+                {({ handleSubmit,isSubmitting }) => (
                     <>
                         <Modal.Body className="overlay overlay-block cursor-default">
                             {actionsLoading && (
@@ -138,16 +146,16 @@ export default function AddRole({
                             <button
                                 type="button"
                                 onClick={onHide}
-                                className="btn btn-light btn-elevate"
+                                className="btn btn-light btn-danger"
                             >
                                 Cancel
                             </button>
                             <> </>
                             <button
-                                disabled={actionsLoading}
+                                disabled={isSubmitting}
                                 type="submit"
-                                onClick={() => handleSubmit()}
-                                className="btn btn-primary btn-elevate"
+                                // onClick={() => handleSubmit()}
+                                className="btn btn-primary btn-success"
                             >
                                 Save
                             </button>
