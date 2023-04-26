@@ -139,7 +139,7 @@ export function AsideMenuList({ layoutProps }) {
                 aria-haspopup="true"
                 data-menu-toggle="hover"
               >
-                <NavLink className="menu-link menu-toggle" to="/holiday">
+                <NavLink className="menu-link menu-toggle" to="/leaveholidays">
                   <span className="svg-icon menu-icon">
                     <SVG
                       src={toAbsoluteUrl("/media/svg/icons/Communication/Add-user.svg")}
@@ -157,10 +157,10 @@ export function AsideMenuList({ layoutProps }) {
                 </span>
               </li> */}
                     <li
-                      className={`menu-item ${getMenuItemActive("/holiday")}`}
+                      className={`menu-item ${getMenuItemActive("/leaveholidays")}`}
                       aria-haspopup="true"
                     >
-                      <NavLink className="menu-link" to="/holiday">
+                      <NavLink className="menu-link" to="/leaveholidays">
                         <i className="menu-bullet menu-bullet-dot">
                           <span />
                         </i>

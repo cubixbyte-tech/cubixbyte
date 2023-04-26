@@ -480,7 +480,7 @@ console.log(location?.state?.state?.Obj)
                             Remaining Leaves
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                          {location?.state?.state?.Obj.remaining_leaves}
+                          {location?.state?.state?.Obj.leave_applications_count}
 
                           </div>
                         </div>

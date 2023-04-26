@@ -155,7 +155,7 @@ export default function AddRole({
                                 disabled={isSubmitting}
                                 type="submit"
                                 // onClick={() => handleSubmit()}
-                                className="btn btn-primary btn-success"
+                                className="btn btn-primary"
                             >
                                 Save
                             </button>

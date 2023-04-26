@@ -17,49 +17,58 @@ const EquipmentImageModal = ({
 
     const authtoken = localStorage.getItem("userToken");
 
-
+    const [imgError, setImgError] = useState('')
     const [loading, setLoading] = useState(false);
-    const [imageUrl, setImageUrl] = useState();
+    const [imageUrl, setImageUrl] = useState('');
 
 
     const handleChange = (file) => {
+        setImgError('')
         setImageUrl(file)
     }
 
 
 
     const uploadImage = () => {
-        setLoading(true)
-        let formdata = new FormData()
 
-        formdata.append('image', imageUrl)
+        if (imageUrl == '') {
+            setImgError('Please select Image')
+        } else {
+            setImgError('')
+            setLoading(true)
+            let formdata = new FormData()
 
-        fetch(`${baseUrl}/mgmt/equipment/${id}?_method=PUT`, {
-            method: 'POST',
-            headers: {
-                Authorization: `Bearer ${authtoken}`,
-            },
-            body: formdata
-        }).then(res => res.json())
-            .then((data) => {
-                if (data.metadata.success) {
-                    console.log(data)
+            formdata.append('image', imageUrl)
+
+            fetch(`${baseUrl}/mgmt/equipment/${id}?_method=PUT`, {
+                method: 'POST',
+                headers: {
+                    Authorization: `Bearer ${authtoken}`,
+                },
+                body: formdata
+            }).then(res => res.json())
+                .then((data) => {
+                    if (data.metadata.success) {
+                        console.log(data)
+                        setLoading(false)
+                        hideModal()
+                        reloadfunc()
+                        toast.success(data.metadata.message)
+                    } else if (!data.metadata.success) {
+                        Object.values(data.metadata.message).map((msg) => {
+                            toast.error(msg)
+                            setLoading(false)
+                        })
+                    } else {
+                        toast.error(`Something went wrong :(`)
+                        setLoading(false)
+
+                    }
+                }).catch(err => {
                     setLoading(false)
-                    hideModal()
-                    reloadfunc()
-                    toast.success(data.metadata.message)
-                } else if (!data.metadata.success) {
-                    Object.values(data.metadata.message).map((msg) => {
-                        toast.error(msg)
-                    })
-                } else {
-                    toast.error(`Something went wrong :(`)
-
-                }
-            }).catch(err => {
-                setLoading(false)
-                console.log(err)
-            })
+                    console.log(err)
+                })
+        }
 
     }
 
@@ -99,6 +108,7 @@ const EquipmentImageModal = ({
                         accept="image/png, image/jpeg"
                         onChange={(e) => handleChange(e.target.files[0])}
                     />
+                    {imgError && <span className='text-danger'>{imgError}</span>}
 
                 </>
             </Modal.Body>

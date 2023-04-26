@@ -33,7 +33,7 @@ export function DatePickerField({ ...props }) {
         }}
       />
       {errors[field.name] && touched[field.name] ? (
-        <div className="invalid-datepicker-feedback">
+        <div className="invalid-datepicker-feedback text-danger">
           {errors[field.name].toString()}
         </div>
       ) : (

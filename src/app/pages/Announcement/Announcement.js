@@ -103,22 +103,23 @@ export function Announcement() {
             <div className="row">
               {
                 announce && announce.map((item) => (
-                  <div className="col-md-4">
+                  <div style={{height:430}} className="col-md-6">
                     <div className="annouccard">
                       <CardActionArea>
+
                         <CardMedia
                           className={classes.media}
                           image={item?.image?.url}
                         // title="Contemplative Reptile"
                         />
-                        <CardContent style={{ height: "100px" }}>
+                        <CardContent>
                           <Typography gutterBottom variant="h5" component="h2">
-                            {item.title}
+                            {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
 
                           </Typography>
                           <Typography variant="body2" color="textSecondary" component="p">
-                            {item?.description.length > 70
-                              ? item?.description.substr(0, 70) + "..."
+                            {item?.description.length > 100
+                              ? item?.description.slice(0, 100) + "..."
                               : item?.description}
                           </Typography>
                         </CardContent>

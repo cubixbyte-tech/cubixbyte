@@ -216,7 +216,7 @@ export default function Orders() {
 
     const options = {
         custom: true,
-        totalSize: brands.length,
+        totalSize: brands?.length,
         sizePerPageList: uiHelpers.sizePerPageList,
         sizePerPage: queryParams.pageSize,
         page: queryParams.pageNumber,
