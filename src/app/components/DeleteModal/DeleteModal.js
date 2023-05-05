@@ -17,7 +17,8 @@ const DeleteModal = ({
     console.log(url)
 
 
-    const cancelSub = () => {
+    const cancelSub = (e) => {
+        e.preventDefault()
         setLoading(true)
         fetch(url, {
             method,
@@ -53,7 +54,7 @@ const DeleteModal = ({
             <Modal.Header>
                 <Modal.Title>Delete</Modal.Title>
             </Modal.Header>
-            {
+          {
                 loading ?
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 10 }}>
                         <Spinner animation='border' color='green' />

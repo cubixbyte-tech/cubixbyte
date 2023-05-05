@@ -73,6 +73,7 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
     const [view, setView] = React.useState('month');
     const [selectedObject, setSelectedObject] = useState({})
     const [editDrawerModal, setEditDrawerModal] = useState(false)
+    const [search, setSearch] = useState("")
     const [calView, setCalView] = React.useState(
         {
             calendar: { labels: true }
@@ -531,10 +532,10 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
                     setTitle('')
                     setConfirmModal(false)
                 } else if (!data.metadata.success) {
-                    Object.values(data.metadata.message).map(msg => {
-                        toast.error(msg)
+                  
+                        toast.error(data.metadata.message)
                         setAddLoading(false)
-                    })
+            
                 } else {
                     toast.error(`Something went wrong`)
                     setAddLoading(false)
@@ -631,6 +632,12 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
         const formattedDuration = moment.utc(duration.asMilliseconds()).format('HH:mm [hours]');
         return formattedDuration
     }
+    const dataSearch = usersList.filter((user) => {
+        let text2 = search.toLowerCase()
+        const usered = text2 ? user?.name?.toLowerCase().includes(text2) : true;
+        return usered
+    
+      });
 
     return (
         <div className=''>
@@ -638,7 +645,7 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
             <div className='row'>
                 <div className='col-md-2 m-2'>
                     <label><strong>Search</strong></label>
-                    <input placeholder='Search Users' className='form-control' />
+                    <input onChange={(e) => setSearch(e.target.value)} placeholder='Search Users' className='form-control' />
                 </div>
                 <div className='col-md-2 m-2'>
                     <label><strong>View</strong></label>
@@ -745,7 +752,7 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
                             )}
                             onEventClick={onEventClick}
                             // onCellClick={(args)=>console.log(args.)}
-                            resources={userDataList}
+                            resources={dataSearch}
                             onMonthChange={(event) => console.log(event)}
 
                         />
