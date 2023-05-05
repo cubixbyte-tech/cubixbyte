@@ -244,7 +244,7 @@ const Roles = () => {
 
     const getPermissions = () => {
         setloading(true)
-        fetch(`${baseUrl}/mgmt/permissions`, {
+        fetch(`${baseUrl}/asset/permissions`, {
             method: "GET",
             headers: {
                 Accept: "application/json",

@@ -25,13 +25,14 @@ import LinearProgress from "@material-ui/core/LinearProgress";
 import Addannouncement from "./Addannouncement";
 import { baseUrl } from "../../../services/config";
 import { toAbsoluteUrl } from "../../../_metronic/_helpers";
+import { Tooltip } from "antd";
 
 export function Announcement() {
   const useStyles = makeStyles({
 
     media: {
-      height: 200,
-      width: '100%'
+      // height: 200,
+      // width: '100%'
     },
   });
   const authtoken = localStorage.getItem("userToken");
@@ -109,29 +110,21 @@ export function Announcement() {
             <div className="row">
               {
                 announce && announce.map((item) => (
-                  <div style={{ height: 430 }} className="col-md-6">
+                  <div style={{ height: 430 }} className="col-md-6 mt-5">
                     <div className="annouccard">
                       <CardActionArea>
 
-                        <CardMedia
-                          className={classes.media}
-                          image={item?.image?.url}
-
-                        // title="Contemplative Reptile"
-                        />
+                        <div style={{height:"200px",width:"100&"}}>
+                      <img style={{height:"100%",width:"100%"}}  src={item?.image?.url}/>
+                        </div>
                         <CardContent>
                           <Typography gutterBottom variant="h5" component="h2">
                             {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
                           </Typography>
-                          <Typography>{item?.description.slice(0, 50)}</Typography>
-                          <button onClick={handleExpandClick} className="border-0 bg-white text-info">See More</button>
-                          <Collapse in={expanded} timeout="auto" unmountOnExit>
-                            <CardContent>
-                              <Typography paragraph variant="body2" color="textSecondary" component="p">
-                                {item?.description}
-                              </Typography>
-                            </CardContent>
-                          </Collapse>
+                          <Tooltip placement="top" title={item?.description}>
+                          <Typography style={{width:"fit-content"}}>{item?.description.length>50? item?.description.slice(0, 50)+"....":item?.description}</Typography>
+                          </Tooltip>
+          
                         </CardContent>
 
                       </CardActionArea>

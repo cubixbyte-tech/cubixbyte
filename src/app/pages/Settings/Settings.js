@@ -59,11 +59,15 @@ const Settings = () => {
                         setaddModal(false)
                         getSettings()
                         setloading(false)
+                        setleaves("")
+                    }else{
+                    toast.error(data.metadata.message)
+                        setloading(false)
                     }
                     // setsettingObj(data.payload)
                 })
                 .catch(err => {
-                    console.log(err)
+                    toast.success(err)
                     setloading(false)
 
                 })
@@ -142,7 +146,9 @@ const Settings = () => {
                             : <>
 
                                 <button
-                                    onClick={() => setaddModal(false)}
+                                    onClick={() => {
+                                        setleaves('')
+                                        setaddModal(false)}}
                                     className='btn btn-danger'>
                                     Cancel
                                 </button>

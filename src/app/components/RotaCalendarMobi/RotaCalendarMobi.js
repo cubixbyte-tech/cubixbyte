@@ -718,9 +718,8 @@ function RotaCalendarMobi({ rotaId }) {
             if (data.metadata.success) {
               toast.success(data.metadata.message);
             } else if (!data.metadata.success) {
-              Object.values(data.metadata.message).map((msg) => {
-                console.log(msg);
-              });
+              toast.error(data.metadata.message);
+          
             }
           }
         });
@@ -824,9 +823,10 @@ function RotaCalendarMobi({ rotaId }) {
             eventDelete={true}
             renderScheduleEvent={(eventdata) => (
               <div
-                style={eventdata?.original.draft == "1" ? { backgroundColor: "#fff", border: "1px solid red" } : { backgroundColor: eventdata.color[0] != "#" ? "black" : eventdata.color }}
-                className="event-card"
+              style={eventdata?.original.draft == "1" ? { backgroundColor: "#fff", border: "1px solid red" } : { backgroundColor: eventdata.color[0] != "#" ? "black" : eventdata.color }}
+              className="event-card"
               >
+                {console.log(eventdata)}
                 {/* {console.log(eventdata,"this is draf")} */}
 
                 {/* {console.log(eventdata)} */}
@@ -842,7 +842,7 @@ function RotaCalendarMobi({ rotaId }) {
                 {/* <strong>{eventdata.draft}</strong> */}
               </div>
             )}
-            renderResource={(resource) => (
+            renderResource={(resource,index) => (
               <Popover
                 placement={"right"}
                 content={<span>{resource.name}</span>}

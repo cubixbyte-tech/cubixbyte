@@ -91,7 +91,7 @@ const EditDrawer = ({
         setIsGeoFence(object.isGeoFense)
         setAddress(object.address)
         setDraft(object.draft == "1" ? true : false)
-        setDraft(object.full_day == "1" ? true : false)
+        setIsFullday(object.full_day == "1" ? true : false)
         setColor(object.color)
     }, [object.date, object.start, object.end, object.title, object.isGeoFense, object.address, object.color]);
     // On changes events
@@ -301,7 +301,9 @@ const EditDrawer = ({
         <Drawer
             // title={currentDate}
             width={420}
-            onClose={() => hideDrawer()}
+            onClose={() =>{ 
+                setIsFullday(object.full_day == "1" ? true : false)
+                hideDrawer()}}
             open={drawerVisible}
             bodyStyle={{
                 paddingBottom: 50,
@@ -517,7 +519,9 @@ const EditDrawer = ({
                                     </Button>
 
                                     <Button
-                                        onClick={() => hideDrawer()}
+                                        onClick={() => {
+                setIsFullday(object.full_day == "1" ? true : false)                                         
+                                            hideDrawer()}}
                                         type="primary" ghost >
                                         Cancel
                                     </Button>
