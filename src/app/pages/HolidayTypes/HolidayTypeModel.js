@@ -21,7 +21,7 @@ export function HolidayTypeModel({
   console.log(editItem);
   const [loading, setLoading] = useState(false);
   const [logo, setlogo] = useState();
-  const [checked, setChecked] = useState();
+  const [checked, setChecked] = useState(editItem.paid);
   const authtoken = localStorage.getItem("userToken");
   const [leaves, setleaves] = useState('')
   const [settingObj, setsettingObj] = useState({})

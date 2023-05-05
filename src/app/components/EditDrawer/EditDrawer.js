@@ -13,6 +13,7 @@ import {
 import GooglePlacesAutocomplete, { geocodeByPlaceId, getLatLng } from 'react-google-places-autocomplete';
 import FormControlLabel from '@material-ui/core/FormControlLabel';
 import { Switch as MuiSwitch } from '@material-ui/core';
+import moment from "moment";
 
 const { TextArea } = Input;
 
@@ -23,6 +24,9 @@ const EditDrawer = ({
     reload,
     rotaId
 }) => {
+
+
+    console.log("this is object", object)
 
 
     const isInitialMount = useRef(true);
@@ -52,11 +56,12 @@ const EditDrawer = ({
     const [title, setTitle] = useState(object.title)
     const [viewTitle, setviewTitle] = useState(object.title)
     const [shiftDate, setShiftdate] = useState(object.date)
+    const [tempshiftDate, setTempshiftDate] = useState('')
     const [startTime, setstartTime] = useState(object.start ? object.start : new Date(currentDate1))
     const [endTime, setendTime] = useState(object.end ? object.end : new Date(currentDate2))
-    const [isfullDay, setIsFullday] = useState(object.isFullDay)
+    const [isfullDay, setIsFullday] = useState(object.full_day == "1" ? true : false)
     const [isGeoFence, setIsGeoFence] = useState(object.isGeoFense)
-    const [draft, setDraft] = useState(object.draft=="1"?true:false)
+    const [draft, setDraft] = useState(object.draft == "1" ? true : false)
 
     const [addLoading, setAddLoading] = useState(false)
 
@@ -67,27 +72,28 @@ const EditDrawer = ({
     useEffect(() => {
         // This code will only run once on the initial mount of the component
         if (isInitialMount.current) {
-          setAddress({
-            label: 'New York City, NY, USA',
-            value: { description: 'New York City, NY, USA' },
-          });
-          isInitialMount.current = false;
+            setAddress({
+                label: 'New York City, NY, USA',
+                value: { description: 'New York City, NY, USA' },
+            });
+            isInitialMount.current = false;
         }
-      }, []);
+    }, []);
 
 
     useEffect(() => {
         setSelectedDate(object.date);
         setstartTime(object.start)
         setendTime(object.end)
-        setIsFullday(object.isFullDay)
+        // setIsFullday(object.isFullDay)
         setTitle(object.title)
         setviewTitle(object.title)
         setIsGeoFence(object.isGeoFense)
         setAddress(object.address)
-        setDraft(object.draft=="1"?true:false)
+        setDraft(object.draft == "1" ? true : false)
+        setDraft(object.full_day == "1" ? true : false)
         setColor(object.color)
-    }, [object.date, object.start, object.end, object.title, object.isFullDay, object.isGeoFense, object.address, object.color]);
+    }, [object.date, object.start, object.end, object.title, object.isGeoFense, object.address, object.color]);
     // On changes events
 
 
@@ -131,6 +137,8 @@ const EditDrawer = ({
         // let etime = `${new Date(endTime).getHours()}:${new Date(endTime).getMinutes()}:${new Date(endTime).getSeconds()}`
 
 
+        let formatedDate = moment(selectedDate).format("YYYY-MM-DD");
+        let formatedDate2 = moment(tempshiftDate).format("YYYY-MM-DD");
 
         // let startTime2 = stime.replace(/0(?=:|$)/g, "00")
         // let endTime2 = etime.replace(/0(?=:|$)/g, "00")
@@ -142,7 +150,7 @@ const EditDrawer = ({
         const data = {
             user_id: object.user_id,
             title: title ? title : object.title,
-            date: selectedDate,
+            date: tempshiftDate ? formatedDate2 : object.date,
             full_day: 0,
             start_time: !isfullDay && formetTime(startTime),
             end_time: !isfullDay && formetTime(endTime),
@@ -151,19 +159,21 @@ const EditDrawer = ({
             latitude: isGeoFence ? latitude : null,
             longitude: isGeoFence ? longitude : null,
             address: isGeoFence ? address : null,
-            draft:draft?1:0
+            draft: draft ? 1 : 0
         }
+
+
         const data2 = {
             user_id: object.user_id,
             title: title ? title : object.title,
-            date: selectedDate,
+            date: tempshiftDate ? formatedDate2 : object.date,
             full_day: 1,
             color: color,
             geo_fence: isGeoFence ? 1 : 0,
             latitude: isGeoFence ? latitude : null,
             longitude: isGeoFence ? longitude : null,
             address: isGeoFence ? address : null,
-            draft:draft?1:0
+            draft: draft ? 1 : 0
             // start_time: startTime ? formetTime(startTime) : object.start_time,
             // end_time: endTime ? formetTime(endTime) : object.end_time,
         }
@@ -264,6 +274,7 @@ const EditDrawer = ({
         console.log(date);
         setShiftdate(date);
         setSelectedDate(date)
+        setTempshiftDate(date)
     };
 
 
@@ -298,14 +309,11 @@ const EditDrawer = ({
             extra={
                 <Space>
                     <h3 className='text-center'>{`Edit:${viewTitle?.length > 32
-														?viewTitle?.substr(0, 32) + "..."
-														: viewTitle}`}</h3>
+                        ? viewTitle?.substr(0, 32) + "..."
+                        : viewTitle}`}</h3>
                 </Space>
-            }
-        >
-
+            }>
             {
-
                 addLoading ?
                     <div>
                         <Spin tip="Loading" size="large">
@@ -314,199 +322,209 @@ const EditDrawer = ({
                     </div>
 
                     :
-                  
-                    object?.completed=="1"?
-                    <div style={{display:"flex",justifyContent:"center",flexDirection:"column",alignItems:"center",height:"380px"}}>
-                        <h4 className='text-primary'>
-                        Shif is completed you cannot edit it
-                    </h4>
-                    </div>
-                    :
-                    <>
-                    <MuiPickersUtilsProvider utils={DateFnsUtils}>
 
-                        <div className='row d-flex justify-content-around m-3'>
-                            <div className='d-flex align-items-center col-md-6'>
-                                {/* <span>Date</span> */}
-                                <KeyboardDatePicker
-                                    disableToolbar
-                                    variant="inline"
-                                    format="MM/dd/yyyy"
-                                    margin="normal"
-                                    id="date-picker-inline"
-                                    label="Date"
-                                    value={selectedDate}
-                                    // defaultValue={new Date(object.date}
-                                    // value={shiftDate ? shiftDate : new Date(object.start)}
-                                    onChange={handleDateChange}
-                                    KeyboardButtonProps={{
-                                        'aria-label': 'change date',
-                                    }}
-                                />
-                            </div>
-                            <div className='d-flex align-items-center col-md-6'>
-                                <span>All day</span>
-                                <Switch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} />
-
-                            </div>
+                    object?.completed == "1" ?
+                        <div style={{ display: "flex", justifyContent: "center", flexDirection: "column", alignItems: "center", height: "380px" }}>
+                            <h4 className='text-primary'>
+                                Shif is completed you cannot edit it
+                            </h4>
                         </div>
-                        <div className='row d-flex justify-content-around m-3 mt-5'>
+                        :
+                        <>
+                            <MuiPickersUtilsProvider utils={DateFnsUtils}>
 
-                            {/* {
+                                <div className='row d-flex justify-content-around m-3'>
+                                    <div className='d-flex align-items-center col-md-6'>
+                                        {/* <span>Date</span> */}
+                                        <KeyboardDatePicker
+                                            disableToolbar
+                                            variant="inline"
+                                            format="MM/dd/yyyy"
+                                            margin="normal"
+                                            id="date-picker-inline"
+                                            label="Date"
+                                            value={selectedDate}
+                                            // defaultValue={new Date(object.date}
+                                            // value={shiftDate ? shiftDate : new Date(object.start)}
+                                            onChange={handleDateChange}
+                                            KeyboardButtonProps={{
+                                                'aria-label': 'change date',
+                                            }}
+                                        />
+                                    </div>
+                                    <div className='d-flex align-items-center col-md-6'>
+                                        <span>All day</span>
+                                        <Switch
+                                            checked={isfullDay}
+                                            defaultChecked={object.isfullDay}
+                                            className='ml-3'
+                                            onChange={(checked) => setIsFullday(checked)}
+                                        />
+
+                                        {/* <input
+                                            onChange={(e) => setIsFullday(e.target.checked)}
+                                            checked={isfullDay}
+                                            defaultChecked={object.isfullDay}
+                                            type='checkbox' /> */}
+                                    </div>
+                                </div>
+                                <div className='row d-flex justify-content-around m-3 mt-5'>
+
+                                    {/* {
                                 !isfullDay ? */}
-                            {/* <> */}
+                                    {/* <> */}
 
-                            <div className='d-flex align-items-center col-md-6'>
-                                <KeyboardTimePicker
-                                    // disabled={isfullDay}
-                                    margin="normal"
-                                    id="start-time-picker"
-                                    label="Start Time"
-                                    value={startTime ? startTime : new Date(currentDate1)}
-                                    onChange={(date) => onChangeStartTime(date)}
-                                    KeyboardButtonProps={{
-                                        'aria-label': 'change time',
-                                    }}
-                                />
-                            </div>
-                            <div className='d-flex align-items-center col-md-6'>
-                                <KeyboardTimePicker
-                                    disabled={isfullDay}
-                                    margin="normal"
-                                    id="end-time-picker"
-                                    label="End Time"
-                                    value={endTime ? endTime : new Date(currentDate2)}
-                                    onChange={(date) => onChangeEndTime(date)}
-                                    KeyboardButtonProps={{
-                                        'aria-label': 'change time',
-                                    }}
-                                />
-                            </div>
-                            {/* </> */}
-                            {/* 
+                                    <div className='d-flex align-items-center col-md-6'>
+                                        <KeyboardTimePicker
+                                            // disabled={isfullDay}
+                                            margin="normal"
+                                            id="start-time-picker"
+                                            label="Start Time"
+                                            value={startTime ? startTime : new Date(currentDate1)}
+                                            onChange={(date) => onChangeStartTime(date)}
+                                            KeyboardButtonProps={{
+                                                'aria-label': 'change time',
+                                            }}
+                                        />
+                                    </div>
+                                    <div className='d-flex align-items-center col-md-6'>
+                                        <KeyboardTimePicker
+                                            disabled={isfullDay}
+                                            margin="normal"
+                                            id="end-time-picker"
+                                            label="End Time"
+                                            value={endTime ? endTime : new Date(currentDate2)}
+                                            onChange={(date) => onChangeEndTime(date)}
+                                            KeyboardButtonProps={{
+                                                'aria-label': 'change time',
+                                            }}
+                                        />
+                                    </div>
+                                    {/* </> */}
+                                    {/* 
                                     : null
 
 
                             } */}
-                        </div>
-
-                        <div className='row d-flex justify-content-around m-3 mt-5'>
-                            <div className='col-md-12'>
-                                <label>Title</label>
-                                <textarea
-                                    value={title}
-                                    onChange={(e) => setTitle(e.target.value)}
-                                    rows={4}
-                                    className="form-control"
-                                    placeholder="Shift title" />
-                            </div>
-                        </div>
-                        <div className='row d-flex justify-content-around m-3 mt-5'>
-                            <div className='d-flex align-items-center col-md-4'>
-                                <span>Geo Fence</span>
-                                {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
-                                {/* <FormControlLabel
-                                    value={'start'}
-                                    control={<MuiSwitch
-                                        value={isGeoFence}
-                                        onChange={check => {
-                                            setIsGeoFence(check.target.checked)
-                                        }}
-                                        color="primary" />}
-                                    label="Geo Fence"
-                                    labelPlacement="start"
-                                /> */}
-                                <Switch checked={isGeoFence} className='ml-3' onChange={(checked) => setIsGeoFence(checked)} />
-
-
-                            </div>
-
-                            <div className='d-flex align-items-center col-md-4'>
-                                {/* <span>All day</span> */}
-                                {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
-                                <span>Shift Color</span>
-                                <input value={color} onChange={(e) => setColor(e.target.value)} type={'color'} />
-                            </div>
-                            <div className='d-flex align-items-center col-md-4'>
-                                <span>Draft</span>
-                                {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
-                                {/* <FormControlLabel
-                                    value={'start'}
-                                    control={<MuiSwitch
-                                        value={isGeoFence}
-                                        onChange={check => {
-                                            setIsGeoFence(check.target.checked)
-                                        }}
-                                        color="primary" />}
-                                    label="Geo Fence"
-                                    labelPlacement="start"
-                                /> */}
-                                <Switch checked={draft} className='ml-3' onChange={(checked) => setDraft(checked)} />
-
-
-                            </div>
-                        </div>
-                        {
-                            isGeoFence &&
-                            <div className='row d-flex justify-content-around m-3 mt-5'>
-                                <div className='d-flex align-items-center col-md-12'>
-                                    <GooglePlacesAutocomplete
-                                        apiKey="AIzaSyAwElRh57Tzj0OJJDr1VzLGXF1Xm6pcnUg"
-                                        ref={googleInputRef}
-                                        selectProps={{
-                                            renderSuggestions: () => {
-                                                return (
-                                                    <div>
-                                                        <label>Current location</label>
-                                                    </div>
-                                                )
-                                            },
-                                            // value:address,
-                                            address,
-                                            onChange: handleSelect,
-                                    styles: {
-                                        input: (provided) => ({
-                                        ...provided,
-                                        color: 'blue',
-                                    width: 300
-
-                                                }),
-                                                option: (provided) => ({
-                                        ...provided,
-                                        color: 'blue',
-                                                }),
-                                                singleValue: (provided) => ({
-                                        ...provided,
-                                        color: 'blue',
-                                                }),
-                                            },
-                                        }}
-                                    />
                                 </div>
-                            </div>
-                        }
-                        <div className='row d-flex justify-content-around m-3 mt-5'>
-                            <Button
-                                onClick={() => saveEvent()}
-                                type="primary" success>
-                                Update
-                            </Button>
 
-                            <Button
-                                onClick={() => removeEvent()}
-                                type="ghost" success>
-                                Delete
-                            </Button>
+                                <div className='row d-flex justify-content-around m-3 mt-5'>
+                                    <div className='col-md-12'>
+                                        <label>Title <span className='text-danger'>*</span></label>
+                                        <textarea
+                                            value={title}
+                                            onChange={(e) => setTitle(e.target.value)}
+                                            rows={4}
+                                            className="form-control"
+                                            placeholder="Shift title" />
+                                    </div>
+                                </div>
+                                <div className='row d-flex justify-content-around m-3 mt-5'>
+                                    <div className='d-flex align-items-center col-md-4'>
+                                        <span>Geo Fence</span>
+                                        {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
+                                        {/* <FormControlLabel
+                                    value={'start'}
+                                    control={<MuiSwitch
+                                        value={isGeoFence}
+                                        onChange={check => {
+                                            setIsGeoFence(check.target.checked)
+                                        }}
+                                        color="primary" />}
+                                    label="Geo Fence"
+                                    labelPlacement="start"
+                                /> */}
+                                        <Switch checked={isGeoFence} className='ml-3' onChange={(checked) => setIsGeoFence(checked)} />
 
-                            <Button
-                                onClick={() => hideDrawer()}
-                                type="link" danger>
-                                Cancel
-                            </Button>
-                        </div>
-                    </MuiPickersUtilsProvider>
-                </>
-                  
+
+                                    </div>
+
+                                    <div className='d-flex align-items-center col-md-4'>
+                                        {/* <span>All day</span> */}
+                                        {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
+                                        <span>Shift Color</span>
+                                        <input value={color} onChange={(e) => setColor(e.target.value)} type={'color'} />
+                                    </div>
+                                    <div className='d-flex align-items-center col-md-4'>
+                                        <span>Draft</span>
+                                        {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
+                                        {/* <FormControlLabel
+                                    value={'start'}
+                                    control={<MuiSwitch
+                                        value={isGeoFence}
+                                        onChange={check => {
+                                            setIsGeoFence(check.target.checked)
+                                        }}
+                                        color="primary" />}
+                                    label="Geo Fence"
+                                    labelPlacement="start"
+                                /> */}
+                                        <Switch checked={draft} className='ml-3' onChange={(checked) => setDraft(checked)} />
+
+
+                                    </div>
+                                </div>
+                                {
+                                    isGeoFence &&
+                                    <div className='row d-flex justify-content-around m-3 mt-5'>
+                                        <div className='d-flex align-items-center col-md-12'>
+                                            <GooglePlacesAutocomplete
+                                                apiKey="AIzaSyAwElRh57Tzj0OJJDr1VzLGXF1Xm6pcnUg"
+                                                ref={googleInputRef}
+                                                selectProps={{
+                                                    renderSuggestions: () => {
+                                                        return (
+                                                            <div>
+                                                                <label>Current location</label>
+                                                            </div>
+                                                        )
+                                                    },
+                                                    // value:address,
+                                                    address,
+                                                    onChange: handleSelect,
+                                                    styles: {
+                                                        input: (provided) => ({
+                                                            ...provided,
+                                                            color: 'blue',
+                                                            width: 300
+
+                                                        }),
+                                                        option: (provided) => ({
+                                                            ...provided,
+                                                            color: 'blue',
+                                                        }),
+                                                        singleValue: (provided) => ({
+                                                            ...provided,
+                                                            color: 'blue',
+                                                        }),
+                                                    },
+                                                }}
+                                            />
+                                        </div>
+                                    </div>
+                                }
+                                <div className='row d-flex justify-content-around m-3 mt-5'>
+                                    <Button
+                                        onClick={() => saveEvent()}
+                                        type="primary" success>
+                                        Update
+                                    </Button>
+
+                                    <Button
+                                        onClick={() => removeEvent()}
+                                        type="primary" danger>
+                                        Delete
+                                    </Button>
+
+                                    <Button
+                                        onClick={() => hideDrawer()}
+                                        type="primary" ghost >
+                                        Cancel
+                                    </Button>
+                                </div>
+                            </MuiPickersUtilsProvider>
+                        </>
+
             }
 
 

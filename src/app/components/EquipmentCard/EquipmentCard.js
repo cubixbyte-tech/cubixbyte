@@ -32,9 +32,6 @@ export default function EquipmentCard({ item, reload }) {
         history.push(`/view-equipment/${id}`)
     }
 
-
-
-
     return (
         <>
             <Card className={classes.root}>
@@ -42,7 +39,8 @@ export default function EquipmentCard({ item, reload }) {
                     <CardMedia
                         component="img"
                         alt={item.name}
-                        height="140"
+                        height="200"
+                        width={'200'}
                         loading={'lazy'}
                         image={item?.image?.url}
                         title={item.name}

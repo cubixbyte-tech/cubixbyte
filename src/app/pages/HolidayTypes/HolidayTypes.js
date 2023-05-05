@@ -13,7 +13,7 @@ import { useCustomersUIContext } from "../../modules/ECommerce/pages/customers/C
 import * as columnFormatters from "../../modules/ECommerce/pages/customers/customers-table/column-formatters";
 import * as uiHelpers from "../../modules/ECommerce/pages/customers/CustomersUIHelpers";
 import { Pagination } from '../../../_metronic/_partials/controls'
-import { Modal,Spinner } from "react-bootstrap";
+import { Modal, Spinner } from "react-bootstrap";
 import { HolidayTypeModel } from "./HolidayTypeModel";
 import { useHistory, useParams } from "react-router-dom";
 import { useEffect } from "react";
@@ -35,7 +35,7 @@ export function HolidayTypes() {
   const [selectedId, setSelectedId] = useState("")
   const [leaves, setleaves] = useState('')
 
-  const [leaveModal,setleaveModal] = useState(false)
+  const [leaveModal, setleaveModal] = useState(false)
 
 
   ////for pagination
@@ -135,53 +135,53 @@ export function HolidayTypes() {
 
   useEffect(() => {
     getSettings()
-}, [])
+  }, [])
 
 
-const getSettings = () => {
+  const getSettings = () => {
     fetch(`${baseUrl}/asset/setting`)
-        .then(res => res.json())
-        .then(data => {
-            setsettingObj(data.payload)
-        })
-        .catch(err => {
-            console.log(err)
-        })
-}
+      .then(res => res.json())
+      .then(data => {
+        setsettingObj(data.payload)
+      })
+      .catch(err => {
+        console.log(err)
+      })
+  }
 
 
-  
+
   const updateSettings = () => {
     setloading(true)
     const data = {
-        allow_leaves:leaves
+      allow_leaves: leaves
     }
 
     fetch(`${baseUrl}/mgmt/setting/update?_method=PUT`, {
-        method: 'POST',
-        headers: {
-            Accept: "application/json",
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${authtoken}`,
-        },
-        body: JSON.stringify(data)
+      method: 'POST',
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+      body: JSON.stringify(data)
     })
-        .then(res => res.json())
-        .then(data => {
-            if (data.metadata.success) {
-                toast.success(data.metadata.message)
-                setaddModal(false)
-                getSettings()
-                setloading(false)
-            }
-            // setsettingObj(data.payload)
-        })
-        .catch(err => {
-            console.log(err)
-            setloading(false)
+      .then(res => res.json())
+      .then(data => {
+        if (data.metadata.success) {
+          toast.success(data.metadata.message)
+          setaddModal(false)
+          getSettings()
+          setloading(false)
+        }
+        // setsettingObj(data.payload)
+      })
+      .catch(err => {
+        console.log(err)
+        setloading(false)
 
-        })
-}
+      })
+  }
 
 
   return (
@@ -272,9 +272,7 @@ const getSettings = () => {
         <Modal.Header>
           <Modal.Title>Update Leaves</Modal.Title>
         </Modal.Header>
-
         <Modal.Body>
-
           <input
             className='form-control'
             placeholder={`Type leaves`}

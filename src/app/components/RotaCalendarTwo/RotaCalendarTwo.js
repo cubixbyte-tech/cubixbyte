@@ -31,16 +31,16 @@ const { TextArea } = Input;
 
 
 function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
- const [userDataList,setUserDataList]=useState([])
-useEffect(() => {
-    let newUsers = usersList;
-    usersList.map((userone, userIndex) => {
-        userone["name"] = `${userone.first_name} ${userone.last_name}`;
-        userone["colors"] = Math.floor(Math.random() * 16777215).toString(16);
-        newUsers[userIndex] = userone;
-      });
-      setUserDataList(newUsers)
-}, [])
+    const [userDataList, setUserDataList] = useState([])
+    useEffect(() => {
+        let newUsers = usersList;
+        usersList.map((userone, userIndex) => {
+            userone["name"] = `${userone.first_name} ${userone.last_name}`;
+            userone["colors"] = Math.floor(Math.random() * 16777215).toString(16);
+            newUsers[userIndex] = userone;
+        });
+        setUserDataList(newUsers)
+    }, [])
 
 
 
@@ -205,7 +205,7 @@ useEffect(() => {
                     userone["name"] = `${userone.first_name} ${userone.last_name}`;
                     userone["colors"] = Math.floor(Math.random() * 16777215).toString(16);
                     newUsers[userIndex] = userone;
-                  });
+                });
 
 
                 console.log("ye shifts hain", newShifts);
@@ -350,27 +350,27 @@ useEffect(() => {
         const event = args.event;
 
         console.log(event);
- if(event?.completed=="1"){
-      toast('Shif is completed you cannot edit it',
-      {
-        icon: '👏',
-        style: {
-          borderRadius: '10px',
-          background: event.color ==null?"black":event.color,
-          color: '#fff',
-        },
-      }
-    );
-    }else{
-        setIsEdit(true)
-        setSelectedId(event.id)
-        setSelectedObject(event)
-        // setShiftdate(event.date)
-        // setstartTime(event.start)
-        // setendTime(event.end)
-        // setTitle(event.title)
-        setEditDrawerModal(true)
-    }
+        if (event?.completed == "1") {
+            toast('Shif is completed you cannot edit it',
+                {
+                    icon: '👏',
+                    style: {
+                        borderRadius: '10px',
+                        background: event.color == null ? "black" : event.color,
+                        color: '#fff',
+                    },
+                }
+            );
+        } else {
+            setIsEdit(true)
+            setSelectedId(event.id)
+            setSelectedObject(event)
+            // setShiftdate(event.date)
+            // setstartTime(event.start)
+            // setendTime(event.end)
+            // setTitle(event.title)
+            setEditDrawerModal(true)
+        }
     }, [])
 
     const onClickCell = React.useCallback((args) => {
@@ -481,7 +481,7 @@ useEffect(() => {
             latitude: isGeoFence ? latitude : null,
             longitude: isGeoFence ? longitude : null,
             address: isGeoFence ? address : null,
-            draft:draft?1:0
+            draft: draft ? 1 : 0
 
         }
 
@@ -498,7 +498,7 @@ useEffect(() => {
             latitude: isGeoFence ? latitude : null,
             longitude: isGeoFence ? longitude : null,
             address: isGeoFence ? address : null,
-            draft:draft?1:0
+            draft: draft ? 1 : 0
             // start_time: startTime,
             // end_time: !isfullDay && endTime
         }
@@ -707,40 +707,40 @@ useEffect(() => {
                             eventDelete={true}
                             renderScheduleEvent={(eventdata) => (
                                 <div
-                                style={eventdata?.original.draft=="1"?{backgroundColor:"#fff",border:"1px solid red"}:{ backgroundColor: eventdata.color[0] !="#" ?"black":eventdata.color}}
-                                className="event-card"
-                              >
-                               {console.log(eventdata,"this is draf")}
-                
-                                {/* {console.log(eventdata)} */}
-                                <p 
-                                  style={eventdata?.original.draft=="1"?{color:"black"}:{ color: "#fff" }}
+                                    style={eventdata?.original.draft == "1" ? { backgroundColor: "#fff", border: "1px solid red" } : { backgroundColor: eventdata.color[0] != "#" ? "black" : eventdata.color }}
+                                    className="event-card"
                                 >
-                                  {" "}
-                                  {eventdata.allDay
-                                    ? eventdata.allDayText
-                                    : `${eventdata.start}-${eventdata.end}`}
-                                </p>
-                                <strong   style={eventdata?.original.draft=="1"?{color:"black"}:{ color: "#fff" }}>{eventdata.title.slice(0, 15)}</strong>
-                                {/* <strong>{eventdata.draft}</strong> */}
-                              </div>
+                                    {console.log(eventdata, "this is draf")}
+
+                                    {/* {console.log(eventdata)} */}
+                                    <p
+                                        style={eventdata?.original.draft == "1" ? { color: "black" } : { color: "#fff" }}
+                                    >
+                                        {" "}
+                                        {eventdata.allDay
+                                            ? eventdata.allDayText
+                                            : `${eventdata.start}-${eventdata.end}`}
+                                    </p>
+                                    <strong style={eventdata?.original.draft == "1" ? { color: "black" } : { color: "#fff" }}>{eventdata.title.slice(0, 15)}</strong>
+                                    {/* <strong>{eventdata.draft}</strong> */}
+                                </div>
 
                             )}
                             renderResource={(resource) => (
                                 <Popover
-                                placement={"right"}
-                                content={<span>{resource.name}</span>}
-                                title="Info"
-                                trigger="hover"
-                              >
-                                <div className="mt-9">
-                                <div className="d-flex">
-                                <Avatar style={{ backgroundColor: `#${resource.colors}`, }} alt={resource?.name?.toUpperCase()} src="#" />
-                                {console.log(resource?.colors,"this is color")}
-                                  <span className="mx-1 mt-3">{resource.name}</span>
-                                </div>
-                                </div>
-                              </Popover>
+                                    placement={"right"}
+                                    content={<span>{resource.name}</span>}
+                                    title="Info"
+                                    trigger="hover"
+                                >
+                                    <div className="mt-9">
+                                        <div className="d-flex">
+                                            <Avatar style={{ backgroundColor: `#${resource.colors}`, }} alt={resource?.name?.toUpperCase()} src="#" />
+                                            {console.log(resource?.colors, "this is color")}
+                                            <span className="mx-1 mt-3">{resource.name}</span>
+                                        </div>
+                                    </div>
+                                </Popover>
 
                             )}
                             onEventClick={onEventClick}
@@ -852,7 +852,7 @@ useEffect(() => {
 
                                 <div className='row d-flex justify-content-around m-3 mt-5'>
                                     <div className='col-md-12'>
-                                        <label>Title</label>
+                                        <label>Title <span className='text-danger'>*</span></label>
                                         <textarea
                                             value={title}
                                             onChange={(e) => setTitle(e.target.value)}
@@ -895,14 +895,14 @@ useEffect(() => {
                                         {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
                                         <FormControlLabel
                                             value="start"
-                                            control={<Switch 
+                                            control={<Switch
                                                 color="primary"
                                                 value={draft} onChange={check => {
                                                     console.log('Checking', check.target.checked)
                                                     setDraft(check.target.checked)
                                                 }}
-                                                />
-                                            
+                                            />
+
                                             }
                                             label="Draft"
                                             labelPlacement="start"

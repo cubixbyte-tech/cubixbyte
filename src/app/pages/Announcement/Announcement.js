@@ -8,7 +8,7 @@ import {
 import './announce.scss'
 import { Modal, Spinner } from "react-bootstrap";
 import { makeStyles } from '@material-ui/core/styles';
-import { Card as Muicard } from '@material-ui/core';
+import { Collapse, Card as Muicard } from '@material-ui/core';
 import CardActionArea from '@material-ui/core/CardActionArea';
 import CardActions from '@material-ui/core/CardActions';
 import CardContent from '@material-ui/core/CardContent';
@@ -31,6 +31,7 @@ export function Announcement() {
 
     media: {
       height: 200,
+      width: '100%'
     },
   });
   const authtoken = localStorage.getItem("userToken");
@@ -40,11 +41,16 @@ export function Announcement() {
   const [deleteModal, setdeleteModal] = useState(false);
   const [editModal, seteditModal] = useState(false);
   const [loading, setloading] = useState(false);
-
-
   const [selectedId, setSelectedId] = useState("");
   const [editItem, setEditItem] = useState({});
   const [announce, setAnnounce] = useState([]);
+  const [expanded, setExpanded] = React.useState(false);
+
+  const handleExpandClick = () => {
+    setExpanded(!expanded);
+  };
+
+
 
   useEffect(() => {
     getAnnounce()
@@ -103,25 +109,29 @@ export function Announcement() {
             <div className="row">
               {
                 announce && announce.map((item) => (
-                  <div style={{height:430}} className="col-md-6">
+                  <div style={{ height: 430 }} className="col-md-6">
                     <div className="annouccard">
                       <CardActionArea>
 
                         <CardMedia
                           className={classes.media}
                           image={item?.image?.url}
+
                         // title="Contemplative Reptile"
                         />
                         <CardContent>
                           <Typography gutterBottom variant="h5" component="h2">
                             {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
-
                           </Typography>
-                          <Typography variant="body2" color="textSecondary" component="p">
-                            {item?.description.length > 100
-                              ? item?.description.slice(0, 100) + "..."
-                              : item?.description}
-                          </Typography>
+                          <Typography>{item?.description.slice(0, 50)}</Typography>
+                          <button onClick={handleExpandClick} className="border-0 bg-white text-info">See More</button>
+                          <Collapse in={expanded} timeout="auto" unmountOnExit>
+                            <CardContent>
+                              <Typography paragraph variant="body2" color="textSecondary" component="p">
+                                {item?.description}
+                              </Typography>
+                            </CardContent>
+                          </Collapse>
                         </CardContent>
 
                       </CardActionArea>

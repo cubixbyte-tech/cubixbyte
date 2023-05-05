@@ -1,7 +1,3 @@
-// Form is based on Formik
-// Data validation is based on Yup
-// Please, be familiar with article first:
-// https://hackernoon.com/react-form-validation-with-formik-and-yup-8b76bda62e10
 import React, { useEffect } from "react";
 import { Modal } from "react-bootstrap";
 import { Formik, Form, Field } from "formik";
@@ -30,11 +26,6 @@ export default function AddRole({
     actionsLoading,
     onHide,
 }) {
-
-
-
-
-
 
 
     const [selecetedPerm, setselecetedPerm] = useState([])
@@ -90,8 +81,8 @@ export default function AddRole({
     const handleSubmit = debounce((values, actions) => {
         // Your API call or form submission logic here
         saveCustomer(values)
-      }, 500); // Adjust the delay time (in milliseconds) as needed
-      
+    }, 500); // Adjust the delay time (in milliseconds) as needed
+
 
 
     return (
@@ -104,7 +95,7 @@ export default function AddRole({
                     handleSubmit(values);
                 }}
             >
-                {({ handleSubmit,isSubmitting }) => (
+                {({ handleSubmit, isSubmitting }) => (
                     <>
                         <Modal.Body className="overlay overlay-block cursor-default">
                             {actionsLoading && (

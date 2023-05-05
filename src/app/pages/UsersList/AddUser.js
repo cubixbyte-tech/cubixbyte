@@ -32,17 +32,20 @@ const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
 // Validation schema
 const CustomerEditSchema = Yup.object().shape({
   username: Yup.string().required("Username is required"),
-  first_name: Yup.string().required("First Name is required"),
-  last_name: Yup.string().required("Last Name is required"),
+  first_name: Yup.string().required("First Name is required").matches(/^[a-zA-Z]+$/,'Only Alphabet Allow'),
+  last_name: Yup.string().required("Last Name is required").matches(/^[a-zA-Z]+$/,'Only Alphabet Allow'),
   email: Yup.string()
     .matches(emailRegex,'Must be correct Email')
     .email("Email must be correct")
     .required("Email is required"),
-  contact: Yup.string().required("Contact number is required"),
+  contact: Yup.number()
+  
+  .required("Contact number is required")
+  ,
   address: Yup.string().required("Address is required"),
   employment_start_date: Yup.date().required("Start date is required"),
   date_of_birth: Yup.date().required("Date of birth is required"),
-  emergency_contact: Yup.string().required(
+  emergency_contact: Yup.number().required(
     "Emergency Contact number is required"
   ),
   role_name: Yup.string().required("Role is required"),

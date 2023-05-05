@@ -16,7 +16,7 @@ export default function Equipments() {
 
 
     const authtoken = localStorage.getItem("userToken");
-   
+
     const [brands, setBrands] = useState([])
     const [links, setLinks] = useState([])
     const [loading, setloading] = useState(false)
@@ -35,7 +35,6 @@ export default function Equipments() {
         fetch(url, {
             method: "GET",
             headers: {
-
                 Authorization: `Bearer ${authtoken}`,
             },
         })
@@ -58,7 +57,7 @@ export default function Equipments() {
         const topicSearchData = text1 ? user?.name?.toLowerCase().includes(text1) : true;
         return topicSearchData
     });
-    const onPaginate=(link)=>{
+    const onPaginate = (link) => {
         getAllBrands(link.url)
     }
 
@@ -98,7 +97,7 @@ export default function Equipments() {
                         <div className="row">
                             {
                                 dataSearch.map((item, i) => {
-                                    return <div key={i} className="col-md-4"><EquipmentCard reload={getAllBrands} item={item} /></div>
+                                    return <div key={i} className="col-md-4"><EquipmentCard reload={()=>getAllBrands(`${baseUrl}/mgmt/equipment`)} item={item} /></div>
                                 })
                             }
 
@@ -107,9 +106,9 @@ export default function Equipments() {
                 </>
             </Card>
             <UsePagination
-            links={links}
-            onPaginate={onPaginate}
-          />
+                links={links}
+                onPaginate={onPaginate}
+            />
 
         </>
 
