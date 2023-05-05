@@ -59,7 +59,7 @@ export default function BasePage() {
         <ContentRoute role={'admin'} path="/users" component={UsersList} />
         <ContentRoute role={'admin'} path="/roles" component={Roles} />
         <ContentRoute role={'admin'} path="/permissions" component={Permissions} />
-        <ContentRoute role={'admin'} path="/holiday" component={Holiday} />
+        <ContentRoute role={'admin'} path="/leaveholidays" component={Holiday} />
         <ContentRoute role={'admin'} path="/view-holiday/:id" component={ViewHolidays} />
         <ContentRoute role={'admin'} path="/allHolidays" component={AllHolidays} />
         <ContentRoute role={'admin'} path="/equipments" component={Equipments} />

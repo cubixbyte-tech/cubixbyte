@@ -87,7 +87,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
   });
-
+  const [locError, setlocError] = useState('')
   const changeView = (event) => {
     let calView;
 
@@ -457,15 +457,27 @@ function RotaCalendarMobi({ rotaId }) {
   };
 
   const CheckerEvent = () => {
+    setlocError('')
     if (onLeaveToday) {
       setConfirmModal(true);
-    } else {
+    } 
+
+    else {
+      console.log('tum chl rhy ho?')
       setConfirmModal(false);
       saveEvent();
     }
+
   };
 
   const saveEvent = () => {
+    // if(isfullDay){
+    //   console.log('isfullday')
+    //   if(address == ''){
+    //     console.log('empty?')
+    //     setlocError('Please select location')
+    //   }
+    // }
     setConfirmModal(false);
     // let arr = [...myEvents]
     // // let findUser = myResources.find(user=>user.id == )
@@ -949,7 +961,7 @@ function RotaCalendarMobi({ rotaId }) {
 
               <div className="row d-flex justify-content-around m-3 mt-5">
                 <div className="col-md-12">
-                  <label>Title</label>
+                  <label>Title <span className='text-danger'>*</span></label>
                   <textarea
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
@@ -1012,7 +1024,8 @@ function RotaCalendarMobi({ rotaId }) {
                 </div>
               </div>
               {isGeoFence && (
-                <div className="row d-flex justify-content-around m-3 mt-5">
+                <div className="m-3 mt-5 ml-3">
+                  <label className="ml-3">Location <span className="text-danger">*</span></label>
                   <div className="d-flex align-items-center col-md-12">
                     <GooglePlacesAutocomplete
                       apiKey="AIzaSyAwElRh57Tzj0OJJDr1VzLGXF1Xm6pcnUg"
@@ -1044,6 +1057,8 @@ function RotaCalendarMobi({ rotaId }) {
                       }}
                     />
                   </div>
+
+                  {locError && <span className="text-danger">{locError}</span>}
                 </div>
               )}
               <div className="row d-flex justify-content-around m-3 mt-5">
@@ -1090,3 +1105,6 @@ function RotaCalendarMobi({ rotaId }) {
 }
 
 export default RotaCalendarMobi;
+
+
+

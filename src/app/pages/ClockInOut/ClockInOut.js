@@ -8,22 +8,19 @@ import { Link } from 'react-router-dom';
 import { baseUrl } from '../../../services/config';
 import { Spinner, Table } from 'react-bootstrap';
 import { Checkbox, DatePicker } from 'antd';
+import { toast } from "react-hot-toast";
 import moment from "moment";
 
 
-
+const { RangePicker } = DatePicker;
 
 const ClockInOut = () => {
 
-
-
   const authtoken = localStorage.getItem("userToken");
-
   const [isLoading, setisLoading] = useState(false)
-  const [shiftDate,setShiftDate]=useState("")
+  const [shiftDate, setShiftDate] = useState("")
 
-
-
+  const [searchDate, setsearchDate] = useState([])
 
   const useStyles = makeStyles({
     root: {
@@ -49,34 +46,43 @@ const ClockInOut = () => {
     return color
   }
 
-
   const [usersList, setUsersList] = useState([])
 
 
   useEffect(() => {
-    getUsers()
+    getUsers(`${baseUrl}/mgmt/attendance-report`)
   }, [])
 
 
 
-  const getUsers = () => {
+
+  const getUsers = (url) => {
+
     setisLoading(true)
-    fetch(`${baseUrl}/mgmt/attendance-report`, {
+    fetch(url, {
       headers: {
         Authorization: `Bearer ${authtoken}`
-
       }
     }).then(res => res.json())
       .then((data) => {
-        let newUsers = data.payload.data
-        data.payload.data.map((userone, userIndex) => {
-          userone["color"] = Math.floor(Math.random() * 16777215).toString(16);
-          userone["checked"] = false;
-          newUsers[userIndex] = userone;
-        });
-        setUsersList(newUsers)
-        setisLoading(false)
-        console.log("description", newUsers)
+        if(data.metadata.success){
+          let newUsers = data.payload.data
+          data.payload.data.map((userone, userIndex) => {
+            userone["color"] = Math.floor(Math.random() * 16777215).toString(16);
+            userone["checked"] = false;
+            newUsers[userIndex] = userone;
+          });
+          setUsersList(newUsers)
+          setisLoading(false)
+          console.log("description", newUsers)
+        }else if(!data.metadata.success){
+            Object.values(data.metadata.message).map(msg=>{
+              toast.error(msg)
+            })
+          setisLoading(false)
+
+        }
+
 
       }).catch(err => {
         console.log(err)
@@ -114,13 +120,14 @@ const ClockInOut = () => {
     result = overtimeHours
     return result
   }
+
+  
   const dateFiltration = (date, dateString) => {
-    setShiftDate(dateString)
-  // console.log(newData, dateString);
-};
-
-
-
+    const sd1 = dateString[0]
+    const ed1 = dateString[1]
+    let url = `${baseUrl}/mgmt/attendance-report?start_date=${sd1}&end_date=${ed1}`
+    getUsers(url)
+  };
 
 
   return (
@@ -131,13 +138,14 @@ const ClockInOut = () => {
 
           </CardHeaderToolbar>
         </CardHeader>
-       
+
         <CardBody>
-           <div className='row'>
-          <div className='col-md-3'>
-          <DatePicker onChange={dateFiltration} />
+          <div className='row'>
+            <div className='col-md-3'>
+              <label><strong>Filter</strong></label>
+              <RangePicker  onChange={dateFiltration} />
+            </div>
           </div>
-        </div>
           {isLoading && <div
             style={{
               display: 'flex',
@@ -153,17 +161,17 @@ const ClockInOut = () => {
             <Table responsive>
               <thead>
                 <tr id="tbl">
-                  <th>
-                    <Checkbox ></Checkbox>
-                  </th>
+                  {/*<th>*/}
+                  {/*  <Checkbox ></Checkbox> */}
+                  {/*</th>*/}
                   <th className="text-start">First name</th>
-                  <th className="text-center">Job</th>
-                  <th className="text-center">Clock in</th>
-                  <th className="text-center">Clock out</th>
-                  <th className="text-center">Total Hours</th>
-                  <th className="text-center">Regulrar Hours</th>
-                  <th className="text-center">Overtime</th>
-                  <th className="text-center">Paid time off</th>
+                  <th className="text-start">Job</th>
+                  <th className="text-start">Clock in</th>
+                  <th className="text-start">Clock out</th>
+                  <th className="text-start">Total Hours</th>
+                  <th className="text-start">Regulrar Hours</th>
+                  <th className="text-start">Overtime</th>
+                  <th className="text-start">Paid time off</th>
                 </tr>
               </thead>
 
@@ -172,9 +180,9 @@ const ClockInOut = () => {
                   usersList && usersList.map((user) => (
 
                     <tr key={user.id} id="clockinrow">
-                      <td className='starttworows' style={{ textAlign: "start", }}>
-                        <Checkbox ></Checkbox>
-                      </td>
+                      {/*<td className='starttworows' style={{ textAlign: "start", }}>*/}
+                      {/*  <Checkbox ></Checkbox>*/}
+                      {/*</td>*/}
                       <td
                         style={{ color: "black" }}
                         className="text-start d-flex starttworows"
@@ -184,12 +192,12 @@ const ClockInOut = () => {
                       </td>
                       <td
                         style={{ color: "black" }}
-                        className="text-center"
+
                       >
                         {
                           user.rota_shifts.map((shift) => (
                             <div key={shift.id}>
-                              <span>{shift.title}</span>
+                              <span style={{textAlign:'justify'}}>{shift.title}</span>
                               {/* {
                                 shift.attendance.map(atten => (
                                   <>
@@ -204,8 +212,8 @@ const ClockInOut = () => {
                         }
                       </td>
                       <td
-                        style={{ color: "black" }}
-                        className="text-center"
+                        style={{ color: "black",textAlign:'justify' }}
+
                       >
                         {
                           user.rota_shifts.map((shift) => (
@@ -220,7 +228,7 @@ const ClockInOut = () => {
                                 shift.attendance.map(atten => (
                                   <>
                                     <span>{atten.action} at {atten.time}</span>
-                  
+
                                   </>
                                 ))
                               } */}
@@ -232,8 +240,8 @@ const ClockInOut = () => {
                       </td>
 
                       <td
-                        style={{ color: "black" }}
-                        className="text-center"
+                          style={{ color: "black",textAlign:'justify' }}
+
                       >
                         {
                           user.rota_shifts.map((shift) => (
@@ -250,8 +258,8 @@ const ClockInOut = () => {
 
                       </td>
                       <td
-                        style={{ color: "black" }}
-                        className="text-center"
+                          style={{ color: "black",textAlign:'justify' }}
+
                       >
                         {
                           user.rota_shifts.map((shift) => (
@@ -270,8 +278,8 @@ const ClockInOut = () => {
 
                       </td>
                       <td
-                        style={{ color: "black" }}
-                        className="text-center"
+                          style={{ color: "black",textAlign:'justify' }}
+
                       >
                         {
                           user.rota_shifts.map((shift) => (
@@ -289,8 +297,8 @@ const ClockInOut = () => {
 
                       </td>
                       <td
-                        style={{ color: "black" }}
-                        className="text-center"
+                          style={{ color: "black",textAlign:'justify' }}
+
                       >
                         {
                           user.rota_shifts.map((shift) => (
@@ -307,8 +315,8 @@ const ClockInOut = () => {
 
                       </td>
                       <td
-                        style={{ color: "black" }}
-                        className="text-center"
+                          style={{ color: "black",textAlign:'justify' }}
+
                       >
                         -
 
@@ -356,7 +364,7 @@ const ClockInOut = () => {
               ))
 
             }
-        
+
           </div> */}
         </CardBody>
       </Card>

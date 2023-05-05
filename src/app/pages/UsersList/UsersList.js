@@ -100,8 +100,15 @@ export default function UsersList() {
 
       .then((data) => {
         setloading(false)
-        console.log("brands List", data);
-        setBrands(data.payload)
+        console.log("user List", data);
+
+
+        let tempArray = data.payload;
+        data.payload.map((item, index) => {
+          item["sr_no"] = index + 1;
+          tempArray[index] = item;
+        });
+        setBrands(tempArray)
       })
       .catch((err) => {
         setloading(false)
@@ -111,8 +118,8 @@ export default function UsersList() {
 
   const columns = [
     {
-      dataField: "id",
-      text: "ID",
+      dataField: "sr_no",
+      text: "Sr.no",
       sort: true,
       // sortCaret: sortCaret,
 
@@ -211,7 +218,7 @@ export default function UsersList() {
 
   const options = {
     custom: true,
-    totalSize: brands.length,
+    totalSize: brands?.length,
     sizePerPageList: uiHelpers.sizePerPageList,
     sizePerPage: queryParams.pageSize,
     page: queryParams.pageNumber,
@@ -220,7 +227,6 @@ export default function UsersList() {
 
 
   const saveRole = values => {
-
     setactionsLoading(true)
     console.log(values)
     // console.log(values.employment_start_date.getDate())
@@ -269,15 +275,10 @@ export default function UsersList() {
           setactionsLoading(false)
           getAllBrands()
         } else if (!data.metadata.success) {
-
           Object.values(data.metadata.message).map(msg => {
             toast.error(msg)
           })
           setactionsLoading(false)
-
-
-
-
         }
 
       }).catch(err => {
@@ -337,8 +338,12 @@ export default function UsersList() {
     const sectionSearchData = text3 ? user?.role[0]?.name?.toLowerCase().includes(text3) : true;
     // let text4 = citationtext.toLowerCase()
     // const citationSearchData = text4 ? user?.citations_ref?.toLowerCase().includes(text4) : true;
-    return topicSearchData && appellantSearchData && sectionSearchData
+    return topicSearchData && appellantSearchData && sectionSearchData && brands
   });
+
+
+
+  console.log("after searched ", dataSearch)
 
   return (
     <>
@@ -437,7 +442,7 @@ export default function UsersList() {
                         classes="table table-head-custom table-vertical-center overflow-hidden"
                         bootstrap4
                         keyField="id"
-                        data={dataSearch}
+                        data={brands}
                         columns={columns}
                         defaultSorted={uiHelpers.defaultSorted}
                         {...paginationTableProps}

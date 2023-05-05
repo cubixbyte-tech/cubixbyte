@@ -14,7 +14,7 @@ const Settings = () => {
     const [settingObj, setsettingObj] = useState({})
     const [leaves, setleaves] = useState('')
     const [loading, setloading] = useState(false)
-
+    const [error, setError] = useState('')
 
     useEffect(() => {
         getSettings()
@@ -33,35 +33,41 @@ const Settings = () => {
     }
 
     const updateSettings = () => {
-        setloading(true)
-        const data = {
-            allow_leaves:leaves
-        }
+        if (leaves == '') {
+            setError('Please enter Leaves')
+        } else {
 
-        fetch(`${baseUrl}/mgmt/setting/update?_method=PUT`, {
-            method: 'POST',
-            headers: {
-                Accept: "application/json",
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${authtoken}`,
-            },
-            body: JSON.stringify(data)
-        })
-            .then(res => res.json())
-            .then(data => {
-                if (data.metadata.success) {
-                    toast.success(data.metadata.message)
-                    setaddModal(false)
-                    getSettings()
+
+            setloading(true)
+            const data = {
+                allow_leaves: leaves
+            }
+
+            fetch(`${baseUrl}/mgmt/setting/update?_method=PUT`, {
+                method: 'POST',
+                headers: {
+                    Accept: "application/json",
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${authtoken}`,
+                },
+                body: JSON.stringify(data)
+            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.metadata.success) {
+                        toast.success(data.metadata.message)
+                        setaddModal(false)
+                        getSettings()
+                        setloading(false)
+                    }
+                    // setsettingObj(data.payload)
+                })
+                .catch(err => {
+                    console.log(err)
                     setloading(false)
-                }
-                // setsettingObj(data.payload)
-            })
-            .catch(err => {
-                console.log(err)
-                setloading(false)
 
-            })
+                })
+        }
     }
 
     const openSetting = () => {
@@ -113,14 +119,19 @@ const Settings = () => {
                 </Modal.Header>
 
                 <Modal.Body>
-       
+
                     <input
                         className='form-control'
-                        placeholder={`Type leaves`}
+                        placeholder={`Enter Leaves`}
                         defaultValue={settingObj.leaves}
 
-                        onChange={(e) => setleaves(e.target.value)}
+                        onChange={(e) => {
+                            setError('')
+                            setleaves(e.target.value)
+                        }
+                        }
                     />
+                    {error && <span className='text-danger'>{error}</span>}
 
 
                 </Modal.Body>

@@ -10,6 +10,8 @@ import Typography from '@material-ui/core/Typography';
 import { useHistory } from 'react-router-dom';
 import EquipmentImageModal from '../EquipmentImageModal/EquipmentImageModal';
 import { useState } from 'react';
+import { toAbsoluteUrl } from '../../../_metronic/_helpers';
+import SVG from "react-inlinesvg";
 
 const useStyles = makeStyles({
     root: {
@@ -18,7 +20,7 @@ const useStyles = makeStyles({
     },
 });
 
-export default function EquipmentCard({ item,reload }) {
+export default function EquipmentCard({ item, reload }) {
     const classes = useStyles();
     const history = useHistory()
 
@@ -30,9 +32,6 @@ export default function EquipmentCard({ item,reload }) {
         history.push(`/view-equipment/${id}`)
     }
 
-
-
-
     return (
         <>
             <Card className={classes.root}>
@@ -40,7 +39,8 @@ export default function EquipmentCard({ item,reload }) {
                     <CardMedia
                         component="img"
                         alt={item.name}
-                        height="140"
+                        height="200"
+                        width={'200'}
                         loading={'lazy'}
                         image={item?.image?.url}
                         title={item.name}
@@ -50,19 +50,34 @@ export default function EquipmentCard({ item,reload }) {
                             {item.name}
                         </Typography>
                         <Typography variant="body2" color="textSecondary" component="p">
-                          {item.price}
+                            {item.price}
                         </Typography>
                     </CardContent>
                 </CardActionArea>
                 <CardActions>
-                    <Button
+                    <a
+                        title="Edit"
+                        className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
                         onClick={() => setModalVisible(true)}
-                        size="small" color="primary">
-                        Edit
-                    </Button>
-                    <Button onClick={() => goToView()}  size="small" color="primary">
-                        View
-                    </Button>
+                    >
+                        <span className="svg-icon svg-icon-md svg-icon-primary">
+                            <SVG
+                                src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
+                            />
+                        </span>
+                    </a>
+
+                    <a
+                        title="View"
+                        className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
+                        onClick={() => goToView()}
+                    >
+                        <span className="svg-icon svg-icon-md svg-icon-primary">
+                            <SVG
+                                src={toAbsoluteUrl("/media/svg/icons/Devices/TV1.svg")}
+                            />
+                        </span>
+                    </a>
                 </CardActions>
             </Card>
             <EquipmentImageModal

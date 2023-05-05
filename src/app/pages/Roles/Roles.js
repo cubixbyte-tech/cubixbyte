@@ -37,6 +37,7 @@ const Roles = () => {
     };
 
 
+    const [isLoading, setisLoading] = useState(false)
     const [queryParams, setQueryParamsBase] = useState(initialFilter);
     const [loading, setloading] = useState(false)
     const [addModal, setaddModal] = useState(false);
@@ -142,16 +143,11 @@ const Roles = () => {
 
     const openAttachModal = (item, index) => {
         let arr = [...roles]
-
-
         arr[index].isLoading = true
-
         setroles(arr)
-
         getPermissionsbyRole(item.id, index)
         // setSelectedId(item.id)
         // setattachModal(true)
-
     }
 
 
@@ -171,7 +167,7 @@ const Roles = () => {
 
 
     const saveRole = values => {
-
+        setisLoading(true)
         let url = editModal ? `mgmt/roles/${selectedObj.id}?_method=PUT` : 'mgmt/roles'
 
         fetch(`${baseUrl}/${url}`, {
@@ -187,13 +183,17 @@ const Roles = () => {
                     setaddModal(false)
                     toast.success(data.metadata.message)
                     getAllBrands()
+                    setisLoading(false)
+
                 } else if (!data.metadata.success) {
                     toast.error(data.metadata.message)
-
+                    setisLoading(false)
                 }
 
             }).catch(err => {
                 console.log(err);
+                setisLoading(false)
+
             })
 
 
@@ -382,6 +382,8 @@ const Roles = () => {
                     isEdit={editModal ? true : false}
                     saveCustomer={values => saveRole(values)}
                     onHide={() => setaddModal(false)}
+                    actionsLoading={isLoading}
+                    
                 />
             </Modal>
 
