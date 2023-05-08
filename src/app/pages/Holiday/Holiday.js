@@ -236,13 +236,7 @@ export default function Holiday() {
     })
   }
 
-  const options = {
-    custom: true,
-    totalSize: dataSearch?.length,
-    sizePerPageList: uiHelpers.sizePerPageList,
-    sizePerPage: queryParams.pageSize,
-    page: queryParams.pageNumber,
-  };
+ 
 
 
 
@@ -315,25 +309,20 @@ export default function Holiday() {
 
 
 
-
-  //updating query params for pagination
-
-  const updatingQueryParams = (page) => {
-    console.log(page)
-    setQueryParamsBase({
-      pageNumber: page,
-    });
-  };
-
-
+ 
   const onPaginationSelectChange = () => {
     setQueryParamsBase({
       pageNumber: 1,
     });
-  }
+  };
 
-  //end   
-
+  const updatingQueryParams = (page) => {
+    console.log(page);
+    console.log("this is chus2");
+    setQueryParamsBase({
+      pageNumber: page,
+    });
+  };
 
   const init_values = {
     username: '',
@@ -396,6 +385,14 @@ export default function Holiday() {
       getallLeaves()
     }
   }
+  console.log(dataSearch?.length,"this is")
+  const options = {
+    custom: true,
+    totalSize: dataSearch?.length,
+    sizePerPageList: uiHelpers.sizePerPageList,
+    sizePerPage: queryParams.pageSize,
+    page: queryParams.pageNumber,
+  };
 
   return (
     <>

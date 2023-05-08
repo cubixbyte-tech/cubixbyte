@@ -1,11 +1,41 @@
 /* eslint-disable no-script-url,jsx-a11y/anchor-is-valid */
-import React from "react";
+import React, { useEffect } from "react";
 import { getPages, getPagesCount } from "../../../_helpers";
 
 export function PaginationLinks({ paginationProps,updatingQueryParams }) {
-  
-  console.log('this is pargigjdfkdf',paginationProps)
   const { totalSize, sizePerPage, page, paginationSize } = paginationProps;
+  // useEffect(() => {
+  //  if(sizePerPage==3){
+  //    const total=totalSize/3
+  // let pagecount=   getPagesCount(totalSize, sizePerPage)
+  // if(totalSize%3==0){
+  //   changer(paginationProps)
+  // }else{
+  //   gamechanger(paginationProps)
+  // }
+  //  }
+  //  if(totalSize%5==0){
+  //    const total=totalSize/5
+  // let pagecount=   getPagesCount(totalSize, sizePerPage)
+  // if(total==pagecount){
+  //   changer(paginationProps)
+  // }
+  //  }
+  //  if(totalSize%10==0){
+  //    const total=totalSize/10
+  // let pagecount=   getPagesCount(totalSize, sizePerPage)
+  // if(total==pagecount){
+  //   changer(paginationProps)
+  // }
+  //  }
+
+  //  console.log(totalSize)
+  //  console.log(getPagesCount(totalSize, sizePerPage))
+  // }, [totalSize])
+  useEffect(() => {
+    lastgamechanger(paginationProps)
+  }, [totalSize])
+  
   
   const pagesCount = getPagesCount(totalSize, sizePerPage);
   const pages = getPages(page, pagesCount, paginationSize);
@@ -41,7 +71,21 @@ export function PaginationLinks({ paginationProps,updatingQueryParams }) {
       updatingQueryParams(pageNum)
 
   };
+ function changer({ page, onPageChange}) {
+  if(page>1){
+    onPageChange(page - 1);
+    updatingQueryParams(page - 1)
 
+  }
+ }
+ function gamechanger({ onPageChange }) {
+  onPageChange(pagesCount);
+  updatingQueryParams(pagesCount)
+ }
+ function lastgamechanger({ onPageChange }) {
+  onPageChange(pagesCount);
+  updatingQueryParams(pagesCount)
+ }
 
   const disabledClass = pagesCount > 1 ? "" : "disabled";
   return (

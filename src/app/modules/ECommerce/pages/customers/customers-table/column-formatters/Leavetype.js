@@ -15,9 +15,9 @@ export function Leavetype(
     <>
        <a
         title="Delete customer"
-        style={row.id =="1" || row.id =="2" || row.id =="7"? {display:"none"}:{}}
+        style={row?.id =="1" || row?.id =="2" || row?.id =="7"? {display:"none"}:{}}
         className="btn btn-icon btn-light btn-hover-danger btn-sm"
-        onClick={() => openDeleteCustomerDialog(row.id)}
+        onClick={() => openDeleteCustomerDialog(row?.id)}
       >
         <span className="svg-icon svg-icon-md svg-icon-danger">
           <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
@@ -34,7 +34,6 @@ export function Leavetype(
           />
         </span>
       </a>
-     {console.log(row.id)}
 
    
   

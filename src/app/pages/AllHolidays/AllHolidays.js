@@ -631,10 +631,11 @@ const AllHolidays = () => {
               placeholder="Filter by Role"
               name="type"
               onChange={(e) => {
-                onChangeType(e.target.value, "");
-                setsearchRole(e.target.value)
+                onChangeType(e.target.value, searchRole);
+                setsearchLeave(e.target.value)
+
               }}
-              value={searchRole}
+              value={searchLeave}
             >
               <option value="">All</option>
               {leaveTypes &&
@@ -654,11 +655,12 @@ const AllHolidays = () => {
               placeholder="Filter by Role"
               name="type"
               onChange={(e) => {
-                onChangeType("", e.target.value);
-                setsearchLeave(e.target.value)
+                onChangeType(searchLeave, e.target.value);
+                setsearchRole(e.target.value)
+
 
               }}
-              value={searchLeave}
+              value={searchRole}
             >
               <option value="">All</option>
               {roles &&

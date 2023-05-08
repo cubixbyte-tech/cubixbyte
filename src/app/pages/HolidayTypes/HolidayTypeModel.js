@@ -259,7 +259,7 @@ const getSettings = () => {
               <Modal.Footer>
                 <button
                   type="button"
-                  onClick={onHide}
+                  onClick={()=>onHide()}
                   className="btn btn-light btn-elevate"
                 >
                   Cancel
