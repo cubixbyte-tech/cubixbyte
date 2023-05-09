@@ -216,13 +216,6 @@ export default function UsersList() {
   }
 
 
-  const options = {
-    custom: true,
-    totalSize: brands?.length,
-    sizePerPageList: uiHelpers.sizePerPageList,
-    sizePerPage: queryParams.pageSize,
-    page: queryParams.pageNumber,
-  };
 
 
 
@@ -344,6 +337,13 @@ export default function UsersList() {
 
 
   console.log("after searched ", dataSearch)
+  const options = {
+    custom: true,
+    totalSize: dataSearch?.length,
+    sizePerPageList: uiHelpers.sizePerPageList,
+    sizePerPage: queryParams.pageSize,
+    page: queryParams.pageNumber,
+  };
 
   return (
     <>
@@ -442,7 +442,7 @@ export default function UsersList() {
                         classes="table table-head-custom table-vertical-center overflow-hidden"
                         bootstrap4
                         keyField="id"
-                        data={brands}
+                        data={dataSearch}
                         columns={columns}
                         defaultSorted={uiHelpers.defaultSorted}
                         {...paginationTableProps}

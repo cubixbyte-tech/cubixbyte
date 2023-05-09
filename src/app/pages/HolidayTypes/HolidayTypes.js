@@ -67,8 +67,14 @@ export function HolidayTypes() {
       .then((data) => {
         setloading(false);
         console.log("List", data.payload);
-        setList(data.payload);
-      })
+          if(data.metadata.success){
+            if(data.payload){
+              console.log(data.payload)
+              setList(data.payload);
+            }
+          }
+
+})
       .catch((err) => {
         setloading(false);
         console.log(err);
@@ -113,7 +119,7 @@ export function HolidayTypes() {
   }
   const options = {
     custom: true,
-    totalSize: list.length,
+    totalSize: list?.length,
     sizePerPageList: uiHelpers.sizePerPageList,
     sizePerPage: queryParams.pageSize,
     page: queryParams.pageNumber,
