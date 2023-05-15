@@ -19,15 +19,15 @@ export function ActionsColumnFormatter(
   return (
     <>
       {
-        row.isLoading ?
+        // row.isLoading ?
 
-          <Spinner animation="border" />
-          :
+        //   <Spinner animation="border" />
+        //   :
 
           <button
             title="Attach Permissions"
             className="btn btn-primary"
-            disabled={row.isLoading}
+            // disabled={row.isLoading}
             onClick={() => attachPermissions(row, rowIndex)}
           >
             Permissions
