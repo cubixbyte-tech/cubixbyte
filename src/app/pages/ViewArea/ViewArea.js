@@ -89,11 +89,17 @@ const ViewArea = () => {
 
     return (
         <>
-
             <Card>
                 <CardHeader title="ABC Area">
                     <CardHeaderToolbar>
-
+                        <button
+                            type="button"
+                            className="btn btn-primary"
+                        // onClick={() => {
+                        // }}
+                        >
+                            Upload File
+                        </button>
                     </CardHeaderToolbar>
                 </CardHeader>
                 <CardBody>
