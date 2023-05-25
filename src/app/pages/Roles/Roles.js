@@ -24,7 +24,6 @@ import { toast } from "react-hot-toast";
 import DeleteModal from "../../components/DeleteModal/DeleteModal";
 import ReactSelect from 'react-select'
 
-
 const Roles = () => {
 
 
@@ -49,6 +48,8 @@ const Roles = () => {
     const [attachModal, setattachModal] = useState(false)
     const [list, setList] = useState([])
     const [selecetedPerm, setselecetedPerm] = useState([])
+
+    const [error,setError] = useState(null)
 
     useEffect(() => {
         getAllBrands()
@@ -75,7 +76,7 @@ const Roles = () => {
                     item['isLoading'] = false
                     newShifts[i] = item
                 })
-                console.log('ne',newShifts)
+                console.log('ne', newShifts)
                 setroles(newShifts)
             })
             .catch((err) => {
@@ -165,6 +166,7 @@ const Roles = () => {
 
 
     const saveRole = values => {
+        setError(null)
         setisLoading(true)
         let url = editModal ? `mgmt/roles/${selectedObj.id}?_method=PUT` : 'mgmt/roles'
 
@@ -184,8 +186,12 @@ const Roles = () => {
                     setisLoading(false)
 
                 } else if (!data.metadata.success) {
-                    toast.error(data.metadata.message)
+                    setError(Object.values(data.metadata.message))
                     setisLoading(false)
+                    // Object.values(data.metadata.message).map(msg => {
+                    //     toast.error(msg)
+                    //     setisLoading(false)
+                    // })
                 }
 
             }).catch(err => {
@@ -215,11 +221,12 @@ const Roles = () => {
             }
         }).then(res => res.json())
             .then(data => {
+
                 let arr = []
                 data.payload.forEach(element => {
                     arr.push({
                         label: element.name,
-                        value: element.name
+                        value: element.id
                     })
                 });
 
@@ -258,7 +265,7 @@ const Roles = () => {
                 data.payload.forEach(element => {
                     arr.push({
                         label: element.name,
-                        value: element.name
+                        value: element.id
                     })
                 });
 
@@ -287,6 +294,7 @@ const Roles = () => {
         for (let i = 0; i < permissionsList.length; i++) {
             formData.append(`permissions[${i}]`, permissionsList[i]);
         }
+
         fetch(`${baseUrl}/mgmt/roles/${SelectedId}/attach-permissions`, {
             method: 'POST',
             headers: {
@@ -378,10 +386,12 @@ const Roles = () => {
                         name: editModal ? selectedObj.name : ''
                     }}
                     isEdit={editModal ? true : false}
+                
                     saveCustomer={values => saveRole(values)}
                     onHide={() => setaddModal(false)}
                     actionsLoading={isLoading}
-                    
+                    errors={error}
+
                 />
             </Modal>
 
