@@ -70,14 +70,12 @@ const Roles = () => {
             .then((data) => {
                 setloading(false)
                 console.log("brands List", data.payload);
-
                 let newShifts = data.payload
-
                 data.payload.map((item, i) => {
                     item['isLoading'] = false
                     newShifts[i] = item
                 })
-
+                console.log('ne',newShifts)
                 setroles(newShifts)
             })
             .catch((err) => {

@@ -39,6 +39,7 @@ import ConfirmModal from "../ConfirmModal/ConfirmModal";
 import ColorPicker from "../ColorPicker/ColorPicker";
 import { Avatar } from "@material-ui/core";
 import '@mobiscroll/react/dist/css/mobiscroll.min.css';
+import { api_key } from "../../../services/utils";
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -1028,7 +1029,7 @@ function RotaCalendarMobi({ rotaId }) {
                   <label className="ml-3">Location <span className="text-danger">*</span></label>
                   <div className="d-flex align-items-center col-md-12">
                     <GooglePlacesAutocomplete
-                      apiKey="AIzaSyAwElRh57Tzj0OJJDr1VzLGXF1Xm6pcnUg"
+                      apiKey={api_key}
                       selectProps={{
                         renderSuggestions: () => {
                           return (
