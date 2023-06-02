@@ -1,13 +1,42 @@
 import React from 'react'
 import { useParams } from 'react-router-dom'
 import { Card, CardBody, CardHeader, CardHeaderToolbar } from '../../../_metronic/_partials/controls'
-import { Tree } from 'antd';
+import { Tree, Tabs } from 'antd';
+import { PlusOutlined, FolderOpenOutlined, SettingOutlined, FileOutlined, FolderOutlined, RightOutlined, DownOutlined } from '@ant-design/icons'
+import { useState } from 'react';
+import { CSSTransition, TransitionGroup } from 'react-transition-group';
+import './styles.css'
+import { useEffect } from 'react';
+import { useRef } from 'react';
+
 const { DirectoryTree } = Tree;
 
 
 
 const ViewArea = () => {
 
+
+    const fileInputRef = useRef(null);
+
+    useEffect(() => {
+        window.document.title = 'View Area'
+    }, [])
+
+
+
+    const items = [
+        {
+            key: '1',
+            label: `Members`,
+            children: `Content of Tab Pane 1`,
+        },
+        {
+            key: '2',
+            label: `Preview`,
+            children: `Content of Tab Pane 2`,
+        },
+   
+    ];
     const params = useParams()
 
     const { id } = params
@@ -87,44 +116,116 @@ const ViewArea = () => {
     };
 
 
+    const File = ({ name }) => {
+        return (
+            <div className="file">
+                <span>{name}</span>
+                <span style={{ WebkitWritingMode: 'vertical-lr' }} className="icon"><SettingOutlined /></span>
+            </div>
+        );
+    };
+
+
+
+    const Folder = ({ name, files }) => {
+        const [isOpen, setIsOpen] = useState(false);
+
+        const handleClick = () => {
+            setIsOpen(!isOpen);
+        };
+
+
+        const selectFile = () => {
+            fileInputRef.current.click();
+        };
+
+
+        return (
+            <div>
+                <div onClick={handleClick} className="folder">
+                    {/* <div style={{ WebkitWritingMode: 'vertical-lr' }}><RightOutlined /></div> */}
+                    <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{isOpen ? <DownOutlined /> : <RightOutlined />}</div>
+                    <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{isOpen ? <FolderOpenOutlined /> : <FolderOutlined />}</div>
+                    <div>{name}</div>
+                    <input ref={fileInputRef} name='fileUpload' style={{ display: 'none' }} id='fileUpload' />
+                    <div onClick={selectFile} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><PlusOutlined className='plusicon' /></div>
+                </div>
+                <TransitionGroup>
+                    {isOpen && (
+                        <CSSTransition classNames="folder-contents" timeout={300}>
+                            <div className="folder-contents">
+                                {files.map((file, index) => (
+                                    <File key={index} name={file} />
+                                ))}
+                            </div>
+                        </CSSTransition>
+                    )}
+                </TransitionGroup>
+            </div>
+        );
+    };
+
+
+
+
+    const folderData = [
+        {
+            name: 'Folder 1',
+            files: ['File 1', 'File 2', 'File 3'],
+        },
+        {
+            name: 'Folder 2',
+            files: ['File 4', 'File 5'],
+        },
+    ];
+
+    const onChange = (key) => {
+        console.log(key);
+      };
+
     return (
         <>
             <Card>
                 <CardHeader title="ABC Area">
                     <CardHeaderToolbar>
-                        <button
+                        {/* <button
                             type="button"
                             className="btn btn-primary"
                         // onClick={() => {
                         // }}
                         >
                             Upload File
-                        </button>
+                        </button> */}
                     </CardHeaderToolbar>
                 </CardHeader>
                 <CardBody>
 
 
+
                     <div className='row'>
-
-
                         <div style={{
                             borderRight: '1px solid black'
                         }} className='col-md-2'>
 
-                            <DirectoryTree
+                            {/* <DirectoryTree
                                 multiple
                                 defaultExpandAll
                                 onSelect={onSelect}
                                 onExpand={onExpand}
                                 treeData={treeData}
-                            />
+                            /> */}
+                            <div className="tree-view">
+                                {folderData.map((folder, index) => (
+                                    <Folder key={index} name={folder.name} files={folder.files} />
+                                ))}
+                            </div>
+
 
                         </div>
 
 
                         <div className='col-md-10'>
-                            <h1>details</h1>
+                            <Tabs defaultActiveKey="1" items={items} onChange={onChange} />
                         </div>
 
 

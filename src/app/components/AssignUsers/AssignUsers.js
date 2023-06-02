@@ -19,7 +19,9 @@ const AssignUsers = ({
     reload,
     rotaId,
     setModalVisibility,
-    refresh
+    refresh,
+    getassignUrl,
+    postassignUrl
 }) => {
 
 
@@ -105,7 +107,7 @@ const AssignUsers = ({
             });
     };
     const getAssignedUsers = (array) => {
-        fetch(`${baseUrl}/mgmt/rotas/${rotaId}/assigned-users`, {
+        fetch(getassignUrl, {
             method: "GET",
             headers: {
                 // Accept: "application/json",
@@ -161,7 +163,7 @@ const AssignUsers = ({
             formData.append("user_ids[]", ids[i]);
         }
 
-        fetch(`${baseUrl}/mgmt/rotas/${rotaId}/assign-users`, {
+        fetch(postassignUrl, {
             method: 'POST',
             headers: {
 

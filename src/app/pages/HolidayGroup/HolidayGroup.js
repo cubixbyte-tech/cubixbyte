@@ -1,0 +1,273 @@
+import React, { useState } from 'react'
+import { Card, CardBody, CardHeader, CardHeaderToolbar } from '../../../_metronic/_partials/controls'
+import HolidayGroupCard from '../../components/HolidayGroupCard/HolidayGroupCard'
+import { baseUrl } from '../../../services/config';
+import { useQuery } from "react-query";
+import { Spinner } from 'react-bootstrap';
+import { Modal } from 'antd';
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import { toast } from 'react-hot-toast';
+import UpdateHolidayGroup from '../../components/UpdateHolidayGroup/UpdateHolidayGroup';
+import DeleteModal from '../../components/DeleteModal/DeleteModal';
+
+
+const HolidayGroup = () => {
+
+    const authtoken = localStorage.getItem("userToken");
+    const [modal1Open, setModal1Open] = useState(false);
+    const [selectedObject, setSelectedObject] = useState({})
+    const [deleteModal, setdeleteModal] = useState(false)
+    const [loading, setLoading] = useState(false);
+    const [editModal, setEditModal] = useState(false);
+
+    // init values
+    const initialValues = {
+        name: '',
+    };
+
+    const enableLoading = () => {
+        setLoading(true);
+    };
+
+    const disableLoading = () => {
+        setLoading(false);
+    };
+
+
+
+
+    // validation schema 
+    const LoginSchema = Yup.object().shape({
+        name: Yup.string()
+            .required('Group Name is Required'),
+    });
+
+
+
+    // @changing class according to error while input:focus and touched
+
+    const getInputClasses = (fieldname) => {
+        if (formik.touched[fieldname] && formik.errors[fieldname]) {
+            return "is-invalid";
+        }
+
+        if (formik.touched[fieldname] && !formik.errors[fieldname]) {
+            return "is-valid";
+        }
+
+        return "";
+    };
+
+
+    const getColor = () => {
+        let color = ''
+
+        color = Math.floor(Math.random() * 16777215).toString(16)
+        return color
+    }
+
+
+
+
+    // fetching data from api using react qeury
+
+    const { isLoading, error, data, refetch: reloadGroup, isError } = useQuery("getHolidayGroups", () =>
+        fetch(`${baseUrl}/mgmt/leave-groups`, {
+            method: 'GET',
+            headers: {
+                Authorization: `Bearer ${authtoken}`,
+            }
+        }).then((res) => res.json())
+            .then((resp) => {
+                // const modifiedUsers = resp.payload.users.map(user => ({
+                //     ...user,
+                //     color: getColor()
+                // }));
+
+                // return {
+                //     ...resp.payload,
+                //     users: modifiedUsers
+                // };
+                return resp.payload
+            })
+    );
+
+
+    // post data with formik 
+
+    const formik = useFormik({
+        initialValues,
+        validationSchema: LoginSchema,
+        onSubmit: (values, { setStatus, setSubmitting, resetForm }) => {
+            enableLoading();
+            fetch(`${baseUrl}/mgmt/leave-groups`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${authtoken}`,
+                },
+                body: JSON.stringify(values)
+            }).then(res => res.json())
+                .then((data) => {
+                    if (data.metadata.success) {
+                        toast.success(data.metadata.message)
+                        disableLoading()
+                        reloadGroup()
+                        setModal1Open(false)
+                        resetForm()
+                    } else if (!data.metadata.success) {
+                        Object.values(data.metadata.message).map(msg => {
+                            toast.error(msg)
+                        })
+                        disableLoading()
+
+                    } else {
+                        toast.error('unknown error!')
+                        disableLoading()
+
+                    }
+
+                }).catch(err => {
+                    disableLoading()
+
+                    console.log(err)
+                })
+
+
+        },
+    });
+
+
+
+
+    // handling loading states
+    if (isLoading || !data) {
+        return (
+            <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+            }}>
+                <Spinner animation='border' />
+            </div>
+        )
+    }
+
+
+    // handling error 
+    if (isError) {
+        return (
+            <div className='d-flex'>
+                <span>{error.toString()}</span>
+            </div>
+        )
+    }
+
+
+
+    const onEditClick = item => {
+        setSelectedObject(item)
+        setEditModal(true)
+    }
+    const onDeleteClick = item => {
+        setSelectedObject(item)
+        setdeleteModal(true)
+    }
+
+
+    return (
+        <>
+            <Card>
+                <CardHeader title="Holiday Groups">
+                    <CardHeaderToolbar>
+                        <button
+                            type="button"
+                            className="btn btn-primary mx-2"
+                            onClick={() => {
+                                setModal1Open(true)
+                            }}
+                        >
+                            New Group
+                        </button>
+                    </CardHeaderToolbar>
+                </CardHeader>
+                <CardBody>
+                    <div className='row d-flex justify-content-center'>
+                        {
+                            data && data.map((item, i) => (
+                                <HolidayGroupCard
+                                    item={item}
+                                    loading={isLoading}
+                                    refresh={reloadGroup}
+                                    onEditClick={(item) => onEditClick(item)}
+                                    onDeleteClick={(item) => onDeleteClick(item)}
+                                />
+                            ))
+                        }
+                    </div>
+                    {/* <HolidayGroupCard
+                        item={}
+
+                    /> */}
+                </CardBody>
+            </Card>
+
+            <Modal
+                title={"Create new Holiday Group"}
+                centered
+                open={modal1Open}
+                okText={"Create Group"}
+                onOk={() => formik.handleSubmit()}
+                confirmLoading={loading}
+                onCancel={() => {
+                    setModal1Open(false)
+                }}
+            >
+                <form
+                    onSubmit={formik.handleSubmit}
+                    className="form fv-plugins-bootstrap fv-plugins-framework"
+                >
+                    <div className="form-group fv-plugins-icon-container">
+                        <input
+                            placeholder="Group Name"
+                            type="text"
+                            className={`form-control form-control-solid h-auto py-5 px-6 ${getInputClasses(
+                                "name"
+                            )}`}
+                            name="name"
+                            {...formik.getFieldProps("name")}
+                        />
+                        {formik.touched.name && formik.errors.name ? (
+                            <div className="fv-plugins-message-container">
+                                <div className="fv-help-block">{formik.errors.name}</div>
+                            </div>
+                        ) : null}
+                    </div>
+
+                </form>
+
+            </Modal>
+
+
+            <UpdateHolidayGroup
+                open={editModal}
+                selectedObject={selectedObject}
+                reload={reloadGroup}
+                onHide={() => setEditModal(false)}
+                name={selectedObject.name}
+            />
+
+            <DeleteModal
+                visible={deleteModal}
+                HideModal={() => setdeleteModal(false)}
+                method={'DELETE'}
+                url={`${baseUrl}/mgmt/leave-groups/${selectedObject.id}`}
+                reload={reloadGroup}
+
+            />
+        </>
+    )
+}
+
+export default HolidayGroup

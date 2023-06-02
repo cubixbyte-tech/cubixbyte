@@ -1,0 +1,62 @@
+.tree-view {
+    font-family: Arial, sans-serif;
+  }
+  
+  .folder {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 5px;
+    margin-bottom: 5px;
+    border-radius: 3px;
+    vertical-align:middle;
+    /* background-color: #f2f2f2; */
+  }
+  
+  .folder:hover {
+    background-color: #e0e0e0;
+  }
+  
+  .folder .icon {
+    margin-right: 5px;
+  }
+  
+  .file {
+    display: flex;
+    align-items: center;
+    padding: 5px;
+    margin-left: 20px;
+    border-radius: 3px;
+    /* background-color: #f2f2f2; */
+  }
+  
+  .file:hover {
+    background-color: #e0e0e0;
+  }
+  
+  .folder-contents-enter {
+    opacity: 0;
+    max-height: 0;
+  }
+  
+  .folder-contents-enter-active {
+    opacity: 1;
+    max-height: 100px;
+    transition: opacity 300ms, max-height 300ms;
+  }
+  
+  .folder-contents-exit {
+    opacity: 1;
+    max-height: 100px;
+  }
+  
+  .folder-contents-exit-active {
+    opacity: 0;
+    max-height: 0;
+    transition: opacity 300ms, max-height 300ms;
+  }
+  
+
+  .plusicon:hover{
+    color: cyan;
+  }

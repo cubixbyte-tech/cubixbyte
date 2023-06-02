@@ -10,6 +10,7 @@ import AvatarGroup from '@material-ui/lab/AvatarGroup';
 import { deepOrange, deepPurple } from '@material-ui/core/colors';
 import { makeStyles } from '@material-ui/core/styles';
 import { useHistory } from 'react-router-dom';
+import { baseUrl } from '../../../services/config';
 
 
 const useStyles = makeStyles((theme) => ({
@@ -75,6 +76,8 @@ const GroupCard = ({
                 </Dropdown.Menu>
 
                 <AssignUsers
+                    getassignUrl={`${baseUrl}/mgmt/rotas/${item.id}/assigned-users`}
+                    postassignUrl={`${baseUrl}/mgmt/rotas/${item.id}/assign-users`}
                     rotaId={item.id}
                     visible={assignModal}
                     setModalVisibility={(bol) => setAssignModal(bol)}

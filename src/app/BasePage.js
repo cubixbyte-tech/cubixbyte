@@ -28,6 +28,7 @@ import EmailVerify from "./pages/EmailVerify/EmailVerify";
 import {Announcement} from "./pages/Announcement/Announcement";
 import StaffArea from "./pages/StaffArea/StaffArea";
 import ViewArea from "./pages/ViewArea/ViewArea";
+import HolidayGroup from "./pages/HolidayGroup/HolidayGroup";
 
 
 const GoogleMaterialPage = lazy(() =>
@@ -67,6 +68,7 @@ export default function BasePage() {
         <ContentRoute role={'admin'} path="/equipments" component={Equipments} />
         <ContentRoute role={'admin'} path="/manage-orders" component={Orders} />
         <ContentRoute role={'admin'} path="/rota-groups" component={RotaGroup} />
+        <ContentRoute role={'admin'} path="/holidaygroups" component={HolidayGroup} />
         <ContentRoute role={'admin'} path="/dvla" component={Dvla} />
         <ContentRoute role={'admin'} path="/In-Out" component={ClockInOut} />
         <ContentRoute role={'admin'} path="/In-Out-details/:id/:name" component={ClockDetails} />

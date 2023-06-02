@@ -30,6 +30,9 @@ import 'react-date-range/dist/styles.css'; // main style file
 import 'react-date-range/dist/theme/default.css'; // theme css file
 import "react-big-calendar/lib/css/react-big-calendar.css"
 import 'react-bootstrap-table2-toolkit/dist/react-bootstrap-table2-toolkit.min.css';
+import { QueryClient, QueryClientProvider } from "react-query";
+import { ReactQueryDevtools } from "react-query/devtools";
+
 
 /**
  * Base URL of the website.
@@ -53,16 +56,25 @@ const { PUBLIC_URL } = process.env;
  */
 _redux.setupAxios(axios, store);
 
+
+const queryClient = new QueryClient();
+
+
+
+
 ReactDOM.render(
-  <MetronicI18nProvider>
-    <MetronicLayoutProvider>
-      <MetronicSubheaderProvider>
-        <MetronicSplashScreenProvider>
-          <Toaster />
-          <App store={store} persistor={persistor} basename={PUBLIC_URL} />
-        </MetronicSplashScreenProvider>
-      </MetronicSubheaderProvider>
-    </MetronicLayoutProvider>
-  </MetronicI18nProvider>,
+  <QueryClientProvider client={queryClient}>
+    <MetronicI18nProvider>
+      <MetronicLayoutProvider>
+        <MetronicSubheaderProvider>
+          <MetronicSplashScreenProvider>
+            <Toaster />
+            <App store={store} persistor={persistor} basename={PUBLIC_URL} />
+          </MetronicSplashScreenProvider>
+        </MetronicSubheaderProvider>
+      </MetronicLayoutProvider>
+    </MetronicI18nProvider>
+  </QueryClientProvider>
+  ,
   document.getElementById("root")
 );

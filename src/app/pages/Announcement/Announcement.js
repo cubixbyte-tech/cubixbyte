@@ -114,17 +114,17 @@ export function Announcement() {
                     <div className="annouccard">
                       <CardActionArea>
 
-                        <div style={{height:"200px",width:"100&"}}>
-                      <img style={{height:"100%",width:"100%"}}  src={item?.images[0].url}/>
+                        <div style={{ height: "200px", width: "100%" }}>
+                          <img style={{ height: "100%", width: "100%" }} src={item?.images[0].url} />
                         </div>
                         <CardContent>
                           <Typography gutterBottom variant="h5" component="h2">
                             {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
                           </Typography>
                           <Tooltip placement="top" title={item?.description}>
-                          <Typography style={{width:"fit-content"}}>{item?.description.length>50? item?.description.slice(0, 50)+"....":item?.description}</Typography>
+                            <Typography style={{ width: "fit-content" }}>{item?.description.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}</Typography>
                           </Tooltip>
-          
+
                         </CardContent>
 
                       </CardActionArea>
@@ -182,7 +182,6 @@ export function Announcement() {
         reload={getAnnounce}
         url={`${baseUrl}/mgmt/announcements/${selectedId}`}
       />
-
     </>
   );
 }
