@@ -123,7 +123,7 @@ const HolidayGroupCard = ({
             }}
             cover={
                 <img
-                    // onClick={() => gotToCalendar(`/rota-calendar/${item.id}`)}
+                    onClick={() => gotToCalendar(`/view-holidaygroup/${item.id}/${item.name}`)}
                     alt="example"
                     src="https://app.connecteam.com/images/categories/shift-scheduler/calendar-icon@2x.svg"
                 />
@@ -138,7 +138,7 @@ const HolidayGroupCard = ({
         >
             <Skeleton loading={loading} avatar active>
                 <div
-                    // onClick={() => gotToCalendar(`/rota-calendar/${item.id}`)}
+                    onClick={() => gotToCalendar(`/view-holidaygroup/${item.id}/${item.name}`)}
                 >
                     <Meta
                         // avatar={<Avatar src="https://joeschmoe.io/api/v1/random" />}
@@ -148,7 +148,7 @@ const HolidayGroupCard = ({
                 </div>
 
                 <div
-                //  onClick={() => gotToCalendar(`/rota-calendar/${item.id}`)}
+                 onClick={() => gotToCalendar(`/view-holidaygroup/${item.id}/${item.name}`)}
                   className='d-flex align-items-center justify-content-between'>
                     <div>
                         <h6>Assigned:</h6>
