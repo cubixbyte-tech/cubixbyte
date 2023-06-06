@@ -8,6 +8,7 @@ import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import './styles.css'
 import { useEffect } from 'react';
 import { useRef } from 'react';
+import { Modal } from 'react-bootstrap';
 
 const { DirectoryTree } = Tree;
 
@@ -19,8 +20,16 @@ const ViewArea = () => {
     const fileInputRef = useRef(null);
 
     useEffect(() => {
-        window.document.title = 'View Area'
+        window.document.title = 'SHL | View Area'
     }, [])
+
+
+
+
+    useEffect(() => {
+        // fetch(`$`)
+    }, [])
+    
 
 
 
@@ -142,11 +151,11 @@ const ViewArea = () => {
 
         return (
             <div>
-                <div onClick={handleClick} className="folder">
+                <div className="folder">
                     {/* <div style={{ WebkitWritingMode: 'vertical-lr' }}><RightOutlined /></div> */}
                     <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{isOpen ? <DownOutlined /> : <RightOutlined />}</div>
                     <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{isOpen ? <FolderOpenOutlined /> : <FolderOutlined />}</div>
-                    <div>{name}</div>
+                    <div onClick={handleClick}>{name}</div>
                     <input ref={fileInputRef} name='fileUpload' style={{ display: 'none' }} id='fileUpload' />
                     <div onClick={selectFile} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><PlusOutlined className='plusicon' /></div>
                 </div>
@@ -200,8 +209,6 @@ const ViewArea = () => {
                 </CardHeader>
                 <CardBody>
 
-
-
                     <div className='row'>
                         <div style={{
                             borderRight: '1px solid black'
@@ -219,8 +226,6 @@ const ViewArea = () => {
                                     <Folder key={index} name={folder.name} files={folder.files} />
                                 ))}
                             </div>
-
-
                         </div>
 
 
@@ -234,6 +239,19 @@ const ViewArea = () => {
 
                 </CardBody>
             </Card>
+
+            <Modal>
+                <Modal.Header>
+                    <Modal.Title>Add File</Modal.Title>
+                </Modal.Header>
+
+                <Modal.Body>
+                    
+                </Modal.Body>
+                <Modal.Footer>
+                    
+                </Modal.Footer>
+            </Modal>
         </>
     )
 }

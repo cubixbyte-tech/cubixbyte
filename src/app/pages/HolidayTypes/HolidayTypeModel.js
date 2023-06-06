@@ -25,7 +25,7 @@ export function HolidayTypeModel({
   const authtoken = localStorage.getItem("userToken");
   const [leaves, setleaves] = useState('')
   const [settingObj, setsettingObj] = useState({})
-  const [image, setimage] = useState('')
+
   const CustomerEditSchema = Yup.object().shape({
     name: Yup.string().required("Name is required"),
   });
@@ -41,20 +41,20 @@ export function HolidayTypeModel({
 
   useEffect(() => {
     getSettings()
-  }, [])
+}, [])
 
 
-  const getSettings = () => {
+const getSettings = () => {
     fetch(`${baseUrl}/asset/setting`)
-      .then(res => res.json())
-      .then(data => {
-        setsettingObj(data.payload)
-        setleaves(data?.payload?.allow_leaves)
-      })
-      .catch(err => {
-        console.log(err)
-      })
-  }
+        .then(res => res.json())
+        .then(data => {
+            setsettingObj(data.payload)
+            setleaves(data?.payload?.allow_leaves)
+        })
+        .catch(err => {
+            console.log(err)
+        })
+}
 
 
   const handleSubmit = (values) => {
@@ -66,12 +66,9 @@ export function HolidayTypeModel({
     if (logo) {
       fdata.append("icon", logo);
     }
-    if (image) {
-      fdata.append('image', image)
-    }
 
     const editUrl = `mgmt/leave-types/${editItem.id}?_method=PUT`;
-    const addUrl = `mgmt/leave-groups/${id}/leave-types`;
+    const addUrl = `mgmt/leave-types`;
 
     fetch(`${baseUrl}/${editItem ? editUrl : addUrl} `, {
       method: "POST",
@@ -85,25 +82,20 @@ export function HolidayTypeModel({
         resp.json().then((data) => {
           if (data.metadata) {
             if (data.metadata.success) {
-              reload();
-              onHide();
-              setlogo("");
-              setimage("")
-              toast.success(data.metadata.message);
-              // if (editItem.name == 'Annual leave') {
+              if (editItem.name == 'Annual leave') {
 
-              //   updateSettings()
-              //   reload();
-              //   onHide();
-              //   setlogo("");
-              //   toast.success(data.metadata.message);
-              // } else {
-              //   reload();
-              //   onHide();
-              //   setlogo("");
-              //   toast.success(data.metadata.message);
+                updateSettings()
+                reload();
+                onHide();
+                setlogo("");
+                toast.success(data.metadata.message);
+              } else {
+                reload();
+                onHide();
+                setlogo("");
+                toast.success(data.metadata.message);
 
-              // }
+              }
             } else if (!data.metadata.success) {
               Object.values(data.metadata.message).map((msg) => {
                 toast.error(msg);
@@ -215,114 +207,59 @@ export function HolidayTypeModel({
                       : null
 
                   }
-                  <div className="row">
-
-                    <div className="col-md-6">
-
-                      <div className="col-md-12 mt-5">
-                        <label>Please select Logo</label>
-                      </div>
-                      <div className="col-md-12 col-lg-12 col-sm-12">
-                        <label
-                          htmlFor="fileImage"
-                          style={{
-                            marginTop: 10,
-                            padding: 10,
-                            borderRadius: 5,
-                            marginRight: 10,
-                            backgroundColor: "#E6E9EC",
-                            cursor: "pointer",
-                          }}
-                        >
-                          <img
-                            style={{
-                              height: 100,
-                              width: 100,
-                              // aspectRatio:3/2,
-                              // objectFit:'contain',
-                              // mixBlendMode:'color-burn'
-                            }}
-                            // src={toAbsoluteUrl("/media/logos/upload-icons.png")}
-                            src={
-                              logo
-                                ? URL.createObjectURL(logo)
-                                : editItem
-                                  ? editItem.icon?.url
-                                  : `${toAbsoluteUrl(
-                                    "https://www.pngarts.com/files/2/Upload-Transparent-Images.png"
-                                  )}`
-                            }
-                          />
-                        </label>
-                        <input
-                          style={{ display: "none" }}
-                          type="file"
-                          id={`fileImage`}
-                          // ref={fileRef}
-                          accept="image/png, image/jpeg"
-                          onChange={(e) => {
-                            setlogo(e.target.files[0]);
-                          }}
-                        // onChange={(e) => handleChange(e.target.files[0])}
-                        />
-                      </div>
-                    </div>
-                    <div className="col-md-6">
-                      <div className="col-md-12 mt-5">
-                        <label>Please select Image</label>
-                      </div>
-                      <div className="col-md-12 col-lg-12 col-sm-12">
-                        <label
-                          htmlFor="fileImage2"
-                          style={{
-                            marginTop: 10,
-                            padding: 10,
-                            borderRadius: 5,
-                            marginRight: 10,
-                            backgroundColor: "#E6E9EC",
-                            cursor: "pointer",
-                          }}
-                        >
-                          <img
-                            style={{
-                              height: 100,
-                              width: 100,
-                              // aspectRatio:3/2,
-                              // objectFit:'contain',
-                              // mixBlendMode:'color-burn'
-                            }}
-                            // src={toAbsoluteUrl("/media/logos/upload-icons.png")}
-                            src={
-                              image
-                                ? URL.createObjectURL(image)
-                                : editItem
-                                  ? editItem.image?.url
-                                  : `${toAbsoluteUrl(
-                                    "https://www.pngarts.com/files/2/Upload-Transparent-Images.png"
-                                  )}`
-                            }
-                          />
-                        </label>
-                        <input
-                          style={{ display: "none" }}
-                          type="file"
-                          id={`fileImage2`}
-                          // ref={fileRef}
-                          accept="image/png, image/jpeg"
-                          onChange={(e) => {
-                            setimage(e.target.files[0]);
-                          }}
-                        // onChange={(e) => handleChange(e.target.files[0])}
-                        />
-                      </div>
-                    </div>
+                  <div className="col-md-12 mt-5">
+                    <label>Please select image</label>
+                  </div>
+                  <div className="col-md-12 col-lg-12 col-sm-12">
+                    <label
+                      htmlFor="fileImage"
+                      style={{
+                        marginTop: 10,
+                        padding: 10,
+                        borderRadius: 5,
+                        marginRight: 10,
+                        backgroundColor: "#E6E9EC",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <img
+                        style={{
+                          height: 100,
+                          width: 100,
+                          // aspectRatio:3/2,
+                          // objectFit:'contain',
+                          // mixBlendMode:'color-burn'
+                        }}
+                        // src={toAbsoluteUrl("/media/logos/upload-icons.png")}
+                        src={
+                          logo
+                            ? URL.createObjectURL(logo)
+                            : editItem
+                              ? editItem.icon?.url
+                              : `${toAbsoluteUrl(
+                                "https://www.pngarts.com/files/2/Upload-Transparent-Images.png"
+                              )}`
+                        }
+                      />
+                    </label>
+                    <input
+                      style={{ display: "none" }}
+                      type="file"
+                      id={`fileImage`}
+                      // ref={fileRef}
+                      accept="image/png, image/jpeg"
+                      onChange={(e) => {
+                        setlogo(e.target.files[0]);
+                      }}
+                    // onChange={(e) => handleChange(e.target.files[0])}
+                    />
                   </div>
                 </div>
               </Modal.Body>
               <Modal.Footer>
                 <button
                   type="button"
-                  onClick={() => onHide()}
+                  onClick={()=>onHide()}
                   className="btn btn-light btn-elevate"
                 >
                   Cancel
