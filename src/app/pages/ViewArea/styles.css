@@ -25,13 +25,15 @@
     display: flex;
     align-items: center;
     padding: 5px;
-    margin-left: 20px;
+    margin-left: 100px;
     border-radius: 3px;
     /* background-color: #f2f2f2; */
   }
+
   
   .file:hover {
     background-color: #e0e0e0;
+    cursor: pointer;
   }
   
   .folder-contents-enter {
@@ -58,5 +60,38 @@
   
 
   .plusicon:hover{
-    color: cyan;
+    color: blue;
+  }
+  .plusicon2:hover{
+    color: red;
+  }
+
+
+  .iframe-container {
+    position: relative;
+    width: 375px; /* Set the desired width for the mobile view */
+    height: 667px; /* Set the desired height for the mobile view */
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 16px; /* Adjust the border radius to control the roundness of corners */
+    border: 1px solid white; /* Add a white border */
+  }
+
+  /* Style for the scrollable content inside the container */
+  .iframe-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: scroll;
+    padding: 16px; /* Adjust the padding as needed */
+  }
+
+  /* Style for the iframe */
+  .iframe-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 15px; /* Adjust the border radius to match the container's border radius */
   }
