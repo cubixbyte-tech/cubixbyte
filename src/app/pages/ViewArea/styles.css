@@ -74,7 +74,7 @@
     margin: 0 auto;
     overflow: hidden;
     border-radius: 16px; /* Adjust the border radius to control the roundness of corners */
-    border: 1px solid white; /* Add a white border */
+    border: 10px solid white; /* Add a white border */
   }
 
   /* Style for the scrollable content inside the container */
@@ -84,7 +84,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    overflow-y: scroll;
+    /* overflow-y: scroll; */
     padding: 16px; /* Adjust the padding as needed */
   }
 
