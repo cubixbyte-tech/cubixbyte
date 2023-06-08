@@ -37,6 +37,7 @@ const ViewArea = () => {
     const [uploadModel, setUploadModel] = useState(false)
     const [usersList, setusersList] = useState([])
     const [selectedFile, setselectedFile] = useState({})
+    const [activeKey, setActiveKey] = useState('1')
     useEffect(() => {
         getFolders()
         getUsers()
@@ -99,6 +100,7 @@ const ViewArea = () => {
                 style={{ backgroundColor: selectedFile.id == item.id ? '#e0e0e0' : 'white' }}
                 onClick={() => {
                     setselectedFile(item)
+                    setActiveKey('2')
                     handleClick()
                 }} className="file">
                 <span>{item.title}</span>
@@ -111,8 +113,6 @@ const ViewArea = () => {
 
     const Folder = ({ item }) => {
 
-
-        console.log(item)
         const { title, files, id } = item
         const [isOpen, setIsOpen] = useState(false);
 
@@ -123,9 +123,6 @@ const ViewArea = () => {
         const handleClickTwo = () => {
             setIsOpen(true);
         };
-
-
-
 
         const onEditClick = (item) => {
             setSelectedObject(item)
@@ -149,39 +146,38 @@ const ViewArea = () => {
         return (
             <div>
                 {
-                    files && files.length == 0 ?
-                        <div className='folder'>
-                            <span>Empty</span>
-                        </div>
-                        :
+                    // files && files.length == 0 ?
+                    //     <div className='folder'>
+                    //         <span>Empty</span>
+                    //     </div>
+                    //     :
 
-                        <>
-
-                            <div className="folder">
-                                {/* <div style={{ WebkitWritingMode: 'vertical-lr' }}><RightOutlined /></div> */}
-                                <div onClick={handleClick} className='col-md-6 d-flex align-items-center'>
-                                    <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{isOpen ? <DownOutlined /> : <RightOutlined />}</div>
-                                    <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{isOpen ? <FolderOpenOutlined /> : <FolderOutlined />}</div>
-                                    <div className='col-md-12'>{title}</div>
-                                </div>
-                                <div className='col-md-6 d-flex align-items-center'>
-                                    <div title='Edit Folder' onClick={() => onEditClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon' /></div>
-                                    <div title="Delete Folder" onClick={() => onDeleteClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' /></div>
-                                    <div title={`Upload File in ${title}`} onClick={() => openUploadModel(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><UploadOutlined className='plusicon2' /></div>
-                                </div>
+                    <>
+                        <div className="folder">
+                            {/* <div style={{ WebkitWritingMode: 'vertical-lr' }}><RightOutlined /></div> */}
+                            <div onClick={handleClick} className='col-md-6 d-flex align-items-center'>
+                                <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{isOpen ? <DownOutlined /> : <RightOutlined />}</div>
+                                <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{isOpen ? <FolderOpenOutlined /> : <FolderOutlined />}</div>
+                                <div className='col-md-12'>{title}</div>
                             </div>
-                            <TransitionGroup>
-                                {!isOpen && (
-                                    <CSSTransition classNames="folder-contents" timeout={300}>
-                                        <div className="folder-contents">
-                                            {files && files.map((file, index) => (
-                                                <File handleClick={handleClickTwo} key={index} item={file} />
-                                            ))}
-                                        </div>
-                                    </CSSTransition>
-                                )}
-                            </TransitionGroup>
-                        </>
+                            <div className='col-md-6 d-flex align-items-center'>
+                                <div title='Edit Folder' onClick={() => onEditClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon' /></div>
+                                <div title="Delete Folder" onClick={() => onDeleteClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' /></div>
+                                <div title={`Upload File in ${title}`} onClick={() => openUploadModel(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><UploadOutlined className='plusicon2' /></div>
+                            </div>
+                        </div>
+                        <TransitionGroup>
+                            {!isOpen && (
+                                <CSSTransition classNames="folder-contents" timeout={300}>
+                                    <div className="folder-contents">
+                                        {files && files.map((file, index) => (
+                                            <File handleClick={handleClickTwo} key={index} item={file} />
+                                        ))}
+                                    </div>
+                                </CSSTransition>
+                            )}
+                        </TransitionGroup>
+                    </>
                 }
             </div>
         );
@@ -204,7 +200,7 @@ const ViewArea = () => {
 
 
     const onChange = (key) => {
-        console.log(key);
+        setActiveKey(key)
     };
 
 
@@ -301,13 +297,6 @@ const ViewArea = () => {
                             borderRight: '1px solid black'
                         }} className='col-md-3'>
 
-                            {/* <DirectoryTree
-                                multiple
-                                defaultExpandAll
-                                onSelect={onSelect}
-                                onExpand={onExpand}
-                                treeData={treeData}
-                            /> */}
                             <div className="tree-view">
                                 {folderList.map((folder, index) => (
                                     <Folder key={index} item={folder} />
@@ -317,8 +306,8 @@ const ViewArea = () => {
 
 
                         <div className='col-md-9'>
-                            <Tabs itemRef={tabRef} defaultActiveKey="1" onChange={onChange} >
-                                <TabPane tab="Statistics" key="1">
+                            <Tabs activeKey={activeKey} itemRef={tabRef} defaultActiveKey="1" onChange={onChange} >
+                                <TabPane tab="Users" key="1">
                                     <Statistics />
                                 </TabPane>
                                 <TabPane tab="Preview" key="2">

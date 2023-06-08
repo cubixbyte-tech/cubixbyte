@@ -30,6 +30,7 @@ import StaffArea from "./pages/StaffArea/StaffArea";
 import ViewArea from "./pages/ViewArea/ViewArea";
 import HolidayGroup from "./pages/HolidayGroup/HolidayGroup";
 import ViewHolidayGroup from "./pages/ViewHolidayGroup/ViewHolidayGroup";
+import GroupHolidays from "./pages/GroupHolidays/GroupHolidays";
 
 
 const GoogleMaterialPage = lazy(() =>
@@ -81,7 +82,7 @@ export default function BasePage() {
         <ContentRoute role={'admin'} path="/announcement" component={Announcement} />
         <ContentRoute role={'admin'} path="/staff-area" component={StaffArea} />
         <ContentRoute role={'admin'} path="/view-area/:id" component={ViewArea} />
-        <ContentRoute role={'admin'} path="/view-holidaygroup/:id/:groupname" component={ViewHolidayGroup} />
+        <ContentRoute role={'admin'} path="/view-holidaygroup/:id/:groupname" component={GroupHolidays} />
         <ContentRoute path="/email-verify/:id/:hash" component={EmailVerify} />
         <Route path="/user-managment" component={UserManagment} />
         <Route path="/holidaytypes" component={HolidayTypes} />

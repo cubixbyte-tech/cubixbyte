@@ -1,11 +1,11 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Paper } from '@material-ui/core'
 import { Card, CardBody, CardHeader, CardHeaderToolbar } from '../../../_metronic/_partials/controls'
 import { PlusOutlined } from '@ant-design/icons'
 import { Spinner } from 'react-bootstrap'
 import AreaCard from '../../components/AreaCard/AreaCard'
 import { Space, Table, Tag } from 'antd';
-import { Link } from 'react-router-dom'
+import { Link,useHistory } from 'react-router-dom'
 import { useQuery } from "react-query";
 import { Modal } from 'antd';
 import { useFormik } from "formik";
@@ -21,6 +21,7 @@ import AvatarGroup from '@material-ui/lab/AvatarGroup';
 
 const StaffArea = () => {
 
+  const history = useHistory()
   const [fetchLoading, setFetchloading] = useState(false)
   const authtoken = localStorage.getItem("userToken");
   const [modal1Open, setModal1Open] = useState(false);
@@ -30,6 +31,10 @@ const StaffArea = () => {
   const [editModal, setEditModal] = useState(false);
 
   const [assignModal, setAssignModal] = useState(false)
+
+
+
+
 
 
   // init values
