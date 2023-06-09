@@ -16,6 +16,7 @@ import UploadFileModel from '../../components/UploadFileModal/UploadFileModel';
 import DocViewer, { DocViewerRenderers, PDFRenderer, PNGRenderer } from "@cyntler/react-doc-viewer";
 import pdfFile from './sample.pdf'
 
+
 const { DirectoryTree } = Tree;
 
 
@@ -101,7 +102,7 @@ const ViewArea = () => {
                 onClick={() => {
                     setselectedFile(item)
                     setActiveKey('2')
-                    handleClick()
+                    // handleClick()
                 }} className="file">
                 <span>{item.title}</span>
                 <span style={{ WebkitWritingMode: 'vertical-lr' }} className="icon"><SettingOutlined /></span>
@@ -114,7 +115,7 @@ const ViewArea = () => {
     const Folder = ({ item }) => {
 
         const { title, files, id } = item
-        const [isOpen, setIsOpen] = useState(false);
+        const [isOpen, setIsOpen] = useState(true);
 
         const handleClick = () => {
             setIsOpen(!isOpen);
@@ -156,8 +157,8 @@ const ViewArea = () => {
                         <div className="folder">
                             {/* <div style={{ WebkitWritingMode: 'vertical-lr' }}><RightOutlined /></div> */}
                             <div onClick={handleClick} className='col-md-6 d-flex align-items-center'>
-                                <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{isOpen ? <DownOutlined /> : <RightOutlined />}</div>
-                                <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{isOpen ? <FolderOpenOutlined /> : <FolderOutlined />}</div>
+                                <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{!isOpen ? <DownOutlined /> : <RightOutlined />}</div>
+                                <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{!isOpen ? <FolderOpenOutlined /> : <FolderOutlined />}</div>
                                 <div className='col-md-12'>{title}</div>
                             </div>
                             <div className='col-md-6 d-flex align-items-center'>
@@ -239,12 +240,35 @@ const ViewArea = () => {
                         :
                         selectedFile.type == 'file' ?
                             <div>
-                                <iframe
-                                    height="500"
-                                    width="100%"
-                                    title="test"
-                                    src={selectedFile?.file?.url}
-                                ></iframe>
+                                {
+                                    selectedFile?.file?.type == 'application/msword'
+                                        ||
+                                        selectedFile?.file?.type == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+                                        ||
+                                        selectedFile?.file?.type == 'text/csv' ||
+                                        selectedFile?.file?.type == 'application/vnd.ms-excel' ||
+                                        selectedFile?.file?.type == 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+                                        ?
+
+                                        <div>
+                                            <object data={`https://docs.google.com/gview?url=${encodeURIComponent(selectedFile?.file?.url)}&embedded=true`} title="Document Viewer" width="100%" height="600px" />
+
+                                            {/* <a href={selectedFile?.file?.url}>Not Supported file <b>Download</b> </a> */}
+                                        </div>
+                                        :
+                                        // selectedFile?.file?.type == 'application/msword' ||  selectedFile?.file?.type == 'text/csv' 
+                                        //     ?
+                                        //     <iframe src={`https://docs.google.com/gview?url=${encodeURIComponent(selectedFile?.file?.url)}&embedded=true`} title="Document Viewer" width="100%" height="600px" />
+                                        //     :
+
+                                        <object
+                                            height="500"
+                                            width="100%"
+                                            type={selectedFile?.file?.type}
+                                            // sandbox="allow-same-origin allow-scripts allow-forms"
+                                            data={selectedFile?.file?.url}
+                                        ></object>
+                                }
                                 {/* <DocViewer
                                 // requestHeaders={{
                                 //     Authorization: `Bearer ${authtoken}`,

@@ -112,6 +112,17 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Roles</span>
                       </NavLink>
                     </li>
+                    <li
+                      className={`menu-item ${getMenuItemActive("/leave-users")}`}
+                      aria-haspopup="true"
+                    >
+                      <NavLink className="menu-link" to="/leave-users">
+                        <i className="menu-bullet menu-bullet-dot">
+                          <span />
+                        </i>
+                        <span className="menu-text">Leaver</span>
+                      </NavLink>
+                    </li>
                     {/* <li
                       className={`menu-item ${getMenuItemActive("/permissions")}`}
                       aria-haspopup="true"

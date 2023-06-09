@@ -19,6 +19,7 @@ const Addannouncement = ({
   const [imgError, setimgError] = useState('')
   const authtoken = localStorage.getItem("userToken");
 
+  const [images, setimages] = useState([])
 
 
   const urlRegex = /^(https?|ftp):\/\/([A-Z0-9.-]+\.[A-Z]{2,})(:\d{1,5})?(\/[^\s]*)?$/i;
@@ -64,9 +65,13 @@ const Addannouncement = ({
 
       fdata.append("link", values.link);
     }
-    fdata.append("image", image);
+  
 
+      for (var i = 0; i >= images.length; i++) {
+        fdata.append(`images[${i}]`, images[i])
+      }
 
+   
     for (var pair of fdata.entries()) {
       console.log(pair[0] + ", " + pair[1]);
     }
@@ -103,8 +108,8 @@ const Addannouncement = ({
       });
   }
   const options = [
-    { value: '1', label: 'STATIC' },
-    { value: '2', label: 'SLIDER' },
+    { value: '2', label: 'STATIC' },
+    { value: '1', label: 'SLIDER' },
   ];
 
 
@@ -112,6 +117,24 @@ const Addannouncement = ({
     const found = options.find(item => item.value == editItem.type?.value)
     return found.value
   }
+
+
+
+
+
+  const removeitem = (img, index) => {
+
+    console.log(img);
+    // let arr = [...images]
+    // let foundindex = arr.findIndex(img)
+    // let filterd = arr.filter((item, i) => item !== img)
+
+    // setimages(filterd)
+  }
+
+
+
+  console.log("selected", images);
 
   return (
     <div className='container'>
@@ -158,30 +181,6 @@ const Addannouncement = ({
                   name="link"
                 />
               </div>
-              <div className='col-md-12 mt-2'>
-                <label className='text-dark'>Image</label>
-                <input onChange={e => {
-                  setimgError(false)
-                  // let arr=[]
-                  // arr.push(e.target.files[0])
-                  setimage(e.target.files[0])
-                  setimgShow(URL.createObjectURL(e.target.files[0]))
-                }} className='form-control' type='file' />
-                {
-                  imgError ?
-                    <label className='text-danger'>Image is required</label> : null
-                }
-              </div>
-
-              {
-                imgShow ?
-                  <img style={{ border: '2px solid black', padding: 10 }} src={imgShow} height={100} width={100} /> :
-                  editItem ?
-                    <img style={{ border: '2px solid black', padding: 10 }} src={editItem.image.url} height={100} width={100} /> : ''
-
-              }
-
-
               <div className='col-md-12 mt-4'>
                 <label htmlFor="type">Select an option:</label>
                 <select
@@ -207,6 +206,44 @@ const Addannouncement = ({
                   <div className="error text-danger">{errors.type}</div>
                 )}
               </div>
+              <div className='col-md-12 mt-2'>
+                <label className='text-dark'>Image</label>
+                <input
+                  multiple={values.type == '1' ? true : false}
+                  onChange={e => {
+                    setimgError(false)
+                    // let arr=[]
+                    // arr.push(e.target.files[0])
+                    setimages(Object.values(e.target.files))
+
+                    setimgShow(URL.createObjectURL(e.target.files[0]))
+                  }} className='form-control' type='file' />
+                {
+                  imgError ?
+                    <label className='text-danger'>Image is required</label> : null
+                }
+              </div>
+              {
+                images && <div className='row'>
+                  {
+                    images.map((img, i) => (
+                      <div>
+                        <b onClick={() => removeitem(img, i)}>Remove</b>
+                        <img style={{ border: '2px solid black', padding: 10 }} src={URL.createObjectURL(img)} height={100} width={100} />
+                      </div>
+                    ))
+                  }
+                </div>
+              }
+              {/* {
+                imgShow ?
+                  <img style={{ border: '2px solid black', padding: 10 }} src={imgShow} height={100} width={100} /> :
+                  editItem ?
+                    <img style={{ border: '2px solid black', padding: 10 }} src={editItem.image.url} height={100} width={100} /> : ''
+              } */}
+
+
+
 
             </Modal.Body>
             <Modal.Footer>
