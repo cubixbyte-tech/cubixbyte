@@ -217,8 +217,6 @@ export default function UsersList() {
 
 
 
-
-
   const saveRole = values => {
     setactionsLoading(true)
     console.log(values)
@@ -336,7 +334,6 @@ export default function UsersList() {
 
 
 
-  console.log("after searched ", dataSearch)
   const options = {
     custom: true,
     totalSize: dataSearch?.length,

@@ -11,6 +11,7 @@ import {
 import ReactSelect from 'react-select'
 import { useState } from "react";
 import { baseUrl } from "../../../services/config";
+import Alert from 'react-bootstrap/Alert';
 
 // Validation schema
 const CustomerEditSchema = Yup.object().shape({
@@ -25,6 +26,7 @@ export default function AddRole({
     customer,
     actionsLoading,
     onHide,
+    errors
 }) {
 
 
@@ -91,7 +93,7 @@ export default function AddRole({
                 enableReinitialize={true}
                 initialValues={customer}
                 validationSchema={CustomerEditSchema}
-                onSubmit={(values) => {
+                onSubmit={(values,) => {
                     handleSubmit(values);
                 }}
             >
@@ -104,6 +106,15 @@ export default function AddRole({
                                 </div>
                             )}
                             <Form onSubmit={handleSubmit} className="form form-label-right">
+                                {
+                                    errors ?
+                                        errors.map(err => (
+                                            <Alert variant={'danger'}>
+                                                {err}
+                                            </Alert>
+                                        ))
+                                        : null
+                                }
                                 <div className="form-group row">
                                     {/* First Name */}
 
@@ -143,7 +154,7 @@ export default function AddRole({
                             </button>
                             <> </>
                             <button
-                                disabled={isSubmitting}
+                                disabled={actionsLoading}
                                 type="submit"
                                 onClick={() => handleSubmit()}
                                 className="btn btn-primary"

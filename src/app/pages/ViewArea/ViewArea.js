@@ -1,130 +1,340 @@
 import React from 'react'
 import { useParams } from 'react-router-dom'
 import { Card, CardBody, CardHeader, CardHeaderToolbar } from '../../../_metronic/_partials/controls'
-import { Tree } from 'antd';
+import { Tree, Tabs, Table } from 'antd';
+import { PlusOutlined, FolderOpenOutlined, SettingOutlined, UploadOutlined, FileOutlined, DeleteOutlined, FolderOutlined, RightOutlined, DownOutlined, EditOutlined } from '@ant-design/icons'
+import { useState } from 'react';
+import { CSSTransition, TransitionGroup } from 'react-transition-group';
+import './styles.css'
+import { useEffect } from 'react';
+import { useRef } from 'react';
+import { Modal } from 'react-bootstrap';
+import AddFolderModel from '../../components/AddFolderModel/AddFolderModel';
+import { baseUrl } from '../../../services/config';
+import DeleteModal from '../../components/DeleteModal/DeleteModal';
+import UploadFileModel from '../../components/UploadFileModal/UploadFileModel';
+import DocViewer, { DocViewerRenderers, PDFRenderer, PNGRenderer } from "@cyntler/react-doc-viewer";
+import pdfFile from './sample.pdf'
+
+
 const { DirectoryTree } = Tree;
 
 
-
+const { TabPane } = Tabs
 const ViewArea = () => {
 
     const params = useParams()
+    const tabRef = useRef()
+    const { id, groupname } = params
+    const authtoken = localStorage.getItem("userToken");
+    
+    const [folderModel, setfolderModel] = useState(false)
+    const [isEdit, setIsEdit] = useState(false)
+    const fileInputRef = useRef(null);
+    const [folderList, setFolderList] = useState([])
+    const [selectedObject, setSelectedObject] = useState({})
+    const [deleteModal, setdeleteModal] = useState(false)
+    const [uploadModel, setUploadModel] = useState(false)
+    const [usersList, setusersList] = useState([])
+    const [selectedFile, setselectedFile] = useState({})
+    const [activeKey, setActiveKey] = useState('1')
+    useEffect(() => {
+        getFolders()
+        getUsers()
+    }, [])
 
-    const { id } = params
+
+    const getUsers = () => {
+        fetch(`${baseUrl}/mgmt/staff-areas/${id}/assigned-users`, {
+            method: 'GET',
+            headers: {
+                Authorization: `Bearer ${authtoken}`,
+
+            }
+        }).then(res => res.json())
+            .then((data) => {
+                setusersList(data.payload)
+            }).catch(err => {
+                console.log(err);
+            })
+    }
 
 
-    const treeData = [
+
+    const getFolders = () => {
+        fetch(`${baseUrl}/mgmt/staff-areas/${id}/folders`, {
+            method: 'GET',
+            headers: {
+                Authorization: `Bearer ${authtoken}`,
+            },
+        }).then(res => res.json())
+            .then((data) => {
+                setFolderList(data.payload)
+            }).catch(err => {
+                console.log(err)
+            })
+    }
+
+
+
+    const columns = [
         {
-            title: 'parent 0',
-            key: '0-0',
-            children: [
-                {
-                    title: 'leaf 0-0',
-                    key: '0-0-0',
-                    isLeaf: true,
-                },
-                {
-                    title: 'leaf 0-1',
-                    key: '0-0-1',
-                    isLeaf: true,
-                },
-            ],
+            title: 'Name',
+            dataIndex: 'username',
+            key: 'username',
+
         },
+
         {
-            title: 'parent 1',
-            key: '0-1',
-            children: [
-                {
-                    title: 'leaf 1-0',
-                    key: '0-1-0',
-                    isLeaf: true,
-                },
-                {
-                    title: 'leaf 1-1',
-                    key: '0-1-1',
-                    isLeaf: true,
-                },
-                {
-                    title: 'leaf 1-1',
-                    key: '0-1-2',
-                    isLeaf: true,
-                },
-            ],
+            title: 'Email',
+            dataIndex: 'email',
+            key: 'email',
         },
-        {
-            title: 'parent 3',
-            key: '0-3',
-            children: [
-                {
-                    title: 'leaf 1-3',
-                    key: '0-3-0',
-                    isLeaf: true,
-                },
-                {
-                    title: 'leaf 1-1',
-                    key: '0-3-1',
-                    isLeaf: true,
-                },
-                {
-                    title: 'leaf 1-1',
-                    key: '0-3-2',
-                    isLeaf: true,
-                },
-                {
-                    title: 'leaf 1-1',
-                    key: '0-3-3',
-                    isLeaf: true,
-                },
-            ],
-        },
+
     ];
 
-    const onSelect = (keys, info) => {
-        console.log('Trigger Select', keys, info);
+
+    const File = ({ item, handleClick }) => {
+        return (
+            <div
+                style={{ backgroundColor: selectedFile.id == item.id ? '#e0e0e0' : 'white' }}
+                onClick={() => {
+                    setselectedFile(item)
+                    setActiveKey('2')
+                    // handleClick()
+                }} className="file">
+                <span>{item.title}</span>
+                <span style={{ WebkitWritingMode: 'vertical-lr' }} className="icon"><SettingOutlined /></span>
+            </div>
+        );
     };
-    const onExpand = (keys, info) => {
-        console.log('Trigger Expand', keys, info);
+
+
+
+    const Folder = ({ item }) => {
+
+        const { title, files, id } = item
+        const [isOpen, setIsOpen] = useState(true);
+
+        const handleClick = () => {
+            setIsOpen(!isOpen);
+        };
+
+        const handleClickTwo = () => {
+            setIsOpen(true);
+        };
+
+        const onEditClick = (item) => {
+            setSelectedObject(item)
+            setIsEdit(true)
+            setfolderModel(true)
+        };
+
+
+        const openUploadModel = item => {
+            setSelectedObject(item)
+            setUploadModel(true)
+        }
+
+
+        const onDeleteClick = item => {
+            setSelectedObject(item)
+            setdeleteModal(true)
+        }
+
+
+        return (
+            <div>
+                {
+                    // files && files.length == 0 ?
+                    //     <div className='folder'>
+                    //         <span>Empty</span>
+                    //     </div>
+                    //     :
+
+                    <>
+                        <div className="folder">
+                            {/* <div style={{ WebkitWritingMode: 'vertical-lr' }}><RightOutlined /></div> */}
+                            <div onClick={handleClick} className='col-md-6 d-flex align-items-center'>
+                                <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{!isOpen ? <DownOutlined /> : <RightOutlined />}</div>
+                                <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{!isOpen ? <FolderOpenOutlined /> : <FolderOutlined />}</div>
+                                <div className='col-md-12'>{title}</div>
+                            </div>
+                            <div className='col-md-6 d-flex align-items-center'>
+                                <div title='Edit Folder' onClick={() => onEditClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon' /></div>
+                                <div title="Delete Folder" onClick={() => onDeleteClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' /></div>
+                                <div title={`Upload File in ${title}`} onClick={() => openUploadModel(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><UploadOutlined className='plusicon2' /></div>
+                            </div>
+                        </div>
+                        <TransitionGroup>
+                            {!isOpen && (
+                                <CSSTransition classNames="folder-contents" timeout={300}>
+                                    <div className="folder-contents">
+                                        {files && files.map((file, index) => (
+                                            <File handleClick={handleClickTwo} key={index} item={file} />
+                                        ))}
+                                    </div>
+                                </CSSTransition>
+                            )}
+                        </TransitionGroup>
+                    </>
+                }
+            </div>
+        );
     };
+
+    const items = [
+        {
+            key: '1',
+            label: `Statistics`,
+            component: <Statistics />,
+        },
+        {
+            key: '2',
+            label: `Preview`,
+            component: <Statistics />,
+        },
+
+    ];
+
+
+
+    const onChange = (key) => {
+        setActiveKey(key)
+    };
+
+
+    const Statistics = () => {
+        return (
+            <div>
+                {/* <h1>aaa</h1> */}
+                <Table columns={columns} dataSource={usersList} />
+            </div>
+        )
+    }
+
+
+
+    const PreviewTab = () => {
+
+        let arr = [selectedFile];
+
+
+        // let newarr = arr.map(li=>{
+        //     uri:URL.createObjectURL(li)
+        // })
+
+        return (
+            <div style={{ backgroundColor: '#e9f4ff' }}>
+                {
+                    selectedFile.type == 'url' || selectedFile.type == 'link' ?
+                        <>
+                            <h4 className='text-center'>{selectedFile.title}</h4>
+                            <div class="iframe-container">
+                                <div class="iframe-content">
+                                    <iframe title={selectedFile.title} src={selectedFile.link}></iframe>
+                                </div>
+                            </div>
+                        </>
+                        :
+                        selectedFile.type == 'file' ?
+                            <div>
+                                {
+                                    selectedFile?.file?.type == 'application/msword'
+                                        ||
+                                        selectedFile?.file?.type == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+                                        ||
+                                        selectedFile?.file?.type == 'text/csv' ||
+                                        selectedFile?.file?.type == 'application/vnd.ms-excel' ||
+                                        selectedFile?.file?.type == 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+                                        ?
+
+                                        <div>
+                                            <object data={`https://docs.google.com/gview?url=${encodeURIComponent(selectedFile?.file?.url)}&embedded=true`} title="Document Viewer" width="100%" height="600px" />
+
+                                            {/* <a href={selectedFile?.file?.url}>Not Supported file <b>Download</b> </a> */}
+                                        </div>
+                                        :
+                                        // selectedFile?.file?.type == 'application/msword' ||  selectedFile?.file?.type == 'text/csv' 
+                                        //     ?
+                                        //     <iframe src={`https://docs.google.com/gview?url=${encodeURIComponent(selectedFile?.file?.url)}&embedded=true`} title="Document Viewer" width="100%" height="600px" />
+                                        //     :
+
+                                        <object
+                                            height="500"
+                                            width="100%"
+                                            type={selectedFile?.file?.type}
+                                            // sandbox="allow-same-origin allow-scripts allow-forms"
+                                            data={selectedFile?.file?.url}
+                                        ></object>
+                                }
+                                {/* <DocViewer
+                                // requestHeaders={{
+                                //     Authorization: `Bearer ${authtoken}`,
+
+                                // }}
+                                // config={{
+                                //     header: {
+                                //         Authorization: `Bearer ${authtoken}`,
+
+                                //     }
+                                // }}
+                                prefetchMethod='GET'
+                                requestHeaders={{
+                                    Authorization: `Bearer ${authtoken}`,
+
+                                }}
+                                pluginRenderers={DocViewerRenderers}
+                                documents={arr.map((li) => ({
+                                    uri: li?.file?.url,
+                                    fileName: li.title,
+                                }))} /> */}
+                            </div>
+                            : null
+                }
+            </div>
+        )
+    }
 
 
     return (
         <>
             <Card>
-                <CardHeader title="ABC Area">
+                <CardHeader
+                    title={groupname}
+                >
                     <CardHeaderToolbar>
                         <button
                             type="button"
                             className="btn btn-primary"
-                        // onClick={() => {
-                        // }}
+                            onClick={() => setfolderModel(true)}
                         >
-                            Upload File
+                            Add New Folder
                         </button>
                     </CardHeaderToolbar>
                 </CardHeader>
                 <CardBody>
-
-
                     <div className='row'>
-
-
                         <div style={{
                             borderRight: '1px solid black'
-                        }} className='col-md-2'>
+                        }} className='col-md-3'>
 
-                            <DirectoryTree
-                                multiple
-                                defaultExpandAll
-                                onSelect={onSelect}
-                                onExpand={onExpand}
-                                treeData={treeData}
-                            />
-
+                            <div className="tree-view">
+                                {folderList.map((folder, index) => (
+                                    <Folder key={index} item={folder} />
+                                ))}
+                            </div>
                         </div>
+                        <div className='col-md-9'>
+                            <Tabs activeKey={activeKey} itemRef={tabRef} defaultActiveKey="1" onChange={onChange} >
+                                <TabPane tab="Users" key="1">
+                                    <Statistics />
+                                </TabPane>
+                                <TabPane tab="Preview" key="2">
+                                    <PreviewTab />
+                                </TabPane>
 
-
-                        <div className='col-md-10'>
-                            <h1>details</h1>
+                            </Tabs>
                         </div>
 
 
@@ -133,6 +343,34 @@ const ViewArea = () => {
 
                 </CardBody>
             </Card>
+
+
+            <AddFolderModel
+                isEdit={isEdit}
+                selectedObject={selectedObject}
+                open={folderModel}
+                title={selectedObject.title}
+                onHide={() => setfolderModel(false)}
+                areaId={id}
+                reload={getFolders}
+
+            />
+
+            <DeleteModal
+                visible={deleteModal}
+                HideModal={() => setdeleteModal(false)}
+                method={'DELETE'}
+                url={`${baseUrl}/mgmt/folders/${selectedObject.id}`}
+                reload={getFolders}
+
+            />
+            <UploadFileModel
+                isEdit={false}
+                closeModel={() => setUploadModel(false)}
+                visible={uploadModel}
+                id={selectedObject.id}
+                reload={getFolders}
+            />
         </>
     )
 }

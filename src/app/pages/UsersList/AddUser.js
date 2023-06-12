@@ -389,9 +389,9 @@ export default function AddUser({
                     </div>
                   </div>
                   {
-                    editItem ?
-                      null
-                      :
+                    // editItem ?
+                    //   null
+                    //   :
                       <div className="col-lg-6 col-md-6 col-sm-6">
                         <label>Dvla Check</label>
                         <div className="mt-2">

@@ -25,9 +25,13 @@ import StaffMatrix from "./pages/StaffMatrix/StaffMatrix";
 import ViewMatrix from "./pages/StaffMatrix/ViewMatrix";
 import Dvla from "./pages/Dvla/Dvla";
 import EmailVerify from "./pages/EmailVerify/EmailVerify";
-import {Announcement} from "./pages/Announcement/Announcement";
+import { Announcement } from "./pages/Announcement/Announcement";
 import StaffArea from "./pages/StaffArea/StaffArea";
 import ViewArea from "./pages/ViewArea/ViewArea";
+import HolidayGroup from "./pages/HolidayGroup/HolidayGroup";
+import ViewHolidayGroup from "./pages/ViewHolidayGroup/ViewHolidayGroup";
+import GroupHolidays from "./pages/GroupHolidays/GroupHolidays";
+import LeaveUsers from "./pages/LeaveUsers/LeaveUsers";
 
 
 const GoogleMaterialPage = lazy(() =>
@@ -58,8 +62,8 @@ export default function BasePage() {
         }
         <ContentRoute path="/dashboard" component={DashboardPage} />
         <ContentRoute role={'admin'} path="/builder" component={BuilderPage} />
-        <ContentRoute role={'admin'} path="/users" component={UsersList} />
-        <ContentRoute role={'admin'} path="/roles" component={Roles} />
+        <ContentRoute role={['admin','manger']} path="/users" component={UsersList} />
+        <ContentRoute role={['admin','manger']} path="/roles" component={Roles} />
         <ContentRoute role={'admin'} path="/permissions" component={Permissions} />
         <ContentRoute role={'admin'} path="/leaveholidays" component={Holiday} />
         <ContentRoute role={'admin'} path="/view-holiday/:id" component={ViewHolidays} />
@@ -67,6 +71,7 @@ export default function BasePage() {
         <ContentRoute role={'admin'} path="/equipments" component={Equipments} />
         <ContentRoute role={'admin'} path="/manage-orders" component={Orders} />
         <ContentRoute role={'admin'} path="/rota-groups" component={RotaGroup} />
+        <ContentRoute role={'admin'} path="/holidaygroups" component={HolidayGroup} />
         <ContentRoute role={'admin'} path="/dvla" component={Dvla} />
         <ContentRoute role={'admin'} path="/In-Out" component={ClockInOut} />
         <ContentRoute role={'admin'} path="/In-Out-details/:id/:name" component={ClockDetails} />
@@ -77,7 +82,9 @@ export default function BasePage() {
         <ContentRoute role={'admin'} path="/view-matrix" component={ViewMatrix} />
         <ContentRoute role={'admin'} path="/announcement" component={Announcement} />
         <ContentRoute role={'admin'} path="/staff-area" component={StaffArea} />
-        <ContentRoute role={'admin'} path="/view-area/:id" component={ViewArea} />
+        <ContentRoute role={'admin'} path="/view-area/:id/:groupname" component={ViewArea} />
+        <ContentRoute role={'admin'} path="/view-holidaygroup/:id/:groupname" component={GroupHolidays} />
+        <ContentRoute role={'admin'} path="/leave-users" component={LeaveUsers} />
         <ContentRoute path="/email-verify/:id/:hash" component={EmailVerify} />
         <Route path="/user-managment" component={UserManagment} />
         <Route path="/holidaytypes" component={HolidayTypes} />
