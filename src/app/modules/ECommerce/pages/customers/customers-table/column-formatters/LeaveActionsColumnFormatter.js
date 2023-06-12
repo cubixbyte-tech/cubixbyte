@@ -21,7 +21,7 @@ export function LeaveActionsColumnFormatter(
       <a
         title="Restore"
         className="btn btn-icon btn-light btn-hover-danger btn-sm"
-        onClick={() => openRestore(row.id)}
+        onClick={() => openRestore(row)}
       >
         <span className="svg-icon svg-icon-md svg-icon-danger">
           <SVG src={toAbsoluteUrl("/media/svg/icons/Text/Redo.svg")} />

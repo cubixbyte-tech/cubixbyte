@@ -25,10 +25,9 @@ const ViewArea = () => {
 
     const params = useParams()
     const tabRef = useRef()
-    const { id } = params
+    const { id, groupname } = params
     const authtoken = localStorage.getItem("userToken");
-
-
+    
     const [folderModel, setfolderModel] = useState(false)
     const [isEdit, setIsEdit] = useState(false)
     const fileInputRef = useRef(null);
@@ -298,12 +297,12 @@ const ViewArea = () => {
     }
 
 
-
-
     return (
         <>
             <Card>
-                <CardHeader title="ABC Area">
+                <CardHeader
+                    title={groupname}
+                >
                     <CardHeaderToolbar>
                         <button
                             type="button"
@@ -315,7 +314,6 @@ const ViewArea = () => {
                     </CardHeaderToolbar>
                 </CardHeader>
                 <CardBody>
-
                     <div className='row'>
                         <div style={{
                             borderRight: '1px solid black'
@@ -327,8 +325,6 @@ const ViewArea = () => {
                                 ))}
                             </div>
                         </div>
-
-
                         <div className='col-md-9'>
                             <Tabs activeKey={activeKey} itemRef={tabRef} defaultActiveKey="1" onChange={onChange} >
                                 <TabPane tab="Users" key="1">

@@ -83,7 +83,7 @@ const StaffArea = () => {
       title: 'Name',
       dataIndex: 'name',
       key: 'name',
-      render: (_,item) => <Link to={`/view-area/${item.id}`}>{item.name}</Link>,
+      render: (_,item) => <Link to={`/view-area/${item.id}/${item.name}`}>{item.name}</Link>,
     },
     {
       title: 'Created By',

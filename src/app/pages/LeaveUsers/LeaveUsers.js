@@ -85,7 +85,7 @@ export default function LeaveUsers() {
 
   const getAllBrands = () => {
     setloading(true)
-    fetch(`${baseUrl}/deleted-users`, {
+    fetch(`${baseUrl}/mgmt/deleted-users`, {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -210,10 +210,6 @@ export default function LeaveUsers() {
 
 
 
-
-
-
-
   //updating query params for pagination
 
   const updatingQueryParams = (page) => {
@@ -264,7 +260,7 @@ export default function LeaveUsers() {
 
 
   const reStoreUser = () => {
-    fetch(`${baseUrl}/restore-user/${selectedObj.id}`, {
+    fetch(`${baseUrl}/mgmt/restore-user/${selectedObj.id}`, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -274,6 +270,8 @@ export default function LeaveUsers() {
       .then((data) => {
         if (data.metadata.success) {
           toast.success(data.metadata.message)
+          getAllBrands()
+          setrestoreModel(false)
         } else if (!data.metadata.success) {
           toast.error(data.metadata.message)
         }
