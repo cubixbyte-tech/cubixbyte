@@ -179,6 +179,7 @@ const RotaGroup = () => {
                                     {
                                         groupList && groupList.map((item, index) => {
                                             return <GroupCard
+                                                key={item.id}
                                                 onEditClick={(item) => onEditClick(item)}
                                                 onDeleteClick={(item) => onDeleteClick(item)}
                                                 loading={loading}

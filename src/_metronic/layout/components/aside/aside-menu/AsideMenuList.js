@@ -48,7 +48,7 @@ export function AsideMenuList({ layoutProps }) {
 
             <>
 
-              <li
+              {/* <li
                 className={`menu-item ${getMenuItemActive("/leave-settings", false)}`}
                 aria-haspopup="true"
               >
@@ -58,7 +58,7 @@ export function AsideMenuList({ layoutProps }) {
                   </span>
                   <span className="menu-text">Settings</span>
                 </NavLink>
-              </li>
+              </li> */}
               {/* end:: section */}
 
               {/* Error Pages */}
@@ -360,7 +360,7 @@ export function AsideMenuList({ layoutProps }) {
 
 
               {/* @orders  */}
-              <li
+              {/* <li
                 className={`menu-item menu-item-submenu ${getMenuItemActive(
                   "/error",
                   true
@@ -409,13 +409,13 @@ export function AsideMenuList({ layoutProps }) {
                     </li>
                   </ul>
                 </div>
-              </li>
+              </li> */}
 
 
               {/* end::Menu Nav */}
 
 
-              <li
+              {/* <li
                 className={`menu-item ${getMenuItemActive("/equipments", false)}`}
                 aria-haspopup="true"
               >
@@ -425,7 +425,7 @@ export function AsideMenuList({ layoutProps }) {
                   </span>
                   <span className="menu-text">Equipments</span>
                 </NavLink>
-              </li>
+              </li> */}
               <li
                 className={`menu-item ${getMenuItemActive("/staff-matrix", false)}`}
                 aria-haspopup="true"
@@ -437,9 +437,17 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">Staff Matrix</span>
                 </NavLink>
               </li>
-
-
-
+              <li
+                className={`menu-item ${getMenuItemActive("/staff-area", false)}`}
+                aria-haspopup="true"
+              >
+                <NavLink className="menu-link" to="/staff-area">
+                  <span className="svg-icon menu-icon">
+                    <SVG src={toAbsoluteUrl("/media/svg/icons/Home/Library.svg")} />
+                  </span>
+                  <span className="menu-text">Staff Area</span>
+                </NavLink>
+              </li>
             </>
             :
             null
