@@ -5,6 +5,7 @@ import { useLocation } from "react-router";
 import { NavLink } from "react-router-dom";
 import SVG from "react-inlinesvg";
 import { toAbsoluteUrl, checkIsActive } from "../../../../_helpers";
+import { PremissionChecker } from "../../../../../services/PremissionChecker";
 
 export function AsideMenuList({ layoutProps }) {
   const location = useLocation();
@@ -43,8 +44,6 @@ export function AsideMenuList({ layoutProps }) {
 
 
 
-        {
-          user.role[0].name == 'admin' ?
 
             <>
 
@@ -88,20 +87,33 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">User Managment</span>
                       </span>
                     </li>
+                    
 
+                     
+                   {
+                    PremissionChecker("user.list")?
 
                     <li
-                      className={`menu-item ${getMenuItemActive("/users")}`}
-                      aria-haspopup="true"
-                    >
-                      <NavLink className="menu-link" to="/users">
-                        <i className="menu-bullet menu-bullet-dot">
-                          <span />
-                        </i>
-                        <span className="menu-text">Users</span>
-                      </NavLink>
-                    </li>
-                    <li
+                    className={`menu-item ${getMenuItemActive("/users")}`}
+                    aria-haspopup="true"
+                  >
+                    <NavLink className="menu-link" to="/users">
+                      <i className="menu-bullet menu-bullet-dot">
+                        <span />
+                      </i>
+                      <span className="menu-text">Users</span>
+                    </NavLink>
+                  </li>
+                    :
+                    null
+                   }
+                 
+                     
+                     
+                
+                    {
+                      PremissionChecker("role.list")?
+                      <li
                       className={`menu-item ${getMenuItemActive("/roles")}`}
                       aria-haspopup="true"
                     >
@@ -112,6 +124,10 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Roles</span>
                       </NavLink>
                     </li>
+                    :
+                    null
+                    }
+               
                     <li
                       className={`menu-item ${getMenuItemActive("/leave-users")}`}
                       aria-haspopup="true"
@@ -472,9 +488,7 @@ export function AsideMenuList({ layoutProps }) {
                 </NavLink>
               </li>
             </>
-            :
-            null
-        }
+      
 
 
       </ul>
