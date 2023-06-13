@@ -23,6 +23,7 @@ import { headers } from "../../../services/headers";
 import { toast } from "react-hot-toast";
 import DeleteModal from "../../components/DeleteModal/DeleteModal";
 import ReactSelect from 'react-select'
+import { PremissionChecker } from "../../../services/PremissionChecker";
 
 const Roles = () => {
 
@@ -123,7 +124,7 @@ const Roles = () => {
         {
             dataField: "action",
             text: "Actions",
-            formatter: columnFormatters.ActionsColumnFormatter,
+            formatter: columnFormatters.RolesFormatter,
             formatExtraData: {
                 attachPermissions: (item, i) => openAttachModal(item, i),
                 openEditCustomerDialog: (item) => openEdit(item),
@@ -329,7 +330,9 @@ const Roles = () => {
             <Card>
                 <CardHeader title="Roles list">
                     <CardHeaderToolbar>
-                        <button
+                        {
+                            PremissionChecker("role.create")?
+                            <button
                             onClick={() => {
                                 seteditModal(false)
                                 setaddModal(true)
@@ -339,7 +342,10 @@ const Roles = () => {
 
                         >
                             New Role
-                        </button>
+                        </button>:
+                        null
+                        }
+                      
                     </CardHeaderToolbar>
                 </CardHeader>
                 <CardBody>
@@ -417,11 +423,16 @@ const Roles = () => {
                         className="btn btn-danger">
                         Cancel
                     </button>
+                    {
+                            PremissionChecker("role.permissions_attach")?
                     <button
                         onClick={() => attachSubmit()}
                         className="btn btn-primary">
                         Attach
                     </button>
+                    :
+                    null
+                    }
                 </Modal.Footer>
             </Modal>
 

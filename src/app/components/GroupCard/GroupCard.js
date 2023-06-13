@@ -11,6 +11,8 @@ import { deepOrange, deepPurple } from '@material-ui/core/colors';
 import { makeStyles } from '@material-ui/core/styles';
 import { useHistory } from 'react-router-dom';
 import { baseUrl } from '../../../services/config';
+import { PremissionChecker } from '../../../services/PremissionChecker';
+import { toast } from 'react-hot-toast';
 
 
 const useStyles = makeStyles((theme) => ({
@@ -103,7 +105,12 @@ const GroupCard = ({
 
 
     const gotToCalendar = (url) => {
-        history.push(url)
+        if(PremissionChecker('rota.calendar')){
+            history.push(url)
+
+        }else{
+           toast.error('Do not have permission to see rota calendar')
+        }
     }
 
     return (
@@ -122,14 +129,18 @@ const GroupCard = ({
 
             }
             actions={[
-                groupDropDown(),
-                <EditOutlined onClick={() => onEditClick(item)} key="edit" />,
-                <DeleteOutlined onClick={() => onDeleteClick(item)} key="delete" />,
+                PremissionChecker("rota.assigned_users")?  groupDropDown():null,
+                
+                
+                    PremissionChecker("rota.update")?   <EditOutlined onClick={() => onEditClick(item)} key="edit" />:null,
+                    
+                        PremissionChecker("rota.delete")? <DeleteOutlined onClick={() => onDeleteClick(item)} key="delete" />:null,
             ]}
             loading={loading}
         >
             <Skeleton loading={loading} avatar active>
                 <div
+                   
                     onClick={() => gotToCalendar(`/rota-calendar/${item.id}`)}
                 >
                     <Meta

@@ -22,6 +22,7 @@ import { baseUrl } from "../../../services/config";
 import AddUser from "./AddUser";
 import { toast } from "react-hot-toast";
 import DeleteModal from "../../components/DeleteModal/DeleteModal";
+import { PremissionChecker } from "../../../services/PremissionChecker";
 
 
 
@@ -191,7 +192,7 @@ export default function UsersList() {
     {
       dataField: "action",
       text: "Actions",
-      formatter: columnFormatters.ActionsColumnFormatter2,
+      formatter: columnFormatters.UserFormatter,
       formatExtraData: {
         openEditCustomerDialog: (item) => openEdit(item),
         openDeleteCustomerDialog: (id) => {
@@ -351,6 +352,8 @@ export default function UsersList() {
 
           <CardHeader title="Users List">
             <CardHeaderToolbar>
+            {
+                            PremissionChecker("user.create")?
               <button
                 type="button"
                 className="btn btn-primary"
@@ -361,6 +364,9 @@ export default function UsersList() {
               >
                 New User
               </button>
+              :
+              null
+              }
             </CardHeaderToolbar>
           </CardHeader>
           <CardBody>

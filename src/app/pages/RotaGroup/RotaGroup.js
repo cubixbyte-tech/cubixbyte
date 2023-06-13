@@ -11,6 +11,7 @@ import GroupCard from '../../components/GroupCard/GroupCard';
 import UpdateGroup from '../../components/UpdateGroup/UpdateGroup';
 import DeleteModal from '../../components/DeleteModal/DeleteModal';
 import { Spinner } from 'react-bootstrap';
+import { PremissionChecker } from '../../../services/PremissionChecker';
 
 
 
@@ -147,6 +148,8 @@ const RotaGroup = () => {
             <Card>
                 <CardHeader title="Rota Planner">
                     <CardHeaderToolbar>
+                    {
+                            PremissionChecker("rota.create")?
                         <button
                             type="button"
                             className="btn btn-primary"
@@ -156,6 +159,9 @@ const RotaGroup = () => {
                         >
                             New Group
                         </button>
+                         :
+                         null
+                         }
                     </CardHeaderToolbar>
                 </CardHeader>
                 <CardBody>

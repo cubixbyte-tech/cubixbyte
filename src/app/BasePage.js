@@ -32,6 +32,7 @@ import HolidayGroup from "./pages/HolidayGroup/HolidayGroup";
 import ViewHolidayGroup from "./pages/ViewHolidayGroup/ViewHolidayGroup";
 import GroupHolidays from "./pages/GroupHolidays/GroupHolidays";
 import LeaveUsers from "./pages/LeaveUsers/LeaveUsers";
+import { PremissionChecker } from "../services/PremissionChecker";
 
 
 const GoogleMaterialPage = lazy(() =>
@@ -52,7 +53,7 @@ export default function BasePage() {
   //   console.log('Base page');
   // }, []) // [] - is required if you need only one call
   // https://reactjs.org/docs/hooks-reference.html#useeffect
-
+  const CurrentUser = JSON.parse(localStorage.getItem("userDetails"));
   return (
     <Suspense fallback={<LayoutSplashScreen />}>
       <Switch>
@@ -62,15 +63,15 @@ export default function BasePage() {
         }
         <ContentRoute path="/dashboard" component={DashboardPage} />
         <ContentRoute role={'admin'} path="/builder" component={BuilderPage} />
-        <ContentRoute role={['admin','manger']} path="/users" component={UsersList} />
-        <ContentRoute role={['admin','manger']} path="/roles" component={Roles} />
+        <ContentRoute role={[PremissionChecker('user.list')?CurrentUser.role[0].name:'']} path="/users" component={UsersList} />
+        <ContentRoute role={[PremissionChecker('role.list')?CurrentUser.role[0].name:'']} path="/roles" component={Roles} />
         <ContentRoute role={'admin'} path="/permissions" component={Permissions} />
         <ContentRoute role={'admin'} path="/leaveholidays" component={Holiday} />
         <ContentRoute role={'admin'} path="/view-holiday/:id" component={ViewHolidays} />
         <ContentRoute role={'admin'} path="/allHolidays" component={AllHolidays} />
         <ContentRoute role={'admin'} path="/equipments" component={Equipments} />
         <ContentRoute role={'admin'} path="/manage-orders" component={Orders} />
-        <ContentRoute role={'admin'} path="/rota-groups" component={RotaGroup} />
+        <ContentRoute role={[PremissionChecker('rota.list')?CurrentUser.role[0].name:'']} path="/rota-groups" component={RotaGroup} />
         <ContentRoute role={'admin'} path="/holidaygroups" component={HolidayGroup} />
         <ContentRoute role={'admin'} path="/dvla" component={Dvla} />
         <ContentRoute role={'admin'} path="/In-Out" component={ClockInOut} />
