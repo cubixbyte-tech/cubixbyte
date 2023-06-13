@@ -2,7 +2,9 @@
 export { StatusColumnFormatter } from "./StatusColumnFormatter";
 export { TypeColumnFormatter } from "./TypeColumnFormatter";
 export { ActionsColumnFormatter } from "./ActionsColumnFormatter";
+export { RolesFormatter } from "./RolesFormatter";
 export { ActionsColumnFormatter2 } from "./ActionsColumnFormatter2";
+export { UserFormatter } from "./UserFormatter";
 export { ActionsColumnFormatterOrder } from "./ActionsColumnFormatterOrder";
 export { ApprovedFormatter } from "./ApprovedFormatter";
 export { RejectFormatter } from "./RejectFormatter";

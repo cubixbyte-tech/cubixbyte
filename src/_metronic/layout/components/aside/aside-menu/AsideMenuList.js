@@ -92,7 +92,6 @@ export function AsideMenuList({ layoutProps }) {
                      
                    {
                     PremissionChecker("user.list")?
-
                     <li
                     className={`menu-item ${getMenuItemActive("/users")}`}
                     aria-haspopup="true"
@@ -255,6 +254,8 @@ export function AsideMenuList({ layoutProps }) {
                 <div className="menu-submenu">
                   <i className="menu-arrow" />
                   <ul className="menu-subnav">
+                  {
+                            PremissionChecker("rota.list")?
                     <li
                       className={`menu-item ${getMenuItemActive("/rota-groups")}`}
                       aria-haspopup="true"
@@ -266,6 +267,9 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Rota Planner</span>
                       </NavLink>
                     </li>
+                     :
+                     null
+                     }
                   </ul>
                 </div>
               </li>

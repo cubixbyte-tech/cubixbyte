@@ -22,6 +22,7 @@ import { debounce } from "lodash";
 import { baseUrl } from "../../../services/config";
 import DeleteModal from "../../components/DeleteModal/DeleteModal";
 import { toast } from 'react-hot-toast'
+import { PremissionChecker } from "../../../services/PremissionChecker";
 
 export function HolidayTypes() {
 
@@ -196,6 +197,8 @@ export function HolidayTypes() {
       <Card>
         <CardHeader title="Holidays Types">
           <CardHeaderToolbar>
+          {
+                            PremissionChecker("leave_type.create")?
             <button
               type="button"
               className="btn btn-primary"
@@ -206,7 +209,9 @@ export function HolidayTypes() {
             >
               New Type
             </button>
-
+ :
+ null
+ }
             {/* <button
               type="button"
               className="btn btn-primary ml-2"

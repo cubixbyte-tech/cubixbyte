@@ -40,6 +40,7 @@ import ColorPicker from "../ColorPicker/ColorPicker";
 import { Avatar } from "@material-ui/core";
 import '@mobiscroll/react/dist/css/mobiscroll.min.css';
 import { api_key } from "../../../services/utils";
+import { PremissionChecker } from "../../../services/PremissionChecker";
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -420,7 +421,11 @@ function RotaCalendarMobi({ rotaId }) {
       args.date
     ).getMonth() + 1}-${new Date(args.date).getDate()}`;
     console.log(dayjs(args.date, "YYYY:MM:DD"));
-    setIsDrawerOpen(true);
+    if(PremissionChecker('rota_shift.create')){
+      setIsDrawerOpen(true);
+    }else{
+      toast.error('Do not have permission to create rota shift.')
+    }
   }, []);
 
   const checkIfUseronLeave = (event) => {

@@ -6,6 +6,7 @@ import { baseUrl } from '../../../services/config';
 import MultipleSelect from '../common/MultipleSelect/MultipleSelect';
 import { Checkbox, Divider } from 'antd';
 import UsersList from '../../pages/UsersList/UsersList';
+import { PremissionChecker } from '../../../services/PremissionChecker';
 
 
 
@@ -321,7 +322,12 @@ const AssignUsers = ({
                         <>
 
                             <button onClick={() => setModalVisibility(false)} className='btn btn-danger'>Cancel</button>
+                            {
+                            PremissionChecker("rota.assign_user")?
                             <button onClick={assignUsersToGroup} className='btn btn-primary'>Assign</button>
+                            :
+                            null
+                            }
 
                         </>
                 }
