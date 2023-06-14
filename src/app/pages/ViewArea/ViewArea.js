@@ -15,6 +15,8 @@ import DeleteModal from '../../components/DeleteModal/DeleteModal';
 import UploadFileModel from '../../components/UploadFileModal/UploadFileModel';
 import DocViewer, { DocViewerRenderers, PDFRenderer, PNGRenderer } from "@cyntler/react-doc-viewer";
 import pdfFile from './sample.pdf'
+import { PremissionChecker } from '../../../services/PremissionChecker';
+import { useSelector } from 'react-redux';
 
 
 const { DirectoryTree } = Tree;
@@ -23,11 +25,13 @@ const { DirectoryTree } = Tree;
 const { TabPane } = Tabs
 const ViewArea = () => {
 
+    const user = useSelector(state => state.user.user)
+
     const params = useParams()
     const tabRef = useRef()
     const { id, groupname } = params
     const authtoken = localStorage.getItem("userToken");
-    
+
     const [folderModel, setfolderModel] = useState(false)
     const [isEdit, setIsEdit] = useState(false)
     const fileInputRef = useRef(null);
@@ -161,9 +165,18 @@ const ViewArea = () => {
                                 <div className='col-md-12'>{title}</div>
                             </div>
                             <div className='col-md-6 d-flex align-items-center'>
-                                <div title='Edit Folder' onClick={() => onEditClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon' /></div>
-                                <div title="Delete Folder" onClick={() => onDeleteClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' /></div>
-                                <div title={`Upload File in ${title}`} onClick={() => openUploadModel(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><UploadOutlined className='plusicon2' /></div>
+                                {
+                                    PremissionChecker(user, 'folder.update') &&
+                                    <div title='Edit Folder' onClick={() => onEditClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon' /></div>
+                                }
+                                {
+                                    PremissionChecker(user, 'folder.delete') &&
+                                    <div title="Delete Folder" onClick={() => onDeleteClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' /></div>
+                                }
+                                {
+                                    PremissionChecker(user, 'folder.create') &&
+                                    <div title={`Upload File in ${title}`} onClick={() => openUploadModel(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><UploadOutlined className='plusicon2' /></div>
+                                }
                             </div>
                         </div>
                         <TransitionGroup>
@@ -304,13 +317,17 @@ const ViewArea = () => {
                     title={groupname}
                 >
                     <CardHeaderToolbar>
-                        <button
-                            type="button"
-                            className="btn btn-primary"
-                            onClick={() => setfolderModel(true)}
-                        >
-                            Add New Folder
-                        </button>
+                        {
+                            PremissionChecker(user, 'folder.create') &&
+
+                            <button
+                                type="button"
+                                className="btn btn-primary"
+                                onClick={() => setfolderModel(true)}
+                            >
+                                Add New Folder
+                            </button>
+                        }
                     </CardHeaderToolbar>
                 </CardHeader>
                 <CardBody>
@@ -318,12 +335,15 @@ const ViewArea = () => {
                         <div style={{
                             borderRight: '1px solid black'
                         }} className='col-md-3'>
+                            {
+                                PremissionChecker(user, 'folder.list') &&
 
-                            <div className="tree-view">
-                                {folderList.map((folder, index) => (
-                                    <Folder key={index} item={folder} />
-                                ))}
-                            </div>
+                                <div className="tree-view">
+                                    {folderList.map((folder, index) => (
+                                        <Folder key={index} item={folder} />
+                                    ))}
+                                </div>
+                            }
                         </div>
                         <div className='col-md-9'>
                             <Tabs activeKey={activeKey} itemRef={tabRef} defaultActiveKey="1" onChange={onChange} >

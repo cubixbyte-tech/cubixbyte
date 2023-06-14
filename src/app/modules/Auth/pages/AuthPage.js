@@ -4,12 +4,19 @@ import { Link, Switch, Redirect } from "react-router-dom";
 import { toAbsoluteUrl } from "../../../../_metronic/_helpers";
 import { ContentRoute } from "../../../../_metronic/layout";
 import Login from "./Login";
+import { Route } from 'react-router-dom'
 import Registration from "./Registration";
 import ForgotPassword from "./ForgotPassword";
 import "../../../../_metronic/_assets/sass/pages/login/classic/login-1.scss";
 import ResetPassword from "./ResetPassword";
 
 export function AuthPage() {
+
+
+
+
+
+
   return (
     <>
       <div className="d-flex flex-column flex-root">
@@ -91,16 +98,16 @@ export function AuthPage() {
             {/* begin::Content body */}
             <div className="d-flex flex-column-fluid flex-center mt-30 mt-lg-0">
               <Switch>
-                <ContentRoute path="/auth/login" component={Login} />
-                <ContentRoute
+                <Route path="/auth/login" component={Login} />
+                <Route
                   path="/auth/registration"
                   component={Registration}
                 />
-                <ContentRoute
+                <Route
                   path="/auth/forgot-password"
                   component={ForgotPassword}
                 />
-                <ContentRoute
+                <Route
                   path="/auth/reset-password/:token/:email"
                   component={ResetPassword}
                 />
