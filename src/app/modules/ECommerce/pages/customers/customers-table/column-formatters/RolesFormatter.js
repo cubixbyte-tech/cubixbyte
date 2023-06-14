@@ -11,13 +11,13 @@ export function RolesFormatter(
   cellContent,
   row,
   rowIndex,
-  { attachPermissions, openEditCustomerDialog, openDeleteCustomerDialog }
+  { attachPermissions, openEditCustomerDialog, openDeleteCustomerDialog,user }
 ) {
   //console.log('ye row', row)
 
   return (
     <>
-      {PremissionChecker("role.permission_list") ? (
+      {PremissionChecker(user,"role.permission_list") ? (
         <button
           title="Attach Permissions"
           className="btn btn-primary"
@@ -27,7 +27,7 @@ export function RolesFormatter(
           Permissions
         </button>
       ) : null}
-      {PremissionChecker("role.update") ? (
+      {PremissionChecker(user,"role.update") ? (
         <a
           title="Edit customer"
           className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
@@ -41,7 +41,7 @@ export function RolesFormatter(
         </a>
       ) : null}
 
-      {PremissionChecker("role.delete") ? (
+      {PremissionChecker(user,"role.delete") ? (
         <a
           title="Delete customer"
           className="btn btn-icon btn-light btn-hover-danger btn-sm"

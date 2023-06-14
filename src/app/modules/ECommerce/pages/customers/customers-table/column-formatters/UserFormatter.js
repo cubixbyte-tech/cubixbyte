@@ -5,13 +5,21 @@ import React from "react";
 import SVG from "react-inlinesvg";
 import { toAbsoluteUrl } from "../../../../../../../_metronic/_helpers";
 import { PremissionChecker } from "../../../../../../../services/PremissionChecker";
+import { useSelector } from "react-redux";
 
 export function UserFormatter(
   cellContent,
   row,
   rowIndex,
-  { attachPermissions, openEditCustomerDialog, openDeleteCustomerDialog }
+  { attachPermissions, openEditCustomerDialog, openDeleteCustomerDialog,user }
 ) {
+
+
+
+  console.log('console krwa dain',user);
+  // const user = useSelector(state => state.user.user)
+
+
   return (
     <>
       {/* <a
@@ -25,7 +33,7 @@ export function UserFormatter(
           />
         </span>
       </a> */}
-      {PremissionChecker("user.update") ? (
+      {PremissionChecker(user,"user.update") ? (
         <a
           title="Edit customer"
           className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
@@ -37,9 +45,9 @@ export function UserFormatter(
             />
           </span>
         </a>
-      ) : null}
+       ) : null} 
       <> </>
-      {PremissionChecker("user.delete") ? (
+      {PremissionChecker(user,"user.delete") ? (
         <a
           title="Delete customer"
           className="btn btn-icon btn-light btn-hover-danger btn-sm"

@@ -6,8 +6,13 @@ import { NavLink } from "react-router-dom";
 import SVG from "react-inlinesvg";
 import { toAbsoluteUrl, checkIsActive } from "../../../../_helpers";
 import { PremissionChecker } from "../../../../../services/PremissionChecker";
+import { useSelector } from "react-redux";
 
 export function AsideMenuList({ layoutProps }) {
+
+
+  const Ruser = useSelector(state => state.user.user)
+
   const location = useLocation();
   const getMenuItemActive = (url, hasSubmenu = false) => {
     return checkIsActive(location, url)
@@ -91,7 +96,7 @@ export function AsideMenuList({ layoutProps }) {
 
                      
                    {
-                    PremissionChecker("user.list")?
+                    PremissionChecker(Ruser,"user.list")?
                     <li
                     className={`menu-item ${getMenuItemActive("/users")}`}
                     aria-haspopup="true"
@@ -111,7 +116,7 @@ export function AsideMenuList({ layoutProps }) {
                      
                 
                     {
-                      PremissionChecker("role.list")?
+                      PremissionChecker(Ruser,"role.list")?
                       <li
                       className={`menu-item ${getMenuItemActive("/roles")}`}
                       aria-haspopup="true"
@@ -255,7 +260,7 @@ export function AsideMenuList({ layoutProps }) {
                   <i className="menu-arrow" />
                   <ul className="menu-subnav">
                   {
-                            PremissionChecker("rota.list")?
+                            PremissionChecker(Ruser,"rota.list")?
                     <li
                       className={`menu-item ${getMenuItemActive("/rota-groups")}`}
                       aria-haspopup="true"

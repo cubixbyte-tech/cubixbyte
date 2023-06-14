@@ -23,6 +23,7 @@ import AddUser from "./AddUser";
 import { toast } from "react-hot-toast";
 import DeleteModal from "../../components/DeleteModal/DeleteModal";
 import { PremissionChecker } from "../../../services/PremissionChecker";
+import { useSelector } from "react-redux";
 
 
 
@@ -33,6 +34,9 @@ export default function UsersList() {
     pageSize: 10,
   };
 
+  // temp
+  const user = useSelector(state => state.user.user)
+  // end 
   const authtoken = localStorage.getItem("userToken");
 
   const [queryParams, setQueryParamsBase] = useState(initialFilter);
@@ -194,9 +198,9 @@ export default function UsersList() {
       text: "Actions",
       formatter: columnFormatters.UserFormatter,
       formatExtraData: {
+        user:user,
         openEditCustomerDialog: (item) => openEdit(item),
         openDeleteCustomerDialog: (id) => {
-
           setdeleteModal(true)
           setSelectedId(id)
         },
@@ -352,20 +356,20 @@ export default function UsersList() {
 
           <CardHeader title="Users List">
             <CardHeaderToolbar>
-            {
-                            PremissionChecker("user.create")?
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => {
-                  seteditModal(false)
-                  setaddModal(true)
-                }}
-              >
-                New User
-              </button>
-              :
-              null
+              {
+                PremissionChecker(user,"user.create") ?
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => {
+                      seteditModal(false)
+                      setaddModal(true)
+                    }}
+                  >
+                    New User
+                  </button>
+                  :
+                  null
               }
             </CardHeaderToolbar>
           </CardHeader>
