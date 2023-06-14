@@ -77,7 +77,7 @@ export default function BasePage() {
         <ContentRoute role={[PremissionChecker(user,'user.list') ? user.role[0].name : '']} path="/users" component={UsersList} />
         <ContentRoute role={[PremissionChecker(user,'role.list') ? user.role[0].name : '']} path="/roles" component={Roles} />
         <ContentRoute role={'admin'} path="/permissions" component={Permissions} />
-        <ContentRoute role={'admin'} path="/leaveholidays" component={Holiday} />
+        <ContentRoute role={[PremissionChecker(user,"leave_application.list") ? user.role[0].name : '']} path="/leaveholidays" component={Holiday} />
         <ContentRoute role={'admin'} path="/view-holiday/:id" component={ViewHolidays} />
         <ContentRoute role={'admin'} path="/allHolidays" component={AllHolidays} />
         <ContentRoute role={'admin'} path="/equipments" component={Equipments} />

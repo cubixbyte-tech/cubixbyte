@@ -23,6 +23,7 @@ import { baseUrl } from "../../../services/config";
 import DeleteModal from "../../components/DeleteModal/DeleteModal";
 import { toast } from 'react-hot-toast'
 import { PremissionChecker } from "../../../services/PremissionChecker";
+import { useSelector } from "react-redux";
 
 export function HolidayTypes() {
 
@@ -44,7 +45,7 @@ export function HolidayTypes() {
     pageNumber: 1,
     pageSize: 10,
   };
-
+  const user = useSelector(state => state.user.user)
   const [queryParams, setQueryParamsBase] = useState(initialFilter);
   const customersUIContext = useCustomersUIContext();
   const [settingObj, setsettingObj] = useState({})
@@ -94,6 +95,7 @@ export function HolidayTypes() {
       text: "Actions",
       formatter: columnFormatters.Leavetype,
       formatExtraData: {
+        user:user,
         openEditCustomerDialog: (item) => openEdit(item),
         openDeleteCustomerDialog: (id) => {
           setSelectedId(id);
@@ -198,7 +200,7 @@ export function HolidayTypes() {
         <CardHeader title="Holidays Types">
           <CardHeaderToolbar>
           {
-                            PremissionChecker("leave_type.create")?
+                            PremissionChecker(user,"leave_type.create")?
             <button
               type="button"
               className="btn btn-primary"

@@ -14,6 +14,8 @@ import GooglePlacesAutocomplete, { geocodeByPlaceId, getLatLng } from 'react-goo
 import FormControlLabel from '@material-ui/core/FormControlLabel';
 import { Switch as MuiSwitch } from '@material-ui/core';
 import moment from "moment";
+import { useSelector } from 'react-redux';
+import { PremissionChecker } from '../../../services/PremissionChecker';
 
 const { TextArea } = Input;
 
@@ -28,7 +30,7 @@ const EditDrawer = ({
 
     console.log("this is object", object)
 
-
+    const user = useSelector(state => state.user.user)
     const isInitialMount = useRef(true);
 
     const googleInputRef = useRef()
@@ -506,17 +508,26 @@ const EditDrawer = ({
                                     </div>
                                 }
                                 <div className='row d-flex justify-content-around m-3 mt-5'>
-                                    <Button
+                                    {
+                                        PremissionChecker(user,'rota_shift.update')?
+                                        <Button
                                         onClick={() => saveEvent()}
                                         type="primary" success>
                                         Update
                                     </Button>
-
+                                      :
+                                      null
+                                    }
+                                   {
+                                        PremissionChecker(user,'rota_shift.delete')?
                                     <Button
                                         onClick={() => removeEvent()}
                                         type="primary" danger>
                                         Delete
                                     </Button>
+                                       :
+                                       null
+                                     }
 
                                     <Button
                                         onClick={() => {

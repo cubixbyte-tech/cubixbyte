@@ -4,12 +4,13 @@
 import React from "react";
 import SVG from "react-inlinesvg";
 import { toAbsoluteUrl } from "../../../../../../../_metronic/_helpers";
+import { PremissionChecker } from "../../../../../../../services/PremissionChecker";
 
 export function TriActions(
   cellContent,
   row,
   rowIndex,
-  { openEditCustomerDialog, openDeleteCustomerDialog,openViewCustomerDialog}
+  { openEditCustomerDialog, openDeleteCustomerDialog,openViewCustomerDialog,user}
 ) {
   return (
     <>
@@ -35,7 +36,9 @@ export function TriActions(
           <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
         </span>
       </a> */}
-      <a
+   {  
+   PremissionChecker(user,'leave_application.show')?
+   <a
         title="settings"
         className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
         onClick={() => openViewCustomerDialog(row)}
@@ -44,6 +47,8 @@ export function TriActions(
           <SVG src={toAbsoluteUrl("/media/svg/icons/Devices/Display2.svg")} />
         </span>
       </a>
+      :null
+      }
     </>
   );
 }

@@ -24,6 +24,8 @@ import GooglePlacesAutocomplete, { geocodeByPlaceId } from 'react-google-places-
 import ConfirmModal from '../ConfirmModal/ConfirmModal';
 import ColorPicker from '../ColorPicker/ColorPicker';
 import { Avatar } from '@material-ui/core';
+import { PremissionChecker } from '../../../services/PremissionChecker';
+import { useSelector } from 'react-redux';
 
 
 const { Option } = Select;
@@ -74,6 +76,7 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
     const [selectedObject, setSelectedObject] = useState({})
     const [editDrawerModal, setEditDrawerModal] = useState(false)
     const [search, setSearch] = useState("")
+    const user = useSelector(state => state.user.user)
     const [calView, setCalView] = React.useState(
         {
             calendar: { labels: true }
@@ -387,7 +390,11 @@ function RotaCalendarTwo({ rotaId, usersList, eventList, reloadRota }) {
         setShiftdate(args.date)
         let newD = `${new Date(args.date).getFullYear()}-${new Date(args.date).getMonth() + 1}-${new Date(args.date).getDate()}`
         console.log(dayjs(args.date, 'YYYY:MM:DD'));
+        if(PremissionChecker(user,'rota_shift.create')){
         setIsDrawerOpen(true)
+    }else{
+        toast.error('Do not have permission to create rota shift.')
+      }
     }, [])
 
 

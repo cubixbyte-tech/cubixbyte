@@ -7,6 +7,7 @@ import MultipleSelect from '../common/MultipleSelect/MultipleSelect';
 import { Checkbox, Divider } from 'antd';
 import UsersList from '../../pages/UsersList/UsersList';
 import { PremissionChecker } from '../../../services/PremissionChecker';
+import { useSelector } from 'react-redux';
 
 
 
@@ -25,7 +26,7 @@ const AssignUsers = ({
     postassignUrl
 }) => {
 
-
+    const user = useSelector(state => state.user.user)
     const authtoken = localStorage.getItem("userToken");
     const [loading, setloading] = useState(false)
     const [usersList, setUsersList] = useState([])
@@ -323,7 +324,7 @@ const AssignUsers = ({
 
                             <button onClick={() => setModalVisibility(false)} className='btn btn-danger'>Cancel</button>
                             {
-                            PremissionChecker("rota.assign_user")?
+                            PremissionChecker(user,"rota.assign_user")?
                             <button onClick={assignUsersToGroup} className='btn btn-primary'>Assign</button>
                             :
                             null

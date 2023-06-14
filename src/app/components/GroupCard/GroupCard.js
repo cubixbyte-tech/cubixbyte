@@ -13,6 +13,7 @@ import { useHistory } from 'react-router-dom';
 import { baseUrl } from '../../../services/config';
 import { PremissionChecker } from '../../../services/PremissionChecker';
 import { toast } from 'react-hot-toast';
+import { useSelector } from 'react-redux';
 
 
 const useStyles = makeStyles((theme) => ({
@@ -47,7 +48,7 @@ const GroupCard = ({
     const classes = useStyles();
     const history = useHistory()
     const [assignModal, setAssignModal] = useState(false)
-
+    const user = useSelector(state => state.user.user)
 
     console.log('rota group', item)
 
@@ -105,7 +106,7 @@ const GroupCard = ({
 
 
     const gotToCalendar = (url) => {
-        if(PremissionChecker('rota.calendar')){
+        if(PremissionChecker(user,'rota.calendar')){
             history.push(url)
 
         }else{
@@ -129,12 +130,12 @@ const GroupCard = ({
 
             }
             actions={[
-                PremissionChecker("rota.assigned_users")?  groupDropDown():null,
+                PremissionChecker(user,"rota.assigned_users")?  groupDropDown():null,
                 
                 
-                    PremissionChecker("rota.update")?   <EditOutlined onClick={() => onEditClick(item)} key="edit" />:null,
+                    PremissionChecker(user,"rota.update")?   <EditOutlined onClick={() => onEditClick(item)} key="edit" />:null,
                     
-                        PremissionChecker("rota.delete")? <DeleteOutlined onClick={() => onDeleteClick(item)} key="delete" />:null,
+                        PremissionChecker(user,"rota.delete")? <DeleteOutlined onClick={() => onDeleteClick(item)} key="delete" />:null,
             ]}
             loading={loading}
         >

@@ -187,7 +187,10 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">Rota Planner</span>
                 </span>
               </li> */}
-                    <li
+                 { 
+                 
+                  PremissionChecker(Ruser,"leave_application.list")?
+                 <li
                       className={`menu-item ${getMenuItemActive("/leaveholidays")}`}
                       aria-haspopup="true"
                     >
@@ -197,7 +200,7 @@ export function AsideMenuList({ layoutProps }) {
                         </i>
                         <span className="menu-text">Holiday Planner</span>
                       </NavLink>
-                    </li>
+                    </li>:null}
                     <li
                       className={`menu-item ${getMenuItemActive("/allHolidays")}`}
                       aria-haspopup="true"
