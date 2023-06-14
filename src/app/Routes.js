@@ -15,6 +15,7 @@ import ErrorsPage from "./modules/ErrorsExamples/ErrorsPage";
 import { useDispatch, useSelector, connect, shallowEqual } from "react-redux";
 import { FormattedMessage, injectIntl } from "react-intl";
 import * as auth from "../app/modules/Auth/_redux/authRedux";
+import { baseUrl } from "../services/config";
 
 
 function Routes() {
@@ -25,7 +26,11 @@ function Routes() {
 
 
   const { isAuthenticated } = useSelector(state => state.user);
+  const { user } = useSelector(state => state.user);
   console.log(isAuthenticated, "isAuthorized=>")
+
+
+  const authToken = localStorage.getItem("userToken")
 
 
   useEffect(() => {
@@ -60,6 +65,43 @@ function Routes() {
 
 
 
+  // useEffect(() => {
+
+  //   getUserDetails()
+
+  // }, [])
+
+
+
+  // const getUserDetails = () => {
+  //   fetch(`${baseUrl}/mgmt/user-profile`, {
+  //     method: 'GET',
+  //     headers: {
+  //       Authorization: `Bearer ${authToken}`
+  //     }
+  //   }).then(res => res.json())
+  //     .then((data) => {
+  //       if (data.metadata.success) {
+  //         dispatch({
+  //           type: "ADD_USER",
+  //           payload: {
+  //             // isAuthenticated: true,
+  //             // authtoken: user.payload.token,
+  //             user: data.payload,
+  //           },
+  //         });
+  //       }
+  //     }).catch(err => {
+  //       console.log(err)
+  //     })
+  // }
+
+
+
+
+
+
+
   return (
     <Switch>
       {!localStorage.getItem("userToken") || authorized ? (
@@ -75,7 +117,12 @@ function Routes() {
 
       {localStorage.getItem("userToken") || authorized ? (
         <Layout>
-          <BasePage />
+          {
+            user ?
+              <BasePage />
+              :
+              null
+          }
         </Layout>
       ) : (
         <Redirect to="/auth/login" />

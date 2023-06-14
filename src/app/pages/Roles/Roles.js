@@ -24,9 +24,11 @@ import { toast } from "react-hot-toast";
 import DeleteModal from "../../components/DeleteModal/DeleteModal";
 import ReactSelect from 'react-select'
 import { PremissionChecker } from "../../../services/PremissionChecker";
+import { useSelector } from "react-redux";
 
 const Roles = () => {
 
+    const user = useSelector(state => state.user.user)
 
 
     const authtoken = localStorage.getItem("userToken");
@@ -126,6 +128,7 @@ const Roles = () => {
             text: "Actions",
             formatter: columnFormatters.RolesFormatter,
             formatExtraData: {
+                user:user,
                 attachPermissions: (item, i) => openAttachModal(item, i),
                 openEditCustomerDialog: (item) => openEdit(item),
                 openDeleteCustomerDialog: (id) => opendeleteModal(id),
@@ -331,7 +334,7 @@ const Roles = () => {
                 <CardHeader title="Roles list">
                     <CardHeaderToolbar>
                         {
-                            PremissionChecker("role.create")?
+                            PremissionChecker(user,"role.create")?
                             <button
                             onClick={() => {
                                 seteditModal(false)
@@ -424,7 +427,7 @@ const Roles = () => {
                         Cancel
                     </button>
                     {
-                            PremissionChecker("role.permissions_attach")?
+                            PremissionChecker(user,"role.permissions_attach")?
                     <button
                         onClick={() => attachSubmit()}
                         className="btn btn-primary">
