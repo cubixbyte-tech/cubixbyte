@@ -10,11 +10,11 @@ export function Leavetype(
   cellContent,
   row,
   rowIndex,
-  { openEditCustomerDialog, openDeleteCustomerDialog, openViewCustomerDialog }
+  { openEditCustomerDialog, openDeleteCustomerDialog, openViewCustomerDialog,user }
 ) {
   return (
     <>
-      {PremissionChecker("leave_type.delete") ? (
+      {PremissionChecker(user,"leave_type.delete") ? (
         <a
           title="Delete customer"
           style={
@@ -30,7 +30,7 @@ export function Leavetype(
           </span>
         </a>
       ) : null}
-      {PremissionChecker("leave_type.update") ? (
+      {PremissionChecker(user,"leave_type.update") ? (
         <a
           title="Edit customer"
           className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"

@@ -25,6 +25,7 @@ import { useHistory } from "react-router-dom";
 import { getSelectRow } from "../../../_metronic/_helpers";
 import GroupingTable from "../Orders/GroupingTable/GroupingTable";
 import UpdateLeaveStatus from "../../components/UpdateLeaveStatus/UpdateLeaveStatus";
+import { useSelector } from "react-redux";
 
 
 
@@ -55,7 +56,7 @@ export default function Holiday() {
   const [ids, setIds] = useState([])
   const [updateModal, setUpdateModal] = useState(false)
 
-
+  const user = useSelector(state => state.user.user)
 
 
   useEffect(() => {
@@ -213,6 +214,7 @@ export default function Holiday() {
       text: "Actions",
       formatter: columnFormatters.TriActions,
       formatExtraData: {
+        user:user,
         openViewCustomerDialog: (item) => HandleView(item),
       },
       classes: "text-right pr-0",

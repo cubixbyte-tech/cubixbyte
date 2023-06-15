@@ -19,6 +19,8 @@ import { DatePicker as antDatePicker } from 'antd'
 import { Dropdown } from "react-bootstrap";
 import { DropdownCustomToggler, DropdownMenu1 } from '../../../_metronic/_partials/dropdowns';
 import { StatusDropdown } from './StatusDropdown/StatusDropdown';
+import { useSelector } from 'react-redux';
+import { PremissionChecker } from '../../../services/PremissionChecker';
 
 
 
@@ -61,7 +63,7 @@ const ViewHolidays = () => {
 
 
   console.log("userLeaveApplications", userLeaveApplications)
-
+  const user = useSelector(state => state.user.user)
 
   const [leaveDetail, setleaveDetail] = useState({})
   const [loading, setLoading] = useState(false)
@@ -348,7 +350,9 @@ console.log(location?.state?.state?.Obj)
                                   id="dropdown-toggle-top"
                                   as={DropdownCustomToggler}
                                 >
-                                  <i className="ki ki-bold-more-hor" />
+                                 {
+                                 PremissionChecker(user,"leave_application.action")?
+                                 <i className="ki ki-bold-more-hor" />:null}
                                 </Dropdown.Toggle>
                                 <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
                                   <StatusDropdown

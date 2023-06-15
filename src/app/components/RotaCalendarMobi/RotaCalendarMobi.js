@@ -41,6 +41,7 @@ import { Avatar } from "@material-ui/core";
 import '@mobiscroll/react/dist/css/mobiscroll.min.css';
 import { api_key } from "../../../services/utils";
 import { PremissionChecker } from "../../../services/PremissionChecker";
+import { useSelector } from "react-redux";
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -130,7 +131,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [isLoading, setIsLoading] = useState(false);
   const [addLoading, setAddLoading] = useState(false);
   const [isGeoFence, setIsGeoFence] = useState(false);
-
+  const user = useSelector(state => state.user.user)
   // shift states
   const [title, setTitle] = useState("");
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -421,7 +422,7 @@ function RotaCalendarMobi({ rotaId }) {
       args.date
     ).getMonth() + 1}-${new Date(args.date).getDate()}`;
     console.log(dayjs(args.date, "YYYY:MM:DD"));
-    if(PremissionChecker('rota_shift.create')){
+    if(PremissionChecker(user,'rota_shift.create')){
       setIsDrawerOpen(true);
     }else{
       toast.error('Do not have permission to create rota shift.')

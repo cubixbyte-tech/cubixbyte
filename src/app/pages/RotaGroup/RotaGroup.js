@@ -12,6 +12,7 @@ import UpdateGroup from '../../components/UpdateGroup/UpdateGroup';
 import DeleteModal from '../../components/DeleteModal/DeleteModal';
 import { Spinner } from 'react-bootstrap';
 import { PremissionChecker } from '../../../services/PremissionChecker';
+import { useSelector } from 'react-redux';
 
 
 
@@ -29,6 +30,7 @@ const RotaGroup = () => {
     const [isEdit, setisEdit] = useState(false)
     const [selectedObject, setSelectedObject] = useState({})
     const [deleteModal, setdeleteModal] = useState(false)
+    const user = useSelector(state => state.user.user)
     const enableLoading = () => {
         setLoading(true);
     };
@@ -149,7 +151,7 @@ const RotaGroup = () => {
                 <CardHeader title="Rota Planner">
                     <CardHeaderToolbar>
                     {
-                            PremissionChecker("rota.create")?
+                            PremissionChecker(user,"rota.create")?
                         <button
                             type="button"
                             className="btn btn-primary"
