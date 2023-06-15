@@ -25,6 +25,8 @@ import DeleteModal from "../../components/DeleteModal/DeleteModal";
 import ReactSelect from 'react-select'
 import { PremissionChecker } from "../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
+import { Select, Space } from 'antd';
+
 
 const Roles = () => {
 
@@ -52,7 +54,7 @@ const Roles = () => {
     const [list, setList] = useState([])
     const [selecetedPerm, setselecetedPerm] = useState([])
 
-    const [error,setError] = useState(null)
+    const [error, setError] = useState(null)
 
     useEffect(() => {
         getAllBrands()
@@ -128,7 +130,7 @@ const Roles = () => {
             text: "Actions",
             formatter: columnFormatters.RolesFormatter,
             formatExtraData: {
-                user:user,
+                user: user,
                 attachPermissions: (item, i) => openAttachModal(item, i),
                 openEditCustomerDialog: (item) => openEdit(item),
                 openDeleteCustomerDialog: (id) => opendeleteModal(id),
@@ -285,7 +287,9 @@ const Roles = () => {
 
 
     const onChangePerm = (perm) => {
+        console.log(perm);
         setselecetedPerm(perm)
+
     }
 
 
@@ -295,8 +299,8 @@ const Roles = () => {
         const permissionsList = selecetedPerm.map(item => item.value)
         const formData = new FormData()
 
-        for (let i = 0; i < permissionsList.length; i++) {
-            formData.append(`permissions[${i}]`, permissionsList[i]);
+        for (let i = 0; i < selecetedPerm.length; i++) {
+            formData.append(`permissions[${i}]`, selecetedPerm[i]);
         }
 
         fetch(`${baseUrl}/mgmt/roles/${SelectedId}/attach-permissions`, {
@@ -334,21 +338,21 @@ const Roles = () => {
                 <CardHeader title="Roles list">
                     <CardHeaderToolbar>
                         {
-                            PremissionChecker(user,"role.create")?
-                            <button
-                            onClick={() => {
-                                seteditModal(false)
-                                setaddModal(true)
-                            }}
-                            type="button"
-                            className="btn btn-primary"
+                            PremissionChecker(user, "role.create") ?
+                                <button
+                                    onClick={() => {
+                                        seteditModal(false)
+                                        setaddModal(true)
+                                    }}
+                                    type="button"
+                                    className="btn btn-primary"
 
-                        >
-                            New Role
-                        </button>:
-                        null
+                                >
+                                    New Role
+                                </button> :
+                                null
                         }
-                      
+
                     </CardHeaderToolbar>
                 </CardHeader>
                 <CardBody>
@@ -395,7 +399,7 @@ const Roles = () => {
                         name: editModal ? selectedObj.name : ''
                     }}
                     isEdit={editModal ? true : false}
-                
+
                     saveCustomer={values => saveRole(values)}
                     onHide={() => setaddModal(false)}
                     actionsLoading={isLoading}
@@ -408,7 +412,7 @@ const Roles = () => {
             <Modal show={attachModal}>
                 <Modal.Header>{'Attach Permission'}</Modal.Header>
                 <Modal.Body>
-                    <ReactSelect
+                    {/* <ReactSelect
                         defaultValue={selecetedPerm}
                         options={list}
                         isMulti
@@ -417,6 +421,17 @@ const Roles = () => {
                         onChange={e => onChangePerm(e)}
                         className="basic-multi-select"
                         classNamePrefix="select"
+                    /> */}
+                    <Select
+                        mode="multiple"
+                        allowClear
+                        style={{
+                            width: '100%',
+                        }}
+                        placeholder="Please select"
+                        defaultValue={selecetedPerm}
+                        onChange={onChangePerm}
+                        options={list}
                     />
                 </Modal.Body>
 
@@ -427,14 +442,14 @@ const Roles = () => {
                         Cancel
                     </button>
                     {
-                            PremissionChecker(user,"role.permissions_attach")?
-                    <button
-                        onClick={() => attachSubmit()}
-                        className="btn btn-primary">
-                        Attach
-                    </button>
-                    :
-                    null
+                        PremissionChecker(user, "role.permissions_attach") ?
+                            <button
+                                onClick={() => attachSubmit()}
+                                className="btn btn-primary">
+                                Attach
+                            </button>
+                            :
+                            null
                     }
                 </Modal.Footer>
             </Modal>

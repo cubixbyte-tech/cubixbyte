@@ -89,7 +89,7 @@ export default function BasePage() {
         <ContentRoute role={'admin'} path="/In-Out-details/:id/:name" component={ClockDetails} />
         <ContentRoute role={'admin'} path="/view-equipment/:id" component={EquipmentDetails} />
         <ContentRoute role={'admin'} path="/view-order/:id" component={OrderDetail} />
-        <ContentRoute role={'admin'} path="/rota-calendar/:id" component={RotaCalendar} />
+        <ContentRoute role={[PremissionChecker(user,'rota.calendar') ? user.role[0].name : '']} path="/rota-calendar/:id" component={RotaCalendar} />
         <ContentRoute role={'admin'} path="/staff-matrix" component={StaffMatrix} />
         <ContentRoute role={'admin'} path="/view-matrix" component={ViewMatrix} />
         <ContentRoute role={'admin'} path="/announcement" component={Announcement} />

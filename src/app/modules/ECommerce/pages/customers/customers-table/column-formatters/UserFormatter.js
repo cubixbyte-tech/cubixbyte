@@ -11,12 +11,12 @@ export function UserFormatter(
   cellContent,
   row,
   rowIndex,
-  { attachPermissions, openEditCustomerDialog, openDeleteCustomerDialog,user }
+  { attachPermissions, openEditCustomerDialog, goToViewHoliday, openDeleteCustomerDialog, user }
 ) {
 
 
 
-  console.log('console krwa dain',user);
+  console.log('console krwa dain', user);
   // const user = useSelector(state => state.user.user)
 
 
@@ -33,7 +33,7 @@ export function UserFormatter(
           />
         </span>
       </a> */}
-      {PremissionChecker(user,"user.update") ? (
+      {PremissionChecker(user, "user.update") ? (
         <a
           title="Edit customer"
           className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
@@ -45,9 +45,9 @@ export function UserFormatter(
             />
           </span>
         </a>
-       ) : null} 
+      ) : null}
       <> </>
-      {PremissionChecker(user,"user.delete") ? (
+      {PremissionChecker(user, "user.delete") ? (
         <a
           title="Delete customer"
           className="btn btn-icon btn-light btn-hover-danger btn-sm"
@@ -58,6 +58,19 @@ export function UserFormatter(
           </span>
         </a>
       ) : null}
+      <>
+        {PremissionChecker(user, "leave_application.show") ? (
+          <a
+            title="Delete customer"
+            className="btn btn-icon btn-light btn-hover-info btn-sm ml-3"
+            onClick={() => goToViewHoliday(row.id)}
+          >
+            <span className="svg-icon svg-icon-md svg-icon-info">
+              <SVG src={toAbsoluteUrl("/media/svg/icons/Devices/Display2.svg")} />
+            </span>
+          </a>
+        ) : null}
+      </>
     </>
   );
 }

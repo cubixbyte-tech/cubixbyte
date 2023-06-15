@@ -113,9 +113,9 @@ export function Announcement() {
                   <div style={{ height: 430 }} className="col-md-6 mt-5">
                     <div className="annouccard">
                       <CardActionArea>
-
+                   
                         <div style={{ height: "200px", width: "100%" }}>
-                          <img style={{ height: "100%", width: "100%" }} src={item?.images[0].url} />
+                          <img style={{ height: "100%", width: "100%" }} src={item?.images[0]?.url} />
                         </div>
                         <CardContent>
                           <Typography gutterBottom variant="h5" component="h2">
