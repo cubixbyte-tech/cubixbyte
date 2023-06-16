@@ -17,15 +17,14 @@ import Button from '@material-ui/core/Button';
 import Typography from '@material-ui/core/Typography';
 import SVG from "react-inlinesvg";
 import DeleteModal from "../../components/DeleteModal/DeleteModal";
-
-
-
-
 import LinearProgress from "@material-ui/core/LinearProgress";
 import Addannouncement from "./Addannouncement";
 import { baseUrl } from "../../../services/config";
 import { toAbsoluteUrl } from "../../../_metronic/_helpers";
 import { Tooltip } from "antd";
+import "react-responsive-carousel/lib/styles/carousel.min.css"; // requires a loader
+import { Carousel } from 'react-responsive-carousel';
+
 
 export function Announcement() {
   const useStyles = makeStyles({
@@ -113,9 +112,19 @@ export function Announcement() {
                   <div style={{ height: 430 }} className="col-md-6 mt-5">
                     <div className="annouccard">
                       <CardActionArea>
-                   
-                        <div style={{ height: "200px", width: "100%" }}>
-                          <img style={{ height: "100%", width: "100%" }} src={item?.images[0]?.url} />
+                        <div style={{ height: 250 }}>
+                          <Carousel showStatus={false} showThumbs={false}>
+                            {
+                              item.images.map(img => (
+                                <img style={{ height: 250 }} src={img.url} />
+                              ))
+                            }
+                            <div>
+
+                            </div>
+
+
+                          </Carousel>
                         </div>
                         <CardContent>
                           <Typography gutterBottom variant="h5" component="h2">

@@ -34,6 +34,7 @@ import GroupHolidays from "./pages/GroupHolidays/GroupHolidays";
 import LeaveUsers from "./pages/LeaveUsers/LeaveUsers";
 import { PremissionChecker } from "../services/PremissionChecker";
 import { useSelector } from "react-redux";
+import AllPendingLeaves from "./pages/AllPendingLeaves/AllPendingLeaves";
 
 
 const GoogleMaterialPage = lazy(() =>
@@ -93,6 +94,7 @@ export default function BasePage() {
         <ContentRoute role={'admin'} path="/staff-matrix" component={StaffMatrix} />
         <ContentRoute role={'admin'} path="/view-matrix" component={ViewMatrix} />
         <ContentRoute role={'admin'} path="/announcement" component={Announcement} />
+        <ContentRoute role={'admin'} path="/allpendingleaves" component={AllPendingLeaves} />
 
 
 
@@ -100,7 +102,7 @@ export default function BasePage() {
         <ContentRoute role={[PremissionChecker(user,'staff_area.list') ? user.role[0].name : '']}  path="/view-area/:id/:groupname" component={ViewArea} />
         
         
-        <ContentRoute role={'admin'} path="/view-holidaygroup/:id/:groupname" component={GroupHolidays} />
+        <ContentRoute role={'admin'} path="/view-holidaygroup/:id/:groupname" component={ViewHolidayGroup} />
         <ContentRoute role={'admin'} path="/leave-users" component={LeaveUsers} />
         <ContentRoute path="/email-verify/:id/:hash" component={EmailVerify} />
         <Route path="/user-managment" component={UserManagment} />

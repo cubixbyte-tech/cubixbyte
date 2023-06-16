@@ -5,11 +5,12 @@ import { HolidayTypeModel } from '../HolidayTypes/HolidayTypeModel'
 import { Modal, Table } from 'react-bootstrap'
 import { baseUrl } from '../../../services/config'
 import './styles.css'
+import GroupHolidays from '../GroupHolidays/GroupHolidays'
 const ViewHolidayGroup = () => {
 
     const params = useParams()
 
-    console.log(params)
+    // console.log(params)
 
     const { id, groupname } = params
 
@@ -20,7 +21,9 @@ const ViewHolidayGroup = () => {
     const [editItem, setEditItem] = useState({});
     const [editModal, seteditModal] = useState(false);
     const [loading, setloading] = useState(false)
-    const [usersList, setUsersList] = useState([])
+    const [groupList, setgroupList] = useState([])
+
+    const [selectedId, setSelectedId] = useState('')
 
 
     useEffect(() => {
@@ -30,7 +33,7 @@ const ViewHolidayGroup = () => {
 
 
     const getInfo = () => {
-        fetch(`${baseUrl}/mgmt/leave-groups/${id}/assigned-users`, {
+        fetch(`${baseUrl}/mgmt/leave-groups`, {
             method: 'GET',
             headers: {
                 Authorization: `Bearer ${authtoken}`,
@@ -38,7 +41,7 @@ const ViewHolidayGroup = () => {
             }
         }).then(res => res.json())
             .then((data) => {
-                setUsersList(data.payload)
+                setgroupList(data.payload)
             }).catch(err => {
                 console.log(err)
             })
@@ -47,73 +50,36 @@ const ViewHolidayGroup = () => {
 
 
 
-
-
-
-
     return (
         <>
-            <Card>
-                <CardHeader title={groupname}>
-                    <CardHeaderToolbar>
-                        {/* <button
-                            type="button"
-                            className="btn btn-primary mx-2"
-                            onClick={() => {
-                                setaddModal(true)
-                            }}
-                        >
-                            New Leave Type
-                        </button> */}
-                    </CardHeaderToolbar>
-                </CardHeader>
-                <CardBody>
-                    <Table className='tbl'>
-                        <thead>
-                            <tr>
-                                <th>User Name</th>
-                                <th>Email</th>
-                                <th>Contact</th>
-                                <th>Address</th>
-                                <th>Remaining Leaves</th>
-                                {/* <th></th> */}
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {
-                                usersList.map(user => (
-                                    <tr>
-                                        <td>{user.username}</td>
-                                        <td>{user.email}</td>
-                                        <td>{user.contact}</td>
-                                        <td>{user.address}</td>
-                                        <td>{user.remaining_leaves}</td>
-                                        
-                                    </tr>
-                                ))
-                            }
+            {/* 1st group */}
+            <div>
+                <GroupHolidays reload={true} groupname={groupname} id={id} />
 
-                        </tbody>
-                    </Table>
-                </CardBody>
-            </Card>
+                {/* <div className='col-md-6'>
+                    <label>Select Next Group</label>
+                    <select
+                        onChange={(e) => setSelectedId(e.target.value)}
+                        className='form-control'
+                    >
+                        <option value={''}>Select Group</option>
+                        {
+                            groupList.map(group => (
 
-            <Modal
-                show={addModal}
-            >
-                <Modal.Header><h4>
-                    {editModal ? 'Edit Holiday Type' : 'Holiday Type'}
-                </h4></Modal.Header>
-                <HolidayTypeModel
-                    editItem={editModal ? editItem : ""}
-                    // reload={getHoliDaysTypes}
-                    id={params.id}
-                    isEdit={editModal ? true : false}
-                    saveCustomer={values => console.log(values)}
-                    onHide={() => setaddModal(false)}
-                />
-            </Modal>
+                                group.id !== id &&
+                                <option value={group.id}>{group.name}</option>
 
+
+                            ))
+                        }
+                    </select>
+                </div> */}
+                {/* {selectedId && (
+                    <GroupHolidays reload={selectedId !== id} groupname={groupname} id={selectedId} />
+                )} */}
+
+
+            </div>
         </>
     )
 }

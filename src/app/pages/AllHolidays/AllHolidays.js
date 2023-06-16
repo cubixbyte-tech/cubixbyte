@@ -25,12 +25,16 @@ import set from "date-fns/fp/set/index.js";
 import collect from "collect.js";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
 import Drawer from "@material-ui/core/Drawer";
-
+import { Badge } from '@material-ui/core'
+import { MdPendingActions } from 'react-icons/md'
+import { useHistory } from 'react-router-dom'
 const AllHolidays = () => {
   const authtoken = localStorage.getItem("userToken");
 
   const [drawerModal, setdrawerModal] = useState(false);
 
+
+  const history = useHistory()
   const [value, setValue] = useState();
   const [getDays, setGetDays] = useState([]);
   const [tempList, settempList] = useState([]);
@@ -50,14 +54,41 @@ const AllHolidays = () => {
 
   const [searchLeave, setsearchLeave] = useState('')
   const [searchRole, setsearchRole] = useState('')
-
+  const [counting, setCounting] = useState(false)
   const [usersList, setUsersList] = useState([]);
   const [roles, setroles] = useState([]);
 
   useEffect(() => {
     getAllBrands();
     getAllRoles();
+    getAllBrands2()
   }, []);
+
+
+
+  const getAllBrands2 = () => {
+
+    fetch(`${baseUrl}/mgmt/leave-applications`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+
+      .then((data) => {
+
+        console.log("brands List", data.payload);
+        let filterd = data.payload.filter(item => item.leave_applications.some(application => application.status === "PENDING"));
+        setCounting(filterd.length)
+      })
+      .catch((err) => {
+
+        console.log(err);
+      });
+  };
 
   const getAllBrands = () => {
     fetch(`${baseUrl}/mgmt/users`, {
@@ -189,9 +220,6 @@ const AllHolidays = () => {
     const onPaginate = url;
 
 
-
-
-
     fetch(url.includes("page") ? onPaginate : first, {
       method: "GET",
       headers: {
@@ -213,6 +241,11 @@ const AllHolidays = () => {
               return Object.values(map);
             },
               {});
+            // Check if "leaves" array is empty
+            if (!userone.leaves || userone.leaves.length === 0) {
+              // Add 30 empty objects to "thisLeaves"
+              userone["thisLeaves"] = Array(30).fill({});
+            }
             newData[userIndex] = userone;
           });
 
@@ -417,7 +450,7 @@ const AllHolidays = () => {
           return item;
         }
       } else {
-        console.log("No text found", item);
+        // console.log("No text found", item);
         return item;
       }
     });
@@ -479,6 +512,11 @@ const AllHolidays = () => {
               return Object.values(map);
             },
               {});
+            // Check if "leaves" array is empty
+            if (!userone.leaves || userone.leaves.length === 0) {
+              // Add 30 empty objects to "thisLeaves"
+              userone["thisLeaves"] = Array(30).fill({});
+            }
             newData[userIndex] = userone;
           });
 
@@ -672,12 +710,29 @@ const AllHolidays = () => {
             </select>
           </div>
 
-          {/* <div className="col-md-2">
-            <small className="form-text text-muted">
-              <b>Filter</b> by date
-            </small>
-            <AntdDatePicker style={{ height: 38 }} onChange={onChangeDate} />
-          </div> */}
+          <div className="col-md-3">
+            <div className="pending__card" onClick={() => history.push('/allpendingleaves')}>
+              <div className="left-side">
+                <span>Pending Leaves</span>
+              </div>
+              <div className="right-side">
+                <Badge
+                  anchorOrigin={{
+                    vertical: 'top',
+                    horizontal: 'right',
+                  }}
+                  style={{
+                    marginRight: 10
+                  }}
+                  badgeContent={counting}
+                  color="secondary">
+                  {/* <MailIcon color="action" /> */}
+                  {/* <MdPendingActions /> */}
+                </Badge>
+
+              </div>
+            </div>
+          </div>
 
           <div className="col-md-5 d-flex justify-content-end">
             <div className="m-3">
