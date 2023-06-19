@@ -19,6 +19,7 @@ import {
 } from "../../../_metronic/_partials/controls";
 import { useCustomersUIContext } from "../../modules/ECommerce/pages/customers/CustomersUIContext";
 import { baseUrl } from "../../../services/config";
+import { toast } from "react-hot-toast";
 
 
 
@@ -97,9 +98,22 @@ export default function AllPendingLeaves() {
       .then((data) => {
         setloading(false)
         console.log("brands List", data.payload);
-        let filterd = data.payload.filter(item => item.leave_applications.some(application => application.status === "PENDING"));
-        console.log(filterd)
-        setBrands(filterd)
+
+        let filteredApplications = data.payload.map((user) => {
+          user.leave_applications = user.leave_applications.filter(
+            (application) => application.status === "PENDING"
+          );
+          return user;
+        });
+
+
+        // console.log(filteredApplications);
+
+        const leaveApplications = filteredApplications.flatMap(item => item.leave_applications);
+
+
+        console.log("filterddd", leaveApplications)
+        setBrands(leaveApplications)
       })
       .catch((err) => {
         setloading(false)
@@ -108,19 +122,31 @@ export default function AllPendingLeaves() {
   };
 
   const columns = [
-    {
-      dataField: "id",
-      text: "ID",
-      sort: true,
-      // sortCaret: sortCaret,
+    // {
+    //   dataField: "id",
+    //   text: "ID",
+    //   sort: true,
+    //   // sortCaret: sortCaret,
 
 
-    },
+    // },
     {
-      dataField: "username",
-      text: "Username",
+      dataField: "type",
+      text: "Name",
       sort: true,
       // sortCaret: sortCaret,
+      formatter: (row, cell) =>
+
+      // let filterd = cell.leave_applications.filter(lea=>lea.)
+
+
+      (<span
+      // className={`label label-inline`}
+      >
+        {/* {console.log("filhal row", cell)} */}
+        {cell?.type?.name}
+      </span>
+      )
     },
     // {
     //   dataField: "first_name",
@@ -137,41 +163,45 @@ export default function AllPendingLeaves() {
 
     // },
 
+    // {
+    //   dataField: "email",
+    //   text: "Email",
+    //   sort: true,
+    //   // sortCaret: sortCaret,
+    // },
     {
-      dataField: "email",
-      text: "Email",
-      sort: true,
+      dataField: "start_date",
+      text: "Date",
+      // formatter: (row, cell) => 
+
+      //   // let filterd = cell.leave_applications.filter(lea=>lea.)
+
+
+      //   (<span
+      //   // className={`label label-inline`}
+      //   >
+      //     {/* {console.log("filhal row", cell)} */}
+      //     {cell?.leave_applications[0]?.start_date}
+      //   </span>
+      //   )
+
       // sortCaret: sortCaret,
+
     },
     // {
-    //   dataField: "ttc_verified",
-    //   text: "TTC Verified",
+    //   dataField: "contact",
+    //   text: "Contact number ",
     //   sort: true,
-
-    //   formatter: (row, cell) => (
-    //     <span
-    //       className={`label label-lg label-light-${getClassOrder(row)} label-inline`}
-    //     >
-    //       {row ? "Yes" : "No"}
-    //     </span>
-    //   )
     //   // sortCaret: sortCaret,
 
     // },
-    {
-      dataField: "contact",
-      text: "Contact number ",
-      sort: true,
-      // sortCaret: sortCaret,
+    // {
+    //   dataField: "address",
+    //   text: "Home address",
+    //   sort: true,
+    //   // sortCaret: sortCaret,
 
-    },
-    {
-      dataField: "address",
-      text: "Home address",
-      sort: true,
-      // sortCaret: sortCaret,
-
-    },
+    // },
     // {
     //   dataField: "emergency_contact",
     //   text: "Emergency contact info",
@@ -186,38 +216,83 @@ export default function AllPendingLeaves() {
     //   // sortCaret: sortCaret,
 
     // },
-    {
-      dataField: "role[0].name",
-      text: "Role",
-      sort: true,
-      // sortCaret: sortCaret,
-
-    },
     // {
-    //   dataField: "action",
-    //   text: "Actions",
-    //   formatter: columnFormatters.ActionsColumnFormatter2,
-    //   formatExtraData: {
-    //     openEditCustomerDialog: (item) => openEdit(item),
-    //     // openDeleteCustomerDialog: (id) => {
+    //   dataField: "role[0].name",
+    //   text: "Role",
+    //   sort: true,
+    //   // sortCaret: sortCaret,
 
-    //     //   setdeleteModal(true)
-    //     //   setSelectedId(id)
-    //     // },
-    //   },
-    //   classes: "text-right pr-0",
-    //   headerClasses: "text-right pr-3",
-    //   style: {
-    //     minWidth: "100px",
-    //   },
     // },
+    {
+      dataField: "action",
+      text: "Actions",
+      formatter: columnFormatters.ActionsColumnFormattePendingLeaves,
+      formatExtraData: {
+        approveLeave: (item) => openEdit(item),
+        // openDeleteCustomerDialog: (id) => {
+
+        //   setdeleteModal(true)
+        //   setSelectedId(id)
+        // },
+      },
+      classes: "text-right pr-0",
+      headerClasses: "text-right pr-3",
+      style: {
+        minWidth: "100px",
+      },
+    },
   ];
 
 
   const openEdit = (item) => {
-    setEditItem(item)
-    seteditModal(true)
-    setaddModal(true)
+
+    console.log(item)
+    onStatusChange(item.id)
+    // setEditItem(item)
+    // seteditModal(true)
+    // setaddModal(true)
+  }
+
+
+
+  const onStatusChange = (id) => {
+    fetch(`${baseUrl}/mgmt/leave-applications/${id}?_method=PUT`, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+      body: JSON.stringify({ status: 2 }),
+
+    })
+      .then((resp) => {
+        resp.json().then((res) => {
+
+          if (res.metadata) {
+            if (res.metadata.success) {
+              toast.success(res.metadata.message);
+              // getLeaveDetails()
+              // updateArray(status)
+              getAllBrands()
+            }
+            else if (!res.metadata.success) {
+              if (Array.isArray(res.metadata.message)) {
+                Object.values(res.metadata.message).map(msg => {
+                  toast.error(msg);
+
+                })
+
+              }else{
+                toast.error(res.metadata.message);
+
+              }
+            }
+          }
+        });
+      }).catch(err => {
+        console.log(err)
+      })
   }
 
 
@@ -290,7 +365,7 @@ export default function AllPendingLeaves() {
 
           </CardHeader>
           <CardBody>
-            <div className="form-group row">
+            {/* <div className="form-group row">
               <div className="col-lg-2">
                 <input
                   type="text"
@@ -343,7 +418,7 @@ export default function AllPendingLeaves() {
                 </small>
               </div>
 
-            </div>
+            </div> */}
 
 
             <PaginationProvider pagination={paginationFactory(options)}>

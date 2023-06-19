@@ -13,7 +13,7 @@ import {
   Popover,
   Input,
   Spin,
-  Select,
+  // Select,
   Space,
   Button,
 } from "antd";
@@ -42,8 +42,10 @@ import '@mobiscroll/react/dist/css/mobiscroll.min.css';
 import { api_key } from "../../../services/utils";
 import { PremissionChecker } from "../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
+import Select from 'react-select'
 
-const { Option } = Select;
+
+// const { Option } = Select;
 const { TextArea } = Input;
 
 function RotaCalendarMobi({ rotaId }) {
@@ -144,7 +146,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [type, setType] = useState("week");
   const [theme, setTheme] = useState("light");
   const [draft, setDraft] = useState(false)
-
+  const [selectedUsers, setselectedUsers] = useState([])
   const [currentDate, setCurrentDate] = useState("");
 
   const [dataPayload, setDataPayload] = useState([]);
@@ -155,9 +157,46 @@ function RotaCalendarMobi({ rotaId }) {
 
   const [usersList, setUsersList] = useState([]);
 
+
+  const [rotaUsers, setrotaUsers] = useState([])
+
+
   useEffect(() => {
     getRotaCalendar();
+    getAllUsers()
   }, []);
+
+
+
+  const getAllUsers = () => {
+    fetch(`${baseUrl}/mgmt/rotas/${rotaId}/assigned-users`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+
+      .then((data) => {
+
+        let tempArray = [];
+        data.payload.forEach((item, index) => {
+          tempArray.push({
+            label: item.first_name,
+            value: item.id
+          })
+        });
+        console.log("getAllUsers",tempArray)
+        setrotaUsers(tempArray)
+      })
+      .catch((err) => {
+
+        console.log(err);
+      });
+  };
+
 
   // const getColor = () => {
   //   let color = "";
@@ -410,7 +449,7 @@ function RotaCalendarMobi({ rotaId }) {
   const onClickCell = React.useCallback((args) => {
     checkIfUseronLeave(args);
     setIsEdit(false);
-    console.log(new Date(args.date));
+    console.log(args.resource)
     setSelectedResource(args.resource);
     let dd = new Date(args.date);
     let fd = new Intl.DateTimeFormat("en-us", {
@@ -422,9 +461,23 @@ function RotaCalendarMobi({ rotaId }) {
       args.date
     ).getMonth() + 1}-${new Date(args.date).getDate()}`;
     console.log(dayjs(args.date, "YYYY:MM:DD"));
-    if(PremissionChecker(user,'rota_shift.create')){
+    // rotaUsers.map((user=>{
+    //   console.log("user arha h?",user);
+    // }))
+    // let arr = []
+    // arr.push({
+    //   label: foundObj.label,
+    //   value: foundObj.value
+    // })
+
+    console.log("yahan users hain?",rotaUsers);
+
+
+    if (PremissionChecker(user, 'rota_shift.create')) {
+
+      // setselectedUsers(arr)
       setIsDrawerOpen(true);
-    }else{
+    } else {
       toast.error('Do not have permission to create rota shift.')
     }
   }, []);
@@ -467,12 +520,17 @@ function RotaCalendarMobi({ rotaId }) {
     setlocError('')
     if (onLeaveToday) {
       setConfirmModal(true);
-    } 
+    }
 
     else {
       console.log('tum chl rhy ho?')
       setConfirmModal(false);
-      saveEvent();
+      if (selectedUsers.length < 0) {
+        toast.error('Please select Users')
+      } else {
+
+        saveEvent();
+      }
     }
 
   };
@@ -500,6 +558,14 @@ function RotaCalendarMobi({ rotaId }) {
     // setMyEvents(arr)
     // setIsDrawerOpen(false)
     // clearStates()
+
+
+    let users_idss = selectedUsers.map(item => item.value)
+
+
+
+
+
     setAddLoading(true);
 
     let formatedDate = moment(shiftDate).format("YYYY-MM-DD");
@@ -507,7 +573,7 @@ function RotaCalendarMobi({ rotaId }) {
     let formatedEndTime = moment(endTime).format("HH:mm:ss");
 
     const data = {
-      user_id: selectedResource,
+      // user_id: selectedResource,
       title: title,
       date: formatedDate,
       full_day: 0,
@@ -518,7 +584,8 @@ function RotaCalendarMobi({ rotaId }) {
       latitude: isGeoFence ? latitude : null,
       longitude: isGeoFence ? longitude : null,
       address: isGeoFence ? address : null,
-      draft: draft ? 1 : 0
+      draft: draft ? 1 : 0,
+      user_ids: users_idss
     };
 
     let s = `${new Date(startTime).getHours()}:${new Date(
@@ -529,7 +596,7 @@ function RotaCalendarMobi({ rotaId }) {
     ).getMinutes()}:${new Date(endTime).getSeconds()}`;
 
     const data2 = {
-      user_id: selectedResource,
+      // user_id: selectedResource,
       title: title,
       date: formatedDate,
       full_day: 1,
@@ -540,6 +607,8 @@ function RotaCalendarMobi({ rotaId }) {
       address: isGeoFence ? address : null,
       draft: draft ? 1 : 0,
       start_time: formatedStartTime,
+      user_ids: users_idss
+
       // end_time: !isfullDay && endTime
     };
 
@@ -726,7 +795,7 @@ function RotaCalendarMobi({ rotaId }) {
               toast.success(data.metadata.message);
             } else if (!data.metadata.success) {
               toast.error(data.metadata.message);
-          
+
             }
           }
         });
@@ -787,7 +856,10 @@ function RotaCalendarMobi({ rotaId }) {
           </select>
         </div>
 
-        <div className="col-md-5 text-right mt-7">
+        <div onClick={() => setIsDrawerOpen(true)} className="col-md-2 text-right mt-7">
+          <button className="btn btn-primary">Add shift</button>
+        </div>
+        <div className="col-md-2 text-right mt-7">
           <button className="btn btn-primary">Publish</button>
         </div>
       </div>
@@ -830,8 +902,8 @@ function RotaCalendarMobi({ rotaId }) {
             eventDelete={true}
             renderScheduleEvent={(eventdata) => (
               <div
-              style={eventdata?.original.draft == "1" ? { backgroundColor: "#fff", border: "1px solid red" } : { backgroundColor: eventdata.color[0] != "#" ? "black" : eventdata.color }}
-              className="event-card"
+                style={eventdata?.original.draft == "1" ? { backgroundColor: "#fff", border: "1px solid red" } : { backgroundColor: eventdata.color[0] != "#" ? "black" : eventdata.color }}
+                className="event-card"
               >
                 {console.log(eventdata)}
                 {/* {console.log(eventdata,"this is draf")} */}
@@ -849,7 +921,7 @@ function RotaCalendarMobi({ rotaId }) {
                 {/* <strong>{eventdata.draft}</strong> */}
               </div>
             )}
-            renderResource={(resource,index) => (
+            renderResource={(resource, index) => (
               <Popover
                 placement={"right"}
                 content={<span>{resource.name}</span>}
@@ -976,6 +1048,26 @@ function RotaCalendarMobi({ rotaId }) {
                     className="form-control"
                     placeholder="Shift title"
                   />
+                </div>
+              </div>
+              <div className="row d-flex justify-content-around m-3 mt-5">
+                <div className="col-md-12">
+                  <label>Users <span className='text-danger'>*</span></label>
+                  <Select
+                    options={rotaUsers}
+                    onChange={(users) => setselectedUsers(users)}
+                    allowClear
+                    isMulti
+                    mode="multiple"
+                    defaultValue={selectedUsers}
+                  />
+                  {/* <textarea
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    rows={4}
+                    className="form-control"
+                    placeholder="Shift title"
+                  /> */}
                 </div>
               </div>
               <div className="row d-flex justify-content-around m-3 mt-5">

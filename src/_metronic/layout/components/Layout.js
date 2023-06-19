@@ -1,18 +1,18 @@
-import React, {useMemo} from "react";
+import React, { useMemo } from "react";
 import objectPath from "object-path";
 // LayoutContext
-import {useHtmlClassService} from "../_core/MetronicLayout";
+import { useHtmlClassService } from "../_core/MetronicLayout";
 // Import Layout components
-import {Header} from "./header/Header";
-import {HeaderMobile} from "./header-mobile/HeaderMobile";
-import {Aside} from "./aside/Aside";
-import {Footer} from "./footer/Footer";
-import {LayoutInit} from "./LayoutInit";
-import {SubHeader} from "./subheader/SubHeader";
-import {QuickPanel} from "./extras/offcanvas/QuickPanel";
-import {QuickUser} from "./extras/offcanvas/QuickUser";
-import {ScrollTop} from "./extras/ScrollTop";
-import {StickyToolbar} from "./extras/StickyToolbar";
+import { Header } from "./header/Header";
+import { HeaderMobile } from "./header-mobile/HeaderMobile";
+import { Aside } from "./aside/Aside";
+import { Footer } from "./footer/Footer";
+import { LayoutInit } from "./LayoutInit";
+import { SubHeader } from "./subheader/SubHeader";
+import { QuickPanel } from "./extras/offcanvas/QuickPanel";
+import { QuickUser } from "./extras/offcanvas/QuickUser";
+import { ScrollTop } from "./extras/ScrollTop";
+import { StickyToolbar } from "./extras/StickyToolbar";
 
 export function Layout({ children }) {
     const uiService = useHtmlClassService();
@@ -36,45 +36,48 @@ export function Layout({ children }) {
     return layoutProps.selfLayout !== "blank" ? (
         <>
             {/*begin::Main*/}
-            <HeaderMobile/>
+            <HeaderMobile />
             <div className="d-flex flex-column flex-root">
                 {/*begin::Page*/}
                 <div className="d-flex flex-row flex-column-fluid page">
-                    {layoutProps.asideDisplay && (<Aside/>)}
+                    {layoutProps.asideDisplay && (<Aside />)}
                     {/*begin::Wrapper*/}
                     <div className="d-flex flex-column flex-row-fluid wrapper" id="kt_wrapper">
-                        <Header/>
+                        <Header />
                         {/*begin::Content*/}
                         <div
                             id="kt_content"
                             className={`content ${layoutProps.contentCssClasses} d-flex flex-column flex-column-fluid`}
                         >
-                            {layoutProps.subheaderDisplay && <SubHeader/>}
+                            {layoutProps.subheaderDisplay && <SubHeader />}
                             {/*begin::Entry*/}
                             {!layoutProps.contentExtended && (
                                 <div className="d-flex flex-column-fluid">
                                     {/*begin::Container*/}
-                                    <div className={layoutProps.contentContainerClasses}>
+                                    <div
+                                        className="container-fluid"
+                                    // className={layoutProps.contentContainerClasses}
+                                    >
                                         {children}
                                     </div>
                                     {/*end::Container*/}
                                 </div>
                             )}
 
-                            {layoutProps.contentExtended && {children}}
+                            {layoutProps.contentExtended && { children }}
                             {/*end::Entry*/}
                         </div>
                         {/*end::Content*/}
-                        <Footer/>
+                        <Footer />
                     </div>
                     {/*end::Wrapper*/}
                 </div>
                 {/*end::Page*/}
             </div>
-            <QuickUser/>
-            <QuickPanel/>
-            <ScrollTop/>
-            <StickyToolbar/>
+            <QuickUser />
+            <QuickPanel />
+            <ScrollTop />
+            <StickyToolbar />
             {/*end::Main*/}
             <LayoutInit />
         </>
