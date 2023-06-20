@@ -12,11 +12,13 @@
 }
 
 
-.allholiCard{
+.allholiCard {
     width: 90% !important;
-    box-shadow:  rgba(0, 0, 0, 0.19) 0px 5px 5px, rgba(0, 0, 0, 0.23) 0px 4px 4px;;
+    box-shadow: rgba(0, 0, 0, 0.19) 0px 5px 5px, rgba(0, 0, 0, 0.23) 0px 4px 4px;
+    ;
     /* box-sizing: border-box; */
 }
+
 .tableDays {
     position: relative;
     bottom: 10px;
@@ -115,7 +117,7 @@ html {
 }
 
 
-.box{
+.box {
     height: 50px;
     width: 50px;
     border: 1px solid #C6C5C9;
@@ -125,7 +127,8 @@ html {
     justify-content: center;
     /* padding: 9px; */
 }
-.box2{
+
+.box2 {
     height: 50px;
     width: 50px;
     border: 1px solid #C6C5C9;
@@ -135,7 +138,8 @@ html {
     justify-content: center;
     /* padding: 9px; */
 }
-.aqalsay{
+
+.aqalsay {
     position: absolute;
     left: 20px;
 }
@@ -145,28 +149,60 @@ html {
 .item-exit-active {
     opacity: 0;
     transition: opacity 700ms ease-out;
-  }
+}
 
 
-  @keyframes boxOuter {
+@keyframes boxOuter {
     from {
-      background: white;
+        background: white;
     }
+
     to {
-      background: green;
-      color: white;
+        background: green;
+        color: white;
     }
-  }
-  
-  .boxOuter {
+}
+
+.boxOuter {
     animation: boxOuter 0.5s;
     background-color: green;
     color: white;
-  }
-  
+}
 
 
-  .user-box:hover{
+
+.user-box:hover {
     background-color: rgb(190, 179, 179);
     color: white;
-  }
+}
+
+
+
+
+
+.pending__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    margin-top: 17px;
+    border-radius: 6px;
+    border: 1px solid lightgray;
+    /* background-color: lightgray; */
+    cursor: pointer;
+}
+
+
+
+.pending__card:hover {
+    background-color: lightblue;
+    color: white;
+}
+
+.left-side {
+    margin-right: 10px;
+}
+
+.right-side {
+    font-weight: bold;
+}

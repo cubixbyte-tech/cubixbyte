@@ -10,6 +10,7 @@ import * as Yup from "yup";
 import { toast } from 'react-hot-toast';
 import UpdateHolidayGroup from '../../components/UpdateHolidayGroup/UpdateHolidayGroup';
 import DeleteModal from '../../components/DeleteModal/DeleteModal';
+import AllHolidays from '../AllHolidays/AllHolidays';
 
 
 const HolidayGroup = () => {
@@ -178,6 +179,7 @@ const HolidayGroup = () => {
 
     return (
         <>
+            <AllHolidays />
             <Card>
                 <CardHeader title="Holiday Groups">
                     <CardHeaderToolbar>

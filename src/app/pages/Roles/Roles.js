@@ -25,6 +25,9 @@ import DeleteModal from "../../components/DeleteModal/DeleteModal";
 import ReactSelect from 'react-select'
 import { PremissionChecker } from "../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
+import { Select, Space } from 'antd';
+import { Checkbox, Divider } from 'antd';
+
 
 const Roles = () => {
 
@@ -52,7 +55,7 @@ const Roles = () => {
     const [list, setList] = useState([])
     const [selecetedPerm, setselecetedPerm] = useState([])
 
-    const [error,setError] = useState(null)
+    const [error, setError] = useState(null)
 
     useEffect(() => {
         getAllBrands()
@@ -128,7 +131,7 @@ const Roles = () => {
             text: "Actions",
             formatter: columnFormatters.RolesFormatter,
             formatExtraData: {
-                user:user,
+                user: user,
                 attachPermissions: (item, i) => openAttachModal(item, i),
                 openEditCustomerDialog: (item) => openEdit(item),
                 openDeleteCustomerDialog: (id) => opendeleteModal(id),
@@ -214,8 +217,35 @@ const Roles = () => {
     }, [])
 
 
+    const getPermissions = () => {
+        setloading(true)
+        fetch(`${baseUrl}/asset/permissions`, {
+            method: "GET",
+            headers: {
+                Accept: "application/json",
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${authtoken}`,
+            },
+        })
+            .then((res) => res.json())
+
+            .then((data) => {
+                setloading(false)
+                console.log("i think so permission",data.payload)
+                setList(data.payload)
+            })
+            .catch((err) => {
+                setloading(false)
+                console.log(err);
+            });
+    };
+
+
 
     const getPermissionsbyRole = (id, index) => {
+
+
+        console.log('running');
 
         let arrCopy = [...roles]
         fetch(`${baseUrl}/mgmt/roles/${id}/permissions`, {
@@ -226,16 +256,26 @@ const Roles = () => {
         }).then(res => res.json())
             .then(data => {
 
-                let arr = []
-                data.payload.forEach(element => {
-                    arr.push({
-                        label: element.name,
-                        value: element.id
-                    })
+                let dummy = []
+                for (let i = 0; i < data.payload.length; i++) {
+                    dummy[i] = data.payload[i].id
+                }
+     
+                let checkboxes = list;
+                list.map((item, index) => {
+                    if (dummy.includes(item.id)) {
+                        item["checked"] = true;
+                        item["selected"] = true;
+                        checkboxes[index] = item;
+                    } else {
+                        item["checked"] = false;
+                        item["selected"] = false;
+                        checkboxes[index] = item;
+                    }
                 });
-
-                console.log("List", data.payload);
-                setselecetedPerm(arr)
+                console.log("List", checkboxes);
+                
+                setList(checkboxes)
                 setSelectedId(id)
                 arrCopy[index].isLoading = false
 
@@ -251,48 +291,21 @@ const Roles = () => {
 
 
 
-    const getPermissions = () => {
-        setloading(true)
-        fetch(`${baseUrl}/asset/permissions`, {
-            method: "GET",
-            headers: {
-                Accept: "application/json",
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${authtoken}`,
-            },
-        })
-            .then((res) => res.json())
-
-            .then((data) => {
-                setloading(false)
-                let arr = []
-                data.payload.forEach(element => {
-                    arr.push({
-                        label: element.name,
-                        value: element.id
-                    })
-                });
-
-                setList(arr)
-
-
-            })
-            .catch((err) => {
-                setloading(false)
-                console.log(err);
-            });
-    };
-
+ 
 
     const onChangePerm = (perm) => {
+        console.log(perm);
         setselecetedPerm(perm)
+
     }
 
 
     const attachSubmit = () => {
 
 
-        const permissionsList = selecetedPerm.map(item => item.value)
+        const permissionsList = list
+            .filter(item => item.checked)
+            .map(item => item.id);
         const formData = new FormData()
 
         for (let i = 0; i < permissionsList.length; i++) {
@@ -324,7 +337,23 @@ const Roles = () => {
 
 
 
-    console.log(roles)
+
+    const handleCheckboxChange = (itemId) => {
+        setList(prevData => {
+            const newData = [...prevData];
+            const itemIndex = newData.findIndex(item => item.id === itemId);
+            newData[itemIndex].checked = !newData[itemIndex].checked;
+            return newData;
+        });
+    };
+
+    const handleCheckAllChange = (event) => {
+        setList(prevData => {
+            const newData = [...prevData];
+            newData.forEach(item => item.checked = event.target.checked);
+            return newData;
+        });
+    };
 
 
     return (
@@ -334,21 +363,21 @@ const Roles = () => {
                 <CardHeader title="Roles list">
                     <CardHeaderToolbar>
                         {
-                            PremissionChecker(user,"role.create")?
-                            <button
-                            onClick={() => {
-                                seteditModal(false)
-                                setaddModal(true)
-                            }}
-                            type="button"
-                            className="btn btn-primary"
+                            PremissionChecker(user, "role.create") ?
+                                <button
+                                    onClick={() => {
+                                        seteditModal(false)
+                                        setaddModal(true)
+                                    }}
+                                    type="button"
+                                    className="btn btn-primary"
 
-                        >
-                            New Role
-                        </button>:
-                        null
+                                >
+                                    New Role
+                                </button> :
+                                null
                         }
-                      
+
                     </CardHeaderToolbar>
                 </CardHeader>
                 <CardBody>
@@ -395,7 +424,7 @@ const Roles = () => {
                         name: editModal ? selectedObj.name : ''
                     }}
                     isEdit={editModal ? true : false}
-                
+
                     saveCustomer={values => saveRole(values)}
                     onHide={() => setaddModal(false)}
                     actionsLoading={isLoading}
@@ -405,10 +434,10 @@ const Roles = () => {
             </Modal>
 
 
-            <Modal show={attachModal}>
+            <Modal size='xl' show={attachModal}>
                 <Modal.Header>{'Attach Permission'}</Modal.Header>
                 <Modal.Body>
-                    <ReactSelect
+                    {/* <ReactSelect
                         defaultValue={selecetedPerm}
                         options={list}
                         isMulti
@@ -417,7 +446,46 @@ const Roles = () => {
                         onChange={e => onChangePerm(e)}
                         className="basic-multi-select"
                         classNamePrefix="select"
-                    />
+                    /> */}
+                    {/* <Select
+                        mode="multiple"
+                        allowClear
+                        style={{
+                            width: '100%',
+                        }}
+                        placeholder="Please select"
+                        defaultValue={selecetedPerm}
+                        onChange={onChangePerm}
+                        options={list}
+                    /> */}
+                    <Checkbox onChange={handleCheckAllChange}>Check All</Checkbox>
+
+                    <Divider />
+                    <div
+                        style={{
+                            display: 'flex',
+                            flexWrap: 'wrap',
+
+                        }}
+                    >
+                        {
+                            list.map((user, i) => (
+                                <div style={{ width: '25%' }}>
+
+                                    <Checkbox
+                                        checked={user.checked}
+                                        onChange={(event) => handleCheckboxChange(user.id)}
+
+                                    >
+                                        {user.name}
+                                    </Checkbox>
+                                </div>
+                            ))
+                        }
+
+                    </div>
+
+
                 </Modal.Body>
 
                 <Modal.Footer>
@@ -427,14 +495,14 @@ const Roles = () => {
                         Cancel
                     </button>
                     {
-                            PremissionChecker(user,"role.permissions_attach")?
-                    <button
-                        onClick={() => attachSubmit()}
-                        className="btn btn-primary">
-                        Attach
-                    </button>
-                    :
-                    null
+                        PremissionChecker(user, "role.permissions_attach") ?
+                            <button
+                                onClick={() => attachSubmit()}
+                                className="btn btn-primary">
+                                Attach
+                            </button>
+                            :
+                            null
                     }
                 </Modal.Footer>
             </Modal>

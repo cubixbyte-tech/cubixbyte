@@ -25,7 +25,9 @@ import collect from "collect.js";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
 import Drawer from "@material-ui/core/Drawer";
 import { useParams } from 'react-router-dom'
-const GroupHolidays = () => {
+
+
+const GroupHolidays = (props) => {
     const authtoken = localStorage.getItem("userToken");
 
 
@@ -35,8 +37,13 @@ const GroupHolidays = () => {
 
     const params = useParams()
 
-    const { id } = params
+    const { id, reload } = props
 
+
+
+    console.log('id is down', id)
+
+    const [selectedgroupId, setSelectedgroupId] = useState(id)
     const [value, setValue] = useState();
     const [getDays, setGetDays] = useState([]);
     const [tempList, settempList] = useState([]);
@@ -59,6 +66,34 @@ const GroupHolidays = () => {
 
     const [usersList, setUsersList] = useState([]);
     const [roles, setroles] = useState([]);
+    const [groupList, setgroupList] = useState([])
+
+    useEffect(() => {
+        getInfo()
+    }, [])
+
+
+
+    const getInfo = () => {
+        fetch(`${baseUrl}/mgmt/leave-groups`, {
+            method: 'GET',
+            headers: {
+                Authorization: `Bearer ${authtoken}`,
+
+            }
+        }).then(res => res.json())
+            .then((data) => {
+                setgroupList(data.payload)
+            }).catch(err => {
+                console.log(err)
+            })
+    }
+
+
+
+
+
+
 
     useEffect(() => {
         getAllBrands();
@@ -110,10 +145,17 @@ const GroupHolidays = () => {
         var curr_date = ("0" + d.getDate()).slice(-2);
         let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`;
 
-        let url = `${baseUrl}/mgmt/leave-group/${id}/leave-calendar`;
+        let url = `${baseUrl}/mgmt/leave-group/${selectedgroupId}/leave-calendar`;
 
-        getHolidaysCalendar(enddate, url);
+
+
         getLeavesTypes();
+        getHolidaysCalendar(enddate, url);
+
+
+        // if (reload || selectedgroupId) {
+
+
     }, []);
 
     const getLeavesTypes = () => {
@@ -194,10 +236,6 @@ const GroupHolidays = () => {
         const first = `${url}/${apidate}`;
         const onPaginate = url;
 
-
-
-
-
         fetch(url.includes("page") ? onPaginate : first, {
             method: "GET",
             headers: {
@@ -245,7 +283,7 @@ const GroupHolidays = () => {
 
 
 
-    
+
 
 
 
@@ -546,7 +584,7 @@ const GroupHolidays = () => {
     };
 
     const clearFilter = () => {
-        let url = `${baseUrl}/mgmt/leave-group/${id}/leave-calendar`;
+        let url = `${baseUrl}/mgmt/leave-group/${selectedgroupId}/leave-calendar`;
         let d = new Date();
         var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2);
         var curr_date = ("0" + d.getDate()).slice(-2);
@@ -679,12 +717,34 @@ const GroupHolidays = () => {
                         </select>
                     </div>
 
-                    {/* <div className="col-md-2">
-            <small className="form-text text-muted">
-              <b>Filter</b> by date
-            </small>
-            <AntdDatePicker style={{ height: 38 }} onChange={onChangeDate} />
-          </div> */}
+                    <div className="col-md-3">
+                        <small className="form-text text-muted">
+                            <b>Next</b> Holiday Group
+                        </small>
+                        <select
+                            onChange={(e) => {
+                                let d = new Date();
+                                var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2);
+                                var curr_date = ("0" + d.getDate()).slice(-2);
+                                let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`;
+                        
+                                let url = `${baseUrl}/mgmt/leave-group/${e.target.value}/leave-calendar`;
+                        
+                                setSelectedgroupId(e.target.value)
+                                getHolidaysCalendar(enddate,url)
+                            }}
+                            className='form-control'
+                            value={selectedgroupId}
+                        >
+                            <option value={''}>Select Group</option>
+                            {
+                                groupList.map(group => (
+                                    <option value={group.id}>{group.name}</option>
+
+                                ))
+                            }
+                        </select>
+                    </div>
 
                     <div className="col-md-5 d-flex justify-content-end">
                         <div className="m-3">
