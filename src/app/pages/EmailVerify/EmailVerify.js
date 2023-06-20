@@ -1,12 +1,13 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Spinner } from 'react-bootstrap'
 import { toast } from 'react-hot-toast'
 import { useParams } from 'react-router-dom'
 import { baseUrl } from '../../../services/config'
+import { useDispatch } from 'react-redux'
 
 const EmailVerify = (props) => {
-
-
+const [loading,setLoading]=useState(false)
+const dispatch = useDispatch()
     // useEffect(() => {
 
 
@@ -42,7 +43,18 @@ const EmailVerify = (props) => {
         verifyEmail()
     }, [])
 
-
+    const logout = () => {
+        localStorage.clear();
+    
+        dispatch({
+          type: "ADD_USER",
+          payload: {
+            isAuthenticated: false,
+            authtoken: null,
+            user: null,
+          },
+        });
+      }
 
 
     const verifyEmail = () => {
@@ -58,12 +70,22 @@ const EmailVerify = (props) => {
         }).then(res => res.json())
             .then((data) => {
                 if (data.metadata.success) {
+                    setLoading(false)
                     toast.success(data.metadata.message)
-                } else if (!data.metadata.success) {
-                    Object.values(data.metadata.message).map(msg => {
+                    logout()
+                }  else if (!data.metadata.success) {
+                    if (toString.call(data.metadata.message) == "[object Array]") {
+        
+                      Object.values(data.metadata.message).map(msg => {
                         toast.error(msg)
-                    })
-                } else {
+                      })
+                    } else {
+                      toast.error(data.metadata.message)
+                    }
+                    setLoading(false)
+
+        
+                  }else {
                     toast.error('Something went wrong!')
                 }
             })
@@ -76,7 +98,8 @@ const EmailVerify = (props) => {
     }
 
     return (
-        <div style={{
+<>
+{ loading?    <div style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -84,7 +107,8 @@ const EmailVerify = (props) => {
         }}>
             <span>Verifying your email please wait!</span>
             <Spinner animation='border' />
-        </div>
+        </div>:''}
+</>
     )
 }
 

@@ -97,7 +97,7 @@ export default function BasePage() {
         <ContentRoute role={'admin'} path="/view-area/:id/:groupname" component={ViewArea} />
         <ContentRoute role={'admin'} path="/view-holidaygroup/:id/:groupname" component={GroupHolidays} />
         <ContentRoute role={'admin'} path="/leave-users" component={LeaveUsers} />
-        <ContentRoute path="/email-verify/:id/:hash" component={EmailVerify} />
+        <Route path="/email-verify/:id/:hash" component={EmailVerify} />
         <Route path="/user-managment" component={UserManagment} />
         <Route path="/holidaytypes" component={HolidayTypes} />
         <Route path="/leave-settings" component={Settings} />

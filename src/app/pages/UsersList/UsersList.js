@@ -165,13 +165,13 @@ export default function UsersList() {
       // sortCaret: sortCaret,
 
     },
-    {
-      dataField: "address",
-      text: "Home address",
-      sort: true,
-      // sortCaret: sortCaret,
+    // {
+    //   dataField: "address",
+    //   text: "Home address",
+    //   sort: true,
+     
 
-    },
+    // },
     {
       dataField: "emergency_contact",
       text: "Emergency contact info",
@@ -179,13 +179,13 @@ export default function UsersList() {
       // sortCaret: sortCaret,
 
     },
-    {
-      dataField: "employment_start_date",
-      text: "Employment start date",
-      sort: true,
-      // sortCaret: sortCaret,
+    // {
+    //   dataField: "employment_start_date",
+    //   text: "Employment start date",
+    //   sort: true,
+    //   // sortCaret: sortCaret,
 
-    },
+    // },
     {
       dataField: "role[0].name",
       text: "Role",
