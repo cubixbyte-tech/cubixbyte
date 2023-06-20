@@ -44,7 +44,6 @@ import { PremissionChecker } from "../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
 import Select from 'react-select'
 
-
 // const { Option } = Select;
 const { TextArea } = Input;
 
@@ -780,8 +779,11 @@ function RotaCalendarMobi({ rotaId }) {
   };
 
   const handleDrage = (some) => {
+    console.log(some)
+   let userId=[]
+   userId.push(some.resource)
     const data = {
-      user_id: some.resource,
+      // user_id: some.resource,
       title: some.title,
       date: formetTime(some.end),
       full_day: some.full_day,
@@ -792,11 +794,13 @@ function RotaCalendarMobi({ rotaId }) {
       latitude: some.latitude != null ? some.latitude : "",
       longitude: some.longitude != null ? some.longitude : "",
       address: some.address != null ? some.address : "",
-      draft: draft ? 1 : 0
+      draft: draft ? 1 : 0,
+      ///onlyforAddd
+      user_ids:userId
 
     };
     const data2 = {
-      user_id: some.resource,
+      // user_id: some.resource,
       title: some.title,
       date: formetTime(some.end),
       full_day: some.full_day,
@@ -807,34 +811,77 @@ function RotaCalendarMobi({ rotaId }) {
       latitude: some.latitude != null ? some.latitude : "",
       longitude: some.longitude != null ? some.longitude : "",
       address: some.address != null ? some.address : "",
-      draft: some.draft
+      draft: some.draft,
+        ///onlyforAddd
+        user_ids:userId
 
     };
     // console.log(data, "this is api data");
     // console.log(data, "this is api data");
-    fetch(`${baseUrl}/mgmt/rota-shifts/${some.id}?_method=PUT `, {
+
+    //update
+
+    // fetch(`${baseUrl}/mgmt/rota-shifts/${some.id}?_method=PUT `, {
+    //   method: "POST",
+    //   headers: {
+    //     "Content-Type": "application/json",
+    //     Authorization: `Bearer ${authtoken}`,
+    //   },
+    //   body: JSON.stringify(some.full_day == "1" ? data2 : data),
+    // })
+    //   .then((resp) => {
+    //     resp.json().then((data) => {
+    //       if (data.metadata) {
+    //         if (data.metadata.success) {
+    //           toast.success(data.metadata.message);
+    //         } else if (!data.metadata.success) {
+    //           toast.error(data.metadata.message);
+
+    //         }
+    //       }
+    //     });
+    //   })
+    //   .catch((err) => {
+    //     console.log(err);
+    //     toast.error("Opps something wents wronge");
+    //   });
+
+    ///addd
+    let url = `${baseUrl}/mgmt/rotas/${rotaId}/rota-shifts`;
+    fetch(url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
-      body: JSON.stringify(some.full_day == "1" ? data2 : data),
+      body: isfullDay ? JSON.stringify(data2) : JSON.stringify(data),
     })
-      .then((resp) => {
-        resp.json().then((data) => {
-          if (data.metadata) {
-            if (data.metadata.success) {
-              toast.success(data.metadata.message);
-            } else if (!data.metadata.success) {
-              toast.error(data.metadata.message);
-
-            }
-          }
-        });
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.metadata.success) {
+          toast.success(data.metadata.message);
+          setAddLoading(false);
+          getRotaCalendar();
+          setIsDrawerOpen(false);
+          setShiftdate("");
+          setIsFullday(false);
+          setstartTime(currentDate1.getTime());
+          setendTime(currentDate2.getTime());
+          setTitle("");
+          setConfirmModal(false);
+        } else if (!data.metadata.success) {
+          Object.values(data.metadata.message).map((msg) => {
+            toast.error(msg);
+            setAddLoading(false);
+          });
+        } else {
+          toast.error(`Something went wrong`);
+          setAddLoading(false);
+        }
       })
       .catch((err) => {
         console.log(err);
-        toast.error("Opps something wents wronge");
+        setAddLoading(false);
       });
   };
   const dataSearch = usersList.filter((user) => {
@@ -937,7 +984,7 @@ function RotaCalendarMobi({ rotaId }) {
                 style={eventdata?.original.draft == "1" ? { backgroundColor: "#fff", border: "1px solid red" } : { backgroundColor: eventdata.color[0] != "#" ? "black" : eventdata.color }}
                 className="event-card"
               >
-                {console.log(eventdata)}
+                {console.log(eventdata,"ya hy")}
                 {/* {console.log(eventdata,"this is draf")} */}
 
                 {/* {console.log(eventdata)} */}
@@ -960,6 +1007,7 @@ function RotaCalendarMobi({ rotaId }) {
                 title="Info"
                 trigger="hover"
               >
+
                 <div className="mt-9">
                   <div className="d-flex">
                     <Avatar style={{ backgroundColor: `#${resource?.color}`, }} alt={resource?.name?.toUpperCase()} src="#" />

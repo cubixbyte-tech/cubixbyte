@@ -286,7 +286,7 @@ export function AsideMenuList({ layoutProps }) {
 
 
           {/* @clock in out links */}
-          <li
+       {user.role[0].name =="admin"?   <li
             className={`menu-item menu-item-submenu ${getMenuItemActive(
               "/error",
               true
@@ -324,13 +324,13 @@ export function AsideMenuList({ layoutProps }) {
                 </li>
               </ul>
             </div>
-          </li>
+          </li>:null}
 
 
 
           {/* @DVLA Drivers section*/}
 
-          <li
+          {user.role[0].name =="admin"?  <li
             className={`menu-item menu-item-submenu ${getMenuItemActive(
               "/error",
               true
@@ -368,10 +368,10 @@ export function AsideMenuList({ layoutProps }) {
                 </li>
               </ul>
             </div>
-          </li>
+          </li>:null}
           {/* @staff Announcement */}
 
-          <li
+          {user.role[0].name =="admin"?   <li
             className={`menu-item menu-item-submenu ${getMenuItemActive(
               "/error",
               true
@@ -409,7 +409,7 @@ export function AsideMenuList({ layoutProps }) {
                 </li>
               </ul>
             </div>
-          </li>
+          </li>:null}
 
 
           {/* @orders  */}

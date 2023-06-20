@@ -67,10 +67,11 @@ const Addannouncement = ({
 
       fdata.append("link", values.link);
     }
-
-    for (var i = 0; i >= images.length; i++) {
-      fdata.append(`images[${i}]`, images[i])
-    }
+  console.log(images)
+   for (let i = 0; i < images.length; i++) {
+    console.log(i)
+    fdata.append(`image[${i}]`, images[i])
+   }
 
 
     for (var pair of fdata.entries()) {
