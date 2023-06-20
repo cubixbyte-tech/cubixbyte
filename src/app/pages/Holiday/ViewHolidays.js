@@ -32,7 +32,7 @@ const ViewHolidays = () => {
   let location = useLocation();
   let params = useParams();
   const authtoken = localStorage.getItem("userToken");
-  console.log(location?.state?.state?.Obj)
+  // console.log(location?.state?.state?.Obj)
   const localizer = momentLocalizer(moment)
   const [filterMonth, setfilterMonth] = useState("")
   const [filterYear, setfilterYear] = useState("")
@@ -45,19 +45,21 @@ const ViewHolidays = () => {
   }, [])
 
 
+
+
   const { RangePicker } = antDatePicker
 
 
   const [value, setValue] = useState()
 
   const { id } = params
-  const { Obj } = location.state.state
+  // const { Obj } = location.state.state
 
 
   const [chapi, setChapi] = useState(true)
 
 
-  const [userLeaveApplications, setUserLeaveApplications] = useState(location?.state?.state?.Obj?.leave_applications)
+  const [userLeaveApplications, setUserLeaveApplications] = useState({})
 
   const [remaingLeaves, setRemainingLeaves] = useState()
 
@@ -72,7 +74,35 @@ const ViewHolidays = () => {
     getLeaveDetails()
     getLeavesTypes()
     getTotalLeaves()
+    getLeavesApplications()
   }, [])
+
+
+
+
+
+  const getLeavesApplications = () => {
+    setLoading(true)
+    fetch(`${baseUrl}/mgmt/user-leave-applications-details/${id}`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${authtoken}`
+      }
+    }).then(res => res.json())
+      .then((data) => {
+        setUserLeaveApplications(data.payload)
+        setLoading(false)
+      }).catch(err => {
+        setLoading(false)
+        console.log(err)
+      })
+  }
+
+
+
+
+
+
 
 
   const getLeaveDetails = () => {
@@ -170,10 +200,7 @@ const ViewHolidays = () => {
   }
 
 
-
-
-
-  const dataSearch2 = userLeaveApplications?.filter((item) => {
+  const dataSearch2 = userLeaveApplications.leave_applications?.filter((item) => {
 
     // console.log("start date month", moment(item.start_date, "YYYY-MM-DD").year())
     let startMonth = moment(item.start_date, "YYYY-MM-DD").month() + 1
@@ -247,7 +274,7 @@ const ViewHolidays = () => {
       });
   };
 
-console.log(location?.state?.state?.Obj)
+  // console.log(location?.state?.state?.Obj)
   return (
     <div>
       <Toaster />
@@ -338,7 +365,7 @@ console.log(location?.state?.state?.Obj)
             <div className="card-body row p-0">
               <div className='col-md-8'>
                 {
-                  dataSearch2.length > 0 ? dataSearch2.map((item, index) => (
+                  dataSearch2 ? dataSearch2.map((item, index) => (
                     <div className="row mainqui mt-5">
                       <div className="col-lg-12 col-xxl-12 ">
                         <div className='row'>
@@ -350,16 +377,19 @@ console.log(location?.state?.state?.Obj)
                                   id="dropdown-toggle-top"
                                   as={DropdownCustomToggler}
                                 >
-                                 {
-                                 PremissionChecker(user,"leave_application.action")?
-                                 <i className="ki ki-bold-more-hor" />:null}
+                                  {
+                                    PremissionChecker(user, "leave_application.action") ?
+                                      <i className="ki ki-bold-more-hor" /> : null}
                                 </Dropdown.Toggle>
                                 <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
                                   <StatusDropdown
                                     statusList={getstatus}
                                     leaveApps={userLeaveApplications}
                                     updateStatus={(arr) => setUserLeaveApplications(arr)}
-                                    reload={() => getLeaveDetails()}
+                                    reload={() => {
+                                      getLeavesApplications()
+                                      getLeaveDetails()
+                                    }}
                                     item={item}
                                     index={index}
                                   />
@@ -421,7 +451,7 @@ console.log(location?.state?.state?.Obj)
                                 <div className="font-size-p font-weight-bolder mt-3">
                                   <div className='row ml-3'>
                                     {
-                                      item.leaves.map(leave => (
+                                      item.leaves && item?.leaves.map(leave => (
                                         <div className=' col-md-2'>
                                           <p style={{ marginBottom: '0px' }}>{leave.duration}</p>
 
@@ -476,7 +506,7 @@ console.log(location?.state?.state?.Obj)
                             Name
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {location?.state?.state?.Obj.username}
+                            {userLeaveApplications.username}
                           </div>
                         </div>
                         <div className="col px-8 py-0 rolequie mt-2">
@@ -484,7 +514,7 @@ console.log(location?.state?.state?.Obj)
                             Remaining Leaves
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                          {location?.state?.state?.Obj.leave_applications_count}
+                            {userLeaveApplications.leave_applications_count}
 
                           </div>
                         </div>
@@ -496,7 +526,7 @@ console.log(location?.state?.state?.Obj)
                             Email
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {location?.state?.state?.Obj.email}
+                            {userLeaveApplications.email}
                           </div>
                         </div>
                         <div className="col px-8 py-2 rolequie">
@@ -504,7 +534,7 @@ console.log(location?.state?.state?.Obj)
                             Contact
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {location?.state?.state?.Obj.contact}
+                            {userLeaveApplications.contact}
 
                           </div>
                         </div>
@@ -515,7 +545,7 @@ console.log(location?.state?.state?.Obj)
                             Joined At
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {location?.state?.state?.Obj.employment_start_date}
+                            {userLeaveApplications.employment_start_date}
 
                           </div>
                         </div>
@@ -524,7 +554,7 @@ console.log(location?.state?.state?.Obj)
                             Address
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {location?.state?.state?.Obj.address}
+                            {userLeaveApplications.address}
 
                           </div>
                         </div>

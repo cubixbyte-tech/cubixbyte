@@ -34,6 +34,7 @@ import GroupHolidays from "./pages/GroupHolidays/GroupHolidays";
 import LeaveUsers from "./pages/LeaveUsers/LeaveUsers";
 import { PremissionChecker } from "../services/PremissionChecker";
 import { useSelector } from "react-redux";
+import AllPendingLeaves from "./pages/AllPendingLeaves/AllPendingLeaves";
 
 
 const GoogleMaterialPage = lazy(() =>
@@ -89,13 +90,19 @@ export default function BasePage() {
         <ContentRoute role={'admin'} path="/In-Out-details/:id/:name" component={ClockDetails} />
         <ContentRoute role={'admin'} path="/view-equipment/:id" component={EquipmentDetails} />
         <ContentRoute role={'admin'} path="/view-order/:id" component={OrderDetail} />
-        <ContentRoute role={'admin'} path="/rota-calendar/:id" component={RotaCalendar} />
+        <ContentRoute role={[PremissionChecker(user,'rota.calendar') ? user.role[0].name : '']} path="/rota-calendar/:id" component={RotaCalendar} />
         <ContentRoute role={'admin'} path="/staff-matrix" component={StaffMatrix} />
         <ContentRoute role={'admin'} path="/view-matrix" component={ViewMatrix} />
         <ContentRoute role={'admin'} path="/announcement" component={Announcement} />
-        <ContentRoute role={'admin'} path="/staff-area" component={StaffArea} />
-        <ContentRoute role={'admin'} path="/view-area/:id/:groupname" component={ViewArea} />
-        <ContentRoute role={'admin'} path="/view-holidaygroup/:id/:groupname" component={GroupHolidays} />
+        <ContentRoute role={'admin'} path="/allpendingleaves" component={AllPendingLeaves} />
+
+
+
+        <ContentRoute role={[PremissionChecker(user,'staff_area.list') ? user.role[0].name : '']} path="/staff-area" component={StaffArea} />
+        <ContentRoute role={[PremissionChecker(user,'staff_area.list') ? user.role[0].name : '']}  path="/view-area/:id/:groupname" component={ViewArea} />
+        
+        
+        <ContentRoute role={'admin'} path="/view-holidaygroup/:id/:groupname" component={ViewHolidayGroup} />
         <ContentRoute role={'admin'} path="/leave-users" component={LeaveUsers} />
         <Route path="/email-verify/:id/:hash" component={EmailVerify} />
         <Route path="/user-managment" component={UserManagment} />

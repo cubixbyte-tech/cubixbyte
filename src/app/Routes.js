@@ -118,10 +118,11 @@ function Routes() {
       {localStorage.getItem("userToken") || authorized ? (
         <Layout>
           {
-            user ?
+            user && 
               <BasePage />
-              :
-              null
+              
+            
+
           }
         </Layout>
       ) : (

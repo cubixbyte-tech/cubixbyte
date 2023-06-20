@@ -10,6 +10,12 @@ import "../../../../_metronic/_assets/sass/pages/login/classic/login-1.scss";
 import ResetPassword from "./ResetPassword";
 
 export function AuthPage() {
+
+
+
+
+
+
   return (
     <>
       <div className="d-flex flex-column flex-root">

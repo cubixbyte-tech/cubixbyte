@@ -24,7 +24,7 @@ import { toast } from "react-hot-toast";
 import DeleteModal from "../../components/DeleteModal/DeleteModal";
 import { PremissionChecker } from "../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
-
+import { useHistory } from 'react-router-dom'
 
 
 export default function UsersList() {
@@ -39,6 +39,8 @@ export default function UsersList() {
   // end 
   const authtoken = localStorage.getItem("userToken");
 
+
+  const history = useHistory()
   const [queryParams, setQueryParamsBase] = useState(initialFilter);
   const [addModal, setaddModal] = useState(false);
   const [deleteModal, setdeleteModal] = useState(false);
@@ -198,8 +200,9 @@ export default function UsersList() {
       text: "Actions",
       formatter: columnFormatters.UserFormatter,
       formatExtraData: {
-        user:user,
+        user: user,
         openEditCustomerDialog: (item) => openEdit(item),
+        goToViewHoliday: (id) => goToViewHolidayPage(id),
         openDeleteCustomerDialog: (id) => {
           setdeleteModal(true)
           setSelectedId(id)
@@ -208,7 +211,7 @@ export default function UsersList() {
       classes: "text-right pr-0",
       headerClasses: "text-right pr-3",
       style: {
-        minWidth: "100px",
+        minWidth: "200px",
       },
     },
   ];
@@ -218,6 +221,14 @@ export default function UsersList() {
     setEditItem(item)
     seteditModal(true)
     setaddModal(true)
+  }
+
+
+
+
+
+  const goToViewHolidayPage = id => {
+    history.push(`/view-holiday/${id}`)
   }
 
 
@@ -357,7 +368,7 @@ export default function UsersList() {
           <CardHeader title="Users List">
             <CardHeaderToolbar>
               {
-                PremissionChecker(user,"user.create") ?
+                PremissionChecker(user, "user.create") ?
                   <button
                     type="button"
                     className="btn btn-primary"

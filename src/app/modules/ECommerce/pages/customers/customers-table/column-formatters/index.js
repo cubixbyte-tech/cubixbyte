@@ -11,3 +11,4 @@ export { RejectFormatter } from "./RejectFormatter";
 export { TriActions } from "./TriActions";
 export { Leavetype } from "./Leavetype";
 export { LeaveActionsColumnFormatter } from "./LeaveActionsColumnFormatter";
+export { ActionsColumnFormattePendingLeaves } from "./ActionsColumnFormattePendingLeaves";

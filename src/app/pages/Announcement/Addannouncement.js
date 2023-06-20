@@ -7,6 +7,8 @@ import { Input, TextArea } from '../../../_metronic/_partials/controls';
 import { Modal } from 'react-bootstrap';
 import { baseUrl } from '../../../services/config';
 import { toast } from 'react-hot-toast';
+import DeleteIcon from '@material-ui/icons/Delete';
+
 
 const Addannouncement = ({
   onHide, reload, editItem
@@ -51,7 +53,7 @@ const Addannouncement = ({
   const handleSubmit = (values) => {
     if (!editItem) {
 
-      if (image == '') {
+      if (Object.entries(images).length == 0) {
         setimgError(true)
         return
       }
@@ -65,13 +67,12 @@ const Addannouncement = ({
 
       fdata.append("link", values.link);
     }
-  
 
-      for (var i = 0; i >= images.length; i++) {
-        fdata.append(`images[${i}]`, images[i])
-      }
+    for (var i = 0; i >= images.length; i++) {
+      fdata.append(`images[${i}]`, images[i])
+    }
 
-   
+
     for (var pair of fdata.entries()) {
       console.log(pair[0] + ", " + pair[1]);
     }
@@ -125,11 +126,11 @@ const Addannouncement = ({
   const removeitem = (img, index) => {
 
     console.log(img);
-    // let arr = [...images]
+    let arr = [...images]
     // let foundindex = arr.findIndex(img)
-    // let filterd = arr.filter((item, i) => item !== img)
+    let filterd = arr.filter((item, i) => item !== img)
 
-    // setimages(filterd)
+    setimages(filterd)
   }
 
 
@@ -217,7 +218,10 @@ const Addannouncement = ({
                     setimages(Object.values(e.target.files))
 
                     setimgShow(URL.createObjectURL(e.target.files[0]))
-                  }} className='form-control' type='file' />
+                  }} className='form-control' type='file'
+
+                // value={images}
+                />
                 {
                   imgError ?
                     <label className='text-danger'>Image is required</label> : null
@@ -228,7 +232,7 @@ const Addannouncement = ({
                   {
                     images.map((img, i) => (
                       <div>
-                        <b onClick={() => removeitem(img, i)}>Remove</b>
+                        <b onClick={() => removeitem(img, i)}><DeleteIcon /></b>
                         <img style={{ border: '2px solid black', padding: 10 }} src={URL.createObjectURL(img)} height={100} width={100} />
                       </div>
                     ))

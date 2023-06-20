@@ -47,7 +47,7 @@ export function StatusDropdown({statusList ,item, reload, leaveApps, updateStatu
                         if (res.metadata.success) {
                             toast.success(res.metadata.message);
                             // getLeaveDetails()
-                            updateArray(status)
+                            // updateArray(status)
                             reload()
                             setbuttonLoading(false)
                         }
