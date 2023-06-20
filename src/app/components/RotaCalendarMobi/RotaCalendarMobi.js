@@ -156,6 +156,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [eventList, setEventList] = useState([]);
 
   const [usersList, setUsersList] = useState([]);
+  const [usersList2, setUsersList2] = useState([]);
 
 
   const [rotaUsers, setrotaUsers] = useState([])
@@ -188,8 +189,9 @@ function RotaCalendarMobi({ rotaId }) {
             value: item.id
           })
         });
-        console.log("getAllUsers",tempArray)
+        console.log("getAllUsers", tempArray)
         setrotaUsers(tempArray)
+        setUsersList2(data.payload)
       })
       .catch((err) => {
 
@@ -197,6 +199,9 @@ function RotaCalendarMobi({ rotaId }) {
       });
   };
 
+
+
+  console.log(usersList);
 
   // const getColor = () => {
   //   let color = "";
@@ -461,25 +466,52 @@ function RotaCalendarMobi({ rotaId }) {
       args.date
     ).getMonth() + 1}-${new Date(args.date).getDate()}`;
     console.log(dayjs(args.date, "YYYY:MM:DD"));
-    // rotaUsers.map((user=>{
-    //   console.log("user arha h?",user);
-    // }))
-    // let arr = []
-    // arr.push({
-    //   label: foundObj.label,
-    //   value: foundObj.value
-    // })
 
-    console.log("yahan users hain?",rotaUsers);
+    fetch(`${baseUrl}/mgmt/rotas/${rotaId}/assigned-users`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+
+      .then((data) => {
+
+        let tempArray = [];
+        data.payload.forEach((item, index) => {
+          tempArray.push({
+            label: item.first_name,
+            value: item.id
+          })
+        });
+        console.log("getAllUsers", tempArray)
+
+        if (tempArray) {
+
+          let filterd = tempArray.filter(user => user.value == args.resource)
+          if (PremissionChecker(user, 'rota_shift.create')) {
+
+            console.log("filter thek ho rha?", filterd);
+            setselectedUsers(filterd)
+
+            setIsDrawerOpen(true);
+          } else {
+            toast.error('Do not have permission to create rota shift.')
+          }
+        }
+        // setrotaUsers(tempArray)
+
+        // setUsersList2(data.payload)
+      })
+      .catch((err) => {
+
+        console.log(err);
+      });
 
 
-    if (PremissionChecker(user, 'rota_shift.create')) {
 
-      // setselectedUsers(arr)
-      setIsDrawerOpen(true);
-    } else {
-      toast.error('Do not have permission to create rota shift.')
-    }
   }, []);
 
   const checkIfUseronLeave = (event) => {
@@ -947,7 +979,11 @@ function RotaCalendarMobi({ rotaId }) {
       <Drawer
         // title={currentDate}
         width={450}
-        onClose={() => setIsDrawerOpen(false)}
+        
+        onClose={() => {
+          setselectedUsers([])
+          setIsDrawerOpen(false)
+        }}
         open={isDrawerOpen}
         bodyStyle={{
           paddingBottom: 50,
@@ -1058,6 +1094,7 @@ function RotaCalendarMobi({ rotaId }) {
                     onChange={(users) => setselectedUsers(users)}
                     allowClear
                     isMulti
+
                     mode="multiple"
                     defaultValue={selectedUsers}
                   />
