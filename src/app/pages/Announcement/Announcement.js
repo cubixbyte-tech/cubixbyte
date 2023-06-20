@@ -112,20 +112,26 @@ export function Announcement() {
                   <div style={{ height: 430 }} className="col-md-6 mt-5">
                     <div className="annouccard">
                       <CardActionArea>
-                        <div style={{ height: 250 }}>
+                     { item.images.length>1?
+
+                       <div style={{ height: 250 }}>
                           <Carousel showStatus={false} showThumbs={false}>
                             {
                               item.images.map(img => (
                                 <img style={{ height: 250 }} src={img.url} />
                               ))
                             }
-                            <div>
-
-                            </div>
-
-
                           </Carousel>
                         </div>
+                        :
+                        <div style={{ height: 250 }}>
+                          {
+                            item.images.map(img => (
+                              <img style={{ height: 250,width:"100%" }} src={img.url} />
+                            ))
+                          }
+                      </div>
+                        }
                         <CardContent>
                           <Typography gutterBottom variant="h5" component="h2">
                             {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
