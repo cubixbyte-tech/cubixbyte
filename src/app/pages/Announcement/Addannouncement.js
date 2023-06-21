@@ -68,10 +68,15 @@ const Addannouncement = ({
       fdata.append("link", values.link);
     }
   console.log(images)
-   for (let i = 0; i < images.length; i++) {
-    console.log(i)
-    fdata.append(`image[${i}]`, images[i])
-   }
+  if(values.type=='1'){
+    for (let i = 0; i < images.length; i++) {
+      console.log(i)
+      fdata.append(`image[${i}]`, images[i])
+     }
+  }else{
+    fdata.append(`image[${0}]`, images[images.length-1])
+  }
+  
 
 
     for (var pair of fdata.entries()) {
@@ -110,8 +115,8 @@ const Addannouncement = ({
       });
   }
   const options = [
-    { value: '2', label: 'STATIC' },
     { value: '1', label: 'SLIDER' },
+    { value: '2', label: 'STATIC' },
   ];
 
 

@@ -195,14 +195,15 @@ const UploadFileModel = ({
             <Modal.Header closeButton={true}>
                 <Modal.Title>Upload File/Link</Modal.Title>
             </Modal.Header>
-            <Modal.Body>
-                <Formik
+            <Formik
                     initialValues={initialValues}
                     validationSchema={LoginSchema}
                     onSubmit={handleSubmit}
                 >
                     {({ setFieldValue, values }) => (
                         <Form>
+            <Modal.Body>
+        
                             <div className="form-group">
                                 <label htmlFor="title">Title:</label>
                                 <Field
@@ -258,15 +259,17 @@ const UploadFileModel = ({
                                 </div>
                             )}
 
-                            <button type="submit" className="btn btn-primary">Submit</button>
-                            <div onClick={closeModel} className="btn btn-danger ml-2">Close</div>
-                        </Form>
-                    )}
-                </Formik>
+                           
+                  
             </Modal.Body>
             <Modal.Footer>
+            <button disabled={loading} type="submit" className="btn btn-primary">Submit</button>
+                            <div onClick={closeModel} className="btn btn-danger ml-2">Close</div>
                 {/* <button onClick={closeModel} className="btn btn-danger">Close</button> */}
             </Modal.Footer>
+            </Form>
+                    )}
+                </Formik>
         </Modal>
     )
 }

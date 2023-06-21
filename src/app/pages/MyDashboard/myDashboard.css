@@ -1,0 +1,38 @@
+.alertmodalEmail{
+    padding: 0 !important;
+}
+.modalbackground{
+    height: 70px;
+    background-color: #333;
+    width: 100%;
+}
+.mainContainerofmail{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.mailicon{
+    background-color: #FFFFFF;
+    border-radius: 100%;
+    padding-top: 15px;
+    padding-left: 5px;
+    padding-right: 5px;
+    height: 100px;
+    width: 100px;
+    margin-top: -40px;
+    display: flex;
+    justify-content: center;
+}
+.mainheadingMails{
+    font-weight: bold;
+}
+.verfybutton{
+    padding: 10px 15px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    color: #FFFFFF;
+    background-color: #333;
+    border-radius: 20px;
+}

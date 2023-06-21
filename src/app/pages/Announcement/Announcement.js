@@ -21,7 +21,7 @@ import LinearProgress from "@material-ui/core/LinearProgress";
 import Addannouncement from "./Addannouncement";
 import { baseUrl } from "../../../services/config";
 import { toAbsoluteUrl } from "../../../_metronic/_helpers";
-import { Tooltip } from "antd";
+import { Empty, Tooltip } from "antd";
 import "react-responsive-carousel/lib/styles/carousel.min.css"; // requires a loader
 import { Carousel } from 'react-responsive-carousel';
 
@@ -94,6 +94,7 @@ export function Announcement() {
           <CardHeader title="Announcements">
             <CardHeaderToolbar>
               <button
+              disabled={announce.length<2?false:true}
                 type="button"
                 className="btn btn-primary mx-2"
                 onClick={() => {
@@ -108,6 +109,7 @@ export function Announcement() {
           <CardBody>
             <div className="row">
               {
+                announce.length>0?
                 announce && announce.map((item) => (
                   <div style={{ height: 430 }} className="col-md-6 mt-5">
                     <div className="annouccard">
@@ -171,6 +173,10 @@ export function Announcement() {
                     </div>
                   </div>
                 ))
+              :
+              <div style={{display:"flex",justifyContent:"center",width:"100%"}}>
+                <Empty/>
+              </div>
               }
             </div>
           </CardBody>
