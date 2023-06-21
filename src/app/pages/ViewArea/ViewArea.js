@@ -2,7 +2,7 @@ import React from 'react'
 import { useParams } from 'react-router-dom'
 import { Card, CardBody, CardHeader, CardHeaderToolbar } from '../../../_metronic/_partials/controls'
 import { Tree, Tabs, Table } from 'antd';
-import { PlusOutlined, FolderOpenOutlined, SettingOutlined, UploadOutlined, FileOutlined, DeleteOutlined, FolderOutlined, RightOutlined, DownOutlined, EditOutlined } from '@ant-design/icons'
+import { PlusOutlined, FolderOpenOutlined, SettingOutlined, UploadOutlined, FileOutlined, DeleteOutlined, FolderOutlined, RightOutlined, DownOutlined, EditOutlined,EyeOutlined } from '@ant-design/icons'
 import { useState } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import './styles.css'
@@ -17,6 +17,7 @@ import DocViewer, { DocViewerRenderers, PDFRenderer, PNGRenderer } from "@cyntle
 import pdfFile from './sample.pdf'
 import { PremissionChecker } from '../../../services/PremissionChecker';
 import { useSelector } from 'react-redux';
+
 
 
 const { DirectoryTree } = Tree;
@@ -46,7 +47,7 @@ const ViewArea = () => {
         getFolders()
         getUsers()
     }, [])
-
+ 
 
     const getUsers = () => {
         fetch(`${baseUrl}/mgmt/staff-areas/${id}/assigned-users`, {
@@ -108,7 +109,9 @@ const ViewArea = () => {
                     // handleClick()
                 }} className="file">
                 <span>{item.title}</span>
-                <span style={{ WebkitWritingMode: 'vertical-lr' }} className="icon"><SettingOutlined /></span>
+                <span style={{ WebkitWritingMode: 'vertical-lr' }} className="icon">{
+                    selectedFile.id == item.id ? <EyeOutlined />:
+                    <SettingOutlined />}</span>
             </div>
         );
     };
@@ -146,7 +149,7 @@ const ViewArea = () => {
             setdeleteModal(true)
         }
 
-
+ 
         return (
             <div>
                 {
@@ -232,7 +235,6 @@ const ViewArea = () => {
 
         let arr = [selectedFile];
 
-
         // let newarr = arr.map(li=>{
         //     uri:URL.createObjectURL(li)
         // })
@@ -308,7 +310,11 @@ const ViewArea = () => {
             </div>
         )
     }
-
+    const reloader=()=>{
+        setselectedFile('')
+        getFolders()
+    }
+console.log(selectedFile,"thi is")
 
     return (
         <>
@@ -381,7 +387,7 @@ const ViewArea = () => {
                 HideModal={() => setdeleteModal(false)}
                 method={'DELETE'}
                 url={`${baseUrl}/mgmt/folders/${selectedObject.id}`}
-                reload={getFolders}
+                reload={reloader}
 
             />
             <UploadFileModel

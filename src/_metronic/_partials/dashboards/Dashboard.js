@@ -15,7 +15,7 @@ export function Dashboard() {
         return {
             demo: objectPath.get(
                 uiService.config,
-                "demo"
+                "demo1"
             )};
     }, [uiService]);
     return <>

@@ -50,7 +50,9 @@ export function AsideMenuList({ layoutProps }) {
 
 
 
-        <>
+     { Ruser?.role[0].name !="admin" && !Ruser?.email_verified?
+     null:
+     <>
 
           {/* <li
                 className={`menu-item ${getMenuItemActive("/leave-settings", false)}`}
@@ -203,6 +205,7 @@ export function AsideMenuList({ layoutProps }) {
                     </li> : null
                     
                     } */}
+                     {Ruser?.role[0].name =="admin"?
                 <li
                   className={`menu-item ${getMenuItemActive("/allHolidays")}`}
                   aria-haspopup="true"
@@ -214,6 +217,7 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Holidays</span>
                   </NavLink>
                 </li>
+                :null}
 
                 <li
                   className={`menu-item ${getMenuItemActive("/holidaytypes")}`}
@@ -286,7 +290,7 @@ export function AsideMenuList({ layoutProps }) {
 
 
           {/* @clock in out links */}
-       {user.role[0].name =="admin"?   <li
+       {Ruser?.role[0].name =="admin"?   <li
             className={`menu-item menu-item-submenu ${getMenuItemActive(
               "/error",
               true
@@ -330,7 +334,7 @@ export function AsideMenuList({ layoutProps }) {
 
           {/* @DVLA Drivers section*/}
 
-          {user.role[0].name =="admin"?  <li
+          {Ruser?.role[0].name =="admin"?  <li
             className={`menu-item menu-item-submenu ${getMenuItemActive(
               "/error",
               true
@@ -371,7 +375,7 @@ export function AsideMenuList({ layoutProps }) {
           </li>:null}
           {/* @staff Announcement */}
 
-          {user.role[0].name =="admin"?   <li
+          {Ruser?.role[0].name =="admin"?   <li
             className={`menu-item menu-item-submenu ${getMenuItemActive(
               "/error",
               true
@@ -479,6 +483,7 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">Equipments</span>
                 </NavLink>
               </li> */}
+              {Ruser?.role[0].name =="admin"?
           <li
             className={`menu-item ${getMenuItemActive("/staff-matrix", false)}`}
             aria-haspopup="true"
@@ -490,6 +495,7 @@ export function AsideMenuList({ layoutProps }) {
               <span className="menu-text">Staff Matrix</span>
             </NavLink>
           </li>
+          :null}
           <li
             className={`menu-item ${getMenuItemActive("/staff-area", false)}`}
             aria-haspopup="true"
@@ -501,7 +507,7 @@ export function AsideMenuList({ layoutProps }) {
               <span className="menu-text">Staff Area</span>
             </NavLink>
           </li>
-        </>
+        </>}
 
 
 

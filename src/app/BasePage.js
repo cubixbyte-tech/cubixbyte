@@ -35,6 +35,7 @@ import LeaveUsers from "./pages/LeaveUsers/LeaveUsers";
 import { PremissionChecker } from "../services/PremissionChecker";
 import { useSelector } from "react-redux";
 import AllPendingLeaves from "./pages/AllPendingLeaves/AllPendingLeaves";
+import MyDashboard from "./pages/MyDashboard/MyDashboard";
 
 
 const GoogleMaterialPage = lazy(() =>
@@ -73,7 +74,7 @@ export default function BasePage() {
           /* Redirect from root URL to /dashboard. */
           <Redirect exact from="/" to="/dashboard" />
         }
-        <ContentRoute path="/dashboard" component={DashboardPage} />
+        <Route path="/dashboard" component={MyDashboard} />
         <ContentRoute rol-e={'admin'} path="/builder" component={BuilderPage} />
         <ContentRoute role={[PremissionChecker(user,'user.list') ? user.role[0].name : '']} path="/users" component={UsersList} />
         <ContentRoute role={[PremissionChecker(user,'role.list') ? user.role[0].name : '']} path="/roles" component={Roles} />
