@@ -22,7 +22,7 @@ const MyDashboard = () => {
 
 <div>
 <Modal
-centered
+        centered
         animation={true}
         show={modal}
         onHide={()=>setModal(false)}
