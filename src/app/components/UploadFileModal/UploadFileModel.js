@@ -5,6 +5,12 @@ import { Formik, Form, Field, ErrorMessage, } from "formik";
 import * as Yup from "yup";
 import { toast } from 'react-hot-toast';
 import { baseUrl } from '../../../services/config';
+
+import ReactQuill from 'react-quill';
+import 'react-quill/dist/quill.snow.css';
+
+
+
 const UploadFileModel = ({
     visible,
     id,
@@ -16,7 +22,14 @@ const UploadFileModel = ({
 
     const [loading, setLoading] = useState(false);
     const authtoken = localStorage.getItem("userToken");
+    const [value, setValue] = useState('');
+    const [selectedOption, setSelectedOption] = useState('');
 
+
+
+    const handleOptionChange = (event) => {
+        setSelectedOption(event.target.value);
+    };
     const enableLoading = () => {
         setLoading(true);
     };
@@ -190,20 +203,21 @@ const UploadFileModel = ({
             show={visible}
             centered
             animation
+            size='lg'
         //  dialogAs={'animate'}
         >
             <Modal.Header closeButton={true}>
                 <Modal.Title>Upload File/Link</Modal.Title>
             </Modal.Header>
             <Formik
-                    initialValues={initialValues}
-                    validationSchema={LoginSchema}
-                    onSubmit={handleSubmit}
-                >
-                    {({ setFieldValue, values }) => (
-                        <Form>
-            <Modal.Body>
-        
+                initialValues={initialValues}
+                validationSchema={LoginSchema}
+                onSubmit={handleSubmit}
+            >
+                {({ setFieldValue, values }) => (
+                    <Form>
+                        <Modal.Body>
+
                             <div className="form-group">
                                 <label htmlFor="title">Title:</label>
                                 <Field
@@ -244,6 +258,7 @@ const UploadFileModel = ({
                                 </div>
                             )}
 
+
                             {values.type === 'file' && (
                                 <div className="form-group">
                                     <label htmlFor="file">File:</label>
@@ -259,17 +274,41 @@ const UploadFileModel = ({
                                 </div>
                             )}
 
-                           
-                  
-            </Modal.Body>
-            <Modal.Footer>
-            <button disabled={loading} type="submit" className="btn btn-primary">Submit</button>
+                            <div className="btn-group" data-toggle="buttons">
+                                <label className={`btn btn-secondary ${selectedOption === 'option1' ? 'active' : ''}`}>
+                                    <input
+                                        type="radio"
+                                        value="option1"
+                                        checked={selectedOption === 'option1'}
+                                        onChange={handleOptionChange}
+                                    />
+                                    Option 1
+                                </label>
+                                <label className={`btn btn-secondary ${selectedOption === 'option2' ? 'active' : ''}`}>
+                                    <input
+                                        type="radio"
+                                        value="option2"
+                                        checked={selectedOption === 'option2'}
+                                        onChange={handleOptionChange}
+                                    />
+                                    Option 2
+                                </label>
+                       
+                            </div>
+                            {
+                                values.type === 'link' &&
+                                <ReactQuill theme="snow" value={value} onChange={setValue} />
+                            }
+
+                        </Modal.Body>
+                        <Modal.Footer>
+                            <button disabled={loading} type="submit" className="btn btn-primary">Submit</button>
                             <div onClick={closeModel} className="btn btn-danger ml-2">Close</div>
-                {/* <button onClick={closeModel} className="btn btn-danger">Close</button> */}
-            </Modal.Footer>
-            </Form>
-                    )}
-                </Formik>
+                            {/* <button onClick={closeModel} className="btn btn-danger">Close</button> */}
+                        </Modal.Footer>
+                    </Form>
+                )}
+            </Formik>
         </Modal>
     )
 }

@@ -2,7 +2,7 @@ import React from 'react'
 import { useParams } from 'react-router-dom'
 import { Card, CardBody, CardHeader, CardHeaderToolbar } from '../../../_metronic/_partials/controls'
 import { Tree, Tabs, Table } from 'antd';
-import { PlusOutlined, FolderOpenOutlined, SettingOutlined, UploadOutlined, FileOutlined, DeleteOutlined, FolderOutlined, RightOutlined, DownOutlined, EditOutlined,EyeOutlined } from '@ant-design/icons'
+import { PlusOutlined, FolderOpenOutlined, SettingOutlined, UploadOutlined, FileOutlined, DeleteOutlined, FolderOutlined, RightOutlined, DownOutlined, EditOutlined, EyeOutlined } from '@ant-design/icons'
 import { useState } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import './styles.css'
@@ -47,7 +47,7 @@ const ViewArea = () => {
         getFolders()
         getUsers()
     }, [])
- 
+
 
     const getUsers = () => {
         fetch(`${baseUrl}/mgmt/staff-areas/${id}/assigned-users`, {
@@ -110,8 +110,8 @@ const ViewArea = () => {
                 }} className="file">
                 <span>{item.title}</span>
                 <span style={{ WebkitWritingMode: 'vertical-lr' }} className="icon">{
-                    selectedFile.id == item.id ? <EyeOutlined />:
-                    <SettingOutlined />}</span>
+                    selectedFile.id == item.id ? <EyeOutlined /> :
+                        <SettingOutlined />}</span>
             </div>
         );
     };
@@ -149,7 +149,7 @@ const ViewArea = () => {
             setdeleteModal(true)
         }
 
- 
+
         return (
             <div>
                 {
@@ -310,11 +310,11 @@ const ViewArea = () => {
             </div>
         )
     }
-    const reloader=()=>{
+    const reloader = () => {
         setselectedFile('')
         getFolders()
     }
-console.log(selectedFile,"thi is")
+    console.log(selectedFile, "thi is")
 
     return (
         <>

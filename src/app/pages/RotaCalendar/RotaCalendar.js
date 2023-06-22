@@ -107,9 +107,6 @@ const RotaCalendar = () => {
                 setEventList(newShifts)
                 setUsersList(newUsers)
                 setIsLoading(false)
-
-
-
             }).catch(err => {
                 console.log(err);
                 setIsLoading(false)
