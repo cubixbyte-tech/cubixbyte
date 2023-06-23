@@ -28,7 +28,7 @@ const Addannouncement = ({
 
   const CustomerEditSchema = Yup.object().shape({
     title: Yup.string().required("title is required"),
-    description: Yup.string().required("description is required"),
+    description: Yup.string().required("description is required").max(500,"You cannot enter more then 500 character"),
     // link: Yup.string()
     //   .matches(urlRegex, 'Invalid URL')
     //   .required("link is required"),

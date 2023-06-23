@@ -26,7 +26,7 @@ const AssignUsers = ({
     postassignUrl
 }) => {
 
-
+  console.log(rotaId,"idzzzzzzzzzzzzzzzzzzzzzzzz")
 
     const user = useSelector(state => state.user.user)
 
@@ -84,9 +84,10 @@ const AssignUsers = ({
 
 
     useEffect(() => {
-        getAllUsers()
-    }, [])
-
+        if(rotaId){
+            getAllUsers()
+        }
+    }, [rotaId])
 
     const getAllUsers = () => {
         setloading(true)
@@ -103,16 +104,16 @@ const AssignUsers = ({
             .then((data) => {
 
                 // setUsersList(data.payload);
-                getAssignedUsers(data.payload)
-                setloading(false)
+                getAssignedUsers(data.payload,rotaId)
             })
             .catch((err) => {
                 setloading(false)
                 console.log(err);
             });
     };
-    const getAssignedUsers = (array) => {
-        fetch(getassignUrl, {
+    const getAssignedUsers = (array,id) => {
+        console.log(id)
+        fetch(`${baseUrl}/mgmt/staff-areas/${id}/assigned-users`, {
             method: "GET",
             headers: {
                 // Accept: "application/json",
@@ -146,7 +147,8 @@ const AssignUsers = ({
                 });
                 console.log(checkboxes, "checkbox")
                 setUsersList(checkboxes)
-
+                setloading(false)
+                  
 
             })
             .catch((err) => {
@@ -189,7 +191,7 @@ const AssignUsers = ({
 
                     })
                 } else {
-                    toast.error(`Something went wrong!`)
+                    toast.error(`At Least One User Is Required`)
                     setAssignLoading(false)
 
                 }
