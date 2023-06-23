@@ -221,7 +221,7 @@ const AllHolidays = () => {
     const onPaginate = url;
 
 
-    fetch(url.includes("page") ? onPaginate : first, {
+    fetch(url?.includes("page") ? onPaginate : first, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${authtoken}`,

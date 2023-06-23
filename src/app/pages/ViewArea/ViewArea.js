@@ -329,7 +329,9 @@ const ViewArea = () => {
                             <button
                                 type="button"
                                 className="btn btn-primary"
-                                onClick={() => setfolderModel(true)}
+                                onClick={() => {
+                                    setIsEdit(false)
+                                    setfolderModel(true)}}
                             >
                                 Add New Folder
                             </button>

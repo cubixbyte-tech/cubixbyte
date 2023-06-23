@@ -133,7 +133,7 @@ export function AsideMenuList({ layoutProps }) {
                     :
                     null
                 }
-
+ {Ruser?.role[0].name =="admin"?
                 <li
                   className={`menu-item ${getMenuItemActive("/leave-users")}`}
                   aria-haspopup="true"
@@ -145,6 +145,7 @@ export function AsideMenuList({ layoutProps }) {
                     <span className="menu-text">Leaver</span>
                   </NavLink>
                 </li>
+                 :null}
                 {/* <li
                       className={`menu-item ${getMenuItemActive("/permissions")}`}
                       aria-haspopup="true"
@@ -496,6 +497,8 @@ export function AsideMenuList({ layoutProps }) {
             </NavLink>
           </li>
           :null}
+            {
+                  PremissionChecker(Ruser, "staff_area.list") ?
           <li
             className={`menu-item ${getMenuItemActive("/staff-area", false)}`}
             aria-haspopup="true"
@@ -507,6 +510,9 @@ export function AsideMenuList({ layoutProps }) {
               <span className="menu-text">Staff Area</span>
             </NavLink>
           </li>
+              :
+              null
+          }
         </>}
 
 
