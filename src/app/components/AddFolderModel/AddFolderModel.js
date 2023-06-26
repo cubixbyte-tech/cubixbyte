@@ -6,9 +6,9 @@ import { toast } from 'react-hot-toast';
 import { baseUrl } from '../../../services/config';
 import { Formik, Form, Field } from "formik";
 import {
-  Input,
-  Select,
-  DatePickerField,
+    Input,
+    Select,
+    DatePickerField,
 } from "../../../_metronic/_partials/controls";
 
 const AddFolderModel = ({
@@ -31,97 +31,97 @@ const AddFolderModel = ({
 
     const CustomerEditSchema = Yup.object().shape({
         title: Yup.string().required("title is required"),
-      });
-      
-      const editinitialValues = {
-          title: selectedObject.title
-      }
-      const addinitialValues = {
-          title:''
-      }
+    });
 
-const handleSubmit=(values,resetForm)=>{
-    setLoading(true)
-    let url = isEdit ? `${baseUrl}/mgmt/folders/${selectedObject.id}?_method=PUT` : `${baseUrl}/mgmt/staff-areas/${areaId}/folders`
-    fetch(url, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${authtoken}`,
-        },
-        body: JSON.stringify(values)
-    }).then(res => res.json())
-        .then((data) => {
-            if (data.metadata.success) {
-                toast.success(data.metadata.message)
-                reload()
-                onHide()
-                resetForm()
+    const editinitialValues = {
+        title: selectedObject.title
+    }
+    const addinitialValues = {
+        title: ''
+    }
+
+    const handleSubmit = (values, resetForm) => {
+        setLoading(true)
+        let url = isEdit ? `${baseUrl}/mgmt/folders/${selectedObject.id}?_method=PUT` : `${baseUrl}/mgmt/staff-areas/${areaId}/folders`
+        fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${authtoken}`,
+            },
+            body: JSON.stringify(values)
+        }).then(res => res.json())
+            .then((data) => {
+                if (data.metadata.success) {
+                    toast.success(data.metadata.message)
+                    reload()
+                    onHide()
+                    resetForm()
+                    setLoading(false)
+
+                } else if (!data.metadata.success) {
+                    Object.values(data.metadata.message).map(msg => {
+                        toast.error(msg)
+                    })
+                    setLoading(false)
+                } else {
+                    toast.error('unknown error!')
+                    setLoading(false)
+                }
+
+            }).catch(err => {
                 setLoading(false)
+                console.log(err)
+            })
 
-            } else if (!data.metadata.success) {
-                Object.values(data.metadata.message).map(msg => {
-                    toast.error(msg)
-                })
-                setLoading(false)
-            } else {
-                toast.error('unknown error!')
-                setLoading(false)
-            }
+    }
 
-        }).catch(err => {
-            setLoading(false)
-            console.log(err)
-        })
 
-}
-
-  
 
     return (
         <Formik
-        enableReinitialize={true}
-        initialValues={isEdit !='' ?editinitialValues:addinitialValues}
-        validationSchema={CustomerEditSchema}
-        onSubmit={(values) => {
-            handleSubmit(values,resetForm);
-          }}
-      >
-        {({values,resetForm}) => (
-          <>
-        <Modal
-            title={isEdit ? `Update ${title}` : `Add New Folder`}
-            centered
-            open={open}
-            okText={"Save"}
-            onOk={() => handleSubmit(values,resetForm)}
-            confirmLoading={loading}
-            onCancel={() => {
-                onHide()
+            enableReinitialize={true}
+            initialValues={isEdit != '' ? editinitialValues : addinitialValues}
+            validationSchema={CustomerEditSchema}
+            onSubmit={(values,{resetForm}) => {
+                handleSubmit(values, resetForm);
             }}
         >
- 
-              <Form  className="form form-label-right">
-              <div className="form-group row">    
-                  {/* First Name */}
-                  <div className="col-lg-12 col-md-12 col-sm-12">
-                    <Field
-                     component={Input}
-                      placeholder="Enter Title"
-                      value={values.title}
-                      name="title"
-                    />
-                  </div>
+            {({ values, resetForm }) => (
+                <>
+                    <Modal
+                        title={isEdit ? `Update ${title}` : `Add New Folder`}
+                        centered
+                        open={open}
+                        okText={"Save"}
+                        onOk={() => handleSubmit(values, resetForm)}
+                        confirmLoading={loading}
+                        onCancel={() => {
+                            onHide()
+                        }}
+                    >
 
-                </div>
+                        <Form className="form form-label-right">
+                            <div className="form-group row">
+                                {/* First Name */}
+                                <div className="col-lg-12 col-md-12 col-sm-12">
+                                    <Field
+                                        component={Input}
+                                        placeholder="Enter Title"
+                                        value={values.title}
+                                        name="title"
+                                    />
+                                </div>
 
-                </Form>
+                            </div>
+
+                        </Form>
 
 
 
-        </Modal>
-        </>
-        )}
+                    </Modal>
+                </>
+            )}
         </Formik>
     )
 }
