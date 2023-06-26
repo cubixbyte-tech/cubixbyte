@@ -209,19 +209,19 @@ const ViewHolidays = () => {
     let endYear = moment(item.start_date, "YYYY-MM-DD").year()
     if (filterMonth != '' && filterYear != '') {
       if (startMonth.toString() == filterMonth && startYear.toString() == filterYear) {
-        console.log("search filter in if 1", item)
-        console.log("search filter in start mont", startMonth)
-        console.log("search filter in start year", startYear)
-        console.log("search filter in start selected", filterMonth)
-        console.log("search filter in start selected", filterYear)
+        // console.log("search filter in if 1", item)
+        // console.log("search filter in start mont", startMonth)
+        // console.log("search filter in start year", startYear)
+        // console.log("search filter in start selected", filterMonth)
+        // console.log("search filter in start selected", filterYear)
         return item
       }
       else if (endMonth.toString() == filterMonth && endYear.toString() == filterYear) {
-        console.log("search filter in if 2", item)
-        console.log("search filter in start mont", startMonth)
-        console.log("search filter in start year", startYear)
-        console.log("search filter in start selected", filterMonth)
-        console.log("search filter in start selected", filterYear)
+        // console.log("search filter in if 2", item)
+        // console.log("search filter in start mont", startMonth)
+        // console.log("search filter in start year", startYear)
+        // console.log("search filter in start selected", filterMonth)
+        // console.log("search filter in start selected", filterYear)
 
         return item
       }
@@ -235,18 +235,14 @@ const ViewHolidays = () => {
     }
 
     else {
-      console.log("search filter in else", item)
-      console.log("search filter in else", startMonth)
-      console.log("search filter in else", startYear)
-      console.log("search filter in else", filterMonth)
-      console.log("search filter in else", filterYear)
+      // console.log("search filter in else", item)
+      // console.log("search filter in else", startMonth)
+      // console.log("search filter in else", startYear)
+      // console.log("search filter in else", filterMonth)
+      // console.log("search filter in else", filterYear)
       return item
     }
   })
-
-
-
-
 
 
   const getDurationDays = (start_date, end_date) => {

@@ -4,8 +4,9 @@ import { useState, useEffect } from "react";
 import { Spinner } from "react-bootstrap";
 import { toast } from "react-hot-toast";
 import { baseUrl } from "../../../../services/config";
+import { SendNotifaction } from "../../../../services/SendNotifaction";
 
-export function StatusDropdown({statusList ,item, reload, leaveApps, updateStatus, index }) {
+export function StatusDropdown({ statusList, item, reload, leaveApps, updateStatus, index }) {
 
     const authtoken = localStorage.getItem("userToken");
 
@@ -13,6 +14,9 @@ export function StatusDropdown({statusList ,item, reload, leaveApps, updateStatu
     const [buttonLoading, setbuttonLoading] = useState(false);
 
 
+
+
+    console.log("item in user",item);
     // useEffect(() => {
     //     getStatus()
     // }, [])
@@ -50,6 +54,7 @@ export function StatusDropdown({statusList ,item, reload, leaveApps, updateStatu
                             // updateArray(status)
                             reload()
                             setbuttonLoading(false)
+                            SendNotifaction('Leave Status Updated',`Your Leave updated to ${status.value}`,item.id)
                         }
                         else if (!res.metadata.success) {
                             Object.values(res.metadata.message).map(msg => {
@@ -101,7 +106,9 @@ export function StatusDropdown({statusList ,item, reload, leaveApps, updateStatu
                     :
 
                     statusList && statusList.map((sta, i) => (
-                        <li onClick={() => onStatusChange(sta)} style={{ cursor: 'pointer' }} className="navi-item">
+                        <li
+                            onClick={() => onStatusChange(sta)}
+                            style={{ cursor: 'pointer' }} className="navi-item">
                             <div className="navi-link">
                                 <span className="navi-text">
                                     <span className={`label label-xl label-inline label-light-${CustomerStatusCssClasses[i]}`}>{sta.name}</span>

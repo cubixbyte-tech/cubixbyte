@@ -43,6 +43,7 @@ import { api_key } from "../../../services/utils";
 import { PremissionChecker } from "../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
 import Select from 'react-select'
+import { SendNotifaction } from "../../../services/SendNotifaction";
 
 // const { Option } = Select;
 const { TextArea } = Input;
@@ -594,9 +595,6 @@ function RotaCalendarMobi({ rotaId }) {
     let users_idss = selectedUsers.map(item => item.value)
 
 
-
-
-
     setAddLoading(true);
 
     let formatedDate = moment(shiftDate).format("YYYY-MM-DD");
@@ -670,6 +668,10 @@ function RotaCalendarMobi({ rotaId }) {
           setendTime(currentDate2.getTime());
           setTitle("");
           setConfirmModal(false);
+
+          users_idss.map(id => {
+            SendNotifaction('Shift Created', `Your shift is created ${formatedDate} `,id,'')
+          })
         } else if (!data.metadata.success) {
           Object.values(data.metadata.message).map((msg) => {
             toast.error(msg);
@@ -780,8 +782,8 @@ function RotaCalendarMobi({ rotaId }) {
 
   const handleDrage = (some) => {
     console.log(some)
-   let userId=[]
-   userId.push(some.resource)
+    let userId = []
+    userId.push(some.resource)
     const data = {
       // user_id: some.resource,
       title: some.title,
@@ -796,7 +798,7 @@ function RotaCalendarMobi({ rotaId }) {
       address: some.address != null ? some.address : "",
       draft: draft ? 1 : 0,
       ///onlyforAddd
-      user_ids:userId
+      user_ids: userId
 
     };
     const data2 = {
@@ -812,8 +814,8 @@ function RotaCalendarMobi({ rotaId }) {
       longitude: some.longitude != null ? some.longitude : "",
       address: some.address != null ? some.address : "",
       draft: some.draft,
-        ///onlyforAddd
-        user_ids:userId
+      ///onlyforAddd
+      user_ids: userId
 
     };
     // console.log(data, "this is api data");
@@ -984,7 +986,7 @@ function RotaCalendarMobi({ rotaId }) {
                 style={eventdata?.original.draft == "1" ? { backgroundColor: "#fff", border: "1px solid red" } : { backgroundColor: eventdata.color[0] != "#" ? "black" : eventdata.color }}
                 className="event-card"
               >
-                {console.log(eventdata,"ya hy")}
+                {console.log(eventdata, "ya hy")}
                 {/* {console.log(eventdata,"this is draf")} */}
 
                 {/* {console.log(eventdata)} */}
@@ -1027,7 +1029,7 @@ function RotaCalendarMobi({ rotaId }) {
       <Drawer
         // title={currentDate}
         width={450}
-        
+
         onClose={() => {
           setselectedUsers([])
           setIsDrawerOpen(false)

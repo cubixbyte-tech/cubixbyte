@@ -275,6 +275,8 @@ export default function AllPendingLeaves() {
               // getLeaveDetails()
               // updateArray(status)
               getAllBrands()
+              // SendNotifaction('Leave Status Updated', `Your Leave updated to ${'Approved'}`, item.id)
+
             }
             else if (!res.metadata.success) {
               if (Array.isArray(res.metadata.message)) {
@@ -283,7 +285,7 @@ export default function AllPendingLeaves() {
 
                 })
 
-              }else{
+              } else {
                 toast.error(res.metadata.message);
 
               }

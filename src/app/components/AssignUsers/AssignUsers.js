@@ -26,7 +26,7 @@ const AssignUsers = ({
     postassignUrl
 }) => {
 
-  console.log(rotaId,"idzzzzzzzzzzzzzzzzzzzzzzzz")
+    console.log(rotaId, "id")
 
     const user = useSelector(state => state.user.user)
 
@@ -36,6 +36,7 @@ const AssignUsers = ({
     const [assignLoading, setAssignLoading] = useState(false)
     const [selectedUsers, setSelectedUsers] = useState([])
 
+    const [departments, setDepartments] = useState([])
 
     const [checkallcheckbox, setcheckallcheckbox] = useState(false);
     const [allcampusstudent, setallcampusstudent] = useState([]);
@@ -46,11 +47,13 @@ const AssignUsers = ({
     const [checkedList, setCheckedList] = useState(defaultCheckedList);
     const [indeterminate, setIndeterminate] = useState(true);
     const [checkAll, setCheckAll] = useState(false);
+
     const onChange = (list) => {
         setCheckedList(list);
         setIndeterminate(!!list.length && list.length < plainOptions.length);
         setCheckAll(list.length === plainOptions.length);
     };
+
     const onCheckAllChange = (e) => {
         setCheckedList(e.target.checked ? plainOptions : []);
         setIndeterminate(false);
@@ -84,10 +87,40 @@ const AssignUsers = ({
 
 
     useEffect(() => {
-        if(rotaId){
+        getDepartments()
+    }, [])
+
+
+    const getDepartments = () => {
+        fetch(`${baseUrl}/mgmt/departments`, {
+            method: "GET",
+            headers: {
+                // Accept: "application/json",
+                // "Content-Type": "application/json",
+                Authorization: `Bearer ${authtoken}`,
+            },
+        })
+            .then((res) => res.json())
+            .then((data) => {
+                // setUsersList(data.payload);
+                setDepartments(data.payload)
+            })
+            .catch((err) => {
+                setloading(false)
+                console.log(err);
+            });
+    }
+
+
+
+
+    useEffect(() => {
+        if (rotaId) {
             getAllUsers()
         }
     }, [rotaId])
+
+
 
     const getAllUsers = () => {
         setloading(true)
@@ -104,14 +137,16 @@ const AssignUsers = ({
             .then((data) => {
 
                 // setUsersList(data.payload);
-                getAssignedUsers(data.payload,rotaId)
+                getAssignedUsers(data.payload, rotaId)
             })
             .catch((err) => {
                 setloading(false)
                 console.log(err);
             });
     };
-    const getAssignedUsers = (array,id) => {
+
+
+    const getAssignedUsers = (array, id) => {
         console.log(id)
         fetch(`${baseUrl}/mgmt/staff-areas/${id}/assigned-users`, {
             method: "GET",
@@ -148,7 +183,7 @@ const AssignUsers = ({
                 console.log(checkboxes, "checkbox")
                 setUsersList(checkboxes)
                 setloading(false)
-                  
+
 
             })
             .catch((err) => {
@@ -295,6 +330,26 @@ const AssignUsers = ({
                         </div>
                         :
                         <>
+
+                            <div>
+                                <p>Departments</p>
+                                {
+                                    departments.map(deprt => (
+                                        <Checkbox
+                                        // checked={user.checked}
+                                        // onChange={(event) => handleCheckboxChange2(user.id)}
+                                        >
+                                            {deprt.name}
+                                        </Checkbox>
+
+                                    ))
+                                }
+                            </div>
+
+                            <hr />
+
+
+
                             <Checkbox onChange={handleCheckAllChange}>Check All</Checkbox>
 
                             <Divider />
@@ -329,10 +384,10 @@ const AssignUsers = ({
 
                             <button onClick={() => setModalVisibility(false)} className='btn btn-danger'>Cancel</button>
                             {
-                            PremissionChecker(user,"rota.assign_user")?
-                            <button onClick={assignUsersToGroup} className='btn btn-primary'>Assign</button>
-                            :
-                            null
+                                PremissionChecker(user, "rota.assign_user") ?
+                                    <button onClick={assignUsersToGroup} className='btn btn-primary'>Assign</button>
+                                    :
+                                    null
                             }
 
                         </>

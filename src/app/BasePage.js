@@ -36,6 +36,7 @@ import { PremissionChecker } from "../services/PremissionChecker";
 import { useSelector } from "react-redux";
 import AllPendingLeaves from "./pages/AllPendingLeaves/AllPendingLeaves";
 import MyDashboard from "./pages/MyDashboard/MyDashboard";
+import Departments from "./pages/Departments/Departments";
 
 
 const GoogleMaterialPage = lazy(() =>
@@ -104,6 +105,10 @@ export default function BasePage() {
         
         
         <ContentRoute role={'admin'} path="/view-holidaygroup/:id/:groupname" component={ViewHolidayGroup} />
+        
+        <ContentRoute role={'admin'} path="/department" component={Departments} />
+
+
         <ContentRoute role={'admin'} path="/leave-users" component={LeaveUsers} />
         <Route path="/email-verify/:id/:hash" component={EmailVerify} />
         <Route path="/user-managment" component={UserManagment} />

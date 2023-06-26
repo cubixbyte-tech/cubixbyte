@@ -32,15 +32,15 @@ const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
 // Validation schema
 const CustomerEditSchema = Yup.object().shape({
   username: Yup.string().required("Username is required"),
-  first_name: Yup.string().required("First Name is required").matches(/^[a-zA-Z]+$/,'Only Alphabet Allow'),
-  last_name: Yup.string().required("Last Name is required").matches(/^[a-zA-Z]+$/,'Only Alphabet Allow'),
+  first_name: Yup.string().required("First Name is required").matches(/^[a-zA-Z]+$/, 'Only Alphabet Allow'),
+  last_name: Yup.string().required("Last Name is required").matches(/^[a-zA-Z]+$/, 'Only Alphabet Allow'),
   email: Yup.string()
-    .matches(emailRegex,'Must be correct Email')
+    .matches(emailRegex, 'Must be correct Email')
     .email("Email must be correct")
     .required("Email is required"),
   contact: Yup.number()
-  
-  .required("Contact number is required")
+
+    .required("Contact number is required")
   ,
   address: Yup.string().required("Address is required"),
   employment_start_date: Yup.date().required("Start date is required"),
@@ -104,6 +104,16 @@ export default function AddUser({
     role_name: "",
     emergency_contact_name: "",
     date_of_birth: "",
+    town: "",
+    postal_code: "",
+    country: "",
+    driving_licence_number: "",
+    enquiring_companies: "",
+    request_purpose: "",
+    fair_processing_declaration: "",
+    dvla_consent_start_date: "",
+    dvla_consent_end_date: ""
+
     // status: status ? 1 : 0
   };
   const editinitialValues = {
@@ -118,6 +128,7 @@ export default function AddUser({
     emergency_contact: editItem.emergency_contact,
     emergency_contact_name: editItem.emergency_contact_name,
     role_name: editItem ? editItem?.role[0]?.id : "",
+
     // status: status ? 1 : 0
   };
 
@@ -169,9 +180,6 @@ export default function AddUser({
 
     return finalUsername;
   }
-
-
-
 
 
 
@@ -392,18 +400,130 @@ export default function AddUser({
                     // editItem ?
                     //   null
                     //   :
-                      <div className="col-lg-6 col-md-6 col-sm-6">
-                        <label>Dvla Check</label>
-                        <div className="mt-2">
-                          <Switch defaultChecked={editItem?.ttc_check} onChange={(e) => setStatus(e)} />
+                    <div className="col-lg-6 col-md-6 col-sm-6">
+                      <label>Dvla Check</label>
+                      <div className="mt-2">
+                        <Switch defaultChecked={editItem?.ttc_check} onChange={(e) => setStatus(e)} />
 
 
-                        </div>
                       </div>
+                    </div>
 
                   }
 
+
+
                 </div>
+                {
+                  status ?
+                    <>
+                      <div>
+                        <div className="form-group row">
+                          <div className="col-lg-6 col-md-6 col-sm-6">
+                            <label>Enter Town</label>
+                            <Field
+                              value={values.town}
+                              name="town"
+                              component={Input}
+                              placeholder="Enter Town"
+                            />
+                          </div>
+                          <div className="col-lg-6 col-md-6 col-sm-6">
+                            <label>Postal Code</label>
+                            <Field
+                              value={values.postal_code}
+                              name="postal_code"
+                              component={Input}
+                              placeholder="Enter Postel Code"
+                            />
+                          </div>
+                        </div>
+                        <div className="form-group row">
+                          <div className="col-lg-6 col-md-6 col-sm-6">
+                            <label>Country</label>
+                            <Field
+                              value={values.country}
+                              name="country"
+                              component={Input}
+                              placeholder="Enter Country"
+                            />
+                          </div>
+                          <div className="col-lg-6 col-md-6 col-sm-6">
+                            <label>Driving Licence Number</label>
+                            <Field
+                              value={values.driving_licence_number}
+                              name="driving_licence_number"
+                              component={Input}
+                              placeholder="Enter Driving Licence number"
+                            />
+                          </div>
+                        </div>
+                        <div className="form-group row">
+                          <div className="col-lg-6 col-md-6 col-sm-6">
+                            <label>Enquiring Companies</label>
+                            <Field
+                              value={values.enquiring_companies}
+                              name="enquiring_companies"
+                              component={Input}
+                              placeholder="Enter enquiring companies"
+                            />
+                          </div>
+                          <div className="col-lg-6 col-md-6 col-sm-6">
+                            <label>Request Purpose</label>
+                            <Field
+                              value={values.request_purpose}
+                              name="request_purpose"
+                              component={Input}
+                              placeholder="Enter request purpose"
+                            />
+                          </div>
+
+                        </div>
+
+                        <div className="form-group row">
+                          <div className="col-lg-12 col-md-12 col-sm-12">
+                            <label>Fair Processing Declaration</label>
+                            <Field
+                              value={values.fair_processing_declaration}
+                              name="fair_processing_declaration"
+                              component={Input}
+                              placeholder="Enter fair processing declaration"
+                            />
+                          </div>
+                        </div>
+                        <div className="form-group row">
+                          <div className="col-lg-6 col-md-6 col-sm-6">
+                            <label>DVLA Consent Start Date</label>
+                            {/* <Field
+                              value={values.dvla_consent_start_date}
+                              name="dvla_consent_start_date"
+                              component={Input}
+                              placeholder="Enter DVLA consent start date"
+                            /> */}
+                            <DatePickerField
+                              name="dvla_consent_start_date"
+                              label="Dvla Consent Start Date"
+                            />
+                          </div>
+                          <div className="col-lg-6 col-md-6 col-sm-6">
+                            <label>DVLA Consent End Date</label>
+                            {/* <Field
+                              value={values.dvla_consent_end_date}
+                              name="dvla_consent_end_date"
+                              component={Input}
+                              placeholder="Enter DVLA consent end date"
+                            /> */}
+                            <DatePickerField
+                              name="dvla_consent_end_date"
+                              label="DVLA consent end date"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                    </>
+                    : null
+                }
               </Form>
             </Modal.Body>
             <Modal.Footer>
