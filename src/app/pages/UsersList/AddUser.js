@@ -494,29 +494,37 @@ export default function AddUser({
                         <div className="form-group row">
                           <div className="col-lg-6 col-md-6 col-sm-6">
                             <label>DVLA Consent Start Date</label>
+
+                            <input
+                              type="datetime-local"
+                              className="form-control"
+                              value={values.dvla_consent_start_date}
+                              onChange={(e)=>setFieldValue('dvla_consent_start_date',e.target.value)}
+                            />
                             {/* <Field
                               value={values.dvla_consent_start_date}
                               name="dvla_consent_start_date"
                               component={Input}
-                              placeholder="Enter DVLA consent start date"
+                              type="date"
+                              // placeholder="Enter fair processing declaration"
                             /> */}
-                            <DatePickerField
+                            {/* <DatePickerField
                               name="dvla_consent_start_date"
                               label="Dvla Consent Start Date"
-                            />
+                            /> */}
                           </div>
                           <div className="col-lg-6 col-md-6 col-sm-6">
                             <label>DVLA Consent End Date</label>
-                            {/* <Field
+                            <input
+                              type="datetime-local"
+                              className="form-control"
                               value={values.dvla_consent_end_date}
-                              name="dvla_consent_end_date"
-                              component={Input}
-                              placeholder="Enter DVLA consent end date"
-                            /> */}
-                            <DatePickerField
+                              onChange={(e)=>setFieldValue('dvla_consent_end_date',e.target.value)}
+                            />
+                            {/* <DatePickerField
                               name="dvla_consent_end_date"
                               label="DVLA consent end date"
-                            />
+                            /> */}
                           </div>
                         </div>
                       </div>

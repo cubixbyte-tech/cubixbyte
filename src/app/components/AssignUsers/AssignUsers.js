@@ -103,7 +103,28 @@ const AssignUsers = ({
             .then((res) => res.json())
             .then((data) => {
                 // setUsersList(data.payload);
-                setDepartments(data.payload)
+                // setDepartments(data.payload)
+                let dummy = []
+                for (let i = 0; i < data.payload.length; i++) {
+                    dummy[i] = data.payload[i].id
+                }
+                // console.log(dummy,"this is dummy")
+                // console.log(array,"yaha per userlist")
+                // let arr=[70,21]
+                let checkboxes = data.payload;
+                data.payload.map((item, index) => {
+                    // if (dummy.includes(item.id)) {
+                    //     item["checked"] = true;
+                    //     item["selected"] = true;
+                    //     checkboxes[index] = item;
+                    // } else {
+                    item["checked"] = false;
+                    item["selected"] = false;
+                    checkboxes[index] = item;
+                    // }
+                });
+                setDepartments(checkboxes)
+
             })
             .catch((err) => {
                 setloading(false)
@@ -148,7 +169,7 @@ const AssignUsers = ({
 
     const getAssignedUsers = (array, id) => {
         console.log(id)
-        fetch(`${baseUrl}/mgmt/staff-areas/${id}/assigned-users`, {
+        fetch(getassignUrl, {
             method: "GET",
             headers: {
                 // Accept: "application/json",
@@ -195,14 +216,27 @@ const AssignUsers = ({
     const assignUsersToGroup = () => {
 
         setAssignLoading(true)
+
+        let selectedDepartments = departments.filter(deprt => deprt.checked == true)
+
+        const allUsers = selectedDepartments.reduce((acc, obj) => {
+            const userList = obj.users || []; // Get the 'users' list from each object
+            return acc.concat(userList); // Concatenate the user list to the final list
+        }, []);
+
+
+        let idd2 = allUsers.map(item => item.id)
+
         let filterdUsers = usersList.filter(item => item.checked == true)
         let ids = filterdUsers.map(item => item.id)
         console.log(ids)
 
 
+        let newarr = idd2.concat(ids)
+
         let formData = new FormData()
-        for (let i = 0; i < ids.length; i++) {
-            formData.append("user_ids[]", ids[i]);
+        for (let i = 0; i < newarr.length; i++) {
+            formData.append("user_ids[]", newarr[i]);
         }
 
         fetch(postassignUrl, {
@@ -266,7 +300,7 @@ const AssignUsers = ({
     };
 
 
-    console.log("usersList", usersList)
+    console.log("usersList", departments)
 
 
 
@@ -279,6 +313,17 @@ const AssignUsers = ({
             return newData;
         });
     };
+
+    const handleCheckboxChange2 = (itemId) => {
+        setDepartments(prevData => {
+            const newData = [...prevData];
+            const itemIndex = newData.findIndex(item => item.id === itemId);
+            newData[itemIndex].checked = !newData[itemIndex].checked;
+            return newData;
+        });
+    };
+
+
 
     const handleCheckAllChange = (event) => {
         setUsersList(prevData => {
@@ -336,8 +381,8 @@ const AssignUsers = ({
                                 {
                                     departments.map(deprt => (
                                         <Checkbox
-                                        // checked={user.checked}
-                                        // onChange={(event) => handleCheckboxChange2(user.id)}
+                                            checked={deprt.checked}
+                                            onChange={(event) => handleCheckboxChange2(deprt.id)}
                                         >
                                             {deprt.name}
                                         </Checkbox>

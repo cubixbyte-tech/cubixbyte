@@ -6,7 +6,7 @@ import { toast } from "react-hot-toast";
 import { baseUrl } from "../../../../services/config";
 import { SendNotifaction } from "../../../../services/SendNotifaction";
 
-export function StatusDropdown({ statusList, item, reload, leaveApps, updateStatus, index }) {
+export function StatusDropdown({ userId, statusList, item, reload, leaveApps, updateStatus, index }) {
 
     const authtoken = localStorage.getItem("userToken");
 
@@ -16,7 +16,9 @@ export function StatusDropdown({ statusList, item, reload, leaveApps, updateStat
 
 
 
-    console.log("item in user",item);
+
+
+    console.log("item in user", statusList);
     // useEffect(() => {
     //     getStatus()
     // }, [])
@@ -54,7 +56,9 @@ export function StatusDropdown({ statusList, item, reload, leaveApps, updateStat
                             // updateArray(status)
                             reload()
                             setbuttonLoading(false)
-                            SendNotifaction('Leave Status Updated',`Your Leave updated to ${status.value}`,item.id)
+                            let found = statusList.find(item => item.value == status.value)
+                            console.log(found);
+                            SendNotifaction('Leave Status Updated', `Your Leave updated to ${found.name}`, item.id)
                         }
                         else if (!res.metadata.success) {
                             Object.values(res.metadata.message).map(msg => {

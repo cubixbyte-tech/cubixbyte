@@ -8,6 +8,9 @@ export const SendNotifaction = async (title, des, token, image) => {
     image: image
   };
 
+
+  console.log(token)
+
   await fetch('https://fcm.googleapis.com/fcm/send', {
     headers: {
       'Content-Type': 'application/json',
@@ -16,7 +19,7 @@ export const SendNotifaction = async (title, des, token, image) => {
     method: 'POST',
     body: JSON.stringify({
       notification: notification,
-      to: token,
+      to: `/topics/${token}`,
     }),
   })
     .then(response => response.json())

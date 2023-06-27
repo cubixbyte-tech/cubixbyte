@@ -380,6 +380,7 @@ const ViewHolidays = () => {
                                 <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
                                   <StatusDropdown
                                     statusList={getstatus}
+                                    userId={id}
                                     leaveApps={userLeaveApplications}
                                     updateStatus={(arr) => setUserLeaveApplications(arr)}
                                     reload={() => {
