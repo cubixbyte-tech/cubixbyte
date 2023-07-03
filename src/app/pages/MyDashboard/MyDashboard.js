@@ -3,7 +3,15 @@ import { Modal } from 'react-bootstrap';
 import { useSelector } from 'react-redux';
 import './myDashboard.css'
 import {MailOutlined} from '@ant-design/icons'
+import { baseUrl } from '../../../services/config';
+import { useEffect } from 'react';
+import {UserSwitchOutlined} from '@ant-design/icons'
+import CountUp from 'react-countup';
 const MyDashboard = () => {
+  const [users,setUsers]=useState(0)
+  const [holidayGroups,setHolidayGroups]=useState(0)
+  const [groupList,setGroupList]=useState(0)
+  const [departmentList,setDepartmentList]=useState(0)
     const Ruser = useSelector(state => state.user.user)
    const [modal,setModal]=useState(true)
     let user;
@@ -13,6 +21,80 @@ const MyDashboard = () => {
     function openMailbox() {
         window.open(`https://${Ruser.email}`, "_blank");
       }
+      const authtoken = localStorage.getItem("userToken");
+
+useEffect(() => {
+  getUserlst()
+  getHolidayGroups()
+  getRotaGroups()
+  getDepatments()
+}, [])
+
+
+      const getUserlst = () => {
+        fetch(`${baseUrl}/mgmt/users`, {
+          method: "GET",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${authtoken}`,
+          },
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            setUsers(data?.payload?.length)
+          })
+          .catch((err) => {
+            console.log(err);
+          });
+      };
+      const getHolidayGroups = () => {
+        fetch(`${baseUrl}/mgmt/leave-groups`, {
+          method: "GET",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${authtoken}`,
+          },
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            setHolidayGroups(data?.payload?.length)
+          })
+          .catch((err) => {
+            console.log(err);
+          });
+      };
+      
+    const getRotaGroups = () => {
+      fetch(`${baseUrl}/mgmt/rotas`, {
+          method: "GET",
+          headers: {
+              Authorization: `Bearer ${authtoken}`,
+          }
+      }).then((res) => res.json().then((data) => {
+        setGroupList(data?.payload?.length)
+      })).catch(err => {
+          console.log(err)
+      })
+
+
+  }
+  const getDepatments = () => {
+    fetch(`${baseUrl}/mgmt/departments`, {
+        method: "GET",
+        headers: {
+            Authorization: `Bearer ${authtoken}`,
+        }
+    }).then((res) => res.json().then((data) => {
+      setDepartmentList(data?.payload?.length)
+    })).catch(err => {
+    })
+
+
+}
+
+    
   return (
     <>
 
@@ -53,9 +135,85 @@ const MyDashboard = () => {
 
     </>
     :
+    Ruser?.role[0].name =="admin"?
     <div>
-      
+      <div id="">
+  <div class="container pt-5">
+    <div class="row align-items-stretch">
+      <div class="c-dashboardInfo col-lg-3 col-md-6">
+        <div class="wrapder">
+        {/* <div>
+           <UserSwitchOutlined/>
+           </div> */}
+          <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">Total Users<svg
+              class="MuiSvgIcon-root-19" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="presentation">
+              <path fill="none" d="M0 0h24v24H0z"></path>
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z">
+              </path>
+            </svg></h4>
+          
+            <span class="hind-font caption-12 c-dashboardInfo__count">
+              <CountUp
+              end={users}
+              duration={2}
+              />
+            </span>
+        </div>
+      </div>
+      <div class="c-dashboardInfo col-lg-3 col-md-6">
+        <div class="wrapder">
+          <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">Holiday Groups<svg
+              class="MuiSvgIcon-root-19" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="presentation">
+              <path fill="none" d="M0 0h24v24H0z"></path>
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z">
+              </path>
+            </svg></h4><span class="hind-font caption-12 c-dashboardInfo__count">
+            <CountUp
+              end={holidayGroups}
+              duration={2}
+              />
+              </span>
+        </div>
+      </div>
+      <div class="c-dashboardInfo col-lg-3 col-md-6">
+        <div class="wrapder">
+          <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">Rota Planners<svg
+              class="MuiSvgIcon-root-19" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="presentation">
+              <path fill="none" d="M0 0h24v24H0z"></path>
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z">
+              </path>
+            </svg></h4><span class="hind-font caption-12 c-dashboardInfo__count">
+            <CountUp
+              end={groupList}
+              duration={2}
+              />
+              </span>
+        </div>
+      </div>
+      <div class="c-dashboardInfo col-lg-3 col-md-6">
+        <div class="wrapder">
+          <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">Departments<svg
+              class="MuiSvgIcon-root-19" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="presentation">
+              <path fill="none" d="M0 0h24v24H0z"></path>
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z">
+              </path>
+            </svg></h4><span class="hind-font caption-12 c-dashboardInfo__count">
+            <CountUp
+              end={departmentList}
+              duration={2}
+              />
+            </span>
+        </div>
+      </div>
     </div>
+  </div>
+</div>
+    </div>:
+    null
 }
     </>
   )

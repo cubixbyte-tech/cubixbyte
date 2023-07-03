@@ -17,6 +17,7 @@ import DocViewer, { DocViewerRenderers, PDFRenderer, PNGRenderer } from "@cyntle
 import pdfFile from './sample.pdf'
 import { PremissionChecker } from '../../../services/PremissionChecker';
 import { useSelector } from 'react-redux';
+import EditFileModal from '../../components/UploadFileModal/EditFileModal';
 
 
 
@@ -40,9 +41,11 @@ const ViewArea = () => {
     const [selectedObject, setSelectedObject] = useState({})
     const [deleteModal, setdeleteModal] = useState(false)
     const [uploadModel, setUploadModel] = useState(false)
+    const [editFileModel, setEditFileModel] = useState(false)
     const [usersList, setusersList] = useState([])
     const [selectedFile, setselectedFile] = useState({})
     const [activeKey, setActiveKey] = useState('1')
+    const [fileDeletetruer,setFileDeletetruer] =useState(false)
     useEffect(() => {
         getFolders()
         getUsers()
@@ -100,18 +103,40 @@ const ViewArea = () => {
 
 
     const File = ({ item, handleClick }) => {
+        const fileDelete=()=>{
+            setFileDeletetruer(true)
+            setSelectedObject(item)
+            setdeleteModal(true)
+          }
+          const fileEdit=()=>{
+            setSelectedObject(item)
+            setUploadModel(true)
+          }
         return (
             <div
                 style={{ backgroundColor: selectedFile.id == item.id ? '#e0e0e0' : 'white' }}
+                 className="file">
+                <span
                 onClick={() => {
                     setselectedFile(item)
                     setActiveKey('2')
                     // handleClick()
-                }} className="file">
-                <span>{item.title}</span>
-                <span style={{ WebkitWritingMode: 'vertical-lr' }} className="icon">{
+                }}
+                >{item.title}</span>
+                <span 
+                onClick={() => {
+                    setselectedFile(item)
+                    setActiveKey('2')
+                    // handleClick()
+                }}
+                style={{ WebkitWritingMode: 'vertical-lr' }} className="icon">{
                     selectedFile.id == item.id ? <EyeOutlined /> :
                         <SettingOutlined />}</span>
+                      
+                                    <span title='Edit Folder' onClick={() => fileEdit(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon' /></span>
+
+                                    <span title="Delete Folder" onClick={() => fileDelete(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' /></span>
+                                
             </div>
         );
     };
@@ -145,6 +170,7 @@ const ViewArea = () => {
 
 
         const onDeleteClick = item => {
+            setFileDeletetruer(false)
             setSelectedObject(item)
             setdeleteModal(true)
         }
@@ -401,7 +427,7 @@ const ViewArea = () => {
                 visible={deleteModal}
                 HideModal={() => setdeleteModal(false)}
                 method={'DELETE'}
-                url={`${baseUrl}/mgmt/folders/${selectedObject.id}`}
+                url={fileDeletetruer?`${baseUrl}/mgmt/files/${selectedObject.id}` : `${baseUrl}/mgmt/folders/${selectedObject.id}`}
                 reload={reloader}
 
             />
@@ -410,6 +436,12 @@ const ViewArea = () => {
                 closeModel={() => setUploadModel(false)}
                 visible={uploadModel}
                 id={selectedObject.id}
+                reload={getFolders}
+            />
+            <EditFileModal
+                closeModel={() => setEditFileModel(false)}
+                visible={editFileModel}
+                item={selectedObject}
                 reload={getFolders}
             />
         </>
