@@ -234,9 +234,14 @@ const AssignUsers = ({
 
         let newarr = idd2.concat(ids)
 
+
+        const uniqueArray = [...new Set(newarr)];
+
+
+
         let formData = new FormData()
-        for (let i = 0; i < newarr.length; i++) {
-            formData.append("user_ids[]", newarr[i]);
+        for (let i = 0; i < uniqueArray.length; i++) {
+            formData.append(`user_ids[${i}]`, uniqueArray[i]);
         }
 
         fetch(postassignUrl, {
@@ -259,11 +264,12 @@ const AssignUsers = ({
                         setAssignLoading(false)
 
                     })
-                } else {
-                    toast.error(`At Least One User Is Required`)
-                    setAssignLoading(false)
+                } 
+                // else {
+                //     toast.error(`At Least One User Is Required`)
+                //     setAssignLoading(false)
 
-                }
+                // }
             }).catch(err => {
                 console.log(err)
                 setAssignLoading(false)
