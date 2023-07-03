@@ -470,13 +470,14 @@ export default function AllPendingLeaves() {
         <Modal.Body>
           <div className="row">
             <div className="col-md-6 text-dark">
-              User Name
+              <b>User Name</b>
             </div>
             <div className="col-md-6">
               {selectedObj.username}
             </div>
+              
             <div className="col-md-6">
-              Paid
+              <b>Paid</b>
             </div>
             <div className="col-md-6">
               {selectedObj.paid ? 'Yes' : 'No'}

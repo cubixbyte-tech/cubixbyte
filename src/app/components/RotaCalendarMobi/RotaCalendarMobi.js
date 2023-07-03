@@ -22,6 +22,7 @@ import { useEffect } from "react";
 import { baseUrl } from "../../../services/config";
 import { toast } from "react-hot-toast";
 import collect from "collect.js";
+import { Switch as Switcher } from 'antd';
 import EditDrawer from "../EditDrawer/EditDrawer";
 import {
   MuiPickersUtilsProvider,
@@ -89,6 +90,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [selectedObject, setSelectedObject] = useState({});
   const [editDrawerModal, setEditDrawerModal] = useState(false);
   const [search, setSearch] = useState("")
+  const [copyUpdate,setCopyUpdate]=useState(false)
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
   });
@@ -670,7 +672,7 @@ function RotaCalendarMobi({ rotaId }) {
           setConfirmModal(false);
 
           users_idss.map(id => {
-            SendNotifaction('Shift Created', `Your shift is created ${formatedDate} `,id,'')
+            SendNotifaction(title,isfullDay? `Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}`:`Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}  and ended at ${formatedEndTime} `,id,'')
           })
         } else if (!data.metadata.success) {
           Object.values(data.metadata.message).map((msg) => {
@@ -886,6 +888,77 @@ function RotaCalendarMobi({ rotaId }) {
         setAddLoading(false);
       });
   };
+  const handleMove = (some) => {
+    console.log(some)
+    let userId = []
+    userId.push(some.resource)
+    const data = {
+      // user_id: some.resource,
+      title: some.title,
+      date: formetTime(some.end),
+      full_day: some.full_day,
+      start_time: some.start_time != null ? some.start_time : "00:00:00",
+      end_time: some.end_time != null ? some.end_time : "00:00:00",
+      color: some.color != null ? some.color : "",
+      geo_fence: some.geo_fence,
+      latitude: some.latitude != null ? some.latitude : "",
+      longitude: some.longitude != null ? some.longitude : "",
+      address: some.address != null ? some.address : "",
+      draft: draft ? 1 : 0,
+      ///onlyforAddd
+      user_ids: userId
+
+    };
+    const data2 = {
+      // user_id: some.resource,
+      title: some.title,
+      date: formetTime(some.end),
+      full_day: some.full_day,
+      start_time: some.start_time != null ? some.start_time : "00:00:00",
+      // end_time: some.end_time !=null?some.end_time:"00:00:00" ,
+      color: some.color != null ? some.color : "",
+      geo_fence: some.geo_fence,
+      latitude: some.latitude != null ? some.latitude : "",
+      longitude: some.longitude != null ? some.longitude : "",
+      address: some.address != null ? some.address : "",
+      draft: some.draft,
+      ///onlyforAddd
+      user_ids: userId
+
+    };
+    // console.log(data, "this is api data");
+    // console.log(data, "this is api data");
+
+    //update
+
+    fetch(`${baseUrl}/mgmt/rota-shifts/${some.id}?_method=PUT `, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+      body: JSON.stringify(some.full_day == "1" ? data2 : data),
+    })
+      .then((resp) => {
+        resp.json().then((data) => {
+          if (data.metadata) {
+            if (data.metadata.success) {
+              toast.success(data.metadata.message);
+            } else if (!data.metadata.success) {
+              toast.error(data.metadata.message);
+
+            }
+          }
+        });
+      })
+      .catch((err) => {
+        console.log(err);
+        toast.error("Opps something wents wronge");
+      });
+
+  
+
+  };
   const dataSearch = usersList.filter((user) => {
     let text2 = search.toLowerCase()
     const usered = text2 ? user?.name?.toLowerCase().includes(text2) : true;
@@ -903,13 +976,13 @@ function RotaCalendarMobi({ rotaId }) {
   return (
     <div className="">
       <div className="row">
-        <div className="col-md-2 m-2">
+        <div className="col-md-2">
           <label>
             <strong>Search</strong>
           </label>
           <input onChange={(e) => setSearch(e.target.value)} placeholder="Search Users" className="form-control" />
         </div>
-        <div className="col-md-2 m-2">
+        <div className="col-md-2">
           <label>
             <strong>View</strong>
           </label>
@@ -923,7 +996,7 @@ function RotaCalendarMobi({ rotaId }) {
             <option value={"month"}>Month</option>
           </select>
         </div>
-        <div className="col-md-2 m-2">
+        <div className="col-md-2">
           <label>
             <strong>Theme</strong>
           </label>
@@ -935,6 +1008,12 @@ function RotaCalendarMobi({ rotaId }) {
             <option value={"dark"}>Dark</option>
             <option value={"light"}>Light</option>
           </select>
+        </div>
+        <div className="col-md-2 mt-9">
+          <label>
+          
+          </label>
+          <Switcher onChange={(e)=>setCopyUpdate(e)} checkedChildren="Copy" unCheckedChildren="Update" />
         </div>
 
         <div onClick={() => setIsDrawerOpen(true)} className="col-md-2 text-right mt-7">
@@ -978,7 +1057,13 @@ function RotaCalendarMobi({ rotaId }) {
             onEventDragStart={(e) =>
               console.log(e, "sth discription likh dena koi")
             }
-            onEventDragEnd={(e) => handleDrage(e.event)}
+            onEventDragEnd={(e) => {
+              if(copyUpdate){
+                handleDrage(e.event)
+              }else{
+                handleMove(e.event)
+              }
+            }}
             dragTimeStep={2}
             eventDelete={true}
             renderScheduleEvent={(eventdata) => (

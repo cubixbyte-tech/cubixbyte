@@ -148,13 +148,15 @@ const UploadFileModel = ({
         let formData = new FormData()
 
         formData.append('title', values.title)
-        formData.append('html_tags', value)
         formData.append('type', values.type)
 
         if (values.type == 'file') {
             formData.append('file', values.file)
         }
-        if (values.type == 'link') {
+        if (values.type == 'link' && selectedOption=="linkbuilder") {
+            formData.append('html_tags', value)
+        }
+        if (values.type == 'link' && selectedOption=="link") {
             formData.append('link', values.link)
         }
 
@@ -282,7 +284,7 @@ const UploadFileModel = ({
                                             checked={selectedOption === 'linkbuilder'}
                                             onChange={handleOptionChange}
                                         /> */}
-                                        Link Builder
+                                        Page Builder
                                     </label>
 
                                 </div>
