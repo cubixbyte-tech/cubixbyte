@@ -55,11 +55,11 @@ const UploadFileModel = ({
             then: Yup.mixed().required('Please select a file'),
             otherwise: Yup.mixed()
         }),
-        link: Yup.string().when('type', {
-            is: 'link',
-            then: Yup.string().required('Please enter a link'),
-            otherwise: Yup.string()
-        })
+        // link: Yup.string().when('type', {
+        //     is: 'link',
+        //     then: Yup.string().required('Please enter a link'),
+        //     otherwise: Yup.string()
+        // })
     });
 
 
@@ -148,6 +148,7 @@ const UploadFileModel = ({
         let formData = new FormData()
 
         formData.append('title', values.title)
+        formData.append('html_tags', value)
         formData.append('type', values.type)
 
         if (values.type == 'file') {
@@ -173,10 +174,10 @@ const UploadFileModel = ({
                     disableLoading()
                     reload()
                     closeModel()
+                    setValue('')
                     // resetForm()
                 } else if (!data.metadata.success) {
                     if (toString.call(data.metadata.message) == "[object Array]") {
-
                         Object.values(data.metadata.message).map(msg => {
                             toast.error(msg)
                         })
@@ -245,19 +246,6 @@ const UploadFileModel = ({
                                 <ErrorMessage name="type" component="div" className="text-danger" />
                             </div>
 
-                            {values.type === 'link' && (
-                                <div className="form-group">
-                                    <label htmlFor="link">Link:</label>
-                                    <Field
-                                        id="link"
-                                        name="link"
-                                        type="text"
-                                        className="form-control"
-                                    />
-                                    <ErrorMessage name="link" component="div" className="text-danger" />
-                                </div>
-                            )}
-
 
                             {values.type === 'file' && (
                                 <div className="form-group">
@@ -274,29 +262,48 @@ const UploadFileModel = ({
                                 </div>
                             )}
 
-                            <div className="btn-group" data-toggle="buttons">
-                                <label className={`btn btn-secondary ${selectedOption === 'option1' ? 'active' : ''}`}>
-                                    <input
-                                        type="radio"
-                                        value="option1"
-                                        checked={selectedOption === 'option1'}
-                                        onChange={handleOptionChange}
-                                    />
-                                    Option 1
-                                </label>
-                                <label className={`btn btn-secondary ${selectedOption === 'option2' ? 'active' : ''}`}>
-                                    <input
-                                        type="radio"
-                                        value="option2"
-                                        checked={selectedOption === 'option2'}
-                                        onChange={handleOptionChange}
-                                    />
-                                    Option 2
-                                </label>
-                       
-                            </div>
                             {
-                                values.type === 'link' &&
+                                values.type == 'link' &&
+                                <div className="btn-group" data-toggle="buttons">
+                                    <label onClick={()=>setSelectedOption('link')} className={`btn btn-secondary ${selectedOption === 'link' ? 'btn btn-primary' : ''}`}>
+                                        {/* <input
+                                            type="radio"
+                                            value="link"
+                                            className='mt-2'
+                                            checked={selectedOption === 'link'}
+                                            onChange={handleOptionChange}
+                                        /> */}
+                                        Link
+                                    </label>
+                                    <label onClick={()=>setSelectedOption('linkbuilder')} className={`btn btn-secondary ${selectedOption === 'linkbuilder' ? 'btn btn-primary' : ''}`}>
+                                        {/* <input
+                                            type="radio"
+                                            value="linkbuilder"
+                                            checked={selectedOption === 'linkbuilder'}
+                                            onChange={handleOptionChange}
+                                        /> */}
+                                        Link Builder
+                                    </label>
+
+                                </div>
+
+                            }
+
+                            {selectedOption === 'link' && (
+                                <div className="form-group">
+                                    <label htmlFor="link">Link:</label>
+                                    <Field
+                                        id="link"
+                                        name="link"
+                                        type="text"
+                                        className="form-control"
+                                    />
+                                    <ErrorMessage name="link" component="div" className="text-danger" />
+                                </div>
+                            )}
+
+                            {
+                                selectedOption === 'linkbuilder' &&
                                 <ReactQuill theme="snow" value={value} onChange={setValue} />
                             }
 

@@ -22,6 +22,7 @@ export function DatePickerField({ ...props }) {
     <>
       {/* {props.label && <label>{props.label}</label>} */}
       <DatePicker
+        dateFormat={'dd/MM/yyyy'}
         // isClearable
         className={getFieldCSSClasses(touched[field.name], errors[field.name])}
         style={{ width: "100%" }}

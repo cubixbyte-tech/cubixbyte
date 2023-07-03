@@ -1,1 +1,1 @@
-export const serverKey ='key=AAAAxlztKoc:APA91bE6k3NQ79VTS2WOlambzuIwLnBjXdqiu2GkGMoZLOaarSE_3qZaVqvOdODi4MmbUJO8c2a1YQUhklIl4dljOXvGjFVt2fG0bvfT2MRENf1s4kAYSHAlGxM5kfpNNU_bh15pAatH'
+export const serverKey ='key=AAAACnKbOYI:APA91bGB-TqsXqH8SuJELKvB-A-dLjwdNGiAFwIln_hUneLnB5YuK_hS--p09Ui-kW23Uw1uzpb8RL9IfRqP5wwVasGkKR_sm5XV6RevoIu9jqD_S9LBjDytpnX5A1VkV5tnxOqrNaE-'

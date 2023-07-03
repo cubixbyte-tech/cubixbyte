@@ -239,6 +239,10 @@ const ViewArea = () => {
         //     uri:URL.createObjectURL(li)
         // })
 
+
+        console.log('selectedFile', selectedFile)
+
+
         return (
             <div style={{ backgroundColor: '#e9f4ff' }}>
                 {
@@ -247,7 +251,15 @@ const ViewArea = () => {
                             <h4 className='text-center'>{selectedFile.title}</h4>
                             <div class="iframe-container">
                                 <div class="iframe-content">
-                                    <iframe title={selectedFile.title} src={selectedFile.link}></iframe>
+                                    {
+                                        selectedFile.html_tags ?
+
+                                            <div dangerouslySetInnerHTML={{__html:selectedFile.html_tags}}>
+                                            </div>
+                                            :
+                                            <iframe title={selectedFile.title} src={selectedFile.link}></iframe>
+
+                                    }
                                 </div>
                             </div>
                         </>
@@ -331,7 +343,8 @@ const ViewArea = () => {
                                 className="btn btn-primary"
                                 onClick={() => {
                                     setIsEdit(false)
-                                    setfolderModel(true)}}
+                                    setfolderModel(true)
+                                }}
                             >
                                 Add New Folder
                             </button>
