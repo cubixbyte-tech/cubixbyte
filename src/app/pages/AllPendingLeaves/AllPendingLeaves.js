@@ -131,8 +131,8 @@ export default function AllPendingLeaves() {
 
     // },
     {
-      dataField: "type",
-      text: "Name",
+      dataField: "username",
+      text: "User Name",
       sort: true,
       // sortCaret: sortCaret,
       formatter: (row, cell) =>
@@ -143,7 +143,7 @@ export default function AllPendingLeaves() {
       // className={`label label-inline`}
       >
         {/* {console.log("filhal row", cell)} */}
-        {cell?.type?.name}
+        {cell?.username}
       </span>
       )
     },
@@ -273,6 +273,7 @@ export default function AllPendingLeaves() {
           if (res.metadata) {
             if (res.metadata.success) {
               toast.success(res.metadata.message);
+              SendNotifaction("Leave Status Updated", `Your ${selectedObj.type.name} updated to Approved. Your ${selectedObj.type.name} starts from ${selectedObj.start_date} and ended on ${selectedObj.end_date}`,selectedObj.user_id,'')
               setconfirmModel(false)
               // getLeaveDetails()
               // updateArray(status)
@@ -357,7 +358,8 @@ export default function AllPendingLeaves() {
   });
 
 
-
+console.log("brand",brands)
+console.log("selected object",selectedObj)
   return (
     <>
       {loading ? <LinearProgress /> : null}
@@ -465,15 +467,15 @@ export default function AllPendingLeaves() {
 
       >
         <Modal.Header>
-          <Modal.Title>Are you sure you want to Approve Leave</Modal.Title>
+          <Modal.Title>Are You Sure You Want To Approve This Leave?</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <div className="row">
             <div className="col-md-6 text-dark">
-              <b>User Name</b>
+              <b>Leave Type</b>
             </div>
             <div className="col-md-6">
-              {selectedObj.username}
+              {selectedObj?.type?.name}
             </div>
               
             <div className="col-md-6">

@@ -18,6 +18,7 @@ import pdfFile from './sample.pdf'
 import { PremissionChecker } from '../../../services/PremissionChecker';
 import { useSelector } from 'react-redux';
 import EditFileModal from '../../components/UploadFileModal/EditFileModal';
+import AssignedModal from '../../components/UploadFileModal/AssignedModal';
 
 
 
@@ -46,6 +47,7 @@ const ViewArea = () => {
     const [selectedFile, setselectedFile] = useState({})
     const [activeKey, setActiveKey] = useState('1')
     const [fileDeletetruer,setFileDeletetruer] =useState(false)
+    const [assignedModal,setAssignedModal] =useState(false)
     useEffect(() => {
         getFolders()
         getUsers()
@@ -117,26 +119,27 @@ const ViewArea = () => {
                 style={{ backgroundColor: selectedFile.id == item.id ? '#e0e0e0' : 'white' }}
                  className="file">
                 <span
+                style={{width:"53px"}}
                 onClick={() => {
                     setselectedFile(item)
                     setActiveKey('2')
                     // handleClick()
                 }}
                 >{item.title}</span>
+                <div>
                 <span 
                 onClick={() => {
-                    setselectedFile(item)
-                    setActiveKey('2')
-                    // handleClick()
+                    setSelectedObject(item)
+                    setAssignedModal(true)
                 }}
-                style={{ WebkitWritingMode: 'vertical-lr' }} className="icon">{
-                    selectedFile.id == item.id ? <EyeOutlined /> :
-                        <SettingOutlined />}</span>
+                style={{ WebkitWritingMode: 'vertical-lr' }} className="icon">
+                        <SettingOutlined /></span>
                       
                                     <span title='Edit Folder' onClick={() => fileEdit(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon' /></span>
 
                                     <span title="Delete Folder" onClick={() => fileDelete(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' /></span>
                                 
+                </div>
             </div>
         );
     };
@@ -443,6 +446,12 @@ const ViewArea = () => {
                 visible={editFileModel}
                 item={selectedObject}
                 reload={getFolders}
+            />
+            <AssignedModal
+                closeModel={() => setAssignedModal(false)}
+                visible={assignedModal}
+                users={usersList}
+                item={selectedObject}
             />
         </>
     )

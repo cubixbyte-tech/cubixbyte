@@ -672,9 +672,12 @@ function RotaCalendarMobi({ rotaId }) {
           setTitle("");
           setConfirmModal(false);
 
-          users_idss.map(id => {
-            SendNotifaction(title,isfullDay? `Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}`:`Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}  and ended at ${formatedEndTime} `,id,'')
-          })
+              if(!draft){
+      users_idss.map(id => {
+        SendNotifaction(title,isfullDay? `Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}`:`Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}  and ended at ${formatedEndTime} `,id,'')
+      })
+              }
+     
         } else if (!data.metadata.success) {
           Object.values(data.metadata.message).map((msg) => {
             toast.error(msg);

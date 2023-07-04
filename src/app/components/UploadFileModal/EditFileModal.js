@@ -174,7 +174,7 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
                     name="file"
                     type="file"
                     onChange={(event) => {
-                      console.log("file", event.currentTarget.files[0]);
+                      setFieldValue("file", event.currentTarget.files[0]);
                     }}
                   />
                   <ErrorMessage
@@ -183,7 +183,6 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
                     className="text-danger"
                   />
                        <div>
-                  <iframe height={200} width={200} src={item.file.url}/>
                 </div>
                 </div>
               )}
