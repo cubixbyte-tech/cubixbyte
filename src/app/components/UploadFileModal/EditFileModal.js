@@ -71,7 +71,7 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
       formData.append("link", values.link);
     }
 
-    let url = `${baseUrl}/mgmt/folder/${id}/files`;
+    let url = `${baseUrl}/mgmt/folder/${item.id}/files`;
     fetch(url, {
       method: "POST",
       headers: {
