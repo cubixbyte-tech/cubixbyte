@@ -28,11 +28,17 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
   const disableLoading = () => {
     setLoading(false);
   };
+  useEffect(() => {
+    if(item.type=='link'){
+      setSelectedOption(item.html_tags==null?"link" :"linkbuilder")
+    }
+  }, [])
+  
 
   const initialValues = {
     title: item.title,
-    type: "",
-    link: "",
+    type: item.type,
+    link: item.link,
     file: "",
   };
 
@@ -112,7 +118,7 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
       //  dialogAs={'animate'}
     >
       <Modal.Header closeButton={true}>
-        <Modal.Title>Upload File/Link</Modal.Title>
+        <Modal.Title>Edit File/Link</Modal.Title>
       </Modal.Header>
       <Formik
         enableReinitialize={true}
@@ -128,11 +134,12 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
               <div className="form-group">
                 <label htmlFor="title">Title:</label>
                 <Field
-                  component={Input}
-                  //  placeholder="Enter brand code"
-                  value={values.title}
-                  name="title"
-                />
+                                    id="title"
+                                    name="title"
+                                    type="text"
+
+                                    className="form-control"
+                                />
                 <ErrorMessage
                   name="title"
                   component="div"
@@ -150,7 +157,7 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
                 >
                   <option value="">Select Type</option>
                   <option value="file">File</option>
-                  <option value="link">Link</option>
+                  <option  value="link">Link</option>
                 </Field>
                 <ErrorMessage
                   name="type"
@@ -175,6 +182,8 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
                     component="div"
                     className="text-danger"
                   />
+                       <div>
+                </div>
                 </div>
               )}
 
