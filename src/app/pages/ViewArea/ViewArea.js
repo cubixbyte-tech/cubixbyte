@@ -110,7 +110,7 @@ const ViewArea = () => {
           }
           const fileEdit=()=>{
             setSelectedObject(item)
-            setUploadModel(true)
+            setEditFileModel(true)
           }
         return (
             <div
