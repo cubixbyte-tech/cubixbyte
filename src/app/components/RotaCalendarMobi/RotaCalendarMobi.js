@@ -45,6 +45,7 @@ import { PremissionChecker } from "../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
 import Select from 'react-select'
 import { SendNotifaction } from "../../../services/SendNotifaction";
+import { object } from "prop-types";
 
 // const { Option } = Select;
 const { TextArea } = Input;
@@ -893,7 +894,7 @@ function RotaCalendarMobi({ rotaId }) {
     let userId = []
     userId.push(some.resource)
     const data = {
-      // user_id: some.resource,
+      user_id: some.resource,
       title: some.title,
       date: formetTime(some.end),
       full_day: some.full_day,
@@ -906,11 +907,11 @@ function RotaCalendarMobi({ rotaId }) {
       address: some.address != null ? some.address : "",
       draft: draft ? 1 : 0,
       ///onlyforAddd
-      user_ids: userId
+      // user_ids: userId
 
     };
     const data2 = {
-      // user_id: some.resource,
+      user_id: some.resource,
       title: some.title,
       date: formetTime(some.end),
       full_day: some.full_day,
@@ -923,7 +924,7 @@ function RotaCalendarMobi({ rotaId }) {
       address: some.address != null ? some.address : "",
       draft: some.draft,
       ///onlyforAddd
-      user_ids: userId
+      // user_ids: userId
 
     };
     // console.log(data, "this is api data");
@@ -945,7 +946,10 @@ function RotaCalendarMobi({ rotaId }) {
             if (data.metadata.success) {
               toast.success(data.metadata.message);
             } else if (!data.metadata.success) {
-              toast.error(data.metadata.message);
+              Object.values(data.metadata.message).map(msg=>{
+                toast.error(msg);
+
+              })
 
             }
           }
