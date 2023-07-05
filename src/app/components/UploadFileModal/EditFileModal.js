@@ -32,7 +32,7 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
     if(item.type=='link'){
       setSelectedOption(item.html_tags==null?"link" :"linkbuilder")
     }
-  }, [])
+  }, [item])
   
 
   const initialValues = {
@@ -71,7 +71,8 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
       formData.append("link", values.link);
     }
 
-    let url = `${baseUrl}/mgmt/folder/${item.id}/files`;
+    // mgmt/folders/1?_method=PUT
+    let url = `${baseUrl}/mgmt/files/${item.id}?_method=PUT`;
     fetch(url, {
       method: "POST",
       headers: {
