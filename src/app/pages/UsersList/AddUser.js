@@ -48,6 +48,7 @@ const CustomerEditSchema = Yup.object().shape({
   emergency_contact: Yup.number().required(
     "Emergency Contact number is required"
   ),
+  password:Yup.string().required('Password is required'),
   role_name: Yup.string().required("Role is required"),
   emergency_contact_name: Yup.string().required("Emergency Contact Name is required"),
 
@@ -112,7 +113,8 @@ export default function AddUser({
     request_purpose: "",
     fair_processing_declaration: "",
     dvla_consent_start_date: "",
-    dvla_consent_end_date: ""
+    dvla_consent_end_date: "",
+    password: generateRandomPassword()
 
     // status: status ? 1 : 0
   };
@@ -128,6 +130,17 @@ export default function AddUser({
     emergency_contact: editItem.emergency_contact,
     emergency_contact_name: editItem.emergency_contact_name,
     role_name: editItem ? editItem?.role[0]?.id : "",
+    town: editItem.town,
+    postal_code: editItem.postal_code,
+    country: editItem.country,
+    driving_licence_number: editItem.driving_licence_number,
+    enquiring_companies: editItem.enquiring_companies,
+    request_purpose: editItem.request_purpose,
+    fair_processing_declaration: editItem.fair_processing_declaration,
+    dvla_consent_start_date: editItem.dvla_consent_start_date,
+    dvla_consent_end_date: editItem.dvla_consent_end_date,
+    password: editItem.password
+
 
     // status: status ? 1 : 0
   };
@@ -182,6 +195,20 @@ export default function AddUser({
   }
 
 
+
+
+  function generateRandomPassword() {
+    const length = 8; // Length of the password (excluding "shl")
+    const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-_=+[{]}\\|;:\'",<.>/?'; // Available characters
+    let password = 'shl'; // Start with "shl"
+
+    for (let i = 0; i < length; i++) {
+      const randomIndex = Math.floor(Math.random() * chars.length);
+      password += chars[randomIndex];
+    }
+
+    return password;
+  }
 
 
 
@@ -276,6 +303,26 @@ export default function AddUser({
                   </div>
                 </div>
                 <div className="form-group row">
+                  <div className="col-lg-6 col-md-6 col-sm-6">
+                    <label>Town</label>
+                    <Field
+                      value={values.town}
+                      name="town"
+                      component={Input}
+                      placeholder="Enter Town"
+                    />
+                  </div>
+                  <div className="col-lg-6 col-md-6 col-sm-6">
+                    <label>Postal Code</label>
+                    <Field
+                      value={values.postal_code}
+                      name="postal_code"
+                      component={Input}
+                      placeholder="Enter Postel Code"
+                    />
+                  </div>
+                </div>
+                <div className="form-group row">
                   {/* First Name */}
 
                   <div className="col-lg-6 col-md-6 col-sm-6">
@@ -314,7 +361,7 @@ export default function AddUser({
                   </div>
                 </div>
                 <div className="form-group row">
-                  <div className="col-lg-12 col-md-12 col-sm-12">
+                  <div className="col-lg-6 col-md-6 col-sm-6">
                     <label>Enter Emergency Contact Name</label>
                     <Field
                       value={values.emergency_contact_name}
@@ -323,7 +370,23 @@ export default function AddUser({
                       placeholder="Enter Emergency Contact Name"
                     />
                   </div>
+
+                  <div className="col-lg-6 col-md-6 col-sm-6">
+                    <label>Password</label>
+                    <Field
+                      value={values.password}
+                      name="password"
+                      component={Input}
+                      // onChange={(e) => {
+                      //   setFieldValue("password", generateRandomPassword())
+                      // }}
+                      placeholder="Enter Password"
+                    />
+                  </div>
                 </div>
+                {/* <div className="form-group row">
+
+                </div> */}
                 <div className="form-group row">
                   {/* First Name */}
 
@@ -418,26 +481,7 @@ export default function AddUser({
                   status ?
                     <>
                       <div>
-                        <div className="form-group row">
-                          <div className="col-lg-6 col-md-6 col-sm-6">
-                            <label>Enter Town</label>
-                            <Field
-                              value={values.town}
-                              name="town"
-                              component={Input}
-                              placeholder="Enter Town"
-                            />
-                          </div>
-                          <div className="col-lg-6 col-md-6 col-sm-6">
-                            <label>Postal Code</label>
-                            <Field
-                              value={values.postal_code}
-                              name="postal_code"
-                              component={Input}
-                              placeholder="Enter Postel Code"
-                            />
-                          </div>
-                        </div>
+
                         <div className="form-group row">
                           <div className="col-lg-6 col-md-6 col-sm-6">
                             <label>Country</label>
@@ -499,7 +543,7 @@ export default function AddUser({
                               type="datetime-local"
                               className="form-control"
                               value={values.dvla_consent_start_date}
-                              onChange={(e)=>setFieldValue('dvla_consent_start_date',e.target.value)}
+                              onChange={(e) => setFieldValue('dvla_consent_start_date', e.target.value)}
                             />
                             {/* <Field
                               value={values.dvla_consent_start_date}
@@ -519,7 +563,7 @@ export default function AddUser({
                               type="datetime-local"
                               className="form-control"
                               value={values.dvla_consent_end_date}
-                              onChange={(e)=>setFieldValue('dvla_consent_end_date',e.target.value)}
+                              onChange={(e) => setFieldValue('dvla_consent_end_date', e.target.value)}
                             />
                             {/* <DatePickerField
                               name="dvla_consent_end_date"

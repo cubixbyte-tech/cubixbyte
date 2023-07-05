@@ -261,6 +261,7 @@ const AssignUsers = ({
                 } else if (data.metadata.success) {
                     Object.values(data.metadata.message).map(msg => {
                         toast.error(msg)
+                       
                         setAssignLoading(false)
 
                     })
