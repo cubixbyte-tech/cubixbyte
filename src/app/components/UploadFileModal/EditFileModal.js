@@ -31,6 +31,9 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
   useEffect(() => {
     if(item.type=='link'){
       setSelectedOption(item.html_tags==null?"link" :"linkbuilder")
+    }else{
+      setSelectedOption("")
+
     }
   }, [item])
   
@@ -109,6 +112,7 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
         console.log(err);
       });
   };
+  console.log(selectedOption)
 
   return (
     <Modal
