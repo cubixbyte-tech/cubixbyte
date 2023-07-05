@@ -42,8 +42,7 @@ const getUsers = () => {
 }
 
 const getAssignedUsers = (array, id) => {
-  console.log("ya chala?")
-  console.log(id)
+  
   fetch(`${baseUrl}/mgmt/file/${id}/assigned-users`, {
       method: "GET",
       headers: {
@@ -61,7 +60,7 @@ const getAssignedUsers = (array, id) => {
           for (let i = 0; i < data.payload.length; i++) {
               dummy[i] = data.payload[i].id
           }
-          // console.log(dummy,"this is dummy")
+          console.log(dummy,"this is dummy")
           // console.log(array,"yaha per userlist")
           // let arr=[70,21]
           let checkboxes = array;

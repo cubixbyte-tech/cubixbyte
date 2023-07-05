@@ -238,7 +238,7 @@ useEffect(() => {
         </Link>
       </div>
       <div class="c-dashboardInfo col-lg-3 col-md-6">
-      <Link to="/department">
+      <Link to="/holidaygroups">
         <div class="wrapder">
           <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">Pending Leaves<svg
               class="MuiSvgIcon-root-19" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="presentation">
