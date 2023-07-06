@@ -91,7 +91,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [selectedObject, setSelectedObject] = useState({});
   const [editDrawerModal, setEditDrawerModal] = useState(false);
   const [search, setSearch] = useState("")
-  const [copyUpdate,setCopyUpdate]=useState(false)
+  const [copyUpdate, setCopyUpdate] = useState(false)
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
   });
@@ -672,12 +672,12 @@ function RotaCalendarMobi({ rotaId }) {
           setTitle("");
           setConfirmModal(false);
 
-              if(!draft){
-      users_idss.map(id => {
-        SendNotifaction(title,isfullDay? `Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}`:`Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}  and ended at ${formatedEndTime} `,id,'')
-      })
-              }
-     
+          if (!draft) {
+            users_idss.map(id => {
+              SendNotifaction(title, isfullDay ? `Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}` : `Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}  and ended at ${formatedEndTime} `, id, '')
+            })
+          }
+
         } else if (!data.metadata.success) {
           Object.values(data.metadata.message).map((msg) => {
             toast.error(msg);
@@ -949,7 +949,7 @@ function RotaCalendarMobi({ rotaId }) {
             if (data.metadata.success) {
               toast.success(data.metadata.message);
             } else if (!data.metadata.success) {
-              Object.values(data.metadata.message).map(msg=>{
+              Object.values(data.metadata.message).map(msg => {
                 toast.error(msg);
 
               })
@@ -963,7 +963,7 @@ function RotaCalendarMobi({ rotaId }) {
         toast.error("Opps something wents wronge");
       });
 
-  
+
 
   };
   const dataSearch = usersList.filter((user) => {
@@ -975,9 +975,25 @@ function RotaCalendarMobi({ rotaId }) {
 
 
 
+  const onPublishClick = async () => {
+    const response = await fetch(`${baseUrl}/mgmt/publish-rota-shifts/${rotaId}`,{
+      headers:{
+        Authorization: `Bearer ${authtoken}`,
+
+      }
+    });
+    const data = await response.json();
+    if (data.metadata.success) {
+      toast.success(data.metadata.message)
+    } else if (!data.metadata.success) {
+      Object.values(data.metadata.message).map(msg => {
+        toast.error(msg)
+      })
+    }
+
+  }
 
 
-  console.log(dataSearch)
 
 
   return (
@@ -1018,16 +1034,16 @@ function RotaCalendarMobi({ rotaId }) {
         </div>
         <div className="col-md-2 mt-9">
           <label>
-          
+
           </label>
-          <Switcher onChange={(e)=>setCopyUpdate(e)} checkedChildren="Copy" unCheckedChildren="Update" />
+          <Switcher onChange={(e) => setCopyUpdate(e)} checkedChildren="Copy" unCheckedChildren="Update" />
         </div>
 
         <div onClick={() => setIsDrawerOpen(true)} className="col-md-2 text-right mt-7">
           <button className="btn btn-primary">Add shift</button>
         </div>
         <div className="col-md-2 text-right mt-7">
-          <button className="btn btn-primary">Publish</button>
+          <button onClick={onPublishClick} className="btn btn-primary">Publish</button>
         </div>
       </div>
 
@@ -1065,9 +1081,9 @@ function RotaCalendarMobi({ rotaId }) {
               console.log(e, "sth discription likh dena koi")
             }
             onEventDragEnd={(e) => {
-              if(copyUpdate){
+              if (copyUpdate) {
                 handleDrage(e.event)
-              }else{
+              } else {
                 handleMove(e.event)
               }
             }}

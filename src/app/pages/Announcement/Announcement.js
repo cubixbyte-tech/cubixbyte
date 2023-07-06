@@ -183,7 +183,7 @@ export function Announcement() {
         </>
       </Card>
       <Modal
-        size="lg"
+        size="xl"
         animation={true}
         show={addModal}>
         <Modal.Header>

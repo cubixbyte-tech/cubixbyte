@@ -153,13 +153,12 @@ const UploadFileModel = ({
         if (values.type == 'file') {
             formData.append('file', values.file)
         }
-        if (values.type == 'link' && selectedOption=="linkbuilder") {
+        if (values.type == "page_builder") {
             formData.append('html_tags', value)
         }
-        if (values.type == 'link' && selectedOption=="link") {
+        if (values.type == 'link') {
             formData.append('link', values.link)
         }
-
 
         let url = `${baseUrl}/mgmt/folder/${id}/files`
         fetch(url, {
@@ -199,6 +198,24 @@ const UploadFileModel = ({
                 console.log(err)
             })
     }
+
+
+    const toolbarOptions = [
+        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+        ['bold', 'italic', 'underline', 'strike'],
+        ['blockquote', 'code-block'],
+        [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+        [{ 'script': 'sub' }, { 'script': 'super' }],
+        [{ 'indent': '-1' }, { 'indent': '+1' }],
+        [{ 'direction': 'rtl' }],
+        [{ 'size': ['small', false, 'large', 'huge'] }],
+        [{ 'color': [] }, { 'background': [] }],
+        [{ 'font': [] }],
+        [{ 'align': [] }],
+        ['link', 'image', 'video'],
+        ['clean']
+      ];
+
 
 
     return (
@@ -244,6 +261,7 @@ const UploadFileModel = ({
                                     <option value="">Select Type</option>
                                     <option value="file">File</option>
                                     <option value="link">Link</option>
+                                    <option value="page_builder">Page Builder</option>
                                 </Field>
                                 <ErrorMessage name="type" component="div" className="text-danger" />
                             </div>
@@ -264,34 +282,23 @@ const UploadFileModel = ({
                                 </div>
                             )}
 
-                            {
+                            {/* {
                                 values.type == 'link' &&
                                 <div className="btn-group" data-toggle="buttons">
                                     <label onClick={()=>setSelectedOption('link')} className={`btn btn-secondary ${selectedOption === 'link' ? 'btn btn-primary' : ''}`}>
-                                        {/* <input
-                                            type="radio"
-                                            value="link"
-                                            className='mt-2'
-                                            checked={selectedOption === 'link'}
-                                            onChange={handleOptionChange}
-                                        /> */}
+                              
                                         Link
                                     </label>
                                     <label onClick={()=>setSelectedOption('linkbuilder')} className={`btn btn-secondary ${selectedOption === 'linkbuilder' ? 'btn btn-primary' : ''}`}>
-                                        {/* <input
-                                            type="radio"
-                                            value="linkbuilder"
-                                            checked={selectedOption === 'linkbuilder'}
-                                            onChange={handleOptionChange}
-                                        /> */}
+                                   
                                         Page Builder
                                     </label>
 
                                 </div>
 
-                            }
+                            } */}
 
-                            {selectedOption === 'link' && (
+                            {values.type === 'link' && (
                                 <div className="form-group">
                                     <label htmlFor="link">Link:</label>
                                     <Field
@@ -305,8 +312,13 @@ const UploadFileModel = ({
                             )}
 
                             {
-                                selectedOption === 'linkbuilder' &&
-                                <ReactQuill theme="snow" value={value} onChange={setValue} />
+                                values.type === 'page_builder' &&
+                                <ReactQuill
+                                    modules={{
+                                        toolbar: toolbarOptions
+                                    }}
+                                    formats={null}
+                                    theme="snow" value={value} onChange={setValue} />
                             }
 
                         </Modal.Body>

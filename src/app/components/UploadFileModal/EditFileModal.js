@@ -29,14 +29,14 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
     setLoading(false);
   };
   useEffect(() => {
-    if(item.type=='link'){
-      setSelectedOption(item.html_tags==null?"link" :"linkbuilder")
-    }else{
+    if (item.type == 'link') {
+      setSelectedOption(item.html_tags == null ? "link" : "linkbuilder")
+    } else {
       setSelectedOption("")
 
     }
   }, [item])
-  
+
 
   const initialValues = {
     title: item.title,
@@ -67,10 +67,10 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
     if (values.type == "file") {
       formData.append("file", values.file);
     }
-    if (values.type == "link" && selectedOption == "linkbuilder") {
+    if (values.type == "page_builder") {
       formData.append("html_tags", value);
     }
-    if (values.type == "link" && selectedOption == "link") {
+    if (values.type == "link") {
       formData.append("link", values.link);
     }
 
@@ -114,13 +114,32 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
   };
   console.log(selectedOption)
 
+
+
+  const toolbarOptions = [
+    [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+    ['bold', 'italic', 'underline', 'strike'],
+    ['blockquote', 'code-block'],
+    [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+    [{ 'script': 'sub' }, { 'script': 'super' }],
+    [{ 'indent': '-1' }, { 'indent': '+1' }],
+    [{ 'direction': 'rtl' }],
+    [{ 'size': ['small', false, 'large', 'huge'] }],
+    [{ 'color': [] }, { 'background': [] }],
+    [{ 'font': [] }],
+    [{ 'align': [] }],
+    ['link', 'image', 'video'],
+    ['clean']
+  ];
+
+
   return (
     <Modal
       show={visible}
       centered
       animation
       size="lg"
-      //  dialogAs={'animate'}
+    //  dialogAs={'animate'}
     >
       <Modal.Header closeButton={true}>
         <Modal.Title>Edit File/Link</Modal.Title>
@@ -139,12 +158,12 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
               <div className="form-group">
                 <label htmlFor="title">Title:</label>
                 <Field
-                                    id="title"
-                                    name="title"
-                                    type="text"
+                  id="title"
+                  name="title"
+                  type="text"
 
-                                    className="form-control"
-                                />
+                  className="form-control"
+                />
                 <ErrorMessage
                   name="title"
                   component="div"
@@ -162,7 +181,7 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
                 >
                   <option value="">Select Type</option>
                   <option value="file">File</option>
-                  <option  value="link">Link</option>
+                  <option value="link">Link</option>
                 </Field>
                 <ErrorMessage
                   name="type"
@@ -187,46 +206,33 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
                     component="div"
                     className="text-danger"
                   />
-                       <div>
-                </div>
+                  <div>
+                  </div>
                 </div>
               )}
-
+              {/* 
               {values.type == "link" && (
                 <div className="btn-group" data-toggle="buttons">
                   <label
                     onClick={() => setSelectedOption("link")}
-                    className={`btn btn-secondary ${
-                      selectedOption === "link" ? "btn btn-primary" : ""
-                    }`}
+                    className={`btn btn-secondary ${selectedOption === "link" ? "btn btn-primary" : ""
+                      }`}
                   >
-                    {/* <input
-                                            type="radio"
-                                            value="link"
-                                            className='mt-2'
-                                            checked={selectedOption === 'link'}
-                                            onChange={handleOptionChange}
-                                        /> */}
+
                     Link
                   </label>
                   <label
                     onClick={() => setSelectedOption("linkbuilder")}
-                    className={`btn btn-secondary ${
-                      selectedOption === "linkbuilder" ? "btn btn-primary" : ""
-                    }`}
+                    className={`btn btn-secondary ${selectedOption === "linkbuilder" ? "btn btn-primary" : ""
+                      }`}
                   >
-                    {/* <input
-                                            type="radio"
-                                            value="linkbuilder"
-                                            checked={selectedOption === 'linkbuilder'}
-                                            onChange={handleOptionChange}
-                                        /> */}
+
                     Page Builder
                   </label>
                 </div>
-              )}
+              )} */}
 
-              {selectedOption === "link" && (
+              {values.type === "link" && (
                 <div className="form-group">
                   <label htmlFor="link">Link:</label>
                   <Field
@@ -243,8 +249,14 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
                 </div>
               )}
 
-              {selectedOption === "linkbuilder" && (
-                <ReactQuill theme="snow" value={value} onChange={setValue} />
+              {values.type === "page_builder" && (
+                <ReactQuill
+
+                  modules={{
+                    toolbar: toolbarOptions
+                  }}
+                  formats={null}
+                  theme="snow" value={value} onChange={setValue} />
               )}
             </Modal.Body>
             <Modal.Footer>
