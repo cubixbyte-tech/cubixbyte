@@ -58,7 +58,13 @@ export function StatusDropdown({ userId, statusList, item, reload, leaveApps, up
                             setbuttonLoading(false)
                             let found = statusList.find(item => item.value == status.value)
                             console.log(found);
-                            SendNotifaction('Leave Status Updated', `Your Leave updated to ${found.name}`, item.id)
+                            const extraData ={
+
+                                type:'update_leave_status',
+                                userId:item.id,
+                                // leave_id:
+                            }
+                            SendNotifaction('Leave Status Updated', `Your Leave updated to ${found.name}`, item.id,'',extraData)
                         }
                         else if (!res.metadata.success) {
                             Object.values(res.metadata.message).map(msg => {

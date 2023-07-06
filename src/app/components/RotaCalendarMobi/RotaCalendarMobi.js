@@ -674,7 +674,14 @@ function RotaCalendarMobi({ rotaId }) {
 
           if (!draft) {
             users_idss.map(id => {
-              SendNotifaction(title, isfullDay ? `Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}` : `Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}  and ended at ${formatedEndTime} `, id, '')
+
+              const extraData = {
+                type: 'create_shift',
+                userId: id
+              }
+
+
+              SendNotifaction(title, isfullDay ? `Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}` : `Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}  and ended at ${formatedEndTime} `, id, '',extraData)
             })
           }
 
@@ -976,8 +983,8 @@ function RotaCalendarMobi({ rotaId }) {
 
 
   const onPublishClick = async () => {
-    const response = await fetch(`${baseUrl}/mgmt/publish-rota-shifts/${rotaId}`,{
-      headers:{
+    const response = await fetch(`${baseUrl}/mgmt/publish-rota-shifts/${rotaId}`, {
+      headers: {
         Authorization: `Bearer ${authtoken}`,
 
       }

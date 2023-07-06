@@ -274,7 +274,12 @@ export default function AllPendingLeaves() {
           if (res.metadata) {
             if (res.metadata.success) {
               toast.success(res.metadata.message);
-              SendNotifaction("Leave Status Updated", `Your ${selectedObj.type.name} updated to Approved. Your ${selectedObj.type.name} starts from ${selectedObj.start_date} and ended on ${selectedObj.end_date}`,selectedObj.user_id,'')
+
+              const extraData = {
+                type: 'accpet_leave',
+                userId:selectedObj.user_id
+              }
+              SendNotifaction("Leave Status Updated", `Your ${selectedObj.type.name} updated to Approved. Your ${selectedObj.type.name} starts from ${selectedObj.start_date} and ended on ${selectedObj.end_date}`, selectedObj.user_id, '',extraData)
               setconfirmModel(false)
               // getLeaveDetails()
               // updateArray(status)
@@ -359,8 +364,8 @@ export default function AllPendingLeaves() {
   });
 
 
-console.log("brand",brands)
-console.log("selected object",selectedObj)
+  console.log("brand", brands)
+  console.log("selected object", selectedObj)
   return (
     <>
       {loading ? <LinearProgress /> : null}
@@ -478,7 +483,7 @@ console.log("selected object",selectedObj)
             <div className="col-md-6">
               {selectedObj?.type?.name}
             </div>
-              
+
             <div className="col-md-6">
               <b>Paid</b>
             </div>
