@@ -114,7 +114,7 @@ export default function AddUser({
     fair_processing_declaration: "",
     dvla_consent_start_date: "",
     dvla_consent_end_date: "",
-    password: generateRandomPassword()
+    password: ''
 
     // status: status ? 1 : 0
   };
@@ -197,6 +197,14 @@ export default function AddUser({
 
 
 
+
+  // let title =['title','title','title'] 
+  // let title =['des','title','title'] 
+
+
+
+
+
   function generateRandomPassword() {
     const length = 8; // Length of the password (excluding "shl")
     const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-_=+[{]}\\|;:\'",<.>/?'; // Available characters
@@ -247,7 +255,7 @@ export default function AddUser({
                   {/* First Name */}
 
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Enter First Name</label>
+                    <label>First Name</label>
                     <Field
                       value={values.first_name}
                       name="first_name"
@@ -262,7 +270,7 @@ export default function AddUser({
                     />
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Enter Last Name</label>
+                    <label>Last Name</label>
                     <Field
                       value={values.last_name}
                       name="last_name"
@@ -271,6 +279,7 @@ export default function AddUser({
                         setFieldValue("last_name", e.target.value)
                         console.log(e.target.value)
                         setFieldValue("username", generateUsername(`${values.first_name} ${e.target.value}`))
+                        setFieldValue("password", `shl-${values.first_name} ${e.target.value}`)
                       }}
                       placeholder="Enter Last Name"
                       maxLength={120}
@@ -281,7 +290,7 @@ export default function AddUser({
                   {/* First Name */}
 
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Enter User Name</label>
+                    <label> User Name</label>
                     <Field
                       value={values.username}
                       name="username"
@@ -292,7 +301,7 @@ export default function AddUser({
                     />
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Enter Email Address</label>
+                    <label> Email Address</label>
                     <Field
                       value={values.email}
                       name="email"
@@ -350,7 +359,7 @@ export default function AddUser({
                 </div>
                 <div className="form-group row">
                   <div className="col-lg-12 col-md-12 col-sm-12">
-                    <label>Enter Home Address</label>
+                    <label> Home Address</label>
                     <Field
                       value={values.address}
                       name="address"
@@ -362,7 +371,7 @@ export default function AddUser({
                 </div>
                 <div className="form-group row">
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Enter Emergency Contact Name</label>
+                    <label> Emergency Contact Name</label>
                     <Field
                       value={values.emergency_contact_name}
                       name="emergency_contact_name"
@@ -378,7 +387,7 @@ export default function AddUser({
                       name="password"
                       component={Input}
                       // onChange={(e) => {
-                      //   setFieldValue("password", generateRandomPassword())
+                      //   setFieldValue("password", `shl-${values.username}`)
                       // }}
                       placeholder="Enter Password"
                     />
