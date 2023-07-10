@@ -279,7 +279,7 @@ export default function AddUser({
                         setFieldValue("last_name", e.target.value)
                         console.log(e.target.value)
                         setFieldValue("username", generateUsername(`${values.first_name} ${e.target.value}`))
-                        setFieldValue("password", `shl-${values.first_name} ${e.target.value}`)
+                        setFieldValue("password", `shl-${values.first_name}${e.target.value}`)
                       }}
                       placeholder="Enter Last Name"
                       maxLength={120}
@@ -384,6 +384,7 @@ export default function AddUser({
                     <label>Password</label>
                     <Field
                       value={values.password}
+                      readOnly
                       name="password"
                       component={Input}
                       // onChange={(e) => {
