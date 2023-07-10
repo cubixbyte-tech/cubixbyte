@@ -9,6 +9,7 @@ import { baseUrl } from '../../../services/config';
 import { toast } from 'react-hot-toast';
 import DeleteIcon from '@material-ui/icons/Delete';
 import { CloseCircleFilled, PlusCircleFilled, MinusCircleFilled } from '@ant-design/icons'
+import { Image } from 'antd';
 
 const EditAnnoucment = ({
   onHide, reload, editItem
@@ -19,7 +20,7 @@ const EditAnnoucment = ({
   const [image, setimage] = useState('')
   const [imgShow, setimgShow] = useState('')
   const [imgError, setimgError] = useState('')
-  const [boxes, setBoxes] = useState([{ title: '', description: '', link: '', image: null }]);
+  const [boxes, setBoxes] = useState([{ title: '', description: '', link: '', image: null,imagePreview:"" }]);
   const [deletedArray,setDeletedArray]=useState([])
 
   const authtoken = localStorage.getItem("userToken");
@@ -48,7 +49,8 @@ const EditAnnoucment = ({
          title:item.title,
          description:item.description,
          link:item.link=="undefined"?"":item.link,
-         image:""
+         image:"",
+         imagePreview:item.image.url
         })
     })
     setBoxes(array)
@@ -57,6 +59,8 @@ const EditAnnoucment = ({
 //   boxes[i].description=editItem[i].description
 //   boxes[i].link=editItem[i].link
 //  }
+  }else{
+    setimgShow(editItem[0].image.url)
   }
   }, [editItem])
 
@@ -90,26 +94,75 @@ const EditAnnoucment = ({
     const fdata = new FormData();
     // fdata.append("title", values.title);
     // fdata.append("description", values.description);
-    fdata.append("type", values.type);
+    // fdata.append("type", values.type);
    if(values.type==1){
-    for (let i = 0; i < boxes.length; i++) {
-    //   fdata.append(`edit_ids[${i}]`,boxes[i].id);
-      fdata.append(`title[${i}]`,boxes[i].title);
-      fdata.append(`description[${i}]`,boxes[i].description);
-      fdata.append(`link[${i}]`,boxes[i].link);
-      fdata.append(`image[${i}]`,boxes[i].image);
+  const updateObjects=  boxes.filter((item)=>{
+      if(item.id){
+        delete item.imagePreview;
+        return item
+      }
+    })
+  const newObjects=  boxes.filter((item)=>{
+      if(!item.id){
+        delete item.imagePreview;
+        item['type']= values.type
+        return item
+      }
+    })
+  
+   
+   
+ for (let i = 0; i < updateObjects.length; i++) {
+      for (let key of Object.keys(updateObjects[i])) {
+        fdata.append(`update_announcement[${i}][${key}]`, updateObjects[i][key]);
+      }
     }
-    for (let i = 0; i < editItem.length; i++) {
-      fdata.append(`edit_ids[${i}]`,boxes[i].id);
+ for (let i = 0; i < newObjects.length; i++) {
+      for (let key of Object.keys(newObjects[i])) {
+        fdata.append(`add_announcement[${i}][${key}]`, newObjects[i][key]);
+      }
+    }
+
+
+    /////pahla wala
+    // for (let i = 0; i < boxes.length; i++) {
+    // //   fdata.append(`edit_ids[${i}]`,boxes[i].id);
+    //   fdata.append(`title[${i}]`,boxes[i].title);
+    //   fdata.append(`description[${i}]`,boxes[i].description);
+    //   fdata.append(`link[${i}]`,boxes[i].link);
+    //   fdata.append(`image[${i}]`,boxes[i].image);
+    // }
+    // for (let i = 0; i < editItem.length; i++) {
+    //   fdata.append(`edit_ids[${i}]`,boxes[i].id);
+    // }
+   }else{
+    const dummy=[
+      {
+        id:editItem[0].id,
+        title:values.title,
+        description:values.description,
+        link:values.link,
+        image:images || '',
+      }
+    ]
+    for (let i = 0; i < dummy.length; i++) {
+      for (let key of Object.keys(dummy[i])) {
+        fdata.append(`update_announcement[${i}][${key}]`, dummy[i][key]);
+      }
+    }
+    // fdata.append(`edit_ids[${i}]`,boxes[i].id);
+    // fdata.append(`title[${0}]`,values.title);
+    // fdata.append(`description[${0}]`,values.description);
+    // fdata.append(`link[${0}]`,values.link);
+    // fdata.append(`image[${0}]`,images || '');
+   }
+   if(deletedArray.length>0){
+     for (let i = 0; i < deletedArray.length; i++) {
+      fdata.append(`delete_ids[${i}]`,deletedArray[i]);
     }
    }else{
-    fdata.append(`edit_ids[${0}]`,editItem[0].id);
-    fdata.append(`title[${0}]`,values.title);
-    fdata.append(`description[${0}]`,values.description);
-    fdata.append(`link[${0}]`,values.link);
-    fdata.append(`image[${0}]`,images);
+    fdata.append(`delete_ids[${0}]`,'');
    }
-   fdata.append(`delete_ids[${0}]`,'');
     
     // for (let i = 0; i < boxes.length; i++) {
     //   for (let key of Object.keys(boxes[i])) {
@@ -133,7 +186,8 @@ const EditAnnoucment = ({
       console.log(pair[0] + ", " + pair[1]);
     }
 
-
+    const sliderUrl="mgmt/announcement/update"
+    const simpleUrl=`/announcement/static/${editItem[0].id}/update`
     fetch(`${baseUrl}/mgmt/announcement/update`, {
       method: "POST",
       headers: {
@@ -214,6 +268,7 @@ const EditAnnoucment = ({
   const handleFileChange = (index, file) => {
     const updatedBoxes = [...boxes];
     updatedBoxes[index].image = file;
+    updatedBoxes[index].imagePreview = file;
     setBoxes(updatedBoxes);
   };
 
@@ -310,14 +365,19 @@ const EditAnnoucment = ({
                           // arr.push(e.target.files[0])
                           // setimages(Object.values(e.target.files).concat(images))
                           setimages(e.target.files[0])
-
                           setimgShow(URL.createObjectURL(e.target.files[0]))
                         }} className='form-control' type='file'
 
                       // value={images}
                       />
-                    </>
+                        {
+                      imgShow?
+                      <img src={imgShow} alt='img' height={100} width={100}/>:
+                      ''
+                    }
 
+                    </>
+                  
                     :
                     <>
                       <div>
@@ -326,7 +386,7 @@ const EditAnnoucment = ({
                           <div></div>
                         </div>
                         {boxes.map((box, index) => (
-                          <div key={index} className='row mt-3'>
+                          <div key={index} className='row mt-3' style={{position:"relative"}}>
                             <div className='col-md-3'>
                               <input
                                 className='form-control'
@@ -354,13 +414,19 @@ const EditAnnoucment = ({
                                 placeholder="Link"
                               />
                             </div>
-                            <div className='col-md-3 mt-2'>
+                            <div className='col-md-3'>
+                            <label htmlFor={`fileImage${index}`} className='btn btn-primary'>
+                                 Choose Image
+                              </label>
                               <input
+                                style={{ display: "none" }}
                                 type="file"
+                                id={`fileImage${index}`}
                                 onChange={e => handleFileChange(index, e.target.files[0])}
                               />
+                             {box.imagePreview? <span style={{marginLeft:"10px"}}><Image className='myPreviewImage' src={typeof box.imagePreview=="string"?box.imagePreview: URL.createObjectURL(box.imagePreview)} alt='img'/></span>:''}
                             </div>
-                            <div className='col-md-3 mt-2' style={{ paddingLeft: "50px" }}>
+                            <div className={'col-md-3 mt-2'} style={{ paddingLeft: "50px",position:"absolute",top:"3px",right:"-17%" }}>
                               {boxes.length > 1 && (
                                 <MinusCircleFilled style={{ fontSize: "2rem", color: "red" }} onClick={() => removeInputBox(index,box.id)} />
                               )}
