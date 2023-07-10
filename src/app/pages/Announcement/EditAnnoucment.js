@@ -9,6 +9,7 @@ import { baseUrl } from '../../../services/config';
 import { toast } from 'react-hot-toast';
 import DeleteIcon from '@material-ui/icons/Delete';
 import { CloseCircleFilled, PlusCircleFilled, MinusCircleFilled } from '@ant-design/icons'
+import { Image } from 'antd';
 
 const EditAnnoucment = ({
   onHide, reload, editItem
@@ -19,7 +20,7 @@ const EditAnnoucment = ({
   const [image, setimage] = useState('')
   const [imgShow, setimgShow] = useState('')
   const [imgError, setimgError] = useState('')
-  const [boxes, setBoxes] = useState([{ title: '', description: '', link: '', image: null }]);
+  const [boxes, setBoxes] = useState([{ title: '', description: '', link: '', image: null,imagePreview:"" }]);
   const [deletedArray,setDeletedArray]=useState([])
 
   const authtoken = localStorage.getItem("userToken");
@@ -48,7 +49,8 @@ const EditAnnoucment = ({
          title:item.title,
          description:item.description,
          link:item.link=="undefined"?"":item.link,
-         image:""
+         image:"",
+         imagePreview:item.image.url
         })
     })
     setBoxes(array)
@@ -57,6 +59,8 @@ const EditAnnoucment = ({
 //   boxes[i].description=editItem[i].description
 //   boxes[i].link=editItem[i].link
 //  }
+  }else{
+    setimgShow(editItem[0].image.url)
   }
   }, [editItem])
 
@@ -214,6 +218,7 @@ const EditAnnoucment = ({
   const handleFileChange = (index, file) => {
     const updatedBoxes = [...boxes];
     updatedBoxes[index].image = file;
+    updatedBoxes[index].imagePreview = file;
     setBoxes(updatedBoxes);
   };
 
@@ -316,8 +321,14 @@ const EditAnnoucment = ({
 
                       // value={images}
                       />
-                    </>
+                        {
+                      imgShow?
+                      <img src={imgShow} alt='img' height={100} width={100}/>:
+                      ''
+                    }
 
+                    </>
+                  
                     :
                     <>
                       <div>
@@ -326,7 +337,7 @@ const EditAnnoucment = ({
                           <div></div>
                         </div>
                         {boxes.map((box, index) => (
-                          <div key={index} className='row mt-3'>
+                          <div key={index} className='row mt-3' style={{position:"relative"}}>
                             <div className='col-md-3'>
                               <input
                                 className='form-control'
@@ -354,13 +365,19 @@ const EditAnnoucment = ({
                                 placeholder="Link"
                               />
                             </div>
-                            <div className='col-md-3 mt-2'>
+                            <div className='col-md-3'>
+                            <label htmlFor={`fileImage${index}`} className='btn btn-primary'>
+                                 Choose Image
+                              </label>
                               <input
+                                style={{ display: "none" }}
                                 type="file"
+                                id={`fileImage${index}`}
                                 onChange={e => handleFileChange(index, e.target.files[0])}
                               />
+                             {box.imagePreview? <span style={{marginLeft:"10px"}}><Image className='myPreviewImage' src={typeof box.imagePreview=="string"?box.imagePreview: URL.createObjectURL(box.imagePreview)} alt='img'/></span>:''}
                             </div>
-                            <div className='col-md-3 mt-2' style={{ paddingLeft: "50px" }}>
+                            <div className={'col-md-3 mt-2'} style={{ paddingLeft: "50px",position:"absolute",top:"3px",right:"-17%" }}>
                               {boxes.length > 1 && (
                                 <MinusCircleFilled style={{ fontSize: "2rem", color: "red" }} onClick={() => removeInputBox(index,box.id)} />
                               )}

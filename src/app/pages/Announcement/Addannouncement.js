@@ -9,6 +9,7 @@ import { baseUrl } from '../../../services/config';
 import { toast } from 'react-hot-toast';
 import DeleteIcon from '@material-ui/icons/Delete';
 import { CloseCircleFilled, PlusCircleFilled, MinusCircleFilled } from '@ant-design/icons'
+import { Image } from 'antd';
 
 const Addannouncement = ({
   onHide, reload
@@ -292,7 +293,7 @@ const Addannouncement = ({
                           <div></div>
                         </div>
                         {boxes.map((box, index) => (
-                          <div key={index} className='row mt-3'>
+                          <div key={index} className='row mt-3' style={{position:"relative"}}>
                             <div className='col-md-3'>
                               <input
                                 className='form-control'
@@ -320,13 +321,19 @@ const Addannouncement = ({
                                 placeholder="Link"
                               />
                             </div>
-                            <div className='col-md-3 mt-2'>
+                            <div className='col-md-3'>
+                            <label htmlFor={`fileImage${index}`} className='btn btn-primary'>
+                                 Choose Image
+                              </label>
                               <input
+                                style={{ display: "none" }}
                                 type="file"
+                                id={`fileImage${index}`}
                                 onChange={e => handleFileChange(index, e.target.files[0])}
                               />
+                             {box.image? <span style={{marginLeft:"10px"}}><Image className='myPreviewImage' src={URL.createObjectURL(box.image)} alt='img'/></span>:''}
                             </div>
-                            <div className='col-md-3 mt-2' style={{ paddingLeft: "50px" }}>
+                            <div className={'col-md-3 mt-2'} style={{ paddingLeft: "50px",position:"absolute",top:"3px",right:"-17%" }}>
                               {boxes.length > 1 && (
                                 <MinusCircleFilled style={{ fontSize: "2rem", color: "red" }} onClick={() => removeInputBox(index)} />
                               )}

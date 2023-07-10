@@ -28,4 +28,15 @@
 .announceSlider>div>button{
   height: 398px;
 }
-
+.greaterleft{
+  left: -96px !important  ;
+}
+.lesserleft{
+  left: -66px !important;
+}
+.myPreviewImage{
+  height: 50px !important;
+  width: 50px !important;
+  border-radius: 100%;
+  // margin-left: 10px;
+}
