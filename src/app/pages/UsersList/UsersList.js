@@ -270,6 +270,7 @@ export default function UsersList() {
       fair_processing_declaration: values.fair_processing_declaration,
       dvla_consent_start_date: values.dvla_consent_start_date,
       dvla_consent_end_date: values.dvla_consent_end_date,
+      password:values.password
     }
 
 

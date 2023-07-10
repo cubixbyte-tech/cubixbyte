@@ -1,7 +1,7 @@
 import { serverKey } from "./constants";
 
 
-export const SendNotifaction = async (title, des, token, image) => {
+export const SendNotifaction = async (title, des, token, image,extraData) => {
   const notification = {
     body: des,
     title: title,
@@ -20,6 +20,7 @@ export const SendNotifaction = async (title, des, token, image) => {
     body: JSON.stringify({
       notification: notification,
       to: `/topics/${token}`,
+      data:extraData
     }),
   })
     .then(response => response.json())
