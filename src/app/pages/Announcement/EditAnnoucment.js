@@ -94,26 +94,75 @@ const EditAnnoucment = ({
     const fdata = new FormData();
     // fdata.append("title", values.title);
     // fdata.append("description", values.description);
-    fdata.append("type", values.type);
+    // fdata.append("type", values.type);
    if(values.type==1){
-    for (let i = 0; i < boxes.length; i++) {
-    //   fdata.append(`edit_ids[${i}]`,boxes[i].id);
-      fdata.append(`title[${i}]`,boxes[i].title);
-      fdata.append(`description[${i}]`,boxes[i].description);
-      fdata.append(`link[${i}]`,boxes[i].link);
-      fdata.append(`image[${i}]`,boxes[i].image);
+  const updateObjects=  boxes.filter((item)=>{
+      if(item.id){
+        delete item.imagePreview;
+        return item
+      }
+    })
+  const newObjects=  boxes.filter((item)=>{
+      if(!item.id){
+        delete item.imagePreview;
+        item['type']= values.type
+        return item
+      }
+    })
+  
+   
+   
+ for (let i = 0; i < updateObjects.length; i++) {
+      for (let key of Object.keys(updateObjects[i])) {
+        fdata.append(`update_announcement[${i}][${key}]`, updateObjects[i][key]);
+      }
     }
-    for (let i = 0; i < editItem.length; i++) {
-      fdata.append(`edit_ids[${i}]`,boxes[i].id);
+ for (let i = 0; i < newObjects.length; i++) {
+      for (let key of Object.keys(newObjects[i])) {
+        fdata.append(`add_announcement[${i}][${key}]`, newObjects[i][key]);
+      }
+    }
+
+
+    /////pahla wala
+    // for (let i = 0; i < boxes.length; i++) {
+    // //   fdata.append(`edit_ids[${i}]`,boxes[i].id);
+    //   fdata.append(`title[${i}]`,boxes[i].title);
+    //   fdata.append(`description[${i}]`,boxes[i].description);
+    //   fdata.append(`link[${i}]`,boxes[i].link);
+    //   fdata.append(`image[${i}]`,boxes[i].image);
+    // }
+    // for (let i = 0; i < editItem.length; i++) {
+    //   fdata.append(`edit_ids[${i}]`,boxes[i].id);
+    // }
+   }else{
+    const dummy=[
+      {
+        id:editItem[0].id,
+        title:values.title,
+        description:values.description,
+        link:values.link,
+        image:images || '',
+      }
+    ]
+    for (let i = 0; i < dummy.length; i++) {
+      for (let key of Object.keys(dummy[i])) {
+        fdata.append(`update_announcement[${i}][${key}]`, dummy[i][key]);
+      }
+    }
+    // fdata.append(`edit_ids[${i}]`,boxes[i].id);
+    // fdata.append(`title[${0}]`,values.title);
+    // fdata.append(`description[${0}]`,values.description);
+    // fdata.append(`link[${0}]`,values.link);
+    // fdata.append(`image[${0}]`,images || '');
+   }
+   if(deletedArray.length>0){
+     for (let i = 0; i < deletedArray.length; i++) {
+      fdata.append(`delete_ids[${i}]`,deletedArray[i]);
     }
    }else{
-    fdata.append(`edit_ids[${0}]`,editItem[0].id);
-    fdata.append(`title[${0}]`,values.title);
-    fdata.append(`description[${0}]`,values.description);
-    fdata.append(`link[${0}]`,values.link);
-    fdata.append(`image[${0}]`,images);
+    fdata.append(`delete_ids[${0}]`,'');
    }
-   fdata.append(`delete_ids[${0}]`,'');
     
     // for (let i = 0; i < boxes.length; i++) {
     //   for (let key of Object.keys(boxes[i])) {
@@ -137,7 +186,8 @@ const EditAnnoucment = ({
       console.log(pair[0] + ", " + pair[1]);
     }
 
-
+    const sliderUrl="mgmt/announcement/update"
+    const simpleUrl=`/announcement/static/${editItem[0].id}/update`
     fetch(`${baseUrl}/mgmt/announcement/update`, {
       method: "POST",
       headers: {
@@ -315,7 +365,6 @@ const EditAnnoucment = ({
                           // arr.push(e.target.files[0])
                           // setimages(Object.values(e.target.files).concat(images))
                           setimages(e.target.files[0])
-
                           setimgShow(URL.createObjectURL(e.target.files[0]))
                         }} className='form-control' type='file'
 
