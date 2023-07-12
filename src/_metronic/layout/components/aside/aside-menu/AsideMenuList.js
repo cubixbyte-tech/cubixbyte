@@ -530,7 +530,18 @@ export function AsideMenuList({ layoutProps }) {
             :
             null
         }
-
+    
+            <li
+              className={`menu-item ${getMenuItemActive("/feed", false)}`}
+              aria-haspopup="true"
+            >
+              <NavLink className="menu-link" to="/feed">
+                <span className="svg-icon menu-icon">
+                  <SVG src={toAbsoluteUrl("/media/svg/icons/Home/Library.svg")} />
+                </span>
+                <span className="menu-text">Feeds</span>
+              </NavLink>
+            </li>
 
       </ul>
 

@@ -6,8 +6,8 @@ import * as Yup from "yup";
 import { toast } from "react-hot-toast";
 import { baseUrl } from "../../../services/config";
 
-import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css";
+// import ReactQuill from "react-quill";
+// import "react-quill/dist/quill.snow.css";
 import { Input } from "../../../_metronic/_partials/controls";
 import { useEffect } from "react";
 
@@ -249,7 +249,7 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
                 </div>
               )}
 
-              {values.type === "page_builder" && (
+              {/* {values.type === "page_builder" && (
                 <ReactQuill
 
                   modules={{
@@ -257,7 +257,7 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
                   }}
                   formats={null}
                   theme="snow" value={value} onChange={setValue} />
-              )}
+              )} */}
             </Modal.Body>
             <Modal.Footer>
               <button
