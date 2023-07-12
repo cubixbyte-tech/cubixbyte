@@ -257,6 +257,10 @@ const GroupHolidays = (props) => {
                             return Object.values(map);
                         },
                             {});
+                        if (!userone.leaves || userone.leaves.length === 0) {
+                            // Add 30 empty objects to "thisLeaves"
+                            userone["thisLeaves"] = Array(30).fill({});
+                        }
                         newData[userIndex] = userone;
                     });
 
@@ -727,11 +731,11 @@ const GroupHolidays = (props) => {
                                 var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2);
                                 var curr_date = ("0" + d.getDate()).slice(-2);
                                 let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`;
-                        
+
                                 let url = `${baseUrl}/mgmt/leave-group/${e.target.value}/leave-calendar`;
-                        
+
                                 setSelectedgroupId(e.target.value)
-                                getHolidaysCalendar(enddate,url)
+                                getHolidaysCalendar(enddate, url)
                             }}
                             className='form-control'
                             value={selectedgroupId}

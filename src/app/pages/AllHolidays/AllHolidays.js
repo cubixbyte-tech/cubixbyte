@@ -221,7 +221,7 @@ const AllHolidays = () => {
     const onPaginate = url;
 
 
-    fetch(url.includes("page") ? onPaginate : first, {
+    fetch(url?.includes("page") ? onPaginate : first, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -909,11 +909,14 @@ const AllHolidays = () => {
                             <p>
                               {/* Duration: */}
                               <b>{getNumberofdays(leav.start_date, leav.end_date)} {getNumberofdays(leav.start_date, leav.end_date) == 1 ? 'day' : 'days'}</b>
+                            &nbsp; {leav.start_date} to {leav.end_date}
+                            
                             </p>
                             <p style={{ marginBottom: "0" }}>
                               {leav?.type?.name}
                             </p>
                           </div>
+                          
                           <div className="col-md-4 text-center">
                             <p
                               className={
@@ -929,6 +932,7 @@ const AllHolidays = () => {
                             </p>
                           </div>
                         </div>
+                        
                       </div>
                     </CardContent>
                   </Card>

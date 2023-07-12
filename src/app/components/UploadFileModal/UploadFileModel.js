@@ -5,6 +5,12 @@ import { Formik, Form, Field, ErrorMessage, } from "formik";
 import * as Yup from "yup";
 import { toast } from 'react-hot-toast';
 import { baseUrl } from '../../../services/config';
+
+import ReactQuill from 'react-quill';
+import 'react-quill/dist/quill.snow.css';
+
+
+
 const UploadFileModel = ({
     visible,
     id,
@@ -16,7 +22,14 @@ const UploadFileModel = ({
 
     const [loading, setLoading] = useState(false);
     const authtoken = localStorage.getItem("userToken");
+    const [value, setValue] = useState('');
+    const [selectedOption, setSelectedOption] = useState('');
 
+
+
+    const handleOptionChange = (event) => {
+        setSelectedOption(event.target.value);
+    };
     const enableLoading = () => {
         setLoading(true);
     };
@@ -42,11 +55,11 @@ const UploadFileModel = ({
             then: Yup.mixed().required('Please select a file'),
             otherwise: Yup.mixed()
         }),
-        link: Yup.string().when('type', {
-            is: 'link',
-            then: Yup.string().required('Please enter a link'),
-            otherwise: Yup.string()
-        })
+        // link: Yup.string().when('type', {
+        //     is: 'link',
+        //     then: Yup.string().required('Please enter a link'),
+        //     otherwise: Yup.string()
+        // })
     });
 
 
@@ -140,10 +153,12 @@ const UploadFileModel = ({
         if (values.type == 'file') {
             formData.append('file', values.file)
         }
+        if (values.type == "page_builder") {
+            formData.append('html_tags', value)
+        }
         if (values.type == 'link') {
             formData.append('link', values.link)
         }
-
 
         let url = `${baseUrl}/mgmt/folder/${id}/files`
         fetch(url, {
@@ -160,10 +175,10 @@ const UploadFileModel = ({
                     disableLoading()
                     reload()
                     closeModel()
+                    setValue('')
                     // resetForm()
                 } else if (!data.metadata.success) {
                     if (toString.call(data.metadata.message) == "[object Array]") {
-
                         Object.values(data.metadata.message).map(msg => {
                             toast.error(msg)
                         })
@@ -185,25 +200,44 @@ const UploadFileModel = ({
     }
 
 
+    const toolbarOptions = [
+        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+        ['bold', 'italic', 'underline', 'strike'],
+        ['blockquote', 'code-block'],
+        [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+        [{ 'script': 'sub' }, { 'script': 'super' }],
+        [{ 'indent': '-1' }, { 'indent': '+1' }],
+        [{ 'direction': 'rtl' }],
+        [{ 'size': ['small', false, 'large', 'huge'] }],
+        [{ 'color': [] }, { 'background': [] }],
+        [{ 'font': [] }],
+        [{ 'align': [] }],
+        ['link', 'image', 'video'],
+        ['clean']
+      ];
+
+
+
     return (
         <Modal
             show={visible}
             centered
             animation
+            size='lg'
         //  dialogAs={'animate'}
         >
             <Modal.Header closeButton={true}>
                 <Modal.Title>Upload File/Link</Modal.Title>
             </Modal.Header>
             <Formik
-                    initialValues={initialValues}
-                    validationSchema={LoginSchema}
-                    onSubmit={handleSubmit}
-                >
-                    {({ setFieldValue, values }) => (
-                        <Form>
-            <Modal.Body>
-        
+                initialValues={initialValues}
+                validationSchema={LoginSchema}
+                onSubmit={handleSubmit}
+            >
+                {({ setFieldValue, values }) => (
+                    <Form>
+                        <Modal.Body>
+
                             <div className="form-group">
                                 <label htmlFor="title">Title:</label>
                                 <Field
@@ -227,22 +261,11 @@ const UploadFileModel = ({
                                     <option value="">Select Type</option>
                                     <option value="file">File</option>
                                     <option value="link">Link</option>
+                                    <option value="page_builder">Page Builder</option>
                                 </Field>
                                 <ErrorMessage name="type" component="div" className="text-danger" />
                             </div>
 
-                            {values.type === 'link' && (
-                                <div className="form-group">
-                                    <label htmlFor="link">Link:</label>
-                                    <Field
-                                        id="link"
-                                        name="link"
-                                        type="text"
-                                        className="form-control"
-                                    />
-                                    <ErrorMessage name="link" component="div" className="text-danger" />
-                                </div>
-                            )}
 
                             {values.type === 'file' && (
                                 <div className="form-group">
@@ -259,17 +282,54 @@ const UploadFileModel = ({
                                 </div>
                             )}
 
-                           
-                  
-            </Modal.Body>
-            <Modal.Footer>
-            <button disabled={loading} type="submit" className="btn btn-primary">Submit</button>
+                            {/* {
+                                values.type == 'link' &&
+                                <div className="btn-group" data-toggle="buttons">
+                                    <label onClick={()=>setSelectedOption('link')} className={`btn btn-secondary ${selectedOption === 'link' ? 'btn btn-primary' : ''}`}>
+                              
+                                        Link
+                                    </label>
+                                    <label onClick={()=>setSelectedOption('linkbuilder')} className={`btn btn-secondary ${selectedOption === 'linkbuilder' ? 'btn btn-primary' : ''}`}>
+                                   
+                                        Page Builder
+                                    </label>
+
+                                </div>
+
+                            } */}
+
+                            {values.type === 'link' && (
+                                <div className="form-group">
+                                    <label htmlFor="link">Link:</label>
+                                    <Field
+                                        id="link"
+                                        name="link"
+                                        type="text"
+                                        className="form-control"
+                                    />
+                                    <ErrorMessage name="link" component="div" className="text-danger" />
+                                </div>
+                            )}
+
+                            {
+                                values.type === 'page_builder' &&
+                                <ReactQuill
+                                    modules={{
+                                        toolbar: toolbarOptions
+                                    }}
+                                    formats={null}
+                                    theme="snow" value={value} onChange={setValue} />
+                            }
+
+                        </Modal.Body>
+                        <Modal.Footer>
+                            <button disabled={loading} type="submit" className="btn btn-primary">Submit</button>
                             <div onClick={closeModel} className="btn btn-danger ml-2">Close</div>
-                {/* <button onClick={closeModel} className="btn btn-danger">Close</button> */}
-            </Modal.Footer>
-            </Form>
-                    )}
-                </Formik>
+                            {/* <button onClick={closeModel} className="btn btn-danger">Close</button> */}
+                        </Modal.Footer>
+                    </Form>
+                )}
+            </Formik>
         </Modal>
     )
 }

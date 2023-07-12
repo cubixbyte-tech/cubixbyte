@@ -20,6 +20,7 @@ import {
 import { useCustomersUIContext } from "../../modules/ECommerce/pages/customers/CustomersUIContext";
 import { baseUrl } from "../../../services/config";
 import { toast } from "react-hot-toast";
+import { SendNotifaction } from "../../../services/SendNotifaction";
 
 
 
@@ -46,7 +47,7 @@ export default function AllPendingLeaves() {
   const [emailsearch, setemailsearch] = useState('')
   const [role_name, setrole_name] = useState('')
   const [selectedObj, setSelectedObj] = useState({})
-
+  const [confirmModel, setconfirmModel] = useState(false)
   useEffect(() => {
     getAllBrands()
   }, [])
@@ -85,11 +86,11 @@ export default function AllPendingLeaves() {
 
   const getAllBrands = () => {
     setloading(true)
-    fetch(`${baseUrl}/mgmt/leave-applications`, {
+    fetch(`${baseUrl}/mgmt/pending-leave-applications`, {
       method: "GET",
       headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
+        // Accept: "application/json",
+        // "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
     })
@@ -99,21 +100,21 @@ export default function AllPendingLeaves() {
         setloading(false)
         console.log("brands List", data.payload);
 
-        let filteredApplications = data.payload.map((user) => {
-          user.leave_applications = user.leave_applications.filter(
-            (application) => application.status === "PENDING"
-          );
-          return user;
-        });
+        // let filteredApplications = data.payload.map((user) => {
+        //   user.leave_applications = user.leave_applications.filter(
+        //     (application) => application.status === "PENDING"
+        //   );
+        //   return user;
+        // });
 
 
-        // console.log(filteredApplications);
-
-        const leaveApplications = filteredApplications.flatMap(item => item.leave_applications);
 
 
-        console.log("filterddd", leaveApplications)
-        setBrands(leaveApplications)
+        // const leaveApplications = filteredApplications.flatMap(item => item.leave_applications);
+
+
+        // console.log("filterddd", leaveApplications)
+        setBrands(data.payload)
       })
       .catch((err) => {
         setloading(false)
@@ -131,20 +132,19 @@ export default function AllPendingLeaves() {
 
     // },
     {
-      dataField: "type",
-      text: "Name",
+      dataField: "username",
+      text: "User Name",
       sort: true,
       // sortCaret: sortCaret,
       formatter: (row, cell) =>
 
       // let filterd = cell.leave_applications.filter(lea=>lea.)
 
-
       (<span
       // className={`label label-inline`}
       >
         {/* {console.log("filhal row", cell)} */}
-        {cell?.type?.name}
+        {cell?.username}
       </span>
       )
     },
@@ -247,7 +247,9 @@ export default function AllPendingLeaves() {
   const openEdit = (item) => {
 
     console.log(item)
-    onStatusChange(item.id)
+    setSelectedObj(item)
+    setconfirmModel(true)
+    // onStatusChange(item.id)
     // setEditItem(item)
     // seteditModal(true)
     // setaddModal(true)
@@ -255,8 +257,8 @@ export default function AllPendingLeaves() {
 
 
 
-  const onStatusChange = (id) => {
-    fetch(`${baseUrl}/mgmt/leave-applications/${id}?_method=PUT`, {
+  const onStatusChange = () => {
+    fetch(`${baseUrl}/mgmt/leave-applications/${selectedObj.id}?_method=PUT`, {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -272,9 +274,18 @@ export default function AllPendingLeaves() {
           if (res.metadata) {
             if (res.metadata.success) {
               toast.success(res.metadata.message);
+
+              const extraData = {
+                type: 'accpet_leave',
+                userId:selectedObj.user_id
+              }
+              SendNotifaction("Leave Status Updated", `Your ${selectedObj.type.name} updated to Approved. Your ${selectedObj.type.name} starts from ${selectedObj.start_date} and ended on ${selectedObj.end_date}`, selectedObj.user_id, '',extraData)
+              setconfirmModel(false)
               // getLeaveDetails()
               // updateArray(status)
               getAllBrands()
+              // SendNotifaction('Leave Status Updated', `Your Leave updated to ${'Approved'}`, item.id)
+
             }
             else if (!res.metadata.success) {
               if (Array.isArray(res.metadata.message)) {
@@ -283,7 +294,7 @@ export default function AllPendingLeaves() {
 
                 })
 
-              }else{
+              } else {
                 toast.error(res.metadata.message);
 
               }
@@ -353,7 +364,8 @@ export default function AllPendingLeaves() {
   });
 
 
-
+  console.log("brand", brands)
+  console.log("selected object", selectedObj)
   return (
     <>
       {loading ? <LinearProgress /> : null}
@@ -454,6 +466,37 @@ export default function AllPendingLeaves() {
       </Card>
 
 
+      <Modal
+        show={confirmModel}
+        centered
+        animation
+
+      >
+        <Modal.Header>
+          <Modal.Title>Are You Sure You Want To Approve This Leave?</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <div className="row">
+            <div className="col-md-6 text-dark">
+              <b>Leave Type</b>
+            </div>
+            <div className="col-md-6">
+              {selectedObj?.type?.name}
+            </div>
+
+            <div className="col-md-6">
+              <b>Paid</b>
+            </div>
+            <div className="col-md-6">
+              {selectedObj.paid ? 'Yes' : 'No'}
+            </div>
+          </div>
+        </Modal.Body>
+        <Modal.Footer>
+          <button onClick={() => setconfirmModel(false)} className="btn btn-danger">Cancel</button>
+          <button onClick={onStatusChange} className="btn btn-primary">Approve</button>
+        </Modal.Footer>
+      </Modal>
     </>
 
   );

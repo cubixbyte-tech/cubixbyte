@@ -99,7 +99,13 @@ export default function Dvla() {
         console.log("brands List", data.payload);
         let filterd = data.payload.filter(item => item.ttc_check == true)
         console.log(filterd)
-        setBrands(filterd)
+      const  result= filterd.map((item,i)=>{
+        item['sr']=i+1
+         return item
+      }
+        
+        )
+        setBrands(result)
       })
       .catch((err) => {
         setloading(false)
@@ -109,8 +115,8 @@ export default function Dvla() {
 
   const columns = [
     {
-      dataField: "id",
-      text: "ID",
+      dataField: "sr",
+      text: "sr.no",
       sort: true,
       // sortCaret: sortCaret,
 

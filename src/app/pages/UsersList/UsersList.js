@@ -171,7 +171,7 @@ export default function UsersList() {
     //   dataField: "address",
     //   text: "Home address",
     //   sort: true,
-     
+
 
     // },
     {
@@ -260,7 +260,17 @@ export default function UsersList() {
       employment_start_date: ddd,
       role_id: values.role_name,
       dob: ddd2,
-      ttc_check: status ? 1 : 0
+      ttc_check: status ? 1 : 0,
+      town: values.town,
+      postal_code: values.postal_code,
+      country: values.country,
+      driving_licence_number: values.driving_licence_number,
+      enquiring_companies: values.enquiring_companies,
+      request_purpose: values.request_purpose,
+      fair_processing_declaration: values.fair_processing_declaration,
+      dvla_consent_start_date: values.dvla_consent_start_date,
+      dvla_consent_end_date: values.dvla_consent_end_date,
+      password:values.password
     }
 
 

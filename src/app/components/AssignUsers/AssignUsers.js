@@ -26,7 +26,7 @@ const AssignUsers = ({
     postassignUrl
 }) => {
 
-
+    console.log(rotaId, "id")
 
     const user = useSelector(state => state.user.user)
 
@@ -36,6 +36,7 @@ const AssignUsers = ({
     const [assignLoading, setAssignLoading] = useState(false)
     const [selectedUsers, setSelectedUsers] = useState([])
 
+    const [departments, setDepartments] = useState([])
 
     const [checkallcheckbox, setcheckallcheckbox] = useState(false);
     const [allcampusstudent, setallcampusstudent] = useState([]);
@@ -46,11 +47,13 @@ const AssignUsers = ({
     const [checkedList, setCheckedList] = useState(defaultCheckedList);
     const [indeterminate, setIndeterminate] = useState(true);
     const [checkAll, setCheckAll] = useState(false);
+
     const onChange = (list) => {
         setCheckedList(list);
         setIndeterminate(!!list.length && list.length < plainOptions.length);
         setCheckAll(list.length === plainOptions.length);
     };
+
     const onCheckAllChange = (e) => {
         setCheckedList(e.target.checked ? plainOptions : []);
         setIndeterminate(false);
@@ -84,8 +87,60 @@ const AssignUsers = ({
 
 
     useEffect(() => {
-        getAllUsers()
+        getDepartments()
     }, [])
+
+
+    const getDepartments = () => {
+        fetch(`${baseUrl}/mgmt/departments`, {
+            method: "GET",
+            headers: {
+                // Accept: "application/json",
+                // "Content-Type": "application/json",
+                Authorization: `Bearer ${authtoken}`,
+            },
+        })
+            .then((res) => res.json())
+            .then((data) => {
+                // setUsersList(data.payload);
+                // setDepartments(data.payload)
+                let dummy = []
+                for (let i = 0; i < data.payload.length; i++) {
+                    dummy[i] = data.payload[i].id
+                }
+                // console.log(dummy,"this is dummy")
+                // console.log(array,"yaha per userlist")
+                // let arr=[70,21]
+                let checkboxes = data.payload;
+                data.payload.map((item, index) => {
+                    // if (dummy.includes(item.id)) {
+                    //     item["checked"] = true;
+                    //     item["selected"] = true;
+                    //     checkboxes[index] = item;
+                    // } else {
+                    item["checked"] = false;
+                    item["selected"] = false;
+                    checkboxes[index] = item;
+                    // }
+                });
+                setDepartments(checkboxes)
+
+            })
+            .catch((err) => {
+                setloading(false)
+                console.log(err);
+            });
+    }
+
+
+
+
+    useEffect(() => {
+        if (rotaId) {
+            getAllUsers()
+        }
+    }, [rotaId])
+
 
 
     const getAllUsers = () => {
@@ -103,15 +158,17 @@ const AssignUsers = ({
             .then((data) => {
 
                 // setUsersList(data.payload);
-                getAssignedUsers(data.payload)
-                setloading(false)
+                getAssignedUsers(data.payload, rotaId)
             })
             .catch((err) => {
                 setloading(false)
                 console.log(err);
             });
     };
-    const getAssignedUsers = (array) => {
+
+
+    const getAssignedUsers = (array, id) => {
+        console.log(id)
         fetch(getassignUrl, {
             method: "GET",
             headers: {
@@ -146,6 +203,7 @@ const AssignUsers = ({
                 });
                 console.log(checkboxes, "checkbox")
                 setUsersList(checkboxes)
+                setloading(false)
 
 
             })
@@ -158,14 +216,32 @@ const AssignUsers = ({
     const assignUsersToGroup = () => {
 
         setAssignLoading(true)
+
+        let selectedDepartments = departments.filter(deprt => deprt.checked == true)
+
+        const allUsers = selectedDepartments.reduce((acc, obj) => {
+            const userList = obj.users || []; // Get the 'users' list from each object
+            return acc.concat(userList); // Concatenate the user list to the final list
+        }, []);
+
+
+        let idd2 = allUsers.map(item => item.id)
+
         let filterdUsers = usersList.filter(item => item.checked == true)
         let ids = filterdUsers.map(item => item.id)
         console.log(ids)
 
 
+        let newarr = idd2.concat(ids)
+
+
+        const uniqueArray = [...new Set(newarr)];
+
+
+
         let formData = new FormData()
-        for (let i = 0; i < ids.length; i++) {
-            formData.append("user_ids[]", ids[i]);
+        for (let i = 0; i < uniqueArray.length; i++) {
+            formData.append(`user_ids[${i}]`, uniqueArray[i]);
         }
 
         fetch(postassignUrl, {
@@ -185,14 +261,16 @@ const AssignUsers = ({
                 } else if (data.metadata.success) {
                     Object.values(data.metadata.message).map(msg => {
                         toast.error(msg)
+                       
                         setAssignLoading(false)
 
                     })
-                } else {
-                    toast.error(`Something went wrong!`)
-                    setAssignLoading(false)
+                } 
+                // else {
+                //     toast.error(`At Least One User Is Required`)
+                //     setAssignLoading(false)
 
-                }
+                // }
             }).catch(err => {
                 console.log(err)
                 setAssignLoading(false)
@@ -229,7 +307,7 @@ const AssignUsers = ({
     };
 
 
-    console.log("usersList", usersList)
+    console.log("usersList", departments)
 
 
 
@@ -242,6 +320,17 @@ const AssignUsers = ({
             return newData;
         });
     };
+
+    const handleCheckboxChange2 = (itemId) => {
+        setDepartments(prevData => {
+            const newData = [...prevData];
+            const itemIndex = newData.findIndex(item => item.id === itemId);
+            newData[itemIndex].checked = !newData[itemIndex].checked;
+            return newData;
+        });
+    };
+
+
 
     const handleCheckAllChange = (event) => {
         setUsersList(prevData => {
@@ -293,6 +382,26 @@ const AssignUsers = ({
                         </div>
                         :
                         <>
+
+                            <div>
+                                <p>Departments</p>
+                                {
+                                    departments.map(deprt => (
+                                        <Checkbox
+                                            checked={deprt.checked}
+                                            onChange={(event) => handleCheckboxChange2(deprt.id)}
+                                        >
+                                            {deprt.name}
+                                        </Checkbox>
+
+                                    ))
+                                }
+                            </div>
+
+                            <hr />
+
+
+
                             <Checkbox onChange={handleCheckAllChange}>Check All</Checkbox>
 
                             <Divider />
@@ -327,10 +436,10 @@ const AssignUsers = ({
 
                             <button onClick={() => setModalVisibility(false)} className='btn btn-danger'>Cancel</button>
                             {
-                            PremissionChecker(user,"rota.assign_user")?
-                            <button onClick={assignUsersToGroup} className='btn btn-primary'>Assign</button>
-                            :
-                            null
+                                PremissionChecker(user, "rota.assign_user") ?
+                                    <button onClick={assignUsersToGroup} className='btn btn-primary'>Assign</button>
+                                    :
+                                    null
                             }
 
                         </>

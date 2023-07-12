@@ -143,7 +143,10 @@ const StaffArea = () => {
       key: 'action',
       render: (_, record) => (
         <Space size="middle">
-          <div onClick={() => onAssignClick(record)} style={{ cursor: 'pointer' }}><UserSwitchOutlined size={50} style={{ color: 'orange' }} /></div>
+          <div onClick={() => {
+            setSelectedObject(record)
+            setAssignModal(true)
+          }} style={{ cursor: 'pointer' }}><UserSwitchOutlined size={50} style={{ color: 'orange' }} /></div>
           <div onClick={() => onEditClick(record)} style={{ cursor: 'pointer' }}><EditOutlined size={50} style={{ color: 'blue' }} /></div>
           <div onClick={() => onDeleteClick(record)} style={{ cursor: 'pointer' }}><DeleteOutlined size={40} style={{ color: 'red' }} /> </div>
         </Space>
@@ -154,6 +157,7 @@ const StaffArea = () => {
 
 
   const onAssignClick = (item) => {
+    console.log(item,"this is item")
     setSelectedObject(item)
     setAssignModal(true)
   }

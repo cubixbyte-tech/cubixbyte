@@ -8,8 +8,9 @@ import objectPath from "object-path";
 import { useHtmlClassService } from "../../../_core/MetronicLayout";
 import { toAbsoluteUrl } from "../../../../_helpers";
 import { DropdownTopbarItemToggler } from "../../../../_partials/dropdowns";
-
+import { MailOutlined, PhoneOutlined,UserOutlined,SwapOutlined } from '@ant-design/icons'
 export function UserProfileDropdown() {
+  const userDetail = useSelector((state) => state.user.user);
   const dispatch = useDispatch()
   // const { user } = useSelector((state) => state.auth);
   const uiService = useHtmlClassService();
@@ -50,87 +51,132 @@ export function UserProfileDropdown() {
 
   return (
     <Dropdown drop="down" alignRight>
-      <Dropdown.Toggle
-        as={DropdownTopbarItemToggler}
-        id="dropdown-toggle-user-profile"
+    <Dropdown.Toggle
+      as={DropdownTopbarItemToggler}
+      id="dropdown-toggle-user-profile"
+    >
+      <div
+        className={
+          "btn btn-icon w-auto btn-clean d-flex align-items-center btn-lg px-2"
+        }
       >
-        <div
-          className={
-            "btn btn-icon w-auto btn-clean d-flex align-items-center btn-lg px-2"
-          }
-        >
-          <span className="text-muted font-weight-bold font-size-base d-none d-md-inline mr-1">
-            Hi,
-          </span>{" "}
-          <span className="text-dark-50 font-weight-bolder font-size-base d-none d-md-inline mr-3">
-            {user.username}
-          </span>
-          <span className="symbol symbol-35 symbol-light-success">
-            <span className="symbol-label font-size-h5 font-weight-bold">
-              {/* {user.firstname[0]} */}
-            </span>
-          </span>
-        </div>
-      </Dropdown.Toggle>
-      <Dropdown.Menu className="p-0 m-0 dropdown-menu-right dropdown-menu-anim dropdown-menu-top-unround dropdown-menu-xl">
-        <>
-          {/** ClassName should be 'dropdown-menu p-0 m-0 dropdown-menu-right dropdown-menu-anim dropdown-menu-top-unround dropdown-menu-xl' */}
-          {layoutProps.light && (
-            <>
-              <div className="d-flex align-items-center p-8 rounded-top">
-                <div className="symbol symbol-md bg-light-primary mr-3 flex-shrink-0">
-                  <img src={toAbsoluteUrl("/media/users/300_21.jpg")} alt="" />
-                </div>
-                <div className="text-dark m-0 flex-grow-1 mr-3 font-size-h5">
-                  {/* {user.firstname} {user.lastname} */}
-                </div>
-                {/* <span className="label label-light-success label-lg font-weight-bold label-inline">
-                  3 messages
-                </span> */}
-              </div>
-              <div className="separator separator-solid"></div>
-            </>
-          )}
+        <span className="text-muted font-weight-bold font-size-base d-none d-md-inline mr-1">
+          Hi,
+        </span>{" "}
+        <span className="text-dark-50 font-weight-bolder font-size-base d-none d-md-inline mr-3">
 
-          {!layoutProps.light && (
-            <div
-              className="d-flex align-items-center justify-content-between flex-wrap p-8 bgi-size-cover bgi-no-repeat rounded-top"
-              style={{
-                backgroundImage: `url(${toAbsoluteUrl(
-                  "/media/misc/bg-1.jpg"
-                )})`,
-              }}
-            >
-              <div className="symbol bg-white-o-15 mr-3">
-                <span className="symbol-label text-success font-weight-bold font-size-h4">
-                  {/* {user.firstname[0]} */}
-                </span>
-              </div>
-              <div className="text-white m-0 flex-grow-1 mr-3 font-size-h5">
-                {/* {user.firstname} {user.lastname} */}
-              </div>
-              {/* <span className="label label-success label-lg font-weight-bold label-inline">
-                3 messages
-              </span> */}
+          {userDetail?.username}
+        </span>
+        <span className="symbol symbol-35 symbol-light-success">
+          <span className="symbol-label font-size-h5 font-weight-bold">
+            <div>
+      
+                  <div
+                    style={{ width: "39px", height: "34px", display: "block" }}
+
+                  >
+                    <img style={{ height: "100%", width: "100%" }} src={"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL_JlCFnIGX5omgjEjgV9F3sBRq14eTERK9w&usqp=CAU"} alt="img" />
+                  </div>
+              
             </div>
-          )}
-        </>
+          </span>
+        </span>
+      </div>
+    </Dropdown.Toggle>
+    <Dropdown.Menu className="p-0 m-0 dropdown-menu-right dropdown-menu-anim dropdown-menu-top-unround dropdown-menu-xl">
+      <>
+        {/** ClassName should be 'dropdown-menu p-0 m-0 dropdown-menu-right dropdown-menu-anim dropdown-menu-top-unround dropdown-menu-xl' */}
+        {layoutProps.light && (
+          <>
+            {/* <div className="d-flex align-items-center p-8 rounded-top">
+              <div className="symbol symbol-md bg-light-primary mr-3 flex-shrink-0">
+                <img src={toAbsoluteUrl("/media/users/300_21.jpg")} alt="" />
+              </div>
+              <div className="text-dark m-0 flex-grow-1 mr-3 font-size-h5">
+              </div>
+              <span className="label label-light-success label-lg font-weight-bold label-inline">
+                3 messages
+              </span>
+            </div>
+            <div className="separator separator-solid"></div> */}
+          </>
+        )}
 
-        <div className="navi navi-spacer-x-0 pt-5">
-          {/* <Link to="/user-profile" className="navi-item px-8 cursor-pointer">
+        {!layoutProps.light && (
+          <div
+            className="d-flex align-items-center justify-content-between flex-wrap p-8 bgi-size-cover bgi-no-repeat rounded-top"
+            style={{
+              backgroundImage: `url(${toAbsoluteUrl(
+                "/media/misc/bg-2.png"
+              )})`,
+            }}
+          >
+            <div className="symbol bg-white-o-15 mr-3 row">
+              <span className="symbol-label text-success font-weight-bold font-size-h4">
+                    <div
+                      style={{ width: "50px", height: "50px", display: "block" }}
+
+                    >
+                      <img style={{ height: "100%", width: "100%" }} src={ "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL_JlCFnIGX5omgjEjgV9F3sBRq14eTERK9w&usqp=CAU"} alt="img" />
+                    </div>
+                
+              </span>
+              {/*<img alt="Pic" className="hidden" src={user.pic} />*/}
+              {/* {dataus?.userName || userDetail?.userName} */}
+
+            </div>
+            <div className="text-white m-0 flex-grow-1 mr-3 font-size-h5">
+              {/* {user.firstname} {user.lastname} */}
+              <div>
+          {userDetail?.username}
+
+              </div>
+              <div>
+              {userDetail?.email}
+
+              </div>
+              
+            </div>
+
+            {/* <span className="label label-success label-lg font-weight-bold label-inline">
+              3 messages
+            </span> */}
+          </div>
+        )}
+         <div className="navi navi-spacer-x-0 pt-5">
+          <Link className="navi-item px-8 cursor-pointer">
             <div className="navi-link">
               <div className="navi-icon mr-2">
-                <i className="flaticon2-calendar-3 text-success" />
+                <MailOutlined />
+
               </div>
               <div className="navi-text">
                 <div className="font-weight-bold cursor-pointer">
-                  My Profile
+                  Email
+                </div>
+                <div className="text-muted">
+                  {userDetail?.email}
                 </div>
               </div>
             </div>
-          </Link> */}
-
-          {/* <a className="navi-item px-8">
+          </Link>
+          <div className="navi-item px-8 cursor-pointer">
+            <div className="navi-link">
+              <div className="navi-icon mr-2">
+                <PhoneOutlined />
+              </div>
+              <div className="navi-text">
+                <div className="font-weight-bold cursor-pointer">
+                  Phone
+                </div>
+                <div className="text-muted">
+                  {userDetail?.contact}
+                </div>
+              </div>
+            </div>
+          </div>
+          {/* 
+          <a className="navi-item px-8">
             <div className="navi-link">
               <div className="navi-icon mr-2">
                 <i className="flaticon2-mail text-warning"></i>
@@ -140,8 +186,8 @@ export function UserProfileDropdown() {
                 <div className="text-muted">Inbox and tasks</div>
               </div>
             </div>
-          </a> */}
-          {/* 
+          </a>
+
           <a className="navi-item px-8">
             <div className="navi-link">
               <div className="navi-icon mr-2">
@@ -152,9 +198,9 @@ export function UserProfileDropdown() {
                 <div className="text-muted">Logs and notifications</div>
               </div>
             </div>
-          </a> */}
+          </a>
 
-          {/* <a className="navi-item px-8">
+          <a className="navi-item px-8">
             <div className="navi-link">
               <div className="navi-icon mr-2">
                 <i className="flaticon2-hourglass text-primary"></i>
@@ -179,7 +225,8 @@ export function UserProfileDropdown() {
             </a> */}
           </div>
         </div>
-      </Dropdown.Menu>
-    </Dropdown>
+      </>
+    </Dropdown.Menu>
+  </Dropdown>
   );
 }

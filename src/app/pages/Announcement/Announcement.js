@@ -24,6 +24,8 @@ import { toAbsoluteUrl } from "../../../_metronic/_helpers";
 import { Empty, Tooltip } from "antd";
 import "react-responsive-carousel/lib/styles/carousel.min.css"; // requires a loader
 import { Carousel } from 'react-responsive-carousel';
+import { toast } from "react-hot-toast";
+import EditAnnoucment from "./EditAnnoucment";
 
 
 export function Announcement() {
@@ -44,8 +46,9 @@ export function Announcement() {
   const [selectedId, setSelectedId] = useState("");
   const [editItem, setEditItem] = useState({});
   const [announce, setAnnounce] = useState([]);
+  const [deleteLoading, setDeleteLoading] = useState(false);
   const [expanded, setExpanded] = React.useState(false);
-
+  const [selectedType,setSelectedType]=useState("")
   const handleExpandClick = () => {
     setExpanded(!expanded);
   };
@@ -60,7 +63,6 @@ export function Announcement() {
   const openEdit = (item) => {
     setEditItem(item);
     seteditModal(true);
-    setaddModal(true);
   };
 
   const getAnnounce = async () => {
@@ -84,6 +86,38 @@ export function Announcement() {
       });
   };
 
+  const deleteAnnoucement = () => {
+    setDeleteLoading(true)
+    fetch(`${baseUrl}/mgmt/announcement/type/${selectedType}/delete`, {
+        method:"DELETE",
+        headers: {
+            Authorization: `Bearer ${authtoken}`,
+        }
+    }).then(res => res.json())
+        .then((data) => {
+            if (data.metadata.success) {
+                toast.success(data.metadata.message)
+                setDeleteLoading(false)
+                setdeleteModal(false)
+                getAnnounce()
+            } else if (!data.metadata.success) {
+                setDeleteLoading(false)
+                toast.error(data.metadata.message)
+            } else {
+                setDeleteLoading(false)
+                toast.error('Unknown error :(')
+            }
+        }).catch(err => {
+            setDeleteLoading(false)
+            console.log(err);
+        })
+}
+
+const oppner=(type)=>{
+  setSelectedType(type)
+  setdeleteModal(true)
+}
+
 
   const classes = useStyles();
   return (
@@ -94,11 +128,10 @@ export function Announcement() {
           <CardHeader title="Announcements">
             <CardHeaderToolbar>
               <button
-              disabled={announce.length<2?false:true}
+              // disabled={announce?.length<2?false:true}
                 type="button"
                 className="btn btn-primary mx-2"
                 onClick={() => {
-                  seteditModal(false);
                   setaddModal(true);
                 }}
               >
@@ -107,16 +140,16 @@ export function Announcement() {
             </CardHeaderToolbar>
           </CardHeader>
           <CardBody>
-            <div className="row">
-              {
-                announce.length>0?
-                announce && announce.map((item) => (
-                  <div style={{ height: 430 }} className="col-md-6 mt-5">
+            {
+              announce?
+              <div className="row">
+                <div className="col-md-6">
+                {
+              announce?.static_announcement?.map((item) => (
+                  <div style={{ height: 430 }} className="mt-5">
                     <div className="annouccard">
                       <CardActionArea>
-                     { item.images.length>1?
-
-                       <div style={{ height: 250 }}>
+                       {/* <div style={{ height: 250 }}>
                           <Carousel showStatus={false} showThumbs={false}>
                             {
                               item.images.map(img => (
@@ -124,16 +157,12 @@ export function Announcement() {
                               ))
                             }
                           </Carousel>
-                        </div>
-                        :
+                        </div> */}
+                
                         <div style={{ height: 250 }}>
-                          {
-                            item.images.map(img => (
-                              <img style={{ height: 250,width:"100%" }} src={img.url} />
-                            ))
-                          }
+                        <img style={{ height: 250,width:"100%" }} src={item?.image?.url} />
                       </div>
-                        }
+                      
                         <CardContent>
                           <Typography gutterBottom variant="h5" component="h2">
                             {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
@@ -147,10 +176,7 @@ export function Announcement() {
                       </CardActionArea>
                       <CardActions style={{ justifyContent: "center" }}>
                         <a
-                          onClick={() => {
-                            setSelectedId(item.id)
-                            setdeleteModal(true)
-                          }}
+                          onClick={()=>oppner(2)}
                           className="btn btn-icon btn-light btn-hover-danger btn-sm"
                         >
                           <span className="svg-icon svg-icon-md svg-icon-danger">
@@ -158,7 +184,7 @@ export function Announcement() {
                           </span>
                         </a>
                         <a
-                          onClick={() => openEdit(item)}
+                          onClick={() => openEdit(announce?.static_announcement)}
                           className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
                         >
                           <span className="svg-icon svg-icon-md svg-icon-primary">
@@ -173,36 +199,138 @@ export function Announcement() {
                     </div>
                   </div>
                 ))
-              :
-              <div style={{display:"flex",justifyContent:"center",width:"100%"}}>
-                <Empty/>
-              </div>
+              // :
+              // <div style={{display:"flex",justifyContent:"center",width:"100%"}}>
+              //   <Empty/>
+              // </div>
               }
-            </div>
+                </div>
+            
+
+<div className="col-md-6">
+
+
+<Carousel showStatus={false} showThumbs={false} className="announceSlider">
+{
+              announce?.slider_announcement?.map((item) => (
+                  <div style={{ height: 430 }} className="mt-5">
+                    <div className="annouccard">
+                      <CardActionArea>
+                       <div style={{ height: 250 }}>
+                                <img style={{ height: 250 }} src={item?.image?.url} />
+
+
+                          
+                        </div>
+                        <CardContent>
+                          <Typography gutterBottom variant="h5" component="h2" style={{textAlign:"left"}}>
+                            {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
+                          </Typography>
+                          <Tooltip placement="top" title={item?.description}>
+                            <Typography style={{ width: "fit-content" }}>{item?.description.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}</Typography>
+                          </Tooltip>
+
+                        </CardContent>
+
+                      </CardActionArea>
+                      <CardActions style={{ justifyContent: "center" }}>
+                        <a
+                           onClick={()=>oppner(1)}
+                          className="btn btn-icon btn-light btn-hover-danger btn-sm"
+                        >
+                          <span className="svg-icon svg-icon-md svg-icon-danger">
+                            <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
+                          </span>
+                        </a>
+                        <a
+                          onClick={() => openEdit(announce?.slider_announcement)}
+                          className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
+                        >
+                          <span className="svg-icon svg-icon-md svg-icon-primary">
+                            <SVG
+                              src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
+                            />
+                          </span>
+                        </a>
+
+                      </CardActions>
+
+                    </div>
+                  </div>
+                ))
+              // :
+              // <div style={{display:"flex",justifyContent:"center",width:"100%"}}>
+              //   <Empty/>
+              // </div>
+            }
+            </Carousel>
+</div>
+
+            </div>:
+            ''
+            }
+           
           </CardBody>
         </>
       </Card>
       <Modal
+        size="xl"
         animation={true}
         show={addModal}>
         <Modal.Header>
-          <h4>{editModal ? "Edit Announcements" : "Add New Announcements"}</h4>
+          <h4>{"Add New Announcements"}</h4>
         </Modal.Header>
         <Addannouncement
-          editItem={editModal ? editItem : ""}
           reload={getAnnounce}
-          isEdit={editModal ? true : false}
           onHide={() => setaddModal(false)}
         />
       </Modal>
-      <DeleteModal
-        HideModal={() => setdeleteModal(false)}
-        visible={deleteModal}
-        // id={SelectedId}
-        method="DELETE"
-        reload={getAnnounce}
-        url={`${baseUrl}/mgmt/announcements/${selectedId}`}
-      />
+      <Modal
+        size="xl"
+        animation={true}
+        show={editModal}>
+        <Modal.Header>
+          <h4>{ "Edit Announcements"}</h4>
+        </Modal.Header>
+        <EditAnnoucment
+          editItem={editItem}
+          reload={getAnnounce}
+          onHide={() => seteditModal(false)}
+        />
+      </Modal>
+    
+        <Modal
+            centered
+            show={deleteModal}>
+            <Modal.Header>
+                <Modal.Title>Delete</Modal.Title>
+            </Modal.Header>
+          {
+                deleteLoading ?
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 10 }}>
+                        <Spinner animation='border' color='green' />
+                    </div>
+                    :
+                    <>
+                        <Modal.Body>
+                            Are you sure you want to Delete?
+                        </Modal.Body>
+                        <Modal.Footer>
+                            <button
+                                onClick={() => setdeleteModal(false)}
+                                className='btn btn-danger'>
+                                Close
+                            </button>
+
+                            <button
+                             onClick={deleteAnnoucement}
+                                className='btn btn-primary'>
+                                Delete
+                            </button>
+                        </Modal.Footer>
+                    </>
+            }
+        </Modal>
     </>
   );
 }

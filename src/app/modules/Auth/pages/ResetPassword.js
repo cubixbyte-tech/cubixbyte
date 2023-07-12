@@ -8,12 +8,13 @@ import * as auth from "../_redux/authRedux";
 import { requestPassword } from "../_redux/authCrud";
 import { baseUrl } from "../../../../services/config";
 import { toast, Toaster } from "react-hot-toast";
-import { useParams } from "react-router-dom";
+import { useParams,useHistory } from "react-router-dom";
 const initialValues = {
     password: "",
     cPassword: "",
 };
 function ResetPassword(props) {
+    const history=useHistory()
     const params = useParams()
     const { intl } = props;
     const [isRequested, setIsRequested] = useState(false);
@@ -88,6 +89,7 @@ function ResetPassword(props) {
                                 setSubmitting(false);
                                 resetForm()
                                 toast.success(user.metadata.message)
+                                 history.push('/auth/login')
                                 //  alert(user.metadata.message)
                             } else if (!user.metadata.success) {
                                 setStatus(user.metadata.message);

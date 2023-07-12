@@ -2,7 +2,7 @@ import React from 'react'
 import { useParams } from 'react-router-dom'
 import { Card, CardBody, CardHeader, CardHeaderToolbar } from '../../../_metronic/_partials/controls'
 import { Tree, Tabs, Table } from 'antd';
-import { PlusOutlined, FolderOpenOutlined, SettingOutlined, UploadOutlined, FileOutlined, DeleteOutlined, FolderOutlined, RightOutlined, DownOutlined, EditOutlined,EyeOutlined } from '@ant-design/icons'
+import { PlusOutlined, FolderOpenOutlined, SettingOutlined, UploadOutlined, FileOutlined, DeleteOutlined, FolderOutlined, RightOutlined, DownOutlined, EditOutlined, EyeOutlined } from '@ant-design/icons'
 import { useState } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import './styles.css'
@@ -17,6 +17,8 @@ import DocViewer, { DocViewerRenderers, PDFRenderer, PNGRenderer } from "@cyntle
 import pdfFile from './sample.pdf'
 import { PremissionChecker } from '../../../services/PremissionChecker';
 import { useSelector } from 'react-redux';
+import EditFileModal from '../../components/UploadFileModal/EditFileModal';
+import AssignedModal from '../../components/UploadFileModal/AssignedModal';
 
 
 
@@ -40,14 +42,17 @@ const ViewArea = () => {
     const [selectedObject, setSelectedObject] = useState({})
     const [deleteModal, setdeleteModal] = useState(false)
     const [uploadModel, setUploadModel] = useState(false)
+    const [editFileModel, setEditFileModel] = useState(false)
     const [usersList, setusersList] = useState([])
     const [selectedFile, setselectedFile] = useState({})
     const [activeKey, setActiveKey] = useState('1')
+    const [fileDeletetruer,setFileDeletetruer] =useState(false)
+    const [assignedModal,setAssignedModal] =useState(false)
     useEffect(() => {
         getFolders()
         getUsers()
     }, [])
- 
+
 
     const getUsers = () => {
         fetch(`${baseUrl}/mgmt/staff-areas/${id}/assigned-users`, {
@@ -100,18 +105,41 @@ const ViewArea = () => {
 
 
     const File = ({ item, handleClick }) => {
+        const fileDelete=()=>{
+            setFileDeletetruer(true)
+            setSelectedObject(item)
+            setdeleteModal(true)
+          }
+          const fileEdit=()=>{
+            setSelectedObject(item)
+            setEditFileModel(true)
+          }
         return (
             <div
                 style={{ backgroundColor: selectedFile.id == item.id ? '#e0e0e0' : 'white' }}
+                 className="file">
+                <span
+                style={{width:"53px"}}
                 onClick={() => {
                     setselectedFile(item)
                     setActiveKey('2')
                     // handleClick()
-                }} className="file">
-                <span>{item.title}</span>
-                <span style={{ WebkitWritingMode: 'vertical-lr' }} className="icon">{
-                    selectedFile.id == item.id ? <EyeOutlined />:
-                    <SettingOutlined />}</span>
+                }}
+                >{item.title}</span>
+                <div>
+                <span 
+                onClick={() => {
+                    setSelectedObject(item)
+                    setAssignedModal(true)
+                }}
+                style={{ WebkitWritingMode: 'vertical-lr' }} className="icon">
+                        <SettingOutlined /></span>
+                      
+                                    <span title='Edit Folder' onClick={() => fileEdit(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon' /></span>
+
+                                    <span title="Delete Folder" onClick={() => fileDelete(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' /></span>
+                                
+                </div>
             </div>
         );
     };
@@ -145,11 +173,12 @@ const ViewArea = () => {
 
 
         const onDeleteClick = item => {
+            setFileDeletetruer(false)
             setSelectedObject(item)
             setdeleteModal(true)
         }
 
- 
+
         return (
             <div>
                 {
@@ -239,6 +268,10 @@ const ViewArea = () => {
         //     uri:URL.createObjectURL(li)
         // })
 
+
+        console.log('selectedFile', selectedFile)
+
+
         return (
             <div style={{ backgroundColor: '#e9f4ff' }}>
                 {
@@ -247,7 +280,15 @@ const ViewArea = () => {
                             <h4 className='text-center'>{selectedFile.title}</h4>
                             <div class="iframe-container">
                                 <div class="iframe-content">
-                                    <iframe title={selectedFile.title} src={selectedFile.link}></iframe>
+                                    {
+                                        selectedFile.html_tags ?
+
+                                            <div dangerouslySetInnerHTML={{__html:selectedFile.html_tags}}>
+                                            </div>
+                                            :
+                                            <iframe title={selectedFile.title} src={selectedFile.link}></iframe>
+
+                                    }
                                 </div>
                             </div>
                         </>
@@ -310,11 +351,11 @@ const ViewArea = () => {
             </div>
         )
     }
-    const reloader=()=>{
+    const reloader = () => {
         setselectedFile('')
         getFolders()
     }
-console.log(selectedFile,"thi is")
+    console.log(selectedFile, "thi is")
 
     return (
         <>
@@ -329,7 +370,10 @@ console.log(selectedFile,"thi is")
                             <button
                                 type="button"
                                 className="btn btn-primary"
-                                onClick={() => setfolderModel(true)}
+                                onClick={() => {
+                                    setIsEdit(false)
+                                    setfolderModel(true)
+                                }}
                             >
                                 Add New Folder
                             </button>
@@ -386,7 +430,7 @@ console.log(selectedFile,"thi is")
                 visible={deleteModal}
                 HideModal={() => setdeleteModal(false)}
                 method={'DELETE'}
-                url={`${baseUrl}/mgmt/folders/${selectedObject.id}`}
+                url={fileDeletetruer?`${baseUrl}/mgmt/files/${selectedObject.id}` : `${baseUrl}/mgmt/folders/${selectedObject.id}`}
                 reload={reloader}
 
             />
@@ -396,6 +440,18 @@ console.log(selectedFile,"thi is")
                 visible={uploadModel}
                 id={selectedObject.id}
                 reload={getFolders}
+            />
+            <EditFileModal
+                closeModel={() => setEditFileModel(false)}
+                visible={editFileModel}
+                item={selectedObject}
+                reload={getFolders}
+            />
+            <AssignedModal
+                closeModel={() => setAssignedModal(false)}
+                visible={assignedModal}
+                users={usersList}
+                item={selectedObject}
             />
         </>
     )
