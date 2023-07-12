@@ -156,9 +156,15 @@ const EditAnnoucment = ({
     // fdata.append(`link[${0}]`,values.link);
     // fdata.append(`image[${0}]`,images || '');
    }
-   if(deletedArray.length>0){
-     for (let i = 0; i < deletedArray.length; i++) {
-      fdata.append(`delete_ids[${i}]`,deletedArray[i]);
+
+
+
+   let filterddeleteArr = deletedArray.filter(item=>item !== undefined)
+
+
+   if(filterddeleteArr.length>0){
+     for (let i = 0; i < filterddeleteArr.length; i++) {
+      fdata.append(`delete_ids[${i}]`,filterddeleteArr[i]);
     }
    }else{
     fdata.append(`delete_ids[${0}]`,'');
@@ -273,6 +279,7 @@ const EditAnnoucment = ({
   };
 
   const removeInputBox = (index,id) => {
+    
     setDeletedArray(oldids => [...oldids, id]);
     setBoxes(prevBoxes => prevBoxes.filter((box, i) => i !== index));
   };
