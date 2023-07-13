@@ -7,7 +7,7 @@ import { baseUrl } from '../../../services/config';
 import { useEffect } from 'react';
 import {UserSwitchOutlined} from '@ant-design/icons'
 import {Link} from 'react-router-dom'
-import CountUp from 'react-countup';
+// import CountUp from 'react-countup';
 const MyDashboard = () => {
   const [users,setUsers]=useState(0)
   const [holidayGroups,setHolidayGroups]=useState(0)
@@ -171,10 +171,10 @@ useEffect(() => {
             </svg></h4>
           
             <span class="hind-font caption-12 c-dashboardInfo__count">
-              <CountUp
+              {/* <CountUp
               end={users}
               duration={2}
-              />
+              /> */}
             </span>
         </div>
       </Link>
@@ -191,10 +191,10 @@ useEffect(() => {
                 d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z">
               </path>
             </svg></h4><span class="hind-font caption-12 c-dashboardInfo__count">
-            <CountUp
+            {/* <CountUp
               end={holidayGroups}
               duration={2}
-              />
+              /> */}
               </span>
         </div>
         </Link>
@@ -210,10 +210,10 @@ useEffect(() => {
                 d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z">
               </path>
             </svg></h4><span class="hind-font caption-12 c-dashboardInfo__count">
-            <CountUp
+            {/* <CountUp
               end={groupList}
               duration={2}
-              />
+              /> */}
               </span>
         </div>
         </Link>
@@ -229,10 +229,10 @@ useEffect(() => {
                 d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z">
               </path>
             </svg></h4><span class="hind-font caption-12 c-dashboardInfo__count">
-            <CountUp
+            {/* <CountUp
               end={departmentList}
               duration={2}
-              />
+              /> */}
             </span>
         </div>
         </Link>
@@ -247,10 +247,10 @@ useEffect(() => {
                 d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z">
               </path>
             </svg></h4><span class="hind-font caption-12 c-dashboardInfo__count">
-            <CountUp
+            {/* <CountUp
               end={pendingList}
               duration={2}
-              />
+              /> */}
             </span>
         </div>
         </Link>

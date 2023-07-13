@@ -6,8 +6,8 @@ import * as Yup from "yup";
 import { toast } from "react-hot-toast";
 import { baseUrl } from "../../../services/config";
 import { Checkbox, Divider } from 'antd';
-import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css";
+// import ReactQuill from "react-quill";
+// import "react-quill/dist/quill.snow.css";
 import { Input } from "../../../_metronic/_partials/controls";
 import { useEffect } from "react";
 import { useParams } from 'react-router-dom'
