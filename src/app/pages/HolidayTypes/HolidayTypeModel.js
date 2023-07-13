@@ -21,10 +21,12 @@ export function HolidayTypeModel({
   console.log(editItem);
   const [loading, setLoading] = useState(false);
   const [logo, setlogo] = useState();
+  const [logoImage, setlogoImage] = useState();
   const [checked, setChecked] = useState(editItem.paid);
   const authtoken = localStorage.getItem("userToken");
   const [leaves, setleaves] = useState('')
   const [settingObj, setsettingObj] = useState({})
+  const [updateLoading,setUpdateLoading]=useState(false)
 
   const CustomerEditSchema = Yup.object().shape({
     name: Yup.string().required("Name is required"),
@@ -59,12 +61,16 @@ const getSettings = () => {
 
   const handleSubmit = (values) => {
     // setLoading(true)
+    setUpdateLoading(true)
     console.log("this is values", values);
     const fdata = new FormData();
     fdata.append("name", values.name);
     fdata.append("paid", checked == true ? 1 : 0);
     if (logo) {
       fdata.append("icon", logo);
+    }
+    if (logoImage) {
+      fdata.append("image", logoImage);
     }
 
     const editUrl = `mgmt/leave-types/${editItem.id}?_method=PUT`;
@@ -78,10 +84,11 @@ const getSettings = () => {
       body: fdata,
     })
       .then((resp) => {
-        setLoading(false);
+         setUpdateLoading(false)
         resp.json().then((data) => {
           if (data.metadata) {
             if (data.metadata.success) {
+              
               if (editItem.name == 'Annual leave') {
 
                 updateSettings()
@@ -105,7 +112,7 @@ const getSettings = () => {
         });
       })
       .catch((err) => {
-        setLoading(false);
+        setUpdateLoading(false)
         console.log(err);
         toast.error("Opps something wents wronge");
         onHide();
@@ -192,6 +199,9 @@ const getSettings = () => {
                       <span />
                     </label>
                   </div>
+                </div>
+
+                  <div className="form-group row">
                   {
                     editItem.name == 'Annual leave' ?
                       <div className="col-lg-6 col-md-6 col-sm-6 mt-3">
@@ -207,12 +217,63 @@ const getSettings = () => {
                       : null
 
                   }
-                  <div className="col-md-12 mt-5">
-                    <label>Please select image</label>
                   </div>
-                  <div className="col-md-12 col-lg-12 col-sm-12">
+               
+                  <div className="form-group row">
+                  <div className="col-md-6 col-lg-6 col-sm-12">
+                  <div className="mt-5">
+                  <label>Please select image</label>
+                  </div>
                     <label
                       htmlFor="fileImage"
+                      style={{
+                        marginTop: 10,
+                        padding: 10,
+                        borderRadius: 5,
+                        marginRight: 10,
+                        backgroundColor: "#E6E9EC",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <img
+                        style={{
+                          height: 100,
+                          width: 100,
+                          // aspectRatio:3/2,
+                          // objectFit:'contain',
+                          // mixBlendMode:'color-burn'
+                        }}
+                        // src={toAbsoluteUrl("/media/logos/upload-icons.png")}
+                        src={
+                          logoImage
+                            ? URL.createObjectURL(logoImage)
+                            : editItem
+                              ? editItem.image?.url
+                              : `${toAbsoluteUrl(
+                                "https://www.pngarts.com/files/2/Upload-Transparent-Images.png"
+                              )}`
+                        }
+                      />
+                    </label>
+                    <input
+                      style={{ display: "none" }}
+                      type="file"
+                      id={`fileImage`}
+                      // ref={fileRef}
+                      accept="image/png, image/jpeg"
+                      onChange={(e) => {
+                        setlogoImage(e.target.files[0]);
+                      }}
+                    // onChange={(e) => handleChange(e.target.files[0])}
+                    />
+                  </div>
+                 
+                  <div className="col-md-6 col-lg-6 col-sm-12">
+                  <div className="mt-5">
+                    <label>Please select icon</label>
+                  </div>
+                    <label
+                      htmlFor="fileImage2"
                       style={{
                         marginTop: 10,
                         padding: 10,
@@ -245,7 +306,7 @@ const getSettings = () => {
                     <input
                       style={{ display: "none" }}
                       type="file"
-                      id={`fileImage`}
+                      id={`fileImage2`}
                       // ref={fileRef}
                       accept="image/png, image/jpeg"
                       onChange={(e) => {
@@ -254,7 +315,8 @@ const getSettings = () => {
                     // onChange={(e) => handleChange(e.target.files[0])}
                     />
                   </div>
-                </div>
+                  </div>
+
               </Modal.Body>
               <Modal.Footer>
                 <button
@@ -266,7 +328,7 @@ const getSettings = () => {
                 </button>
                 <> </>
                 <button
-                  disabled={loading}
+                  disabled={updateLoading}
                   type="submit"
                   className="btn btn-primary btn-elevate"
                 >

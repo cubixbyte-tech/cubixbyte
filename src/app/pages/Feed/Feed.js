@@ -44,26 +44,26 @@ export default function Feed() {
   const [loading, setloading] = useState(false);
   const [selectedId, setSelectedId] = useState("");
   const [editItem, setEditItem] = useState({});
-  const [announce, setAnnounce] = useState([]);
+  const [feeds, setFeeds] = useState([]);
   const [deleteLoading, setDeleteLoading] = useState(false);
-  const [expanded, setExpanded] = React.useState(false);
   const [selectedType, setSelectedType] = useState("");
-  const handleExpandClick = () => {
-    setExpanded(!expanded);
-  };
+
 
   useEffect(() => {
-    getAnnounce();
+    getFeeds();
   }, []);
 
   const openEdit = (item) => {
-    setEditItem(item);
-    seteditModal(true);
-  };
+    
+    setEditItem(item)
+    seteditModal(true)
+    setaddModal(true)
+  }
 
-  const getAnnounce = async () => {
+
+  const getFeeds = async () => {
     setloading(true);
-    await fetch(`${baseUrl}/mgmt/announcements`, {
+    await fetch(`${baseUrl}/mgmt/feeds`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -73,7 +73,7 @@ export default function Feed() {
       .then((data) => {
         setloading(false);
         console.log(data, "======");
-        setAnnounce(data.payload);
+        setFeeds(data.payload);
       })
       .catch((err) => {
         setloading(false);
@@ -81,28 +81,11 @@ export default function Feed() {
         console.log("", err);
       });
   };
-  const updateUser = (id) => {
-    const user = announce.find((user) => user.id === id);
 
-    fetch(`https://jsonplaceholder.typicode.com/users/${id}`, {
-      method: "PUT",
-      body: JSON.stringify(user),
-      headers: {
-        "Content-type": "application/json; charset=UTF-8",
-      },
-    }).then((response) => response.json());
-    //   .then(() => {
-    //     AppToaster.show({
-    //       message: "User updated successfully",
-    //       intent: "success",
-    //       timeout: 3000,
-    //     })
-    //   })
-  };
 
   const deleteAnnoucement = () => {
     setDeleteLoading(true);
-    fetch(`${baseUrl}/mgmt/announcement/type/${selectedType}/delete`, {
+    fetch(`${baseUrl}/mgmt/feeds/${selectedType}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -114,7 +97,7 @@ export default function Feed() {
           toast.success(data.metadata.message);
           setDeleteLoading(false);
           setdeleteModal(false);
-          getAnnounce();
+          getFeeds();
         } else if (!data.metadata.success) {
           setDeleteLoading(false);
           toast.error(data.metadata.message);
@@ -129,8 +112,8 @@ export default function Feed() {
       });
   };
 
-  const oppner = (type) => {
-    setSelectedType(type);
+  const oppner = (id) => {
+    setSelectedType(id);
     setdeleteModal(true);
   };
 
@@ -147,7 +130,8 @@ export default function Feed() {
                 type="button"
                 className="btn btn-primary mx-2"
                 onClick={() => {
-                  setaddModal(true);
+                  seteditModal(false)
+                  setaddModal(true)
                 }}
               >
                 New Feed
@@ -158,362 +142,91 @@ export default function Feed() {
             <div className="row">
               {/* <div className="col-l-4"> */}
               <>
-                
-                  <div style={{ height: 430 }} className="mt-5 col-4">
-                    <div className="annouccard">
-                      <CardActionArea>
-                        <div style={{ height: 250 }}>
-                        <Link to="/feed-view">
+                {feeds?.map((item)=>(
+ <div style={{ height: 430 }} className="mt-5 col-4">
+ <div className="annouccard" style={{minHeight:"400px"}}>
+   <CardActionArea>
+     <div style={{ height: 250 }}>
+     <Link to="/feed-view">
+{
+  item?.file?.type.split('/')[0]=="image"?
+  <img
+         style={{ height: 250, width: "100%" }}
+         src={item.file?.url}
+         //  src={item?.image?.url}
+       />:
+       <video src={item.file?.url} controls style={{ height: 250, width: "100%" }}/>
+}
+     
+     </Link>
+     </div>
+ 
+     <CardContent>
+       <Typography gutterBottom variant="h5" component="h2">
+         {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
+       </Typography>
+       <Tooltip
+         placement="top"
+         //   title={item?.description}
+       >
+         <Typography style={{ width: "fit-content" }}>
+           {item?.description.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}
+         </Typography>
+       </Tooltip>
+     </CardContent>
+   </CardActionArea>
 
-                          <img
-                            style={{ height: 250, width: "100%" }}
-                            src="https://media.istockphoto.com/id/1146517111/photo/taj-mahal-mausoleum-in-agra.jpg?s=612x612&w=0&k=20&c=vcIjhwUrNyjoKbGbAQ5sOcEzDUgOfCsm9ySmJ8gNeRk=
-                           "
-                            //  src={item?.image?.url}
-                          />
-                        </Link>
-                        </div>
-                    
-                        <CardContent>
-                          <Typography gutterBottom variant="h5" component="h2">
-                            helo
-                            {/* {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title} */}
-                          </Typography>
-                          <Tooltip
-                            placement="top"
-                            //   title={item?.description}
-                          >
-                            welcome
-                            <Typography style={{ width: "fit-content" }}>
-                              {/* {item?.description.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description} */}
-                            </Typography>
-                          </Tooltip>
-                        </CardContent>
-                      </CardActionArea>
-             
-                      <CardActions style={{ justifyContent: "center" }}>
-                        <a
-                          onClick={() => oppner(2)}
-                          className="btn btn-icon btn-light btn-hover-danger btn-sm"
-                        >
-                          <span className="svg-icon svg-icon-md svg-icon-danger">
-                            <SVG
-                              src={toAbsoluteUrl(
-                                "/media/svg/icons/General/Trash.svg"
-                              )}
-                            />
-                          </span>
-                        </a>
-                        <a
-                          onClick={() =>
-                            openEdit(announce?.static_announcement)
-                          }
-                          className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
-                        >
-                          <span className="svg-icon svg-icon-md svg-icon-primary">
-                            <SVG
-                              src={toAbsoluteUrl(
-                                "/media/svg/icons/Communication/Write.svg"
-                              )}
-                            />
-                          </span>
-                        </a>
-                      </CardActions>
-                    </div>
-                  </div>
-               
-                <div style={{ height: 430 }} className="mt-5 col-4">
-                  <div className="annouccard">
-                    <CardActionArea>
-                      <div style={{ height: 250 }}>
-                        <img
-                          style={{ height: 250, width: "100%" }}
-                          src="https://media.istockphoto.com/id/1146517111/photo/taj-mahal-mausoleum-in-agra.jpg?s=612x612&w=0&k=20&c=vcIjhwUrNyjoKbGbAQ5sOcEzDUgOfCsm9ySmJ8gNeRk=
-                           "
-                          // src={item?.image?.url}
-                        />
-                      </div>
+   <CardActions style={{ justifyContent: "center" }}>
+     <a
+       onClick={() => oppner(item.id)}
+       className="btn btn-icon btn-light btn-hover-danger btn-sm"
+     >
+       <span className="svg-icon svg-icon-md svg-icon-danger">
+         <SVG
+           src={toAbsoluteUrl(
+             "/media/svg/icons/General/Trash.svg"
+           )}
+         />
+       </span>
+     </a>
+     <a
+       onClick={() =>
+         openEdit(item)
+       }
+       className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
+     >
+       <span className="svg-icon svg-icon-md svg-icon-primary">
+         <SVG
+           src={toAbsoluteUrl(
+             "/media/svg/icons/Communication/Write.svg"
+           )}
+         />
+       </span>
+     </a>
+   </CardActions>
+ </div>
+</div>
+                ))
+           }
 
-                      <CardContent>
-                        <Typography gutterBottom variant="h5" component="h2">
-                          helo
-                          {/* {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title} */}
-                        </Typography>
-                        <Tooltip
-                          placement="top"
-                          //    title={item?.description}
-                        >
-                          welcome
-                          <Typography style={{ width: "fit-content" }}>
-                            {/* {item?.description.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description} */}
-                          </Typography>
-                        </Tooltip>
-                      </CardContent>
-                    </CardActionArea>
-                    <CardActions style={{ justifyContent: "center" }}>
-                      <a
-                        onClick={() => oppner(2)}
-                        className="btn btn-icon btn-light btn-hover-danger btn-sm"
-                      >
-                        <span className="svg-icon svg-icon-md svg-icon-danger">
-                          <SVG
-                            src={toAbsoluteUrl(
-                              "/media/svg/icons/General/Trash.svg"
-                            )}
-                          />
-                        </span>
-                      </a>
-                      <a
-                        onClick={() => openEdit(announce?.static_announcement)}
-                        className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
-                      >
-                        <span className="svg-icon svg-icon-md svg-icon-primary">
-                          <SVG
-                            src={toAbsoluteUrl(
-                              "/media/svg/icons/Communication/Write.svg"
-                            )}
-                          />
-                        </span>
-                      </a>
-                    </CardActions>
-                  </div>
-                </div>
-                <div style={{ height: 430 }} className="mt-5 col-4">
-                  <div className="annouccard">
-                    <CardActionArea>
-                      <div style={{ height: 250 }}>
-                        <img
-                          style={{ height: 250, width: "100%" }}
-                          src="https://media.istockphoto.com/id/1146517111/photo/taj-mahal-mausoleum-in-agra.jpg?s=612x612&w=0&k=20&c=vcIjhwUrNyjoKbGbAQ5sOcEzDUgOfCsm9ySmJ8gNeRk=
-                        "
-
-                          // src={item?.image?.url}
-                        />
-                      </div>
-
-                      <CardContent>
-                        <Typography gutterBottom variant="h5" component="h2">
-                          helo
-                          {/* {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title} */}
-                        </Typography>
-                        <Tooltip
-                          placement="top"
-                          //    title={item?.description}
-                        >
-                          welcome
-                          <Typography style={{ width: "fit-content" }}>
-                            {/* {item?.description.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description} */}
-                          </Typography>
-                        </Tooltip>
-                      </CardContent>
-                    </CardActionArea>
-                    <CardActions style={{ justifyContent: "center" }}>
-                      <a
-                        onClick={() => oppner(2)}
-                        className="btn btn-icon btn-light btn-hover-danger btn-sm"
-                      >
-                        <span className="svg-icon svg-icon-md svg-icon-danger">
-                          <SVG
-                            src={toAbsoluteUrl(
-                              "/media/svg/icons/General/Trash.svg"
-                            )}
-                          />
-                        </span>
-                      </a>
-                      <a
-                        onClick={() => openEdit(announce?.static_announcement)}
-                        className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
-                      >
-                        <span className="svg-icon svg-icon-md svg-icon-primary">
-                          <SVG
-                            src={toAbsoluteUrl(
-                              "/media/svg/icons/Communication/Write.svg"
-                            )}
-                          />
-                        </span>
-                      </a>
-                    </CardActions>
-                  </div>
-                </div>
               </>
-              {/* </div> */}
-              {/* {
-              announce?
-                <div className="col-md-4">
-                     {
-                     announce?.static_announcement?.map((item) => (
-                <>
-                  <div style={{ height: 430 }} className="mt-5">
-                    <div className="annouccard">
-                      <CardActionArea>
-                        <div style={{ height: 250 }}>
-                        <img style={{ height: 250,width:"100%" }} src={item?.image?.url} />
-                      </div>
-                      
-                        <CardContent>
-                          <Typography gutterBottom variant="h5" component="h2">
-                            helo
-                            {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
-                          </Typography>
-                          <Tooltip placement="top" title={item?.description}>
-                            welcome
-                            <Typography style={{ width: "fit-content" }}>{item?.description.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}</Typography>
-                          </Tooltip>
-
-                        </CardContent>
-
-                      </CardActionArea>
-                      <CardActions style={{ justifyContent: "center" }}>
-                        <a
-                          onClick={()=>oppner(2)}
-                          className="btn btn-icon btn-light btn-hover-danger btn-sm"
-                        >
-                          <span className="svg-icon svg-icon-md svg-icon-danger">
-                            <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
-                          </span>
-                        </a>
-                        <a
-                          onClick={() => openEdit(announce?.static_announcement)}
-                          className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
-                        >
-                          <span className="svg-icon svg-icon-md svg-icon-primary">
-                            <SVG
-                              src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
-                            />
-                          </span>
-                        </a>
-
-                      </CardActions>
-
-                    </div>
-                  </div>
-                  <div style={{ height: 430 }} className="mt-5">
-                    <div className="annouccard">
-                      <CardActionArea>
-                        <div style={{ height: 250 }}>
-                        <img style={{ height: 250,width:"100%" }} src={item?.image?.url} />
-                      </div>
-                      
-                        <CardContent>
-                          <Typography gutterBottom variant="h5" component="h2">
-                            helo
-                            {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
-                          </Typography>
-                          <Tooltip placement="top" title={item?.description}>
-                            welcome
-                            <Typography style={{ width: "fit-content" }}>{item?.description.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}</Typography>
-                          </Tooltip>
-
-                        </CardContent>
-
-                      </CardActionArea>
-                      <CardActions style={{ justifyContent: "center" }}>
-                        <a
-                          onClick={()=>oppner(2)}
-                          className="btn btn-icon btn-light btn-hover-danger btn-sm"
-                        >
-                          <span className="svg-icon svg-icon-md svg-icon-danger">
-                            <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
-                          </span>
-                        </a>
-                        <a
-                          onClick={() => openEdit(announce?.static_announcement)}
-                          className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
-                        >
-                          <span className="svg-icon svg-icon-md svg-icon-primary">
-                            <SVG
-                              src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
-                            />
-                          </span>
-                        </a>
-
-                      </CardActions>
-
-                    </div>
-                  </div>
-                  <div style={{ height: 430 }} className="mt-5">
-                    <div className="annouccard">
-                      <CardActionArea>
-                        <div style={{ height: 250 }}>
-                        <img style={{ height: 250,width:"100%" }} src={item?.image?.url} />
-                      </div>
-                      
-                        <CardContent>
-                          <Typography gutterBottom variant="h5" component="h2">
-                            helo
-                            {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
-                          </Typography>
-                          <Tooltip placement="top" title={item?.description}>
-                            welcome
-                            <Typography style={{ width: "fit-content" }}>{item?.description.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}</Typography>
-                          </Tooltip>
-
-                        </CardContent>
-
-                      </CardActionArea>
-                      <CardActions style={{ justifyContent: "center" }}>
-                        <a
-                          onClick={()=>oppner(2)}
-                          className="btn btn-icon btn-light btn-hover-danger btn-sm"
-                        >
-                          <span className="svg-icon svg-icon-md svg-icon-danger">
-                            <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
-                          </span>
-                        </a>
-                        <a
-                          onClick={() => openEdit(announce?.static_announcement)}
-                          className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
-                        >
-                          <span className="svg-icon svg-icon-md svg-icon-primary">
-                            <SVG
-                              src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
-                            />
-                          </span>
-                        </a>
-
-                      </CardActions>
-
-                    </div>
-                  </div>
-                  </>
-                       ))
-              // :
-              // <div style={{display:"flex",justifyContent:"center",width:"100%"}}>
-              //   <Empty/>
-              // </div>
-                     }
-                </div>
-
-            :
-            ''
-            } */}
             </div>
           </CardBody>
         </>
       </Card>
-      <Modal size="xl" animation={true} show={addModal}>
-        <Modal.Header>
-          <h4>{"Add New Feed"}</h4>
-        </Modal.Header>
+      <Modal size="md" animation={true} show={addModal}>
+      <Modal.Header><h4>
+          {editModal ? 'Edit Feed' : 'Add New Feed'}
+        </h4></Modal.Header>
         <AddFeed
-        //   users={users}
-        //   currentUserData={userDetails}
+          reload={()=>getFeeds()}
           editItem={editModal ? editItem : ""}
           isEdit={editModal ? true : false}
           saveCustomer={(values) => console.log(values)}
           onHide={() => setaddModal(false)}
         />
       </Modal>
-      <Modal size="xl" animation={true} show={editModal}>
-        <Modal.Header>
-          <h4>{"Edit Announcements"}</h4>
-        </Modal.Header>
-        {/* <EditAnnoucment
-          editItem={editItem}
-          reload={getAnnounce}
-          onHide={() => seteditModal(false)}
-        /> */}
-      </Modal>
+
 
       <Modal centered show={deleteModal}>
         <Modal.Header>

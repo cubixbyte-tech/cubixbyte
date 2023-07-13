@@ -6,8 +6,8 @@ import * as Yup from "yup";
 import { toast } from "react-hot-toast";
 import { baseUrl } from "../../../services/config";
 
-// import ReactQuill from "react-quill";
-// import "react-quill/dist/quill.snow.css";
+import ReactQuill from "react-quill";
+import "react-quill/dist/quill.snow.css";
 import { Input } from "../../../_metronic/_partials/controls";
 import { useEffect } from "react";
 
@@ -15,7 +15,7 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
   console.log(item, "item");
   const [loading, setLoading] = useState(false);
   const authtoken = localStorage.getItem("userToken");
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState(item.html_tags);
   const [selectedOption, setSelectedOption] = useState("");
 
   const handleOptionChange = (event) => {
@@ -29,14 +29,17 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
     setLoading(false);
   };
   useEffect(() => {
-    if (item.type == 'link') {
+    if (item.type =="page_builder") {
+      setValue(item.html_tags)
+      console.log("sdfsad")
       setSelectedOption(item.html_tags == null ? "link" : "linkbuilder")
+
     } else {
       setSelectedOption("")
 
     }
   }, [item])
-
+console.log(value)
 
   const initialValues = {
     title: item.title,
@@ -182,6 +185,8 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
                   <option value="">Select Type</option>
                   <option value="file">File</option>
                   <option value="link">Link</option>
+                  <option value="page_builder">Page Builder</option>
+
                 </Field>
                 <ErrorMessage
                   name="type"
@@ -249,7 +254,7 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
                 </div>
               )}
 
-              {/* {values.type === "page_builder" && (
+              {values.type === "page_builder" && (
                 <ReactQuill
 
                   modules={{
@@ -257,7 +262,7 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
                   }}
                   formats={null}
                   theme="snow" value={value} onChange={setValue} />
-              )} */}
+              )}
             </Modal.Body>
             <Modal.Footer>
               <button

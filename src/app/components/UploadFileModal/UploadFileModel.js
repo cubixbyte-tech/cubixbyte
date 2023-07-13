@@ -6,8 +6,8 @@ import * as Yup from "yup";
 import { toast } from 'react-hot-toast';
 import { baseUrl } from '../../../services/config';
 
-// import ReactQuill from 'react-quill';
-// import 'react-quill/dist/quill.snow.css';
+import ReactQuill from 'react-quill';
+import 'react-quill/dist/quill.snow.css';
 
 
 
@@ -311,7 +311,7 @@ const UploadFileModel = ({
                                 </div>
                             )}
 
-                            {/* {
+                            {
                                 values.type === 'page_builder' &&
                                 <ReactQuill
                                     modules={{
@@ -319,7 +319,7 @@ const UploadFileModel = ({
                                     }}
                                     formats={null}
                                     theme="snow" value={value} onChange={setValue} />
-                            } */}
+                            }
 
                         </Modal.Body>
                         <Modal.Footer>

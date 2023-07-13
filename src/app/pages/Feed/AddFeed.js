@@ -23,10 +23,9 @@ export default function AddFeed({
   const authtoken = localStorage.getItem("userToken");
   const [loading, setLoading] = useState(false);
   const [image, setImage] = useState("");
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
   const [imageShow, setImageShow] = useState("");
-  const [imageEror,setimageError]=useState(false)
+  const [videoShow, setVideoShow] = useState("");
+  const [imageEror,setimageError]=useState(false)   
   console.log(editItem,"edits")
   const logo = `https://cdn-icons-png.flaticon.com/512/3772/3772243.png`;
   const CustomerEditSchema = Yup.object().shape({
@@ -43,13 +42,22 @@ export default function AddFeed({
   };
 
   const handleSubmit = (values) => {
+    if(image==""){
+      setimageError(true)
+      return
+    }
     const fdata = new FormData();
 fdata.append(`title`,values.title);
 fdata.append(`description`,values.description);
-fdata.append('image',image);
+if(image){
+  fdata.append('file',image);
+}
+
 
     setLoading(true)
-    fetch(`${baseUrl}/admin/notifications`, {
+    const addUrl='mgmt/feeds'
+    const editUrl=`mgmt/feeds/${editItem.id}?_method=PUT`
+    fetch(`${baseUrl}/${editItem?editUrl:addUrl}`, {
       method: 'POST',
       
       headers: {
@@ -66,7 +74,8 @@ fdata.append('image',image);
         if (data.metadata.success) {
           toast.success(data.metadata.message)
           setLoading(false)
-          // reloadComplain()
+          reload()
+          onHide()
         } else if (!data.metadata.success) {
           Object.values(data.metadata.success).map((msg) => {
             toast.error(msg)
@@ -78,49 +87,17 @@ fdata.append('image',image);
         setLoading(false)
       })
   }
-//   const editHandler = (values) => {
-//     setLoading(true)
-//  if (image) {
-//   const storageRef = firebase.storage().ref();
-//   storageRef
-//       .child(`announcementImages/${image.name}`)
-//       .put(image).then(async (snapshot) => {
-//           snapshot.ref.getDownloadURL().then((val) => {
-//             firebase.database().ref('Announcement')
-//             .child(editItem.id)
-//             .update({
-//                 title:values.title,
-//                 description:values.description,
-//                 image:val,
-//             })
-//             .then(() => {
-//               setLoading(false);
-//               toast.success('Updated Successfuly')
-//               onHide();
-//             })
-//             .catch((err) => console.log(err));
-//           })
-//       }).catch(err => {
-//           console.log(err)
-//       })
-
-// } else {
-//   firebase.database().ref('Announcement')
-//   .child(editItem.id)
-//   .update({
-//       title:values.title,
-//       description:values.description,
-//       image:editItem.image,
-//   })
-//   .then(() => {
-//     setLoading(false);
-//     toast.success('Updated Successfuly')
-//     onHide();
-//   })
-// }
-
-//   };
-
+ const  previewFunc=(file)=>{
+  const splitter=file?.type.split('/')
+  if(splitter[0]=="image"){
+    setImageShow(URL.createObjectURL(file));
+    setVideoShow("")
+  }else{
+    setVideoShow(URL.createObjectURL(file));
+    setImageShow("")
+  }
+ }
+console.log(image)
   return (
     <>
       <Formik
@@ -168,20 +145,29 @@ fdata.append('image',image);
 
                 <div className="form-group row" style={{marginBottom:"0px"}}>
                 {imageShow?(
-                  <img style={{ height: 150, width: 150 }} src={imageShow} value={image}/>
+                  <img style={{ height: 135, width: 200,marginTop:"20px" }} src={imageShow} value={image}/>
 
                    ):
-                 editItem.image?
+                   videoShow=='' &&  editItem?.file?.type.split('/')[0]=="image"?
                    <img
                        style={{ height: 150, width: 150 }}
-                      src={editItem.image}
+                      src={ editItem.file?.url}
                   />:
-                        null
+                  null
+
+                        }          
+                {videoShow?(
+                  <video src={videoShow} controls height={150} width={200}/>
+
+                   ):
+                   imageShow=='' &&  editItem?.file?.type.split('/')[0]=="video"?
+                   <video  src={ editItem.file?.url} controls height={150} width={200}/>
+                   :null
                         }          
             <label
                     htmlFor="fileImage"
                     style={{
-                      width: 100,
+                      width: 121,
                       margin: 20,
                       padding: 10,
                       borderRadius: 5,
@@ -189,8 +175,8 @@ fdata.append('image',image);
                       cursor: "pointer",
                     }}
                   >
-                    upload image
-                    <img loading={"lazy"} style={{ width: 78 }} src={logo} />
+                   Click To Upload
+                    <img loading={"lazy"} style={{ width: 100 }} src={logo} />
                  
                   </label>
              
@@ -201,10 +187,10 @@ fdata.append('image',image);
                     type="file"
                     id={`fileImage`}
                     // ref={fileRef}
-                    accept="image/png, image/jpeg"
+                    // accept="image/png, image/jpeg"
                     onChange={(e) => {
                       setimageError(false)
-                      setImageShow(URL.createObjectURL(e.target.files[0]));
+                      previewFunc(e.target.files[0])
                       setImage(e.target.files[0]);
                     }}
                   />
@@ -212,56 +198,7 @@ fdata.append('image',image);
                   {/* <input type={'file'} onChange={(e) => setImage(e.target.files[0])} /> */}
                 </div>
                 {imageEror?
-                <lable className="text-danger">Image is required</lable>:
-                null  
-                }
-                <div className="form-group row" style={{marginBottom:"0px"}}>
-                {imageShow?(
-                  <img style={{ height: 150, width: 150 }} src={imageShow} value={image}/>
-
-                   ):
-                 editItem.image?
-                   <img
-                       style={{ height: 150, width: 150 }}
-                      src={editItem.image}
-                  />:
-                        null
-                        }          
-            <label
-                    htmlFor="fileImage"
-                    style={{
-                      width: 100,
-                      margin: 20,
-                      padding: 10,
-                      borderRadius: 5,
-                      backgroundColor: "#E6E9EC",
-                      cursor: "pointer",
-                    }}
-                  >
-                    upload video
-                    <img loading={"lazy"} style={{ width: 78 }} src={logo} />
-                 
-                  </label>
-             
-                
-
-                  <input
-                    style={{ display: "none" }}
-                    type="file"
-                    id={`fileImage`}
-                    // ref={fileRef}
-                    accept="image/png, image/jpeg"
-                    onChange={(e) => {
-                      setimageError(false)
-                      setImageShow(URL.createObjectURL(e.target.files[0]));
-                      setImage(e.target.files[0]);
-                    }}
-                  />
-
-                  {/* <input type={'file'} onChange={(e) => setImage(e.target.files[0])} /> */}
-                </div>
-                {imageEror?
-                <lable className="text-danger">Image is required</lable>:
+                <lable className="text-danger">Image/Video is required</lable>:
                 null  
                 }
               </Modal.Body>

@@ -275,7 +275,7 @@ const ViewArea = () => {
         return (
             <div style={{ backgroundColor: '#e9f4ff' }}>
                 {
-                    selectedFile.type == 'url' || selectedFile.type == 'link' ?
+                    selectedFile.type == 'page_builder' || selectedFile.type == 'link' ?
                         <>
                             <h4 className='text-center'>{selectedFile.title}</h4>
                             <div class="iframe-container">
