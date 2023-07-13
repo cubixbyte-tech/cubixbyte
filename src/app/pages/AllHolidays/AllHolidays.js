@@ -45,7 +45,7 @@ const AllHolidays = () => {
   const [dateIndexList, setdateIndexList] = useState([]);
   const [loading, setLoading] = useState(false);
   const [leaveTypes, setLeaveTypes] = useState([]);
-
+  const [selectedUser,setSelectedUser]=useState({})
   const [searchText, setSearchText] = useState("");
   const [isHighlighted, setIsHighlighted] = useState(false);
   const [selectedId, setSelectedId] = useState("");
@@ -554,6 +554,7 @@ const AllHolidays = () => {
   };
 
   const getLeaveDetails = (user) => {
+    setSelectedUser(user)
     console.log(user);
     if (usersList.length > 0) {
       // const found = usersList.find(item => item.first_name == user.first_name && item.last_name == user.last_name)
@@ -607,7 +608,11 @@ const AllHolidays = () => {
     var num_days = end_date.diff(start_date, 'days');
     return Number(num_days) + 1
   }
-
+ const dateFormatChanger=(inputDate)=>{
+const parts = inputDate?.split("-"); 
+const formattedDate = `${parts[2]}/${parts[1]}/${parts[0]}`;
+return formattedDate
+ }
   return (
     <>
       <div className="row">
@@ -864,6 +869,7 @@ const AllHolidays = () => {
         onClose={() => setdrawerModal(false)}
       >
         <div style={{ width: "400px" }}>
+          <button onClick={()=>history.push(`/view-holiday/${selectedUser.id}`)} className="btn btn-primary">Leave Applications</button>
           <div
             className="row"
             style={{ justifyContent: "flex-end", margin: 10 }}
@@ -909,7 +915,8 @@ const AllHolidays = () => {
                             <p>
                               {/* Duration: */}
                               <b>{getNumberofdays(leav.start_date, leav.end_date)} {getNumberofdays(leav.start_date, leav.end_date) == 1 ? 'day' : 'days'}</b>
-                            &nbsp; {leav.start_date} to {leav.end_date}
+                            {/* &nbsp; {leav.start_date} to {leav.end_date} */}
+                            <p>{dateFormatChanger(leav.start_date)} to {dateFormatChanger(leav.end_date)}</p>
                             
                             </p>
                             <p style={{ marginBottom: "0" }}>
