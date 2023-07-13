@@ -60,6 +60,9 @@ const getSettings = () => {
 
 
   const handleSubmit = (values) => {
+    if (editItem.name == 'Annual leave') {
+      updateSettings()
+    }
     // setLoading(true)
     setUpdateLoading(true)
     console.log("this is values", values);
@@ -88,21 +91,12 @@ const getSettings = () => {
         resp.json().then((data) => {
           if (data.metadata) {
             if (data.metadata.success) {
+                reload();
+                onHide();
+                setlogo("");
+                toast.success(data.metadata.message);
+
               
-              if (editItem.name == 'Annual leave') {
-
-                updateSettings()
-                reload();
-                onHide();
-                setlogo("");
-                toast.success(data.metadata.message);
-              } else {
-                reload();
-                onHide();
-                setlogo("");
-                toast.success(data.metadata.message);
-
-              }
             } else if (!data.metadata.success) {
               Object.values(data.metadata.message).map((msg) => {
                 toast.error(msg);
@@ -141,7 +135,7 @@ const getSettings = () => {
         .then(res => res.json())
         .then(data => {
           if (data.metadata.success) {
-            toast.success(data.metadata.message)
+            // toast.success(data.metadata.message)
             // getSettings()
 
           }
