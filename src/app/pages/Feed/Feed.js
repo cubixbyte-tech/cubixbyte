@@ -73,7 +73,26 @@ export default function Feed() {
       .then((data) => {
         setloading(false);
         console.log(data, "======");
-        setFeeds(data.payload);
+        const colorMap = new Map();
+        const myAyyAy=data.payload
+        myAyyAy.forEach((item)=>{
+if(item.comments){
+  if(item.comments.length>0){
+    for (const comment of item.comments) {
+      const name = comment.user;
+      if (colorMap.has(name)) {
+        comment.color = colorMap.get(name);
+      } else {
+        const color = getRandomColor();
+        colorMap.set(name, color);
+        comment.color = color;
+      }
+    }
+  }
+}
+
+        })
+        setFeeds(myAyyAy);
       })
       .catch((err) => {
         setloading(false);
@@ -81,7 +100,14 @@ export default function Feed() {
         console.log("", err);
       });
   };
-
+  function getRandomColor() {
+    const letters = "0123456789ABCDEF";
+    let color = "#";
+    for (let i = 0; i < 6; i++) {
+      color += letters[Math.floor(Math.random() * 16)];
+    }
+    return color;
+  }
 
   const deleteAnnoucement = () => {
     setDeleteLoading(true);
