@@ -490,6 +490,18 @@ export default function AllPendingLeaves() {
             <div className="col-md-6">
               {selectedObj.paid ? 'Yes' : 'No'}
             </div>
+            <div className="col-md-6">
+              <b>Start Date</b>
+            </div>
+            <div className="col-md-6">
+              {selectedObj?.start_date}
+            </div>
+            <div className="col-md-6">
+              <b>End Date</b>
+            </div>
+            <div className="col-md-6">
+              {selectedObj?.end_date}
+            </div>
           </div>
         </Modal.Body>
         <Modal.Footer>
