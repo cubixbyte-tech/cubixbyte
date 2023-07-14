@@ -104,7 +104,7 @@ const ViewArea = () => {
     ];
 
 
-    const File = ({ item, handleClick }) => {
+    const File = ({ item, handleClick}) => {
         const fileDelete=()=>{
             setFileDeletetruer(true)
             setSelectedObject(item)
@@ -216,7 +216,7 @@ const ViewArea = () => {
                                 <CSSTransition classNames="folder-contents" timeout={300}>
                                     <div className="folder-contents">
                                         {files && files.map((file, index) => (
-                                            <File handleClick={handleClickTwo} key={index} item={file} />
+                                            <File handleClick={handleClickTwo} key={index} item={file}/>
                                         ))}
                                     </div>
                                 </CSSTransition>
@@ -275,7 +275,7 @@ const ViewArea = () => {
         return (
             <div style={{ backgroundColor: '#e9f4ff' }}>
                 {
-                    selectedFile.type == 'url' || selectedFile.type == 'link' ?
+                    selectedFile.type == 'page_builder' || selectedFile.type == 'link' ?
                         <>
                             <h4 className='text-center'>{selectedFile.title}</h4>
                             <div class="iframe-container">

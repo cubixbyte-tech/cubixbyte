@@ -90,6 +90,7 @@ const ViewHolidays = () => {
       }
     }).then(res => res.json())
       .then((data) => {
+        console.log(data.payload)
         setUserLeaveApplications(data.payload)
         setLoading(false)
       }).catch(err => {

@@ -37,6 +37,8 @@ import { useSelector } from "react-redux";
 import AllPendingLeaves from "./pages/AllPendingLeaves/AllPendingLeaves";
 import MyDashboard from "./pages/MyDashboard/MyDashboard";
 import Departments from "./pages/Departments/Departments";
+import Feed from "./pages/Feed/Feed";
+import FeedView from "./pages/Feedview/View";
 
 
 const GoogleMaterialPage = lazy(() =>
@@ -107,6 +109,8 @@ export default function BasePage() {
         <ContentRoute role={'admin'} path="/view-holidaygroup/:id/:groupname" component={ViewHolidayGroup} />
         
         <ContentRoute role={'admin'} path="/department" component={Departments} />
+        <ContentRoute role={'admin'} path="/feed" component={Feed} />
+        <ContentRoute role={'admin'} path="/feed-view" component={FeedView} />
 
 
         <ContentRoute role={'admin'} path="/leave-users" component={LeaveUsers} />
