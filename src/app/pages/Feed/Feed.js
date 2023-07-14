@@ -73,7 +73,26 @@ export default function Feed() {
       .then((data) => {
         setloading(false);
         console.log(data, "======");
-        setFeeds(data.payload);
+        const colorMap = new Map();
+        const myAyyAy=data.payload
+        myAyyAy.forEach((item)=>{
+if(item.comments){
+  if(item.comments.length>0){
+    for (const comment of item.comments) {
+      const name = comment.user;
+      if (colorMap.has(name)) {
+        comment.color = colorMap.get(name);
+      } else {
+        const color = getRandomColor();
+        colorMap.set(name, color);
+        comment.color = color;
+      }
+    }
+  }
+}
+
+        })
+        setFeeds(myAyyAy);
       })
       .catch((err) => {
         setloading(false);
@@ -81,7 +100,14 @@ export default function Feed() {
         console.log("", err);
       });
   };
-
+  function getRandomColor() {
+    const letters = "0123456789ABCDEF";
+    let color = "#";
+    for (let i = 0; i < 6; i++) {
+      color += letters[Math.floor(Math.random() * 16)];
+    }
+    return color;
+  }
 
   const deleteAnnoucement = () => {
     setDeleteLoading(true);
@@ -145,9 +171,9 @@ export default function Feed() {
                 {feeds?.map((item)=>(
  <div style={{ height: 430 }} className="mt-5 col-4">
  <div className="annouccard" style={{minHeight:"400px"}}>
+     <Link to={{ pathname: '/feed-view', state: { item } }}>
    <CardActionArea>
      <div style={{ height: 250 }}>
-     <Link to="/feed-view">
 {
   item?.file?.type.split('/')[0]=="image"?
   <img
@@ -158,23 +184,24 @@ export default function Feed() {
        <video src={item.file?.url} controls style={{ height: 250, width: "100%" }}/>
 }
      
-     </Link>
      </div>
  
      <CardContent>
-       <Typography gutterBottom variant="h5" component="h2">
+       <Typography style={{color:"black"}} gutterBottom variant="h5" component="h2">
          {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
        </Typography>
        <Tooltip
          placement="top"
          //   title={item?.description}
        >
-         <Typography style={{ width: "fit-content" }}>
+         <Typography style={{ width: "fit-content",color:"black" }}>
            {item?.description.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}
          </Typography>
        </Tooltip>
      </CardContent>
    </CardActionArea>
+   </Link>
+
 
    <CardActions style={{ justifyContent: "center" }}>
      <a

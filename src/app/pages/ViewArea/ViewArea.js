@@ -104,7 +104,7 @@ const ViewArea = () => {
     ];
 
 
-    const File = ({ item, handleClick }) => {
+    const File = ({ item, handleClick}) => {
         const fileDelete=()=>{
             setFileDeletetruer(true)
             setSelectedObject(item)
@@ -216,7 +216,7 @@ const ViewArea = () => {
                                 <CSSTransition classNames="folder-contents" timeout={300}>
                                     <div className="folder-contents">
                                         {files && files.map((file, index) => (
-                                            <File handleClick={handleClickTwo} key={index} item={file} />
+                                            <File handleClick={handleClickTwo} key={index} item={file}/>
                                         ))}
                                     </div>
                                 </CSSTransition>
