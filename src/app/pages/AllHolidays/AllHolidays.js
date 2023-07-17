@@ -608,11 +608,7 @@ const AllHolidays = () => {
     var num_days = end_date.diff(start_date, 'days');
     return Number(num_days) + 1
   }
- const dateFormatChanger=(inputDate)=>{
-const parts = inputDate?.split("-"); 
-const formattedDate = `${parts[2]}/${parts[1]}/${parts[0]}`;
-return formattedDate
- }
+
   return (
     <>
       <div className="row">
@@ -916,7 +912,7 @@ return formattedDate
                               {/* Duration: */}
                               <b>{getNumberofdays(leav.start_date, leav.end_date)} {getNumberofdays(leav.start_date, leav.end_date) == 1 ? 'day' : 'days'}</b>
                             {/* &nbsp; {leav.start_date} to {leav.end_date} */}
-                            <p>{dateFormatChanger(leav.start_date)} to {dateFormatChanger(leav.end_date)}</p>
+                            <p>{leav.start_date} to {leav.end_date}</p>
                             
                             </p>
                             <p style={{ marginBottom: "0" }}>
