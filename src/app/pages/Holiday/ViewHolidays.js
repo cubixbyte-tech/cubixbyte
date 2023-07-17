@@ -270,7 +270,11 @@ const ViewHolidays = () => {
         console.log("vehicle", err);
       });
   };
-
+  const dateFormatChanger=(inputDate)=>{
+    const parts = inputDate?.split("-"); 
+    const formattedDate = `${parts[2]}/${parts[1]}/${parts[0]}`;
+    return formattedDate
+     }
   // console.log(location?.state?.state?.Obj)
   return (
     <div>
@@ -453,7 +457,7 @@ const ViewHolidays = () => {
                                         <div className=' col-md-2'>
                                           <p style={{ marginBottom: '0px' }}>{leave.duration}</p>
 
-                                          <b>{leave.day}</b>
+                                          <b>{dateFormatChanger(leave.day)}</b>
                                         </div>
                                       ))
                                     }

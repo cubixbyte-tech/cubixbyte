@@ -92,6 +92,8 @@ function RotaCalendarMobi({ rotaId }) {
   const [editDrawerModal, setEditDrawerModal] = useState(false);
   const [search, setSearch] = useState("")
   const [copyUpdate, setCopyUpdate] = useState(false)
+  const [catchStartEvent,setCatchStartEvent]=useState("")
+  const [catchEndEvent,setCatchEndEvent]=useState("")
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
   });
@@ -1084,14 +1086,19 @@ function RotaCalendarMobi({ rotaId }) {
             // dragToResize
             // dragToCreate
             // clickToCreate
-            onEventDragStart={(e) =>
+            onEventDragStart={(e) =>{
               console.log(e, "sth discription likh dena koi")
+              setCatchStartEvent(e)
+            }
             }
             onEventDragEnd={(e) => {
+              console.log(catchStartEvent)
+              console.log(e)
+              setCatchEndEvent(e.resource)
               if (copyUpdate) {
                 handleDrage(e.event)
-              } else {
-                handleMove(e.event)
+              } else {  
+                  handleMove(e.event)
               }
             }}
             dragTimeStep={2}
@@ -1101,7 +1108,7 @@ function RotaCalendarMobi({ rotaId }) {
                 style={eventdata?.original.draft == "1" ? { backgroundColor: "#fff", border: "1px solid red" } : { backgroundColor: eventdata.color[0] != "#" ? "black" : eventdata.color }}
                 className="event-card"
               >
-                {console.log(eventdata, "ya hy")}
+                {/* {console.log(eventdata, "ya hy")} */}
                 {/* {console.log(eventdata,"this is draf")} */}
 
                 {/* {console.log(eventdata)} */}
