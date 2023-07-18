@@ -13,9 +13,10 @@ import {
   Popover,
   Input,
   Spin,
-  // Select,
+  Select as AntSelect,
   Space,
   Button,
+  Card
 } from "antd";
 import dayjs from "dayjs";
 import { useEffect } from "react";
@@ -47,8 +48,12 @@ import Select from 'react-select'
 import { SendNotifaction } from "../../../services/SendNotifaction";
 import { object } from "prop-types";
 
-// const { Option } = Select;
+const { Option } = AntSelect;
 const { TextArea } = Input;
+
+const { RangePicker } = DatePicker;
+
+
 
 function RotaCalendarMobi({ rotaId }) {
   console.log("ye id ", rotaId);
@@ -92,8 +97,8 @@ function RotaCalendarMobi({ rotaId }) {
   const [editDrawerModal, setEditDrawerModal] = useState(false);
   const [search, setSearch] = useState("")
   const [copyUpdate, setCopyUpdate] = useState(false)
-  const [catchStartEvent,setCatchStartEvent]=useState("")
-  const [catchEndEvent,setCatchEndEvent]=useState("")
+  const [catchStartEvent, setCatchStartEvent] = useState("")
+  const [catchEndEvent, setCatchEndEvent] = useState("")
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
   });
@@ -288,146 +293,146 @@ function RotaCalendarMobi({ rotaId }) {
       });
   };
 
-  const [myEvents, setMyEvents] = useState([
-    {
-      start: "2023-02-02T00:00",
-      end: "2023-02-05T00:00",
-      title: "Shift one",
-      resource: 1,
-    },
-    {
-      start: "2023-02-10T09:00",
-      end: "2023-02-15T15:00",
-      title: "Event 2",
-      resource: 3,
-    },
-    {
-      start: "2023-02-12T00:00",
-      end: "2023-02-14T00:00",
-      title: "Event 3",
-      resource: 4,
-    },
-    {
-      start: "2023-02-15T07:00",
-      end: "2023-02-20T12:00",
-      title: "Event 4",
-      resource: 5,
-    },
-    {
-      start: "2023-02-03T00:00",
-      end: "2023-02-10T00:00",
-      title: "Event 5",
-      resource: 6,
-    },
-    {
-      start: "2023-02-10T08:00",
-      end: "2023-02-11T20:00",
-      title: "Event 6",
-      resource: 7,
-    },
-    {
-      start: "2023-02-22T00:00",
-      end: "2023-02-28T00:00",
-      title: "Event 7",
-      resource: 7,
-    },
-    {
-      start: "2023-02-08T00:00",
-      end: "2023-02-13T00:00",
-      title: "Event 8",
-      resource: 15,
-    },
-    {
-      start: "2023-02-25T00:00",
-      end: "2023-02-27T00:00",
-      title: "Event 9",
-      resource: 10,
-    },
-    {
-      start: "2023-02-20T00:00",
-      end: "2023-02-23T00:00",
-      title: "Event 10",
-      resource: 12,
-    },
-  ]);
+  // const [myEvents, setMyEvents] = useState([
+  //   {
+  //     start: "2023-02-02T00:00",
+  //     end: "2023-02-05T00:00",
+  //     title: "Shift one",
+  //     resource: 1,
+  //   },
+  //   {
+  //     start: "2023-02-10T09:00",
+  //     end: "2023-02-15T15:00",
+  //     title: "Event 2",
+  //     resource: 3,
+  //   },
+  //   {
+  //     start: "2023-02-12T00:00",
+  //     end: "2023-02-14T00:00",
+  //     title: "Event 3",
+  //     resource: 4,
+  //   },
+  //   {
+  //     start: "2023-02-15T07:00",
+  //     end: "2023-02-20T12:00",
+  //     title: "Event 4",
+  //     resource: 5,
+  //   },
+  //   {
+  //     start: "2023-02-03T00:00",
+  //     end: "2023-02-10T00:00",
+  //     title: "Event 5",
+  //     resource: 6,
+  //   },
+  //   {
+  //     start: "2023-02-10T08:00",
+  //     end: "2023-02-11T20:00",
+  //     title: "Event 6",
+  //     resource: 7,
+  //   },
+  //   {
+  //     start: "2023-02-22T00:00",
+  //     end: "2023-02-28T00:00",
+  //     title: "Event 7",
+  //     resource: 7,
+  //   },
+  //   {
+  //     start: "2023-02-08T00:00",
+  //     end: "2023-02-13T00:00",
+  //     title: "Event 8",
+  //     resource: 15,
+  //   },
+  //   {
+  //     start: "2023-02-25T00:00",
+  //     end: "2023-02-27T00:00",
+  //     title: "Event 9",
+  //     resource: 10,
+  //   },
+  //   {
+  //     start: "2023-02-20T00:00",
+  //     end: "2023-02-23T00:00",
+  //     title: "Event 10",
+  //     resource: 12,
+  //   },
+  // ]);
 
-  const [myResources, setMyResources] = useState([
-    {
-      id: 1,
-      name: "Muhammad Ahmad",
-      color: "#e20000",
-    },
-    {
-      id: 2,
-      name: "Samiullah",
-      color: "#76e083",
-    },
-    {
-      id: 3,
-      name: "Malik Ali",
-      color: "#4981d6",
-    },
-    {
-      id: 4,
-      name: "Kamran shabbir",
-      color: "#e25dd2",
-    },
-    {
-      id: 5,
-      name: "Gulraiz Zafar",
-      color: "#1dab2f",
-    },
-    {
-      id: 6,
-      name: "Ghiyas Ch",
-      color: "#d6d145",
-    },
-    {
-      id: 7,
-      name: "Resource G",
-      color: "#34c8e0",
-    },
-    {
-      id: 8,
-      name: "Resource H",
-      color: "#9dde46",
-    },
-    {
-      id: 9,
-      name: "Resource I",
-      color: "#166f6f",
-    },
-    {
-      id: 10,
-      name: "Resource J",
-      color: "#f7961e",
-    },
-    {
-      id: 11,
-      name: "Resource K",
-      color: "#34c8e0",
-    },
-    {
-      id: 12,
-      name: "Resource L",
-      color: "#af0000",
-    },
-    {
-      id: 13,
-      name: "Resource M",
-      color: "#446f1c",
-    },
-    {
-      id: 14,
-      name: "Resource N",
-      color: "#073138",
-    },
-    {
-      id: 15,
-      name: "Resource O",
-      color: "#4caf00",
-    },
-  ]);
+  // const [myResources, setMyResources] = useState([
+  //   {
+  //     id: 1,
+  //     name: "Muhammad Ahmad",
+  //     color: "#e20000",
+  //   },
+  //   {
+  //     id: 2,
+  //     name: "Samiullah",
+  //     color: "#76e083",
+  //   },
+  //   {
+  //     id: 3,
+  //     name: "Malik Ali",
+  //     color: "#4981d6",
+  //   },
+  //   {
+  //     id: 4,
+  //     name: "Kamran shabbir",
+  //     color: "#e25dd2",
+  //   },
+  //   {
+  //     id: 5,
+  //     name: "Gulraiz Zafar",
+  //     color: "#1dab2f",
+  //   },
+  //   {
+  //     id: 6,
+  //     name: "Ghiyas Ch",
+  //     color: "#d6d145",
+  //   },
+  //   {
+  //     id: 7,
+  //     name: "Resource G",
+  //     color: "#34c8e0",
+  //   },
+  //   {
+  //     id: 8,
+  //     name: "Resource H",
+  //     color: "#9dde46",
+  //   },
+  //   {
+  //     id: 9,
+  //     name: "Resource I",
+  //     color: "#166f6f",
+  //   },
+  //   {
+  //     id: 10,
+  //     name: "Resource J",
+  //     color: "#f7961e",
+  //   },
+  //   {
+  //     id: 11,
+  //     name: "Resource K",
+  //     color: "#34c8e0",
+  //   },
+  //   {
+  //     id: 12,
+  //     name: "Resource L",
+  //     color: "#af0000",
+  //   },
+  //   {
+  //     id: 13,
+  //     name: "Resource M",
+  //     color: "#446f1c",
+  //   },
+  //   {
+  //     id: 14,
+  //     name: "Resource N",
+  //     color: "#073138",
+  //   },
+  //   {
+  //     id: 15,
+  //     name: "Resource O",
+  //     color: "#4caf00",
+  //   },
+  // ]);
 
   const onEventClick = React.useCallback((args) => {
     const event = args.event;
@@ -496,10 +501,11 @@ function RotaCalendarMobi({ rotaId }) {
         if (tempArray) {
 
           let filterd = tempArray.filter(user => user.value == args.resource)
+          let filterd2 = filterd.map(user => user.value)
           if (PremissionChecker(user, 'rota_shift.create')) {
 
-            console.log("filter thek ho rha?", filterd);
-            setselectedUsers(filterd)
+            console.log("filter thek ho rha?", filterd2);
+            setselectedUsers(filterd2)
 
             setIsDrawerOpen(true);
           } else {
@@ -619,7 +625,7 @@ function RotaCalendarMobi({ rotaId }) {
       longitude: isGeoFence ? longitude : null,
       address: isGeoFence ? address : null,
       draft: draft ? 1 : 0,
-      user_ids: users_idss
+      user_ids: selectedUsers
     };
 
     let s = `${new Date(startTime).getHours()}:${new Date(
@@ -641,7 +647,7 @@ function RotaCalendarMobi({ rotaId }) {
       address: isGeoFence ? address : null,
       draft: draft ? 1 : 0,
       start_time: formatedStartTime,
-      user_ids: users_idss
+      user_ids: selectedUsers
 
       // end_time: !isfullDay && endTime
     };
@@ -683,7 +689,7 @@ function RotaCalendarMobi({ rotaId }) {
               }
 
 
-              SendNotifaction(title, isfullDay ? `Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}` : `Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}  and ended at ${formatedEndTime} `, id, '',extraData)
+              SendNotifaction(title, isfullDay ? `Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}` : `Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}  and ended at ${formatedEndTime} `, id, '', extraData)
             })
           }
 
@@ -703,24 +709,9 @@ function RotaCalendarMobi({ rotaId }) {
       });
   };
 
-  const removeEvent = () => {
-    let arr = [...myEvents];
-    // let findUser = myResources.find(user=>user.id == )
-    // arr.push({
-    //     start: '2023-02-15T09:00',
-    //     end: '2023-02-15T06:00',
-    //     title: title,
-    //     resource: 1
-    // })
-    // setMyEvents(arr)
-    // setIsDrawerOpen(false)
-  };
 
-  // const clearStates = () => {
-  //     setShiftdate('')
-  //     setstartTime('')
-  //     setendTime('')
-  // }
+
+
 
   const handleDateChange = (date) => {
     console.log(date);
@@ -833,35 +824,7 @@ function RotaCalendarMobi({ rotaId }) {
       user_ids: userId
 
     };
-    // console.log(data, "this is api data");
-    // console.log(data, "this is api data");
 
-    //update
-
-    // fetch(`${baseUrl}/mgmt/rota-shifts/${some.id}?_method=PUT `, {
-    //   method: "POST",
-    //   headers: {
-    //     "Content-Type": "application/json",
-    //     Authorization: `Bearer ${authtoken}`,
-    //   },
-    //   body: JSON.stringify(some.full_day == "1" ? data2 : data),
-    // })
-    //   .then((resp) => {
-    //     resp.json().then((data) => {
-    //       if (data.metadata) {
-    //         if (data.metadata.success) {
-    //           toast.success(data.metadata.message);
-    //         } else if (!data.metadata.success) {
-    //           toast.error(data.metadata.message);
-
-    //         }
-    //       }
-    //     });
-    //   })
-    //   .catch((err) => {
-    //     console.log(err);
-    //     toast.error("Opps something wents wronge");
-    //   });
 
     ///addd
     let url = `${baseUrl}/mgmt/rotas/${rotaId}/rota-shifts`;
@@ -939,8 +902,7 @@ function RotaCalendarMobi({ rotaId }) {
       // user_ids: userId
 
     };
-    // console.log(data, "this is api data");
-    // console.log(data, "this is api data");
+
 
     //update
 
@@ -994,6 +956,7 @@ function RotaCalendarMobi({ rotaId }) {
     const data = await response.json();
     if (data.metadata.success) {
       toast.success(data.metadata.message)
+      getRotaCalendar()
     } else if (!data.metadata.success) {
       Object.values(data.metadata.message).map(msg => {
         toast.error(msg)
@@ -1004,6 +967,131 @@ function RotaCalendarMobi({ rotaId }) {
 
 
 
+
+  // react select color options
+  const colorOptions = [
+    { value: '#FF0000', label: 'Red' },
+    { value: '#00FF00', label: 'Green' },
+    { value: '#0000FF', label: 'Blue' },
+    { value: '#FF69B4', label: 'HotPink' },
+    { value: '#FFA07A', label: 'LightSalmon' },
+    { value: '#BDB76B', label: 'DarkKhaki' },
+    { value: '#663399', label: 'RebeccaPurple' },
+    { value: '#32CD32', label: 'LimeGreen' },
+    { value: '#6B8E23', label: 'OliveDrab' },
+    { value: '#48D1CC', label: 'MediumTurquoise' },
+    { value: '#5F9EA0', label: 'CadetBlue' },
+  ];
+
+
+
+  // const CustomOption = ({ children, value }) => (
+  //   <Option value={value}>
+  //     <div style={{ display: 'flex', alignItems: 'center' }}>
+  //       <div
+  //         style={{
+  //           backgroundColor: value,
+  //           width: '20px',
+  //           height: '20px',
+  //           borderRadius: '10px',
+  //           marginRight: '10px',
+  //         }}
+  //       ></div>
+  //       {children}
+  //     </div>
+  //   </Option>
+  // );
+
+  // Custom option component to display color and label
+  const CustomOption = ({ innerProps, label, data }) => (
+    <div {...innerProps} style={{ display: 'flex', alignItems: 'center' }}>
+      <div
+        style={{
+          padding: 10,
+          backgroundColor: data.value,
+          width: '20px',
+          margin: 10,
+          height: '20px',
+          marginRight: '10px',
+          borderRadius: 10,
+
+        }}
+      ></div>
+      <div>{label}</div>
+    </div>
+  );
+
+  // Custom value component to display color and label
+  const CustomValue = ({ innerProps, label, data }) => (
+    <div {...innerProps} style={{ display: 'flex', alignItems: 'center' }}>
+      <div
+        style={{
+          backgroundColor: data.value,
+          width: '20px',
+          height: '20px',
+          padding: 10,
+          margin: 10,
+          marginRight: '10px',
+          borderRadius: 10,
+
+        }}
+      ></div>
+      {label}
+    </div>
+  );
+
+  // Function to format the option label
+  const formatOptionLabel = ({ label, value }) => (
+    <div style={{ display: 'flex', alignItems: 'center' }}>
+      <div
+        style={{
+          padding: 10,
+          backgroundColor: value,
+          margin: 10,
+          width: '20px',
+          height: '20px',
+          marginRight: '10px',
+        }}
+      ></div>
+      {label}
+    </div>
+  );
+
+
+
+  const selectProps = {
+    mode: 'multiple',
+    style: {
+      width: '100%',
+    },
+    value: selectedUsers,
+    options: rotaUsers,
+    onChange: (newValue) => {
+
+      setselectedUsers(newValue);
+    },
+    placeholder: 'Select Users...',
+    maxTagCount: 'responsive',
+  };
+
+
+
+  let TEMPLATES = [
+    {
+      shiftTitle: 'Morning shift',
+      startTime: new Date(),
+      endTime: new Date(),
+      allDay: false,
+      shiftColor: '#ffff'
+    },
+    {
+      shiftTitle: 'Shift shift',
+      startTime: '09:00AM',
+      endTime: '17:30PM',
+      allDay: true,
+      shiftColor: '#ffff'
+    }
+  ]
 
   return (
     <div className="">
@@ -1045,7 +1133,7 @@ function RotaCalendarMobi({ rotaId }) {
           <label>
 
           </label>
-          <Switcher onChange={(e) => setCopyUpdate(e)} checkedChildren="Copy" unCheckedChildren="Update" />
+          <Switcher onChange={(e) => setCopyUpdate(e)} checkedChildren="Copy" unCheckedChildren="Move" />
         </div>
 
         <div onClick={() => setIsDrawerOpen(true)} className="col-md-2 text-right mt-7">
@@ -1086,7 +1174,7 @@ function RotaCalendarMobi({ rotaId }) {
             // dragToResize
             // dragToCreate
             // clickToCreate
-            onEventDragStart={(e) =>{
+            onEventDragStart={(e) => {
               console.log(e, "sth discription likh dena koi")
               setCatchStartEvent(e)
             }
@@ -1097,8 +1185,8 @@ function RotaCalendarMobi({ rotaId }) {
               setCatchEndEvent(e.resource)
               if (copyUpdate) {
                 handleDrage(e.event)
-              } else {  
-                  handleMove(e.event)
+              } else {
+                handleMove(e.event)
               }
             }}
             dragTimeStep={2}
@@ -1176,9 +1264,9 @@ function RotaCalendarMobi({ rotaId }) {
           <>
             <MuiPickersUtilsProvider utils={DateFnsUtils}>
               <div className="row d-flex justify-content-around m-3">
-                <div className="d-flex align-items-center col-md-6">
+                <div className="d-flex align-items-center col-md-8">
                   {/* <span>Date</span> */}
-                  <KeyboardDatePicker
+                  {/* <KeyboardDatePicker
                     disableToolbar
                     variant="inline"
                     format="MM/dd/yyyy"
@@ -1192,9 +1280,11 @@ function RotaCalendarMobi({ rotaId }) {
                     KeyboardButtonProps={{
                       "aria-label": "change date",
                     }}
-                  />
+                  /> */}
+
+                  <RangePicker />
                 </div>
-                <div className="d-flex align-items-center col-md-6">
+                <div className="d-flex align-items-center col-md-4">
                   {/* <span>All day</span> */}
                   {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
                   <FormControlLabel
@@ -1261,7 +1351,7 @@ function RotaCalendarMobi({ rotaId }) {
               <div className="row d-flex justify-content-around m-3 mt-5">
                 <div className="col-md-12">
                   <label>Users <span className='text-danger'>*</span></label>
-                  <Select
+                  {/* <Select
                     options={rotaUsers}
                     onChange={(users) => setselectedUsers(users)}
                     allowClear
@@ -1269,14 +1359,43 @@ function RotaCalendarMobi({ rotaId }) {
 
                     mode="multiple"
                     defaultValue={selectedUsers}
-                  />
-                  {/* <textarea
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                    rows={4}
-                    className="form-control"
-                    placeholder="Shift title"
                   /> */}
+                  <AntSelect
+                    {...selectProps}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <div className="row d-flex justify-content-around m-3 mt-5">
+                  <div className="col-md-12">
+
+                    <label>Shift Color</label>
+                    <Select
+                      onChange={(e) => setColor(e.value)}
+                      options={colorOptions}
+                      components={{ Option: CustomOption, SingleValue: CustomValue }}
+                      formatOptionLabel={formatOptionLabel}
+                    />
+                    {/* <AntSelect
+                      options={colorOptions}
+                      optionLabelProp="label"
+                      className="custom-dropdown"
+                      // dropdownClassName="custom-dropdown"
+                    >
+                      {colorOptions.map((option) => (
+                        <div>
+                          <div>circle</div>
+                          <div>{option.label}</div>
+                        </div>
+                        // <CustomOption
+                        //   key={option.value}
+                        //   value={option.value}>
+                        //   {option.label}
+                        // </CustomOption>
+                      ))}
+                    </AntSelect> */}
+                  </div>
                 </div>
               </div>
               <div className="row d-flex justify-content-around m-3 mt-5">
@@ -1300,21 +1419,7 @@ function RotaCalendarMobi({ rotaId }) {
                   />
                 </div>
 
-                <div className="d-flex align-items-center col-md-4">
-                  {/* <span>All day</span> */}
-                  {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
-                  <span>Shift Color</span>
 
-                  <input
-                    onChange={(e) => setColor(e.target.value)}
-                    type={"color"}
-                  />
-                  {/* <ColorPicker
-                                            // selectedColor={color}
-                                            onChange={(e) => setColor(e)}
-
-                                        /> */}
-                </div>
                 <div className="d-flex align-items-center col-md-4">
                   {/* <span>All day</span> */}
                   {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
@@ -1373,6 +1478,12 @@ function RotaCalendarMobi({ rotaId }) {
                 <Button onClick={() => CheckerEvent()} type="primary" success>
                   Save
                 </Button>
+                <Button
+                  // onClick={() => CheckerEvent()}
+                  type="dashed" success>
+
+                  Save as Template
+                </Button>
 
                 <Button
                   onClick={() => {
@@ -1387,6 +1498,28 @@ function RotaCalendarMobi({ rotaId }) {
                 >
                   Cancel
                 </Button>
+              </div>
+
+
+              <div>
+                <b>Templates</b>
+                <div>
+
+                  {
+                    TEMPLATES.map(shift => (
+                      <Card onClick={() => {
+                        setTitle(shift.shiftTitle)
+                        setColor(shift.shiftColor)
+                        setstartTime(shift.startTime)
+                        setendTime(shift.endTime)
+                        // setIsFullday(shift.allDay)
+                      }} title={shift.shiftTitle} bordered={true}>
+                        Click to Add
+                      </Card>
+
+                    ))
+                  }
+                </div>
               </div>
             </MuiPickersUtilsProvider>
           </>

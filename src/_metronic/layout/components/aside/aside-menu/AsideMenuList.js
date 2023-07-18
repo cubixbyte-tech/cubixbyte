@@ -206,7 +206,7 @@ export function AsideMenuList({ layoutProps }) {
                     </li> : null
                     
                     } */}
-                  {Ruser?.role[0].name == "admin" ?
+                  {/* {Ruser?.role[0].name == "admin" ?
                     <li
                       className={`menu-item ${getMenuItemActive("/allHolidays")}`}
                       aria-haspopup="true"
@@ -218,7 +218,7 @@ export function AsideMenuList({ layoutProps }) {
                         <span className="menu-text">Holidays</span>
                       </NavLink>
                     </li>
-                    : null}
+                    : null} */}
 
                   <li
                     className={`menu-item ${getMenuItemActive("/holidaytypes")}`}
