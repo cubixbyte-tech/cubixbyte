@@ -16,7 +16,8 @@ import {
   Select as AntSelect,
   Space,
   Button,
-  Card
+  Card,
+  Divider
 } from "antd";
 import dayjs from "dayjs";
 import { useEffect } from "react";
@@ -47,7 +48,7 @@ import { useSelector } from "react-redux";
 import Select from 'react-select'
 import { SendNotifaction } from "../../../services/SendNotifaction";
 import { object } from "prop-types";
-
+import { Card as Crude, CardContent } from "@material-ui/core";
 const { Option } = AntSelect;
 const { TextArea } = Input;
 
@@ -99,6 +100,8 @@ function RotaCalendarMobi({ rotaId }) {
   const [copyUpdate, setCopyUpdate] = useState(false)
   const [catchStartEvent, setCatchStartEvent] = useState("")
   const [catchEndEvent, setCatchEndEvent] = useState("")
+  const [defaultColor,setDefaultColor]=useState({})
+  const [defaultUser,setDefaultUser]=useState({})
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
   });
@@ -193,6 +196,7 @@ function RotaCalendarMobi({ rotaId }) {
       .then((data) => {
 
         let tempArray = [];
+        setUsersList2(data.payload)
         data.payload.forEach((item, index) => {
           tempArray.push({
             label: item.first_name,
@@ -201,7 +205,6 @@ function RotaCalendarMobi({ rotaId }) {
         });
         console.log("getAllUsers", tempArray)
         setrotaUsers(tempArray)
-        setUsersList2(data.payload)
       })
       .catch((err) => {
 
@@ -255,6 +258,7 @@ function RotaCalendarMobi({ rotaId }) {
 
         data.payload.shifts.map((userone, userIndex) => {
           userone["resource"] = parseInt(userone.user_id);
+          userone["holiday"] = userone.user_on_leave
           userone["start"] = `${userone.date}T${userone.start_time ? userone.start_time : "00:00:00"
             }`;
           userone["end"] = `${userone.date}T${userone.end_time ? userone.end_time : "00:00:00"
@@ -433,7 +437,19 @@ function RotaCalendarMobi({ rotaId }) {
   //     color: "#4caf00",
   //   },
   // ]);
-
+  const colorOptions = [
+    { value: '#FF0000', label: 'Red' },
+    { value: '#00FF00', label: 'Green' },
+    { value: '#0000FF', label: 'Blue' },
+    { value: '#FF69B4', label: 'HotPink' },
+    { value: '#FFA07A', label: 'LightSalmon' },
+    { value: '#BDB76B', label: 'DarkKhaki' },
+    { value: '#663399', label: 'RebeccaPurple' },
+    { value: '#32CD32', label: 'LimeGreen' },
+    { value: '#6B8E23', label: 'OliveDrab' },
+    { value: '#48D1CC', label: 'MediumTurquoise' },
+    { value: '#5F9EA0', label: 'CadetBlue' },
+  ];
   const onEventClick = React.useCallback((args) => {
     const event = args.event;
     console.log(event, "this is event");
@@ -453,6 +469,11 @@ function RotaCalendarMobi({ rotaId }) {
       setIsEdit(true);
       setSelectedId(event.id);
       setSelectedObject(event);
+      console.log(usersList,"myuser")
+     const resultant= colorOptions.find((item)=>item.value==event.color)
+    //  const resultant2= rotaUsers.find((item)=>item.value==event.user_id)
+     setDefaultColor(resultant)
+    //  setDefaultUser(resultant2)
       // setShiftdate(event.date)
       // setstartTime(event.start)
       // setendTime(event.end)
@@ -969,19 +990,7 @@ function RotaCalendarMobi({ rotaId }) {
 
 
   // react select color options
-  const colorOptions = [
-    { value: '#FF0000', label: 'Red' },
-    { value: '#00FF00', label: 'Green' },
-    { value: '#0000FF', label: 'Blue' },
-    { value: '#FF69B4', label: 'HotPink' },
-    { value: '#FFA07A', label: 'LightSalmon' },
-    { value: '#BDB76B', label: 'DarkKhaki' },
-    { value: '#663399', label: 'RebeccaPurple' },
-    { value: '#32CD32', label: 'LimeGreen' },
-    { value: '#6B8E23', label: 'OliveDrab' },
-    { value: '#48D1CC', label: 'MediumTurquoise' },
-    { value: '#5F9EA0', label: 'CadetBlue' },
-  ];
+
 
 
 
@@ -1207,6 +1216,7 @@ function RotaCalendarMobi({ rotaId }) {
                   {eventdata.allDay
                     ? eventdata.allDayText
                     : `${eventdata.start}-${eventdata.end}`}
+                    {eventdata.holiday?"(On Holiday)":''}
                 </p>
                 <strong style={eventdata?.original.draft == "1" ? { color: "black" } : { color: "#fff" }}>{eventdata.title.slice(0, 15)}</strong>
                 {/* <strong>{eventdata.draft}</strong> */}
@@ -1282,7 +1292,7 @@ function RotaCalendarMobi({ rotaId }) {
                     }}
                   /> */}
 
-                  <RangePicker />
+                  <RangePicker onChange={(a,b)=>console.log(b,"date")} />
                 </div>
                 <div className="d-flex align-items-center col-md-4">
                   {/* <span>All day</span> */}
@@ -1500,22 +1510,71 @@ function RotaCalendarMobi({ rotaId }) {
                 </Button>
               </div>
 
-
-              <div>
-                <b>Templates</b>
+<Divider/>
+              <div className="text-center pt-4">
+                <b><h3>Templates</h3></b>
                 <div>
 
                   {
                     TEMPLATES.map(shift => (
-                      <Card onClick={() => {
-                        setTitle(shift.shiftTitle)
-                        setColor(shift.shiftColor)
-                        setstartTime(shift.startTime)
-                        setendTime(shift.endTime)
-                        // setIsFullday(shift.allDay)
-                      }} title={shift.shiftTitle} bordered={true}>
-                        Click to Add
-                      </Card>
+                      <div
+                      className="mt-2"
+                      style={{ display: "flex", justifyContent: "center" }}
+                    >
+                      <Crude 
+                      style={{cursor:"pointer"}}
+                         onClick={() => {
+                          setTitle(shift.shiftTitle)
+                          setColor(shift.shiftColor)
+                          setstartTime(shift.startTime)
+                          setendTime(shift.endTime)
+                       
+                        }}
+                       className="allholiCard" variant="outlined">
+                        <CardContent
+                          style={{
+                            paddingTop: "0px",
+                            paddingLeft: "15px",
+                            paddingBottom: "5px",
+                            paddingRight: "0px",
+                          }}
+                          className="text-center"
+                        >
+                          <div className="">
+                            <div className="row">
+                              <div className="col-md-8 text-left pt-2">
+                                <p>
+                                  <b>{shift.shiftTitle}</b>
+                                </p>
+                              
+                              </div>
+                              
+                              <div className="col-md-4 text-center">
+                                <p
+                            
+                                  className={
+                                  "bg-primary"
+                                  }
+                                  style={{ marginBottom: "0", color: "white" }}
+                                >
+                                  Click To Add
+                                </p>
+                              </div>
+                            </div>
+                            
+                          </div>
+                        </CardContent>
+                      </Crude>
+                    </div>
+                      // <Card onClick={() => {
+                      //   setTitle(shift.shiftTitle)
+                      //   setColor(shift.shiftColor)
+                      //   setstartTime(shift.startTime)
+                      //   setendTime(shift.endTime)
+                      
+                      // }} title={shift.shiftTitle} bordered={true}>
+                      //   Click to Add
+                      // </Card>
 
                     ))
                   }
@@ -1529,6 +1588,9 @@ function RotaCalendarMobi({ rotaId }) {
       {/* edit drawer majburi wala drawer */}
 
       <EditDrawer
+      allUsers={usersList}
+      defUser={defaultUser}
+      defColor={defaultColor}
         drawerVisible={editDrawerModal}
         hideDrawer={() => setEditDrawerModal(false)}
         object={selectedObject}

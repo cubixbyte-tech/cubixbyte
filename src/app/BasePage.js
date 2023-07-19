@@ -109,7 +109,7 @@ export default function BasePage() {
         <ContentRoute role={'admin'} path="/view-holidaygroup/:id/:groupname" component={ViewHolidayGroup} />
         
         <ContentRoute role={'admin'} path="/department" component={Departments} />
-        <ContentRoute role={'admin'} path="/feed" component={Feed} />
+        <ContentRoute role={[PremissionChecker(user,'feed.list') ? user.role[0].name : '']} path="/feed" component={Feed} />
         <ContentRoute role={'admin'} path="/feed-view" component={FeedView} />
 
 
