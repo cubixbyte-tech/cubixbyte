@@ -101,7 +101,9 @@ function RotaCalendarMobi({ rotaId }) {
   const [catchStartEvent, setCatchStartEvent] = useState("")
   const [catchEndEvent, setCatchEndEvent] = useState("")
   const [defaultColor,setDefaultColor]=useState({})
+  const [date,setDate]=useState()
   const [defaultUser,setDefaultUser]=useState({})
+  const [defaultDateRange,setDefaultDateRange]=useState("")
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
   });
@@ -161,7 +163,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [draft, setDraft] = useState(false)
   const [selectedUsers, setselectedUsers] = useState([])
   const [currentDate, setCurrentDate] = useState("");
-
+  const [templates,setTemplates]=useState([])
   const [dataPayload, setDataPayload] = useState([]);
 
   // api data states
@@ -178,6 +180,7 @@ function RotaCalendarMobi({ rotaId }) {
   useEffect(() => {
     getRotaCalendar();
     getAllUsers()
+    getTemplates()
   }, []);
 
 
@@ -205,6 +208,24 @@ function RotaCalendarMobi({ rotaId }) {
         });
         console.log("getAllUsers", tempArray)
         setrotaUsers(tempArray)
+      })
+      .catch((err) => {
+
+        console.log(err);
+      });
+  };
+  const getTemplates = () => {
+    fetch(`${baseUrl}/mgmt/rota-shift-templates`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+
+      .then((data) => {
+        setTemplates(data.payload)
+  console.log(data,"templates")
       })
       .catch((err) => {
 
@@ -636,7 +657,9 @@ function RotaCalendarMobi({ rotaId }) {
     const data = {
       // user_id: selectedResource,
       title: title,
-      date: formatedDate,
+      // date: formatedDate,
+      start_date:date[0],
+      end_date:date[1],
       full_day: 0,
       start_time: formatedStartTime,
       end_time: formatedEndTime,
@@ -659,7 +682,9 @@ function RotaCalendarMobi({ rotaId }) {
     const data2 = {
       // user_id: selectedResource,
       title: title,
-      date: formatedDate,
+      // date: formatedDate,
+      start_date:date[0],
+      end_date:date[1],
       full_day: 1,
       color: color,
       geo_fence: isGeoFence ? 1 : 0,
@@ -730,9 +755,98 @@ function RotaCalendarMobi({ rotaId }) {
       });
   };
 
+  const saveTemplate = () => {
+    setConfirmModal(false);
+    setAddLoading(true);
 
+    let formatedDate = moment(shiftDate).format("YYYY-MM-DD");
+    let formatedStartTime = moment(startTime).format("HH:mm:ss");
+    let formatedEndTime = moment(endTime).format("HH:mm:ss");
 
+    const data = {
+      title: title,
+      start_date:date[0],
+      end_date:date[1],
+      full_day: 0,
+      start_time: formatedStartTime,
+      end_time: formatedEndTime,
+      color: color,
+      geo_fence: isGeoFence ? 1 : 0,
+      latitude: isGeoFence ? latitude : null,
+      longitude: isGeoFence ? longitude : null,
+      address: isGeoFence ? address : null,
+      draft: draft ? 1 : 0,
+      user_ids: selectedUsers
+    };
 
+    let s = `${new Date(startTime).getHours()}:${new Date(
+      startTime
+    ).getMinutes()}:${new Date(startTime).getSeconds()}`;
+    let e = `${new Date(endTime).getHours()}:${new Date(
+      endTime
+    ).getMinutes()}:${new Date(endTime).getSeconds()}`;
+
+    const data2 = {
+      title: title,
+      start_date:date[0],
+      end_date:date[1],
+      full_day: 1,
+      color: color,
+      geo_fence: isGeoFence ? 1 : 0,
+      latitude: isGeoFence ? latitude : null,
+      longitude: isGeoFence ? longitude : null,
+      address: isGeoFence ? address : null,
+      draft: draft ? 1 : 0,
+      start_time: formatedStartTime,
+      user_ids: selectedUsers
+
+    };
+
+    console.log(data);
+    console.log(data2);
+
+    let url = `${baseUrl}/mgmt/rota-shift-templates`;
+
+    console.log(url);
+    fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+      body: isfullDay ? JSON.stringify(data2) : JSON.stringify(data),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.metadata.success) {
+          toast.success(data.metadata.message);
+          setAddLoading(false);
+          getRotaCalendar();
+          setIsDrawerOpen(false);
+          setShiftdate("");
+          setIsFullday(false);
+          setstartTime(currentDate1.getTime());
+          setendTime(currentDate2.getTime());
+          setTitle("");
+          setConfirmModal(false);
+
+        } else if (!data.metadata.success) {
+          Object.values(data.metadata.message).map((msg) => {
+            toast.error(msg);
+            setAddLoading(false);
+          });
+        } else {
+          toast.error(`Something went wrong`);
+          setAddLoading(false);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+        setAddLoading(false);
+      });
+  };
+
+  const dateFormat = 'YYYY/MM/DD';
 
   const handleDateChange = (date) => {
     console.log(date);
@@ -1292,7 +1406,10 @@ function RotaCalendarMobi({ rotaId }) {
                     }}
                   /> */}
 
-                  <RangePicker onChange={(a,b)=>console.log(b,"date")} />
+                  <RangePicker
+                  //  defaultValue={defaultDateRange !=""?[dayjs(defaultDateRange, dateFormat), dayjs([defaultDateRange], dateFormat)]:''}
+                  //  format={dateFormat}
+                    onChange={(dn,date)=>setDate(date)} />
                 </div>
                 <div className="d-flex align-items-center col-md-4">
                   {/* <span>All day</span> */}
@@ -1489,7 +1606,7 @@ function RotaCalendarMobi({ rotaId }) {
                   Save
                 </Button>
                 <Button
-                  // onClick={() => CheckerEvent()}
+                  onClick={() => saveTemplate()}
                   type="dashed" success>
 
                   Save as Template
@@ -1516,7 +1633,7 @@ function RotaCalendarMobi({ rotaId }) {
                 <div>
 
                   {
-                    TEMPLATES.map(shift => (
+                    templates?.map(shift => (
                       <div
                       className="mt-2"
                       style={{ display: "flex", justifyContent: "center" }}
@@ -1524,10 +1641,13 @@ function RotaCalendarMobi({ rotaId }) {
                       <Crude 
                       style={{cursor:"pointer"}}
                          onClick={() => {
-                          setTitle(shift.shiftTitle)
-                          setColor(shift.shiftColor)
-                          setstartTime(shift.startTime)
-                          setendTime(shift.endTime)
+                          setDefaultDateRange(shift.start_date)
+                          setTitle(shift.title)
+                          setColor(shift.color)
+                          setstartTime(`${shift.start_date}T${shift.start_time ? shift.start_time : "00:00:00"
+                        }`)
+                          setendTime(`${shift.end_date}T${shift.end_time ? shift.end_time : "00:00:00"
+                        }`)
                        
                         }}
                        className="allholiCard" variant="outlined">
@@ -1544,7 +1664,7 @@ function RotaCalendarMobi({ rotaId }) {
                             <div className="row">
                               <div className="col-md-8 text-left pt-2">
                                 <p>
-                                  <b>{shift.shiftTitle}</b>
+                                  <b>{shift.title}</b>
                                 </p>
                               
                               </div>
