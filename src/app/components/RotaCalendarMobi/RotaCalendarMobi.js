@@ -3,7 +3,7 @@ import React, { useState, useMemo, useRef } from "react";
 import { Eventcalendar } from "@mobiscroll/react";
 // import { Drawer } from '@material-ui/core';
 import "./styles.css";
-import { PlusOutlined,ArrowRightOutlined } from "@ant-design/icons";
+import { PlusOutlined, ArrowRightOutlined } from "@ant-design/icons";
 import {
   TimePicker,
   Switch as AntdSwitch,
@@ -105,15 +105,15 @@ function RotaCalendarMobi({ rotaId }) {
   const [copyUpdate, setCopyUpdate] = useState(false)
   const [catchStartEvent, setCatchStartEvent] = useState("")
   const [catchEndEvent, setCatchEndEvent] = useState("")
-  const [defaultColor,setDefaultColor]=useState({})
-  const [date,setDate]=useState()
+  const [defaultColor, setDefaultColor] = useState({})
+  const [date, setDate] = useState()
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
   const [showStartDate, setShowStartDate] = useState(null);
   const [showEndDate, setShowEndDate] = useState(null);
-  const [pikerModal,setPikerModal]=useState(false)
+  const [pikerModal, setPikerModal] = useState(false)
   const [focusedInput, setFocusedInput] = useState(null);
-  const [defaultUser,setDefaultUser]=useState({})
+  const [defaultUser, setDefaultUser] = useState({})
   const [defaultDateRange, setDefaultDateRange] = useState(null);
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
@@ -174,7 +174,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [draft, setDraft] = useState(false)
   const [selectedUsers, setselectedUsers] = useState([])
   const [currentDate, setCurrentDate] = useState("");
-  const [templates,setTemplates]=useState([])
+  const [templates, setTemplates] = useState([])
   const [dataPayload, setDataPayload] = useState([]);
 
   // api data states
@@ -236,7 +236,7 @@ function RotaCalendarMobi({ rotaId }) {
 
       .then((data) => {
         setTemplates(data.payload)
-  console.log(data,"templates")
+        console.log(data, "templates")
       })
       .catch((err) => {
 
@@ -469,6 +469,8 @@ function RotaCalendarMobi({ rotaId }) {
   //     color: "#4caf00",
   //   },
   // ]);
+
+
   const colorOptions = [
     { value: '#FF0000', label: 'Red' },
     { value: '#00FF00', label: 'Green' },
@@ -501,11 +503,11 @@ function RotaCalendarMobi({ rotaId }) {
       setIsEdit(true);
       setSelectedId(event.id);
       setSelectedObject(event);
-      console.log(usersList,"myuser")
-     const resultant= colorOptions.find((item)=>item.value==event.color)
-    //  const resultant2= rotaUsers.find((item)=>item.value==event.user_id)
-     setDefaultColor(resultant)
-    //  setDefaultUser(resultant2)
+      console.log(usersList, "myuser")
+      const resultant = colorOptions.find((item) => item.value == event.color)
+      //  const resultant2= rotaUsers.find((item)=>item.value==event.user_id)
+      setDefaultColor(resultant)
+      //  setDefaultUser(resultant2)
       // setShiftdate(event.date)
       // setstartTime(event.start)
       // setendTime(event.end)
@@ -517,7 +519,8 @@ function RotaCalendarMobi({ rotaId }) {
   const onClickCell = React.useCallback((args) => {
     checkIfUseronLeave(args);
     setIsEdit(false);
-    console.log(args.resource)
+    console.clear()
+    console.log("aaaffff",args.resource)
     setSelectedResource(args.resource);
     let dd = new Date(args.date);
     let fd = new Intl.DateTimeFormat("en-us", {
@@ -549,7 +552,6 @@ function RotaCalendarMobi({ rotaId }) {
             value: item.id
           })
         });
-        console.log("getAllUsers", tempArray)
 
         if (tempArray) {
 
@@ -669,8 +671,8 @@ function RotaCalendarMobi({ rotaId }) {
       // user_id: selectedResource,
       title: title,
       // date: formatedDate,
-      start_date:showStartDate || "",
-      end_date:showEndDate ||  "",
+      start_date: showStartDate || "",
+      end_date: showEndDate || "",
       full_day: 0,
       start_time: formatedStartTime,
       end_time: formatedEndTime,
@@ -694,8 +696,8 @@ function RotaCalendarMobi({ rotaId }) {
       // user_id: selectedResource,
       title: title,
       // date: formatedDate,
-      start_date:showStartDate || "",
-      end_date:showEndDate ||  "",
+      start_date: showStartDate || "",
+      end_date: showEndDate || "",
       full_day: 1,
       color: color,
       geo_fence: isGeoFence ? 1 : 0,
@@ -776,8 +778,8 @@ function RotaCalendarMobi({ rotaId }) {
 
     const data = {
       title: title,
-      start_date:showStartDate || "",
-      end_date:showEndDate ||  "",
+      start_date: showStartDate || "",
+      end_date: showEndDate || "",
       full_day: 0,
       start_time: formatedStartTime,
       end_time: formatedEndTime,
@@ -799,8 +801,8 @@ function RotaCalendarMobi({ rotaId }) {
 
     const data2 = {
       title: title,
-      start_date:showStartDate || "",
-      end_date:showEndDate ||  "",
+      start_date: showStartDate || "",
+      end_date: showEndDate || "",
       full_day: 1,
       color: color,
       geo_fence: isGeoFence ? 1 : 0,
@@ -960,8 +962,8 @@ function RotaCalendarMobi({ rotaId }) {
       // user_id: some.resource,
       title: some.title,
       // date: formetTime(some.end),
-      start_date:startDate,
-      end_date:endDate,
+      start_date: startDate,
+      end_date: endDate,
       full_day: some.full_day,
       start_time: some.start_time != null ? some.start_time : "00:00:00",
       // end_time: some.end_time !=null?some.end_time:"00:00:00" ,
@@ -1042,8 +1044,8 @@ function RotaCalendarMobi({ rotaId }) {
       user_id: some.resource,
       title: some.title,
       // date: formetTime(some.end),
-      start_date:startDate,
-      end_date:endDate,
+      start_date: startDate,
+      end_date: endDate,
       full_day: some.full_day,
       start_time: some.start_time != null ? some.start_time : "00:00:00",
       // end_time: some.end_time !=null?some.end_time:"00:00:00" ,
@@ -1240,7 +1242,7 @@ function RotaCalendarMobi({ rotaId }) {
     setEndDate(endDate);
     const formattedStartDate = startDate ? startDate.format("YYYY-MM-DD") : "";
     const formattedEndDate = endDate ? endDate.format("YYYY-MM-DD") : "";
-    setShowStartDate( formattedStartDate);
+    setShowStartDate(formattedStartDate);
     setShowEndDate(formattedEndDate);
   };
 
@@ -1248,7 +1250,7 @@ function RotaCalendarMobi({ rotaId }) {
     console.log(focusedInput)
     setFocusedInput(focusedInput);
   };
-  const handleSetDefaultDates = (dd,dd2) => {
+  const handleSetDefaultDates = (dd, dd2) => {
     setStartDate(moment(dd));
     setEndDate(moment(dd2));
   };
@@ -1370,7 +1372,9 @@ function RotaCalendarMobi({ rotaId }) {
                   {eventdata.allDay
                     ? eventdata.allDayText
                     : `${eventdata.start}-${eventdata.end}`}
-                    {eventdata.holiday?"(On Holiday)":''}
+
+                  {" "}
+                  {eventdata?.holiday ? "(On Holiday)" : ''}
                 </p>
                 <strong style={eventdata?.original.draft == "1" ? { color: "black" } : { color: "#fff" }}>{eventdata.title.slice(0, 15)}</strong>
                 {/* <strong>{eventdata.draft}</strong> */}
@@ -1449,31 +1453,32 @@ function RotaCalendarMobi({ rotaId }) {
                       "aria-label": "change date",
                     }}
                   /> */}
-                  {console.log(defaultDateRange,"date")}
-       
-      <div className="customButton" onClick={()=>{
-        handleFocusChange()
-        setPikerModal(true)}}>
-        <span> {startDate ? startDate.format("YYYY-MM-DD") : "" || "Start Date"} </span>
-        <span><ArrowRightOutlined className="myarrorw"/></span>
-        <span>{endDate ? endDate.format("YYYY-MM-DD") : "" || "End Date"}</span>
-      </div>
-                {/* <RangePicker
+                  {console.log(defaultDateRange, "date")}
+
+                  <div className="customButton" onClick={() => {
+                    handleFocusChange()
+                    setPikerModal(true)
+                  }}>
+                    <span> {startDate ? startDate.format("YYYY-MM-DD") : "" || "Start Date"} </span>
+                    <span><ArrowRightOutlined className="myarrorw" /></span>
+                    <span>{endDate ? endDate.format("YYYY-MM-DD") : "" || "End Date"}</span>
+                  </div>
+                  {/* <RangePicker
                   defaultValue={[
                     defaultDateRange ? dayjs(defaultDateRange, dateFormat) : null,
                     defaultDateRange ? dayjs(defaultDateRange, dateFormat) : null,
                   ]}
                  format={dateFormat}
                   onChange={(dn,date)=>console.log(date)} /> */}
-          
-                       {/* <RangePicker
-                      onChange={(dn,date)=>setDate(date)} />  */}
-              
-                  
 
-                    
-                  
-                 
+                  {/* <RangePicker
+                      onChange={(dn,date)=>setDate(date)} />  */}
+
+
+
+
+
+
                 </div>
                 <div className="d-flex align-items-center col-md-4">
                   {/* <span>All day</span> */}
@@ -1691,7 +1696,7 @@ function RotaCalendarMobi({ rotaId }) {
                 </Button>
               </div>
 
-<Divider/>
+              <Divider />
               <div className="text-center pt-4">
                 <b><h3>Templates</h3></b>
                 <div>
@@ -1699,65 +1704,65 @@ function RotaCalendarMobi({ rotaId }) {
                   {
                     templates?.map(shift => (
                       <div
-                      className="mt-2"
-                      style={{ display: "flex", justifyContent: "center" }}
-                    >
-                      <Crude 
-                      style={{cursor:"pointer"}}
-                        
-                       className="allholiCard" variant="outlined">
-                        <CardContent
-                          style={{
-                            paddingTop: "0px",
-                            paddingLeft: "15px",
-                            paddingBottom: "5px",
-                            paddingRight: "0px",
-                          }}
-                          className="text-center"
-                        >
-                          <div className="">
-                            <div className="row">
-                              <div className="col-md-8 text-left pt-2">
-                                <p>
-                                  <b>{shift.title}</b>
-                                </p>
-                              
-                              </div>
-                              
-                              <div className="col-md-4 text-center">
-                                <p
-                             onClick={() => {
-                              setShowStartDate(shift.start_date)
-                              setShowEndDate(shift.start_date)
-                              handleSetDefaultDates(shift.start_date,shift.end_date)
-                              setTitle(shift.title)
-                              setColor(shift.color)
-                              setstartTime(`${shift.start_date}T${shift.start_time ? shift.start_time : "00:00:00"
-                            }`)
-                              setendTime(`${shift.end_date}T${shift.end_time ? shift.end_time : "00:00:00"
-                            }`)
-                           
+                        className="mt-2"
+                        style={{ display: "flex", justifyContent: "center" }}
+                      >
+                        <Crude
+                          style={{ cursor: "pointer" }}
+
+                          className="allholiCard" variant="outlined">
+                          <CardContent
+                            style={{
+                              paddingTop: "0px",
+                              paddingLeft: "15px",
+                              paddingBottom: "5px",
+                              paddingRight: "0px",
                             }}
-                                  className={
-                                  "bg-primary"
-                                  }
-                                  style={{ marginBottom: "0", color: "white" }}
-                                >
-                                  Click To Add
-                                </p>
+                            className="text-center"
+                          >
+                            <div className="">
+                              <div className="row">
+                                <div className="col-md-8 text-left pt-2">
+                                  <p>
+                                    <b>{shift.title}</b>
+                                  </p>
+
+                                </div>
+
+                                <div className="col-md-4 text-center">
+                                  <p
+                                    onClick={() => {
+                                      setShowStartDate(shift.start_date)
+                                      setShowEndDate(shift.start_date)
+                                      handleSetDefaultDates(shift.start_date, shift.end_date)
+                                      setTitle(shift.title)
+                                      setColor(shift.color)
+                                      setstartTime(`${shift.start_date}T${shift.start_time ? shift.start_time : "00:00:00"
+                                        }`)
+                                      setendTime(`${shift.end_date}T${shift.end_time ? shift.end_time : "00:00:00"
+                                        }`)
+
+                                    }}
+                                    className={
+                                      "bg-primary"
+                                    }
+                                    style={{ marginBottom: "0", color: "white" }}
+                                  >
+                                    Click To Add
+                                  </p>
+                                </div>
                               </div>
+
                             </div>
-                            
-                          </div>
-                        </CardContent>
-                      </Crude>
-                    </div>
+                          </CardContent>
+                        </Crude>
+                      </div>
                       // <Card onClick={() => {
                       //   setTitle(shift.shiftTitle)
                       //   setColor(shift.shiftColor)
                       //   setstartTime(shift.startTime)
                       //   setendTime(shift.endTime)
-                      
+
                       // }} title={shift.shiftTitle} bordered={true}>
                       //   Click to Add
                       // </Card>
@@ -1774,9 +1779,9 @@ function RotaCalendarMobi({ rotaId }) {
       {/* edit drawer majburi wala drawer */}
 
       <EditDrawer
-      allUsers={usersList}
-      defUser={defaultUser}
-      defColor={defaultColor}
+        allUsers={usersList}
+        defUser={defaultUser}
+        defColor={defaultColor}
         drawerVisible={editDrawerModal}
         hideDrawer={() => setEditDrawerModal(false)}
         object={selectedObject}
@@ -1789,19 +1794,19 @@ function RotaCalendarMobi({ rotaId }) {
         hideModal={() => setConfirmModal(false)}
         onClickAnyWay={saveEvent}
       />
-        <Modal className="pikkerModal" title="Select Start and End Date" open={pikerModal} onCancel={handleCancel} onOk={handleCancel}>
-       <div className="faker">
-       <DateRangePicker
-       
-        startDate={startDate}
-        startDateId="your_unique_start_date_id"
-        endDate={endDate}
-        endDateId="your_unique_end_date_id"
-        onDatesChange={handleDatesChange}
-        focusedInput={focusedInput==null?'startDate':focusedInput}
-        onFocusChange={handleFocusChange}
-      />
-       </div>
+      <Modal className="pikkerModal" title="Select Start and End Date" open={pikerModal} onCancel={handleCancel} onOk={handleCancel}>
+        <div className="faker">
+          <DateRangePicker
+
+            startDate={startDate}
+            startDateId="your_unique_start_date_id"
+            endDate={endDate}
+            endDateId="your_unique_end_date_id"
+            onDatesChange={handleDatesChange}
+            focusedInput={focusedInput == null ? 'startDate' : focusedInput}
+            onFocusChange={handleFocusChange}
+          />
+        </div>
       </Modal>
     </div>
   );

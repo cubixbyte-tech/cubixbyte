@@ -641,7 +641,12 @@ const AllHolidays = () => {
                       let ddd = `${new Date(
                         d
                       ).getFullYear()}-${curr_moth}-${curr_date}`;
-                      getHolidaysCalendar(ddd);
+
+
+                      let url = `${baseUrl}/mgmt/leave-calendar`;
+
+
+                      getHolidaysCalendar(ddd, url);
 
                       const dates = [];
 
