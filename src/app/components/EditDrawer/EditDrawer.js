@@ -463,8 +463,8 @@ const EditDrawer = ({
 
                                 <div className='row d-flex justify-content-around m-3'>
                                     <div className='d-flex align-items-center col-md-8'>
-                                        {/* <span>Date</span> */}
-                                        {/* <KeyboardDatePicker
+                                        <span>Date</span>
+                                        <KeyboardDatePicker
                                             disableToolbar
                                             variant="inline"
                                             format="MM/dd/yyyy"
@@ -476,8 +476,8 @@ const EditDrawer = ({
                                             KeyboardButtonProps={{
                                                 'aria-label': 'change date',
                                             }}
-                                        /> */}
-                                       <RangePicker />
+                                        />
+                                       {/* <RangePicker /> */}
 
                                     </div>
                                     <div className='d-flex align-items-center col-md-4'>
