@@ -45,7 +45,7 @@ const AllHolidays = () => {
   const [dateIndexList, setdateIndexList] = useState([]);
   const [loading, setLoading] = useState(false);
   const [leaveTypes, setLeaveTypes] = useState([]);
-  const [selectedUser,setSelectedUser]=useState({})
+  const [selectedUser, setSelectedUser] = useState({})
   const [searchText, setSearchText] = useState("");
   const [isHighlighted, setIsHighlighted] = useState(false);
   const [selectedId, setSelectedId] = useState("");
@@ -490,7 +490,7 @@ const AllHolidays = () => {
 
     setLoading(true);
     fetch(
-      `${baseUrl}/mgmt/leave-calendar/${currenetSelectedDate}?leave_type_id=${leaveType}&?role_id=${roleId}`,
+      `${baseUrl}/mgmt/leave-calendar/${currenetSelectedDate}?leave_type_id=${leaveType}&role_id=${roleId}`,
       {
         method: "GET",
         headers: {
@@ -714,7 +714,7 @@ const AllHolidays = () => {
                     ))}
                 </select>
               </div>
-{/* 
+              {/* 
               <div className="col-md-3">
                 <div className="pending__card" onClick={() => history.push('/allpendingleaves')}>
                   <div className="left-side">
@@ -750,6 +750,10 @@ const AllHolidays = () => {
                 <div className="m-3">
                   <b>Lateness:</b>
                   <BsCircleHalf className="ml-2" size={25} color="#FF6771" />
+                </div>
+                <div className="m-3">
+                  <b>Pending:</b>
+                  <MdPendingActions className="ml-2" size={25} color="#FFAC1C" />
                 </div>
               </div>
 
@@ -822,19 +826,31 @@ const AllHolidays = () => {
                                         getTypeForLeave(user.leaves, date.fulldate)
                                           .type.name
                                       }
+                                      {
+                                        getTypeForLeave(user.leaves, date.fulldate)?.leave_application_status?.status == 'PENDING' ?
+                                          <b className="fw-bold">(Pending)</b>
+
+                                          : null}
+
                                     </strong>
                                   </Tooltip>
                                 }
                               >
                                 <div className="box">
-                                  <img
-                                    height={20}
-                                    width={20}
-                                    src={
-                                      getTypeForLeave(user.leaves, date.fulldate)
-                                        .type.icon_url
-                                    }
-                                  />
+                                  {
+                                    getTypeForLeave(user.leaves, date.fulldate)?.leave_application_status?.status == 'PENDING' ?
+                                      <MdPendingActions size={25} color="#FFAC1C" />
+
+                                      :
+                                      <img
+                                        height={20}
+                                        width={20}
+                                        src={
+                                          getTypeForLeave(user.leaves, date.fulldate)
+                                            .type.icon_url
+                                        }
+                                      />
+                                  }
                                 </div>
                               </OverlayTrigger>
                             );
@@ -865,7 +881,7 @@ const AllHolidays = () => {
         onClose={() => setdrawerModal(false)}
       >
         <div style={{ width: "400px" }}>
-          <button onClick={()=>history.push(`/view-holiday/${selectedUser.id}`)} className="btn btn-primary">Leave Applications</button>
+          <button onClick={() => history.push(`/view-holiday/${selectedUser.id}`)} className="btn btn-primary">Leave Applications</button>
           <div
             className="row"
             style={{ justifyContent: "flex-end", margin: 10 }}
@@ -911,15 +927,15 @@ const AllHolidays = () => {
                             <p>
                               {/* Duration: */}
                               <b>{getNumberofdays(leav.start_date, leav.end_date)} {getNumberofdays(leav.start_date, leav.end_date) == 1 ? 'day' : 'days'}</b>
-                            {/* &nbsp; {leav.start_date} to {leav.end_date} */}
-                            <p>{leav.start_date} to {leav.end_date}</p>
-                            
+                              {/* &nbsp; {leav.start_date} to {leav.end_date} */}
+                              <p>{leav.start_date} to {leav.end_date}</p>
+
                             </p>
                             <p style={{ marginBottom: "0" }}>
                               {leav?.type?.name}
                             </p>
                           </div>
-                          
+
                           <div className="col-md-4 text-center">
                             <p
                               className={
@@ -935,7 +951,7 @@ const AllHolidays = () => {
                             </p>
                           </div>
                         </div>
-                        
+
                       </div>
                     </CardContent>
                   </Card>
