@@ -159,3 +159,38 @@
 .mbsc-timeline-day-month{
   width: 200px !important;
  }
+ .customButton{
+  padding: 5px;
+  border-radius: 7px;
+  border: 1px solid rgb(172, 168, 168);
+ }
+ .customButton>span:nth-child(1){
+  padding-right: 15px;
+ }
+ .customButton>span:nth-child(3){
+  padding-left: 15px;
+ }
+ .myarrorw{
+  position: relative;
+  bottom: 3px;
+ }
+ .pikkerModal{
+  width: 674px !important;
+ }
+ .faker{
+  height: 400px !important;
+ }
+
+.DateInput_input__focused{
+  display: none !important;
+}
+.DateInput_input{
+  display: none !important;
+}
+.DateRangePickerInput_arrow_svg {
+  display: none !important;
+
+}
+.DateRangePickerInput__withBorder{
+  border: none !important;
+}

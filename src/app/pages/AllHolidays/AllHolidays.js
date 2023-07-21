@@ -490,7 +490,7 @@ const AllHolidays = () => {
 
     setLoading(true);
     fetch(
-      `${baseUrl}/mgmt/leave-calendar/${currenetSelectedDate}?leave_type_id=${leaveType}&?role_id=${roleId}`,
+      `${baseUrl}/mgmt/leave-calendar/${currenetSelectedDate}?leave_type_id=${leaveType}&role_id=${roleId}`,
       {
         method: "GET",
         headers: {
