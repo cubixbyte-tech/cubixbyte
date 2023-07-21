@@ -46,8 +46,8 @@ const ViewArea = () => {
     const [usersList, setusersList] = useState([])
     const [selectedFile, setselectedFile] = useState({})
     const [activeKey, setActiveKey] = useState('1')
-    const [fileDeletetruer,setFileDeletetruer] =useState(false)
-    const [assignedModal,setAssignedModal] =useState(false)
+    const [fileDeletetruer, setFileDeletetruer] = useState(false)
+    const [assignedModal, setAssignedModal] = useState(false)
     useEffect(() => {
         getFolders()
         getUsers()
@@ -79,12 +79,26 @@ const ViewArea = () => {
             },
         }).then(res => res.json())
             .then((data) => {
-                setFolderList(data.payload)
+                const newArray = addIsOpenProperty(data.payload);
+
+                setFolderList(newArray)
+
+                // console.log(newArray,"ssss")
             }).catch(err => {
                 console.log(err)
             })
     }
 
+
+
+    function addIsOpenProperty(arr) {
+        return arr.map(obj => {
+            // Clone the original object to avoid modifying it directly
+            const newObj = { ...obj };
+            newObj.isOpen = false; // Add the 'isOpen' property to the new object
+            return newObj;
+        });
+    }
 
 
     const columns = [
@@ -104,41 +118,41 @@ const ViewArea = () => {
     ];
 
 
-    const File = ({ item, handleClick}) => {
-        const fileDelete=()=>{
+    const File = ({ item, handleClick }) => {
+        const fileDelete = () => {
             setFileDeletetruer(true)
             setSelectedObject(item)
             setdeleteModal(true)
-          }
-          const fileEdit=()=>{
+        }
+        const fileEdit = () => {
             setSelectedObject(item)
             setEditFileModel(true)
-          }
+        }
         return (
             <div
                 style={{ backgroundColor: selectedFile.id == item.id ? '#e0e0e0' : 'white' }}
-                 className="file">
+                className="file">
                 <span
-                style={{width:"53px"}}
-                onClick={() => {
-                    setselectedFile(item)
-                    setActiveKey('2')
-                    // handleClick()
-                }}
+                    style={{ width: "53px" }}
+                    onClick={() => {
+                        setselectedFile(item)
+                        setActiveKey('2')
+                        // handleClick()
+                    }}
                 >{item.title}</span>
                 <div>
-                <span 
-                onClick={() => {
-                    setSelectedObject(item)
-                    setAssignedModal(true)
-                }}
-                style={{ WebkitWritingMode: 'vertical-lr' }} className="icon">
+                    <span
+                        onClick={() => {
+                            setSelectedObject(item)
+                            setAssignedModal(true)
+                        }}
+                        style={{ WebkitWritingMode: 'vertical-lr' }} className="icon">
                         <SettingOutlined /></span>
-                      
-                                    <span title='Edit Folder' onClick={() => fileEdit(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon' /></span>
 
-                                    <span title="Delete Folder" onClick={() => fileDelete(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' /></span>
-                                
+                    <span title='Edit Folder' onClick={() => fileEdit(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon' /></span>
+
+                    <span title="Delete Folder" onClick={() => fileDelete(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' /></span>
+
                 </div>
             </div>
         );
@@ -146,17 +160,23 @@ const ViewArea = () => {
 
 
 
-    const Folder = ({ item }) => {
+    const Folder = (props) => {
 
-        const { title, files, id } = item
-        const [isOpen, setIsOpen] = useState(true);
+
+        console.log("item", props.item)
+        console.log("index", props.index)
+        const { item } = props
+        const { title, files, id, isOpen } = item
+        // const [isOpen, setIsOpen] = useState(true);
 
         const handleClick = () => {
-            setIsOpen(!isOpen);
+            let arr = [...folderList]
+            arr[props.index].isOpen = arr[props.index].isOpen ? false : true
+            setFolderList(arr)
         };
 
         const handleClickTwo = () => {
-            setIsOpen(true);
+            // setIsOpen(true);
         };
 
         const onEditClick = (item) => {
@@ -216,7 +236,7 @@ const ViewArea = () => {
                                 <CSSTransition classNames="folder-contents" timeout={300}>
                                     <div className="folder-contents">
                                         {files && files.map((file, index) => (
-                                            <File handleClick={handleClickTwo} key={index} item={file}/>
+                                            <File handleClick={handleClickTwo} key={index} item={file} />
                                         ))}
                                     </div>
                                 </CSSTransition>
@@ -283,7 +303,7 @@ const ViewArea = () => {
                                     {
                                         selectedFile.html_tags ?
 
-                                            <div dangerouslySetInnerHTML={{__html:selectedFile.html_tags}}>
+                                            <div dangerouslySetInnerHTML={{ __html: selectedFile.html_tags }}>
                                             </div>
                                             :
                                             <iframe title={selectedFile.title} src={selectedFile.link}></iframe>
@@ -390,7 +410,7 @@ const ViewArea = () => {
 
                                 <div className="tree-view">
                                     {folderList.map((folder, index) => (
-                                        <Folder key={index} item={folder} />
+                                        <Folder index={index} key={index} item={folder} />
                                     ))}
                                 </div>
                             }
@@ -430,7 +450,7 @@ const ViewArea = () => {
                 visible={deleteModal}
                 HideModal={() => setdeleteModal(false)}
                 method={'DELETE'}
-                url={fileDeletetruer?`${baseUrl}/mgmt/files/${selectedObject.id}` : `${baseUrl}/mgmt/folders/${selectedObject.id}`}
+                url={fileDeletetruer ? `${baseUrl}/mgmt/files/${selectedObject.id}` : `${baseUrl}/mgmt/folders/${selectedObject.id}`}
                 reload={reloader}
 
             />
