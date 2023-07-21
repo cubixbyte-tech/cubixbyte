@@ -194,3 +194,8 @@
 .DateRangePickerInput__withBorder{
   border: none !important;
 }
+.templateCard{
+  width: 390px !important;
+  text-align: left;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
+}
