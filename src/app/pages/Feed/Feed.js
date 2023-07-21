@@ -27,6 +27,8 @@ import { Carousel } from "react-responsive-carousel";
 import { toast } from "react-hot-toast";
 import { Link } from "react-router-dom";
 import AddFeed from "./AddFeed";
+import { PremissionChecker } from "../../../services/PremissionChecker";
+import { useSelector } from "react-redux";
 // import EditAnnoucment from "./EditAnnoucment";
 
 export default function Feed() {
@@ -48,6 +50,7 @@ export default function Feed() {
   const [deleteLoading, setDeleteLoading] = useState(false);
   const [selectedType, setSelectedType] = useState("");
 
+  const Ruser = useSelector(state => state.user.user)
 
   useEffect(() => {
     getFeeds();
@@ -151,6 +154,8 @@ if(item.comments){
         <>
           <CardHeader title="Feeds">
             <CardHeaderToolbar>
+            {
+          PremissionChecker(Ruser, "feed.create") ?
               <button
                 // disabled={announce?.length<2?false:true}
                 type="button"
@@ -162,6 +167,9 @@ if(item.comments){
               >
                 New Feed
               </button>
+                   :
+                   null
+               }
             </CardHeaderToolbar>
           </CardHeader>
           <CardBody>
@@ -204,6 +212,8 @@ if(item.comments){
 
 
    <CardActions style={{ justifyContent: "center" }}>
+   {
+          PremissionChecker(Ruser, "feed.delete") ?
      <a
        onClick={() => oppner(item.id)}
        className="btn btn-icon btn-light btn-hover-danger btn-sm"
@@ -216,6 +226,11 @@ if(item.comments){
          />
        </span>
      </a>
+          :
+          null
+      }
+        {
+          PremissionChecker(Ruser, "feed.update") ?
      <a
        onClick={() =>
          openEdit(item)
@@ -230,6 +245,9 @@ if(item.comments){
          />
        </span>
      </a>
+          :
+          null
+      }
    </CardActions>
  </div>
 </div>

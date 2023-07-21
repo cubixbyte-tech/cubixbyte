@@ -501,7 +501,7 @@ export default function AllPendingLeaves() {
             </div>
             <div className="col-md-6">
               {selectedObj?.end_date}
-            </div>
+            </div>    
           </div>
         </Modal.Body>
         <Modal.Footer>

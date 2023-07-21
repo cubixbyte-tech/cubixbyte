@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react'
-import { TimePicker, Switch, Col, DatePicker, Drawer, Form, Input, Spin, Select, Space, Button } from 'antd';
+import { TimePicker, Switch, Col, DatePicker, Drawer, Form, Input, Spin, Space, Button, Select as AntSelect
+} from 'antd';
 import dayjs from 'dayjs';
 import { useState } from 'react';
 import { baseUrl } from '../../../services/config';
@@ -16,15 +17,18 @@ import { Switch as MuiSwitch } from '@material-ui/core';
 import moment from "moment";
 import { useSelector } from 'react-redux';
 import { PremissionChecker } from '../../../services/PremissionChecker';
-
+import Select from 'react-select'
 const { TextArea } = Input;
-
+const { RangePicker } = DatePicker;
 const EditDrawer = ({
+    defColor,
     object,
     hideDrawer,
     drawerVisible,
     reload,
-    rotaId
+    rotaId,
+    defUser,
+    allUsers
 }) => {
 
 
@@ -64,10 +68,11 @@ const EditDrawer = ({
     const [isfullDay, setIsFullday] = useState(object.full_day == "1" ? true : false)
     const [isGeoFence, setIsGeoFence] = useState(object.isGeoFense)
     const [draft, setDraft] = useState(object.draft == "1" ? true : false)
-
     const [addLoading, setAddLoading] = useState(false)
-
+    const [selectedUsers, setselectedUsers] = useState([])
+    const [rotaUsers, setrotaUsers] = useState({})
     const [selectedDate, setSelectedDate] = React.useState(object.date);
+    const [myDefUser, setMydefUser] = React.useState();
 
 
 
@@ -84,6 +89,10 @@ const EditDrawer = ({
 
 
     useEffect(() => {
+       const rescor= allUsers.find((item)=>item.id==object.user_id)
+    console.log("allUsers", rescor)
+
+       setMydefUser(rescor)
         setSelectedDate(object.date);
         setstartTime(object.start)
         setendTime(object.end)
@@ -96,8 +105,43 @@ const EditDrawer = ({
         setIsFullday(object.full_day == "1" ? true : false)
         setColor(object.color)
     }, [object.date, object.start, object.end, object.title, object.isGeoFense, object.address, object.color]);
-    // On changes events
 
+    useEffect(() => {
+        getAllUsers()
+    }, [])
+    
+    // On changes events
+    const getAllUsers = () => {
+        fetch(`${baseUrl}/mgmt/rotas/${rotaId}/assigned-users`, {
+          method: "GET",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${authtoken}`,
+          },
+        })
+          .then((res) => res.json())
+    
+          .then((data) => {
+    
+            let tempArray = [];
+            data.payload.forEach((item, index) => {
+              tempArray.push({
+                label: item.first_name,
+                value: item.id
+              })
+            });
+            console.log("getAllUsers", tempArray)
+       const lastdata=tempArray.find((item)=>item.value==object.user_id)
+       console.log(lastdata,"last")
+            setrotaUsers(lastdata)
+            // setUsersList2(data.payload)
+          })
+          .catch((err) => {
+    
+            console.log(err);
+          });
+      };
 
     console.log("complete", object)
 
@@ -298,7 +342,87 @@ const EditDrawer = ({
                 console.log("Error", error);
             });
     };
-
+    const colorOptions = [
+        { value: '#FF0000', label: 'Red' },
+        { value: '#00FF00', label: 'Green' },
+        { value: '#0000FF', label: 'Blue' },
+        { value: '#FF69B4', label: 'HotPink' },
+        { value: '#FFA07A', label: 'LightSalmon' },
+        { value: '#BDB76B', label: 'DarkKhaki' },
+        { value: '#663399', label: 'RebeccaPurple' },
+        { value: '#32CD32', label: 'LimeGreen' },
+        { value: '#6B8E23', label: 'OliveDrab' },
+        { value: '#48D1CC', label: 'MediumTurquoise' },
+        { value: '#5F9EA0', label: 'CadetBlue' },
+      ];
+      const CustomOption = ({ innerProps, label, data }) => (
+        <div {...innerProps} style={{ display: 'flex', alignItems: 'center' }}>
+          <div
+            style={{
+              padding: 10,
+              backgroundColor: data.value,
+              width: '20px',
+              margin: 10,
+              height: '20px',
+              marginRight: '10px',
+              borderRadius: 10,
+    
+            }}
+          ></div>
+          <div>{label}</div>
+        </div>
+      );
+    
+      // Custom value component to display color and label
+      const CustomValue = ({ innerProps, label, data }) => (
+        <div {...innerProps} style={{ display: 'flex', alignItems: 'center' }}>
+          <div
+            style={{
+              backgroundColor: data.value,
+              width: '20px',
+              height: '20px',
+              padding: 10,
+              margin: 10,
+              marginRight: '10px',
+              borderRadius: 10,
+    
+            }}
+          ></div>
+          {label}
+        </div>
+      );
+    
+      // Function to format the option label
+      const formatOptionLabel = ({ label, value }) => (
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <div
+            style={{
+              padding: 10,
+              backgroundColor: value,
+              margin: 10,
+              width: '20px',
+              height: '20px',
+              marginRight: '10px',
+            }}
+          ></div>
+          {label}
+        </div>
+      );
+      const selectProps = {
+        mode: 'multiple',
+        style: {
+          width: '100%',
+        },
+        value: myDefUser?.first_name,
+        options: [],
+        onChange: (newValue) => {
+    
+          setselectedUsers(newValue);
+        },
+        placeholder: 'Select Users...',
+        maxTagCount: 'responsive',
+      };
+      console.log(rotaUsers,"usered")
     return (
         <Drawer
             // title={currentDate}
@@ -338,9 +462,9 @@ const EditDrawer = ({
                             <MuiPickersUtilsProvider utils={DateFnsUtils}>
 
                                 <div className='row d-flex justify-content-around m-3'>
-                                    <div className='d-flex align-items-center col-md-6'>
+                                    <div className='d-flex align-items-center col-md-8'>
                                         {/* <span>Date</span> */}
-                                        <KeyboardDatePicker
+                                        {/* <KeyboardDatePicker
                                             disableToolbar
                                             variant="inline"
                                             format="MM/dd/yyyy"
@@ -348,15 +472,15 @@ const EditDrawer = ({
                                             id="date-picker-inline"
                                             label="Date"
                                             value={selectedDate}
-                                            // defaultValue={new Date(object.date}
-                                            // value={shiftDate ? shiftDate : new Date(object.start)}
                                             onChange={handleDateChange}
                                             KeyboardButtonProps={{
                                                 'aria-label': 'change date',
                                             }}
-                                        />
+                                        /> */}
+                                       <RangePicker />
+
                                     </div>
-                                    <div className='d-flex align-items-center col-md-6'>
+                                    <div className='d-flex align-items-center col-md-4'>
                                         <span>All day</span>
                                         <Switch
                                             checked={isfullDay}
@@ -423,6 +547,59 @@ const EditDrawer = ({
                                             placeholder="Shift title" />
                                     </div>
                                 </div>
+                                <div className="row d-flex justify-content-around m-3 mt-5">
+                <div className="col-md-12">
+                  <label>Users <span className='text-danger'></span></label>
+                  {/* <Select
+                    options={rotaUsers}
+                    onChange={(users) => setselectedUsers(users)}
+                    allowClear
+                    isMulti
+
+                    mode="multiple"
+                    defaultValue={selectedUsers}
+                  /> */}
+                  <AntSelect
+                  disabled={true}
+                    {...selectProps}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <div className="row d-flex justify-content-around m-3 mt-5">
+                  <div className="col-md-12">
+
+                    <label>Shift Color</label>
+                    <Select
+                      defaultValue={defColor || ''}
+                      value={defColor || ''}
+                      onChange={(e) => setColor(e.value)}
+                      options={colorOptions}
+                      components={{ Option: CustomOption, SingleValue: CustomValue }}
+                      formatOptionLabel={formatOptionLabel}
+                    />
+                    {/* <AntSelect
+                      options={colorOptions}
+                      optionLabelProp="label"
+                      className="custom-dropdown"
+                      // dropdownClassName="custom-dropdown"
+                    >
+                      {colorOptions.map((option) => (
+                        <div>
+                          <div>circle</div>
+                          <div>{option.label}</div>
+                        </div>
+                        // <CustomOption
+                        //   key={option.value}
+                        //   value={option.value}>
+                        //   {option.label}
+                        // </CustomOption>
+                      ))}
+                    </AntSelect> */}
+                  </div>
+                </div>
+              </div>
                                 <div className='row d-flex justify-content-around m-3 mt-5'>
                                     <div className='d-flex align-items-center col-md-4'>
                                         <span>Geo Fence</span>
@@ -443,12 +620,11 @@ const EditDrawer = ({
 
                                     </div>
 
-                                    <div className='d-flex align-items-center col-md-4'>
-                                        {/* <span>All day</span> */}
-                                        {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}
+                                    {/* <div className='d-flex align-items-center col-md-4'>
+                                       
                                         <span>Shift Color</span>
                                         <input value={color} onChange={(e) => setColor(e.target.value)} type={'color'} />
-                                    </div>
+                                    </div> */}
                                     <div className='d-flex align-items-center col-md-4'>
                                         <span>Draft</span>
                                         {/* <AntdSwitch checked={isfullDay} className='ml-3' onChange={(checked) => setIsFullday(checked)} /> */}

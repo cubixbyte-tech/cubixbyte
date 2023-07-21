@@ -530,7 +530,8 @@ export function AsideMenuList({ layoutProps }) {
             :
             null
         }
-    
+      {
+          PremissionChecker(Ruser, "feed.list") ?
             <li
               className={`menu-item ${getMenuItemActive("/feed", false)}`}
               aria-haspopup="true"
@@ -542,6 +543,9 @@ export function AsideMenuList({ layoutProps }) {
                 <span className="menu-text">Feeds</span>
               </NavLink>
             </li>
+                 :
+                 null
+             }
 
       </ul>
 
