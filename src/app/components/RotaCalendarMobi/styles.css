@@ -176,9 +176,10 @@
  }
  .pikkerModal{
   width: 674px !important;
+  border-radius: 30px !important;
  }
  .faker{
-  height: 400px !important;
+  height: 345px !important;
  }
 
 .DateInput_input__focused{
@@ -198,4 +199,53 @@
   width: 390px !important;
   text-align: left;
   box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
+  cursor: pointer !important;
+}
+.DateInput_fangStroke{
+  display: none !important;
+}
+.DateRangePicker_picker__directionLeft {
+  top: 0 !important;
+}
+.CalendarDay {
+  border: none !important;
+  color: #151515 !important;
+}
+.CalendarDay:hover{
+  border-radius: 100% !important;
+  /* border: 1px solid black !important; */
+}
+.CalendarDay__selected:hover{
+  background: #151515 !important;
+  color: #FFFFFF !important;
+}
+.CalendarDay__selected_start{
+  border-radius: 100% !important;
+  background: #151515 !important;
+  color: #FFFFFF !important;
+}
+
+.CalendarDay__selected_end {
+  border-radius: 100% !important;
+  background: #151515 !important;
+  color: #FFFFFF !important;
+}
+.CalendarDay__hovered_span{
+  border-radius: 100% !important;
+  background: #151515 !important;
+  color: #FFFFFF !important;
+}
+.CalendarDay__selected_span{
+  background-color: transparent !important;
+  color: #151515 !important;
+}
+.CalendarDay__selected_span:hover{
+  background-color: transparent !important;
+  color: #151515 !important;
+}
+.DayPickerKeyboardShortcuts_buttonReset {
+  display: none !important;
+}
+.myselectedTemp{
+  background-color: rgb(224, 224, 224) !important;
 }

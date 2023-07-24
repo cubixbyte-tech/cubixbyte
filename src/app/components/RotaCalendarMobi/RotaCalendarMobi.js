@@ -4,7 +4,12 @@ import { Eventcalendar } from "@mobiscroll/react";
 // import { Drawer } from '@material-ui/core';
 import SVG from "react-inlinesvg";
 import "./styles.css";
-import { PlusOutlined, ArrowRightOutlined,CloseOutlined,CheckOutlined } from "@ant-design/icons";
+import {
+  PlusOutlined,
+  ArrowRightOutlined,
+  CloseOutlined,
+  CheckOutlined,
+} from "@ant-design/icons";
 import {
   TimePicker,
   Switch as AntdSwitch,
@@ -67,6 +72,7 @@ function RotaCalendarMobi({ rotaId }) {
 
   // useRef to create a reference for the autoComplete component
   const autoCompleteRef = useRef();
+  const scrollRef = useRef();
 
   // useRef to create a reference for the input component
   const inputRef = useRef();
@@ -116,8 +122,9 @@ function RotaCalendarMobi({ rotaId }) {
   const [focusedInput, setFocusedInput] = useState(null);
   const [defaultUser, setDefaultUser] = useState({});
   const [defaultDateRange, setDefaultDateRange] = useState(null);
-  const [deleteModal,setdeleteModal]=useState(false)
-  const [templateId,setTemplateId]=useState("")
+  const [deleteModal, setdeleteModal] = useState(false);
+  const [templateId, setTemplateId] = useState("");
+  const [selectedTemplate,setSelectedTemplate]=useState("")
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
   });
@@ -250,7 +257,7 @@ function RotaCalendarMobi({ rotaId }) {
   // };
 
   const getRotaCalendar = (start_date, end_date) => {
-    setIsLoading(true);
+    // setIsLoading(true);
     fetch(
       `${baseUrl}/mgmt/rotas/${rotaId}/start-date/2022-01-01/end-date/2024-03-20/web-calendar`,
       {
@@ -1435,6 +1442,8 @@ function RotaCalendarMobi({ rotaId }) {
           </div>
         ) : (
           <>
+           <div className="" ref={scrollRef}>
+      </div>
             <MuiPickersUtilsProvider utils={DateFnsUtils}>
               <div className="row d-flex justify-content-around m-3">
                 <div className="d-flex align-items-center col-md-8">
@@ -1727,112 +1736,187 @@ function RotaCalendarMobi({ rotaId }) {
                       style={{ display: "flex", justifyContent: "center" }}
                     >
                       <Card
-                     
-                        className="templateCard"
+                        className={selectedTemplate==shift.id?"templateCard myselectedTemp":"templateCard"}
                         size="small"
-                        title={<h6
-                          onClick={() => {
-                            console.log(shift)
-                            setIsFullday(shift.full_day)
-                            setIsGeoFence(shift.geo_fence)
-                            const resultant= colorOptions.find((item)=>item.value==shift.color)
-                             setDefaultColor(resultant)
-                            setShowStartDate(shift.start_date)
-                            setShowEndDate(shift.end_date)
-                            handleSetDefaultDates(shift.start_date,shift.end_date)
-                            setTitle(shift.title)
-                            setColor(shift.color)
-                            setstartTime(`${shift.start_date}T${shift.start_time ? shift.start_time : "00:00:00"
-                          }`)
-                            setendTime(`${shift.end_date}T${shift.end_time ? shift.end_time : "00:00:00"
-                          }`)
-                         
-                          }}
-                        >{shift.title}</h6>}
+                        title={
+                          <h6
+                            onClick={() => {
+                               scrollRef.current.scrollIntoView({
+                                behavior: 'smooth',
+                               });
+                             setSelectedTemplate(shift.id)
+                              console.log(shift);
+                              setIsFullday(shift.full_day);
+                              setIsGeoFence(shift.geo_fence);
+                              const resultant = colorOptions.find(
+                                (item) => item.value == shift.color
+                              );
+                              setDefaultColor(resultant);
+                              setShowStartDate(shift.start_date);
+                              setShowEndDate(shift.end_date);
+                              handleSetDefaultDates(
+                                shift.start_date,
+                                shift.end_date
+                              );
+                              setTitle(shift.title);
+                              setColor(shift.color);
+                              setstartTime(
+                                `${shift.start_date}T${
+                                  shift.start_time
+                                    ? shift.start_time
+                                    : "00:00:00"
+                                }`
+                              );
+                              setendTime(
+                                `${shift.end_date}T${
+                                  shift.end_time ? shift.end_time : "00:00:00"
+                                }`
+                              );
+                            }}
+                          >
+                            {shift.title}
+                          </h6>
+                        }
                         extra={
                           <>
-              <div className="d-flex">
-              <div style={{height:"20px",width:"20px",marginTop:"6px",marginRight:"10px",borderRadius:"100%",backgroundColor:shift.color}}>
-
-</div>
-<a
-onClick={()=>{
-  setTemplateId(shift.id)
-  setdeleteModal(true)
-}}
-  className="btn btn-icon btn-light btn-hover-danger btn-sm"
->
-  <span className="svg-icon svg-icon-md svg-icon-danger">
-    <SVG
-      src={toAbsoluteUrl(
-        "/media/svg/icons/General/Trash.svg"
-      )}
-    />
-  </span>
-</a>
-              </div>
+                            <div className="d-flex">
+                              <div
+                                style={{
+                                  height: "20px",
+                                  width: "20px",
+                                  marginTop: "6px",
+                                  marginRight: "10px",
+                                  borderRadius: "100%",
+                                  backgroundColor: shift.color,
+                                }}
+                              ></div>
+                              <a
+                                onClick={() => {
+                                  setTemplateId(shift.id);
+                                  setdeleteModal(true);
+                                }}
+                                className="btn btn-icon btn-light btn-hover-danger btn-sm"
+                              >
+                                <span className="svg-icon svg-icon-md svg-icon-danger">
+                                  <SVG
+                                    src={toAbsoluteUrl(
+                                      "/media/svg/icons/General/Trash.svg"
+                                    )}
+                                  />
+                                </span>
+                              </a>
+                            </div>
                           </>
-                        
                         }
                         style={{ width: 300 }}
                       >
-                          <div
-                                onClick={() => {
-                                  console.log(shift)
-                                  setIsFullday(shift.full_day)
-                                  setIsGeoFence(shift.geo_fence)
-                                  const resultant= colorOptions.find((item)=>item.value==shift.color)
-                                   setDefaultColor(resultant)
-                                  setShowStartDate(shift.start_date)
-                                  setShowEndDate(shift.end_date)
-                                  handleSetDefaultDates(shift.start_date,shift.end_date)
-                                  setTitle(shift.title)
-                                  setColor(shift.color)
-                                  setstartTime(`${shift.start_date}T${shift.start_time ? shift.start_time : "00:00:00"
-                                }`)
-                                  setendTime(`${shift.end_date}T${shift.end_time ? shift.end_time : "00:00:00"
-                                }`)
-                               
-                                }}
-                          className="row">
-                            <div className="col-md-6">
-                             <span><b>All Day</b></span>
-                             <span className="mx-2">
-                              {
-                                shift.full_day?
-                                <CheckOutlined style={{position:"relative",color:"green",bottom:"3px"}}/>:
-                                <CloseOutlined  style={{position:"relative",color:"red",bottom:"3px"}}/>
-                              }
-                             </span>
+                        <div
+                          onClick={() => {
+                            scrollRef.current.scrollIntoView({
+                              behavior: 'smooth',
+                             });
+                             setSelectedTemplate(shift.id)
+                            console.log(shift);
+                            setIsFullday(shift.full_day);
+                            setIsGeoFence(shift.geo_fence);
+                            const resultant = colorOptions.find(
+                              (item) => item.value == shift.color
+                            );
+                            setDefaultColor(resultant);
+                            setShowStartDate(shift.start_date);
+                            setShowEndDate(shift.end_date);
+                            handleSetDefaultDates(
+                              shift.start_date,
+                              shift.end_date
+                            );
+                            setTitle(shift.title);
+                            setColor(shift.color);
+                            setstartTime(
+                              `${shift.start_date}T${
+                                shift.start_time ? shift.start_time : "00:00:00"
+                              }`
+                            );
+                            setendTime(
+                              `${shift.end_date}T${
+                                shift.end_time ? shift.end_time : "00:00:00"
+                              }`
+                            );
+                          }}
+                          className="row"
+                        >
+                          <div className="col-md-6">
+                            <span>
+                              <b>All Day</b>
+                            </span>
+                            <span className="mx-2">
+                              {shift.full_day ? (
+                                <CheckOutlined
+                                  style={{
+                                    position: "relative",
+                                    color: "green",
+                                    bottom: "3px",
+                                  }}
+                                />
+                              ) : (
+                                <CloseOutlined
+                                  style={{
+                                    position: "relative",
+                                    color: "red",
+                                    bottom: "3px",
+                                  }}
+                                />
+                              )}
+                            </span>
+                          </div>
+                          <div className="col-md-6">
+                            <span>
+                              <b>Geo Fence</b>
+                            </span>
+                            <span className="mx-2">
+                              {shift.geo_fence ? (
+                                <CheckOutlined
+                                  style={{
+                                    position: "relative",
+                                    color: "green",
+                                    bottom: "3px",
+                                  }}
+                                />
+                              ) : (
+                                <CloseOutlined
+                                  style={{
+                                    position: "relative",
+                                    color: "red",
+                                    bottom: "3px",
+                                  }}
+                                />
+                              )}
+                            </span>
+                          </div>
+                          <div className="col-md-6">
+                            <span>
+                              <b>Start Date</b>
+                            </span>
+                            <span className="mx-2">{shift.start_date}</span>
+                          </div>
+                          <div className="col-md-6">
+                            <span>
+                              <b>End Date</b>
+                            </span>
+                            <span className="mx-2">{shift.end_date}</span>
+                          </div>
+                          <div className="col-md-6">
+                            <span>
+                              <b>Start Time</b>
+                            </span>
+                            <span className="mx-2">{shift.start_time}</span>
+                          </div>
+                          <div className="col-md-6">
+                            <span>
+                              <b>End Time</b>
+                            </span>
+                            <span className="mx-2">{shift.end_time}</span>
+                          </div>
                         </div>
-                            <div className="col-md-6">
-                             <span><b>Geo Fence</b></span>
-                             <span className="mx-2">
-                              {
-                                shift.geo_fence?
-                                <CheckOutlined style={{position:"relative",color:"green",bottom:"3px"}}/>:
-                                <CloseOutlined  style={{position:"relative",color:"red",bottom:"3px"}}/>
-                              }
-                             </span>
-                        </div>
-                        <div className="col-md-6">
-                             <span><b>Start Date</b></span>
-                             <span className="mx-2">{shift.start_date}</span>
-                        </div>
-                        <div className="col-md-6">
-                        <span><b>End Date</b></span>
-                             <span className="mx-2">{shift.end_date}</span>
-                        </div>
-                        <div className="col-md-6">
-                             <span><b>Start Time</b></span>
-                             <span className="mx-2">{shift.start_time }</span>
-                        </div>
-                        <div className="col-md-6">
-                        <span><b>End Time</b></span>
-                             <span className="mx-2">{shift.end_time }</span>
-                        </div>
-                       </div>
-
                       </Card>
                       {/* <Crude 
                       style={{cursor:"pointer"}}
@@ -1930,6 +2014,8 @@ onClick={()=>{
         open={pikerModal}
         onCancel={handleCancel}
         onOk={handleOk}
+        cancelButtonProps={{style:{display:"none"}}}
+        okButtonProps={{style:{backgroundColor:"#151515"}}}
       >
         <div className="faker">
           <DateRangePicker
@@ -1948,7 +2034,7 @@ onClick={()=>{
         visible={deleteModal}
         // id={SelectedId}
         method="DELETE"
-        reload={()=>getTemplates()}
+        reload={() => getTemplates()}
         url={`${baseUrl}/mgmt/rota-shift-templates/${templateId}`}
       />
     </div>
