@@ -61,6 +61,7 @@ import { object } from "prop-types";
 import { Card as Crude, CardContent } from "@material-ui/core";
 import { toAbsoluteUrl } from "../../../_metronic/_helpers";
 import DeleteModal from "../DeleteModal/DeleteModal";
+import CustomModal from "../CustomModal/CustomModal";
 
 const { Option } = AntSelect;
 const { TextArea } = Input;
@@ -125,6 +126,8 @@ function RotaCalendarMobi({ rotaId }) {
   const [deleteModal, setdeleteModal] = useState(false);
   const [templateId, setTemplateId] = useState("");
   const [selectedTemplate,setSelectedTemplate]=useState("")
+  const [repeat,setRepeat]=useState("")
+  const [custom,setCustom]=useState(false)
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
   });
@@ -484,6 +487,14 @@ function RotaCalendarMobi({ rotaId }) {
     { value: "#6B8E23", label: "OliveDrab" },
     { value: "#48D1CC", label: "MediumTurquoise" },
     { value: "#5F9EA0", label: "CadetBlue" },
+  ];
+  const repeatoptions = [
+    {label:"Never",value:"never"},
+    {label:"Every Day",value:"everyday"},
+    {label:"Every 2 Weeks",value:"every2weeks"},
+    {label:"Every Month",value:"everymonth"},
+    {label:"Every Year",value:"everyyear"},
+    {label:"Custom",value:"custom"},
   ];
   const onEventClick = React.useCallback((args) => {
     const event = args.event;
@@ -1235,6 +1246,13 @@ function RotaCalendarMobi({ rotaId }) {
     setPikerModal(false);
   };
 
+const handleRepeat=(e)=>{
+  setRepeat(e.value)
+  console.log(e.value)
+  if(e.value=="custom"){
+    setCustom(true)
+  }
+}
   return (
     <div className="">
       <div className="row">
@@ -1358,7 +1376,7 @@ function RotaCalendarMobi({ rotaId }) {
                 {/* {console.log(eventdata, "ya hy")} */}
                 {/* {console.log(eventdata,"this is draf")} */}
 
-                {/* {console.log(eventdata)} */}
+               
                 <p
                   style={
                     eventdata?.original.draft == "1"
@@ -1370,7 +1388,7 @@ function RotaCalendarMobi({ rotaId }) {
                   {eventdata.allDay
                     ? eventdata.allDayText
                     : `${eventdata.start}-${eventdata.end}`}
-                  {eventdata.holiday ? "(On Holiday)" : ""}
+                  {eventdata?.original?.user_on_leave ? "(On Holiday)" : ""}
                 </p>
                 <strong
                   style={
@@ -1618,6 +1636,16 @@ function RotaCalendarMobi({ rotaId }) {
                         // </CustomOption>
                       ))}
                     </AntSelect> */}
+                  </div>
+                </div>
+                <div className="row d-flex justify-content-around m-3 mt-5">
+                  <div className="col-md-12">
+                    <label>Repeat</label>
+                    <Select
+                      defaultValue={{label:"Never",value:"never"}}
+                      onChange={handleRepeat}
+                      options={repeatoptions}
+                    />
                   </div>
                 </div>
               </div>
@@ -2036,6 +2064,10 @@ function RotaCalendarMobi({ rotaId }) {
         method="DELETE"
         reload={() => getTemplates()}
         url={`${baseUrl}/mgmt/rota-shift-templates/${templateId}`}
+      />
+      <CustomModal
+      open={custom}
+      close={()=>setCustom(false)}
       />
     </div>
   );
