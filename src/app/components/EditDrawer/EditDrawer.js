@@ -89,7 +89,7 @@ const EditDrawer = ({
 
 
     useEffect(() => {
-       const rescor= allUsers.find((item)=>item.id==object.user_id)
+       const rescor= allUsers?.find((item)=>item.id==object.user_id)
     console.log("allUsers", rescor)
 
        setMydefUser(rescor)
@@ -463,7 +463,7 @@ const EditDrawer = ({
 
                                 <div className='row d-flex justify-content-around m-3'>
                                     <div className='d-flex align-items-center col-md-8'>
-                                        <span>Date</span>
+                                        {/* <span>Date</span> */}
                                         <KeyboardDatePicker
                                             disableToolbar
                                             variant="inline"

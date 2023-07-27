@@ -1,0 +1,25 @@
+.weeklyrow>td{
+width: 68px !important;
+text-align: center;
+padding: 5px;
+border: 1px solid black;
+cursor: pointer;
+/* background-color: #91909033; */
+color: black;
+font-weight: bold;
+}
+.monthlyrow{
+    display: flex;
+    flex-wrap: wrap;
+}
+.monthlyrow>div{
+width: 55px !important;
+text-align: center;
+padding: 5px;
+border: 1px solid black;
+cursor: pointer;
+/* background-color: #91909033; */
+color: black;
+margin: 1px ;
+font-weight: bold;
+}
