@@ -262,7 +262,7 @@ function RotaCalendarMobi({ rotaId }) {
   const getRotaCalendar = (start_date, end_date) => {
     // setIsLoading(true);
     fetch(
-      `${baseUrl}/mgmt/rotas/${rotaId}/start-date/2022-01-01/end-date/2024-03-20/web-calendar`,
+      `${baseUrl}/mgmt/rotas/${rotaId}/start-date/2022-01-01/end-date/2090-03-20/web-calendar`,
       {
         method: "GET",
         headers: {
@@ -491,9 +491,10 @@ function RotaCalendarMobi({ rotaId }) {
   const repeatoptions = [
     {label:"Never",value:"never"},
     {label:"Every Day",value:"everyday"},
-    {label:"Every 2 Weeks",value:"every2weeks"},
-    {label:"Every Month",value:"everymonth"},
-    {label:"Every Year",value:"everyyear"},
+    {label:"Every Week",value:"weekly"},
+    {label:"Every 2 Weeks",value:"every_two_week"},
+    {label:"Every Month",value:"monthly"},
+    {label:"Every Year",value:"yearly"},
     {label:"Custom",value:"custom"},
   ];
   const onEventClick = React.useCallback((args) => {
@@ -681,6 +682,7 @@ function RotaCalendarMobi({ rotaId }) {
       address: isGeoFence ? address : null,
       draft: draft ? 1 : 0,
       user_ids: selectedUsers,
+      repeat:repeat
     };
 
     let s = `${new Date(startTime).getHours()}:${new Date(
@@ -705,6 +707,7 @@ function RotaCalendarMobi({ rotaId }) {
       draft: draft ? 1 : 0,
       start_time: formatedStartTime,
       user_ids: selectedUsers,
+      repeat:repeat
 
       // end_time: !isfullDay && endTime
     };

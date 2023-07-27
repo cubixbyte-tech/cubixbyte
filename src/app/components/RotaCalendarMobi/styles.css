@@ -209,7 +209,7 @@
 }
 .CalendarDay {
   border: none !important;
-  color: #151515 !important;
+  /* color: #151515 !important; */
 }
 .CalendarDay:hover{
   border-radius: 100% !important;
