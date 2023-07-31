@@ -126,8 +126,9 @@ function RotaCalendarMobi({ rotaId }) {
   const [deleteModal, setdeleteModal] = useState(false);
   const [templateId, setTemplateId] = useState("");
   const [selectedTemplate,setSelectedTemplate]=useState("")
-  const [repeat,setRepeat]=useState("")
+  const [repeat,setRepeat]=useState("never")
   const [custom,setCustom]=useState(false)
+  const [invalid,setInvalid]=useState([])
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
   });
@@ -289,8 +290,22 @@ function RotaCalendarMobi({ rotaId }) {
         //     color: user.color
         // }));
 
-        console.log(data.payload.shifts, "sfaf data");
+        console.log(data.payload, "sfaf data");
         let newShifts = data.payload.shifts;
+        let holidays=[]
+        data.payload.users.map((item)=>{
+          item.leave_applications.map((subs)=>{
+            subs.leaves.map((lev)=>{
+              holidays.push({
+                  start: `${lev.day}T00:00`,
+                  end: `${lev.day}T00:00`,
+                  title:"Holiday",
+                  resource: item.id,
+              })
+            })
+          })
+        })
+        setInvalid(holidays)
 
         data.payload.shifts.map((userone, userIndex) => {
           userone["resource"] = parseInt(userone.user_id);
@@ -334,69 +349,70 @@ function RotaCalendarMobi({ rotaId }) {
         setIsLoading(false);
       });
   };
+  const onEventCreateFailed = React.useCallback(() => {
+    mobiscroll.toast({
+        message: 'Can\'t create event on this date'
+    });
+});
 
-  // const [myEvents, setMyEvents] = useState([
-  //   {
-  //     start: "2023-02-02T00:00",
-  //     end: "2023-02-05T00:00",
-  //     title: "Shift one",
-  //     resource: 1,
-  //   },
-  //   {
-  //     start: "2023-02-10T09:00",
-  //     end: "2023-02-15T15:00",
-  //     title: "Event 2",
-  //     resource: 3,
-  //   },
-  //   {
-  //     start: "2023-02-12T00:00",
-  //     end: "2023-02-14T00:00",
-  //     title: "Event 3",
-  //     resource: 4,
-  //   },
-  //   {
-  //     start: "2023-02-15T07:00",
-  //     end: "2023-02-20T12:00",
-  //     title: "Event 4",
-  //     resource: 5,
-  //   },
-  //   {
-  //     start: "2023-02-03T00:00",
-  //     end: "2023-02-10T00:00",
-  //     title: "Event 5",
-  //     resource: 6,
-  //   },
-  //   {
-  //     start: "2023-02-10T08:00",
-  //     end: "2023-02-11T20:00",
-  //     title: "Event 6",
-  //     resource: 7,
-  //   },
-  //   {
-  //     start: "2023-02-22T00:00",
-  //     end: "2023-02-28T00:00",
-  //     title: "Event 7",
-  //     resource: 7,
-  //   },
-  //   {
-  //     start: "2023-02-08T00:00",
-  //     end: "2023-02-13T00:00",
-  //     title: "Event 8",
-  //     resource: 15,
-  //   },
-  //   {
-  //     start: "2023-02-25T00:00",
-  //     end: "2023-02-27T00:00",
-  //     title: "Event 9",
-  //     resource: 10,
-  //   },
-  //   {
-  //     start: "2023-02-20T00:00",
-  //     end: "2023-02-23T00:00",
-  //     title: "Event 10",
-  //     resource: 12,
-  //   },
-  // ]);
+  const [myEvents, setMyEvents] = useState([
+ 
+    {
+      start: "2023-07-30T00:00",
+      end: "2023-07-30T00:00",
+      title: "Shift one",
+      resource: 3,
+    },
+  
+    {
+      start: "2023-02-12T00:00",
+      end: "2023-02-14T00:00",
+      title: "Event 3",
+      resource: 4,
+    },
+    {
+      start: "2023-02-15T07:00",
+      end: "2023-02-20T12:00",
+      title: "Event 4",
+      resource: 5,
+    },
+    {
+      start: "2023-02-03T00:00",
+      end: "2023-02-10T00:00",
+      title: "Event 5",
+      resource: 6,
+    },
+    {
+      start: "2023-02-10T08:00",
+      end: "2023-02-11T20:00",
+      title: "Event 6",
+      resource: 7,
+    },
+    {
+      start: "2023-02-22T00:00",
+      end: "2023-02-28T00:00",
+      title: "Event 7",
+      resource: 7,
+    },
+    {
+      start: "2023-02-08T00:00",
+      end: "2023-02-13T00:00",
+      title: "Event 8",
+      resource: 15,
+    },
+    {
+      start: "2023-02-25T00:00",
+      end: "2023-02-27T00:00",
+      title: "Event 9",
+      resource: 10,
+    },
+    {
+      start: "2023-02-20T00:00",
+      end: "2023-02-23T00:00",
+      title: "Event 10",
+      resource: 12,
+    },
+  ]);
 
   // const [myResources, setMyResources] = useState([
   //   {
@@ -1256,6 +1272,49 @@ const handleRepeat=(e)=>{
     setCustom(true)
   }
 }
+const inv = [
+  {
+  start: "2023-07-31T00:00",
+  end: "2023-07-31T00:00",
+  title:"Holiday",
+  resource: 3,
+  },
+  {
+  start: "2023-08-01T00:00",
+  end: "2023-08-01T00:00",
+  title:"Holiday",
+  resource: 3,
+  }
+// , {
+//     start: '12:00',
+//     end: '13:00',
+//     title: 'Lunch break',
+//     recurring: {
+//         repeat: 'weekly',
+//         weekDays: 'MO,TU,WE,TH,FR'
+//     }
+// }, {
+//     start: '00:00',
+//     end: '08:00',
+//     recurring: {
+//         repeat: 'weekly',
+//         weekDays: 'MO,TU,WE,TH,FR'
+//     }
+// }, {
+//     start: '17:00',
+//     end: '23:59',
+//     recurring: {
+//         repeat: 'weekly',
+//         weekDays: 'MO,TU,WE,TH,FR'
+//     }
+// },
+// {
+//   start: "2023-07-31T00:00",
+//   end: "2023-07-31T00:00",
+//   title: "",
+//   resource: 3,
+// },
+];
   return (
     <div className="">
       <div className="row">
@@ -1344,6 +1403,7 @@ const handleRepeat=(e)=>{
             }}
             onCellClick={onClickCell}
             data={eventList}
+             onEventCreateFailed={onEventCreateFailed}
             dragToMove
             // dragToResize
             // dragToCreate
@@ -1365,7 +1425,8 @@ const handleRepeat=(e)=>{
             dragTimeStep={2}
             eventDelete={true}
             renderScheduleEvent={(eventdata) => (
-              <div
+              <div className="holiy">
+<div
                 style={
                   eventdata?.original.draft == "1"
                     ? { backgroundColor: "#fff", border: "1px solid red" }
@@ -1404,6 +1465,8 @@ const handleRepeat=(e)=>{
                 </strong>
                 {/* <strong>{eventdata.draft}</strong> */}
               </div>
+              </div>
+              
             )}
             renderResource={(resource, index) => (
               <Popover
@@ -1428,6 +1491,9 @@ const handleRepeat=(e)=>{
             // onCellClick={(args)=>console.log(args.)}
             resources={dataSearch}
             onMonthChange={(event) => console.log(event)}
+                invalidateEvent="strict"
+    invalid={invalid}
+
           />
         </div>
       )}
