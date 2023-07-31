@@ -350,9 +350,7 @@ function RotaCalendarMobi({ rotaId }) {
       });
   };
   const onEventCreateFailed = React.useCallback(() => {
-    mobiscroll.toast({
-        message: 'Can\'t create event on this date'
-    });
+ 
 });
 
   const [myEvents, setMyEvents] = useState([
@@ -543,6 +541,8 @@ function RotaCalendarMobi({ rotaId }) {
   }, []);
 
   const onClickCell = React.useCallback((args) => {
+    console.log(args.date,"todays")
+    setStartDate(moment(args.date));
     checkIfUseronLeave(args);
     setIsEdit(false);
     console.log(args.resource);
@@ -2121,7 +2121,7 @@ const inv = [
             endDate={endDate}
             endDateId="your_unique_end_date_id"
             onDatesChange={handleDatesChange}
-            focusedInput={focusedInput == null ? "startDate" : focusedInput}
+            focusedInput={focusedInput == null ? "endDate" : focusedInput}
             onFocusChange={handleFocusChange}
           />
         </div>
