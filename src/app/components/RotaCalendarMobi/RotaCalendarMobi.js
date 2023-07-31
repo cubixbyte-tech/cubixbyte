@@ -350,9 +350,7 @@ function RotaCalendarMobi({ rotaId }) {
       });
   };
   const onEventCreateFailed = React.useCallback(() => {
-    mobiscroll.toast({
-        message: 'Can\'t create event on this date'
-    });
+ 
 });
 
   const [myEvents, setMyEvents] = useState([
