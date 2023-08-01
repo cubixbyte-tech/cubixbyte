@@ -39,7 +39,6 @@ const CustomerEditSchema = Yup.object().shape({
     .email("Email must be correct")
     .required("Email is required"),
   contact: Yup.number()
-
     .required("Contact number is required")
   ,
   address: Yup.string().required("Address is required"),
@@ -48,7 +47,7 @@ const CustomerEditSchema = Yup.object().shape({
   emergency_contact: Yup.number().required(
     "Emergency Contact number is required"
   ),
-  password:Yup.string().required('Password is required'),
+  password: Yup.string().required('Password is required'),
   role_name: Yup.string().required("Role is required"),
   emergency_contact_name: Yup.string().required("Emergency Contact Name is required"),
 
@@ -65,6 +64,8 @@ const colourStyles = {
     };
   },
 };
+
+
 const colourStylesInvalid = {
   control: (styles) => ({
     ...styles,
@@ -89,7 +90,8 @@ export default function AddUser({
   onChangeRole,
   editItem,
   setStatus,
-  status
+  status,
+  isEdit
 }) {
   console.log(editItem);
 
@@ -277,9 +279,8 @@ export default function AddUser({
                       component={Input}
                       onChange={(e) => {
                         setFieldValue("last_name", e.target.value)
-                        console.log(e.target.value)
                         setFieldValue("username", generateUsername(`${values.first_name} ${e.target.value}`))
-                        setFieldValue("password", `shl-${values.first_name}${e.target.value}`)
+                        setFieldValue("password", `shl-${values.first_name.toLowerCase()}${e.target.value.toLowerCase()}`)
                       }}
                       placeholder="Enter Last Name"
                       maxLength={120}
@@ -379,20 +380,23 @@ export default function AddUser({
                       placeholder="Enter Emergency Contact Name"
                     />
                   </div>
+                  {
+                    !isEdit &&
+                    <div className="col-lg-6 col-md-6 col-sm-6">
+                      <label>Password</label>
+                      <Field
+                        value={values.password}
+                        readOnly
+                        name="password"
+                        component={Input}
+                        // onChange={(e) => {
+                        //   setFieldValue("password", `shl-${values.username}`)
+                        // }}
+                        placeholder="Enter Password"
+                      />
+                    </div>
 
-                  <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Password</label>
-                    <Field
-                      value={values.password}
-                      readOnly
-                      name="password"
-                      component={Input}
-                      // onChange={(e) => {
-                      //   setFieldValue("password", `shl-${values.username}`)
-                      // }}
-                      placeholder="Enter Password"
-                    />
-                  </div>
+                  }
                 </div>
                 {/* <div className="form-group row">
 

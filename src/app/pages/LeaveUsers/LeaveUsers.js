@@ -20,6 +20,7 @@ import { useCustomersUIContext } from "../../modules/ECommerce/pages/customers/C
 import { baseUrl } from "../../../services/config";
 import { Modal } from "react-bootstrap";
 import { toast } from "react-hot-toast";
+import DeleteModal from "../../components/DeleteModal/DeleteModal";
 
 
 
@@ -191,12 +192,14 @@ export default function LeaveUsers() {
       formatter: columnFormatters.LeaveActionsColumnFormatter,
       formatExtraData: {
         openRestore: (item) => openRestoreModel(item),
-
+        openDelete: (item) => openDeleteModel(item),
       },
       classes: "text-center",
       headerClasses: "text-center",
       style: {
+
         minWidth: "20px",
+        display: 'flex'
       },
     },
   ];
@@ -207,6 +210,11 @@ export default function LeaveUsers() {
     setrestoreModel(true)
   }
 
+
+  const openDeleteModel = (item) => {
+    setSelectedObj(item)
+    setdeleteModal(true)
+  }
 
 
 
@@ -397,6 +405,19 @@ export default function LeaveUsers() {
           <button onClick={() => setrestoreModel(false)} className="btn btn-danger">No</button>
         </Modal.Footer>
       </Modal>
+
+
+      <DeleteModal
+        
+        msg={'Are you sure you want to delete this user permanently?'}
+        url={`${baseUrl}/mgmt/permanent-delete-user/${selectedObj.id}`}
+        visible={deleteModal}
+        HideModal={() => setdeleteModal(false)}
+        method={'DELETE'}
+        reload={getAllBrands}
+        id={selectedObj.id}
+
+      />
     </>
 
   );

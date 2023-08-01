@@ -4,13 +4,13 @@
 import React from "react";
 import SVG from "react-inlinesvg";
 import { toAbsoluteUrl } from "../../../../../../../_metronic/_helpers";
-import { Spinner } from "react-bootstrap";
+import { OverlayTrigger, Spinner, Tooltip } from "react-bootstrap";
 
 export function LeaveActionsColumnFormatter(
   cellContent,
   row,
   rowIndex,
-  { attachPermissions, openEditCustomerDialog, openRestore }
+  { attachPermissions, openEditCustomerDialog, openRestore, openDelete }
 ) {
 
 
@@ -18,15 +18,32 @@ export function LeaveActionsColumnFormatter(
 
   return (
     <>
-      <a
-        title="Restore"
-        className="btn btn-icon btn-light btn-hover-danger btn-sm"
-        onClick={() => openRestore(row)}
+      <OverlayTrigger
+        overlay={<Tooltip id="products-edit-tooltip">Restore User</Tooltip>}
       >
-        <span className="svg-icon svg-icon-md svg-icon-danger">
-          <SVG src={toAbsoluteUrl("/media/svg/icons/Text/Redo.svg")} />
-        </span>
-      </a>
+        <a
+          title="Restore"
+          className="btn btn-icon btn-light btn-hover-danger btn-sm"
+          onClick={() => openRestore(row)}
+        >
+          <span className="svg-icon svg-icon-md svg-icon-primary">
+            <SVG title="Restore User" src={toAbsoluteUrl("/media/svg/icons/Text/Redo.svg")} />
+          </span>
+        </a>
+      </OverlayTrigger>
+      <OverlayTrigger
+        overlay={<Tooltip id="products-edit-tooltip">Delete Permanently</Tooltip>}
+      >
+        <a
+          title="Delete"
+          className="btn btn-icon btn-light btn-hover-danger btn-sm ml-2"
+          onClick={() => openDelete(row)}
+        >
+          <span className="svg-icon svg-icon-md svg-icon-danger">
+            <SVG title="Delete Permanently" src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
+          </span>
+        </a>
+      </OverlayTrigger>
     </>
   );
 }
