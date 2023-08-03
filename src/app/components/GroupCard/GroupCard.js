@@ -79,6 +79,7 @@ const GroupCard = ({
                 </Dropdown.Menu>
 
                 <AssignUsers
+                    permission={PremissionChecker(user, "rota.assign_user")}
                     getassignUrl={`${baseUrl}/mgmt/rotas/${item.id}/assigned-users`}
                     postassignUrl={`${baseUrl}/mgmt/rotas/${item.id}/assign-users`}
                     rotaId={item.id}

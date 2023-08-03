@@ -68,7 +68,7 @@ export function AsideMenuList({ layoutProps }) {
             {/* end:: section */}
 
             {/* Error Pages */}
-
+           { PremissionChecker(Ruser, "user.list") || PremissionChecker(Ruser, "role.list") ?
             <li
               className={`menu-item menu-item-submenu ${getMenuItemActive(
                 "/error",
@@ -163,9 +163,9 @@ export function AsideMenuList({ layoutProps }) {
 
                 </ul>
               </div>
-            </li>
+            </li>:null}
 
-
+           
             <li
               className={`menu-item menu-item-submenu ${getMenuItemActive(
                 "/error",
@@ -231,6 +231,7 @@ export function AsideMenuList({ layoutProps }) {
                       <span className="menu-text">Holiday Types</span>
                     </NavLink>
                   </li>
+                  { !PremissionChecker(Ruser,"leave_calendar.show") && !PremissionChecker(Ruser,"leave_group.list") ?null:
                   <li
                     className={`menu-item ${getMenuItemActive("/holidaygroups")}`}
                     aria-haspopup="true"
@@ -241,14 +242,15 @@ export function AsideMenuList({ layoutProps }) {
                       </i>
                       <span className="menu-text">Holiday Groups</span>
                     </NavLink>
-                  </li>
+                  </li>}
                 </ul>
               </div>
             </li>
 
             {/* @@Rota Planner links */}
 
-
+            {
+                    PremissionChecker(Ruser, "rota.list") ?
             <li
               className={`menu-item menu-item-submenu ${getMenuItemActive(
                 "/error",
@@ -269,8 +271,7 @@ export function AsideMenuList({ layoutProps }) {
               <div className="menu-submenu">
                 <i className="menu-arrow" />
                 <ul className="menu-subnav">
-                  {
-                    PremissionChecker(Ruser, "rota.list") ?
+               
                       <li
                         className={`menu-item ${getMenuItemActive("/rota-groups")}`}
                         aria-haspopup="true"
@@ -282,13 +283,13 @@ export function AsideMenuList({ layoutProps }) {
                           <span className="menu-text">Rota Planner</span>
                         </NavLink>
                       </li>
-                      :
-                      null
-                  }
+                    
                 </ul>
               </div>
             </li>
-
+  :
+  null
+}
 
             {/* @clock in out links */}
             {Ruser?.role[0].name == "admin" ? <li

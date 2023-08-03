@@ -23,7 +23,8 @@ const AssignUsers = ({
     setModalVisibility,
     refresh,
     getassignUrl,
-    postassignUrl
+    postassignUrl,
+    permission
 }) => {
 
     console.log(rotaId, "id")
@@ -436,7 +437,7 @@ const AssignUsers = ({
 
                             <button onClick={() => setModalVisibility(false)} className='btn btn-danger'>Cancel</button>
                             {
-                                PremissionChecker(user, "rota.assign_user") ?
+                                permission ?
                                     <button onClick={assignUsersToGroup} className='btn btn-primary'>Assign</button>
                                     :
                                     null

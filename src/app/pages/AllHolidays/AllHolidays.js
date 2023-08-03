@@ -19,7 +19,7 @@ import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Tooltip from "react-bootstrap/Tooltip";
 import { Avatar } from "@material-ui/core";
 import { hahaleaves } from "./haha";
-import { DatePicker as AntdDatePicker } from "antd";
+import { DatePicker as AntdDatePicker, Empty } from "antd";
 import UsePagination from "../../components/UsePagination/UsePagination";
 import set from "date-fns/fp/set/index.js";
 import collect from "collect.js";
@@ -29,6 +29,8 @@ import { Badge } from '@material-ui/core'
 import { MdPendingActions } from 'react-icons/md'
 import { useHistory } from 'react-router-dom'
 import AllPendingLeaves from "../AllPendingLeaves/AllPendingLeaves";
+import { useSelector } from "react-redux";
+import { PremissionChecker } from "../../../services/PremissionChecker";
 const AllHolidays = () => {
   const authtoken = localStorage.getItem("userToken");
 
@@ -255,15 +257,16 @@ const AllHolidays = () => {
           console.log(newData, "this is new hol");
           setLoading(false);
           console.log("my list", newData);
-        } else if (!data.metadata.success) {
-          Object.values(data.metadata.message).map((msg) => {
-            toast.error(msg);
-          });
-          setLoading(false);
-        } else {
-          toast.error("Something went wrong! 😔");
-          setLoading(false);
         }
+        //  else if (!data.metadata.success) {
+        //   Object.values(data.metadata.message).map((msg) => {
+        //     toast.error(msg);
+        //   });
+        //   setLoading(false);
+        // } else {
+        //   toast.error("Something went wrong! 😔");
+        //   setLoading(false);
+        // }
       })
       .catch((err) => {
         console.log(err);
@@ -608,13 +611,17 @@ const AllHolidays = () => {
     var num_days = end_date.diff(start_date, 'days');
     return Number(num_days) + 1
   }
+  const user = useSelector(state => state.user.user)
 
   return (
     <>
       <div className="row">
 
         <div className="col-md-9">
-          <Paper
+
+          {
+            PremissionChecker(user,"leave_calendar.show")?
+            <Paper
             style={{ marginTop: "10px", marginBottom: "10px", padding: "15px" }}
           >
             <div className="row">
@@ -872,7 +879,12 @@ const AllHolidays = () => {
             {/* NOw we will check if item is already exits in array then show box otherwise show date */}
 
             <UsePagination links={links} onPaginate={onPaginate} />
+          </Paper>:
+          
+          <Paper className="notPermission">
+            <Empty description="Do not have permission"/>
           </Paper>
+          }
 
 
         </div>

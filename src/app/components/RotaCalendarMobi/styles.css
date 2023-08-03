@@ -297,3 +297,11 @@
   font-weight: bold !important;
   color: black;
 }
+/* .rs-anim-fade{
+  z-index: 100 !important;
+} */
+.rs-anim-fade.rs-anim-in{
+  z-index: 1000 !important;
+  left: 819.25px !important;
+  /* right: 52px !important; */
+}

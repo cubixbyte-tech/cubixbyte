@@ -11,6 +11,8 @@ import { deepOrange, deepPurple } from '@material-ui/core/colors';
 import { makeStyles } from '@material-ui/core/styles';
 import { useHistory } from 'react-router-dom';
 import { baseUrl } from '../../../services/config';
+import { PremissionChecker } from '../../../services/PremissionChecker';
+import { useSelector } from 'react-redux';
 
 
 const useStyles = makeStyles((theme) => ({
@@ -75,6 +77,7 @@ const HolidayGroupCard = ({
                 </Dropdown.Menu>
 
                 <AssignUsers
+                    permission={PremissionChecker(user, "leave_group.assign_user")}
                     getassignUrl={`${baseUrl}/mgmt/leave-groups/${item.id}/assigned-users`}
                     postassignUrl={`${baseUrl}/mgmt/leave-groups/${item.id}/assign-users`}
                     rotaId={item.id}
@@ -112,6 +115,7 @@ const HolidayGroupCard = ({
 
 
 
+    const user = useSelector(state => state.user.user)
 
 
     return (
@@ -130,9 +134,11 @@ const HolidayGroupCard = ({
 
             }
             actions={[
-                groupDropDown(),
-                <EditOutlined onClick={() => onEditClick(item)} key="edit" />,
-                <DeleteOutlined onClick={() => onDeleteClick(item)} key="delete" />,
+                PremissionChecker(user,"leave_group.assigned_users")?
+                groupDropDown():null,
+                PremissionChecker(user,"leave_group.update")?
+                <EditOutlined onClick={() => onEditClick(item)} key="edit" />:null,
+                PremissionChecker(user,"leave_group.delete")?<DeleteOutlined onClick={() => onDeleteClick(item)} key="delete" />:null,
             ]}
             loading={loading}
         >
