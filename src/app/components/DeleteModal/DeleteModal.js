@@ -9,7 +9,8 @@ const DeleteModal = ({
     id,
     reload,
     url,
-    method
+    method,
+    msg
 }) => {
     const authToken = localStorage.getItem("userToken");
     const [loading, setLoading] = useState(false)
@@ -54,7 +55,7 @@ const DeleteModal = ({
             <Modal.Header>
                 <Modal.Title>Delete</Modal.Title>
             </Modal.Header>
-          {
+            {
                 loading ?
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 10 }}>
                         <Spinner animation='border' color='green' />
@@ -62,7 +63,10 @@ const DeleteModal = ({
                     :
                     <>
                         <Modal.Body>
-                            Are you sure you want to Delete?
+                            {
+                                msg ? msg : 'Are you sure you want to Delete?'
+                            }
+
                         </Modal.Body>
                         <Modal.Footer>
                             <button

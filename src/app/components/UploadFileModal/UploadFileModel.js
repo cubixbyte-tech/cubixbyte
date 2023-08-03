@@ -47,7 +47,7 @@ const UploadFileModel = ({
 
     const LoginSchema = Yup.object().shape({
         title: Yup.string()
-            .required('Folder Name is Required'),
+            .required('File Name is Required'),
         type: Yup.string()
             .required('Please select Type'),
         file: Yup.mixed().when('type', {

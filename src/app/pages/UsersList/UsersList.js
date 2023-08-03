@@ -25,6 +25,7 @@ import DeleteModal from "../../components/DeleteModal/DeleteModal";
 import { PremissionChecker } from "../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
 import { useHistory } from 'react-router-dom'
+import ResetModel from "../../components/ResetModel/ResetModel";
 
 
 export default function UsersList() {
@@ -56,6 +57,8 @@ export default function UsersList() {
   const [role_name, setrole_name] = useState('')
   const [selectedObj, setSelectedObj] = useState({})
   const [status, setStatus] = useState(false)
+  const [resetModel, setresetModel] = useState(false)
+
 
   useEffect(() => {
     getAllBrands()
@@ -207,6 +210,7 @@ export default function UsersList() {
           setdeleteModal(true)
           setSelectedId(id)
         },
+        resetPassword: (item) => resetPasswordModel(item)
       },
       classes: "text-right pr-0",
       headerClasses: "text-right pr-3",
@@ -223,6 +227,12 @@ export default function UsersList() {
     setaddModal(true)
   }
 
+
+
+  const resetPasswordModel = (item) => {
+    setSelectedObj(item)
+    setresetModel(true)
+  }
 
 
 
@@ -270,7 +280,7 @@ export default function UsersList() {
       fair_processing_declaration: values.fair_processing_declaration,
       dvla_consent_start_date: values.dvla_consent_start_date,
       dvla_consent_end_date: values.dvla_consent_end_date,
-      password:values.password
+      password: values.password
     }
 
 
@@ -512,6 +522,15 @@ export default function UsersList() {
         method="DELETE"
         reload={getAllBrands}
         url={`${baseUrl}/mgmt/users/${SelectedId}`}
+      />
+
+
+      <ResetModel
+        hideModel={() => setresetModel(false)}
+        userObj={selectedObj}
+        visible={resetModel}
+        reload={getAllBrands}
+
       />
     </>
 
