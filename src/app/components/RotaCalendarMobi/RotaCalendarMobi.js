@@ -62,7 +62,6 @@ import { Card as Crude, CardContent } from "@material-ui/core";
 import { toAbsoluteUrl } from "../../../_metronic/_helpers";
 import DeleteModal from "../DeleteModal/DeleteModal";
 import CustomModal from "../CustomModal/CustomModal";
-
 const { Option } = AntSelect;
 const { TextArea } = Input;
 
@@ -115,7 +114,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [catchEndEvent, setCatchEndEvent] = useState("");
   const [defaultColor, setDefaultColor] = useState({});
   const [date, setDate] = useState();
-  const [startDate, setStartDate] = useState(null);
+  const [startDate, setStartDate] = useState(moment(new Date()));
   const [endDate, setEndDate] = useState(null);
   const [showStartDate, setShowStartDate] = useState(null);
   const [showEndDate, setShowEndDate] = useState(null);
