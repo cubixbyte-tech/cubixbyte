@@ -68,7 +68,7 @@ export function AsideMenuList({ layoutProps }) {
             {/* end:: section */}
 
             {/* Error Pages */}
-           { !PremissionChecker(Ruser, "user.list") && !PremissionChecker(Ruser, "role.list") ?null:
+           { PremissionChecker(Ruser, "user.list") || PremissionChecker(Ruser, "role.list") ?
             <li
               className={`menu-item menu-item-submenu ${getMenuItemActive(
                 "/error",
@@ -163,7 +163,7 @@ export function AsideMenuList({ layoutProps }) {
 
                 </ul>
               </div>
-            </li>}
+            </li>:null}
 
            
             <li
