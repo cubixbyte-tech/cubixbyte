@@ -38,7 +38,7 @@ function AuthInit(props) {
             dispatch({
               type: "ADD_USER",
               payload: {
-                // isAuthenticated: true,
+                isAuthenticated: true,
                 // authtoken: user.payload.token,
                 user: data.payload,
               },
