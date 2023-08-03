@@ -543,7 +543,7 @@ function RotaCalendarMobi({ rotaId }) {
   const onClickCell = React.useCallback((args) => {
     console.log(args.date, "todays")
     setStartDate(new Date(args.date));
-    setEndDate(new Date());
+    setEndDate(new Date(args.date));
     checkIfUseronLeave(args);
     setIsEdit(false);
     console.log(args.resource);
