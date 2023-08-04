@@ -13,6 +13,7 @@ import { useHistory } from 'react-router-dom';
 import { baseUrl } from '../../../services/config';
 import { PremissionChecker } from '../../../services/PremissionChecker';
 import { useSelector } from 'react-redux';
+import { toast } from 'react-hot-toast';
 
 
 const useStyles = makeStyles((theme) => ({
@@ -101,9 +102,6 @@ const HolidayGroupCard = ({
         return color
     }
 
-    const gotToCalendar = (url) => {
-        history.push(url)
-    }
 
 
 
@@ -117,6 +115,14 @@ const HolidayGroupCard = ({
 
     const user = useSelector(state => state.user.user)
 
+    const gotToCalendar = (url) => {
+        if(PremissionChecker(user,'staff_area.list')){
+
+        }else{
+            toast.error("Do Not Have Permission")
+        }
+        history.push(url)
+    }
 
     return (
         <Card
