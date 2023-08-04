@@ -117,11 +117,11 @@ const HolidayGroupCard = ({
 
     const gotToCalendar = (url) => {
         if(PremissionChecker(user,'staff_area.list')){
+            history.push(url)
 
         }else{
             toast.error("Do Not Have Permission")
         }
-        history.push(url)
     }
 
     return (
