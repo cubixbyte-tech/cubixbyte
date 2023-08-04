@@ -32,7 +32,7 @@ import HolidayGroup from "./pages/HolidayGroup/HolidayGroup";
 import ViewHolidayGroup from "./pages/ViewHolidayGroup/ViewHolidayGroup";
 import GroupHolidays from "./pages/GroupHolidays/GroupHolidays";
 import LeaveUsers from "./pages/LeaveUsers/LeaveUsers";
-import { PremissionChecker } from "../services/PremissionChecker";
+import { PremissionChecker, PremissionChecker2 } from "../services/PremissionChecker";
 import { useSelector } from "react-redux";
 import AllPendingLeaves from "./pages/AllPendingLeaves/AllPendingLeaves";
 import MyDashboard from "./pages/MyDashboard/MyDashboard";
@@ -58,8 +58,6 @@ export default function BasePage() {
 
 
 
-
-
   const user = useSelector(state => state.user.user)
 
 
@@ -69,6 +67,9 @@ export default function BasePage() {
   // https://reactjs.org/docs/hooks-reference.html#useeffect
   const CurrentUser = JSON.parse(localStorage.getItem("userDetails"));
 
+
+
+  console.log(user,"this")
   
   return (
     <Suspense fallback={<LayoutSplashScreen />}>
@@ -78,7 +79,7 @@ export default function BasePage() {
           <Redirect exact from="/" to="/dashboard" />
         }
         <Route path="/dashboard" component={MyDashboard} />
-        <ContentRoute rol-e={'admin'} path="/builder" component={BuilderPage} />
+        <ContentRoute role={'admin'} path="/builder" component={BuilderPage} />
         <ContentRoute role={[PremissionChecker(user,'user.list') ? user.role[0].name : '']} path="/users" component={UsersList} />
         <ContentRoute role={[PremissionChecker(user,'role.list') ? user.role[0].name : '']} path="/roles" component={Roles} />
         <ContentRoute role={'admin'} path="/permissions" component={Permissions} />

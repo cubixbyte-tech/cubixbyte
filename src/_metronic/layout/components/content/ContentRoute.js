@@ -1,9 +1,11 @@
 import React, { useEffect } from "react";
 import { Route, Redirect } from "react-router-dom";
 import { Content } from "./Content";
+import { useSelector } from "react-redux";
 
 export function ContentRoute({ children, component, render, ...props }) {
 
+  const user = useSelector(state => state.user.user)
 
 
   useEffect(() => {
@@ -18,7 +20,7 @@ export function ContentRoute({ children, component, render, ...props }) {
           if (Array.isArray(props.role)) {
             console.log(props.role)
 
-            if (props.role?.includes(JSON.parse(localStorage.getItem("userDetails")).role[0]?.name) == false) {
+            if (props.role?.includes(user.role[0]?.name) == false) {
               return <Redirect to={
                 {
                   pathname: '/error/error-v1',
@@ -29,7 +31,7 @@ export function ContentRoute({ children, component, render, ...props }) {
               } />
             }
           } else if (props.role) {
-            if (props.role != JSON.parse(localStorage.getItem("userDetails")).role[0]?.name) {
+            if (props.role != user.role[0]?.name) {
               return <Redirect to={
                 {
                   pathname: '/error/error-v1',
