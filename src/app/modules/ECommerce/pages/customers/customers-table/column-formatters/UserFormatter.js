@@ -6,7 +6,7 @@ import SVG from "react-inlinesvg";
 import { toAbsoluteUrl } from "../../../../../../../_metronic/_helpers";
 import { PremissionChecker } from "../../../../../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
-// import { MdLockReset } from 'react-icons/md'
+
 import { OverlayTrigger, Tooltip } from "react-bootstrap";
 
 
@@ -37,7 +37,9 @@ export function UserFormatter(
             onClick={() => resetPassword(row)}
           >
             <span className="svg-icon svg-icon-md svg-icon-primary">
-              {/* <MdLockReset /> */}
+            <SVG
+                src={toAbsoluteUrl("/media/svg/icons/General/User.svg")}
+              />
             </span>
           </a>
         </OverlayTrigger>
