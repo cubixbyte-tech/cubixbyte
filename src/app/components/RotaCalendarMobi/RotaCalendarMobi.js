@@ -784,10 +784,14 @@ function RotaCalendarMobi({ rotaId }) {
             });
           }
         } else if (!data.metadata.success) {
-          Object.values(data.metadata.message).map((msg) => {
-            toast.error(msg);
-            setAddLoading(false);
-          });
+          if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(data.metadata.message);
+          }
+          setAddLoading(false);
         } else {
           toast.error(`Something went wrong`);
           setAddLoading(false);
@@ -1377,21 +1381,21 @@ function RotaCalendarMobi({ rotaId }) {
             <option value={"light"}>Light</option>
           </select>
         </div>
-        <div className="col-md-2 mt-9">
+      {PremissionChecker(user, "rota_shift.update") && PremissionChecker(user, "rota_shift.create") ?  <div className="col-md-2 mt-9">
           <label></label>
           <Switcher
             onChange={(e) => setCopyUpdate(e)}
             checkedChildren="Copy"
             unCheckedChildren="Move"
           />
-        </div>
+        </div>:''}
 
-        <div
+        {PremissionChecker(user, "rota_shift.create")?<div
           onClick={() => setIsDrawerOpen(true)}
           className="col-md-2 text-right mt-7"
         >
           <button className="btn btn-primary">Add shift</button>
-        </div>
+        </div>:''}
         <div className="col-md-2 text-right mt-7">
           <button onClick={onPublishClick} className="btn btn-primary">
             Publish
@@ -1829,9 +1833,10 @@ function RotaCalendarMobi({ rotaId }) {
                 <Button onClick={() => CheckerEvent()} type="primary" success>
                   Save
                 </Button>
+              {  PremissionChecker(user, "rota_shift_template.create")?
                 <Button onClick={() => saveTemplate()} type="dashed" success>
                   Save as Template
-                </Button>
+                </Button>:''}
 
                 <Button
                   onClick={() => {
@@ -1852,7 +1857,7 @@ function RotaCalendarMobi({ rotaId }) {
                 <b>
                   <h3>Templates</h3>
                 </b>
-                <div>
+              { PremissionChecker(user, "rota_shift_template.list")? <div>
                   {templates?.map((shift) => (
                     <div
                       className="mt-2"
@@ -1911,7 +1916,7 @@ function RotaCalendarMobi({ rotaId }) {
                                   backgroundColor: shift.color,
                                 }}
                               ></div>
-                              <a
+                             {PremissionChecker(user, "rota_shift_template.create")? <a
                                 onClick={() => {
                                   setTemplateId(shift.id);
                                   setdeleteModal(true);
@@ -1925,7 +1930,7 @@ function RotaCalendarMobi({ rotaId }) {
                                     )}
                                   />
                                 </span>
-                              </a>
+                              </a>:'rota_shift_template.delete'}
                             </div>
                           </>
                         }
@@ -2104,7 +2109,7 @@ function RotaCalendarMobi({ rotaId }) {
                     //   Click to Add
                     // </Card>
                   ))}
-                </div>
+                </div>:<h4>Do Not Have Permission</h4>}
               </div>
             </MuiPickersUtilsProvider>
           </>

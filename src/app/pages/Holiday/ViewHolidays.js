@@ -372,15 +372,18 @@ const ViewHolidays = () => {
                         <div className='row'>
                           <div className="card-spacer bg-white card-rounded col-md-12">
                             {/* calender part////// */}
-                            <div className="card-toolbar">
+                          {
+                            PremissionChecker(user, "leave_application.action")
+                          ?
+                          <div className="card-toolbar">
                               <Dropdown className="dropdown-inline" alignRight>
                                 <Dropdown.Toggle
                                   id="dropdown-toggle-top"
                                   as={DropdownCustomToggler}
                                 >
-                                  {
-                                    PremissionChecker(user, "leave_application.action") ?
-                                      <i className="ki ki-bold-more-hor" /> : null}
+                                  
+                                     
+                                      <i className="ki ki-bold-more-hor" /> 
                                 </Dropdown.Toggle>
                                 <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
                                   <StatusDropdown
@@ -397,7 +400,7 @@ const ViewHolidays = () => {
                                   />
                                 </Dropdown.Menu>
                               </Dropdown>
-                            </div>
+                            </div>:''}
 
                             <div className="row m-0">
                               <div className="col px-8 py-6 mr-8">

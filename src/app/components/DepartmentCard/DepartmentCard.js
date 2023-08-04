@@ -78,6 +78,7 @@ const DepartmentCard = ({
                 </Dropdown.Menu>
 
                 <AssignUsers
+                permission={PremissionChecker(user, "department.assign_user")}
                     getassignUrl={`${baseUrl}/mgmt/departments/${item.id}/assigned-users`}
                     postassignUrl={`${baseUrl}/mgmt/departments/${item.id}/assign-users`}
                     rotaId={item.id}

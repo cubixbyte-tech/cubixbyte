@@ -18,6 +18,8 @@ import { EditOutlined, DeleteOutlined, UserSwitchOutlined } from '@ant-design/ic
 import AssignUsers from '../../components/AssignUsers/AssignUsers'
 import Avatar from '@material-ui/core/Avatar';
 import AvatarGroup from '@material-ui/lab/AvatarGroup';
+import { PremissionChecker } from '../../../services/PremissionChecker'
+import { useSelector } from 'react-redux'
 
 const StaffArea = () => {
 
@@ -32,6 +34,7 @@ const StaffArea = () => {
 
   const [assignModal, setAssignModal] = useState(false)
 
+  const user = useSelector(state => state.user.user)
 
 
 
@@ -143,12 +146,13 @@ const StaffArea = () => {
       key: 'action',
       render: (_, record) => (
         <Space size="middle">
-          <div onClick={() => {
+          
+         { PremissionChecker(user, "staff_area.assigned_users")?<div onClick={() => {
             setSelectedObject(record)
             setAssignModal(true)
-          }} style={{ cursor: 'pointer' }}><UserSwitchOutlined size={50} style={{ color: 'orange' }} /></div>
-          <div onClick={() => onEditClick(record)} style={{ cursor: 'pointer' }}><EditOutlined size={50} style={{ color: 'blue' }} /></div>
-          <div onClick={() => onDeleteClick(record)} style={{ cursor: 'pointer' }}><DeleteOutlined size={40} style={{ color: 'red' }} /> </div>
+          }} style={{ cursor: 'pointer' }}><UserSwitchOutlined size={50} style={{ color: 'orange' }} /></div>:''}
+         {PremissionChecker(user, "staff_area.update")? <div onClick={() => onEditClick(record)} style={{ cursor: 'pointer' }}><EditOutlined size={50} style={{ color: 'blue' }} /></div>:''}
+          {PremissionChecker(user, "staff_area.delete")?<div onClick={() => onDeleteClick(record)} style={{ cursor: 'pointer' }}><DeleteOutlined size={40} style={{ color: 'red' }} /> </div>:''}
         </Space>
       ),
     },
@@ -277,7 +281,9 @@ const StaffArea = () => {
       <Card>
         <CardHeader title="Staff Area">
           <CardHeaderToolbar>
-            <button
+            {
+              PremissionChecker(user, "staff_area.create")?
+              <button
               type="button"
               className="btn btn-primary"
             // onClick={() => {
@@ -298,6 +304,10 @@ const StaffArea = () => {
                 <span>Add new</span>
               </div>
             </button>
+              :
+              ''
+            }
+          
           </CardHeaderToolbar>
         </CardHeader>
         <CardBody>
@@ -350,6 +360,7 @@ const StaffArea = () => {
       </Modal>
 
       <AssignUsers
+      permission={PremissionChecker(user, "staff_area.assign_user")}
         getassignUrl={`${baseUrl}/mgmt/staff-areas/${selectedObject.id}/assigned-users`}
         postassignUrl={`${baseUrl}/mgmt/staff-areas/${selectedObject.id}/assign-users`}
         rotaId={selectedObject.id}
