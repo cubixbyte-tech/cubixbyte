@@ -33,23 +33,23 @@ function Routes() {
   const authToken = localStorage.getItem("userToken")
 
 
-  useEffect(() => {
-    console.log(isAuthenticated, "isAuthorized=>")
-    setauthorized(isAuthenticated)
-    if (
-      performance.navigation.type == performance.navigation.TYPE_RELOAD &&
-      localStorage.getItem("userToken")
-    ) {
-      dispatch({
-        type: "ADD_USER",
-        payload: {
-          isAuthenticated: true,
-          authtoken: localStorage.getItem("userToken"),
-          user: JSON.parse(localStorage.getItem("userDetails")),
-        },
-      });
-    }
-  }, []);
+  // useEffect(() => {
+  //   console.log(isAuthenticated, "isAuthorized=>")
+  //   setauthorized(isAuthenticated)
+  //   if (
+  //     performance.navigation.type == performance.navigation.TYPE_RELOAD &&
+  //     localStorage.getItem("userToken")
+  //   ) {
+  //     dispatch({
+  //       type: "ADD_USER",
+  //       payload: {
+  //         isAuthenticated: true,
+  //         authtoken: localStorage.getItem("userToken"),
+  //         user: JSON.parse(localStorage.getItem("userDetails")),
+  //       },
+  //     });
+  //   }
+  // }, []);
 
 
 
