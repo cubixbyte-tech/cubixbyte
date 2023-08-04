@@ -10,7 +10,6 @@ const MultipleSelect = props => {
     return (
         <div className={`react-select-wrapper ${props.multi ? "multi" : ""}`}>
             <Select
-                
                 name="example"
                 options={options}
                 isMulti={props.multi}

@@ -678,6 +678,7 @@ function RotaCalendarMobi({ rotaId }) {
     let users_idss = selectedUsers.map((item) => item.value);
 
     setAddLoading(true);
+    let formatedDate = moment(shiftDate).format("YYYY-MM-DD");
 
     let formatStartDate = moment(startDate).format("YYYY-MM-DD");
     let formatEndDate = moment(endDate).format("YYYY-MM-DD");
