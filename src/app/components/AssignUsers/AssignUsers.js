@@ -216,7 +216,6 @@ const AssignUsers = ({
 
     const assignUsersToGroup = () => {
 
-        setAssignLoading(true)
 
         let selectedDepartments = departments.filter(deprt => deprt.checked == true)
 
@@ -238,12 +237,17 @@ const AssignUsers = ({
 
         const uniqueArray = [...new Set(newarr)];
 
-
+        if(uniqueArray.length==0){
+            toast.error("Please Select At Least 1 User")
+           return
+          }
 
         let formData = new FormData()
         for (let i = 0; i < uniqueArray.length; i++) {
             formData.append(`user_ids[${i}]`, uniqueArray[i]);
         }
+        setAssignLoading(true)
+
 
         fetch(postassignUrl, {
             method: 'POST',

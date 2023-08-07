@@ -404,6 +404,7 @@ const CustomerEditSchema = Yup.object().shape({
                   <div className="col-lg-6 col-md-6 col-sm-6">
                     <label>Select Employment Start Date</label>
                     <DatePickerField
+                      placeholderText="Select Start Date"
                       name="employment_start_date"
                       label="Date of Birth"
                     />
@@ -465,6 +466,8 @@ const CustomerEditSchema = Yup.object().shape({
                     <label>Select Date of Birth</label>
                     <div>
                       <DatePickerField
+                      placeholderText="Select Date Of Birth"
+
                         name="date_of_birth"
                         label="Date of Birth"
                       />

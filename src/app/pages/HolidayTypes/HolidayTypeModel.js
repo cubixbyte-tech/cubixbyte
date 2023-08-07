@@ -87,12 +87,12 @@ const getSettings = () => {
       body: fdata,
     })
       .then((resp) => {
-         setUpdateLoading(false)
         resp.json().then((data) => {
           if (data.metadata) {
             if (data.metadata.success) {
                 reload();
                 onHide();
+         setUpdateLoading(false)
                 setlogo("");
                 toast.success(data.metadata.message);
 
@@ -101,6 +101,8 @@ const getSettings = () => {
               Object.values(data.metadata.message).map((msg) => {
                 toast.error(msg);
               });
+         setUpdateLoading(false)
+
             }
           }
         });
@@ -316,7 +318,7 @@ const getSettings = () => {
                 <button
                   type="button"
                   onClick={()=>onHide()}
-                  className="btn btn-light btn-elevate"
+                  className="btn btn-danger btn-elevate"
                 >
                   Cancel
                 </button>

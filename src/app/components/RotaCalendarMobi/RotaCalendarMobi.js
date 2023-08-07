@@ -1737,7 +1737,7 @@ function RotaCalendarMobi({ rotaId }) {
                     </AntSelect> */}
                   </div>
                 </div>
-                <div className="row d-flex justify-content-around m-3 mt-5">
+                {/* <div className="row d-flex justify-content-around m-3 mt-5">
                   <div className="col-md-12">
                     <label>Repeat</label>
                     <Select
@@ -1746,7 +1746,7 @@ function RotaCalendarMobi({ rotaId }) {
                       options={repeatoptions}
                     />
                   </div>
-                </div>
+                </div> */}
               </div>
               <div className="row d-flex justify-content-around m-3 mt-5">
                 <div className="d-flex align-items-center col-md-4">
