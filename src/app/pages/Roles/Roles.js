@@ -75,6 +75,7 @@ const Roles = () => {
         let newShifts = data.payload;
         data.payload.map((item, i) => {
           item["isLoading"] = false;
+          item["sr_no"] = i+1;
           newShifts[i] = item;
         });
         console.log("ne", newShifts);
@@ -109,8 +110,8 @@ const Roles = () => {
 
   const columns = [
     {
-      dataField: "id",
-      text: "ID",
+      dataField: "sr_no",
+      text: "Sr.No",
     },
     {
       dataField: "name",

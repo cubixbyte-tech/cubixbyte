@@ -149,9 +149,9 @@ const ViewArea = () => {
                         style={{ WebkitWritingMode: 'vertical-lr' }} className="icon">
                         <SettingOutlined /></span>
 
-                    <span title='Edit Folder' onClick={() => fileEdit(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon' /></span>
+                    {PremissionChecker(user, 'file.update') && <span title='Edit File' onClick={() => fileEdit(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon' /></span>}
 
-                    <span title="Delete Folder" onClick={() => fileDelete(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' /></span>
+                    {PremissionChecker(user, 'file.delete') && <span title="Delete File" onClick={() => fileDelete(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' /></span>}
 
                 </div>
             </div>
@@ -226,22 +226,22 @@ const ViewArea = () => {
                                     <div title="Delete Folder" onClick={() => onDeleteClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' /></div>
                                 }
                                 {
-                                    PremissionChecker(user, 'folder.create') &&
+                                    PremissionChecker(user, 'file.create') &&
                                     <div title={`Upload File in ${title}`} onClick={() => openUploadModel(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><UploadOutlined className='plusicon2' /></div>
                                 }
                             </div>
                         </div>
-                        <TransitionGroup>
+                     { PremissionChecker(user, 'file.list') &&  <TransitionGroup>
                             {!isOpen && (
                                 <CSSTransition classNames="folder-contents" timeout={300}>
-                                    <div className="folder-contents">
+                                   <div className="folder-contents">
                                         {files && files.map((file, index) => (
                                             <File handleClick={handleClickTwo} key={index} item={file} />
                                         ))}
                                     </div>
                                 </CSSTransition>
                             )}
-                        </TransitionGroup>
+                        </TransitionGroup>}
                     </>
                 }
             </div>

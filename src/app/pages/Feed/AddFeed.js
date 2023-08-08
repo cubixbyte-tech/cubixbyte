@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Modal } from "react-bootstrap";
+import { Modal, Spinner } from "react-bootstrap";
 import { Formik, Form, Field } from "formik";
 import { baseUrl } from '../../../services/config';
 import * as Yup from "yup";
@@ -43,9 +43,11 @@ export default function AddFeed({
   };
 
   const handleSubmit = (values) => {
-    if(image==""){
-      setimageError(true)
-      return
+    if(!editItem){
+      if(image==""){
+        setimageError(true)
+        return
+      }
     }
     const fdata = new FormData();
 fdata.append(`title`,values.title);
@@ -238,8 +240,7 @@ console.log(image)
                     style={{ display: "none" }}
                     type="file"
                     id={`fileImage`}
-                    // ref={fileRef}
-                    // accept="image/png, image/jpeg"
+                    accept="image/*, video/*"
                     onChange={(e) => {
                       setimageError(false)
                       previewFunc(e.target.files[0])
@@ -262,7 +263,11 @@ console.log(image)
                 >
                   Cancel
                 </button>
-                <> </>
+              
+                {loading ?
+                <div style={{width:"65px",textAlign:"center"}}>
+                <Spinner animation="border" />
+                                    </div>:
                 <button
                   disabled={loading}
                   type="submit"
@@ -270,7 +275,7 @@ console.log(image)
 
                 >
                   Save
-                </button>
+                </button>}
               </Modal.Footer>
             </Form>
           </>

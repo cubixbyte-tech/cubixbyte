@@ -68,11 +68,17 @@ export function HolidayTypes() {
 
       .then((data) => {
         setloading(false);
+
         console.log("List", data.payload);
           if(data.metadata.success){
             if(data.payload){
+              let tempArray = data.payload;
+              data.payload.map((item, index) => {
+                item["sr_no"] = index + 1;
+                tempArray[index] = item;
+              });
               console.log(data.payload)
-              setList(data.payload);
+              setList(tempArray);
             }
           }
 
@@ -84,6 +90,11 @@ export function HolidayTypes() {
   };
 
   const columns = [
+    {
+      dataField: 'sr_no',
+      text: 'Sr.No',
+
+    },
     {
       dataField: 'name',
       text: 'Name',

@@ -265,6 +265,9 @@ console.log(value)
               )}
             </Modal.Body>
             <Modal.Footer>
+            <div onClick={closeModel} className="btn btn-danger ml-2">
+                Close
+              </div>
               <button
                 disabled={loading}
                 type="submit"
@@ -272,9 +275,7 @@ console.log(value)
               >
                 Update
               </button>
-              <div onClick={closeModel} className="btn btn-danger ml-2">
-                Close
-              </div>
+           
               {/* <button onClick={closeModel} className="btn btn-danger">Close</button> */}
             </Modal.Footer>
           </Form>

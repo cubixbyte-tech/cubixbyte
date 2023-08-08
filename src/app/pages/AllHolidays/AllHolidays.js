@@ -606,10 +606,18 @@ const AllHolidays = () => {
   };
 
   const getNumberofdays = (st, ed) => {
-    var start_date = moment(st);
-    var end_date = moment(ed);
-    var num_days = end_date.diff(start_date, 'days');
-    return Number(num_days) + 1
+    const oneDay = 24 * 60 * 60 * 1000; 
+  const startParts = st.split('/');
+  const endParts = ed.split('/');
+
+  const start = new Date(`20${startParts[2]}`, startParts[1] - 1, startParts[0]);
+  const end = new Date(`20${endParts[2]}`, endParts[1] - 1, endParts[0]);
+
+  // Calculate the difference in days
+  const diffDays = Math.round(Math.abs((end - start) / oneDay)) + 1;
+  
+  return diffDays;
+
   }
   const user = useSelector(state => state.user.user)
 

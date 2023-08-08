@@ -90,13 +90,28 @@ const EditAnnoucment = ({
 //   linkArray[i]=boxes[i].link
 //   imageArray[i]=boxes[i].image
 //  }
-    setloading(true)
     const fdata = new FormData();
     // fdata.append("title", values.title);
     // fdata.append("description", values.description);
     // fdata.append("type", values.type);
    if(values.type==1){
-  const updateObjects=  boxes.filter((item)=>{
+
+  
+    // for (let i = 0; i < boxes.length; i++) {
+    //   if(boxes[i].title==""){
+    //    toast.error(`Please Enter Title On ${i+1} Row`)
+    //   }
+    //   if(boxes[i].description==""){
+    //    toast.error(`Please Enter Description On ${i+1} Row`)
+    //   }
+    //   if(boxes[i].image==null){
+    //    toast.error(`Please Enter Image On ${i+1} Row`)
+    //   }
+    //   if(boxes[i].title=="" || boxes[i].description=="" || boxes[i].image==""){
+    //     return
+    //   }
+    // }
+    const updateObjects=  boxes.filter((item)=>{
       if(item.id){
         delete item.imagePreview;
         return item
@@ -109,8 +124,8 @@ const EditAnnoucment = ({
         return item
       }
     })
-  
-   
+
+    setloading(true)
    
  for (let i = 0; i < updateObjects.length; i++) {
       for (let key of Object.keys(updateObjects[i])) {

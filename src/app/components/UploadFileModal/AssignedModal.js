@@ -110,11 +110,15 @@ const handleCheckAllChange = (event) => {
 
 
 const assignUsersToGroup = () => {
+ 
 
-  setAssignedLoading(true)
   let filterdUsers = usersList.filter(item => item.checked == true)
   let ids = filterdUsers.map(item => item.id)
-
+  if(ids.length==0){
+    toast.error("Please Select At Least 1 User")
+   return
+  }
+  setAssignedLoading(true)
 
 
   let formData = new FormData()
@@ -135,11 +139,16 @@ const assignUsersToGroup = () => {
               toast.success(data.metadata.message)
               setAssignedLoading(false)
               closeModel()
-          } else if (data.metadata.success) {
+          } else if (!data.metadata.success) {
+            if (toString.call(data.metadata.message) == "[object Array]") {
+        
               Object.values(data.metadata.message).map(msg => {
-                  toast.error(msg)
-                  setAssignedLoading(false)
+                toast.error(msg)
               })
+            } else {
+              toast.error(data.metadata.message)
+            }
+            setAssignedLoading(false)
           } 
           // else {
           //     toast.error(`At Least One User Is Required`)
@@ -204,6 +213,9 @@ const assignUsersToGroup = () => {
   
             </Modal.Body>
             <Modal.Footer>
+            <div onClick={closeModel} className="btn btn-danger ml-2">
+                Close
+              </div>
               <button
                 onClick={assignUsersToGroup}
                 className="btn btn-primary"
@@ -211,9 +223,7 @@ const assignUsersToGroup = () => {
               >
                 Assign
               </button>
-              <div onClick={closeModel} className="btn btn-danger ml-2">
-                Close
-              </div>
+              
               {/* <button onClick={closeModel} className="btn btn-danger">Close</button> */}
             </Modal.Footer>
       </Modal>

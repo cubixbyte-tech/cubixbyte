@@ -109,9 +109,9 @@ export default function BasePage() {
         
         <ContentRoute role={[PremissionChecker(user,'leave_calendar.show') ? user.role[0].name : '']} path="/view-holidaygroup/:id/:groupname" component={ViewHolidayGroup} />
         
-        <ContentRoute role={'admin'} path="/department" component={Departments} />
+        <ContentRoute role={[PremissionChecker(user,'department.list') ? user.role[0].name : '']} path="/department" component={Departments} />
         <ContentRoute role={[PremissionChecker(user,'feed.list') ? user.role[0].name : '']} path="/feed" component={Feed} />
-        <ContentRoute role={'admin'} path="/feed-view" component={FeedView} />
+        <ContentRoute role={[PremissionChecker(user,'feed.list') ? user.role[0].name : '']} path="/feed-view" component={FeedView} />
 
 
         <ContentRoute role={'admin'} path="/leave-users" component={LeaveUsers} />

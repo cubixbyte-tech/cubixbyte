@@ -18,11 +18,13 @@ const getFieldCSSClasses = (touched, errors) => {
 export function DatePickerField({ ...props }) {
   const { setFieldValue, errors, touched } = useFormikContext();
   const [field] = useField(props);
+  
   return (
     <>
       {/* {props.label && <label>{props.label}</label>} */}
       <DatePicker
         dateFormat={'dd/MM/yyyy'}
+        placeholderText={field.placeholderText}
         // isClearable
         className={getFieldCSSClasses(touched[field.name], errors[field.name])}
         style={{ width: "100%" }}

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Modal } from 'react-bootstrap'
+import { Modal, Spinner } from 'react-bootstrap'
 import { useState } from 'react';
 import { Formik, Form, Field, ErrorMessage, } from "formik";
 import * as Yup from "yup";
@@ -8,6 +8,7 @@ import { baseUrl } from '../../../services/config';
 
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
+import { Spin } from 'antd';
 
 
 
@@ -323,8 +324,13 @@ const UploadFileModel = ({
 
                         </Modal.Body>
                         <Modal.Footer>
+                        <div onClick={closeModel} className="btn btn-danger ml-2">Close</div>
+                        {loading?
+                    <div style={{width:"75px",textAlign:"center"}}>
+<Spinner animation="border" />
+                    </div>:
                             <button disabled={loading} type="submit" className="btn btn-primary">Submit</button>
-                            <div onClick={closeModel} className="btn btn-danger ml-2">Close</div>
+                    }
                             {/* <button onClick={closeModel} className="btn btn-danger">Close</button> */}
                         </Modal.Footer>
                     </Form>

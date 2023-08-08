@@ -33,6 +33,7 @@ const EditDrawer = ({
 
 
     console.log("this is object", object)
+    console.log("this is object", defColor)
 
     const user = useSelector(state => state.user.user)
     const isInitialMount = useRef(true);
@@ -73,8 +74,9 @@ const EditDrawer = ({
     const [rotaUsers, setrotaUsers] = useState({})
     const [selectedDate, setSelectedDate] = React.useState(object.date);
     const [myDefUser, setMydefUser] = React.useState();
+    const [defaultColor,setDefaultColor ] = React.useState(defColor);
 
-
+ 
 
     useEffect(() => {
         // This code will only run once on the initial mount of the component
@@ -100,6 +102,7 @@ const EditDrawer = ({
         setTitle(object.title)
         setviewTitle(object.title)
         setIsGeoFence(object.isGeoFense)
+        setDefaultColor(defColor)
         setAddress(object.address)
         setDraft(object.draft == "1" ? true : false)
         setIsFullday(object.full_day == "1" ? true : false)
@@ -573,8 +576,10 @@ const EditDrawer = ({
                     <label>Shift Color</label>
                     <Select
                       defaultValue={defColor || ''}
-                      value={defColor || ''}
-                      onChange={(e) => setColor(e.value)}
+                      value={defaultColor}
+                      onChange={(e) => {
+                        setDefaultColor(e)
+                        setColor(e.value)}}
                       options={colorOptions}
                       components={{ Option: CustomOption, SingleValue: CustomValue }}
                       formatOptionLabel={formatOptionLabel}
