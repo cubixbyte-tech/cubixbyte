@@ -185,7 +185,7 @@ if(item.comments){
 {
   item?.file?.type.split('/')[0]=="image"?
   <img
-         style={{ height: 250, width: "100%" }}
+         style={{ height: 250, width: "100%",borderTopLeftRadius:"10px",borderTopRightRadius:"10px" }}
          src={item.file?.url}
          //  src={item?.image?.url}
        />:
@@ -196,7 +196,7 @@ if(item.comments){
  
      <CardContent>
        <Typography style={{color:"black"}} gutterBottom variant="h5" component="h2">
-         {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
+         {item.title.length > 24 ? item.title.slice(0, 24) + '...' : item.title}
        </Typography>
        <Tooltip
          placement="top"

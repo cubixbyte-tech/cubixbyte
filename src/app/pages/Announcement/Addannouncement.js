@@ -31,7 +31,8 @@ const [recogniseError,setRecogniseError]=useState(false)
 
   const CustomerEditSchema = Yup.object().shape({
     title: Yup.string().notRequired("title is required").nullable(),
-    description: Yup.string().notRequired("description is required").nullable().max(500, "You cannot enter more then 500 character"),
+    description: Yup.string().notRequired("description is required").nullable(),
+    // .max(500, "You cannot enter more then 500 character"),
     // link: Yup.string()
     //   .matches(urlRegex, 'Invalid URL')
     //   .required("link is required"),

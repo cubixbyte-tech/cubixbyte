@@ -390,17 +390,28 @@ const AssignUsers = ({
 
                             <div>
                                 <p>Departments</p>
+                                <div
+                                style={{
+                                    display: 'flex',
+                                    flexWrap: 'wrap',
+
+                                }}
+                            >
                                 {
                                     departments.map(deprt => (
+                                        <div style={{ width: '25%' }}>
                                         <Checkbox
                                             checked={deprt.checked}
                                             onChange={(event) => handleCheckboxChange2(deprt.id)}
                                         >
                                             {deprt.name}
                                         </Checkbox>
+                                        </div>
 
                                     ))
                                 }
+                            </div>
+
                             </div>
 
                             <hr />

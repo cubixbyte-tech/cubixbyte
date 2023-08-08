@@ -131,6 +131,8 @@ function RotaCalendarMobi({ rotaId }) {
   const [repeat, setRepeat] = useState("never")
   const [custom, setCustom] = useState(false)
   const [invalid, setInvalid] = useState([])
+  const [endRepeat, setEndRepeat] = useState(false)
+  const [endRepeatDate, setEndRepeatDate] = useState(false)
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
   });
@@ -509,7 +511,7 @@ function RotaCalendarMobi({ rotaId }) {
     { label: "Every 2 Weeks", value: "every_two_week" },
     { label: "Every Month", value: "monthly" },
     { label: "Every Year", value: "yearly" },
-    { label: "Custom", value: "custom" },
+    // { label: "Custom", value: "custom" },
   ];
   const onEventClick = React.useCallback((args) => {
     const event = args.event;
@@ -701,7 +703,8 @@ function RotaCalendarMobi({ rotaId }) {
       address: isGeoFence ? address : null,
       draft: draft ? 1 : 0,
       user_ids: selectedUsers,
-      repeat: repeat
+      repeat: repeat,
+      repeat_end_date: repeat=='weekly'?endRepeatDate:'',
     };
 
     let s = `${new Date(startTime).getHours()}:${new Date(
@@ -726,7 +729,7 @@ function RotaCalendarMobi({ rotaId }) {
       draft: draft ? 1 : 0,
       start_time: formatedStartTime,
       user_ids: selectedUsers,
-      repeat: repeat
+      repeat_end_date: repeat=='weekly'?endRepeatDate:'',
 
       // end_time: !isfullDay && endTime
     };
@@ -1283,9 +1286,15 @@ function RotaCalendarMobi({ rotaId }) {
   const handleRepeat = (e) => {
     setRepeat(e.value)
     console.log(e.value)
-    if (e.value == "custom") {
-      setCustom(true)
+    if(e.value == "weekly"){
+       setEndRepeat(true)
+    }else{
+      setEndRepeat(false)
+
     }
+    // if (e.value == "custom") {
+    //   setCustom(true)
+    // }
   }
   const inv = [
     {
@@ -1737,7 +1746,7 @@ function RotaCalendarMobi({ rotaId }) {
                     </AntSelect> */}
                   </div>
                 </div>
-                {/* <div className="row d-flex justify-content-around m-3 mt-5">
+                <div className="row d-flex justify-content-around m-3 mt-5">
                   <div className="col-md-12">
                     <label>Repeat</label>
                     <Select
@@ -1746,7 +1755,16 @@ function RotaCalendarMobi({ rotaId }) {
                       options={repeatoptions}
                     />
                   </div>
-                </div> */}
+                </div>
+                {console.log(endRepeat,"end repeat")}
+               { endRepeat && <div className="row d-flex justify-content-around m-3 mt-5">
+                  <div className="col-md-12">
+                    <label>End Repeat Date</label>
+                    <div>
+                    <DatePicker style={{width:"100%"}} onChange={(dd,fD)=>setEndRepeatDate(fD)} />
+                    </div>
+                  </div>
+                </div>}
               </div>
               <div className="row d-flex justify-content-around m-3 mt-5">
                 <div className="d-flex align-items-center col-md-4">
