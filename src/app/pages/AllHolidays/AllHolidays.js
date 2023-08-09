@@ -232,8 +232,12 @@ const AllHolidays = () => {
       .then((res) => res.json())
       .then((data) => {
         if (data.metadata.success) {
-          //@do not remove please
-          let newData = data.payload.data;
+          const transformedArr = data.payload.data.map(user => {
+            user.leaves=user.leaves.filter((item)=>item.leave_application_status.status!="REJECTED")
+            return user;
+          });
+          let newData = transformedArr;
+          console.log(newData,"new Data")
           data.payload.data.map((userone, userIndex) => {
             userone["thisLeaves"] = userone?.leaves?.reduce(function (
               map,
