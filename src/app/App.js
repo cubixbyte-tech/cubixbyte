@@ -20,11 +20,6 @@ export default function App({ store, persistor, basename }) {
   //   statusDisplay.textContent = navigator.onLine ? "Online" : "OFFline";
   // });
 
-
-  
-
-
-
   return (
     /* Provide Redux store */
     <Provider store={store}>
