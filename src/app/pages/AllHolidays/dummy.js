@@ -266,9 +266,6 @@ const AllHolidays = () => {
         isShown:true,
       },
     ]
-
-
-
     fetch(`${baseUrl}/mgmt/leave-calendar/${date}`, {
       method: 'GET',
       headers: {
@@ -290,10 +287,7 @@ const AllHolidays = () => {
             });
 
           })
-
           setHolidaysList(list)
-
-
         } else if (!data.metadata.success) {
           Object.values(data.metadata.message).map(msg => {
             toast.error(msg)
@@ -323,8 +317,6 @@ const AllHolidays = () => {
 
     const customDateArray = [];
     const customDateArray2 = [];
-
-
     while (date.getMonth() === month) {
       customDateArray.push({
         date: new Date(date).getDate(),
