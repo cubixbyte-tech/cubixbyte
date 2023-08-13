@@ -704,7 +704,7 @@ function RotaCalendarMobi({ rotaId }) {
       draft: draft ? 1 : 0,
       user_ids: selectedUsers,
       repeat: repeat,
-      repeat_end_date: repeat=='weekly'?endRepeatDate:'',
+      repeat_end_date:endRepeatDate,
     };
 
     let s = `${new Date(startTime).getHours()}:${new Date(
@@ -729,7 +729,7 @@ function RotaCalendarMobi({ rotaId }) {
       draft: draft ? 1 : 0,
       start_time: formatedStartTime,
       user_ids: selectedUsers,
-      repeat_end_date: repeat=='weekly'?endRepeatDate:'',
+      repeat_end_date:endRepeatDate,
 
       // end_time: !isfullDay && endTime
     };
@@ -1285,16 +1285,7 @@ function RotaCalendarMobi({ rotaId }) {
 
   const handleRepeat = (e) => {
     setRepeat(e.value)
-    console.log(e.value)
-    if(e.value == "weekly"){
-       setEndRepeat(true)
-    }else{
-      setEndRepeat(false)
-
-    }
-    // if (e.value == "custom") {
-    //   setCustom(true)
-    // }
+    
   }
   const inv = [
     {
@@ -1756,15 +1747,14 @@ function RotaCalendarMobi({ rotaId }) {
                     />
                   </div>
                 </div>
-                {console.log(endRepeat,"end repeat")}
-               { endRepeat && <div className="row d-flex justify-content-around m-3 mt-5">
+                <div className="row d-flex justify-content-around m-3 mt-5">
                   <div className="col-md-12">
                     <label>End Repeat Date</label>
                     <div>
                     <DatePicker style={{width:"100%"}} onChange={(dd,fD)=>setEndRepeatDate(fD)} />
                     </div>
                   </div>
-                </div>}
+                </div>
               </div>
               <div className="row d-flex justify-content-around m-3 mt-5">
                 <div className="d-flex align-items-center col-md-4">
