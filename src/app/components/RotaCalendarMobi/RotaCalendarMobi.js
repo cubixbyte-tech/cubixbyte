@@ -132,7 +132,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [custom, setCustom] = useState(false)
   const [invalid, setInvalid] = useState([])
   const [endRepeat, setEndRepeat] = useState(false)
-  const [endRepeatDate, setEndRepeatDate] = useState(false)
+  const [endRepeatDate, setEndRepeatDate] = useState('')
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
   });
@@ -704,7 +704,7 @@ function RotaCalendarMobi({ rotaId }) {
       draft: draft ? 1 : 0,
       user_ids: selectedUsers,
       repeat: repeat,
-      repeat_end_date:endRepeatDate,
+      repeat_end_date:endRepeat ? endRepeatDate:'',
     };
 
     let s = `${new Date(startTime).getHours()}:${new Date(
@@ -729,7 +729,7 @@ function RotaCalendarMobi({ rotaId }) {
       draft: draft ? 1 : 0,
       start_time: formatedStartTime,
       user_ids: selectedUsers,
-      repeat_end_date:endRepeatDate,
+      repeat_end_date:endRepeat ? endRepeatDate:'',
 
       // end_time: !isfullDay && endTime
     };
@@ -762,6 +762,7 @@ function RotaCalendarMobi({ rotaId }) {
           setTitle("");
           setShowEndDate("");
           setShowStartDate("");
+          setEndRepeat(false)
           setEndDate(null);
           setSelectedTemplate('')
           setStartDate(null);
@@ -787,11 +788,14 @@ function RotaCalendarMobi({ rotaId }) {
             });
           }
         } else if (!data.metadata.success) {
-          if (toString.call(data.metadata.message) == "[object Array]") {
-            Object.values(data.metadata.message).map((msg) => {
+    if (toString.call(data.metadata.message) == "[object Object]") {      
+      const errorMessageArray = Object.values(data.metadata.message).flatMap(messages => messages);
+      errorMessageArray.forEach(message => toast.error(message));
+          } else if(toString.call(data.metadata.message) == "[object Array]") {
+             Object.values(data.metadata.message).map((msg) => {
               toast.error(msg);
             });
-          } else {
+          }else{
             toast.error(data.metadata.message);
           }
           setAddLoading(false);
@@ -881,6 +885,7 @@ function RotaCalendarMobi({ rotaId }) {
           setTitle("");
           setSelectedTemplate('')
           setConfirmModal(false);
+          setEndRepeat(false)
           setShowEndDate("");
           setShowStartDate("");
           setEndDate(null);
@@ -1037,6 +1042,7 @@ function RotaCalendarMobi({ rotaId }) {
           getRotaCalendar();
           setIsDrawerOpen(false);
           setShiftdate("");
+          setEndRepeat(false)
           setIsFullday(false);
           setstartTime(currentDate1.getTime());
           setendTime(currentDate2.getTime());
@@ -1284,6 +1290,11 @@ function RotaCalendarMobi({ rotaId }) {
   };
 
   const handleRepeat = (e) => {
+    if(e.value=='never'){
+      setEndRepeat(false)
+    }else{
+      setEndRepeat(true)
+    }
     setRepeat(e.value)
     
   }
@@ -1535,6 +1546,7 @@ function RotaCalendarMobi({ rotaId }) {
           setStartDate(null);
           setDefaultColor(null);
           setselectedUsers([]);
+          setEndRepeat(false)
           setIsDrawerOpen(false);
           setSelectedTemplate('')
         }}
@@ -1747,14 +1759,14 @@ function RotaCalendarMobi({ rotaId }) {
                     />
                   </div>
                 </div>
-                <div className="row d-flex justify-content-around m-3 mt-5">
+               {endRepeat? <div className="row d-flex justify-content-around m-3 mt-5">
                   <div className="col-md-12">
                     <label>End Repeat Date</label>
                     <div>
                     <DatePicker style={{width:"100%"}} onChange={(dd,fD)=>setEndRepeatDate(fD)} />
                     </div>
                   </div>
-                </div>
+                </div>:''}
               </div>
               <div className="row d-flex justify-content-around m-3 mt-5">
                 <div className="d-flex align-items-center col-md-4">
