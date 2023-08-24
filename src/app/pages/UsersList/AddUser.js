@@ -29,30 +29,7 @@ const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
 
 
 
-// Validation schema
-const CustomerEditSchema = Yup.object().shape({
-  username: Yup.string().required("Username is required"),
-  first_name: Yup.string().required("First Name is required").matches(/^[a-zA-Z]+$/, 'Only Alphabet Allow'),
-  last_name: Yup.string().required("Last Name is required").matches(/^[a-zA-Z]+$/, 'Only Alphabet Allow'),
-  email: Yup.string()
-    .matches(emailRegex, 'Must be correct Email')
-    .email("Email must be correct")
-    .required("Email is required"),
-  contact: Yup.number()
 
-    .required("Contact number is required")
-  ,
-  address: Yup.string().required("Address is required"),
-  employment_start_date: Yup.date().required("Start date is required"),
-  date_of_birth: Yup.date().required("Date of birth is required"),
-  emergency_contact: Yup.number().required(
-    "Emergency Contact number is required"
-  ),
-  password:Yup.string().required('Password is required'),
-  role_name: Yup.string().required("Role is required"),
-  emergency_contact_name: Yup.string().required("Emergency Contact Name is required"),
-
-});
 
 const colourStyles = {
   control: (styles) => ({ ...styles, backgroundColor: "white" }),
@@ -65,6 +42,8 @@ const colourStyles = {
     };
   },
 };
+
+
 const colourStylesInvalid = {
   control: (styles) => ({
     ...styles,
@@ -89,7 +68,8 @@ export default function AddUser({
   onChangeRole,
   editItem,
   setStatus,
-  status
+  status,
+  isEdit
 }) {
   console.log(editItem);
 
@@ -139,16 +119,35 @@ export default function AddUser({
     fair_processing_declaration: editItem.fair_processing_declaration,
     dvla_consent_start_date: editItem.dvla_consent_start_date,
     dvla_consent_end_date: editItem.dvla_consent_end_date,
-    password: editItem.password
-
-
     // status: status ? 1 : 0
   };
 
   const authtoken = localStorage.getItem("userToken");
 
   const [roles, setRoles] = useState([]);
+// Validation schema
+const CustomerEditSchema = Yup.object().shape({
+  username: Yup.string().required("Username is required"),
+  first_name: Yup.string().required("First Name is required").matches(/^[a-zA-Z]+$/, 'Only Alphabet Allow'),
+  last_name: Yup.string().required("Last Name is required").matches(/^[a-zA-Z]+$/, 'Only Alphabet Allow'),
+  email: Yup.string()
+    .matches(emailRegex, 'Must be correct Email')
+    .email("Email must be correct")
+    .required("Email is required"),
+  contact: Yup.string()
+    .required("Contact number is required")
+  ,
+  address: Yup.string().required("Address is required"),
+  employment_start_date: Yup.date().required("Start date is required"),
+  date_of_birth: Yup.date().required("Date of birth is required"),
+  emergency_contact: Yup.string().required(
+    "Emergency Contact number is required"
+  ),
+  password:editItem?Yup.string().notRequired('Password is required').nullable(): Yup.string().required('Password is required'),
+  role_name: Yup.string().required("Role is required"),
+  emergency_contact_name: Yup.string().required("Emergency Contact Name is required"),
 
+});
   useEffect(() => {
     getRoles();
   }, []);
@@ -277,9 +276,8 @@ export default function AddUser({
                       component={Input}
                       onChange={(e) => {
                         setFieldValue("last_name", e.target.value)
-                        console.log(e.target.value)
                         setFieldValue("username", generateUsername(`${values.first_name} ${e.target.value}`))
-                        setFieldValue("password", `shl-${values.first_name}${e.target.value}`)
+                        setFieldValue("password", `shl-${values.first_name.toLowerCase()}${e.target.value.toLowerCase()}`)
                       }}
                       placeholder="Enter Last Name"
                       maxLength={120}
@@ -379,20 +377,23 @@ export default function AddUser({
                       placeholder="Enter Emergency Contact Name"
                     />
                   </div>
+                  {
+                    !isEdit &&
+                    <div className="col-lg-6 col-md-6 col-sm-6">
+                      <label>Password</label>
+                      <Field
+                        value={values.password}
+                        readOnly
+                        name="password"
+                        component={Input}
+                        // onChange={(e) => {
+                        //   setFieldValue("password", `shl-${values.username}`)
+                        // }}
+                        placeholder="Enter Password"
+                      />
+                    </div>
 
-                  <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Password</label>
-                    <Field
-                      value={values.password}
-                      readOnly
-                      name="password"
-                      component={Input}
-                      // onChange={(e) => {
-                      //   setFieldValue("password", `shl-${values.username}`)
-                      // }}
-                      placeholder="Enter Password"
-                    />
-                  </div>
+                  }
                 </div>
                 {/* <div className="form-group row">
 
@@ -403,6 +404,7 @@ export default function AddUser({
                   <div className="col-lg-6 col-md-6 col-sm-6">
                     <label>Select Employment Start Date</label>
                     <DatePickerField
+                      placeholderText="Select Start Date"
                       name="employment_start_date"
                       label="Date of Birth"
                     />
@@ -464,6 +466,8 @@ export default function AddUser({
                     <label>Select Date of Birth</label>
                     <div>
                       <DatePickerField
+                      placeholderText="Select Date Of Birth"
+
                         name="date_of_birth"
                         label="Date of Birth"
                       />

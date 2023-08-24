@@ -75,6 +75,7 @@ const Roles = () => {
         let newShifts = data.payload;
         data.payload.map((item, i) => {
           item["isLoading"] = false;
+          item["sr_no"] = i+1;
           newShifts[i] = item;
         });
         console.log("ne", newShifts);
@@ -109,8 +110,8 @@ const Roles = () => {
 
   const columns = [
     {
-      dataField: "id",
-      text: "ID",
+      dataField: "sr_no",
+      text: "Sr.No",
     },
     {
       dataField: "name",
@@ -302,12 +303,45 @@ const Roles = () => {
   };
 
   const handleCheckboxChange = (itemId) => {
+let previous = null;
+
+// for (let i = 0; i < myRoleIndexArray.length; i++) {
+//   if (myRoleIndexArray[i] === itemId) {
+//     previous = myRoleIndexArray[i - 1];
+//     break;
+//   } else if (myRoleIndexArray[i] < itemId) {
+//     previous = myRoleIndexArray[i];
+//   } else {
+//     break;
+//   }
+// }
+console.log(itemId)
     setList((prevData) => {
       const newData = [...prevData];
       const itemIndex = newData.findIndex((item) => item.id === itemId);
       newData[itemIndex].checked = !newData[itemIndex].checked;
       return newData;
     });
+// if(itemId !=previous){
+//   setList((prevData) => {
+//     const newData = [...prevData];
+//     const itemIndex = newData.findIndex((item) => item.id === previous+1);
+//     console.log(itemIndex)
+//     newData[itemIndex].checked = true
+//     return newData;
+//   });
+// }
+// console.log(previous)
+// console.log(itemId)
+// if(itemId ==previous){
+//   setList((prevData) => {
+//     const newData = [...prevData];
+//     const itemIndex = newData.findIndex((item) => item.id === previous+1);
+//     console.log(itemIndex)
+//     newData[itemIndex].checked = !newData[itemIndex].checked
+//     return newData;
+//   });
+// }
   };
 
   const handleCheckAllChange = (event) => {

@@ -4,16 +4,19 @@ import HolidayGroupCard from '../../components/HolidayGroupCard/HolidayGroupCard
 import { baseUrl } from '../../../services/config';
 import { useQuery } from "react-query";
 import { Spinner } from 'react-bootstrap';
-import { Modal } from 'antd';
+import { Modal,Empty } from 'antd';
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { toast } from 'react-hot-toast';
 import UpdateHolidayGroup from '../../components/UpdateHolidayGroup/UpdateHolidayGroup';
 import DeleteModal from '../../components/DeleteModal/DeleteModal';
 import AllHolidays from '../AllHolidays/AllHolidays';
+import { PremissionChecker } from '../../../services/PremissionChecker';
+import { useSelector } from 'react-redux';
 
 
 const HolidayGroup = () => {
+    const user = useSelector(state => state.user.user)
 
     const authtoken = localStorage.getItem("userToken");
     const [modal1Open, setModal1Open] = useState(false);
@@ -183,31 +186,38 @@ const HolidayGroup = () => {
             <Card>
                 <CardHeader title="Holiday Groups">
                     <CardHeaderToolbar>
-                        <button
-                            type="button"
-                            className="btn btn-primary mx-2"
-                            onClick={() => {
-                                setModal1Open(true)
-                            }}
-                        >
-                            New Group
-                        </button>
+                        {PremissionChecker(user, "leave_group.create") ?
+                            <button
+                                type="button"
+                                className="btn btn-primary mx-2"
+                                onClick={() => {
+                                    setModal1Open(true)
+                                }}
+                            >
+                                New Group
+                            </button> : null}
                     </CardHeaderToolbar>
                 </CardHeader>
                 <CardBody>
-                    <div className='row d-flex justify-content-center'>
-                        {
-                            data && data.map((item, i) => (
-                                <HolidayGroupCard
-                                    item={item}
-                                    loading={isLoading}
-                                    refresh={reloadGroup}
-                                    onEditClick={(item) => onEditClick(item)}
-                                    onDeleteClick={(item) => onDeleteClick(item)}
-                                />
-                            ))
-                        }
-                    </div>
+                    {PremissionChecker(user, "leave_group.list") ?
+                        <div className='row d-flex justify-content-center'>
+                            {
+                                data && data.map((item, i) => (
+                                    <HolidayGroupCard
+                                        item={item}
+                                        loading={isLoading}
+                                        refresh={reloadGroup}
+                                        onEditClick={(item) => onEditClick(item)}
+                                        onDeleteClick={(item) => onDeleteClick(item)}
+                                    />
+                                ))
+                            }
+                        </div> :
+                        <div className="notPermission">
+                            <Empty description="Do not have permission" />
+                        </div>
+                    }
+
                     {/* <HolidayGroupCard
                         item={}
 

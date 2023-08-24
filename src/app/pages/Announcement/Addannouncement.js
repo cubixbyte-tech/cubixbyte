@@ -23,15 +23,16 @@ const Addannouncement = ({
   const [boxes, setBoxes] = useState([{ title: '', description: '', link: '', image: null }]);
 
   const authtoken = localStorage.getItem("userToken");
-
-  const [images, setimages] = useState()
+const [recogniseError,setRecogniseError]=useState(false)
+  const [images, setimages] = useState("")
 
 
   const urlRegex = /^(https?|ftp):\/\/([A-Z0-9.-]+\.[A-Z]{2,})(:\d{1,5})?(\/[^\s]*)?$/i;
 
   const CustomerEditSchema = Yup.object().shape({
     title: Yup.string().notRequired("title is required").nullable(),
-    description: Yup.string().notRequired("description is required").max(500, "You cannot enter more then 500 character").nullable(),
+    description: Yup.string().notRequired("description is required").nullable(),
+    // .max(500, "You cannot enter more then 500 character"),
     // link: Yup.string()
     //   .matches(urlRegex, 'Invalid URL')
     //   .required("link is required"),
@@ -59,6 +60,28 @@ const Addannouncement = ({
 //   linkArray[i]=boxes[i].link
 //   imageArray[i]=boxes[i].image
 //  }
+if(values.type==2){
+if(images==""){
+  setimgError(true)
+  return 
+}
+}else{
+  for (let i = 0; i < boxes.length; i++) {
+    if(boxes[i].title==""){
+     toast.error(`Please Enter Title On ${i+1} Row`)
+    }
+    if(boxes[i].description==""){
+     toast.error(`Please Enter Description On ${i+1} Row`)
+    }
+    if(boxes[i].image==null){
+     toast.error(`Please Enter Image On ${i+1} Row`)
+    }
+    if(boxes[i].title=="" || boxes[i].description=="" || boxes[i].image==""){
+      return
+    }
+  }
+}
+
     setloading(true)
     const fdata = new FormData();
     // fdata.append("title", values.title);
@@ -213,6 +236,7 @@ const Addannouncement = ({
                   name="type"
                   id="type"
                   onChange={(e) => {
+                    setimgError(false)
                     setFieldValue('type', e.target.value)
                     setFieldTouched('type', false)
                   }

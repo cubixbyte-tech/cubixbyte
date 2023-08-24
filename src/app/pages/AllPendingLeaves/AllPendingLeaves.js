@@ -257,7 +257,8 @@ export default function AllPendingLeaves() {
 
 
 
-  const onStatusChange = () => {
+  const onStatusChange = (status) => {
+    setactionsLoading(true)
     fetch(`${baseUrl}/mgmt/leave-applications/${selectedObj.id}?_method=PUT`, {
       method: "POST",
       headers: {
@@ -265,11 +266,12 @@ export default function AllPendingLeaves() {
         "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
-      body: JSON.stringify({ status: 2 }),
+      body: JSON.stringify({ status: status }),
 
     })
       .then((resp) => {
         resp.json().then((res) => {
+          setactionsLoading(false)
 
           if (res.metadata) {
             if (res.metadata.success) {
@@ -302,6 +304,7 @@ export default function AllPendingLeaves() {
           }
         });
       }).catch(err => {
+        setactionsLoading(false)
         console.log(err)
       })
   }
@@ -490,11 +493,24 @@ export default function AllPendingLeaves() {
             <div className="col-md-6">
               {selectedObj.paid ? 'Yes' : 'No'}
             </div>
+            <div className="col-md-6">
+              <b>Start Date</b>
+            </div>
+            <div className="col-md-6">
+              {selectedObj?.start_date}
+            </div>
+            <div className="col-md-6">
+              <b>End Date</b>
+            </div>
+            <div className="col-md-6">
+              {selectedObj?.end_date}
+            </div>    
           </div>
         </Modal.Body>
         <Modal.Footer>
-          <button onClick={() => setconfirmModel(false)} className="btn btn-danger">Cancel</button>
-          <button onClick={onStatusChange} className="btn btn-primary">Approve</button>
+          <button  onClick={() => setconfirmModel(false)} className="btn btn-light">Cancel</button>
+          <button disabled={actionsLoading} onClick={()=>onStatusChange(2)} className="btn btn-primary">Approve</button>
+          <button disabled={actionsLoading} onClick={()=>onStatusChange(3)} className="btn btn-danger">Reject</button>
         </Modal.Footer>
       </Modal>
     </>

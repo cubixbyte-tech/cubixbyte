@@ -32,7 +32,7 @@ import HolidayGroup from "./pages/HolidayGroup/HolidayGroup";
 import ViewHolidayGroup from "./pages/ViewHolidayGroup/ViewHolidayGroup";
 import GroupHolidays from "./pages/GroupHolidays/GroupHolidays";
 import LeaveUsers from "./pages/LeaveUsers/LeaveUsers";
-import { PremissionChecker } from "../services/PremissionChecker";
+import { PremissionChecker, PremissionChecker2 } from "../services/PremissionChecker";
 import { useSelector } from "react-redux";
 import AllPendingLeaves from "./pages/AllPendingLeaves/AllPendingLeaves";
 import MyDashboard from "./pages/MyDashboard/MyDashboard";
@@ -58,8 +58,6 @@ export default function BasePage() {
 
 
 
-
-
   const user = useSelector(state => state.user.user)
 
 
@@ -69,6 +67,9 @@ export default function BasePage() {
   // https://reactjs.org/docs/hooks-reference.html#useeffect
   const CurrentUser = JSON.parse(localStorage.getItem("userDetails"));
 
+
+
+  console.log(user,"this")
   
   return (
     <Suspense fallback={<LayoutSplashScreen />}>
@@ -78,17 +79,17 @@ export default function BasePage() {
           <Redirect exact from="/" to="/dashboard" />
         }
         <Route path="/dashboard" component={MyDashboard} />
-        <ContentRoute rol-e={'admin'} path="/builder" component={BuilderPage} />
+        <ContentRoute role={'admin'} path="/builder" component={BuilderPage} />
         <ContentRoute role={[PremissionChecker(user,'user.list') ? user.role[0].name : '']} path="/users" component={UsersList} />
         <ContentRoute role={[PremissionChecker(user,'role.list') ? user.role[0].name : '']} path="/roles" component={Roles} />
         <ContentRoute role={'admin'} path="/permissions" component={Permissions} />
         <ContentRoute role={[PremissionChecker(user,"leave_application.list") ? user.role[0].name : '']} path="/leaveholidays" component={Holiday} />
-        <ContentRoute role={'admin'} path="/view-holiday/:id" component={ViewHolidays} />
+        <ContentRoute role={[PremissionChecker(user,"leave_application.show") ? user.role[0].name : '']}  path="/view-holiday/:id" component={ViewHolidays} />
         <ContentRoute role={'admin'} path="/allHolidays" component={AllHolidays} />
         <ContentRoute role={'admin'} path="/equipments" component={Equipments} />
         <ContentRoute role={'admin'} path="/manage-orders" component={Orders} />
         <ContentRoute role={[PremissionChecker(user,'rota.list') ? user.role[0].name : '']} path="/rota-groups" component={RotaGroup} />
-        <ContentRoute role={'admin'} path="/holidaygroups" component={HolidayGroup} />
+        <ContentRoute role={[PremissionChecker(user,"leave_calendar.show")? user.role[0].name : '' ||  PremissionChecker(user,"leave_group.list")? user.role[0].name : '']}  path="/holidaygroups" component={HolidayGroup} />
         <ContentRoute role={'admin'} path="/dvla" component={Dvla} />
         <ContentRoute role={'admin'} path="/In-Out" component={ClockInOut} />
         <ContentRoute role={'admin'} path="/In-Out-details/:id/:name" component={ClockDetails} />
@@ -106,11 +107,11 @@ export default function BasePage() {
         <ContentRoute role={[PremissionChecker(user,'staff_area.list') ? user.role[0].name : '']}  path="/view-area/:id/:groupname" component={ViewArea} />
         
         
-        <ContentRoute role={'admin'} path="/view-holidaygroup/:id/:groupname" component={ViewHolidayGroup} />
+        <ContentRoute role={[PremissionChecker(user,'leave_calendar.show') ? user.role[0].name : '']} path="/view-holidaygroup/:id/:groupname" component={ViewHolidayGroup} />
         
-        <ContentRoute role={'admin'} path="/department" component={Departments} />
-        <ContentRoute role={'admin'} path="/feed" component={Feed} />
-        <ContentRoute role={'admin'} path="/feed-view" component={FeedView} />
+        <ContentRoute role={[PremissionChecker(user,'department.list') ? user.role[0].name : '']} path="/department" component={Departments} />
+        <ContentRoute role={[PremissionChecker(user,'feed.list') ? user.role[0].name : '']} path="/feed" component={Feed} />
+        <ContentRoute role={[PremissionChecker(user,'feed.list') ? user.role[0].name : '']} path="/feed-view" component={FeedView} />
 
 
         <ContentRoute role={'admin'} path="/leave-users" component={LeaveUsers} />

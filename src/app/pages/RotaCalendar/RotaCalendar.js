@@ -24,6 +24,7 @@ const RotaCalendar = () => {
     const [eventList, setEventList] = useState([])
 
     const [usersList, setUsersList] = useState([])
+    const [selectUsers, setselectUsers] = useState([])
 
     useEffect(() => {
         getRotaGroups()
@@ -56,8 +57,8 @@ const RotaCalendar = () => {
 
 
     const getRotaCalendar = (id, start_date, end_date) => {
-        setIsLoading(true)
-        fetch(`${baseUrl}/mgmt/rotas/${id}/start-date/2022-01-01/end-date/2024-03-20/web-calendar`, {
+        // setIsLoading(true)
+        fetch(`${baseUrl}/mgmt/rotas/${id}/start-date/2022-01-01/end-date/2090-03-20/web-calendar`, {
             method: 'GET',
             headers: {
                 Authorization: `Bearer ${authtoken}`,
@@ -95,12 +96,18 @@ const RotaCalendar = () => {
                 let newUsers = data.payload.users
 
                 data.payload.users.map((userone, userIndex) => {
-                    userone['color'] = '#FF6771'
+                    userone['color'] = Math.floor(Math.random() * 16777215).toString(16);
                     userone['name'] = `${userone.first_name} ${userone.last_name}`
                     newUsers[userIndex] = userone
                 })
-
-
+                         let tempArray=[]
+                data.payload.users.map((item, index) => {
+                    tempArray.push({
+                      label: item.first_name,
+                      value: item.id,
+                    });
+                  });
+                  setselectUsers(tempArray)
                 console.log("ye shifts hain", newShifts);
                 console.log("ye users hain", newUsers);
 
@@ -160,6 +167,7 @@ const RotaCalendar = () => {
                         <RotaCalendarTwo
                             eventList={eventList}
                             usersList={usersList}
+                            selectUsers={selectUsers}
                             rotaId={2}
                             reloadRota={() => getRotaCalendar(selectedRota.id)}
 

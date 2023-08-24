@@ -2,21 +2,27 @@ import React, { useState } from 'react'
 import { Modal, Spinner } from 'react-bootstrap'
 import { toast } from 'react-hot-toast';
 import { baseUrl } from '../../../services/config'
-
+import { Button, message, Space } from 'antd';
 const DeleteModal = ({
     HideModal,
     visible,
     id,
     reload,
     url,
-    method
+    method,
+    msg
 }) => {
     const authToken = localStorage.getItem("userToken");
     const [loading, setLoading] = useState(false)
-
+    const [messageApi, contextHolder] = message.useMessage();
     console.log(url)
 
-
+    const warning = (res) => {
+        messageApi.open({
+          type: 'warning',
+          content: `${res}`,
+        });
+      };
     const cancelSub = (e) => {
         e.preventDefault()
         setLoading(true)
@@ -28,7 +34,11 @@ const DeleteModal = ({
         }).then(res => res.json())
             .then((data) => {
                 if (data.metadata.success) {
+                    if(data.metadata.message=="Sorry! you cannot delete this Leave type, its have applications."){
+                        warning(data.metadata.message)
+                    }else{
                     toast.success(data.metadata.message)
+                    }
                     setLoading(false)
                     HideModal()
                     reload()
@@ -48,13 +58,15 @@ const DeleteModal = ({
 
 
     return (
+        <>
+        {contextHolder}
         <Modal
             centered
             show={visible}>
             <Modal.Header>
                 <Modal.Title>Delete</Modal.Title>
             </Modal.Header>
-          {
+            {
                 loading ?
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 10 }}>
                         <Spinner animation='border' color='green' />
@@ -62,7 +74,10 @@ const DeleteModal = ({
                     :
                     <>
                         <Modal.Body>
-                            Are you sure you want to Delete?
+                            {
+                                msg ? msg : 'Are you sure you want to Delete?'
+                            }
+
                         </Modal.Body>
                         <Modal.Footer>
                             <button
@@ -80,6 +95,7 @@ const DeleteModal = ({
                     </>
             }
         </Modal>
+        </>
     )
 }
 

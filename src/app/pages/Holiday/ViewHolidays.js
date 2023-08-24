@@ -270,7 +270,11 @@ const ViewHolidays = () => {
         console.log("vehicle", err);
       });
   };
-
+  const dateFormatChanger=(inputDate)=>{
+    const parts = inputDate?.split("-"); 
+    const formattedDate = `${parts[2]}/${parts[1]}/${parts[0]}`;
+    return formattedDate
+     }
   // console.log(location?.state?.state?.Obj)
   return (
     <div>
@@ -368,15 +372,18 @@ const ViewHolidays = () => {
                         <div className='row'>
                           <div className="card-spacer bg-white card-rounded col-md-12">
                             {/* calender part////// */}
-                            <div className="card-toolbar">
+                          {
+                            PremissionChecker(user, "leave_application.action")
+                          ?
+                          <div className="card-toolbar">
                               <Dropdown className="dropdown-inline" alignRight>
                                 <Dropdown.Toggle
                                   id="dropdown-toggle-top"
                                   as={DropdownCustomToggler}
                                 >
-                                  {
-                                    PremissionChecker(user, "leave_application.action") ?
-                                      <i className="ki ki-bold-more-hor" /> : null}
+                                  
+                                     
+                                      <i className="ki ki-bold-more-hor" /> 
                                 </Dropdown.Toggle>
                                 <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
                                   <StatusDropdown
@@ -393,7 +400,7 @@ const ViewHolidays = () => {
                                   />
                                 </Dropdown.Menu>
                               </Dropdown>
-                            </div>
+                            </div>:''}
 
                             <div className="row m-0">
                               <div className="col px-8 py-6 mr-8">
@@ -453,7 +460,7 @@ const ViewHolidays = () => {
                                         <div className=' col-md-2'>
                                           <p style={{ marginBottom: '0px' }}>{leave.duration}</p>
 
-                                          <b>{leave.day}</b>
+                                          <b>{dateFormatChanger(leave.day)}</b>
                                         </div>
                                       ))
                                     }

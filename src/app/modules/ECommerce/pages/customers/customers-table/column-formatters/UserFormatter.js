@@ -7,11 +7,16 @@ import { toAbsoluteUrl } from "../../../../../../../_metronic/_helpers";
 import { PremissionChecker } from "../../../../../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
 
+import { OverlayTrigger, Tooltip } from "react-bootstrap";
+
+
+
+
 export function UserFormatter(
   cellContent,
   row,
   rowIndex,
-  { attachPermissions, openEditCustomerDialog, goToViewHoliday, openDeleteCustomerDialog, user }
+  { attachPermissions, openEditCustomerDialog, goToViewHoliday, openDeleteCustomerDialog, user, resetPassword }
 ) {
 
 
@@ -22,53 +27,71 @@ export function UserFormatter(
 
   return (
     <>
-      {/* <a
-        title="Attach Permissions"
-        className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
-        onClick={() => attachPermissions(row)}
-      >
-        <span className="svg-icon svg-icon-md svg-icon-primary">
-          <SVG
-            src={toAbsoluteUrl("/media/svg/icons/General/Attachment1.svg")}
-          />
-        </span>
-      </a> */}
-      {PremissionChecker(user, "user.update") ? (
-        <a
-          title="Edit customer"
-          className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
-          onClick={() => openEditCustomerDialog(row)}
+      {PremissionChecker(user, "password.reset") ? (
+        <OverlayTrigger
+          overlay={<Tooltip id="products-edit-tooltip">Reset Password</Tooltip>}
         >
-          <span className="svg-icon svg-icon-md svg-icon-primary">
+          <a
+            title="Reset Passwprd"
+            className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
+            onClick={() => resetPassword(row)}
+          >
+            <span className="svg-icon svg-icon-md svg-icon-primary">
             <SVG
-              src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
-            />
-          </span>
-        </a>
+                src={toAbsoluteUrl("/media/svg/icons/General/User.svg")}
+              />
+            </span>
+          </a>
+        </OverlayTrigger>
+      ) : null}
+      {PremissionChecker(user, "user.update") ? (
+        <OverlayTrigger
+          overlay={<Tooltip id="products-edit-tooltip">Edit User</Tooltip>}
+        >
+          <a
+            title="Edit User"
+            className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
+            onClick={() => openEditCustomerDialog(row)}
+          >
+            <span className="svg-icon svg-icon-md svg-icon-primary">
+              <SVG
+                src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
+              />
+            </span>
+          </a>
+        </OverlayTrigger>
       ) : null}
       <> </>
       {PremissionChecker(user, "user.delete") ? (
-        <a
-          title="Delete customer"
-          className="btn btn-icon btn-light btn-hover-danger btn-sm"
-          onClick={() => openDeleteCustomerDialog(row.id)}
+        <OverlayTrigger
+          overlay={<Tooltip id="products-edit-tooltip">Delete User</Tooltip>}
         >
-          <span className="svg-icon svg-icon-md svg-icon-danger">
-            <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
-          </span>
-        </a>
+          <a
+            title="Delete user"
+            className="btn btn-icon btn-light btn-hover-danger btn-sm"
+            onClick={() => openDeleteCustomerDialog(row.id)}
+          >
+            <span className="svg-icon svg-icon-md svg-icon-danger">
+              <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
+            </span>
+          </a>
+        </OverlayTrigger>
       ) : null}
       <>
         {PremissionChecker(user, "leave_application.show") ? (
-          <a
-            title="Delete customer"
-            className="btn btn-icon btn-light btn-hover-info btn-sm ml-3"
-            onClick={() => goToViewHoliday(row.id)}
+          <OverlayTrigger
+            overlay={<Tooltip id="products-edit-tooltip">View Holidays</Tooltip>}
           >
-            <span className="svg-icon svg-icon-md svg-icon-info">
-              <SVG src={toAbsoluteUrl("/media/svg/icons/Devices/Display2.svg")} />
-            </span>
-          </a>
+            <a
+              title="Delete customer"
+              className="btn btn-icon btn-light btn-hover-info btn-sm ml-3"
+              onClick={() => goToViewHoliday(row.id)}
+            >
+              <span className="svg-icon svg-icon-md svg-icon-info">
+                <SVG src={toAbsoluteUrl("/media/svg/icons/Devices/Display2.svg")} />
+              </span>
+            </a>
+          </OverlayTrigger>
         ) : null}
       </>
     </>

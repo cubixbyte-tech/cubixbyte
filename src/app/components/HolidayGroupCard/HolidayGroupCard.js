@@ -1,6 +1,6 @@
 import React from 'react';
 import { EditOutlined, DeleteOutlined, SettingOutlined } from '@ant-design/icons';
-import { Card, Skeleton } from 'antd';
+import { Card, Skeleton, Tooltip } from 'antd';
 
 import { Dropdown } from "react-bootstrap";
 import AssignUsers from '../AssignUsers/AssignUsers';
@@ -11,6 +11,9 @@ import { deepOrange, deepPurple } from '@material-ui/core/colors';
 import { makeStyles } from '@material-ui/core/styles';
 import { useHistory } from 'react-router-dom';
 import { baseUrl } from '../../../services/config';
+import { PremissionChecker } from '../../../services/PremissionChecker';
+import { useSelector } from 'react-redux';
+import { toast } from 'react-hot-toast';
 
 
 const useStyles = makeStyles((theme) => ({
@@ -75,6 +78,7 @@ const HolidayGroupCard = ({
                 </Dropdown.Menu>
 
                 <AssignUsers
+                    permission={PremissionChecker(user, "leave_group.assign_user")}
                     getassignUrl={`${baseUrl}/mgmt/leave-groups/${item.id}/assigned-users`}
                     postassignUrl={`${baseUrl}/mgmt/leave-groups/${item.id}/assign-users`}
                     rotaId={item.id}
@@ -98,9 +102,6 @@ const HolidayGroupCard = ({
         return color
     }
 
-    const gotToCalendar = (url) => {
-        history.push(url)
-    }
 
 
 
@@ -112,7 +113,16 @@ const HolidayGroupCard = ({
 
 
 
+    const user = useSelector(state => state.user.user)
 
+    const gotToCalendar = (url) => {
+        if(PremissionChecker(user,'staff_area.list')){
+            history.push(url)
+
+        }else{
+            toast.error("Do Not Have Permission")
+        }
+    }
 
     return (
         <Card
@@ -130,9 +140,11 @@ const HolidayGroupCard = ({
 
             }
             actions={[
-                groupDropDown(),
-                <EditOutlined onClick={() => onEditClick(item)} key="edit" />,
-                <DeleteOutlined onClick={() => onDeleteClick(item)} key="delete" />,
+                PremissionChecker(user,"leave_group.assigned_users")?
+                groupDropDown():null,
+                PremissionChecker(user,"leave_group.update")?
+                <EditOutlined onClick={() => onEditClick(item)} key="edit" />:null,
+                PremissionChecker(user,"leave_group.delete")?<DeleteOutlined onClick={() => onDeleteClick(item)} key="delete" />:null,
             ]}
             loading={loading}
         >
@@ -140,11 +152,13 @@ const HolidayGroupCard = ({
                 <div
                     onClick={() => gotToCalendar(`/view-holidaygroup/${item.id}/${item.name}`)}
                 >
+                    
                     <Meta
                         // avatar={<Avatar src="https://joeschmoe.io/api/v1/random" />}
-                        title={item.name}
+                        title={<Tooltip title={item.name}>{item.name }</Tooltip>}
                         description="Job Scheduling"
                     />
+                   
                 </div>
 
                 <div
