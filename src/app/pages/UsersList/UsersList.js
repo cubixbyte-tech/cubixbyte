@@ -294,7 +294,7 @@ export default function UsersList() {
 
       .then((data) => {
         setloading(false);
-        toast.success("successfully post request")
+        toast.success(data.metadata.message)
         setaddpermissionModal(false);
         resetstate()
         getAllBrands()
