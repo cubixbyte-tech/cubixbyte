@@ -51,7 +51,7 @@ export function UserFormatter(
           <a
             title="add"
             className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
-            onClick={() =>gotopermissionmodal(row.id)}
+            onClick={() =>gotopermissionmodal(row)}
           >
             <span className="svg-icon svg-icon-md svg-icon-primary">
             <SVG

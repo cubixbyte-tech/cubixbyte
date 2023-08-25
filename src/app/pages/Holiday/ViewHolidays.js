@@ -441,12 +441,12 @@ const ViewHolidays = () => {
                                   {item.note}
                                 </div>
                               </div>
-                              <div className="col px-8 py-6 ">
+                              {/* <div className="col px-8 py-6 ">
                                 <div className="font-size-sm text-muted font-weight-bold">Total Leaves:</div>
                                 <div className="font-size-p font-weight-bolder mt-3 ml-5">
                                   {getDurationDays(item.start_date, item.end_date) + 1}
                                 </div>
-                              </div>
+                              </div> */}
                             </div>
 
                             {/* leaves */}
@@ -519,7 +519,7 @@ const ViewHolidays = () => {
                             Remaining Leaves
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {userLeaveApplications.leave_applications_count}
+                            {userLeaveApplications.remaining_leaves}
 
                           </div>
                         </div>

@@ -36,6 +36,7 @@ export default function UsersList() {
 
   // temp
   const user = useSelector((state) => state.user.user);
+  console.log(user)
   // end
   const authtoken = localStorage.getItem("userToken");
 
@@ -74,6 +75,7 @@ export default function UsersList() {
     setSelectedDays("");
   }
   const [selectedDays, setSelectedDays] = useState([]);
+  const [workPattern, setWorkPattern] = useState([]);
   const [dayValues, setDayValues] = useState({});
   const handleCheckboxChange = (dayName) => {
     if (selectedDays.includes(dayName)) {
@@ -138,12 +140,16 @@ export default function UsersList() {
       .then((data) => {
         setloading(false);
         console.log("user List", data);
+        const WorkPatterns = data.payload.map((user) => user.work_pattern);
+        console.log(WorkPatterns)
+        setWorkPattern(WorkPatterns);
+      
 
-        let tempArray = data.payload;
-        data.payload.map((item, index) => {
-          item["sr_no"] = index + 1;
-          tempArray[index] = item;
-        });
+        const tempArray = data.payload.map((item, index) => ({
+          ...item,
+          sr_no: index + 1,
+          work_pattern: item.work_pattern, 
+        }));
         setBrands(tempArray);
       })
       .catch((err) => {
@@ -151,7 +157,7 @@ export default function UsersList() {
         console.log(err);
       });
   };
-
+ console.log(workPattern)
   const columns = [
     {
       dataField: "sr_no",
@@ -230,9 +236,12 @@ export default function UsersList() {
           setSelectedId(id);
         },
         resetPassword: (item) => resetPasswordModel(item),
-        gotopermissionmodal: (id) => {
+        gotopermissionmodal: (row) => {
+          setWorkPattern(row)
           setaddpermissionModal(true);
-          setSelectedId(id);
+           setSelectedId(row.id);
+          // setEditItem(item);
+
         },
       },
       classes: "text-right pr-0",
@@ -259,7 +268,7 @@ export default function UsersList() {
       ...dayValues,
     };
     setloading(true);
-    fetch(`${baseUrl}/mgmt/work-patterns`, {
+    fetch(`${baseUrl}/mgmt/update-user-work-pattern/${SelectedId}`, {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -372,7 +381,7 @@ export default function UsersList() {
         setactionsLoading(false);
       });
   };
-
+console.log(editItem)
   console.log(selectedDays);
 
   //updating query params for pagination
@@ -603,6 +612,7 @@ export default function UsersList() {
         style={{ paddingRight: "30px", paddingTop: "5px" }}
         className="givingspace"
         name="checkbox"
+       
         checked={selectedDays.includes(dayName)}
         onChange={() => handleCheckboxChange(dayName)}
       >
