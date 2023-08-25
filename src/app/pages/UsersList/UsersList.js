@@ -62,21 +62,27 @@ export default function UsersList() {
   const [myRoleIndexArray, setMyRoleIndexArray] = useState([]);
   const [workingHours, setWorkingHours] = useState("");
   const daysOfWeek = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
   ];
-  const resetstate = ()=>{
+  const resetstate = () => {
     setWorkingHours("");
     setSelectedDays("");
   }
-  const [selectedDays, setSelectedDays] = useState([]);
+
+
+  const [weekDays, setWeekDays] = useState(daysOfWeek)
+  const [selectedDays, setSelectedDays] = useState(['Sunday']);
   const [workPattern, setWorkPattern] = useState([]);
   const [dayValues, setDayValues] = useState({});
+
+
+
   const handleCheckboxChange = (dayName) => {
     if (selectedDays.includes(dayName)) {
       setSelectedDays(selectedDays.filter((day) => day !== dayName));
@@ -87,6 +93,8 @@ export default function UsersList() {
       setDayValues({ ...dayValues, [dayName]: 1 });
     }
   };
+
+
   useEffect(() => {
     getAllBrands();
 
@@ -98,7 +106,7 @@ export default function UsersList() {
     getRoles();
   }, []);
 
-  const attachSubmit = () => {};
+  const attachSubmit = () => { };
 
   const getRoles = () => {
     fetch(`${baseUrl}/mgmt/roles`, {
@@ -143,12 +151,12 @@ export default function UsersList() {
         const WorkPatterns = data.payload.map((user) => user.work_pattern);
         console.log(WorkPatterns)
         setWorkPattern(WorkPatterns);
-      
+
 
         const tempArray = data.payload.map((item, index) => ({
           ...item,
           sr_no: index + 1,
-          work_pattern: item.work_pattern, 
+          work_pattern: item.work_pattern,
         }));
         setBrands(tempArray);
       })
@@ -157,7 +165,7 @@ export default function UsersList() {
         console.log(err);
       });
   };
- console.log(workPattern)
+  console.log(workPattern)
   const columns = [
     {
       dataField: "sr_no",
@@ -237,9 +245,14 @@ export default function UsersList() {
         },
         resetPassword: (item) => resetPasswordModel(item),
         gotopermissionmodal: (row) => {
+          const weekdaysWithOneValue = weekDays.filter(weekday => row.work_pattern[weekday] === 1);
+          console.log("index", weekdaysWithOneValue)
+          console.log("selected user", row)
+          setSelectedDays(weekdaysWithOneValue)
+          setWorkingHours(row?.work_pattern?.total_weekly_working_hours)
           setWorkPattern(row)
           setaddpermissionModal(true);
-           setSelectedId(row.id);
+          setSelectedId(row.id);
           // setEditItem(item);
 
         },
@@ -254,16 +267,16 @@ export default function UsersList() {
 
   const getPermissions = () => {
     const dayValues = {
-      monday: selectedDays.includes("Monday") ? 1 : 0,
-      tuesday: selectedDays.includes("Tuesday") ? 1 : 0,
-      wednesday: selectedDays.includes("Wednesday") ? 1 : 0,
-      thursday: selectedDays.includes("Thursday") ? 1 : 0,
-      friday: selectedDays.includes("Friday") ? 1 : 0,
-      saturday: selectedDays.includes("Saturday") ? 1 : 0,
-      sunday: selectedDays.includes("Sunday") ? 1 : 0,
+      monday: selectedDays.includes("monday") ? 1 : 0,
+      tuesday: selectedDays.includes("tuesday") ? 1 : 0,
+      wednesday: selectedDays.includes("wednesday") ? 1 : 0,
+      thursday: selectedDays.includes("thursday") ? 1 : 0,
+      friday: selectedDays.includes("friday") ? 1 : 0,
+      saturday: selectedDays.includes("saturday") ? 1 : 0,
+      sunday: selectedDays.includes("sunday") ? 1 : 0,
     };
     const fdata = {
-      user_id:SelectedId,
+      user_id: SelectedId,
       total_weekly_working_hours: workingHours,
       ...dayValues,
     };
@@ -283,6 +296,8 @@ export default function UsersList() {
         setloading(false);
         toast.success("successfully post request")
         setaddpermissionModal(false);
+        resetstate()
+        getAllBrands()
         console.log("data", data.payload);
       })
       .catch((err) => {
@@ -290,7 +305,7 @@ export default function UsersList() {
         console.log(err);
       });
   };
- 
+
   const openEdit = (item) => {
     setEditItem(item);
     seteditModal(true);
@@ -381,7 +396,7 @@ export default function UsersList() {
         setactionsLoading(false);
       });
   };
-console.log(editItem)
+  console.log(editItem)
   console.log(selectedDays);
 
   //updating query params for pagination
@@ -597,30 +612,23 @@ console.log(editItem)
           />
 
           <Divider style={{ marginBottom: "0px" }} />
-          <div
-          //   style={{
-          //       display: 'flex',
-          //       flexWrap: 'wrap',
-
-          //   }}
-          >
+          <div>
             <>
-            <span>
-  {daysOfWeek.map((dayName, index) => (
-    <label key={index} style={{ display: 'inline-block', width: '33%', boxSizing: 'border-box', padding: '5px' }}>
-      <Checkbox
-        style={{ paddingRight: "30px", paddingTop: "5px" }}
-        className="givingspace"
-        name="checkbox"
-       
-        checked={selectedDays.includes(dayName)}
-        onChange={() => handleCheckboxChange(dayName)}
-      >
-        {dayName}
-      </Checkbox>
-    </label>
-  ))}
-</span>
+              <span>
+                {weekDays.map((dayName, index) => (
+                  <label key={index} style={{ display: 'inline-block', width: '33%', boxSizing: 'border-box', padding: '5px' }}>
+                    <Checkbox
+                      style={{ paddingRight: "30px", paddingTop: "5px" }}
+                      className="givingspace"
+                      name="checkbox"
+                      checked={selectedDays.includes(dayName)}
+                      onChange={() => handleCheckboxChange(dayName)}
+                    >
+                      {dayName.toLocaleUpperCase()}
+                    </Checkbox>
+                  </label>
+                ))}
+              </span>
 
             </>
           </div>
@@ -634,13 +642,20 @@ console.log(editItem)
             Cancel
           </button>
 
-          <button 
-          disabled={loading}
-          onClick={() =>{ getPermissions() 
-            resetstate()}
-          } className="btn btn-primary">
-            submit
-          </button>
+
+          {PremissionChecker(user, "work_pattern.create") ? (
+            <button
+              disabled={loading}
+              onClick={() => {
+                getPermissions()
+              }
+              } className="btn btn-primary">
+              Submit
+            </button>
+          ) : null}
+
+
+
         </Modal.Footer>
       </Modal>
     </>
