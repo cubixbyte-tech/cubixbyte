@@ -16,7 +16,7 @@ export function UserFormatter(
   cellContent,
   row,
   rowIndex,
-  { attachPermissions, openEditCustomerDialog, goToViewHoliday, openDeleteCustomerDialog, user, resetPassword }
+  { attachPermissions, openEditCustomerDialog, goToViewHoliday, openDeleteCustomerDialog, user, resetPassword ,gotopermissionmodal}
 ) {
 
 
@@ -44,6 +44,23 @@ export function UserFormatter(
           </a>
         </OverlayTrigger>
       ) : null}
+      {
+        <OverlayTrigger
+          overlay={<Tooltip id="products-edit-tooltip">Add</Tooltip>}
+        >
+          <a
+            title="add"
+            className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
+            onClick={() =>gotopermissionmodal(row)}
+          >
+            <span className="svg-icon svg-icon-md svg-icon-primary">
+            <SVG
+                src={toAbsoluteUrl("/media/svg/icons/General/Attachment2.svg")}
+              />
+            </span>
+          </a>
+        </OverlayTrigger>
+     }
       {PremissionChecker(user, "user.update") ? (
         <OverlayTrigger
           overlay={<Tooltip id="products-edit-tooltip">Edit User</Tooltip>}
