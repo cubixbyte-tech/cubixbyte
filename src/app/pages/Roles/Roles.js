@@ -56,7 +56,7 @@ const Roles = () => {
   useEffect(() => {
     getAllBrands();
   }, []);
-
+console.log(list)
   const getAllBrands = () => {
     setloading(true);
     fetch(`${baseUrl}/mgmt/roles`, {
