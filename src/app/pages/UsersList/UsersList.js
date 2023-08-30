@@ -52,6 +52,7 @@ export default function UsersList() {
   const [editItem, setEditItem] = useState({});
   const customersUIContext = useCustomersUIContext();
   const [SelectedId, setSelectedId] = useState("");
+  const [selectedIdForPattren, setSelectedIdForPattren] = useState("");
   const [usernameSearch, setusernameSearch] = useState("");
   const [emailsearch, setemailsearch] = useState("");
   const [role_name, setrole_name] = useState("");
@@ -252,7 +253,7 @@ export default function UsersList() {
           setWorkingHours(row?.work_pattern?.total_weekly_working_hours)
           setWorkPattern(row)
           setaddpermissionModal(true);
-          setSelectedId(row.id);
+          setSelectedIdForPattren(row.id);
           // setEditItem(item);
 
         },
@@ -260,7 +261,7 @@ export default function UsersList() {
       classes: "text-right pr-0",
       headerClasses: "text-right pr-3",
       style: {
-        minWidth: "200px",
+        minWidth: "257px",
       },
     },
   ];
@@ -276,12 +277,12 @@ export default function UsersList() {
       sunday: selectedDays.includes("sunday") ? 1 : 0,
     };
     const fdata = {
-      user_id: SelectedId,
+      user_id: selectedIdForPattren,
       total_weekly_working_hours: workingHours,
       ...dayValues,
     };
     setloading(true);
-    fetch(`${baseUrl}/mgmt/update-user-work-pattern/${SelectedId}`, {
+    fetch(`${baseUrl}/mgmt/update-user-work-pattern/${selectedIdForPattren}`, {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -296,6 +297,7 @@ export default function UsersList() {
         setloading(false);
         toast.success(data.metadata.message)
         setaddpermissionModal(false);
+        setSelectedIdForPattren('')
         resetstate()
         getAllBrands()
         console.log("data", data.payload);
@@ -312,7 +314,9 @@ export default function UsersList() {
     setaddModal(true);
   };
 
-  const openmodal = (id) => {
+  const pattnerOpner = () => {
+    setWorkingHours('')
+    setSelectedDays([])
     setaddpermissionModal(true);
   };
 
@@ -362,6 +366,8 @@ export default function UsersList() {
       dvla_consent_start_date: values.dvla_consent_start_date,
       dvla_consent_end_date: values.dvla_consent_end_date,
       password: values.password,
+      total_weekly_working_hours: workingHours,
+      ...dayValues,
     };
 
     console.log(fdata, "this is formdata");
@@ -582,6 +588,7 @@ export default function UsersList() {
           onHide={() => setaddModal(false)}
           // onChangeRole={(val) => setrole_name(val)}
           actionsLoading={actionsLoading}
+          pattrenOpner={pattnerOpner}
         />
       </Modal>
       <DeleteModal
@@ -636,7 +643,9 @@ export default function UsersList() {
 
         <Modal.Footer>
           <button
-            onClick={() => setaddpermissionModal(false)}
+            onClick={() => {
+              setSelectedIdForPattren('')
+              setaddpermissionModal(false)}}
             className="btn btn-danger"
           >
             Cancel
@@ -647,10 +656,14 @@ export default function UsersList() {
             <button
               disabled={loading}
               onClick={() => {
-                getPermissions()
+                if(selectedIdForPattren){
+                  getPermissions()
+                }else{
+                  setaddpermissionModal(false)
+                }
               }
               } className="btn btn-primary">
-              Submit
+              {selectedIdForPattren? "Submit":"Save"}
             </button>
           ) : null}
 

@@ -296,22 +296,30 @@ function RotaCalendarMobi({ rotaId }) {
 
         console.log(data.payload, "sfaf data");
         let newShifts = data.payload.shifts;
+        // let holidays = []
+        // data.payload.users.map((item) => {
+        //   item.leave_applications.map((subs) => {
+        //     subs.leaves.map((lev) => {
+        //       holidays.push({
+        //         start: `${lev.day}T00:00`,
+        //         end: `${lev.day}T00:00`,
+        //         title: "Holiday",
+        //         resource: item.id,
+        //         color: 'red'
+        //       })
+        //     })
+        //   })
+        // })
+        // setInvalid(holidays)
         let holidays = []
-        data.payload.users.map((item) => {
-          item.leave_applications.map((subs) => {
-            subs.leaves.map((lev) => {
-              holidays.push({
-                start: `${lev.day}T00:00`,
-                end: `${lev.day}T00:00`,
-                title: "Holiday",
-                resource: item.id,
-                color: 'red'
-              })
-            })
-          })
-        })
-        setInvalid(holidays)
         data.payload.shifts.map((userone, userIndex) => {
+               holidays.push({
+                date: `${userone.date}T00:00`,
+                background: 'white',
+                resource: userone.user_id,
+                cssClass: 'hadhybhai'
+              })
+          
           userone["resource"] = parseInt(userone.user_id);
           userone["holiday"] = userone.user_on_leave;
           userone["start"] = `${userone.date}T${userone.start_time ? userone.start_time : "00:00:00"
@@ -331,9 +339,22 @@ function RotaCalendarMobi({ rotaId }) {
 
           newShifts[userIndex] = userone;
         });
+        setInvalid(holidays)
+
         let newUsers = data.payload.users;
 
         data.payload.users.map((userone, userIndex) => {
+          userone["work"]={
+            friday:1,
+            monday:1,
+            total_weekly_working_hours:"6",
+            tuesday:1,
+            wednesday:0,
+            tuesday:1,
+            saturday:0,
+            sunday:0
+
+          } 
           userone["color"] = Math.floor(Math.random() * 16777215).toString(16);
           userone["name"] = `${userone.first_name} ${userone.last_name}`;
           newUsers[userIndex] = userone;
@@ -1459,8 +1480,8 @@ function RotaCalendarMobi({ rotaId }) {
                 handleMove(e.event);
               }
             }}
-            dragTimeStep={2}
             eventDelete={true}
+            tep={2}
             renderScheduleEvent={(eventdata) => (
               <div className="holiy">
                 <div
@@ -1508,7 +1529,20 @@ function RotaCalendarMobi({ rotaId }) {
             renderResource={(resource, index) => (
               <Popover
                 placement={"right"}
-                content={<span>{resource.name}</span>}
+                content={
+                <>
+                <b>Name</b>
+                <div>
+                <p style={{margin:0}}>{resource.name}</p>
+                </div>
+                <div>
+                <b>Work Pattern</b>
+                </div>
+                <div><p style={{margin:0}}>{resource.work.monday==1?'Monday': ''}{ resource.work.tuesday==1?',Tuesday': ''}{ resource.work.wednesday==1?',Wednesday':''}{resource.work.thursday==1?',Thursday':  '' }{resource.work.friday==1?',Friday': ''}{resource.work.saturday==1?',Saturday': '' }{resource.work.sunday==1?',Sunday':''}</p></div>
+                <b>Working Hours:{resource.work.total_weekly_working_hours}</b>
+                
+                </>
+                }
                 title="Info"
                 trigger="hover"
               >
@@ -1530,6 +1564,7 @@ function RotaCalendarMobi({ rotaId }) {
             onMonthChange={(event) => console.log(event)}
             invalidateEvent="strict"
             invalid={invalid}
+            // colors={invalid}
 
           />
         </div>

@@ -609,7 +609,7 @@ const AllHolidays = () => {
                   <div className="col-md-3">
                     <MuiPickersUtilsProvider utils={DateFnsUtils}>
                       <DatePicker
-                        views={["year", "month"]}
+                        views={["month","year"]}
                         label="Year and Month"
                         // minDate={new Date("2012-03-01")}
                         // maxDate={new Date()}
