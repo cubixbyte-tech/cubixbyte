@@ -62,6 +62,7 @@ export default function UsersList() {
   const [list, setList] = useState([]);
   const [myRoleIndexArray, setMyRoleIndexArray] = useState([]);
   const [workingHours, setWorkingHours] = useState("");
+
   const daysOfWeek = [
     "monday",
     "tuesday",
@@ -78,17 +79,17 @@ export default function UsersList() {
 
 
   const [weekDays, setWeekDays] = useState(daysOfWeek)
-  const [selectedDays, setSelectedDays] = useState(['Sunday']);
+  const [selectedDays, setSelectedDays] = useState([]);
   const [workPattern, setWorkPattern] = useState([]);
   const [dayValues, setDayValues] = useState({});
 
 
 
   const handleCheckboxChange = (dayName) => {
+    console.log(dayName);
     if (selectedDays.includes(dayName)) {
       setSelectedDays(selectedDays.filter((day) => day !== dayName));
       setDayValues({ ...dayValues, [dayName]: 0 });
-      console.log(dayName);
     } else {
       setSelectedDays([...selectedDays, dayName]);
       setDayValues({ ...dayValues, [dayName]: 1 });
@@ -245,18 +246,18 @@ export default function UsersList() {
           setSelectedId(id);
         },
         resetPassword: (item) => resetPasswordModel(item),
-        gotopermissionmodal: (row) => {
-          const weekdaysWithOneValue = weekDays.filter(weekday => row.work_pattern[weekday] === 1);
-          console.log("index", weekdaysWithOneValue)
-          console.log("selected user", row)
-          setSelectedDays(weekdaysWithOneValue)
-          setWorkingHours(row?.work_pattern?.total_weekly_working_hours)
-          setWorkPattern(row)
-          setaddpermissionModal(true);
-          setSelectedIdForPattren(row.id);
-          // setEditItem(item);
+        // gotopermissionmodal: (row) => {
+        //   const weekdaysWithOneValue = weekDays.filter(weekday => row.work_pattern[weekday] === 1);
+        //   console.log("index", weekdaysWithOneValue)
+        //   console.log("selected user", row)
+        //   setSelectedDays(weekdaysWithOneValue)
+        //   setWorkingHours(row?.work_pattern?.total_weekly_working_hours)
+        //   setWorkPattern(row)
+        //   setaddpermissionModal(true);
+        //   setSelectedIdForPattren(row.id);
+        //   // setEditItem(item);
 
-        },
+        // },
       },
       classes: "text-right pr-0",
       headerClasses: "text-right pr-3",
@@ -309,14 +310,20 @@ export default function UsersList() {
   };
 
   const openEdit = (item) => {
+    console.log("item user side", item)
+
     setEditItem(item);
+    const weekdaysWithOneValue = weekDays.filter(weekday => item.work_pattern[weekday] === "1");
+    setSelectedDays(weekdaysWithOneValue)
+    setWorkingHours(item?.work_pattern?.total_weekly_working_hours)
+
     seteditModal(true);
     setaddModal(true);
   };
 
   const pattnerOpner = () => {
     setWorkingHours('')
-    setSelectedDays([])
+    // setSelectedDays([])
     setaddpermissionModal(true);
   };
 
@@ -331,6 +338,17 @@ export default function UsersList() {
 
   const saveRole = (values) => {
     setactionsLoading(true);
+
+    const dayValues2 = {
+      monday: selectedDays.includes("monday") ? 1 : 0,
+      tuesday: selectedDays.includes("tuesday") ? 1 : 0,
+      wednesday: selectedDays.includes("wednesday") ? 1 : 0,
+      thursday: selectedDays.includes("thursday") ? 1 : 0,
+      friday: selectedDays.includes("friday") ? 1 : 0,
+      saturday: selectedDays.includes("saturday") ? 1 : 0,
+      sunday: selectedDays.includes("sunday") ? 1 : 0,
+    };
+
     console.log(values);
     // console.log(values.employment_start_date.getDate())
     let d = new Date(values.employment_start_date);
@@ -367,7 +385,7 @@ export default function UsersList() {
       dvla_consent_end_date: values.dvla_consent_end_date,
       password: values.password,
       total_weekly_working_hours: workingHours,
-      ...dayValues,
+      ...dayValues2,
     };
 
     console.log(fdata, "this is formdata");
@@ -645,7 +663,8 @@ export default function UsersList() {
           <button
             onClick={() => {
               setSelectedIdForPattren('')
-              setaddpermissionModal(false)}}
+              setaddpermissionModal(false)
+            }}
             className="btn btn-danger"
           >
             Cancel
@@ -656,14 +675,14 @@ export default function UsersList() {
             <button
               disabled={loading}
               onClick={() => {
-                if(selectedIdForPattren){
+                if (selectedIdForPattren) {
                   getPermissions()
-                }else{
+                } else {
                   setaddpermissionModal(false)
                 }
               }
               } className="btn btn-primary">
-              {selectedIdForPattren? "Submit":"Save"}
+              {selectedIdForPattren ? "Submit" : "Save"}
             </button>
           ) : null}
 

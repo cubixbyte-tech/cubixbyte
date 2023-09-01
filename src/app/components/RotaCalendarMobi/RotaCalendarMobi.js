@@ -2,7 +2,7 @@ import React, { useState, useMemo, useRef } from "react";
 // import '@mobiscroll/react/dist/css/mobiscroll.min.css';
 import { Eventcalendar } from "@mobiscroll/react";
 // import { Drawer } from '@material-ui/core';
-import { DateRangePicker as  RsuitePicker} from "rsuite";
+import { DateRangePicker as RsuitePicker } from "rsuite";
 import "rsuite/dist/rsuite.min.css";
 
 import SVG from "react-inlinesvg";
@@ -296,30 +296,45 @@ function RotaCalendarMobi({ rotaId }) {
 
         console.log(data.payload, "sfaf data");
         let newShifts = data.payload.shifts;
-        // let holidays = []
-        // data.payload.users.map((item) => {
-        //   item.leave_applications.map((subs) => {
-        //     subs.leaves.map((lev) => {
-        //       holidays.push({
-        //         start: `${lev.day}T00:00`,
-        //         end: `${lev.day}T00:00`,
-        //         title: "Holiday",
-        //         resource: item.id,
-        //         color: 'red'
-        //       })
-        //     })
-        //   })
-        // })
-        // setInvalid(holidays)
-        let holidays = []
-        data.payload.shifts.map((userone, userIndex) => {
-               holidays.push({
-                date: `${userone.date}T00:00`,
-                background: 'white',
-                resource: userone.user_id,
-                cssClass: 'hadhybhai'
+        let holidays2 = []
+        data.payload.users.map((item) => {
+
+          item.leave_applications.map((subs) => {
+            subs.leaves.map((lev) => {
+              holidays2.push({
+                start: `${lev.day}T00:00`,
+                end: `${lev.day}T00:00`,
+                title: "Holiday",
+                resource: item.id,
               })
-          
+            })
+          })
+        })
+        let newArr = []
+        data.payload.users.map((item) => {
+          if (item.work_pattern.monday == 1 || item.work_pattern.tuesday == 1) {
+            newArr.push({
+              recurring: {
+                repeat: 'weekly',
+                weekDays: renderrecoue(item)
+              },
+              cssClass: 'hadhybhai',
+              resource: item.id,
+            })
+          }
+        })
+        // let holidays = []
+        data.payload.shifts.map((userone, userIndex) => {
+          // holidays.push({
+          //   date: `${userone.date}T00:00`,
+          //   background: 'white',
+          //   resource: userone.user_id,
+          //   cssClass: 'hadhybhai',
+          //   recurring: {
+          //     repeat: 'weekly',
+          //     weekDays: 'MO,TU,WE,TH,FR'
+          // },
+          // })
           userone["resource"] = parseInt(userone.user_id);
           userone["holiday"] = userone.user_on_leave;
           userone["start"] = `${userone.date}T${userone.start_time ? userone.start_time : "00:00:00"
@@ -339,22 +354,23 @@ function RotaCalendarMobi({ rotaId }) {
 
           newShifts[userIndex] = userone;
         });
-        setInvalid(holidays)
+        setInvalid(holidays2.concat(newArr))
 
+        console.log("invalid array", holidays2.concat(newArr))
         let newUsers = data.payload.users;
-
+        console.log('newUsers', newUsers)
         data.payload.users.map((userone, userIndex) => {
-          userone["work"]={
-            friday:1,
-            monday:1,
-            total_weekly_working_hours:"6",
-            tuesday:1,
-            wednesday:0,
-            tuesday:1,
-            saturday:0,
-            sunday:0
 
-          } 
+          userone["work"] = {
+            friday: 1,
+            monday: 1,
+            total_weekly_working_hours: "6",
+            tuesday: 1,
+            wednesday: 0,
+            tuesday: 1,
+            saturday: 0,
+            sunday: 0
+          }
           userone["color"] = Math.floor(Math.random() * 16777215).toString(16);
           userone["name"] = `${userone.first_name} ${userone.last_name}`;
           newUsers[userIndex] = userone;
@@ -372,6 +388,48 @@ function RotaCalendarMobi({ rotaId }) {
         setIsLoading(false);
       });
   };
+
+
+
+  const renderrecoue = (item) => {
+
+    console.log("",item)
+
+
+    let str = 'MO'
+    // const daysOfWeek = [
+    //   "MONDAY",
+    //   "TUESDAY",
+    //   "WEDNESDAY",
+    //   "THURSDAY",
+    //   "FRIDAY",
+    //   "SATURDAY",
+    //   "SUNDAY",
+    // ];
+    const daysOfWeek = [
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday",
+      "saturday",
+      "sunday",
+    ];
+    const weekdaysWithOneValue = daysOfWeek.filter(weekday => item.work_pattern[weekday] == 1);
+
+    console.log("weekdaysWithOneValue",weekdaysWithOneValue)
+    
+    const firstTwoLettersOfWeek = weekdaysWithOneValue.map(day => day.substring(0, 2));
+    console.log("weekdaysWithOneValue",weekdaysWithOneValue)
+
+    const formattedString = firstTwoLettersOfWeek.slice(0, 5).join(',');
+    console.log("formattedString ",formattedString )
+    str = formattedString
+    return str
+
+  }
+
+
   const onEventCreateFailed = React.useCallback(() => {
 
   });
@@ -534,6 +592,8 @@ function RotaCalendarMobi({ rotaId }) {
     { label: "Every Year", value: "yearly" },
     // { label: "Custom", value: "custom" },
   ];
+
+
   const onEventClick = React.useCallback((args) => {
     const event = args.event;
     console.log(event, "this is event");
@@ -674,30 +734,7 @@ function RotaCalendarMobi({ rotaId }) {
   };
 
   const saveEvent = () => {
-    // if(isfullDay){
-    //   console.log('isfullday')
-    //   if(address == ''){
-    //     console.log('empty?')
-    //     setlocError('Please select location')
-    //   }
-    // }
-
     setConfirmModal(false);
-    // let arr = [...myEvents]
-    // // let findUser = myResources.find(user=>user.id == )
-    // let start1 = `${shiftDate}T${startTime}`
-    // let end1 = `${shiftDate}T${endTime}`
-    // arr.push({
-    //     start: start1,
-    //     end: end1,
-    //     title: title,
-    //     resource: selectedResource
-    // })
-
-    // setMyEvents(arr)
-    // setIsDrawerOpen(false)
-    // clearStates()
-
     let users_idss = selectedUsers.map((item) => item.value);
 
     setAddLoading(true);
@@ -725,7 +762,7 @@ function RotaCalendarMobi({ rotaId }) {
       draft: draft ? 1 : 0,
       user_ids: selectedUsers,
       repeat: repeat,
-      repeat_end_date:endRepeat ? endRepeatDate:'',
+      repeat_end_date: endRepeat ? endRepeatDate : '',
     };
 
     let s = `${new Date(startTime).getHours()}:${new Date(
@@ -750,7 +787,7 @@ function RotaCalendarMobi({ rotaId }) {
       draft: draft ? 1 : 0,
       start_time: formatedStartTime,
       user_ids: selectedUsers,
-      repeat_end_date:endRepeat ? endRepeatDate:'',
+      repeat_end_date: endRepeat ? endRepeatDate : '',
 
       // end_time: !isfullDay && endTime
     };
@@ -809,14 +846,14 @@ function RotaCalendarMobi({ rotaId }) {
             });
           }
         } else if (!data.metadata.success) {
-    if (toString.call(data.metadata.message) == "[object Object]") {      
-      const errorMessageArray = Object.values(data.metadata.message).flatMap(messages => messages);
-      errorMessageArray.forEach(message => toast.error(message));
-          } else if(toString.call(data.metadata.message) == "[object Array]") {
-             Object.values(data.metadata.message).map((msg) => {
+          if (toString.call(data.metadata.message) == "[object Object]") {
+            const errorMessageArray = Object.values(data.metadata.message).flatMap(messages => messages);
+            errorMessageArray.forEach(message => toast.error(message));
+          } else if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
               toast.error(msg);
             });
-          }else{
+          } else {
             toast.error(data.metadata.message);
           }
           setAddLoading(false);
@@ -1311,13 +1348,13 @@ function RotaCalendarMobi({ rotaId }) {
   };
 
   const handleRepeat = (e) => {
-    if(e.value=='never'){
+    if (e.value == 'never') {
       setEndRepeat(false)
-    }else{
+    } else {
       setEndRepeat(true)
     }
     setRepeat(e.value)
-    
+
   }
   const inv = [
     {
@@ -1362,16 +1399,16 @@ function RotaCalendarMobi({ rotaId }) {
     //   resource: 3,
     // },
   ];
-  const handlePickerChange=(e)=>{
+  const handlePickerChange = (e) => {
     console.log(e)
-  if(e==null){
-    setStartDate(null)
-    setEndDate(null)
-  }else{
-    setEndDate(e[1])
-    setStartDate(e[0])
+    if (e == null) {
+      setStartDate(null)
+      setEndDate(null)
+    } else {
+      setEndDate(e[1])
+      setStartDate(e[0])
 
-  }
+    }
   }
   return (
     <div className="">
@@ -1400,7 +1437,7 @@ function RotaCalendarMobi({ rotaId }) {
             <option value={"month"}>Month</option>
           </select>
         </div>
-        <div className="col-md-2">
+        {/* <div className="col-md-2">
           <label>
             <strong>Theme</strong>
           </label>
@@ -1412,22 +1449,22 @@ function RotaCalendarMobi({ rotaId }) {
             <option value={"dark"}>Dark</option>
             <option value={"light"}>Light</option>
           </select>
-        </div>
-      {PremissionChecker(user, "rota_shift.update") && PremissionChecker(user, "rota_shift.create") ?  <div className="col-md-2 mt-9">
+        </div> */}
+        {PremissionChecker(user, "rota_shift.update") && PremissionChecker(user, "rota_shift.create") ? <div className="col-md-2 mt-9">
           <label></label>
           <Switcher
             onChange={(e) => setCopyUpdate(e)}
             checkedChildren="Copy"
             unCheckedChildren="Move"
           />
-        </div>:''}
+        </div> : ''}
 
-        {PremissionChecker(user, "rota_shift.create")?<div
+        {PremissionChecker(user, "rota_shift.create") ? <div
           onClick={() => setIsDrawerOpen(true)}
           className="col-md-2 text-right mt-7"
         >
           <button className="btn btn-primary">Add shift</button>
-        </div>:''}
+        </div> : ''}
         <div className="col-md-2 text-right mt-7">
           <button onClick={onPublishClick} className="btn btn-primary">
             Publish
@@ -1459,6 +1496,7 @@ function RotaCalendarMobi({ rotaId }) {
               //     days:true,
               // }
             }}
+
             onCellClick={onClickCell}
             data={eventList}
             onEventCreateFailed={onEventCreateFailed}
@@ -1530,18 +1568,22 @@ function RotaCalendarMobi({ rotaId }) {
               <Popover
                 placement={"right"}
                 content={
-                <>
-                <b>Name</b>
-                <div>
-                <p style={{margin:0}}>{resource.name}</p>
-                </div>
-                <div>
-                <b>Work Pattern</b>
-                </div>
-                <div><p style={{margin:0}}>{resource.work.monday==1?'Monday': ''}{ resource.work.tuesday==1?',Tuesday': ''}{ resource.work.wednesday==1?',Wednesday':''}{resource.work.thursday==1?',Thursday':  '' }{resource.work.friday==1?',Friday': ''}{resource.work.saturday==1?',Saturday': '' }{resource.work.sunday==1?',Sunday':''}</p></div>
-                <b>Working Hours:{resource.work.total_weekly_working_hours}</b>
-                
-                </>
+                  <>
+                    <b>Name</b>
+                    <div>
+                      <p style={{ margin: 0 }}>{resource.name}</p>
+                    </div>
+                    {/* <div>
+                      <b>Work Pattern</b>
+                    </div>
+                    <div>
+                      <p style={{ margin: 0 }}>
+                        {resource.work.monday == 1 ? 'Monday' : ''}{resource.work.tuesday == 1 ? ',Tuesday' : ''}{resource.work.wednesday == 1 ? ',Wednesday' : ''}{resource.work.thursday == 1 ? ',Thursday' : ''}{resource.work.friday == 1 ? ',Friday' : ''}{resource.work.saturday == 1 ? ',Saturday' : ''}{resource.work.sunday == 1 ? ',Sunday' : ''}
+                      </p>
+                    </div>
+                    <b>Working Hours:{resource.work.total_weekly_working_hours}</b> */}
+
+                  </>
                 }
                 title="Info"
                 trigger="hover"
@@ -1564,7 +1606,7 @@ function RotaCalendarMobi({ rotaId }) {
             onMonthChange={(event) => console.log(event)}
             invalidateEvent="strict"
             invalid={invalid}
-            // colors={invalid}
+          // colors={invalid}
 
           />
         </div>
@@ -1648,7 +1690,7 @@ function RotaCalendarMobi({ rotaId }) {
                         : "" || "End Date"}
                     </span>
                   </div> */}
-                  <RsuitePicker value={[startDate,endDate]} onChange={handlePickerChange} defaultValue={[startDate,endDate]}/>
+                  <RsuitePicker value={[startDate, endDate]} onChange={handlePickerChange} defaultValue={[startDate, endDate]} />
 
 
                   {/* <RangePicker
@@ -1794,14 +1836,14 @@ function RotaCalendarMobi({ rotaId }) {
                     />
                   </div>
                 </div>
-               {endRepeat? <div className="row d-flex justify-content-around m-3 mt-5">
+                {endRepeat ? <div className="row d-flex justify-content-around m-3 mt-5">
                   <div className="col-md-12">
                     <label>End Repeat Date</label>
                     <div>
-                    <DatePicker style={{width:"100%"}} onChange={(dd,fD)=>setEndRepeatDate(fD)} />
+                      <DatePicker style={{ width: "100%" }} onChange={(dd, fD) => setEndRepeatDate(fD)} />
                     </div>
                   </div>
-                </div>:''}
+                </div> : ''}
               </div>
               <div className="row d-flex justify-content-around m-3 mt-5">
                 <div className="d-flex align-items-center col-md-4">
@@ -1888,10 +1930,10 @@ function RotaCalendarMobi({ rotaId }) {
                 <Button onClick={() => CheckerEvent()} type="primary" success>
                   Save
                 </Button>
-              {  PremissionChecker(user, "rota_shift_template.create")?
-                <Button onClick={() => saveTemplate()} type="dashed" success>
-                  Save as Template
-                </Button>:''}
+                {PremissionChecker(user, "rota_shift_template.create") ?
+                  <Button onClick={() => saveTemplate()} type="dashed" success>
+                    Save as Template
+                  </Button> : ''}
 
                 <Button
                   onClick={() => {
@@ -1912,7 +1954,7 @@ function RotaCalendarMobi({ rotaId }) {
                 <b>
                   <h3>Templates</h3>
                 </b>
-              { PremissionChecker(user, "rota_shift_template.list")? <div>
+                {PremissionChecker(user, "rota_shift_template.list") ? <div>
                   {templates?.map((shift) => (
                     <div
                       className="mt-2"
@@ -1971,7 +2013,7 @@ function RotaCalendarMobi({ rotaId }) {
                                   backgroundColor: shift.color,
                                 }}
                               ></div>
-                             {PremissionChecker(user, "rota_shift_template.create")? <a
+                              {PremissionChecker(user, "rota_shift_template.create") ? <a
                                 onClick={() => {
                                   setTemplateId(shift.id);
                                   setdeleteModal(true);
@@ -1985,7 +2027,7 @@ function RotaCalendarMobi({ rotaId }) {
                                     )}
                                   />
                                 </span>
-                              </a>:'rota_shift_template.delete'}
+                              </a> : 'rota_shift_template.delete'}
                             </div>
                           </>
                         }
@@ -2164,7 +2206,7 @@ function RotaCalendarMobi({ rotaId }) {
                     //   Click to Add
                     // </Card>
                   ))}
-                </div>:<h4>Do Not Have Permission</h4>}
+                </div> : <h4>Do Not Have Permission</h4>}
               </div>
             </MuiPickersUtilsProvider>
           </>
@@ -2209,7 +2251,7 @@ function RotaCalendarMobi({ rotaId }) {
             onFocusChange={handleFocusChange}
           />
         </div> */}
-        
+
       </Modal>
       <DeleteModal
         HideModal={() => setdeleteModal(false)}

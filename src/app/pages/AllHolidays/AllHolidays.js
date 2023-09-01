@@ -194,7 +194,6 @@ const AllHolidays = () => {
     const first = `${url}/${apidate}`;
     const onPaginate = url;
 
-
     fetch(url?.includes("page") ? onPaginate : first, {
       method: "GET",
       headers: {
