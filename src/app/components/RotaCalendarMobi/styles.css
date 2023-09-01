@@ -305,3 +305,14 @@
   left: 819.25px !important;
   /* right: 52px !important; */
 }
+/* sb grid ka color change krna k liya */
+.mbsc-timeline-row{
+  background-color: rgb(241, 241, 241);
+}
+/* custom class lagai hy */
+.hadhybhai{
+  background: white !important;
+}
+.mbsc-timeline-resource{
+  background: white !important;
+}
