@@ -132,6 +132,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [custom, setCustom] = useState(false)
   const [invalid, setInvalid] = useState([])
   const [endRepeat, setEndRepeat] = useState(false)
+  const [holidaysColor,setholidaysColor]=useState([])
   const [endRepeatDate, setEndRepeatDate] = useState('')
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
@@ -298,18 +299,26 @@ function RotaCalendarMobi({ rotaId }) {
         let newShifts = data.payload.shifts;
         let holidays2 = []
         data.payload.users.map((item) => {
-
           item.leave_applications.map((subs) => {
-            subs.leaves.map((lev) => {
-              holidays2.push({
-                start: `${lev.day}T00:00`,
-                end: `${lev.day}T00:00`,
+           if(subs.status==2){
+             subs.leaves.map((lev) => {
+             if(lev.working_day=="1"){
+               holidays2.push({
+                // start: `${lev.day}T00:00`,
+                // end: `${lev.day}T00:00`,
                 title: "Holiday",
                 resource: item.id,
+                date: `${lev.day}T00:00`,
+                background: 'white',
+                cssClass: 'akiiaa',
               })
+             }
             })
+           }
           })
         })
+        setholidaysColor(holidays2)
+        console.log(holidays2,"this is yabbal")
         let newArr = []
         data.payload.users.map((item) => {
           if (item.work_pattern.monday == 1 || item.work_pattern.tuesday == 1) {
@@ -318,6 +327,7 @@ function RotaCalendarMobi({ rotaId }) {
                 repeat: 'weekly',
                 weekDays: renderrecoue(item)
               },
+              // title:"chutti",
               cssClass: 'hadhybhai',
               resource: item.id,
             })
@@ -354,7 +364,7 @@ function RotaCalendarMobi({ rotaId }) {
 
           newShifts[userIndex] = userone;
         });
-        setInvalid(holidays2.concat(newArr))
+        setInvalid(newArr)
 
         console.log("invalid array", holidays2.concat(newArr))
         let newUsers = data.payload.users;
@@ -1606,7 +1616,7 @@ function RotaCalendarMobi({ rotaId }) {
             onMonthChange={(event) => console.log(event)}
             invalidateEvent="strict"
             invalid={invalid}
-          // colors={invalid}
+          colors={holidaysColor}
 
           />
         </div>
