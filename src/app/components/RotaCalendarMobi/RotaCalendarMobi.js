@@ -317,7 +317,7 @@ function RotaCalendarMobi({ rotaId }) {
            }
           })
         })
-        setholidaysColor(holidays2)
+        // setholidaysColor(holidays2)
         console.log(holidays2,"this is yabbal")
         let newArr = []
         data.payload.users.map((item) => {
@@ -364,7 +364,9 @@ function RotaCalendarMobi({ rotaId }) {
 
           newShifts[userIndex] = userone;
         });
-        setInvalid(newArr)
+        // setInvalid(newArr)
+        setholidaysColor(newArr.concat(holidays2))
+
 
         console.log("invalid array", holidays2.concat(newArr))
         let newUsers = data.payload.users;
@@ -797,6 +799,7 @@ function RotaCalendarMobi({ rotaId }) {
       draft: draft ? 1 : 0,
       start_time: formatedStartTime,
       user_ids: selectedUsers,
+      repeat: repeat,
       repeat_end_date: endRepeat ? endRepeatDate : '',
 
       // end_time: !isfullDay && endTime
@@ -1072,6 +1075,9 @@ function RotaCalendarMobi({ rotaId }) {
       draft: draft ? 1 : 0,
       ///onlyforAddd
       user_ids: userId,
+       repeat: repeat,
+
+
     };
     const data2 = {
       // user_id: some.resource,
@@ -1090,6 +1096,8 @@ function RotaCalendarMobi({ rotaId }) {
       draft: some.draft,
       ///onlyforAddd
       user_ids: userId,
+      repeat: repeat,
+
     };
 
     ///addd
@@ -1104,10 +1112,10 @@ function RotaCalendarMobi({ rotaId }) {
     })
       .then((res) => res.json())
       .then((data) => {
+        getRotaCalendar();
         if (data.metadata.success) {
           toast.success(data.metadata.message);
           setAddLoading(false);
-          getRotaCalendar();
           setIsDrawerOpen(false);
           setShiftdate("");
           setEndRepeat(false)
@@ -1117,10 +1125,17 @@ function RotaCalendarMobi({ rotaId }) {
           setTitle("");
           setConfirmModal(false);
         } else if (!data.metadata.success) {
-          Object.values(data.metadata.message).map((msg) => {
-            toast.error(msg);
-            setAddLoading(false);
-          });
+          if (toString.call(data.metadata.message) == "[object Object]") {
+            const errorMessageArray = Object.values(data.metadata.message).flatMap(messages => messages);
+            errorMessageArray.forEach(message => toast.error(message));
+          } else if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(data.metadata.message);
+          }
+          setAddLoading(false);
         } else {
           toast.error(`Something went wrong`);
           setAddLoading(false);
@@ -1132,7 +1147,7 @@ function RotaCalendarMobi({ rotaId }) {
       });
   };
   const handleMove = (some) => {
-    console.log(some);
+    console.log(some,"this is for update");
     let userId = [];
     userId.push(some.resource);
     const data = {
