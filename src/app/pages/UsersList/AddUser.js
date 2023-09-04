@@ -430,8 +430,8 @@ const CustomerEditSchema = Yup.object().shape({
                       defaultValue={
                         editItem
                           ? {
-                            label: editItem.role[0].name,
-                            value: editItem.role[0].id,
+                            label: editItem.role[0]?.name,
+                            value: editItem.role[0]?.id,
                           }
                           : null
                       }
@@ -488,9 +488,7 @@ const CustomerEditSchema = Yup.object().shape({
                       <button type="button" className="btn btn-primary" onClick={pattrenOpner}>Add Work Pattern</button>
                     </div>
 
-                  
-
-
+                
 
                 </div>
                 {

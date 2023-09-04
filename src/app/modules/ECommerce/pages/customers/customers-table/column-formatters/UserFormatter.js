@@ -45,7 +45,7 @@ export function UserFormatter(
         </OverlayTrigger>
       ) : null}
 
-      {PremissionChecker(user, "work_pattern.list") ? (
+      {/* {PremissionChecker(user, "work_pattern.list") ? (
 
         <OverlayTrigger
           overlay={<Tooltip id="products-edit-tooltip">Add</Tooltip>}
@@ -62,7 +62,7 @@ export function UserFormatter(
             </span>
           </a>
         </OverlayTrigger>
-      ) : null}
+      ) : null} */}
 
 
       {PremissionChecker(user, "user.update") ? (
