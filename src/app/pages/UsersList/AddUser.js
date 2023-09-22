@@ -491,7 +491,7 @@ const CustomerEditSchema = Yup.object().shape({
                 
 
                 </div>
-                {
+                {/* {
                   status ?
                     <>
                       <div>
@@ -559,17 +559,17 @@ const CustomerEditSchema = Yup.object().shape({
                               value={values.dvla_consent_start_date}
                               onChange={(e) => setFieldValue('dvla_consent_start_date', e.target.value)}
                             />
-                            {/* <Field
+                            <Field
                               value={values.dvla_consent_start_date}
                               name="dvla_consent_start_date"
                               component={Input}
                               type="date"
                               // placeholder="Enter fair processing declaration"
-                            /> */}
-                            {/* <DatePickerField
+                            />
+                            <DatePickerField
                               name="dvla_consent_start_date"
                               label="Dvla Consent Start Date"
-                            /> */}
+                            />
                           </div>
                           <div className="col-lg-6 col-md-6 col-sm-6">
                             <label>DVLA Consent End Date</label>
@@ -579,17 +579,17 @@ const CustomerEditSchema = Yup.object().shape({
                               value={values.dvla_consent_end_date}
                               onChange={(e) => setFieldValue('dvla_consent_end_date', e.target.value)}
                             />
-                            {/* <DatePickerField
+                            <DatePickerField
                               name="dvla_consent_end_date"
                               label="DVLA consent end date"
-                            /> */}
+                            />
                           </div>
                         </div>
                       </div>
 
                     </>
                     : null
-                }
+                } */}
               </Form>
             </Modal.Body>
             <Modal.Footer>
