@@ -132,6 +132,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [custom, setCustom] = useState(false)
   const [invalid, setInvalid] = useState([])
   const [endRepeat, setEndRepeat] = useState(false)
+  const [holidaysColor,setholidaysColor]=useState([])
   const [endRepeatDate, setEndRepeatDate] = useState('')
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
@@ -298,18 +299,26 @@ function RotaCalendarMobi({ rotaId }) {
         let newShifts = data.payload.shifts;
         let holidays2 = []
         data.payload.users.map((item) => {
-
           item.leave_applications.map((subs) => {
-            subs.leaves.map((lev) => {
-              holidays2.push({
-                start: `${lev.day}T00:00`,
-                end: `${lev.day}T00:00`,
+           if(subs.status==2){
+             subs.leaves.map((lev) => {
+             if(lev.working_day=="1"){
+               holidays2.push({
+                // start: `${lev.day}T00:00`,
+                // end: `${lev.day}T00:00`,
                 title: "Holiday",
                 resource: item.id,
+                date: `${lev.day}T00:00`,
+                background: 'white',
+                cssClass: 'akiiaa',
               })
+             }
             })
+           }
           })
         })
+        // setholidaysColor(holidays2)
+        console.log(holidays2,"this is yabbal")
         let newArr = []
         data.payload.users.map((item) => {
           if (item.work_pattern.monday == 1 || item.work_pattern.tuesday == 1) {
@@ -318,6 +327,7 @@ function RotaCalendarMobi({ rotaId }) {
                 repeat: 'weekly',
                 weekDays: renderrecoue(item)
               },
+              // title:"chutti",
               cssClass: 'hadhybhai',
               resource: item.id,
             })
@@ -354,7 +364,9 @@ function RotaCalendarMobi({ rotaId }) {
 
           newShifts[userIndex] = userone;
         });
-        setInvalid(holidays2.concat(newArr))
+        // setInvalid(newArr)
+        setholidaysColor(newArr.concat(holidays2))
+
 
         console.log("invalid array", holidays2.concat(newArr))
         let newUsers = data.payload.users;
@@ -790,6 +802,7 @@ function RotaCalendarMobi({ rotaId }) {
       draft: draft ? 1 : 0,
       start_time: formatedStartTime,
       user_ids: selectedUsers,
+      repeat: repeat,
       repeat_end_date: endRepeat ? endRepeatDate : '',
 
       // end_time: !isfullDay && endTime
@@ -1065,6 +1078,9 @@ function RotaCalendarMobi({ rotaId }) {
       draft: draft ? 1 : 0,
       ///onlyforAddd
       user_ids: userId,
+       repeat: repeat,
+
+
     };
     const data2 = {
       // user_id: some.resource,
@@ -1083,6 +1099,8 @@ function RotaCalendarMobi({ rotaId }) {
       draft: some.draft,
       ///onlyforAddd
       user_ids: userId,
+      repeat: repeat,
+
     };
 
     ///addd
@@ -1097,10 +1115,10 @@ function RotaCalendarMobi({ rotaId }) {
     })
       .then((res) => res.json())
       .then((data) => {
+        getRotaCalendar();
         if (data.metadata.success) {
           toast.success(data.metadata.message);
           setAddLoading(false);
-          getRotaCalendar();
           setIsDrawerOpen(false);
           setShiftdate("");
           setEndRepeat(false)
@@ -1110,10 +1128,17 @@ function RotaCalendarMobi({ rotaId }) {
           setTitle("");
           setConfirmModal(false);
         } else if (!data.metadata.success) {
-          Object.values(data.metadata.message).map((msg) => {
-            toast.error(msg);
-            setAddLoading(false);
-          });
+          if (toString.call(data.metadata.message) == "[object Object]") {
+            const errorMessageArray = Object.values(data.metadata.message).flatMap(messages => messages);
+            errorMessageArray.forEach(message => toast.error(message));
+          } else if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(data.metadata.message);
+          }
+          setAddLoading(false);
         } else {
           toast.error(`Something went wrong`);
           setAddLoading(false);
@@ -1125,7 +1150,7 @@ function RotaCalendarMobi({ rotaId }) {
       });
   };
   const handleMove = (some) => {
-    console.log(some);
+    console.log(some,"this is for update");
     let userId = [];
     userId.push(some.resource);
     const data = {
@@ -1609,7 +1634,7 @@ function RotaCalendarMobi({ rotaId }) {
             onMonthChange={(event) => console.log(event)}
             invalidateEvent="strict"
             invalid={invalid}
-          // colors={invalid}
+          colors={holidaysColor}
 
           />
         </div>

@@ -316,3 +316,15 @@
 .mbsc-timeline-resource{
   background: white !important;
 }
+.mbsc-schedule-color-text{
+  color: black !important;
+  font-size: 25px !important;
+  font-weight: bolder !important;
+}
+.akiiaa{
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex-direction: column !important;
+
+}
