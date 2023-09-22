@@ -250,11 +250,11 @@ const RotaGroup = () => {
 
             </Modal>
 
-            <SettingModal
+            {/* <SettingModal
             open={settingmodal}
             onHide={() => setSettingmodal(false)}
             onOk={() => formik.handleSubmit()}
-            />
+            /> */}
             <UpdateGroup
                 open={editModal}
                 selectedObject={selectedObject}
