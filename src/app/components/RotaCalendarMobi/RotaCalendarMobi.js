@@ -422,9 +422,12 @@ function RotaCalendarMobi({ rotaId }) {
     const firstTwoLettersOfWeek = weekdaysWithOneValue.map(day => day.substring(0, 2));
     console.log("weekdaysWithOneValue",weekdaysWithOneValue)
 
-    const formattedString = firstTwoLettersOfWeek.slice(0, 5).join(',');
+    const formattedString = firstTwoLettersOfWeek.slice(0, 7).join(',');
     console.log("formattedString ",formattedString )
     str = formattedString
+
+
+    console.log(str,"weekdaysstr")
     return str
 
   }
