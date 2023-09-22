@@ -100,6 +100,8 @@ function RotaCalendarMobi({ rotaId }) {
   currentDate2.setSeconds(0);
 
   const authtoken = localStorage.getItem("userToken");
+  const [selectedOption, setSelectedOption] = useState( "Morning");
+  const [showTextBox, setShowTextBox] = useState(false);
 
   const [onLeaveToday, setOnLeaveToday] = useState(false);
   const [confirmModal, setConfirmModal] = useState(false);
@@ -127,6 +129,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [defaultDateRange, setDefaultDateRange] = useState(null);
   const [deleteModal, setdeleteModal] = useState(false);
   const [templateId, setTemplateId] = useState("");
+
   const [selectedTemplate, setSelectedTemplate] = useState("")
   const [repeat, setRepeat] = useState("never")
   const [custom, setCustom] = useState(false)
@@ -136,6 +139,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [endRepeatDate, setEndRepeatDate] = useState('')
   const [hideShow, setHideShow] = useState(false)
   const [next7ear,setNext7Year]=useState('')
+
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
   });
@@ -300,7 +304,7 @@ function RotaCalendarMobi({ rotaId }) {
 
         console.log(data.payload, "sfaf data");
         let newShifts = data.payload.shifts;
-        let holidays2 = []
+        let holidays2 = [];
         data.payload.users.map((item) => {
           item.leave_applications.map((subs) => {
            if(subs.status==2){
@@ -323,19 +327,21 @@ function RotaCalendarMobi({ rotaId }) {
         // setholidaysColor(holidays2)
         console.log(holidays2,"this is yabbal")
         let newArr = []
+
         data.payload.users.map((item) => {
           if (item.work_pattern.monday == 1 || item.work_pattern.tuesday == 1) {
             newArr.push({
               recurring: {
-                repeat: 'weekly',
-                weekDays: renderrecoue(item)
+                repeat: "weekly",
+                weekDays: renderrecoue(item),
               },
               // title:"chutti",
               cssClass: 'hadhybhai',
+
               resource: item.id,
-            })
+            });
           }
-        })
+        });
         // let holidays = []
         data.payload.shifts.map((userone, userIndex) => {
           // holidays.push({
@@ -350,6 +356,14 @@ function RotaCalendarMobi({ rotaId }) {
           // })
           userone["resource"] = parseInt(userone.user_id);
           userone["holiday"] = userone.user_on_leave;
+
+          userone["start"] = `${userone.date}T${
+            userone.start_time ? userone.start_time : "00:00:00"
+          }`;
+          userone["end"] = `${userone.date}T${
+            userone.end_time ? userone.end_time : "00:00:00"
+          }`;
+
           userone["hide"] = userone.hide_time;
           userone["start"] = `${userone.date}T${userone.start_time ? userone.start_time : "00:00:00"
             }`;
@@ -368,15 +382,16 @@ function RotaCalendarMobi({ rotaId }) {
 
           newShifts[userIndex] = userone;
         });
+
+        setInvalid(holidays2.concat(newArr));
+
         // setInvalid(newArr)
         setholidaysColor(newArr.concat(holidays2))
 
-
-        console.log("invalid array", holidays2.concat(newArr))
+        console.log("invalid array", holidays2.concat(newArr));
         let newUsers = data.payload.users;
-        console.log('newUsers', newUsers)
+        console.log("newUsers", newUsers);
         data.payload.users.map((userone, userIndex) => {
-
           userone["work"] = {
             friday: 1,
             monday: 1,
@@ -385,8 +400,8 @@ function RotaCalendarMobi({ rotaId }) {
             wednesday: 0,
             tuesday: 1,
             saturday: 0,
-            sunday: 0
-          }
+            sunday: 0,
+          };
           userone["color"] = Math.floor(Math.random() * 16777215).toString(16);
           userone["name"] = `${userone.first_name} ${userone.last_name}`;
           newUsers[userIndex] = userone;
@@ -405,14 +420,10 @@ function RotaCalendarMobi({ rotaId }) {
       });
   };
 
-
-
   const renderrecoue = (item) => {
+    console.log("", item);
 
-    console.log("",item)
-
-
-    let str = 'MO'
+    let str = "MO";
     // const daysOfWeek = [
     //   "MONDAY",
     //   "TUESDAY",
@@ -431,6 +442,7 @@ function RotaCalendarMobi({ rotaId }) {
       "saturday",
       "sunday",
     ];
+
     const weekdaysWithOneValue = daysOfWeek.filter(weekday => item.work_pattern[weekday] == 1);
 
     console.log("weekdaysWithOneValue",weekdaysWithOneValue)
@@ -444,17 +456,23 @@ function RotaCalendarMobi({ rotaId }) {
 
 
     console.log(str,"weekdaysstr")
-    return str
 
-  }
+    console.log("weekdaysWithOneValue", weekdaysWithOneValue);
 
+    const firstTwoLettersOfWeek = weekdaysWithOneValue.map((day) =>
+      day.substring(0, 2)
+    );
+    console.log("weekdaysWithOneValue", weekdaysWithOneValue);
 
-  const onEventCreateFailed = React.useCallback(() => {
+    const formattedString = firstTwoLettersOfWeek.slice(0, 5).join(",");
+    console.log("formattedString ", formattedString);
+    str = formattedString;
+    return str;
+  };
 
-  });
+  const onEventCreateFailed = React.useCallback(() => {});
 
   const [myEvents, setMyEvents] = useState([
-
     {
       start: "2023-07-30T00:00",
       end: "2023-07-30T00:00",
@@ -607,11 +625,17 @@ function RotaCalendarMobi({ rotaId }) {
     { label: "Every Day", value: "everyday" },
     { label: "Every Week", value: "weekly" },
     { label: "Every 2 Weeks", value: "every_two_week" },
+    { label: "Every 3 Weeks", value: "every_three_week" },
     { label: "Every Month", value: "monthly" },
     { label: "Every Year", value: "yearly" },
     // { label: "Custom", value: "custom" },
   ];
-
+  const timing = [
+    { label: "Morning", value: "Morning" },
+    { label: "Evening", value: "Evening" },
+    { label: "Other", value: "Other" },
+    // { label: "Custom", value: "custom" },
+  ];
 
   const onEventClick = React.useCallback((args) => {
     const event = args.event;
@@ -643,7 +667,7 @@ function RotaCalendarMobi({ rotaId }) {
   }, []);
 
   const onClickCell = React.useCallback((args) => {
-    console.log(args.date, "todays")
+    console.log(args.date, "todays");
     setStartDate(new Date(args.date));
     setEndDate(new Date(args.date));
     checkIfUseronLeave(args);
@@ -766,10 +790,10 @@ function RotaCalendarMobi({ rotaId }) {
 
     const data = {
       // user_id: selectedResource,
-      title: title,
+      title: selectedOption,
       // date: formatedDate,
       start_date: formatStartDate || "",
-      end_date: formatEndDate || '',
+      end_date: formatEndDate || "",
       full_day: 0,
       start_time: formatedStartTime,
       end_time: formatedEndTime,
@@ -781,6 +805,7 @@ function RotaCalendarMobi({ rotaId }) {
       draft: draft ? 1 : 0,
       user_ids: selectedUsers,
       repeat: repeat,
+
       repeat_end_date:repeat=='never'?'': endRepeat ? endRepeatDate : next7ear,
       hide_time:hideShow==true?1:0,
     };
@@ -794,10 +819,10 @@ function RotaCalendarMobi({ rotaId }) {
 
     const data2 = {
       // user_id: selectedResource,
-      title: title,
+      title: selectedOption,
       // date: formatedDate,
       start_date: formatStartDate || "",
-      end_date: formatEndDate || '',
+      end_date: formatEndDate || "",
       full_day: 1,
       color: color,
       geo_fence: isGeoFence ? 1 : 0,
@@ -807,10 +832,10 @@ function RotaCalendarMobi({ rotaId }) {
       draft: draft ? 1 : 0,
       start_time: formatedStartTime,
       user_ids: selectedUsers,
+
       repeat: repeat,
       repeat_end_date:repeat=='never'?'': endRepeat ? endRepeatDate : next7ear,
       hide_time:hideShow==true?1:0,
-
 
       // end_time: !isfullDay && endTime
     };
@@ -840,12 +865,14 @@ function RotaCalendarMobi({ rotaId }) {
           setIsFullday(false);
           setstartTime(currentDate1.getTime());
           setendTime(currentDate2.getTime());
-          setTitle("");
+          setselectedUsers("")
+         setSelectedOption("")
+           setTitle("");
           setShowEndDate("");
           setShowStartDate("");
-          setEndRepeat(false)
+          setEndRepeat(false);
           setEndDate(null);
-          setSelectedTemplate('')
+          setSelectedTemplate("");
           setStartDate(null);
           setDefaultColor(null);
           setConfirmModal(false);
@@ -870,8 +897,10 @@ function RotaCalendarMobi({ rotaId }) {
           }
         } else if (!data.metadata.success) {
           if (toString.call(data.metadata.message) == "[object Object]") {
-            const errorMessageArray = Object.values(data.metadata.message).flatMap(messages => messages);
-            errorMessageArray.forEach(message => toast.error(message));
+            const errorMessageArray = Object.values(
+              data.metadata.message
+            ).flatMap((messages) => messages);
+            errorMessageArray.forEach((message) => toast.error(message));
           } else if (toString.call(data.metadata.message) == "[object Array]") {
             Object.values(data.metadata.message).map((msg) => {
               toast.error(msg);
@@ -903,7 +932,7 @@ function RotaCalendarMobi({ rotaId }) {
     const data = {
       title: title,
       start_date: formatStartDate || "",
-      end_date: formatEndDate || '',
+      end_date: formatEndDate || "",
       full_day: 0,
       start_time: formatedStartTime,
       end_time: formatedEndTime,
@@ -926,7 +955,7 @@ function RotaCalendarMobi({ rotaId }) {
     const data2 = {
       title: title,
       start_date: formatStartDate || "",
-      end_date: formatEndDate || '',
+      end_date: formatEndDate || "",
       full_day: 1,
       color: color,
       geo_fence: isGeoFence ? 1 : 0,
@@ -964,9 +993,9 @@ function RotaCalendarMobi({ rotaId }) {
           setstartTime(currentDate1.getTime());
           setendTime(currentDate2.getTime());
           setTitle("");
-          setSelectedTemplate('')
+          setSelectedTemplate("");
           setConfirmModal(false);
-          setEndRepeat(false)
+          setEndRepeat(false);
           setShowEndDate("");
           setShowStartDate("");
           setEndDate(null);
@@ -1140,7 +1169,7 @@ console.log(todayDateString);
           setAddLoading(false);
           setIsDrawerOpen(false);
           setShiftdate("");
-          setEndRepeat(false)
+          setEndRepeat(false);
           setIsFullday(false);
           setstartTime(currentDate1.getTime());
           setendTime(currentDate2.getTime());
@@ -1231,7 +1260,6 @@ console.log(todayDateString);
               } else {
                 toast.error(data.metadata.message);
               }
-
             }
           }
         });
@@ -1398,10 +1426,8 @@ console.log(todayDateString);
   };
 
   const handleRepeat = (e) => {
-  
     setRepeat(e.value)
-
-  }
+  };
   const inv = [
     {
       start: "2023-07-31T00:00",
@@ -1414,7 +1440,7 @@ console.log(todayDateString);
       end: "2023-08-01T00:00",
       title: "Holiday",
       resource: 3,
-    }
+    },
     // , {
     //     start: '12:00',
     //     end: '13:00',
@@ -1446,16 +1472,15 @@ console.log(todayDateString);
     // },
   ];
   const handlePickerChange = (e) => {
-    console.log(e)
+    console.log(e);
     if (e == null) {
-      setStartDate(null)
-      setEndDate(null)
+      setStartDate(null);
+      setEndDate(null);
     } else {
-      setEndDate(e[1])
-      setStartDate(e[0])
-
+      setEndDate(e[1]);
+      setStartDate(e[0]);
     }
-  }
+  };
   return (
     <div className="">
       <div className="row">
@@ -1478,7 +1503,7 @@ console.log(todayDateString);
             defaultValue={"week"}
             onChange={(e) => setType(e.target.value)}
           >
-            <option value={"day"}>Day</option>
+            {/* <option value={"day"}>Day</option> */}
             <option value={"week"}>Week</option>
             <option value={"month"}>Month</option>
             <option value={"year"}>Year</option>
@@ -1497,21 +1522,30 @@ console.log(todayDateString);
             <option value={"light"}>Light</option>
           </select>
         </div> */}
-        {PremissionChecker(user, "rota_shift.update") && PremissionChecker(user, "rota_shift.create") ? <div className="col-md-2 mt-9">
-          <label></label>
-          <Switcher
-            onChange={(e) => setCopyUpdate(e)}
-            checkedChildren="Copy"
-            unCheckedChildren="Move"
-          />
-        </div> : ''}
+        {PremissionChecker(user, "rota_shift.update") &&
+        PremissionChecker(user, "rota_shift.create") ? (
+          <div className="col-md-2 mt-9">
+            <label></label>
+            <Switcher
+              onChange={(e) => setCopyUpdate(e)}
+              checkedChildren="Copy"
+              unCheckedChildren="Move"
+            />
+          </div>
+        ) : (
+          ""
+        )}
 
-        {PremissionChecker(user, "rota_shift.create") ? <div
-          onClick={() => setIsDrawerOpen(true)}
-          className="col-md-2 text-right mt-7"
-        >
-          <button className="btn btn-primary">Add shift</button>
-        </div> : ''}
+        {PremissionChecker(user, "rota_shift.create") ? (
+          <div
+            onClick={() => setIsDrawerOpen(true)}
+            className="col-md-2 text-right mt-7"
+          >
+            <button className="btn btn-primary">Add shift</button>
+          </div>
+        ) : (
+          ""
+        )}
         <div className="col-md-2 text-right mt-7">
           <button onClick={onPublishClick} className="btn btn-primary">
             Publish
@@ -1543,7 +1577,6 @@ console.log(todayDateString);
               //     days:true,
               // }
             }}
-
             onCellClick={onClickCell}
             data={eventList}
             onEventCreateFailed={onEventCreateFailed}
@@ -1574,15 +1607,16 @@ console.log(todayDateString);
                     eventdata?.original.draft == "1"
                       ? { backgroundColor: "#fff", border: "1px solid red" }
                       : {
-                        backgroundColor:
-                          eventdata.color[0] != "#" ? "black" : eventdata.color,
-                      }
+                          backgroundColor:
+                            eventdata.color[0] != "#"
+                              ? "black"
+                              : eventdata.color,
+                        }
                   }
                   className="event-card"
                 >
                   {/* {console.log(eventdata, "ya hy")} */}
                   {/* {console.log(eventdata,"this is draf")} */}
-
 
                   <p
                     style={
@@ -1609,7 +1643,6 @@ console.log(todayDateString);
                   {/* <strong>{eventdata.draft}</strong> */}
                 </div>
               </div>
-
             )}
             renderResource={(resource, index) => (
               <Popover
@@ -1629,7 +1662,6 @@ console.log(todayDateString);
                       </p>
                     </div>
                     <b>Working Hours:{resource.work.total_weekly_working_hours}</b> */}
-
                   </>
                 }
                 title="Info"
@@ -1653,6 +1685,7 @@ console.log(todayDateString);
             onMonthChange={(event) => console.log(event)}
             invalidateEvent="strict"
             invalid={invalid}
+
           colors={holidaysColor}
 
           />
@@ -1670,9 +1703,9 @@ console.log(todayDateString);
           setStartDate(null);
           setDefaultColor(null);
           setselectedUsers([]);
-          setEndRepeat(false)
+          setEndRepeat(false);
           setIsDrawerOpen(false);
-          setSelectedTemplate('')
+          setSelectedTemplate("");
         }}
         open={isDrawerOpen}
         bodyStyle={{
@@ -1692,6 +1725,7 @@ console.log(todayDateString);
           </div>
         ) : (
           <>
+
             <div className="" ref={scrollRef}>
             </div>
             <div className="d-flex align-items-center col-md-12">
@@ -1711,6 +1745,7 @@ console.log(todayDateString);
                     labelPlacement="start"
                   />
                 </div>
+
             <MuiPickersUtilsProvider utils={DateFnsUtils}>
               <div className="row d-flex justify-content-around m-3">
                 <div className="d-flex align-items-center col-md-8">
@@ -1754,8 +1789,11 @@ console.log(todayDateString);
                         : "" || "End Date"}
                     </span>
                   </div> */}
-                  <RsuitePicker value={[startDate, endDate]} onChange={handlePickerChange} defaultValue={[startDate, endDate]} />
-
+                  <RsuitePicker
+                    value={[startDate, endDate]}
+                    onChange={handlePickerChange}
+                    defaultValue={[startDate, endDate]}
+                  />
 
                   {/* <RangePicker
                   defaultValue={[
@@ -1819,8 +1857,30 @@ console.log(todayDateString);
                   <b>{getHourseToString().toLocaleUpperCase()}</b>
                 </div>
               </div>
-
               <div className="row d-flex justify-content-around m-3 mt-5">
+                <div className="col-md-12">
+                  <label>Title</label>
+                  <Select
+                    defaultValue={selectedOption}
+                    onChange={handleTiming}
+                    options={timing}
+                  />
+                </div>
+                {showTextBox && (
+                  <div className="col-md-12">
+                    <label className="mt-2">Enter Title</label>
+                    <textarea
+                      //  value={selectedOption}
+                       onChange={(e) => setSelectedOption(e.target.value)}
+                      rows={4}
+                      className="form-control"
+                      placeholder="Shift title"
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* <div className="row d-flex justify-content-around m-3 mt-5">
                 <div className="col-md-12">
                   <label>
                     Title <span className="text-danger">*</span>
@@ -1833,7 +1893,7 @@ console.log(todayDateString);
                     placeholder="Shift title"
                   />
                 </div>
-              </div>
+              </div> */}
               <div className="row d-flex justify-content-around m-3 mt-5">
                 <div className="col-md-12">
                   <label>
@@ -1900,6 +1960,8 @@ console.log(todayDateString);
                     />
                   </div>
                 </div>
+     </div>
+
                 <div className="row d-flex justify-content-around m-3 mt-5">
                   <div className="col-md-12">
                     <label>End Repeat</label>
@@ -1923,9 +1985,12 @@ console.log(todayDateString);
                     <label>End Repeat Date</label>
                     <div>
                       <DatePicker style={{ width: "100%" }} onChange={(dd, fD) => setEndRepeatDate(fD)} />
+
                     </div>
                   </div>
-                </div> : ''}
+                ) : (
+                  ""
+                )}
               </div>
               <div className="row d-flex justify-content-around m-3 mt-5">
                 <div className="d-flex align-items-center col-md-4">
@@ -2012,10 +2077,13 @@ console.log(todayDateString);
                 <Button onClick={() => CheckerEvent()} type="primary" success>
                   Save
                 </Button>
-                {PremissionChecker(user, "rota_shift_template.create") ?
+                {PremissionChecker(user, "rota_shift_template.create") ? (
                   <Button onClick={() => saveTemplate()} type="dashed" success>
                     Save as Template
-                  </Button> : ''}
+                  </Button>
+                ) : (
+                  ""
+                )}
 
                 <Button
                   onClick={() => {
@@ -2036,22 +2104,105 @@ console.log(todayDateString);
                 <b>
                   <h3>Templates</h3>
                 </b>
-                {PremissionChecker(user, "rota_shift_template.list") ? <div>
-                  {templates?.map((shift) => (
-                    <div
-                      className="mt-2"
-                      style={{ display: "flex", justifyContent: "center" }}
-                    >
-                      <Card
-                        className={selectedTemplate == shift.id ? "templateCard myselectedTemp" : "templateCard"}
-                        size="small"
-                        title={
-                          <h6
+                {PremissionChecker(user, "rota_shift_template.list") ? (
+                  <div>
+                    {templates?.map((shift) => (
+                      <div
+                        className="mt-2"
+                        style={{ display: "flex", justifyContent: "center" }}
+                      >
+                        <Card
+                          className={
+                            selectedTemplate == shift.id
+                              ? "templateCard myselectedTemp"
+                              : "templateCard"
+                          }
+                          size="small"
+                          title={
+                            <h6
+                              onClick={() => {
+                                scrollRef.current.scrollIntoView({
+                                  behavior: "smooth",
+                                });
+                                setSelectedTemplate(shift.id);
+                                console.log(shift);
+                                setIsFullday(shift.full_day);
+                                setIsGeoFence(shift.geo_fence);
+                                const resultant = colorOptions.find(
+                                  (item) => item.value == shift.color
+                                );
+                                setDefaultColor(resultant);
+                                setEndDate(new Date(shift.end_date));
+                                setStartDate(new Date(shift.start_date));
+                                // handleSetDefaultDates(
+                                //   shift.start_date,
+                                //   shift.end_date
+                                // );
+                                setTitle(shift.title);
+                                setColor(shift.color);
+                                setstartTime(
+                                  `${shift.start_date}T${
+                                    shift.start_time
+                                      ? shift.start_time
+                                      : "00:00:00"
+                                  }`
+                                );
+                                setendTime(
+                                  `${shift.end_date}T${
+                                    shift.end_time ? shift.end_time : "00:00:00"
+                                  }`
+                                );
+                              }}
+                            >
+                              {shift.title}
+                            </h6>
+                          }
+                          extra={
+                            <>
+                              <div className="d-flex">
+                                <div
+                                  style={{
+                                    height: "20px",
+                                    width: "20px",
+                                    marginTop: "6px",
+                                    marginRight: "10px",
+                                    borderRadius: "100%",
+                                    backgroundColor: shift.color,
+                                  }}
+                                ></div>
+                                {PremissionChecker(
+                                  user,
+                                  "rota_shift_template.create"
+                                ) ? (
+                                  <a
+                                    onClick={() => {
+                                      setTemplateId(shift.id);
+                                      setdeleteModal(true);
+                                    }}
+                                    className="btn btn-icon btn-light btn-hover-danger btn-sm"
+                                  >
+                                    <span className="svg-icon svg-icon-md svg-icon-danger">
+                                      <SVG
+                                        src={toAbsoluteUrl(
+                                          "/media/svg/icons/General/Trash.svg"
+                                        )}
+                                      />
+                                    </span>
+                                  </a>
+                                ) : (
+                                  "rota_shift_template.delete"
+                                )}
+                              </div>
+                            </>
+                          }
+                          style={{ width: 300 }}
+                        >
+                          <div
                             onClick={() => {
                               scrollRef.current.scrollIntoView({
-                                behavior: 'smooth',
+                                behavior: "smooth",
                               });
-                              setSelectedTemplate(shift.id)
+                              setSelectedTemplate(shift.id);
                               console.log(shift);
                               setIsFullday(shift.full_day);
                               setIsGeoFence(shift.geo_fence);
@@ -2059,8 +2210,10 @@ console.log(todayDateString);
                                 (item) => item.value == shift.color
                               );
                               setDefaultColor(resultant);
-                              setEndDate(new Date(shift.end_date))
-                              setStartDate(new Date(shift.start_date))
+                              setEndDate(new Date(shift.end_date));
+                              setStartDate(new Date(shift.start_date));
+                              // setShowStartDate(shift.start_date);
+                              // setShowEndDate(shift.end_date);
                               // handleSetDefaultDates(
                               //   shift.start_date,
                               //   shift.end_date
@@ -2068,162 +2221,95 @@ console.log(todayDateString);
                               setTitle(shift.title);
                               setColor(shift.color);
                               setstartTime(
-                                `${shift.start_date}T${shift.start_time
-                                  ? shift.start_time
-                                  : "00:00:00"
+                                `${shift.start_date}T${
+                                  shift.start_time
+                                    ? shift.start_time
+                                    : "00:00:00"
                                 }`
                               );
                               setendTime(
-                                `${shift.end_date}T${shift.end_time ? shift.end_time : "00:00:00"
+                                `${shift.end_date}T${
+                                  shift.end_time ? shift.end_time : "00:00:00"
                                 }`
                               );
                             }}
+                            className="row"
                           >
-                            {shift.title}
-                          </h6>
-                        }
-                        extra={
-                          <>
-                            <div className="d-flex">
-                              <div
-                                style={{
-                                  height: "20px",
-                                  width: "20px",
-                                  marginTop: "6px",
-                                  marginRight: "10px",
-                                  borderRadius: "100%",
-                                  backgroundColor: shift.color,
-                                }}
-                              ></div>
-                              {PremissionChecker(user, "rota_shift_template.create") ? <a
-                                onClick={() => {
-                                  setTemplateId(shift.id);
-                                  setdeleteModal(true);
-                                }}
-                                className="btn btn-icon btn-light btn-hover-danger btn-sm"
-                              >
-                                <span className="svg-icon svg-icon-md svg-icon-danger">
-                                  <SVG
-                                    src={toAbsoluteUrl(
-                                      "/media/svg/icons/General/Trash.svg"
-                                    )}
+                            <div className="col-md-6">
+                              <span>
+                                <b>All Day</b>
+                              </span>
+                              <span className="mx-2">
+                                {shift.full_day ? (
+                                  <CheckOutlined
+                                    style={{
+                                      position: "relative",
+                                      color: "green",
+                                      bottom: "3px",
+                                    }}
                                   />
-                                </span>
-                              </a> : 'rota_shift_template.delete'}
+                                ) : (
+                                  <CloseOutlined
+                                    style={{
+                                      position: "relative",
+                                      color: "red",
+                                      bottom: "3px",
+                                    }}
+                                  />
+                                )}
+                              </span>
                             </div>
-                          </>
-                        }
-                        style={{ width: 300 }}
-                      >
-                        <div
-                          onClick={() => {
-                            scrollRef.current.scrollIntoView({
-                              behavior: 'smooth',
-                            });
-                            setSelectedTemplate(shift.id)
-                            console.log(shift);
-                            setIsFullday(shift.full_day);
-                            setIsGeoFence(shift.geo_fence);
-                            const resultant = colorOptions.find(
-                              (item) => item.value == shift.color
-                            );
-                            setDefaultColor(resultant);
-                            setEndDate(new Date(shift.end_date))
-                            setStartDate(new Date(shift.start_date))
-                            // setShowStartDate(shift.start_date);
-                            // setShowEndDate(shift.end_date);
-                            // handleSetDefaultDates(
-                            //   shift.start_date,
-                            //   shift.end_date
-                            // );
-                            setTitle(shift.title);
-                            setColor(shift.color);
-                            setstartTime(
-                              `${shift.start_date}T${shift.start_time ? shift.start_time : "00:00:00"
-                              }`
-                            );
-                            setendTime(
-                              `${shift.end_date}T${shift.end_time ? shift.end_time : "00:00:00"
-                              }`
-                            );
-                          }}
-                          className="row"
-                        >
-                          <div className="col-md-6">
-                            <span>
-                              <b>All Day</b>
-                            </span>
-                            <span className="mx-2">
-                              {shift.full_day ? (
-                                <CheckOutlined
-                                  style={{
-                                    position: "relative",
-                                    color: "green",
-                                    bottom: "3px",
-                                  }}
-                                />
-                              ) : (
-                                <CloseOutlined
-                                  style={{
-                                    position: "relative",
-                                    color: "red",
-                                    bottom: "3px",
-                                  }}
-                                />
-                              )}
-                            </span>
+                            <div className="col-md-6">
+                              <span>
+                                <b>Geo Fence</b>
+                              </span>
+                              <span className="mx-2">
+                                {shift.geo_fence ? (
+                                  <CheckOutlined
+                                    style={{
+                                      position: "relative",
+                                      color: "green",
+                                      bottom: "3px",
+                                    }}
+                                  />
+                                ) : (
+                                  <CloseOutlined
+                                    style={{
+                                      position: "relative",
+                                      color: "red",
+                                      bottom: "3px",
+                                    }}
+                                  />
+                                )}
+                              </span>
+                            </div>
+                            <div className="col-md-6">
+                              <span>
+                                <b>Start Date</b>
+                              </span>
+                              <span className="mx-2">{shift.start_date}</span>
+                            </div>
+                            <div className="col-md-6">
+                              <span>
+                                <b>End Date</b>
+                              </span>
+                              <span className="mx-2">{shift.end_date}</span>
+                            </div>
+                            <div className="col-md-6">
+                              <span>
+                                <b>Start Time</b>
+                              </span>
+                              <span className="mx-2">{shift.start_time}</span>
+                            </div>
+                            <div className="col-md-6">
+                              <span>
+                                <b>End Time</b>
+                              </span>
+                              <span className="mx-2">{shift.end_time}</span>
+                            </div>
                           </div>
-                          <div className="col-md-6">
-                            <span>
-                              <b>Geo Fence</b>
-                            </span>
-                            <span className="mx-2">
-                              {shift.geo_fence ? (
-                                <CheckOutlined
-                                  style={{
-                                    position: "relative",
-                                    color: "green",
-                                    bottom: "3px",
-                                  }}
-                                />
-                              ) : (
-                                <CloseOutlined
-                                  style={{
-                                    position: "relative",
-                                    color: "red",
-                                    bottom: "3px",
-                                  }}
-                                />
-                              )}
-                            </span>
-                          </div>
-                          <div className="col-md-6">
-                            <span>
-                              <b>Start Date</b>
-                            </span>
-                            <span className="mx-2">{shift.start_date}</span>
-                          </div>
-                          <div className="col-md-6">
-                            <span>
-                              <b>End Date</b>
-                            </span>
-                            <span className="mx-2">{shift.end_date}</span>
-                          </div>
-                          <div className="col-md-6">
-                            <span>
-                              <b>Start Time</b>
-                            </span>
-                            <span className="mx-2">{shift.start_time}</span>
-                          </div>
-                          <div className="col-md-6">
-                            <span>
-                              <b>End Time</b>
-                            </span>
-                            <span className="mx-2">{shift.end_time}</span>
-                          </div>
-                        </div>
-                      </Card>
-                      {/* <Crude 
+                        </Card>
+                        {/* <Crude 
                       style={{cursor:"pointer"}}
                         
                        className="allholiCard" variant="outlined">
@@ -2277,18 +2363,21 @@ console.log(todayDateString);
                           </div>
                         </CardContent>
                       </Crude> */}
-                    </div>
-                    // <Card onClick={() => {
-                    //   setTitle(shift.shiftTitle)
-                    //   setColor(shift.shiftColor)
-                    //   setstartTime(shift.startTime)
-                    //   setendTime(shift.endTime)
+                      </div>
+                      // <Card onClick={() => {
+                      //   setTitle(shift.shiftTitle)
+                      //   setColor(shift.shiftColor)
+                      //   setstartTime(shift.startTime)
+                      //   setendTime(shift.endTime)
 
-                    // }} title={shift.shiftTitle} bordered={true}>
-                    //   Click to Add
-                    // </Card>
-                  ))}
-                </div> : <h4>Do Not Have Permission</h4>}
+                      // }} title={shift.shiftTitle} bordered={true}>
+                      //   Click to Add
+                      // </Card>
+                    ))}
+                  </div>
+                ) : (
+                  <h4>Do Not Have Permission</h4>
+                )}
               </div>
             </MuiPickersUtilsProvider>
           </>
@@ -2333,7 +2422,6 @@ console.log(todayDateString);
             onFocusChange={handleFocusChange}
           />
         </div> */}
-
       </Modal>
       <DeleteModal
         HideModal={() => setdeleteModal(false)}
@@ -2343,10 +2431,7 @@ console.log(todayDateString);
         reload={() => getTemplates()}
         url={`${baseUrl}/mgmt/rota-shift-templates/${templateId}`}
       />
-      <CustomModal
-        open={custom}
-        close={() => setCustom(false)}
-      />
+      <CustomModal open={custom} close={() => setCustom(false)} />
     </div>
   );
 }

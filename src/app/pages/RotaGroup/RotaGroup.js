@@ -13,7 +13,7 @@ import DeleteModal from '../../components/DeleteModal/DeleteModal';
 import { Spinner } from 'react-bootstrap';
 import { PremissionChecker } from '../../../services/PremissionChecker';
 import { useSelector } from 'react-redux';
-
+import SettingModal from '../../components/settingmodal/SettingModal'
 
 
 
@@ -24,6 +24,7 @@ const RotaGroup = () => {
 
     const [fetchLoading, setFetchloading] = useState(false)
     const [modal1Open, setModal1Open] = useState(false);
+    const [settingmodal, setSettingmodal] = useState(false);
     const [editModal, setEditModal] = useState(false);
     const [loading, setLoading] = useState(false);
     const [groupList, setgroupList] = useState([])
@@ -150,6 +151,15 @@ const RotaGroup = () => {
             <Card>
                 <CardHeader title="Rota Planner">
                     <CardHeaderToolbar>
+                    <button
+                            type="button"
+                            className="btn btn-primary mx-3"
+                            onClick={() => {
+                                setSettingmodal(true)
+                            }}
+                        >
+                            Setting
+                        </button>
                     {
                             PremissionChecker(user,"rota.create")?
                         <button
@@ -240,6 +250,11 @@ const RotaGroup = () => {
 
             </Modal>
 
+            <SettingModal
+            open={settingmodal}
+            onHide={() => setSettingmodal(false)}
+            onOk={() => formik.handleSubmit()}
+            />
             <UpdateGroup
                 open={editModal}
                 selectedObject={selectedObject}
