@@ -67,6 +67,8 @@ const EditDrawer = ({
     const [startTime, setstartTime] = useState(object.start ? object.start : new Date(currentDate1))
     const [endTime, setendTime] = useState(object.end ? object.end : new Date(currentDate2))
     const [isfullDay, setIsFullday] = useState(object.full_day == "1" ? true : false)
+    const [hideShow, setHideShow] = useState(object.hide == "1" ? true : false)
+
     const [isGeoFence, setIsGeoFence] = useState(object.isGeoFense)
     const [draft, setDraft] = useState(object.draft == "1" ? true : false)
     const [addLoading, setAddLoading] = useState(false)
@@ -76,7 +78,7 @@ const EditDrawer = ({
     const [myDefUser, setMydefUser] = React.useState();
     const [defaultColor,setDefaultColor ] = React.useState(defColor);
 
- 
+ console.log()
 
     useEffect(() => {
         // This code will only run once on the initial mount of the component
@@ -106,6 +108,7 @@ const EditDrawer = ({
         setAddress(object.address)
         setDraft(object.draft == "1" ? true : false)
         setIsFullday(object.full_day == "1" ? true : false)
+        setHideShow(object.hide == "1" ? true : false)
         setColor(object.color)
     }, [object.date, object.start, object.end, object.title, object.isGeoFense, object.address, object.color]);
 
@@ -208,7 +211,9 @@ const EditDrawer = ({
             latitude: isGeoFence ? latitude : null,
             longitude: isGeoFence ? longitude : null,
             address: isGeoFence ? address : null,
-            draft: draft ? 1 : 0
+            draft: draft ? 1 : 0,
+      hide_time:hideShow==true?1:0,
+
         }
 
 
@@ -222,7 +227,9 @@ const EditDrawer = ({
             latitude: isGeoFence ? latitude : null,
             longitude: isGeoFence ? longitude : null,
             address: isGeoFence ? address : null,
-            draft: draft ? 1 : 0
+            draft: draft ? 1 : 0,
+           hide_time:hideShow==true?1:0,
+
             // start_time: startTime ? formetTime(startTime) : object.start_time,
             // end_time: endTime ? formetTime(endTime) : object.end_time,
         }
@@ -462,6 +469,15 @@ const EditDrawer = ({
                         </div>
                         :
                         <>
+                              <div className="d-flex align-items-center col-md-12">
+                              <span>Hide Show Time</span>
+                                        <Switch
+                                            checked={hideShow}
+                                            defaultChecked={object.hide}
+                                            className='ml-3'
+                                            onChange={(checked) => setHideShow(checked)}
+                                        />
+                </div>
                             <MuiPickersUtilsProvider utils={DateFnsUtils}>
 
                                 <div className='row d-flex justify-content-around m-3'>

@@ -328,3 +328,9 @@
   flex-direction: column !important;
 
 }
+.givingopecity{
+  opacity: 0.3 !important;
+}
+.css-1okebmr-indicatorSeparator{
+  display: none !important;
+}
