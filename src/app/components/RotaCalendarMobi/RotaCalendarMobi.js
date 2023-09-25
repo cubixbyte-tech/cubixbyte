@@ -205,6 +205,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [dataPayload, setDataPayload] = useState([]);
    const [deleteShiftModal,setDeleteShiftModal]=useState(false)
    const [deleteShifts,setDeleteShifts]=useState([])
+   const [titlesArry,setTitlesArray]=useState([])
   // api data states
 
   const [eventList, setEventList] = useState([]);
@@ -219,8 +220,34 @@ function RotaCalendarMobi({ rotaId }) {
     getAllUsers();
     getTemplates();
     getNext7Years()
+    getAllTitle()
   }, []);
+  const getAllTitle = () => {
+    // setloading(true);
+    fetch(`${baseUrl}/mgmt/shift-titles`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
 
+      .then((data) => {
+        let arr=[{label:'Other',value:"Other"}]
+        // setloading(false);
+        data.payload.map((item)=>{
+          arr.push({label:item.title,value:item.title})
+        })
+        setTitlesArray(arr)
+      })
+
+      .catch((err) => {
+        // setloading(false);
+        console.log(err);
+      });
+  };
   const getAllUsers = () => {
     fetch(`${baseUrl}/mgmt/rotas/${rotaId}/assigned-users`, {
       method: "GET",
@@ -1880,7 +1907,7 @@ const publishCurrentShifts=()=>{
                   <Select
                     defaultValue={selectedOption}
                     onChange={handleTiming}
-                    options={timing}
+                    options={titlesArry}
                   />
                 </div>
                 {showTextBox && (
