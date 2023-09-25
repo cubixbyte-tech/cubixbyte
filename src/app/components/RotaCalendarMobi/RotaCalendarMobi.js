@@ -65,6 +65,7 @@ import { Card as Crude, CardContent } from "@material-ui/core";
 import { toAbsoluteUrl } from "../../../_metronic/_helpers";
 import DeleteModal from "../DeleteModal/DeleteModal";
 import CustomModal from "../CustomModal/CustomModal";
+import DeleteShift from "./DeleteShift";
 const { Option } = AntSelect;
 const { TextArea } = Input;
 
@@ -137,6 +138,10 @@ function RotaCalendarMobi({ rotaId }) {
   const [endRepeatDate, setEndRepeatDate] = useState('')
   const [hideShow, setHideShow] = useState(false)
   const [next7ear, setNext7Year] = useState('')
+  const [ableStartDate,setAbleStartDate]=useState('')
+  const [ableEndDate,setAbleEndDate]=useState('')
+  const [publishShiftModal,setPublishShiftModal]=useState(false)
+  const [publishShiftArray,setPublishShiftArray]=useState(false)
   const [calView, setCalView] = React.useState({
     calendar: { labels: true },
   });
@@ -198,7 +203,8 @@ function RotaCalendarMobi({ rotaId }) {
   const [currentDate, setCurrentDate] = useState("");
   const [templates, setTemplates] = useState([]);
   const [dataPayload, setDataPayload] = useState([]);
-
+   const [deleteShiftModal,setDeleteShiftModal]=useState(false)
+   const [deleteShifts,setDeleteShifts]=useState([])
   // api data states
 
   const [eventList, setEventList] = useState([]);
@@ -1396,6 +1402,97 @@ function RotaCalendarMobi({ rotaId }) {
 
     }
   }
+const deleteCurrentShifts=()=>{
+  // console.log(eventList,"eventlist--------")
+  // console.log(ableStartDate,"able start date")
+  // console.log(ableEndDate,"able end date")
+
+  if(ableStartDate=='' && ableEndDate==''){
+    if(type=='week'){
+      const startDate = new Date();
+      const dayOfWeek = startDate.getDay();
+    startDate.setDate(startDate.getDate() - dayOfWeek);
+  
+    const endDate = new Date();
+    endDate.setDate(endDate.getDate() + (6 - dayOfWeek));
+
+    const filteredArr = eventList.filter(item => {
+      const itemDate = new Date(item.date);
+      return itemDate >= startDate && itemDate <= endDate;
+    });
+    console.log(filteredArr,"this is filter array");
+
+    setDeleteShifts(filteredArr)
+   setDeleteShiftModal(true)
+
+    }
+    // if(type=='month'){
+    //   const monthStartDate=new Date(date.getFullYear(), date.getMonth(), 1);
+    //   const nextMonth = new Date(date.getFullYear(), date.getMonth() + 1, 1);
+    //   const monthEndDate= new Date(nextMonth - 1);
+
+    //   const 
+    // }
+  
+  }else{
+    const filteredArr = eventList.filter(item => {
+      const itemDate = new Date(item.date);
+      return itemDate >= ableStartDate && itemDate < ableEndDate;
+    });
+    setDeleteShifts(filteredArr)
+    console.log(filteredArr,"this is filter array");
+   setDeleteShiftModal(true)
+  }
+
+ 
+
+}
+const publishCurrentShifts=()=>{
+  console.log(eventList,"eventlist--------")
+  console.log(ableStartDate,"able start date")
+  console.log(ableEndDate,"able end date")
+
+  if(ableStartDate=='' && ableEndDate==''){
+    if(type=='week'){
+      const startDate = new Date();
+      const dayOfWeek = startDate.getDay();
+    startDate.setDate(startDate.getDate() - dayOfWeek);
+  
+    const endDate = new Date();
+    endDate.setDate(endDate.getDate() + (6 - dayOfWeek));
+
+    const filteredArr = eventList.filter(item => {
+      const itemDate = new Date(item.date);
+      return itemDate >= startDate && itemDate <= endDate && item.draft=="1";
+    });
+    console.log(filteredArr,"this is filter array");
+
+    setPublishShiftArray(filteredArr)
+   setPublishShiftModal(true)
+
+    }
+    // if(type=='month'){
+    //   const monthStartDate=new Date(date.getFullYear(), date.getMonth(), 1);
+    //   const nextMonth = new Date(date.getFullYear(), date.getMonth() + 1, 1);
+    //   const monthEndDate= new Date(nextMonth - 1);
+
+    //   const 
+    // }
+  
+  }else{
+    const filteredArr = eventList.filter(item => {
+      const itemDate = new Date(item.date);
+      return itemDate >= ableStartDate && itemDate < ableEndDate && item.draft=="1";
+    });
+    console.log(filteredArr,"this is filter array");
+    setPublishShiftArray(filteredArr)
+    setPublishShiftModal(true)
+  }
+
+ 
+
+}
+
   return (
     <div className="">
       <div className="row">
@@ -1445,6 +1542,11 @@ function RotaCalendarMobi({ rotaId }) {
             unCheckedChildren="Move"
           />
         </div> : ''}
+       <div className="col-md-2 mt-7">
+       <button onClick={deleteCurrentShifts} className="btn btn-primary">
+            Delete Shifts
+          </button>
+        </div> 
 
         {PremissionChecker(user, "rota_shift.create") ? <div
           onClick={() => setIsDrawerOpen(true)}
@@ -1453,7 +1555,7 @@ function RotaCalendarMobi({ rotaId }) {
           <button className="btn btn-primary">Add shift</button>
         </div> : ''}
         <div className="col-md-2 text-right mt-7">
-          <button onClick={onPublishClick} className="btn btn-primary">
+          <button onClick={publishCurrentShifts} className="btn btn-primary">
             Publish
           </button>
         </div>
@@ -1471,12 +1573,23 @@ function RotaCalendarMobi({ rotaId }) {
             // height={'100%'}
             width={"100%"}
             theme="ios"
+            onPageChange={(e,w)=>{
+              console.log(w,"dateeeeee")
+              console.log(e,"date----->")
+              setAbleStartDate(e.firstDay)
+              setAbleEndDate(e.lastDay)
+            }}
+              
+            // onSelectedDateChange={(e,w)=>{
+            //   console.log(w,"dateeeeee")
+            //   console.log(e,"date----->")}}
             calendarHeight={200}
             themeVariant={theme}
             view={{
               timeline: {
                 type: type,
                 eventList: true,
+
               },
               // schedule:{
               //     type:'week',
@@ -1594,6 +1707,7 @@ function RotaCalendarMobi({ rotaId }) {
             invalidateEvent="strict"
             invalid={invalid}
             colors={holidaysColor}
+        
 
           />
         </div>
@@ -2290,6 +2404,23 @@ function RotaCalendarMobi({ rotaId }) {
         method="DELETE"
         reload={() => getTemplates()}
         url={`${baseUrl}/mgmt/rota-shift-templates/${templateId}`}
+      />
+      <DeleteShift
+        HideModal={() => setDeleteShiftModal(false)}
+        visible={deleteShiftModal}
+        shifts={deleteShifts}
+        reload={() => getRotaCalendar()}
+        url={`${baseUrl}/mgmt/custom-destroy-rota-shifts`}
+      />
+      <DeleteShift
+        HideModal={() => setPublishShiftModal(false)}
+        visible={publishShiftModal}
+        shifts={publishShiftArray}
+        msg={'Are You Sure You Want To Publish'}
+        title="Publish"
+        button="Publish"
+        reload={() => getRotaCalendar()}
+        url={`${baseUrl}/mgmt/custom-publish-rota-shifts`}
       />
       <CustomModal
         open={custom}
