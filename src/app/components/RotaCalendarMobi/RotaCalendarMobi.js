@@ -721,6 +721,11 @@ function RotaCalendarMobi({ rotaId }) {
   };
 
   const CheckerEvent = () => {
+    if (selectedOption == '') {
+      toast.error(`Title is required`)
+      return
+    }
+
     setlocError("");
     if (onLeaveToday) {
       setConfirmModal(true);
@@ -1860,7 +1865,6 @@ function RotaCalendarMobi({ rotaId }) {
                   <Switch
                     value={hideShow}
                     onChange={(check) => {
-                      console.log("Checking", check.target.checked);
                       setHideShow(check.target.checked);
                     }}
                     color="primary"
@@ -1873,9 +1877,7 @@ function RotaCalendarMobi({ rotaId }) {
             <MuiPickersUtilsProvider utils={DateFnsUtils}>
               <div className="row d-flex justify-content-around m-3">
                 <div className="d-flex align-items-center col-md-8">
-
                   <RsuitePicker value={[startDate, endDate]} onChange={handlePickerChange} defaultValue={[startDate, endDate]} />
-
                 </div>
                 <div className="d-flex align-items-center col-md-4">
                   <FormControlLabel
@@ -2336,6 +2338,7 @@ function RotaCalendarMobi({ rotaId }) {
       <ConfirmModal
         title={"This User is on Leave Today Do you want to create shift anyway?"}
         btnText={'Create Anyway'}
+        modelTitle={'Shift Confirmation'}
         modalVisible={confirmModal}
         hideModal={() => setConfirmModal(false)}
         onClickAnyWay={saveEvent}
@@ -2343,6 +2346,7 @@ function RotaCalendarMobi({ rotaId }) {
       <ConfirmModal
         title={`Are you sure you want to publish this?`}
         btnText={'Publish'}
+        modelTitle={'Dail Publish'}
         modalVisible={confirmPublishModal}
         hideModal={() => setConfirmPublishModal(false)}
         onClickAnyWay={publishDay}

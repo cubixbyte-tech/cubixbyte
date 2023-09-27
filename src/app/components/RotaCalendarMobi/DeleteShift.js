@@ -99,7 +99,7 @@ const DeleteShift = ({
                                 <button
                                     onClick={HideModal}
                                     className='btn btn-secondary'>
-                                    Close
+                                    Cancel
                                 </button>
 
                                 <button

@@ -405,6 +405,7 @@ export default function UsersList() {
       .then((data) => {
         if (data.metadata.success) {
           setaddModal(false);
+          setSelectedDays([])
           toast.success(data.metadata.message);
           setactionsLoading(false);
           getAllBrands();

@@ -7,7 +7,7 @@ const ConfirmModal = ({
     onClickAnyWay,
     title,
     btnText,
-    
+    modelTitle
 }) => {
 
 
@@ -16,8 +16,10 @@ const ConfirmModal = ({
             centered
             show={modalVisible}
 
+
         >
             <Modal.Header>
+                <Modal.Title>{modelTitle}</Modal.Title>
             </Modal.Header>
             <Modal.Body>
                 {title}

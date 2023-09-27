@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Modal } from 'antd';
 import { toast } from 'react-hot-toast';
 import Alert from 'react-bootstrap/Alert';
@@ -23,6 +23,7 @@ function SettingModal({ open, onHide }) {
     getAllTitle();
   }, []);
   const onTitleChange = (event) => {
+    setError(null)
     const newValue = event.target.value;
     setTitle(newValue);
   };
@@ -42,28 +43,28 @@ function SettingModal({ open, onHide }) {
         // Define a custom formatter function to render the delete icon
         return (
           <>
-                 <a
-           title="Edit customer"
-           className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
-            onClick={() => openEdit(row)}
-         >
-           <span className="svg-icon svg-icon-md svg-icon-primary">
-             <SVG
-               src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
-             />
-           </span>
-         </a>
-          <a
-          title="Delete customer"
-          className="btn btn-icon btn-light btn-hover-danger btn-sm"
-          onClick={() => opendeleteModal(row.id)}
-        >
-          <span className="svg-icon svg-icon-md svg-icon-danger">
-            <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
-          </span>
-        </a>
-    
-         </>
+            <a
+              title="Edit customer"
+              className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
+              onClick={() => openEdit(row)}
+            >
+              <span className="svg-icon svg-icon-md svg-icon-primary">
+                <SVG
+                  src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
+                />
+              </span>
+            </a>
+            <a
+              title="Delete customer"
+              className="btn btn-icon btn-light btn-hover-danger btn-sm"
+              onClick={() => opendeleteModal(row.id)}
+            >
+              <span className="svg-icon svg-icon-md svg-icon-danger">
+                <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
+              </span>
+            </a>
+
+          </>
         );
       },
       // formatter: columnFormatters.RolesFormatter,
@@ -71,7 +72,7 @@ function SettingModal({ open, onHide }) {
       //   // user: user,
       //   // attachPermissions: (item, i) => openAttachModal(item, i),
       //   // openEditCustomerDialog: (item) => openEdit(item),
-        
+
       //    openDeleteCustomerDialog: (id) => opendeleteModal(id),
       // },
       classes: "text-right pr-0",
@@ -85,7 +86,7 @@ function SettingModal({ open, onHide }) {
     setTitle(item.title);
     setSelectedObj(item);
     seteditModal(true);
-   
+
   };
   const opendeleteModal = (id) => {
     setSelectedId(id);
@@ -110,7 +111,7 @@ function SettingModal({ open, onHide }) {
         let newTitle = data.payload;
         data.payload.map((item, i) => {
           // item["isLoading"] = false;
-          item["sr_no"] = i+1;
+          item["sr_no"] = i + 1;
           newTitle[i] = item;
         });
         console.log("ne", newTitle);
@@ -122,6 +123,13 @@ function SettingModal({ open, onHide }) {
       });
   };
   const onOk = () => {
+
+    if (title == "") {
+      let arr = []
+      arr.push("Please enter title")
+      setError(arr)
+      return
+    }
     setLoading(true);
     setError(null);
 
@@ -130,8 +138,8 @@ function SettingModal({ open, onHide }) {
     };
 
     let url = editModal
-    ? `mgmt/shift-titles/${selectedObj.id}?_method=PUT`
-    : "mgmt/shift-titles";
+      ? `mgmt/shift-titles/${selectedObj.id}?_method=PUT`
+      : "mgmt/shift-titles";
     setTimeout(() => {
       fetch(`${baseUrl}/${url}`, {
         method: 'POST',
@@ -148,8 +156,11 @@ function SettingModal({ open, onHide }) {
             getAllTitle()
             setTitle('');
             seteditModal(false);
-          } else {
-            toast.error('An error occurred.');
+            setError(null)
+          } else if (!data.metadata.success) {
+            Object.values(data.metadata.message).map(msg => {
+              toast.error(msg);
+            })
           }
         })
         .catch((err) => {
@@ -165,12 +176,16 @@ function SettingModal({ open, onHide }) {
   return (
     <div>
       <Modal
-        title={editModal ? "Edit Title" : "Add new Title"}
+        title={editModal ? "Edit Title" : "Add New Title"}
         isEdit={editModal ? true : false}
         centered
         open={open}
         okText={editModal ? "Edit" : "Add "}
         onOk={onOk}
+        afterClose={() => {
+          seteditModal(false)
+          setTitle('')
+        }}
         confirmLoading={loading}
         onCancel={onHide}
       >
@@ -186,6 +201,7 @@ function SettingModal({ open, onHide }) {
             <input
               placeholder="Title"
               type="text"
+              required
               value={title}
               onChange={onTitleChange}
               className={`form-control form-control-solid h-auto py-5 px-6`}
@@ -193,7 +209,7 @@ function SettingModal({ open, onHide }) {
             />
           </div>
         </form>
-         <BootstrapTable
+        <BootstrapTable
           wrapperClasses="table-responsive"
           bordered={false}
           classes="table table-head-custom table-vertical-center overflow-hidden"
@@ -202,7 +218,7 @@ function SettingModal({ open, onHide }) {
           data={data}
           columns={columns}
           defaultSorted={uiHelpers.defaultSorted}
-        ></BootstrapTable> 
+        ></BootstrapTable>
       </Modal>
       <DeleteModal
         HideModal={() => setdeleteModal(false)}
