@@ -340,7 +340,7 @@ const CustomerEditSchema = Yup.object().shape({
                       name="contact"
                       component={Input}
                       type="text"
-                      placeholder="Contact number"
+                      placeholder="Enter Contact number"
                     // maxLength={120}
                     />
                   </div>
@@ -351,7 +351,7 @@ const CustomerEditSchema = Yup.object().shape({
                       name="emergency_contact"
                       component={Input}
                       type="text"
-                      placeholder="Emergency Contact number"
+                      placeholder="Enter Emergency Contact number"
                     // maxLength={120}
                     />
                   </div>

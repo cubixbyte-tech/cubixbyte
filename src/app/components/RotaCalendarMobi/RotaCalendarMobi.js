@@ -749,7 +749,7 @@ function RotaCalendarMobi({ rotaId }) {
 
     const data = {
       // user_id: selectedResource,
-      title: selectedOption,
+      title: selectedOption=='Other'?title:selectedOption,
       // date: formatedDate,
       start_date: formatStartDate || "",
       end_date: formatEndDate || '',
@@ -777,7 +777,7 @@ function RotaCalendarMobi({ rotaId }) {
 
     const data2 = {
       // user_id: selectedResource,
-      title: selectedOption,
+      title: selectedOption=='Other'?title:selectedOption,
       // date: formatedDate,
       start_date: formatStartDate || "",
       end_date: formatEndDate || '',
@@ -1258,7 +1258,7 @@ function RotaCalendarMobi({ rotaId }) {
 
   // Custom option component to display color and label
   const CustomOption = ({ innerProps, label, data }) => (
-    <div {...innerProps} style={{ display: "flex", alignItems: "center" }}>
+    <div {...innerProps} style={{ display: "flex", alignItems: "center" ,cursor:'pointer'}}>
       <div
         style={{
           padding: 10,
@@ -1944,7 +1944,7 @@ function RotaCalendarMobi({ rotaId }) {
                     <label className="mt-2">Enter Title</label>
                     <textarea
                       //  value={selectedOption}
-                      onChange={(e) => setSelectedOption(e.target.value)}
+                      onChange={(e) => setTitle(e.target.value)}
                       rows={4}
                       className="form-control"
                       placeholder="Shift title"
