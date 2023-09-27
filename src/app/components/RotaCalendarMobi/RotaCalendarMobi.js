@@ -721,11 +721,6 @@ function RotaCalendarMobi({ rotaId }) {
   };
 
   const CheckerEvent = () => {
-    if (selectedOption == '') {
-      toast.error(`Title is required`)
-      return
-    }
-
     setlocError("");
     if (onLeaveToday) {
       setConfirmModal(true);
@@ -889,7 +884,7 @@ function RotaCalendarMobi({ rotaId }) {
     let formatedEndTime = moment(endTime).format("HH:mm:ss");
 
     const data = {
-      title: title,
+      title: selectedOption,
       start_date: formatStartDate || "",
       end_date: formatEndDate || '',
       full_day: 0,
@@ -902,6 +897,8 @@ function RotaCalendarMobi({ rotaId }) {
       address: isGeoFence ? address : null,
       draft: draft ? 1 : 0,
       user_ids: selectedUsers,
+      hide_time: hideShow == true ? 1 : 0,
+
     };
 
     let s = `${new Date(startTime).getHours()}:${new Date(
@@ -912,7 +909,7 @@ function RotaCalendarMobi({ rotaId }) {
     ).getMinutes()}:${new Date(endTime).getSeconds()}`;
 
     const data2 = {
-      title: title,
+      title: selectedOption,
       start_date: formatStartDate || "",
       end_date: formatEndDate || '',
       full_day: 1,
@@ -924,6 +921,8 @@ function RotaCalendarMobi({ rotaId }) {
       draft: draft ? 1 : 0,
       start_time: formatedStartTime,
       user_ids: selectedUsers,
+      hide_time: hideShow == true ? 1 : 0,
+
     };
 
     console.log(data);
@@ -1681,9 +1680,11 @@ function RotaCalendarMobi({ rotaId }) {
               const formattedMonth = currentMonth < 10 ? `0${currentMonth}` : currentMonth;
               const formattedMonth2 = currentMonth2 < 10 ? `0${currentMonth2}` : currentMonth2;
 
+              const formtedDay1 = currentDate.getDate() < 10 ? `0${currentDate.getDate()}` : currentDate.getDate()
+              const formtedDay2 = new Date(e.lastDay).getDate() < 10 ? `0${new Date(e.lastDay).getDate()}` : new Date(e.lastDay).getDate()
 
-              const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${currentDate.getDate() + 1}`;
-              const finalEndDate = `${new Date(e.lastDay).getFullYear()}-${formattedMonth2}-${new Date(e.lastDay).getDate()}`;
+              const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${formtedDay1 + 1}`;
+              const finalEndDate = `${new Date(e.lastDay).getFullYear()}-${formattedMonth2}-${formtedDay2}`;
               console.log("fianl start date", finalStartDate)
               console.log("fianl end date", finalEndDate)
               setNewStartDate(finalStartDate)
@@ -2383,7 +2384,7 @@ function RotaCalendarMobi({ rotaId }) {
         HideModal={() => setPublishShiftModal(false)}
         visible={publishShiftModal}
         shifts={publishShiftArray}
-        msg={'Are You Sure You Want To Publish'}
+        msg={'Are you sure you want to publish'}
         title="Publish"
         start_date={newStartDate}
         end_date={newEndDate}

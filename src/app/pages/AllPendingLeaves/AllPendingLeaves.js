@@ -476,7 +476,7 @@ export default function AllPendingLeaves() {
 
       >
         <Modal.Header>
-          <Modal.Title>Are You Sure You Want To Approve This Leave?</Modal.Title>
+          <Modal.Title>Are you sure you want to approve this leave?</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <div className="row">
