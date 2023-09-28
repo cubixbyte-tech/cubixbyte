@@ -264,6 +264,7 @@ const EditDrawer = ({
         }).then(res => res.json())
             .then((data) => {
                 if (data.metadata.success) {
+        setDefaultColor('')
                     toast.success(data.metadata.message)
                     setAddLoading(false)
                     hideDrawer()
