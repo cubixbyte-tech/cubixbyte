@@ -825,6 +825,7 @@ function RotaCalendarMobi({ rotaId }) {
           setendTime(currentDate2.getTime());
           setTitle("");
           setShowEndDate("");
+          setSelectedOption('')
           setShowStartDate("");
           setEndRepeat(false)
           setEndDate(null);
@@ -1941,7 +1942,7 @@ function RotaCalendarMobi({ rotaId }) {
                 </div>
                 {showTextBox && (
                   <div className="col-md-12">
-                    <label className="mt-2">Enter Title</label>
+                    <label className="mt-2">Enter Title <span className='text-danger'>*</span></label>
                     <textarea
                       //  value={selectedOption}
                       onChange={(e) => setTitle(e.target.value)}

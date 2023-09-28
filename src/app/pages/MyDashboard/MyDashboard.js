@@ -26,11 +26,11 @@ const MyDashboard = () => {
       const authtoken = localStorage.getItem("userToken");
 
 useEffect(() => {
-  getUserlst()
-  getHolidayGroups()
-  getRotaGroups()
-  getDepatments()
-  pendingLeaves()
+  // getUserlst()
+  // getHolidayGroups()
+  // getRotaGroups()
+  // getDepatments()
+  // pendingLeaves()
 }, [])
 
 

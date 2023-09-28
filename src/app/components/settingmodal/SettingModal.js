@@ -125,9 +125,10 @@ function SettingModal({ open, onHide }) {
   const onOk = () => {
 
     if (title == "") {
-      let arr = []
-      arr.push("Please enter title")
-      setError(arr)
+      toast.error('Please Enter Title')
+      // let arr = []
+      // arr.push("Please enter title")
+      // setError(arr)
       return
     }
     setLoading(true);
@@ -190,13 +191,13 @@ function SettingModal({ open, onHide }) {
         onCancel={onHide}
       >
         <form className="form fv-plugins-bootstrap fv-plugins-framework">
-          {error ? (
+          {/* {error ? (
             error.map((err, index) => (
               <Alert key={index} variant={'danger'}>
                 {err}
               </Alert>
             ))
-          ) : null}
+          ) : null} */}
           <div className="form-group fv-plugins-icon-container">
             <input
               placeholder="Title"
