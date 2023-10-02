@@ -18,6 +18,8 @@ import moment from "moment";
 import { useSelector } from 'react-redux';
 import { PremissionChecker } from '../../../services/PremissionChecker';
 import Select from 'react-select'
+import DeleteRecureModal from '../DeleteRecureModal/DeleteRecureModal';
+import UpdateRecureModal from '../UpdateRecureModal/UpdateRecureModal';
 const { TextArea } = Input;
 const { RangePicker } = DatePicker;
 const EditDrawer = ({
@@ -77,6 +79,8 @@ const EditDrawer = ({
     const [selectedDate, setSelectedDate] = React.useState(object.date);
     const [myDefUser, setMydefUser] = React.useState();
     const [defaultColor,setDefaultColor ] = React.useState(defColor);
+    const [reCureDeleteModal,setReCureDeleteModal]=useState(false)
+    const [reCureEditModal,setReCureEditModal]=useState(false)
 
  console.log()
 
@@ -181,7 +185,7 @@ const EditDrawer = ({
 
 
 
-    const saveEvent = () => {
+    const saveEvent = (future) => {
 
         setAddLoading(true)
         // let stime = `${new Date(startTime).getHours()}:${new Date(startTime).getMinutes()}:${new Date(startTime).getSeconds()}`
@@ -213,6 +217,7 @@ const EditDrawer = ({
             address: isGeoFence ? address : null,
             draft: draft ? 1 : 0,
       hide_time:hideShow==true?1:0,
+      future_shifts_edit:future
 
         }
 
@@ -229,6 +234,7 @@ const EditDrawer = ({
             address: isGeoFence ? address : null,
             draft: draft ? 1 : 0,
            hide_time:hideShow==true?1:0,
+      future_shifts_edit:future
 
             // start_time: startTime ? formetTime(startTime) : object.start_time,
             // end_time: endTime ? formetTime(endTime) : object.end_time,
@@ -265,10 +271,11 @@ const EditDrawer = ({
             .then((data) => {
                 if (data.metadata.success) {
         setDefaultColor('')
-                    toast.success(data.metadata.message)
+                    setReCureEditModal(false)
                     setAddLoading(false)
                     hideDrawer()
                     reload()
+                    toast.success(data.metadata.message)
                 } else if (!data.metadata.success) {
                     Object.values(data.metadata.message).map(msg => {
                         toast.error(msg)
@@ -304,7 +311,31 @@ const EditDrawer = ({
     console.log("isfullDay", isfullDay);
 
     const removeEvent = () => {
-        fetch(`${baseUrl}/mgmt/rota-shifts/${object.id}`, {
+    
+            fetch(`${baseUrl}/mgmt/rota-shifts/${object.id}`, {
+                method: 'DELETE',
+                headers: {
+                    Authorization: `Bearer ${authtoken}`,
+                }
+            }).then(res => res.json())
+                .then((data) => {
+                    if (data.metadata.success) {
+                        toast.success(data.metadata.message)
+                        setReCureDeleteModal(false)
+                        hideDrawer()
+                        reload()
+                    } else if (!data.metadata.success) {
+                        Object.values(data.metadata.message).map(msg => {
+                            toast.error(msg)
+                        })
+                    }
+                })
+        
+      
+    }
+    const removeFutureShift = () => {
+    
+        fetch(`${baseUrl}/mgmt/delete-future-shifts/${object.id}`, {
             method: 'DELETE',
             headers: {
                 Authorization: `Bearer ${authtoken}`,
@@ -313,6 +344,7 @@ const EditDrawer = ({
             .then((data) => {
                 if (data.metadata.success) {
                     toast.success(data.metadata.message)
+                    setReCureDeleteModal(false)
                     hideDrawer()
                     reload()
                 } else if (!data.metadata.success) {
@@ -321,10 +353,15 @@ const EditDrawer = ({
                     })
                 }
             })
-    }
+    
+  
+}
 
 
 
+const handleClose=()=>{
+    setReCureDeleteModal(false)
+}
 
 
     const handleDateChange = (date) => {
@@ -435,7 +472,8 @@ const EditDrawer = ({
       };
       console.log(rotaUsers,"usered")
     return (
-        <Drawer
+        <>
+          <Drawer
             // title={currentDate}
             width={420}
             onClose={() =>{ 
@@ -709,7 +747,14 @@ const EditDrawer = ({
                                     {
                                         PremissionChecker(user,'rota_shift.update')?
                                         <Button
-                                        onClick={() => saveEvent()}
+                                        onClick={()=>{
+                                            if(object.isRe){
+                                                setReCureEditModal(true)
+                                           }else{
+                                            saveEvent(0)
+                                           }
+                                        }
+                                        }
                                         type="primary" success>
                                         Update
                                     </Button>
@@ -719,7 +764,14 @@ const EditDrawer = ({
                                    {
                                         PremissionChecker(user,'rota_shift.delete')?
                                     <Button
-                                        onClick={() => removeEvent()}
+                                        onClick={()=>{
+                                            if(object.isRe){
+                                                setReCureDeleteModal(true)
+                                           }else{
+                                            removeEvent()
+                                           }
+                                        }
+                                        }
                                         type="primary" danger>
                                         Delete
                                     </Button>
@@ -742,6 +794,12 @@ const EditDrawer = ({
 
 
         </Drawer>
+              <DeleteRecureModal futureDelete={removeFutureShift} singleDelete={removeEvent} open={reCureDeleteModal} close={handleClose}/>
+              <UpdateRecureModal singleUpdate={saveEvent} updateOpen={reCureEditModal} updateClose={()=>setReCureEditModal(false)}/>
+
+        </>
+
+      
     )
 }
 

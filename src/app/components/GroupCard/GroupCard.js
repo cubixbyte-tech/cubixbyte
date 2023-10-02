@@ -78,7 +78,7 @@ const GroupCard = ({
                     </ul>
                 </Dropdown.Menu>
 
-                <AssignUsers
+               {assignModal? <AssignUsers
                     permission={PremissionChecker(user, "rota.assign_user")}
                     getassignUrl={`${baseUrl}/mgmt/rotas/${item.id}/assigned-users`}
                     postassignUrl={`${baseUrl}/mgmt/rotas/${item.id}/assign-users`}
@@ -87,7 +87,7 @@ const GroupCard = ({
                     setModalVisibility={(bol) => setAssignModal(bol)}
                     refresh={refresh}
 
-                />
+                />:''}
 
             </Dropdown>
         )

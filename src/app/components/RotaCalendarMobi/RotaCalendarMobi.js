@@ -66,6 +66,8 @@ import { toAbsoluteUrl } from "../../../_metronic/_helpers";
 import DeleteModal from "../DeleteModal/DeleteModal";
 import CustomModal from "../CustomModal/CustomModal";
 import DeleteShift from "./DeleteShift";
+import DeleteRecureModal from "../DeleteRecureModal/DeleteRecureModal";
+import UpdateRecureModal from "../UpdateRecureModal/UpdateRecureModal";
 const { Option } = AntSelect;
 const { TextArea } = Input;
 
@@ -411,6 +413,8 @@ function RotaCalendarMobi({ rotaId }) {
             }`;
           userone["isFullDay"] =
             userone.full_day == "1" ? Boolean(true) : Boolean(false);
+          userone["isRe"] =
+            userone.recurring == "1" ? Boolean(true) : Boolean(false);
           userone["isGeoFense"] =
             userone.geo_fence == "1" ? Boolean(true) : Boolean(false);
           // userone['color'] = `#${getColor()}`
@@ -421,6 +425,8 @@ function RotaCalendarMobi({ rotaId }) {
           userone["draft"] = userone.draft;
 
           newShifts[userIndex] = userone;
+          delete userone.recurring;
+
         });
         // setInvalid(newArr)
         setholidaysColor(newArr.concat(holidays2))
@@ -1681,10 +1687,11 @@ function RotaCalendarMobi({ rotaId }) {
               const formattedMonth = currentMonth < 10 ? `0${currentMonth}` : currentMonth;
               const formattedMonth2 = currentMonth2 < 10 ? `0${currentMonth2}` : currentMonth2;
 
-              const formtedDay1 = currentDate.getDate() < 10 ? `0${currentDate.getDate()}` : currentDate.getDate()
+              const formtedDay1 = currentDate.getDate()+ 1 < 10 ? `0${currentDate.getDate()+ 1}` : currentDate.getDate()+ 1
+              console.log(formtedDay1,'day)ne')
               const formtedDay2 = new Date(e.lastDay).getDate() < 10 ? `0${new Date(e.lastDay).getDate()}` : new Date(e.lastDay).getDate()
 
-              const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${formtedDay1 + 1}`;
+              const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${formtedDay1}`;
               const finalEndDate = `${new Date(e.lastDay).getFullYear()}-${formattedMonth2}-${formtedDay2}`;
               console.log("fianl start date", finalStartDate)
               console.log("fianl end date", finalEndDate)
@@ -2397,6 +2404,7 @@ function RotaCalendarMobi({ rotaId }) {
         open={custom}
         close={() => setCustom(false)}
       />
+
     </div>
   );
 }
