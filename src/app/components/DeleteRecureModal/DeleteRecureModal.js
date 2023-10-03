@@ -48,7 +48,7 @@ const classes = useStyles();
            <button onClick={()=>singleDelete()} className='deleteRecureButton'>Delete This Shift Only</button>
            </div>
            <div>
-           <button onClick={()=>futureDelete()} className='deleteRecureButton'>Delete All Future Events</button>
+           <button onClick={()=>futureDelete()} className='deleteRecureButton'>Delete All Future Shifts</button>
            </div>
            <div>
            <button onClick={()=>close()} className='deleteRecureButton2'><b>Cancel</b></button>

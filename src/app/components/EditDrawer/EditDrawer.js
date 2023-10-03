@@ -277,15 +277,16 @@ const EditDrawer = ({
                     reload()
                     toast.success(data.metadata.message)
                 } else if (!data.metadata.success) {
-                    Object.values(data.metadata.message).map(msg => {
-                        toast.error(msg)
-                        setAddLoading(false)
-                    })
-                } else {
-                    toast.error(`Something went wrong`)
                     setAddLoading(false)
-
-                }
+                    if (Array.isArray(data.metadata.message)) {
+                      Object.values(data.metadata.message).map((msg) => {
+                        toast.error(msg);
+                      });
+                    } else {
+                      toast.error(data.metadata.message);
+                    }
+      
+                  }
             }).catch(err => {
                 console.log(err)
                 setAddLoading(false)
