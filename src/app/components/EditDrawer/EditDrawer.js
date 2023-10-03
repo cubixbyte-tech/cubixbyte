@@ -524,6 +524,7 @@ const handleClose=()=>{
                                     <div className='d-flex align-items-center col-md-8'>
                                         {/* <span>Date</span> */}
                                         <KeyboardDatePicker
+                                        disablePast={true}
                                             disableToolbar
                                             variant="inline"
                                             format="MM/dd/yyyy"
