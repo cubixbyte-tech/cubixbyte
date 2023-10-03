@@ -294,6 +294,7 @@ if(images==""){
                     <>
                       <label className='text-dark'>Image</label>
                       <input
+                      accept="image/png, image/jpeg"
                         // multiple={values.type == '1' ? true : false}
                         onChange={e => {
                           setimgError(false)
@@ -351,6 +352,7 @@ if(images==""){
                               </label>
                               <input
                                 style={{ display: "none" }}
+                      accept="image/png, image/jpeg"
                                 type="file"
                                 id={`fileImage${index}`}
                                 onChange={e => handleFileChange(index, e.target.files[0])}
