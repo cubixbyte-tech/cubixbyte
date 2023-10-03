@@ -2433,7 +2433,7 @@ function RotaCalendarMobi({ rotaId }) {
       <ConfirmModal
         title={`Are you sure you want to publish this?`}
         btnText={"Publish"}
-        modelTitle={"Dail Publish"}
+        modelTitle={"Publish"}
         modalVisible={confirmPublishModal}
         hideModal={() => setConfirmPublishModal(false)}
         onClickAnyWay={publishDay}
