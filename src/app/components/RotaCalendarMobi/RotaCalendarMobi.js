@@ -36,6 +36,7 @@ import { baseUrl } from "../../../services/config";
 import { toast } from "react-hot-toast";
 import collect from "collect.js";
 import { Switch as Switcher } from "antd";
+import { EyeInvisibleOutlined } from "@ant-design/icons";
 import { DateRangePicker } from "react-dates";
 import "react-dates/lib/css/_datepicker.css";
 import "react-dates/initialize";
@@ -45,6 +46,10 @@ import {
   KeyboardTimePicker,
   KeyboardDatePicker,
 } from "@material-ui/pickers";
+import { FiClock } from "react-icons/fi";
+import { TbClockX } from "react-icons/tb";
+import { AiOutlineCopy } from "react-icons/ai";
+import { PiArrowsCounterClockwiseBold } from "react-icons/pi";
 import DateFnsUtils from "@date-io/date-fns";
 import moment from "moment";
 import FormControlLabel from "@material-ui/core/FormControlLabel";
@@ -73,7 +78,7 @@ const { Option } = AntSelect;
 const { TextArea } = Input;
 
 const { RangePicker } = DatePicker;
-const {  beforeToday } =RsuitePicker;
+const { beforeToday } = RsuitePicker;
 
 function RotaCalendarMobi({ rotaId }) {
   console.log("ye id ", rotaId);
@@ -148,7 +153,8 @@ function RotaCalendarMobi({ rotaId }) {
   const [ableEndDate, setAbleEndDate] = useState("");
   const [publishShiftModal, setPublishShiftModal] = useState(false);
   const [publishShiftArray, setPublishShiftArray] = useState(false);
-
+  const [reCureEditModal,setReCureEditModal]=useState(false)
+  const [updateData,setUpdateData]=useState()
   // new states for delete shifts
 
   const [newStartDate, setNewStartDate] = useState("");
@@ -219,7 +225,8 @@ function RotaCalendarMobi({ rotaId }) {
   const [deleteShifts, setDeleteShifts] = useState([]);
   const [titlesArry, setTitlesArray] = useState([]);
   // api data states
-
+  const [isCopyPressed, setIsCopyPressed] = useState(false);
+  const [isUpdatePressed, setIsUpdatePressed] = useState(false);
   const [eventList, setEventList] = useState([]);
 
   const [usersList, setUsersList] = useState([]);
@@ -416,6 +423,8 @@ function RotaCalendarMobi({ rotaId }) {
             userone.full_day == "1" ? Boolean(true) : Boolean(false);
           userone["isRe"] =
             userone.recurring == "1" ? Boolean(true) : Boolean(false);
+          userone["hideTime"] =
+            userone.hide_time == "1" ? Boolean(true) : Boolean(false);
           userone["isGeoFense"] =
             userone.geo_fence == "1" ? Boolean(true) : Boolean(false);
           // userone['color'] = `#${getColor()}`
@@ -624,22 +633,21 @@ function RotaCalendarMobi({ rotaId }) {
   }, []);
   function isDateBeforeToday(targetDate) {
     const currentDate = new Date(); // Create a Date object for the current date
-  
+
     // Set the time portion of currentDate to midnight (00:00:00)
     currentDate.setHours(0, 0, 0, 0);
-  
+
     // Set the time portion of the targetDate to midnight (00:00:00)
     targetDate.setHours(0, 0, 0, 0);
-  
+
     // Compare the targetDate with the currentDate
     return targetDate < currentDate;
   }
   const onClickCell = React.useCallback((args) => {
-   
-    if(isDateBeforeToday(new Date(args.date))){
-      console.log(new Date(args.date))
-      toast.error("You Cannot Create Past Days Shift")
-   return
+    if (isDateBeforeToday(new Date(args.date))) {
+      console.log(new Date(args.date));
+      toast.error("You Cannot Create Past Days Shift");
+      return;
     }
     console.log(args.date, "todays");
     setStartDate(new Date(args.date));
@@ -1067,7 +1075,7 @@ function RotaCalendarMobi({ rotaId }) {
   };
   const disabledDate = (current) => {
     // Can not select days before today and today
-    return current && current < dayjs().startOf('day');
+    return current && current < dayjs().startOf("day");
   };
   const getHourseToString = () => {
     const sTime = moment(startTime);
@@ -1181,7 +1189,86 @@ function RotaCalendarMobi({ rotaId }) {
         setAddLoading(false);
       });
   };
-  const handleMove = (some) => {
+  const handleMove = (future) => {
+    console.log(updateData, "this is for update");
+    let userId = [];
+    userId.push(updateData.resource);
+    const data = {
+      user_id: updateData.resource,
+      title: updateData.title,
+      date: formetTime(updateData.end),
+      full_day: updateData.full_day,
+      start_time: updateData.start_time != null ? updateData.start_time : "00:00:00",
+      end_time: updateData.end_time != null ? updateData.end_time : "00:00:00",
+      color: updateData.color != null ? updateData.color : "",
+      geo_fence: updateData.geo_fence,
+      latitude: updateData.latitude != null ? updateData.latitude : "",
+      longitude: updateData.longitude != null ? updateData.longitude : "",
+      address: updateData.address != null ? updateData.address : "",
+      draft: draft ? 1 : 0,
+      hide_time: updateData.hide,
+      future_shifts_edit:future
+
+      ///onlyforAddd
+      // user_ids: userId
+    };
+    const data2 = {
+      user_id: updateData.resource,
+      title: updateData.title,
+      date: formetTime(updateData.end),
+      full_day: updateData.full_day,
+      start_time: updateData.start_time != null ? updateData.start_time : "00:00:00",
+      // end_time: updateData.end_time !=null?updateData.end_time:"00:00:00" ,
+      color: updateData.color != null ? updateData.color : "",
+      geo_fence: updateData.geo_fence,
+      latitude: updateData.latitude != null ? updateData.latitude : "",
+      longitude: updateData.longitude != null ? updateData.longitude : "",
+      address: updateData.address != null ? updateData.address : "",
+      draft: updateData.draft,
+      hide_time: updateData.hide,
+      future_shifts_edit:future
+
+      ///onlyforAddd
+      // user_ids: userId
+    };
+
+    //update
+
+    fetch(`${baseUrl}/mgmt/rota-shifts/${updateData.id}?_method=PUT `, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+      body: JSON.stringify(updateData.full_day == "1" ? data2 : data),
+    })
+      .then((resp) => {
+        resp.json().then((data) => {
+          if (data.metadata) {
+        getRotaCalendar();
+        setReCureEditModal(false)
+            if (data.metadata.success) {
+              toast.success(data.metadata.message);
+            } else if (!data.metadata.success) {
+              if (Array.isArray(data.metadata.message)) {
+                Object.values(data.metadata.message).map((msg) => {
+                  toast.error(msg);
+                });
+              } else {
+                toast.error(data.metadata.message);
+              }
+            }
+          }
+        });
+      })
+      .catch((err) => {
+        console.log(err);
+        toast.error("Opps something wents wronge");
+      });
+  };
+
+
+  const handleMoveForSingle = (some) => {
     console.log(some, "this is for update");
     let userId = [];
     userId.push(some.resource);
@@ -1234,6 +1321,7 @@ function RotaCalendarMobi({ rotaId }) {
       .then((resp) => {
         resp.json().then((data) => {
           if (data.metadata) {
+        getRotaCalendar();
             if (data.metadata.success) {
               toast.success(data.metadata.message);
             } else if (!data.metadata.success) {
@@ -1440,12 +1528,16 @@ function RotaCalendarMobi({ rotaId }) {
         // Add a leading zero for single-digit months
         const formattedMonth =
           currentMonth < 10 ? `0${currentMonth}` : currentMonth;
+          const formattedDay =
+          currentDate.getDate() +
+          1 < 10 ? `0${currentDate.getDate() +
+            1}` : currentDate.getDate() +
+            1;
 
-        const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${currentDate.getDate() +
-          1}`;
+        const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${formattedDay}`;
         const finalEndDate = `${new Date(
           endDate
-        ).getFullYear()}-${formattedMonth}-${new Date(endDate).getDate()}`;
+        ).getFullYear()}-${formattedMonth}-${new Date(endDate).getDate()<10?`0${new Date(endDate).getDate()}`:new Date(endDate).getDate()}`;
 
         console.clear();
 
@@ -1507,12 +1599,16 @@ function RotaCalendarMobi({ rotaId }) {
         // Add a leading zero for single-digit months
         const formattedMonth =
           currentMonth < 10 ? `0${currentMonth}` : currentMonth;
+        const formattedDay =
+        currentDate.getDate() +
+        1 < 10 ? `0${currentDate.getDate() +
+          1}` : currentDate.getDate() +
+          1;
 
-        const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${currentDate.getDate() +
-          1}`;
+        const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${formattedDay}`;
         const finalEndDate = `${new Date(
           endDate
-        ).getFullYear()}-${formattedMonth}-${new Date(endDate).getDate()}`;
+        ).getFullYear()}-${formattedMonth}-${new Date(endDate).getDate()<10?`0${new Date(endDate).getDate()}`:new Date(endDate).getDate()}`;
         setNewStartDate(finalStartDate);
         setNewEndDate(finalEndDate);
 
@@ -1622,7 +1718,7 @@ function RotaCalendarMobi({ rotaId }) {
         console.log("err", err);
       });
   };
-
+ 
   return (
     <div className="">
       <div className="row">
@@ -1765,10 +1861,28 @@ function RotaCalendarMobi({ rotaId }) {
               console.log(catchStartEvent);
               console.log(e);
               setCatchEndEvent(e.resource);
-              if (copyUpdate) {
+              // if (copyUpdate) {
+              //   handleDrage(e.event);
+              // } else {
+              //   handleMove(e.event);
+              // }
+              if (isCopyPressed) {
                 handleDrage(e.event);
+                setIsCopyPressed(false)
+                setIsUpdatePressed(false)
               } else {
-                handleMove(e.event);
+                if(e.event.isRe){
+                  console.log("hahahhahhaha")
+                  setUpdateData(e.event)
+                setReCureEditModal(true)
+                // handleMove(e.event);
+                setIsCopyPressed(false)
+                setIsUpdatePressed(false)
+                }else{
+                  handleMoveForSingle(e.event);
+                  setIsCopyPressed(false)
+                  setIsUpdatePressed(false)
+                }
               }
             }}
             eventDelete={true}
@@ -1805,6 +1919,7 @@ function RotaCalendarMobi({ rotaId }) {
                     {eventdata.allDay
                       ? eventdata.allDayText
                       : `${eventdata.start}-${eventdata.end}`}
+                      
                     {/* {eventdata?.original?.user_on_leave ? "(On Holiday)" : ""} */}
                   </p>
                   <strong
@@ -1816,6 +1931,19 @@ function RotaCalendarMobi({ rotaId }) {
                   >
                     {eventdata.title.slice(0, 15)}
                   </strong>
+                  <div style={{ width: "100%", display:"flex",justifyContent:"space-between",marginTop:"5px",paddingTop:"10px",borderTop:"2px solid white" }}>
+                  <AiOutlineCopy
+                       onMouseDown={()=>{
+                        setIsUpdatePressed(false)
+                        setIsCopyPressed(true)}}
+                      style={{fontSize:"20px",marginLeft:"3px"}}/>
+                    {!eventdata.original.hideTime ? <TbClockX style={{fontSize:"20px"}}/> : <FiClock style={{fontSize:"20px"}}/>}
+                    <PiArrowsCounterClockwiseBold
+                       onMouseDown={()=>{
+                        setIsCopyPressed(false)
+                        setIsUpdatePressed(true)}}
+                      style={{fontSize:"20px",marginLeft:"3px"}}/>
+                  </div>
                   {/* <strong>{eventdata.draft}</strong> */}
                 </div>
               </div>
@@ -1920,7 +2048,7 @@ function RotaCalendarMobi({ rotaId }) {
               <div className="row d-flex justify-content-around m-3">
                 <div className="d-flex align-items-center col-md-8">
                   <RsuitePicker
-                 disabledDate={beforeToday()}
+                    disabledDate={beforeToday()}
                     value={[startDate, endDate]}
                     onChange={handlePickerChange}
                     defaultValue={[startDate, endDate]}
@@ -2071,7 +2199,7 @@ function RotaCalendarMobi({ rotaId }) {
                       <label>End Repeat Date</label>
                       <div>
                         <DatePicker
-                         disabledDate={disabledDate}
+                          disabledDate={disabledDate}
                           style={{ width: "100%" }}
                           onChange={(dd, fD) => setEndRepeatDate(fD)}
                         />
@@ -2477,6 +2605,7 @@ function RotaCalendarMobi({ rotaId }) {
         url={`${baseUrl}/mgmt/custom-publish-rota-shifts`}
       />
       <CustomModal open={custom} close={() => setCustom(false)} />
+      <UpdateRecureModal singleUpdate={handleMove} updateOpen={reCureEditModal} updateClose={()=>setReCureEditModal(false)}/>
     </div>
   );
 }
