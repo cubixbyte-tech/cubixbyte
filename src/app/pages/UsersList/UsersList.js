@@ -410,9 +410,18 @@ export default function UsersList() {
           setactionsLoading(false);
           getAllBrands();
         } else if (!data.metadata.success) {
-          Object.values(data.metadata.message).map((msg) => {
-            toast.error(msg);
-          });
+          if (toString.call(data.metadata.message) == "[object Object]") {
+            const errorMessageArray = Object.values(
+              data.metadata.message
+            ).flatMap((messages) => messages);
+            errorMessageArray.forEach((message) => toast.error(message));
+          } else if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(data.metadata.message);
+          }
           setactionsLoading(false);
         }
       })

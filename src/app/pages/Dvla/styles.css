@@ -2,3 +2,22 @@
     display: flex;
     justify-content: flex-end;
 }
+.btn-primary{
+    background-color: black !important;
+    border: none !important;
+}
+.ant-btn-primary{
+    background-color: black !important;
+}
+.ant-btn-dangerous{
+    background-color: red !important;
+    color: white !important;
+}
+.ant-btn-dashed:hover{
+    color: black !important;
+    border-color: black !important;
+}
+.ant-btn-default:hover{
+    color: black !important;
+    border-color: black !important;
+}

@@ -854,8 +854,10 @@ function RotaCalendarMobi({ rotaId }) {
           setEndRepeat(false);
           setEndDate(null);
           setSelectedTemplate("");
+          setRepeat('never')
           setStartDate(null);
           setDefaultColor(null);
+          setDraft(false);
           setConfirmModal(false);
 
           if (!draft) {
@@ -911,7 +913,7 @@ function RotaCalendarMobi({ rotaId }) {
     let formatedEndTime = moment(endTime).format("HH:mm:ss");
 
     const data = {
-      title: selectedOption,
+      title: selectedOption == "Other" ? title : selectedOption,
       start_date: formatStartDate || "",
       end_date: formatEndDate || "",
       full_day: 0,
@@ -935,7 +937,7 @@ function RotaCalendarMobi({ rotaId }) {
     ).getMinutes()}:${new Date(endTime).getSeconds()}`;
 
     const data2 = {
-      title: selectedOption,
+      title: selectedOption == "Other" ? title : selectedOption,
       start_date: formatStartDate || "",
       end_date: formatEndDate || "",
       full_day: 1,
@@ -984,6 +986,7 @@ function RotaCalendarMobi({ rotaId }) {
           setEndDate(null);
           setStartDate(null);
           setDefaultColor(null);
+          setDraft(false);
           // getTemplates();
         } else if (!data.metadata.success) {
           Object.values(data.metadata.message).map((msg) => {
@@ -1674,7 +1677,7 @@ function RotaCalendarMobi({ rotaId }) {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              backgroundColor: isToday ? "#187DE4" : "",
+              backgroundColor: isToday ? "black" : "",
               color: isToday ? "white" : "",
               borderRadius: isToday ? 6 : 0,
             }}
@@ -1686,6 +1689,7 @@ function RotaCalendarMobi({ rotaId }) {
             <Button
               onClick={() => openPublishModel(date)}
               type="primary"
+              style={{backgroundColor:'black'}}
               success
             >
               Publish

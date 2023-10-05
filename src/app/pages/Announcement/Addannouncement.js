@@ -317,8 +317,19 @@ if(images==""){
                         <div className='yrrkiaanu'>
                           <div></div>
                         </div>
+                        <div className='row mt-3'>
+                          <div className='col-md-3'>
+                            <label><b>Enter Title</b></label>
+                          </div>
+                          <div className='col-md-3'>
+                            <label><b>Enter Description</b></label>
+                          </div>
+                          <div className='col-md-3'>
+                          <label><b>Enter Link</b></label>
+                          </div>
+                        </div>
                         {boxes.map((box, index) => (
-                          <div key={index} className='row mt-3' style={{position:"relative"}}>
+                          <div key={index} className='row' style={{position:"relative"}}>
                             <div className='col-md-3'>
                               <input
                                 className='form-control'

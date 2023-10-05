@@ -26,16 +26,13 @@ const MyDashboard = () => {
       const authtoken = localStorage.getItem("userToken");
 
 useEffect(() => {
-  // getUserlst()
-  // getHolidayGroups()
-  // getRotaGroups()
-  // getDepatments()
-  // pendingLeaves()
+  getDashboardData()
+ 
 }, [])
 
 
-      const getUserlst = () => {
-        fetch(`${baseUrl}/mgmt/users`, {
+      const getDashboardData = () => {
+        fetch(`${baseUrl}/mgmt/dashboard-analytics`, {
           method: "GET",
           headers: {
             Accept: "application/json",
@@ -45,70 +42,21 @@ useEffect(() => {
         })
           .then((res) => res.json())
           .then((data) => {
-            setUsers(data?.payload?.length)
+            setUsers(data?.payload?.total_users)
+            setHolidayGroups(data?.payload?.total_holiday_groups)
+            setGroupList(data?.payload?.total_rota_groups)
+            setDepartmentList(data?.payload?.total_departments)
+            setPendingList(data?.payload?.total_pending_leaves)
+
           })
           .catch((err) => {
             console.log(err);
           });
       };
-      const getHolidayGroups = () => {
-        fetch(`${baseUrl}/mgmt/leave-groups`, {
-          method: "GET",
-          headers: {
-            Accept: "application/json",
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${authtoken}`,
-          },
-        })
-          .then((res) => res.json())
-          .then((data) => {
-            setHolidayGroups(data?.payload?.length)
-          })
-          .catch((err) => {
-            console.log(err);
-          });
-      };
+
       
-    const getRotaGroups = () => {
-      fetch(`${baseUrl}/mgmt/rotas`, {
-          method: "GET",
-          headers: {
-              Authorization: `Bearer ${authtoken}`,
-          }
-      }).then((res) => res.json().then((data) => {
-        setGroupList(data?.payload?.length)
-      })).catch(err => {
-          console.log(err)
-      })
+ 
 
-
-  }
-  const getDepatments = () => {
-    fetch(`${baseUrl}/mgmt/departments`, {
-        method: "GET",
-        headers: {
-            Authorization: `Bearer ${authtoken}`,
-        }
-    }).then((res) => res.json().then((data) => {
-      setDepartmentList(data?.payload?.length)
-    })).catch(err => {
-    })
-
-
-}
-  const pendingLeaves = () => {
-    fetch(`${baseUrl}/mgmt/pending-leave-applications`, {
-        method: "GET",
-        headers: {
-            Authorization: `Bearer ${authtoken}`,
-        }
-    }).then((res) => res.json().then((data) => {
-      setPendingList(data?.payload?.length)
-    })).catch(err => {
-    })
-
-
-}
 
     
   return (

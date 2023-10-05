@@ -312,7 +312,7 @@ const EditDrawer = ({
     console.log("isfullDay", isfullDay);
 
     const removeEvent = () => {
-    
+        setAddLoading(true)
             fetch(`${baseUrl}/mgmt/rota-shifts/${object.id}`, {
                 method: 'DELETE',
                 headers: {
@@ -320,6 +320,7 @@ const EditDrawer = ({
                 }
             }).then(res => res.json())
                 .then((data) => {
+        setAddLoading(false)
                     if (data.metadata.success) {
                         toast.success(data.metadata.message)
                         setReCureDeleteModal(false)
@@ -478,6 +479,8 @@ const handleClose=()=>{
             // title={currentDate}
             width={420}
             onClose={() =>{ 
+                setDefaultColor(null);
+                setColor('')
                 setIsFullday(object.full_day == "1" ? true : false)
                 hideDrawer()}}
             open={drawerVisible}
@@ -785,7 +788,7 @@ const handleClose=()=>{
                                         onClick={() => {
                 setIsFullday(object.full_day == "1" ? true : false)                                         
                                             hideDrawer()}}
-                                        type="primary" ghost >
+                                            type="dashed" success >
                                         Cancel
                                     </Button>
                                 </div>

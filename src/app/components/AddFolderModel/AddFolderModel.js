@@ -30,7 +30,7 @@ const AddFolderModel = ({
 
 
     const CustomerEditSchema = Yup.object().shape({
-        title: Yup.string().required("title is required"),
+        title: Yup.string().required("Title is Required"),
     });
 
     const editinitialValues = {
@@ -87,7 +87,7 @@ const AddFolderModel = ({
                 handleSubmit(values, resetForm);
             }}
         >
-            {({ values, resetForm }) => (
+            {({ values, resetForm,setFieldValue, }) => (
                 <>
                     <Modal
                         title={isEdit ? `Update ${title}` : `Add New Folder`}
@@ -97,6 +97,7 @@ const AddFolderModel = ({
                         onOk={() => handleSubmit(values, resetForm)}
                         confirmLoading={loading}
                         onCancel={() => {
+                            resetForm()
                             onHide()
                         }}
                     >

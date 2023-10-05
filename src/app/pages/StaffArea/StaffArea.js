@@ -4,7 +4,7 @@ import { Card, CardBody, CardHeader, CardHeaderToolbar } from '../../../_metroni
 import { PlusOutlined } from '@ant-design/icons'
 import { Spinner } from 'react-bootstrap'
 import AreaCard from '../../components/AreaCard/AreaCard'
-import { Space, Table, Tag } from 'antd';
+import { Space, Table, Tag, Tooltip } from 'antd';
 import { Link,useHistory } from 'react-router-dom'
 import { useQuery } from "react-query";
 import { Modal } from 'antd';
@@ -36,7 +36,12 @@ const StaffArea = () => {
 
   const user = useSelector(state => state.user.user)
 
+  const getColor = () => {
+    let color = ''
 
+    color = Math.floor(Math.random() * 16777215).toString(16)
+    return color
+}
 
 
 
@@ -103,7 +108,7 @@ const StaffArea = () => {
          
             {
               record?.users?.map((usr) => (
-                <Avatar style={{ backgroundColor: 'lightgray' }} alt={usr?.username?.toUpperCase()} src="#" />
+                <Avatar style={{ backgroundColor: `#${usr.color}` }} alt={usr?.username?.toUpperCase()} src="#" />
               ))
             }
             {/* <Avatar className={classes.orange} alt="Travis Howard" src="/static/images/avatar/2.jpg" /> */}
@@ -150,9 +155,24 @@ const StaffArea = () => {
          { PremissionChecker(user, "staff_area.assigned_users")?<div onClick={() => {
             setSelectedObject(record)
             setAssignModal(true)
-          }} style={{ cursor: 'pointer' }}><UserSwitchOutlined size={50} style={{ color: 'orange' }} /></div>:''}
-         {PremissionChecker(user, "staff_area.update")? <div onClick={() => onEditClick(record)} style={{ cursor: 'pointer' }}><EditOutlined size={50} style={{ color: 'blue' }} /></div>:''}
-          {PremissionChecker(user, "staff_area.delete")?<div onClick={() => onDeleteClick(record)} style={{ cursor: 'pointer' }}><DeleteOutlined size={40} style={{ color: 'red' }} /> </div>:''}
+          }} style={{ cursor: 'pointer' }}>
+            <Tooltip title={"Assign Users"}>
+            <UserSwitchOutlined size={50} style={{ color: 'orange' }} />
+            </Tooltip>
+            
+            </div>:''}
+         {PremissionChecker(user, "staff_area.update")? <div onClick={() => onEditClick(record)} style={{ cursor: 'pointer' }}>
+         <Tooltip title={"Update Area"}>
+          <EditOutlined size={50} style={{ color: 'blue' }} />
+          </Tooltip>
+          
+          </div>:''}
+          {PremissionChecker(user, "staff_area.delete")?<div onClick={() => onDeleteClick(record)} style={{ cursor: 'pointer' }}>
+         <Tooltip title={"Delete Area"}>
+            <DeleteOutlined size={40} style={{ color: 'red' }} /> 
+          </Tooltip>
+            
+            </div>:''}
         </Space>
       ),
     },
@@ -189,7 +209,11 @@ const StaffArea = () => {
         //     ...user,
         //     color: getColor()
         // }));
-
+        resp.payload.forEach((item)=>{
+          item.users.forEach((us)=>{
+            us['color']=getColor()
+          })
+        })
         // return {
         //     ...resp.payload,
         //     users: modifiedUsers
@@ -300,8 +324,8 @@ const StaffArea = () => {
                 }}
 
               >
-                <PlusOutlined />
-                <span>Add new</span>
+                {/* <PlusOutlined /> */}
+                <span>Add New</span>
               </div>
             </button>
               :
@@ -325,7 +349,7 @@ const StaffArea = () => {
         </CardBody>
       </Card>
       <Modal
-        title={"Create new Area"}
+        title={"Create New Area"}
         centered
         open={modal1Open}
         okText={"Create Area"}

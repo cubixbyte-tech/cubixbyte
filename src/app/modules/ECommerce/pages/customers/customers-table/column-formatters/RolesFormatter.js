@@ -35,6 +35,7 @@ export function RolesFormatter(
         >
           <span className="svg-icon svg-icon-md svg-icon-primary">
             <SVG
+            title="Update Role"
               src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
             />
           </span>
@@ -48,7 +49,7 @@ export function RolesFormatter(
           onClick={() => openDeleteCustomerDialog(row.id)}
         >
           <span className="svg-icon svg-icon-md svg-icon-danger">
-            <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
+            <SVG title="Delete Role" src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
           </span>
         </a>
       ) : null}
