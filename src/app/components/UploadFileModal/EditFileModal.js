@@ -49,7 +49,7 @@ console.log(value)
   };
 
   const LoginSchema = Yup.object().shape({
-    title: Yup.string().required("Folder Name is Required"),
+    title: Yup.string().required("File Name is Required"),
     type: Yup.string().required("Please select Type"),
     file: Yup.mixed().when("type", {
       is: "file",

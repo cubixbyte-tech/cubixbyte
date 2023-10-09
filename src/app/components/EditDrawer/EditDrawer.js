@@ -56,7 +56,7 @@ const EditDrawer = ({
 
     const [latitude, setLatitude] = useState(null)
     const [longitude, setLongitude] = useState(null)
-    const [address, setAddress] = useState(object.address)
+    const [address, setAddress] = useState()
     const [address2, setAddress2] = useState({
         label: object.address,
         value: { description: object.address },
@@ -114,7 +114,12 @@ const EditDrawer = ({
         setIsFullday(object.full_day == "1" ? true : false)
         setHideShow(object.hide == "1" ? true : false)
         setColor(object.color)
-    }, [object.date, object.start, object.end, object.title, object.isGeoFense, object.address, object.color]);
+        console.log(object.latitude,'lognigigig')
+        console.log(object.longitude,'lognigigig')
+       if(object.latitude && object.longitude){
+        getDefaultLocationName(object.latitude,object.longitude)
+       }
+    }, [object.date, object.start, object.end, object.title, object.isGeoFense, object.address, object.color,object.latitude,object.longitude]);
 
     useEffect(() => {
         getAllUsers()
@@ -473,6 +478,24 @@ const handleClose=()=>{
         maxTagCount: 'responsive',
       };
       console.log(rotaUsers,"usered")
+      const getDefaultLocationName = async (defaultLatitude,defaultLongitude) => {
+        try {
+          const response = await fetch(
+
+            `https://maps.googleapis.com/maps/api/geocode/json?latlng=${defaultLatitude},${defaultLongitude}&key=AIzaSyAwElRh57Tzj0OJJDr1VzLGXF1Xm6pcnUg`
+            // `https://maps.googleapis.com/maps/api/geocode/json?latlng=${defaultLatitude},${defaultLongitude}AIzaSyAwElRh57Tzj0OJJDr1VzLGXF1Xm6pcnUg`
+            
+          );
+          const data = await response.json();
+    
+          if (data.results.length > 0) {
+            const locationName = data.results[0].formatted_address;
+            setAddress(locationName);
+          }
+        } catch (error) {
+          console.error('Error fetching location name:', error);
+        }
+      };
     return (
         <>
           <Drawer
@@ -710,12 +733,13 @@ const handleClose=()=>{
                                     </div>
                                 </div>
                                 {
-                                    isGeoFence &&
+                                    isGeoFence  &&
                                     <div className='row d-flex justify-content-around m-3 mt-5'>
                                         <div className='d-flex align-items-center col-md-12'>
                                             <GooglePlacesAutocomplete
                                                 apiKey="AIzaSyAwElRh57Tzj0OJJDr1VzLGXF1Xm6pcnUg"
                                                 ref={googleInputRef}
+                                                 
                                                 selectProps={{
                                                     renderSuggestions: () => {
                                                         return (
@@ -724,7 +748,8 @@ const handleClose=()=>{
                                                             </div>
                                                         )
                                                     },
-                                                    // value:address,
+                                                
+                                                    // defaultValue: address ? address : '',
                                                     address,
                                                     onChange: handleSelect,
                                                     styles: {

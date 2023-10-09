@@ -72,6 +72,7 @@ import { toAbsoluteUrl } from "../../../_metronic/_helpers";
 import DeleteModal from "../DeleteModal/DeleteModal";
 import CustomModal from "../CustomModal/CustomModal";
 import DeleteShift from "./DeleteShift";
+
 import DeleteRecureModal from "../DeleteRecureModal/DeleteRecureModal";
 import UpdateRecureModal from "../UpdateRecureModal/UpdateRecureModal";
 const { Option } = AntSelect;
@@ -240,6 +241,7 @@ function RotaCalendarMobi({ rotaId }) {
     getTemplates();
     getNext7Years();
     getAllTitle();
+  
   }, []);
   const getAllTitle = () => {
     // setloading(true);
@@ -371,7 +373,10 @@ function RotaCalendarMobi({ rotaId }) {
                   holidays2.push({
                     // start: `${lev.day}T00:00`,
                     // end: `${lev.day}T00:00`,
-                    title: "Holiday",
+                    title:<div className="text-center">
+                      <p>Holiday</p>
+                      <h4>{`${subs?.type?.paid=='1'? 'Paid':'Unpaid'}`}</h4>
+                    </div>,
                     resource: item.id,
                     date: `${lev.day}T00:00`,
                     background: "white",
@@ -384,6 +389,7 @@ function RotaCalendarMobi({ rotaId }) {
         });
         // setholidaysColor(holidays2)
         console.log(holidays2, "this is yabbal");
+      
         let newArr = [];
         data.payload.users.map((item) => {
           if (item.work_pattern.monday == 1 || item.work_pattern.tuesday == 1) {
@@ -465,6 +471,7 @@ function RotaCalendarMobi({ rotaId }) {
         setEventList(newShifts);
         setUsersList(newUsers);
         setIsLoading(false);
+        whyNotWorking()
       })
       .catch((err) => {
         console.log(err);
@@ -512,7 +519,12 @@ function RotaCalendarMobi({ rotaId }) {
     console.log(str, "weekdaysstr");
     return str;
   };
-
+const whyNotWorking=()=>{
+  // const worldText = document.getElementsByClassName('mbsc-schedule-color-text');
+  // const styledText = worldText.replace('Unpaid', '<span style="color: blue; font-weight: bold;">Unpaid</span>');
+  // document.getElementsByClassName('mbsc-schedule-color-text').innerHTML = styledText;
+  console.log(worldText,'had hy bhai')
+}
   const onEventCreateFailed = React.useCallback(() => {});
 
   const [myEvents, setMyEvents] = useState([
@@ -1941,7 +1953,7 @@ function RotaCalendarMobi({ rotaId }) {
                         setIsUpdatePressed(false)
                         setIsCopyPressed(true)}}
                       style={{fontSize:"20px",marginLeft:"3px"}}/>
-                    {!eventdata.original.hideTime ? <TbClockX style={{fontSize:"20px"}}/> : <FiClock style={{fontSize:"20px"}}/>}
+                    {!eventdata.original.hideTime ? '' : <FiClock style={{fontSize:"20px"}}/>}
                     <PiArrowsCounterClockwiseBold
                        onMouseDown={()=>{
                         setIsCopyPressed(false)
