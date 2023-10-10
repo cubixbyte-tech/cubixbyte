@@ -2,7 +2,7 @@ import React from 'react'
 import { useParams } from 'react-router-dom'
 import { Card, CardBody, CardHeader, CardHeaderToolbar } from '../../../_metronic/_partials/controls'
 import { Tree, Tabs, Table } from 'antd';
-import { PlusOutlined, FolderOpenOutlined, SettingOutlined, UploadOutlined, FileOutlined, DeleteOutlined, FolderOutlined, RightOutlined, DownOutlined, EditOutlined, EyeOutlined } from '@ant-design/icons'
+import { PlusOutlined, FolderOpenOutlined, SettingOutlined, UploadOutlined, FileOutlined, DeleteOutlined, FolderOutlined, RightOutlined, DownOutlined, EditOutlined, EyeOutlined,UserSwitchOutlined } from '@ant-design/icons'
 import { useState } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import './styles.css'
@@ -147,7 +147,7 @@ const ViewArea = () => {
                             setAssignedModal(true)
                         }}
                         style={{ WebkitWritingMode: 'vertical-lr' }} className="icon">
-                        <SettingOutlined /></span>
+                        <UserSwitchOutlined size={50} /></span>
 
                     {PremissionChecker(user, 'file.update') && <span title='Edit File' onClick={() => fileEdit(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon' /></span>}
 
@@ -214,7 +214,7 @@ const ViewArea = () => {
                             <div onClick={handleClick} className='col-md-6 d-flex align-items-center'>
                                 <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{!isOpen ? <DownOutlined /> : <RightOutlined />}</div>
                                 <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{!isOpen ? <FolderOpenOutlined /> : <FolderOutlined />}</div>
-                                <div className='col-md-12'>{title}</div>
+                                <div className='col-md-12'>{title.length>6 ? title.slice(0,6)+'..':title}</div>
                             </div>
                             <div className='col-md-6 d-flex align-items-center'>
                                 {

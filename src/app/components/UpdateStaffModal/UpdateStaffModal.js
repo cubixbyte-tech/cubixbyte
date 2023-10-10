@@ -107,7 +107,7 @@ const UpdateStaffModal = ({
 
     return (
         <Modal
-            title={`Update ${selectedObject.name} Group`}
+            title={`Update ${selectedObject.name} Area`}
             centered
             open={open}
             okText={"Update"}

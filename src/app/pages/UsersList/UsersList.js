@@ -376,13 +376,13 @@ export default function UsersList() {
       ttc_check: status ? 1 : 0,
       town: values.town,
       postal_code: values.postal_code,
-      country: values.country,
-      driving_licence_number: values.driving_licence_number,
-      enquiring_companies: values.enquiring_companies,
-      request_purpose: values.request_purpose,
-      fair_processing_declaration: values.fair_processing_declaration,
-      dvla_consent_start_date: values.dvla_consent_start_date,
-      dvla_consent_end_date: values.dvla_consent_end_date,
+      // country: values.country,
+      // driving_licence_number: values.driving_licence_number,
+      // enquiring_companies: values.enquiring_companies,
+      // request_purpose: values.request_purpose,
+      // fair_processing_declaration: values.fair_processing_declaration,
+      // dvla_consent_start_date: values.dvla_consent_start_date,
+      // dvla_consent_end_date: values.dvla_consent_end_date,
       password: values.password,
       total_weekly_working_hours: workingHours,
       ...dayValues2,
@@ -405,13 +405,23 @@ export default function UsersList() {
       .then((data) => {
         if (data.metadata.success) {
           setaddModal(false);
+          setSelectedDays([])
           toast.success(data.metadata.message);
           setactionsLoading(false);
           getAllBrands();
         } else if (!data.metadata.success) {
-          Object.values(data.metadata.message).map((msg) => {
-            toast.error(msg);
-          });
+          if (toString.call(data.metadata.message) == "[object Object]") {
+            const errorMessageArray = Object.values(
+              data.metadata.message
+            ).flatMap((messages) => messages);
+            errorMessageArray.forEach((message) => toast.error(message));
+          } else if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(data.metadata.message);
+          }
           setactionsLoading(false);
         }
       })

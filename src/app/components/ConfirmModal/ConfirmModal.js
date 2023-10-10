@@ -4,23 +4,29 @@ import { Modal } from 'react-bootstrap'
 const ConfirmModal = ({
     modalVisible,
     hideModal,
-    onClickAnyWay
+    onClickAnyWay,
+    title,
+    btnText,
+    modelTitle
 }) => {
 
 
     return (
         <Modal
+            centered
             show={modalVisible}
+
 
         >
             <Modal.Header>
+                <Modal.Title>{modelTitle}</Modal.Title>
             </Modal.Header>
             <Modal.Body>
-                This User is on Leave Today Do you want to create shift anyway?
+                {title}
             </Modal.Body>
             <Modal.Footer>
                 <button onClick={hideModal} className='btn btn-danger'>Cancel</button>
-                <button onClick={onClickAnyWay} className='btn btn-primary'>Create Anyway</button>
+                <button onClick={onClickAnyWay} className='btn btn-primary'>{btnText}</button>
             </Modal.Footer>
         </Modal>
     )

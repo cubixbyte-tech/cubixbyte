@@ -18,6 +18,8 @@ import moment from "moment";
 import { useSelector } from 'react-redux';
 import { PremissionChecker } from '../../../services/PremissionChecker';
 import Select from 'react-select'
+import DeleteRecureModal from '../DeleteRecureModal/DeleteRecureModal';
+import UpdateRecureModal from '../UpdateRecureModal/UpdateRecureModal';
 const { TextArea } = Input;
 const { RangePicker } = DatePicker;
 const EditDrawer = ({
@@ -54,7 +56,7 @@ const EditDrawer = ({
 
     const [latitude, setLatitude] = useState(null)
     const [longitude, setLongitude] = useState(null)
-    const [address, setAddress] = useState(object.address)
+    const [address, setAddress] = useState()
     const [address2, setAddress2] = useState({
         label: object.address,
         value: { description: object.address },
@@ -67,6 +69,8 @@ const EditDrawer = ({
     const [startTime, setstartTime] = useState(object.start ? object.start : new Date(currentDate1))
     const [endTime, setendTime] = useState(object.end ? object.end : new Date(currentDate2))
     const [isfullDay, setIsFullday] = useState(object.full_day == "1" ? true : false)
+    const [hideShow, setHideShow] = useState(object.hide == "1" ? true : false)
+
     const [isGeoFence, setIsGeoFence] = useState(object.isGeoFense)
     const [draft, setDraft] = useState(object.draft == "1" ? true : false)
     const [addLoading, setAddLoading] = useState(false)
@@ -75,8 +79,10 @@ const EditDrawer = ({
     const [selectedDate, setSelectedDate] = React.useState(object.date);
     const [myDefUser, setMydefUser] = React.useState();
     const [defaultColor,setDefaultColor ] = React.useState(defColor);
+    const [reCureDeleteModal,setReCureDeleteModal]=useState(false)
+    const [reCureEditModal,setReCureEditModal]=useState(false)
 
- 
+ console.log()
 
     useEffect(() => {
         // This code will only run once on the initial mount of the component
@@ -106,8 +112,14 @@ const EditDrawer = ({
         setAddress(object.address)
         setDraft(object.draft == "1" ? true : false)
         setIsFullday(object.full_day == "1" ? true : false)
+        setHideShow(object.hide == "1" ? true : false)
         setColor(object.color)
-    }, [object.date, object.start, object.end, object.title, object.isGeoFense, object.address, object.color]);
+        console.log(object.latitude,'lognigigig')
+        console.log(object.longitude,'lognigigig')
+       if(object.latitude && object.longitude){
+        getDefaultLocationName(object.latitude,object.longitude)
+       }
+    }, [object.date, object.start, object.end, object.title, object.isGeoFense, object.address, object.color,object.latitude,object.longitude]);
 
     useEffect(() => {
         getAllUsers()
@@ -178,7 +190,7 @@ const EditDrawer = ({
 
 
 
-    const saveEvent = () => {
+    const saveEvent = (future) => {
 
         setAddLoading(true)
         // let stime = `${new Date(startTime).getHours()}:${new Date(startTime).getMinutes()}:${new Date(startTime).getSeconds()}`
@@ -208,7 +220,10 @@ const EditDrawer = ({
             latitude: isGeoFence ? latitude : null,
             longitude: isGeoFence ? longitude : null,
             address: isGeoFence ? address : null,
-            draft: draft ? 1 : 0
+            draft: draft ? 1 : 0,
+      hide_time:hideShow==true?1:0,
+      future_shifts_edit:future
+
         }
 
 
@@ -222,7 +237,10 @@ const EditDrawer = ({
             latitude: isGeoFence ? latitude : null,
             longitude: isGeoFence ? longitude : null,
             address: isGeoFence ? address : null,
-            draft: draft ? 1 : 0
+            draft: draft ? 1 : 0,
+           hide_time:hideShow==true?1:0,
+      future_shifts_edit:future
+
             // start_time: startTime ? formetTime(startTime) : object.start_time,
             // end_time: endTime ? formetTime(endTime) : object.end_time,
         }
@@ -257,20 +275,23 @@ const EditDrawer = ({
         }).then(res => res.json())
             .then((data) => {
                 if (data.metadata.success) {
-                    toast.success(data.metadata.message)
+        setDefaultColor('')
+                    setReCureEditModal(false)
                     setAddLoading(false)
                     hideDrawer()
                     reload()
+                    toast.success(data.metadata.message)
                 } else if (!data.metadata.success) {
-                    Object.values(data.metadata.message).map(msg => {
-                        toast.error(msg)
-                        setAddLoading(false)
-                    })
-                } else {
-                    toast.error(`Something went wrong`)
                     setAddLoading(false)
-
-                }
+                    if (Array.isArray(data.metadata.message)) {
+                      Object.values(data.metadata.message).map((msg) => {
+                        toast.error(msg);
+                      });
+                    } else {
+                      toast.error(data.metadata.message);
+                    }
+      
+                  }
             }).catch(err => {
                 console.log(err)
                 setAddLoading(false)
@@ -296,7 +317,32 @@ const EditDrawer = ({
     console.log("isfullDay", isfullDay);
 
     const removeEvent = () => {
-        fetch(`${baseUrl}/mgmt/rota-shifts/${object.id}`, {
+        setAddLoading(true)
+            fetch(`${baseUrl}/mgmt/rota-shifts/${object.id}`, {
+                method: 'DELETE',
+                headers: {
+                    Authorization: `Bearer ${authtoken}`,
+                }
+            }).then(res => res.json())
+                .then((data) => {
+        setAddLoading(false)
+                    if (data.metadata.success) {
+                        toast.success(data.metadata.message)
+                        setReCureDeleteModal(false)
+                        hideDrawer()
+                        reload()
+                    } else if (!data.metadata.success) {
+                        Object.values(data.metadata.message).map(msg => {
+                            toast.error(msg)
+                        })
+                    }
+                })
+        
+      
+    }
+    const removeFutureShift = () => {
+    
+        fetch(`${baseUrl}/mgmt/delete-future-shifts/${object.id}`, {
             method: 'DELETE',
             headers: {
                 Authorization: `Bearer ${authtoken}`,
@@ -305,6 +351,7 @@ const EditDrawer = ({
             .then((data) => {
                 if (data.metadata.success) {
                     toast.success(data.metadata.message)
+                    setReCureDeleteModal(false)
                     hideDrawer()
                     reload()
                 } else if (!data.metadata.success) {
@@ -313,10 +360,15 @@ const EditDrawer = ({
                     })
                 }
             })
-    }
+    
+  
+}
 
 
 
+const handleClose=()=>{
+    setReCureDeleteModal(false)
+}
 
 
     const handleDateChange = (date) => {
@@ -426,11 +478,32 @@ const EditDrawer = ({
         maxTagCount: 'responsive',
       };
       console.log(rotaUsers,"usered")
+      const getDefaultLocationName = async (defaultLatitude,defaultLongitude) => {
+        try {
+          const response = await fetch(
+
+            `https://maps.googleapis.com/maps/api/geocode/json?latlng=${defaultLatitude},${defaultLongitude}&key=AIzaSyAwElRh57Tzj0OJJDr1VzLGXF1Xm6pcnUg`
+            // `https://maps.googleapis.com/maps/api/geocode/json?latlng=${defaultLatitude},${defaultLongitude}AIzaSyAwElRh57Tzj0OJJDr1VzLGXF1Xm6pcnUg`
+            
+          );
+          const data = await response.json();
+    
+          if (data.results.length > 0) {
+            const locationName = data.results[0].formatted_address;
+            setAddress(locationName);
+          }
+        } catch (error) {
+          console.error('Error fetching location name:', error);
+        }
+      };
     return (
-        <Drawer
+        <>
+          <Drawer
             // title={currentDate}
             width={420}
             onClose={() =>{ 
+                setDefaultColor(null);
+                setColor('')
                 setIsFullday(object.full_day == "1" ? true : false)
                 hideDrawer()}}
             open={drawerVisible}
@@ -462,12 +535,22 @@ const EditDrawer = ({
                         </div>
                         :
                         <>
+                              <div className="d-flex align-items-center col-md-12">
+                              <span>Hide Show Time</span>
+                                        <Switch
+                                            checked={hideShow}
+                                            defaultChecked={object.hide}
+                                            className='ml-3'
+                                            onChange={(checked) => setHideShow(checked)}
+                                        />
+                </div>
                             <MuiPickersUtilsProvider utils={DateFnsUtils}>
 
                                 <div className='row d-flex justify-content-around m-3'>
                                     <div className='d-flex align-items-center col-md-8'>
                                         {/* <span>Date</span> */}
                                         <KeyboardDatePicker
+                                        disablePast={true}
                                             disableToolbar
                                             variant="inline"
                                             format="MM/dd/yyyy"
@@ -650,12 +733,13 @@ const EditDrawer = ({
                                     </div>
                                 </div>
                                 {
-                                    isGeoFence &&
+                                    isGeoFence  &&
                                     <div className='row d-flex justify-content-around m-3 mt-5'>
                                         <div className='d-flex align-items-center col-md-12'>
                                             <GooglePlacesAutocomplete
                                                 apiKey="AIzaSyAwElRh57Tzj0OJJDr1VzLGXF1Xm6pcnUg"
                                                 ref={googleInputRef}
+                                                 
                                                 selectProps={{
                                                     renderSuggestions: () => {
                                                         return (
@@ -664,7 +748,8 @@ const EditDrawer = ({
                                                             </div>
                                                         )
                                                     },
-                                                    // value:address,
+                                                
+                                                    // defaultValue: address ? address : '',
                                                     address,
                                                     onChange: handleSelect,
                                                     styles: {
@@ -692,7 +777,14 @@ const EditDrawer = ({
                                     {
                                         PremissionChecker(user,'rota_shift.update')?
                                         <Button
-                                        onClick={() => saveEvent()}
+                                        onClick={()=>{
+                                            if(object.isRe){
+                                                setReCureEditModal(true)
+                                           }else{
+                                            saveEvent(0)
+                                           }
+                                        }
+                                        }
                                         type="primary" success>
                                         Update
                                     </Button>
@@ -702,7 +794,14 @@ const EditDrawer = ({
                                    {
                                         PremissionChecker(user,'rota_shift.delete')?
                                     <Button
-                                        onClick={() => removeEvent()}
+                                        onClick={()=>{
+                                            if(object.isRe){
+                                                setReCureDeleteModal(true)
+                                           }else{
+                                            removeEvent()
+                                           }
+                                        }
+                                        }
                                         type="primary" danger>
                                         Delete
                                     </Button>
@@ -714,7 +813,7 @@ const EditDrawer = ({
                                         onClick={() => {
                 setIsFullday(object.full_day == "1" ? true : false)                                         
                                             hideDrawer()}}
-                                        type="primary" ghost >
+                                            type="dashed" success >
                                         Cancel
                                     </Button>
                                 </div>
@@ -725,6 +824,12 @@ const EditDrawer = ({
 
 
         </Drawer>
+              <DeleteRecureModal futureDelete={removeFutureShift} singleDelete={removeEvent} open={reCureDeleteModal} close={handleClose}/>
+              <UpdateRecureModal singleUpdate={saveEvent} updateOpen={reCureEditModal} updateClose={()=>setReCureEditModal(false)}/>
+
+        </>
+
+      
     )
 }
 

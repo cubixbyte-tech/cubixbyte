@@ -380,6 +380,7 @@ const EditAnnoucment = ({
                     <>
                       <label className='text-dark'>Image</label>
                       <input
+                      accept="image/png, image/jpeg"
                         // multiple={values.type == '1' ? true : false}
                         onChange={e => {
                           setimgError(false)
@@ -441,6 +442,7 @@ const EditAnnoucment = ({
                                  Choose Image
                               </label>
                               <input
+                      accept="image/png, image/jpeg"
                                 style={{ display: "none" }}
                                 type="file"
                                 id={`fileImage${index}`}

@@ -54,7 +54,7 @@ const Departments = () => {
 
     const LoginSchema = Yup.object().shape({
         name: Yup.string()
-            .required('Group Name is Required'),
+            .required('Department Name is Required'),
     });
 
 
@@ -204,10 +204,10 @@ const Departments = () => {
             </Card>
 
             <Modal
-                title={"Create new Department"}
+                title={"Create New Department"}
                 centered
                 open={modal1Open}
-                okText={"Create new Department"}
+                okText={"Create New Department"}
                 onOk={() => formik.handleSubmit()}
                 confirmLoading={loading}
                 onCancel={() => {

@@ -1,0 +1,17 @@
+.deleteRecureButton{
+    width: 100%;
+    background-color: transparent;
+    margin-top: 10px;
+    color: red;
+    border-top: 1px solid gainsboro;
+    border-bottom: 1px solid gainsboro;
+    padding: 10px 0px;
+}
+.deleteRecureButton2{
+    width: 100%;
+    background-color: transparent;
+    margin-top: 10px;
+    color: red;
+    border-top: 1px solid gainsboro;
+    padding: 10px 0px;
+}
