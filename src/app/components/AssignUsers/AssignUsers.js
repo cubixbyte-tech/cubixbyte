@@ -418,7 +418,7 @@ const AssignUsers = ({
 
 
 
-                            <Checkbox onChange={handleCheckAllChange}>Check All</Checkbox>
+                            <Checkbox checked={usersList.every(item => item.checked === true)} onChange={handleCheckAllChange}>Check All</Checkbox>
 
                             <Divider />
                             <div

@@ -40,48 +40,47 @@ export function SubHeader() {
   useEffect(() => {}, [subheader]);
 
   return (
-      <div
-          id="kt_subheader"
-          className={`subheader py-2 py-lg-4   ${layoutProps.subheaderCssClasses}`}
-      >
-        <div
-            className={`${layoutProps.subheaderContainerCssClasses} d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap`}
-        >
-          {/* Info */}
-          <div className="d-flex align-items-center flex-wrap mr-1">
-            {layoutProps.subheaderMobileToggle && (
-                <button
-                    className="burger-icon burger-icon-left mr-4 d-inline-block d-lg-none"
-                    id="kt_subheader_mobile_toggle"
-                >
-                  <span/>
-                </button>
-            )}
+    <>
+    
+    </>
+      // <div
+      //     id="kt_subheader"
+      //     className={`subheader py-2 py-lg-4   ${layoutProps.subheaderCssClasses}`}
+      // >
+      //   <div
+      //       className={`${layoutProps.subheaderContainerCssClasses} d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap`}
+      //   >
+      //     <div className="d-flex align-items-center flex-wrap mr-1">
+      //       {layoutProps.subheaderMobileToggle && (
+      //           <button
+      //               className="burger-icon burger-icon-left mr-4 d-inline-block d-lg-none"
+      //               id="kt_subheader_mobile_toggle"
+      //           >
+      //             <span/>
+      //           </button>
+      //       )}
 
-            <div className="d-flex align-items-baseline mr-5">
-              <h5 className="text-dark font-weight-bold my-2 mr-5">
-                <>
-                  {subheader.title}
-                </>
-                {/*<small></small>*/}
-              </h5>
+      //       <div className="d-flex align-items-baseline mr-5">
+      //         <h5 className="text-dark font-weight-bold my-2 mr-5">
+      //           <>
+      //             {subheader.title}
+      //           </>
+      //         </h5>
 
-            </div>
+      //       </div>
 
 
-            <BreadCrumbs items={subheader.breadcrumbs} />
-          </div>
+      //       <BreadCrumbs items={subheader.breadcrumbs} />
+      //     </div>
 
-          {/* Toolbar */}
-          <div className="d-flex align-items-center">
-            <a href="#" className="btn btn-light btn-sm font-weight-bold" id="kt_dashboard_daterangepicker"
-               data-toggle="tooltip" title="Select dashboard daterange" data-placement="left">
-              <span className="text-muted font-weight-bold mr-2" id="kt_dashboard_daterangepicker_title">Today</span>
-              <span className="text-primary font-weight-bold" id="kt_dashboard_daterangepicker_date">{ new Date().toLocaleDateString() + '' }</span>
-            </a>
-            {/* <QuickActions/> */}
-          </div>
-        </div>
-      </div>
+      //     <div className="d-flex align-items-center">
+      //       <a href="#" className="btn btn-light btn-sm font-weight-bold" id="kt_dashboard_daterangepicker"
+      //          data-toggle="tooltip" title="Select dashboard daterange" data-placement="left">
+      //         <span className="text-muted font-weight-bold mr-2" id="kt_dashboard_daterangepicker_title">Today</span>
+      //         <span className="text-primary font-weight-bold" id="kt_dashboard_daterangepicker_date">{ new Date().toLocaleDateString() + '' }</span>
+      //       </a>
+      //     </div>
+      //   </div>
+      // </div>
   );
 }

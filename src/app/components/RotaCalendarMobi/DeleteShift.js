@@ -1,0 +1,118 @@
+import React, { useState } from 'react'
+import { Modal, Spinner } from 'react-bootstrap'
+import { toast } from 'react-hot-toast';
+import { baseUrl } from '../../../services/config'
+import { Button, message, Space } from 'antd';
+const DeleteShift = ({
+    HideModal,
+    visible,
+    shifts,
+    reload,
+    url,
+    method,
+    msg,
+    title,
+    button,
+    start_date,
+    end_date
+}) => {
+    const authToken = localStorage.getItem("userToken");
+    const [loading, setLoading] = useState(false)
+    const [messageApi, contextHolder] = message.useMessage();
+    console.log(url)
+
+    const warning = (res) => {
+        messageApi.open({
+            type: 'warning',
+            content: `${res}`,
+        });
+    };
+    const cancelSub = (e) => {
+        e.preventDefault()
+        setLoading(true)
+        const fdata = new FormData();
+        for (let i = 0; i < shifts.length; i++) {
+            fdata.append(`shift_ids[${i}]`, shifts[i].id);
+        }
+        fetch(url, {
+            method: "POST",
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${authToken}`,
+            },
+            body: JSON.stringify({
+                start_date: start_date,
+                end_date: end_date
+            }),
+        }).then(res => res.json())
+            .then((data) => {
+                if (data.metadata.success) {
+                    reload()
+                    toast.success(data.metadata.message)
+                    setLoading(false)
+                    HideModal()
+                } else if (!data.metadata.success) {
+                    setLoading(false)
+                    if (Array.isArray(Object.values(data.metadata.message))) {
+                        Object.values(data.metadata.message).map(msg => {
+                            toast.error(msg)
+                        })
+                    } else {
+                        toast.error(data.metadata.message)
+
+                    }
+                } else {
+                    setLoading(false)
+                    toast.error('Unknown error :(')
+                }
+            }).catch(err => {
+                setLoading(false)
+                console.log(err);
+            })
+    }
+
+
+
+    return (
+        <>
+            {contextHolder}
+            <Modal
+                centered
+                show={visible}>
+                <Modal.Header>
+                    <Modal.Title>{title ? title : 'Delete'}</Modal.Title>
+                </Modal.Header>
+                {
+                    loading ?
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 10 }}>
+                            <Spinner animation='border' color='green' />
+                        </div>
+                        :
+                        <>
+                            <Modal.Body>
+                                {
+                                    msg ? msg : 'Are you sure you want to Delete?'
+                                }
+
+                            </Modal.Body>
+                            <Modal.Footer>
+                                <button
+                                    onClick={HideModal}
+                                    className='btn btn-secondary'>
+                                    Cancel
+                                </button>
+
+                                <button
+                                    onClick={cancelSub}
+                                    className='btn btn-primary'>
+                                    {button ? button : 'Delete'}
+                                </button>
+                            </Modal.Footer>
+                        </>
+                }
+            </Modal>
+        </>
+    )
+}
+
+export default DeleteShift

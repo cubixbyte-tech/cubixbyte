@@ -1,0 +1,236 @@
+import React, { useState, useEffect } from 'react';
+import { Modal } from 'antd';
+import { toast } from 'react-hot-toast';
+import Alert from 'react-bootstrap/Alert';
+import { baseUrl } from '../../../services/config';
+import BootstrapTable from 'react-bootstrap-table-next';
+import * as columnFormatters from "../../modules/ECommerce/pages/customers/customers-table/column-formatters";
+import SVG from "react-inlinesvg";
+import { toAbsoluteUrl } from "../../../_metronic/_helpers";
+import * as uiHelpers from "../../../app/modules/ECommerce/pages/customers/CustomersUIHelpers";
+import DeleteModal from "../../components/DeleteModal/DeleteModal";
+function SettingModal({ open, onHide }) {
+  const authtoken = localStorage.getItem('userToken');
+  const [loading, setLoading] = useState(false);
+  const [title, setTitle] = useState('');
+  const [data, setData] = useState('');
+  const [SelectedId, setSelectedId] = useState("");
+  const [deleteModal, setdeleteModal] = useState(false);
+  const [editModal, seteditModal] = useState(false);
+  const [selectedObj, setSelectedObj] = useState({});
+  const [error, setError] = useState(null);
+  useEffect(() => {
+    getAllTitle();
+  }, []);
+  const onTitleChange = (event) => {
+    setError(null)
+    const newValue = event.target.value;
+    setTitle(newValue);
+  };
+  const columns = [
+    {
+      dataField: "sr_no",
+      text: "Sr.No",
+    },
+    {
+      dataField: "title",
+      text: "Title",
+    },
+    {
+      dataField: "action",
+      text: "Actions",
+      formatter: (cell, row) => {
+        // Define a custom formatter function to render the delete icon
+        return (
+          <>
+            <a
+              title="Edit customer"
+              className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
+              onClick={() => openEdit(row)}
+            >
+              <span className="svg-icon svg-icon-md svg-icon-primary">
+                <SVG
+                  src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
+                />
+              </span>
+            </a>
+            <a
+              title="Delete customer"
+              className="btn btn-icon btn-light btn-hover-danger btn-sm"
+              onClick={() => opendeleteModal(row.id)}
+            >
+              <span className="svg-icon svg-icon-md svg-icon-danger">
+                <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
+              </span>
+            </a>
+
+          </>
+        );
+      },
+      // formatter: columnFormatters.RolesFormatter,
+      // formatExtraData: {
+      //   // user: user,
+      //   // attachPermissions: (item, i) => openAttachModal(item, i),
+      //   // openEditCustomerDialog: (item) => openEdit(item),
+
+      //    openDeleteCustomerDialog: (id) => opendeleteModal(id),
+      // },
+      classes: "text-right pr-0",
+      headerClasses: "text-right pr-3",
+      style: {
+        minWidth: "100px",
+      },
+    },
+  ];
+  const openEdit = (item) => {
+    setTitle(item.title);
+    setSelectedObj(item);
+    seteditModal(true);
+
+  };
+  const opendeleteModal = (id) => {
+    setSelectedId(id);
+    setdeleteModal(true);
+  };
+
+  const getAllTitle = () => {
+    // setloading(true);
+    fetch(`${baseUrl}/mgmt/shift-titles`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+
+      .then((data) => {
+        // setloading(false);
+        console.log("title list", data.payload);
+        let newTitle = data.payload;
+        data.payload.map((item, i) => {
+          // item["isLoading"] = false;
+          item["sr_no"] = i + 1;
+          newTitle[i] = item;
+        });
+        console.log("ne", newTitle);
+        setData(newTitle);
+      })
+      .catch((err) => {
+        // setloading(false);
+        console.log(err);
+      });
+  };
+  const onOk = () => {
+
+    if (title == "") {
+      toast.error('Please Enter Title')
+      // let arr = []
+      // arr.push("Please enter title")
+      // setError(arr)
+      return
+    }
+    setLoading(true);
+    setError(null);
+
+    const dataToSend = {
+      title: title,
+    };
+
+    let url = editModal
+      ? `mgmt/shift-titles/${selectedObj.id}?_method=PUT`
+      : "mgmt/shift-titles";
+    setTimeout(() => {
+      fetch(`${baseUrl}/${url}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${authtoken}`,
+        },
+        body: JSON.stringify(dataToSend),
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.metadata.success) {
+            toast.success(data.metadata.message);
+            getAllTitle()
+            setTitle('');
+            seteditModal(false);
+            setError(null)
+          } else if (!data.metadata.success) {
+            Object.values(data.metadata.message).map(msg => {
+              toast.error(msg);
+            })
+          }
+        })
+        .catch((err) => {
+          console.error(err);
+          toast.error('An error occurred while processing your request.');
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+    }, 1000);
+  };
+
+  return (
+    <div>
+      <Modal
+        title={editModal ? "Edit Title" : "Add New Title"}
+        isEdit={editModal ? true : false}
+        centered
+        open={open}
+        okText={editModal ? "Edit" : "Add "}
+        onOk={onOk}
+        afterClose={() => {
+          seteditModal(false)
+          setTitle('')
+        }}
+        confirmLoading={loading}
+        onCancel={onHide}
+      >
+        <form className="form fv-plugins-bootstrap fv-plugins-framework">
+          {/* {error ? (
+            error.map((err, index) => (
+              <Alert key={index} variant={'danger'}>
+                {err}
+              </Alert>
+            ))
+          ) : null} */}
+          <div className="form-group fv-plugins-icon-container">
+            <input
+              placeholder="Title"
+              type="text"
+              required
+              value={title}
+              onChange={onTitleChange}
+              className={`form-control form-control-solid h-auto py-5 px-6`}
+              name="title"
+            />
+          </div>
+        </form>
+        <BootstrapTable
+          wrapperClasses="table-responsive"
+          bordered={false}
+          classes="table table-head-custom table-vertical-center overflow-hidden"
+          bootstrap4
+          keyField="id"
+          data={data}
+          columns={columns}
+          defaultSorted={uiHelpers.defaultSorted}
+        ></BootstrapTable>
+      </Modal>
+      <DeleteModal
+        HideModal={() => setdeleteModal(false)}
+        visible={deleteModal}
+        // id={SelectedId}
+        method="DELETE"
+        reload={getAllTitle}
+        url={`${baseUrl}/mgmt/shift-titles/${SelectedId}`}
+      />
+    </div>
+  );
+}
+
+export default SettingModal;

@@ -49,7 +49,7 @@ const HolidayGroupCard = ({
     const history = useHistory()
     const [assignModal, setAssignModal] = useState(false)
 
-
+console.log(item,"this is")
 
     const groupDropDown = () => {
 
@@ -133,7 +133,7 @@ const HolidayGroupCard = ({
             }}
             cover={
                 <img
-                    onClick={() => gotToCalendar(`/view-holidaygroup/${item.id}/${item.name}`)}
+                    onClick={() => gotToCalendar(`/group/${item.id}/${item.name}`)}
                     alt="example"
                     src="https://app.connecteam.com/images/categories/shift-scheduler/calendar-icon@2x.svg"
                 />
@@ -150,7 +150,7 @@ const HolidayGroupCard = ({
         >
             <Skeleton loading={loading} avatar active>
                 <div
-                    onClick={() => gotToCalendar(`/view-holidaygroup/${item.id}/${item.name}`)}
+                    onClick={() => gotToCalendar(`/group/${item.id}/${item.name}`)}
                 >
                     
                     <Meta
@@ -162,7 +162,7 @@ const HolidayGroupCard = ({
                 </div>
 
                 <div
-                 onClick={() => gotToCalendar(`/view-holidaygroup/${item.id}/${item.name}`)}
+                 onClick={() => gotToCalendar(`/group/${item.id}/${item.name}`)}
                   className='d-flex align-items-center justify-content-between'>
                     <div>
                         <h6>Assigned:</h6>

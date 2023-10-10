@@ -32,7 +32,7 @@ export function UserFormatter(
           overlay={<Tooltip id="products-edit-tooltip">Reset Password</Tooltip>}
         >
           <a
-            title="Reset Passwprd"
+            title="Reset Password"
             className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
             onClick={() => resetPassword(row)}
           >
@@ -104,7 +104,7 @@ export function UserFormatter(
             overlay={<Tooltip id="products-edit-tooltip">View Holidays</Tooltip>}
           >
             <a
-              title="Delete customer"
+              title="View Holidays"
               className="btn btn-icon btn-light btn-hover-info btn-sm ml-3"
               onClick={() => goToViewHoliday(row.id)}
             >

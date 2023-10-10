@@ -275,6 +275,10 @@ const ViewHolidays = () => {
     const formattedDate = `${parts[2]}/${parts[1]}/${parts[0]}`;
     return formattedDate
      }
+     const gussTheCount=(myArray)=>{
+     let res= myArray.filter((item)=>item.working_day=='1')
+     return res.length
+     }
   // console.log(location?.state?.state?.Obj)
   return (
     <div>
@@ -441,12 +445,12 @@ const ViewHolidays = () => {
                                   {item.note}
                                 </div>
                               </div>
-                              {/* <div className="col px-8 py-6 ">
+                              <div className="col px-8 py-6 ">
                                 <div className="font-size-sm text-muted font-weight-bold">Total Leaves:</div>
                                 <div className="font-size-p font-weight-bolder mt-3 ml-5">
-                                  {getDurationDays(item.start_date, item.end_date) + 1}
+                                  {gussTheCount(item.leaves)}
                                 </div>
-                              </div> */}
+                              </div>
                             </div>
 
                             {/* leaves */}
@@ -457,11 +461,13 @@ const ViewHolidays = () => {
                                   <div className='row ml-3'>
                                     {
                                       item.leaves && item?.leaves.map(leave => (
+                                        leave.working_day=="1" ?
                                         <div className=' col-md-2'>
                                           <p style={{ marginBottom: '0px' }}>{leave.duration}</p>
 
                                           <b>{dateFormatChanger(leave.day)}</b>
-                                        </div>
+                                        </div>:
+                                        null
                                       ))
                                     }
 

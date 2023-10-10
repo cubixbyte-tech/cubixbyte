@@ -93,6 +93,11 @@ const HolidayGroup = () => {
                 //     ...resp.payload,
                 //     users: modifiedUsers
                 // };
+                resp.payload.forEach((subs)=>{
+                    subs.users.forEach((use)=>{
+                        use['color']=getColor()
+                    })
+                })
                 return resp.payload
             })
     );
@@ -226,7 +231,7 @@ const HolidayGroup = () => {
             </Card>
 
             <Modal
-                title={"Create new Holiday Group"}
+                title={"Create New Holiday Group"}
                 centered
                 open={modal1Open}
                 okText={"Create Group"}
