@@ -144,7 +144,7 @@ export default function AllPendingLeaves() {
       // className={`label label-inline`}
       >
         {/* {console.log("filhal row", cell)} */}
-        {row?.user?.username}
+        {row?.username}
       </span>
       )
     },
