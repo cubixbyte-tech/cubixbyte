@@ -523,7 +523,7 @@ const whyNotWorking=()=>{
   // const worldText = document.getElementsByClassName('mbsc-schedule-color-text');
   // const styledText = worldText.replace('Unpaid', '<span style="color: blue; font-weight: bold;">Unpaid</span>');
   // document.getElementsByClassName('mbsc-schedule-color-text').innerHTML = styledText;
-  console.log(worldText,'had hy bhai')
+  // console.log(worldText,'had hy bhai')
 }
   const onEventCreateFailed = React.useCallback(() => {});
 
