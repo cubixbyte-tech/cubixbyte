@@ -1,0 +1,51 @@
+.profileimageandname{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.profileDrawerIma{
+    height: 80px !important;
+    width: 80px !important;
+    font-size: 3rem !important;
+}
+.profileimageandname>p{
+    font-weight: bold;
+    margin-top: 2px;
+    font-size: 1.5rem;
+}
+.profileHeadingContainer{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.profileHeadingContainer>div{
+    border: 2px solid black;
+    width: 40px;
+    height: 1px;
+}
+.tagerrs{
+    margin: 10px;
+ 
+}
+.triggerTrue{
+    background-color: black !important;
+    color: white !important;
+}
+.otherDetailofprofile{
+
+}
+.otherDetailofprofile>div{
+    display: flex;
+}
+.otherDetailofprofile>div>p{
+    margin-left: 15px;
+    font-size: 16px;
+}
+.otherDetailofprofile>div>span{
+    font-size: 17px !important;
+    margin-top: 4px !important;
+}
