@@ -251,171 +251,71 @@ export function AsideMenuList({ layoutProps }) {
 
             {
                     PremissionChecker(Ruser, "rota.list") ?
-            <li
-              className={`menu-item menu-item-submenu ${getMenuItemActive(
-                "/error",
-                true
-              )}`}
-              aria-haspopup="true"
-              data-menu-toggle="hover"
-            >
-              <NavLink className="menu-link menu-toggle" to="/rota-groups">
-                <span className="svg-icon menu-icon">
-                  <SVG
-                    src={toAbsoluteUrl("/media/svg/icons/Communication/Add-user.svg")}
-                  />
-                </span>
-                <span className="menu-text">Rota Planner</span>
-                <i className="menu-arrow" />
-              </NavLink>
-              <div className="menu-submenu">
-                <i className="menu-arrow" />
-                <ul className="menu-subnav">
                
                       <li
                         className={`menu-item ${getMenuItemActive("/rota-groups")}`}
                         aria-haspopup="true"
                       >
                         <NavLink className="menu-link" to="/rota-groups">
-                          <i className="menu-bullet menu-bullet-dot">
-                            <span />
-                          </i>
+                        <span className="svg-icon menu-icon">
+                    <SVG src={toAbsoluteUrl("/media/svg/icons/Home/Library.svg")} />
+                  </span>
                           <span className="menu-text">Rota Planner</span>
                         </NavLink>
-                      </li>
-                    
-                </ul>
-              </div>
-            </li>
+                      </li>     
   :
   null
 }
 
             {/* @clock in out links */}
-            {Ruser?.role[0].name == "admin" ? <li
-              className={`menu-item menu-item-submenu ${getMenuItemActive(
-                "/error",
-                true
-              )}`}
-              aria-haspopup="true"
-              data-menu-toggle="hover"
-            >
-              <NavLink className="menu-link menu-toggle" to="/In-Out">
-                <span className="svg-icon menu-icon">
-                  <SVG
-                    src={toAbsoluteUrl("/media/svg/icons/Communication/Add-user.svg")}
-                  />
-                </span>
-                <span className="menu-text">Clock in/out</span>
-                <i className="menu-arrow" />
-              </NavLink>
-              <div className="menu-submenu">
-                <i className="menu-arrow" />
-                <ul className="menu-subnav">
-                  <li className="menu-item  menu-item-parent" aria-haspopup="true">
-                    <span className="menu-link">
-                      <span className="menu-text">Clock in/out</span>
-                    </span>
-                  </li>
+            {Ruser?.role[0].name == "admin" ? 
                   <li
                     className={`menu-item ${getMenuItemActive("/In-Out")}`}
                     aria-haspopup="true"
                   >
                     <NavLink className="menu-link" to="/In-Out">
-                      <i className="menu-bullet menu-bullet-dot">
-                        <span />
-                      </i>
+                    <span className="svg-icon menu-icon">
+                    <SVG src={toAbsoluteUrl("/media/svg/icons/Home/Library.svg")} />
+                  </span>
                       <span className="menu-text">Clock in/out</span>
                     </NavLink>
                   </li>
-                </ul>
-              </div>
-            </li> : null}
+              : null}
 
 
 
             {/* @DVLA Drivers section*/}
 
-            {Ruser?.role[0].name == "admin" ? <li
-              className={`menu-item menu-item-submenu ${getMenuItemActive(
-                "/error",
-                true
-              )}`}
-              aria-haspopup="true"
-              data-menu-toggle="hover"
-            >
-              <NavLink className="menu-link menu-toggle" to="/user-managment">
-                <span className="svg-icon menu-icon">
-                  <SVG
-                    src={toAbsoluteUrl("/media/svg/icons/Communication/Add-user.svg")}
-                  />
-                </span>
-                <span className="menu-text">DVLA Drivers</span>
-                <i className="menu-arrow" />
-              </NavLink>
-              <div className="menu-submenu">
-                <i className="menu-arrow" />
-                <ul className="menu-subnav">
-                  <li className="menu-item  menu-item-parent" aria-haspopup="true">
-                    <span className="menu-link">
-                      <span className="menu-text">DVLA Drivers</span>
-                    </span>
-                  </li>
+            {Ruser?.role[0].name == "admin" ? 
+          
                   <li
                     className={`menu-item ${getMenuItemActive("/dvla")}`}
                     aria-haspopup="true"
                   >
                     <NavLink className="menu-link" to="/dvla">
-                      <i className="menu-bullet menu-bullet-dot">
-                        <span />
-                      </i>
+                    <span className="svg-icon menu-icon">
+                    <SVG src={toAbsoluteUrl("/media/svg/icons/Home/Library.svg")} />
+                  </span>
                       <span className="menu-text">DVLA Drivers</span>
                     </NavLink>
                   </li>
-                </ul>
-              </div>
-            </li> : null}
+             
+            : null}
             {/* @staff Announcement */}
 
-            {Ruser?.role[0].name == "admin" ? <li
-              className={`menu-item menu-item-submenu ${getMenuItemActive(
-                "/error",
-                true
-              )}`}
-              aria-haspopup="true"
-              data-menu-toggle="hover"
-            >
-              <NavLink className="menu-link menu-toggle" to="/user-managment">
-                <span className="svg-icon menu-icon">
-                  <SVG
-                    src={toAbsoluteUrl("/media/svg/icons/Communication/Add-user.svg")}
-                  />
-                </span>
-                <span className="menu-text">Staff Announcement </span>
-                <i className="menu-arrow" />
-              </NavLink>
-              <div className="menu-submenu">
-                <i className="menu-arrow" />
-                <ul className="menu-subnav">
-                  <li className="menu-item  menu-item-parent" aria-haspopup="true">
-                    <span className="menu-link">
-                      <span className="menu-text">Staff Announcement </span>
-                    </span>
-                  </li>
+            {Ruser?.role[0].name == "admin" ?           
                   <li
                     className={`menu-item ${getMenuItemActive("/announcement")}`}
                     aria-haspopup="true"
                   >
                     <NavLink className="menu-link" to="/announcement">
-                      <i className="menu-bullet menu-bullet-dot">
-                        <span />
-                      </i>
+                    <span className="svg-icon menu-icon">
+                    <SVG src={toAbsoluteUrl("/media/svg/icons/Home/Library.svg")} />
+                  </span>
                       <span className="menu-text">Staff Announcement </span>
                     </NavLink>
                   </li>
-                </ul>
-              </div>
-            </li> : null}
+           : null}
 
 
             {/* @orders  */}
