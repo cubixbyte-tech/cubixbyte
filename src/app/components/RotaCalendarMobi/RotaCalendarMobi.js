@@ -234,7 +234,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [profileUser,setProfileUser]=useState(false)
   const [usersList, setUsersList] = useState([]);
   const [usersList2, setUsersList2] = useState([]);
-
+const [testUser,setTestUser]=useState([])
   const [rotaUsers, setrotaUsers] = useState([]);
 
   useEffect(() => {
@@ -284,6 +284,7 @@ function RotaCalendarMobi({ rotaId }) {
 
       .then((data) => {
         let tempArray = [];
+        console.log(data.payload,'ye check')
         setUsersList2(data.payload);
         data.payload.forEach((item, index) => {
           tempArray.push({
@@ -469,7 +470,7 @@ function RotaCalendarMobi({ rotaId }) {
 
         console.log("ye shifts hain", newShifts);
         console.log("ye users hain", newUsers);
-
+        setTestUser(newUsers)
         setEventList(newShifts);
         setUsersList(newUsers);
         setIsLoading(false);
@@ -657,70 +658,87 @@ const whyNotWorking=()=>{
     // Compare the targetDate with the currentDate
     return targetDate < currentDate;
   }
-  const onClickCell = React.useCallback((args) => {
-    if (isDateBeforeToday(new Date(args.date))) {
+
+  const newFunc=(users,reg,date)=>{
+    let resultUser=users.find((item)=>item.id==reg)
+   console.log(resultUser,'chichi')
+    const dayOfWeek = date.getDay(); 
+    console.log(dayOfWeek,'chichi')
+    const daysOfWeek = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+    const currentDay = daysOfWeek[dayOfWeek];
+    return resultUser.work[currentDay] === 1;
+  
+  }
+  const onClickCell = React.useCallback((args,res) => {
+    if(!newFunc(res,args.resource,new Date(args.date))){
+      toast.error("User Does Not Have Work Pattren on THis Date");
+      return;
+    }else if(isDateBeforeToday(new Date(args.date))){
       console.log(new Date(args.date));
       toast.error("You Cannot Create Past Days Shift");
       return;
-    }
-    console.log(args.date, "todays");
-    setStartDate(new Date(args.date));
-    setEndDate(new Date(args.date));
-    checkIfUseronLeave(args);
-    setIsEdit(false);
-    console.log(args.resource);
-    setSelectedResource(args.resource);
-    let dd = new Date(args.date);
-    let fd = new Intl.DateTimeFormat("en-us", {
-      dateStyle: "full",
-    });
-    setCurrentDate(fd.format(dd));
-    setShiftdate(args.date);
-    let newD = `${new Date(args.date).getFullYear()}-${new Date(
-      args.date
-    ).getMonth() + 1}-${new Date(args.date).getDate()}`;
-    console.log(dayjs(args.date, "YYYY:MM:DD"));
-
-    fetch(`${baseUrl}/mgmt/rotas/${rotaId}/assigned-users`, {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${authtoken}`,
-      },
-    })
-      .then((res) => res.json())
-
-      .then((data) => {
-        let tempArray = [];
-        data.payload.forEach((item, index) => {
-          tempArray.push({
-            label: item.first_name,
-            value: item.id,
-          });
-        });
-        console.log("getAllUsers", tempArray);
-
-        if (tempArray) {
-          let filterd = tempArray.filter((user) => user.value == args.resource);
-          let filterd2 = filterd.map((user) => user.value);
-          if (PremissionChecker(user, "rota_shift.create")) {
-            console.log("filter thek ho rha?", filterd2);
-            setselectedUsers(filterd2);
-            setDefaultColor(null);
-            setColor("");
-            setIsDrawerOpen(true);
-          } else {
-            toast.error("Do not have permission to create rota shift.");
-          }
-        }
-        // setrotaUsers(tempArray)
-
-        // setUsersList2(data.payload)
-      })
-      .catch((err) => {
-        console.log(err);
+    }else{
+      setStartDate(new Date(args.date));
+      setEndDate(new Date(args.date));
+      checkIfUseronLeave(args);
+      setIsEdit(false);
+      console.log(args.resource);
+      setSelectedResource(args.resource);
+      let dd = new Date(args.date);
+      let fd = new Intl.DateTimeFormat("en-us", {
+        dateStyle: "full",
       });
+      setCurrentDate(fd.format(dd));
+      setShiftdate(args.date);
+      let newD = `${new Date(args.date).getFullYear()}-${new Date(
+        args.date
+      ).getMonth() + 1}-${new Date(args.date).getDate()}`;
+      console.log(dayjs(args.date, "YYYY:MM:DD"));
+  
+      fetch(`${baseUrl}/mgmt/rotas/${rotaId}/assigned-users`, {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authtoken}`,
+        },
+      })
+        .then((res) => res.json())
+  
+        .then((data) => {
+          console.log(data.payload)
+          let tempArray = [];
+          data.payload.forEach((item, index) => {
+            tempArray.push({
+              label: item.first_name,
+              value: item.id,
+            });
+          });
+          console.log("getAllUsers", tempArray);
+  
+          if (tempArray) {
+            let filterd = tempArray.filter((user) => user.value == args.resource);
+            let filterd2 = filterd.map((user) => user.value);
+            if (PremissionChecker(user, "rota_shift.create")) {
+              console.log("filter thek ho rha?", filterd2);
+              setselectedUsers(filterd2);
+              setDefaultColor(null);
+              setColor("");
+              setIsDrawerOpen(true);
+            } else {
+              toast.error("Do not have permission to create rota shift.");
+            }
+          }
+          // setrotaUsers(tempArray)
+  
+          // setUsersList2(data.payload)
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    }
+   
+ 
   }, []);
 
   const checkIfUseronLeave = (event) => {
@@ -1864,7 +1882,7 @@ const whyNotWorking=()=>{
               //     days:true,
               // }
             }}
-            onCellClick={onClickCell}
+            onCellClick={(e)=>onClickCell(e,dataSearch)}
             data={eventList}
             onEventCreateFailed={onEventCreateFailed}
             dragToMove
@@ -2138,7 +2156,9 @@ const whyNotWorking=()=>{
 
               <div className="row d-flex justify-content-around m-3 mt-5">
                 <div className="col-md-12">
-                  <label>Title</label>
+                  <label>Title
+                  <span className="text-danger">*</span>
+                  </label>
                   <Select
                     defaultValue={selectedOption}
                     onChange={handleTiming}

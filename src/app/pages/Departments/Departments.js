@@ -54,7 +54,7 @@ const Departments = () => {
 
     const LoginSchema = Yup.object().shape({
         name: Yup.string()
-            .required('Group Name is Required'),
+            .required('Deparment Name is Required'),
     });
 
 
