@@ -1720,7 +1720,7 @@ const whyNotWorking=()=>{
       method: "GET",
       headers: {
         Authorization: `Bearer ${authtoken}`,
-      },
+      }, 
     })
       .then((res) => res.json())
       .then((data) => {
