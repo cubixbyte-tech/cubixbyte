@@ -75,6 +75,7 @@ import DeleteShift from "./DeleteShift";
 
 import DeleteRecureModal from "../DeleteRecureModal/DeleteRecureModal";
 import UpdateRecureModal from "../UpdateRecureModal/UpdateRecureModal";
+import UserProfileDrawer from "./UserProfileDrawer";
 const { Option } = AntSelect;
 const { TextArea } = Input;
 
@@ -229,7 +230,8 @@ function RotaCalendarMobi({ rotaId }) {
   const [isCopyPressed, setIsCopyPressed] = useState(false);
   const [isUpdatePressed, setIsUpdatePressed] = useState(false);
   const [eventList, setEventList] = useState([]);
-
+  const [profileDrawer,setProfileDrawer]=useState(false)
+  const [profileUser,setProfileUser]=useState(false)
   const [usersList, setUsersList] = useState([]);
   const [usersList2, setUsersList2] = useState([]);
 
@@ -523,7 +525,7 @@ const whyNotWorking=()=>{
   // const worldText = document.getElementsByClassName('mbsc-schedule-color-text');
   // const styledText = worldText.replace('Unpaid', '<span style="color: blue; font-weight: bold;">Unpaid</span>');
   // document.getElementsByClassName('mbsc-schedule-color-text').innerHTML = styledText;
-  console.log(worldText,'had hy bhai')
+  // console.log(worldText,'had hy bhai')
 }
   const onEventCreateFailed = React.useCallback(() => {});
 
@@ -1764,7 +1766,7 @@ const whyNotWorking=()=>{
           </select>
         </div>
 
-        {PremissionChecker(user, "rota_shift.update") &&
+        {/* {PremissionChecker(user, "rota_shift.update") &&
         PremissionChecker(user, "rota_shift.create") ? (
           <div className="col-md-2 mt-9">
             <label></label>
@@ -1776,7 +1778,7 @@ const whyNotWorking=()=>{
           </div>
         ) : (
           ""
-        )}
+        )} */}
         <div className="col-md-2 mt-7">
           <button onClick={deleteCurrentShifts} className="btn btn-danger">
             Delete Shifts
@@ -1964,41 +1966,55 @@ const whyNotWorking=()=>{
                 </div>
               </div>
             )}
+             
             renderResource={(resource, index) => (
-              <Popover
-                placement={"right"}
-                content={
-                  <>
-                    <b>Name</b>
-                    <div>
-                      <p style={{ margin: 0 }}>{resource.name}</p>
-                    </div>
-                    {/* <div>
-                      <b>Work Pattern</b>
-                    </div>
-                    <div>
-                      <p style={{ margin: 0 }}>
-                        {resource.work.monday == 1 ? 'Monday' : ''}{resource.work.tuesday == 1 ? ',Tuesday' : ''}{resource.work.wednesday == 1 ? ',Wednesday' : ''}{resource.work.thursday == 1 ? ',Thursday' : ''}{resource.work.friday == 1 ? ',Friday' : ''}{resource.work.saturday == 1 ? ',Saturday' : ''}{resource.work.sunday == 1 ? ',Sunday' : ''}
-                      </p>
-                    </div>
-                    <b>Working Hours:{resource.work.total_weekly_working_hours}</b> */}
-                  </>
-                }
-                title="Info"
-                trigger="hover"
-              >
-                <div className="mt-9">
-                  <div className="d-flex">
-                    <Avatar
-                      style={{ backgroundColor: `#${resource?.color}` }}
-                      alt={resource?.name?.toUpperCase()}
-                      src="#"
-                    />
-                    <span className="mx-1 mt-3">{resource.name}</span>
-                  </div>
-                </div>
-              </Popover>
-            )}
+              <div className="mt-9" onClick={()=>{
+                setProfileUser(resource)
+                setProfileDrawer(true)
+              }}>
+              <div className="d-flex">
+                <Avatar
+                  style={{ backgroundColor: `#${resource?.color}` }}
+                  alt={resource?.name?.toUpperCase()}
+                  src="#"
+                />
+                <span className="mx-1 mt-3">{resource.name}</span>
+              </div>
+            </div>
+              // <Popover
+              //   placement={"right"}
+              //   content={
+              //     <>
+              //       <b>Name</b>
+              //       <div>
+              //         <p style={{ margin: 0 }}>{resource.name}</p>
+              //       </div>
+              //       <div>
+              //         <b>Work Pattern</b>
+              //       </div>
+              //       <div>
+              //         <p style={{ margin: 0 }}>
+              //           {resource.work.monday == 1 ? 'Monday' : ''}{resource.work.tuesday == 1 ? ',Tuesday' : ''}{resource.work.wednesday == 1 ? ',Wednesday' : ''}{resource.work.thursday == 1 ? ',Thursday' : ''}{resource.work.friday == 1 ? ',Friday' : ''}{resource.work.saturday == 1 ? ',Saturday' : ''}{resource.work.sunday == 1 ? ',Sunday' : ''}
+              //         </p>
+              //       </div>
+              //       <b>Working Hours:{resource.work.total_weekly_working_hours}</b>
+              //     </>
+              //   }
+              //   title="Info"
+              //   trigger="click"
+              // >
+              //   <div className="mt-9">
+              //     <div className="d-flex">
+              //       <Avatar
+              //         style={{ backgroundColor: `#${resource?.color}` }}
+              //         alt={resource?.name?.toUpperCase()}
+              //         src="#"
+              //       />
+              //       <span className="mx-1 mt-3">{resource.name}</span>
+              //     </div>
+              //   </div>
+              // </Popover>
+      )}
             onEventClick={onEventClick}
             // onCellClick={(args)=>console.log(args.)}
             resources={dataSearch}
@@ -2562,6 +2578,11 @@ const whyNotWorking=()=>{
         object={selectedObject}
         reload={getRotaCalendar}
         rotaId={rotaId}
+      />
+      <UserProfileDrawer
+        drawerVisible={profileDrawer}
+        user={profileUser}
+        hideDrawer={() => setProfileDrawer(false)}
       />
 
       <ConfirmModal
