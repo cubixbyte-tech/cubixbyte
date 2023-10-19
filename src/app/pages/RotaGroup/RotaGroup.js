@@ -52,7 +52,7 @@ const RotaGroup = () => {
         getRotaGroups()
     }, [])
 
-
+    
     const LoginSchema = Yup.object().shape({
         name: Yup.string()
             .required('Group Name is Required'),
@@ -260,8 +260,10 @@ const RotaGroup = () => {
 
              <SettingModal
             open={settingmodal}
-            onHide={() => setSettingmodal(false)}
+            onHide={() => {
+                setSettingmodal(false)}}
             // onOk={() => formik.handleSubmit()}
+            reload={getRotaGroups}
             /> 
             <UpdateGroup
                 open={editModal}
