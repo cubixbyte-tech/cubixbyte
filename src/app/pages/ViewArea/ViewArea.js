@@ -147,11 +147,11 @@ const ViewArea = () => {
                             setAssignedModal(true)
                         }}
                         style={{ WebkitWritingMode: 'vertical-lr' }} className="icon">
-                        <UserSwitchOutlined size={50} /></span>
+                        <UserSwitchOutlined size={50} style={{color:"orange"}} /></span>
 
-                    {PremissionChecker(user, 'file.update') && <span title='Edit File' onClick={() => fileEdit(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon' /></span>}
+                    {PremissionChecker(user, 'file.update') && <span title='Edit File' onClick={() => fileEdit(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon'  style={{color:"blue"}}/></span>}
 
-                    {PremissionChecker(user, 'file.delete') && <span title="Delete File" onClick={() => fileDelete(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' /></span>}
+                    {PremissionChecker(user, 'file.delete') && <span title="Delete File" onClick={() => fileDelete(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2'  style={{color:"red"}}/></span>}
 
                 </div>
             </div>
@@ -219,15 +219,15 @@ const ViewArea = () => {
                             <div className='col-md-6 d-flex align-items-center'>
                                 {
                                     PremissionChecker(user, 'folder.update') &&
-                                    <div title='Edit Folder' onClick={() => onEditClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon' /></div>
+                                    <div title='Edit Folder' onClick={() => onEditClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon'  style={{color:"blue"}}/></div>
                                 }
                                 {
                                     PremissionChecker(user, 'folder.delete') &&
-                                    <div title="Delete Folder" onClick={() => onDeleteClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' /></div>
+                                    <div title="Delete Folder" onClick={() => onDeleteClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' style={{color:"red"}}/></div>
                                 }
                                 {
                                     PremissionChecker(user, 'file.create') &&
-                                    <div title={`Upload File in ${title}`} onClick={() => openUploadModel(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><UploadOutlined className='plusicon2' /></div>
+                                    <div title={`Upload File in ${title}`} onClick={() => openUploadModel(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><UploadOutlined className='plusicon2'  style={{color:"orange"}}/></div>
                                 }
                             </div>
                         </div>

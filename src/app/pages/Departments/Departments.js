@@ -152,7 +152,7 @@ const Departments = () => {
             <Card>
                 <CardHeader title="Departments">
                     <CardHeaderToolbar>
-
+                    { PremissionChecker(user, "department.create")?
                         <button
                             type="button"
                             className="btn btn-primary"
@@ -162,6 +162,7 @@ const Departments = () => {
                         >
                             New Deparment
                         </button>
+                        : ''}
 
                     </CardHeaderToolbar>
                 </CardHeader>

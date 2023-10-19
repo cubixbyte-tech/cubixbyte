@@ -602,7 +602,7 @@ const CustomerEditSchema = Yup.object().shape({
                   <button
                     type="button"
                     onClick={onHide}
-                    className="btn btn-light btn-danger"
+                    className="btn btn-danger"
                   >
                     Cancel
                   </button>

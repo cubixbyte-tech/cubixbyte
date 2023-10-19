@@ -20,7 +20,7 @@ import Avatar from '@material-ui/core/Avatar';
 import AvatarGroup from '@material-ui/lab/AvatarGroup';
 import { PremissionChecker } from '../../../services/PremissionChecker'
 import { useSelector } from 'react-redux'
-
+import './styles.css'
 const StaffArea = () => {
 
   const history = useHistory()
@@ -363,7 +363,9 @@ const StaffArea = () => {
         open={modal1Open}
         okText={"Create Area"}
         onOk={() => formik.handleSubmit()}
+        className='area-modal'
         confirmLoading={loading}
+        cancelButtonProps={{style:{backgroundColor:"red",color:"white",border:"none"}}}
         onCancel={() => {
           resetFormValues();
           setModal1Open(false)

@@ -210,7 +210,7 @@ const EditDrawer = ({
         // let lastEndTime = endTime2.split(":").map((part, index) => index === 0 && part.length === 1 ? "0" + part : part).join(":");
         const data = {
             user_id: object.user_id,
-            title: title ? title : object.title,
+            title: title ,
             date: tempshiftDate ? formatedDate2 : object.date,
             full_day: 0,
             start_time: !isfullDay && formetTime(startTime),
@@ -229,7 +229,7 @@ const EditDrawer = ({
 
         const data2 = {
             user_id: object.user_id,
-            title: title ? title : object.title,
+            title: title,
             date: tempshiftDate ? formatedDate2 : object.date,
             full_day: 1,
             color: color,

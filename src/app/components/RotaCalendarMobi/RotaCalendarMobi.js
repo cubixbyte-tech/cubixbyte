@@ -1970,17 +1970,21 @@ const whyNotWorking=()=>{
                     {eventdata.title.slice(0, 15)}
                   </strong>
                   <div style={{ width: "100%", display:"flex",justifyContent:"space-between",marginTop:"5px",paddingTop:"10px",borderTop:"2px solid white" }}>
+                  {PremissionChecker(user, "rota_shift.create")?
                   <AiOutlineCopy
                        onMouseDown={()=>{
                         setIsUpdatePressed(false)
                         setIsCopyPressed(true)}}
-                      style={{fontSize:"20px",marginLeft:"3px"}}/>
+                      style={{fontSize:"20px",marginLeft:"3px"}}/>:''}
                     {!eventdata.original.hideTime ? '' : <FiClock style={{fontSize:"20px"}}/>}
+
+                    {PremissionChecker(user, "rota_shift.update")?
                     <PiArrowsCounterClockwiseBold
                        onMouseDown={()=>{
                         setIsCopyPressed(false)
                         setIsUpdatePressed(true)}}
                       style={{fontSize:"20px",marginLeft:"3px"}}/>
+                      :''}
                   </div>
                   {/* <strong>{eventdata.draft}</strong> */}
                 </div>
@@ -2440,7 +2444,7 @@ const whyNotWorking=()=>{
                                 ></div>
                                 {PremissionChecker(
                                   user,
-                                  "rota_shift_template.create"
+                                  "rota_shift_template.delete"
                                 ) ? (
                                   <a
                                     onClick={() => {
@@ -2458,7 +2462,7 @@ const whyNotWorking=()=>{
                                     </span>
                                   </a>
                                 ) : (
-                                  "rota_shift_template.delete"
+                                  ""
                                 )}
                               </div>
                             </>

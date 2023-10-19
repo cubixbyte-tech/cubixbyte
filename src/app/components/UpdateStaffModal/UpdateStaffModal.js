@@ -112,6 +112,7 @@ const UpdateStaffModal = ({
             open={open}
             okText={"Update"}
             onOk={() => formik.handleSubmit()}
+        cancelButtonProps={{style:{backgroundColor:"red",color:"white",border:"none"}}}
             confirmLoading={loading}
             onCancel={() => {
                 onHide()
