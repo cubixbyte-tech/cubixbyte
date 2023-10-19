@@ -403,15 +403,17 @@ const CustomerEditSchema = Yup.object().shape({
                   {/* First Name */}
 
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Select Employment Start Date</label>
-                    <DatePickerField
+                    <label>Employment Start Date</label>
+                  <div>
+                  <DatePickerField
                       placeholderText="Select Start Date"
                       name="employment_start_date"
                       label="Date of Birth"
                     />
                   </div>
+                  </div>
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Select Role</label>
+                    <label>Role</label>
                     {/* old select */}
                     {/* <select
                                             onChange={(e) => onChangeRole(e.target.value)}
@@ -464,7 +466,7 @@ const CustomerEditSchema = Yup.object().shape({
                 </div>
                 <div className="row">
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Select Date of Birth</label>
+                    <label>Date of Birth</label>
                     <div>
                       <DatePickerField
                       placeholderText="Select Date Of Birth"

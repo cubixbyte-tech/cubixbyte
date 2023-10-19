@@ -1184,7 +1184,7 @@ const whyNotWorking=()=>{
         "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
-      body: isfullDay ? JSON.stringify(data2) : JSON.stringify(data),
+      body: some.full_day ==1 ? JSON.stringify(data2) : JSON.stringify(data),
     })
       .then((res) => res.json())
       .then((data) => {
@@ -1225,6 +1225,7 @@ const whyNotWorking=()=>{
       });
   };
   const handleMove = (future) => {
+    console.log(future,'future')
     console.log(updateData, "this is for update");
     let userId = [];
     userId.push(updateData.resource);
@@ -1339,6 +1340,7 @@ const whyNotWorking=()=>{
       address: some.address != null ? some.address : "",
       draft: some.draft,
       hide_time: some.hide,
+      future_shifts_edit:0
       ///onlyforAddd
       // user_ids: userId
     };
