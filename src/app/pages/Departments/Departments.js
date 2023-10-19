@@ -145,7 +145,9 @@ const Departments = () => {
     }
 
 
-
+    const resetFormValues = () => {
+        formik.resetForm();
+      };
 
     return (
         <>
@@ -211,6 +213,7 @@ const Departments = () => {
                 onOk={() => formik.handleSubmit()}
                 confirmLoading={loading}
                 onCancel={() => {
+                    resetFormValues();
                     setModal1Open(false)
                 }}
             >
