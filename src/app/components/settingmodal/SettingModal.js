@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Modal } from 'antd';
+import { useFormik } from "formik";
+import * as Yup from "yup";
 import { toast } from 'react-hot-toast';
 import Alert from 'react-bootstrap/Alert';
 import { baseUrl } from '../../../services/config';
@@ -44,23 +46,24 @@ function SettingModal({ open, onHide }) {
         return (
           <>
             <a
-              title="Edit customer"
+           
               className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
               onClick={() => openEdit(row)}
             >
               <span className="svg-icon svg-icon-md svg-icon-primary">
                 <SVG
+                   title="Edit title"
                   src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
                 />
               </span>
             </a>
             <a
-              title="Delete customer"
+             
               className="btn btn-icon btn-light btn-hover-danger btn-sm"
               onClick={() => opendeleteModal(row.id)}
             >
               <span className="svg-icon svg-icon-md svg-icon-danger">
-                <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
+                <SVG  title="Delete title" src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
               </span>
             </a>
 
@@ -122,15 +125,39 @@ function SettingModal({ open, onHide }) {
         console.log(err);
       });
   };
-  const onOk = () => {
+  const TitleSchema = Yup.object().shape({
+    title: Yup.string()
+        .required('Title is Required'),
+});
+const initialValues = {
+  title: '',
+};
+const getInputClasses = (fieldname) => {
+  if (formik.touched[fieldname] && formik.errors[fieldname]) {
+      return "is-invalid";
+  }
 
-    if (title == "") {
-      toast.error('Please Enter Title')
-      // let arr = []
-      // arr.push("Please enter title")
-      // setError(arr)
-      return
-    }
+  if (formik.touched[fieldname] && !formik.errors[fieldname]) {
+      return "is-valid";
+  }
+
+  return "";
+};
+const resetFormValues = () => {
+  formik.resetForm();
+};
+  const formik = useFormik({
+    initialValues,
+    validationSchema: TitleSchema,
+    onSubmit: (values, { setStatus, setSubmitting, resetForm }) => {
+
+    // if (title == "") {
+    //   toast.error('Please Enter Title')
+    //   // let arr = []
+    //   // arr.push("Please enter title")
+    //   // setError(arr)
+    //   return
+    // }
     setLoading(true);
     setError(null);
 
@@ -172,11 +199,60 @@ function SettingModal({ open, onHide }) {
           setLoading(false);
         });
     }, 1000);
-  };
+  },
+});
 
   return (
     <div>
-      <Modal
+       <Modal
+                  title={editModal ? "Edit Title" : "Add New Title"}
+                  isEdit={editModal ? true : false}
+                centered
+                open={open}
+                okText={editModal ? "Edit" : "Add "}
+                onOk={() => formik.handleSubmit()}
+                confirmLoading={loading}
+                onCancel={onHide}
+                afterClose={() => {
+                  resetFormValues();
+                  seteditModal(false)
+                  setTitle('')
+                }}
+            >
+                <form
+                    onSubmit={formik.handleSubmit}
+                    className="form fv-plugins-bootstrap fv-plugins-framework"
+                >
+                    <div className="form-group fv-plugins-icon-container">
+                        <input
+                            placeholder="Title"
+                            type="text"
+                            className={`form-control form-control-solid h-auto py-5 px-6 ${getInputClasses(
+                                "title"
+                            )}`}
+                            name="title"
+                            {...formik.getFieldProps("title")}
+                        />
+                        {formik.touched.title && formik.errors.title ? (
+                            <div className="fv-plugins-message-container">
+                                <div className="fv-help-block">{formik.errors.title}</div>
+                            </div>
+                        ) : null}
+                    </div>
+
+                </form>
+                <BootstrapTable
+          wrapperClasses="table-responsive"
+          bordered={false}
+          classes="table table-head-custom table-vertical-center overflow-hidden"
+          bootstrap4
+          keyField="id"
+          data={data}
+          columns={columns}
+          defaultSorted={uiHelpers.defaultSorted}
+        ></BootstrapTable>
+            </Modal>
+      {/* <Modal
         title={editModal ? "Edit Title" : "Add New Title"}
         isEdit={editModal ? true : false}
         centered
@@ -198,7 +274,7 @@ function SettingModal({ open, onHide }) {
               </Alert>
             ))
           ) : null} */}
-          <div className="form-group fv-plugins-icon-container">
+          {/* <div className="form-group fv-plugins-icon-container">
             <input
               placeholder="Title"
               type="text"
@@ -220,7 +296,7 @@ function SettingModal({ open, onHide }) {
           columns={columns}
           defaultSorted={uiHelpers.defaultSorted}
         ></BootstrapTable>
-      </Modal>
+      </Modal>  */}
       <DeleteModal
         HideModal={() => setdeleteModal(false)}
         visible={deleteModal}

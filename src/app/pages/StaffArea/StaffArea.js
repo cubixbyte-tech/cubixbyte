@@ -63,7 +63,7 @@ const StaffArea = () => {
   // validation schema 
   const LoginSchema = Yup.object().shape({
     name: Yup.string()
-      .required('Group Name is Required'),
+      .required('Area Name is Required'),
   });
 
 
@@ -87,6 +87,13 @@ const StaffArea = () => {
 
 
   const columns = [
+    {
+      title: 'Sr. no',
+      dataIndex: 'serial',
+      key: 'serial',
+      render: (_, item, index) => index + 1,
+    },
+  
     {
       title: 'Name',
       dataIndex: 'name',
@@ -299,7 +306,9 @@ const StaffArea = () => {
     )
   }
 
-
+  const resetFormValues = () => {
+    formik.resetForm();
+  };
   return (
     <>
       <Card>
@@ -356,6 +365,7 @@ const StaffArea = () => {
         onOk={() => formik.handleSubmit()}
         confirmLoading={loading}
         onCancel={() => {
+          resetFormValues();
           setModal1Open(false)
         }}
       >
@@ -365,7 +375,7 @@ const StaffArea = () => {
         >
           <div className="form-group fv-plugins-icon-container">
             <input
-              placeholder="Group Name"
+              placeholder="Area Name"
               type="text"
               className={`form-control form-control-solid h-auto py-5 px-6 ${getInputClasses(
                 "name"
