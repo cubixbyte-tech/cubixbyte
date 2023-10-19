@@ -11,6 +11,8 @@ import SVG from "react-inlinesvg";
 import { toAbsoluteUrl } from "../../../_metronic/_helpers";
 import * as uiHelpers from "../../../app/modules/ECommerce/pages/customers/CustomersUIHelpers";
 import DeleteModal from "../../components/DeleteModal/DeleteModal";
+import { PremissionChecker } from '../../../services/PremissionChecker';
+import { useSelector } from 'react-redux';
 function SettingModal({ open, onHide }) {
   const authtoken = localStorage.getItem('userToken');
   const [loading, setLoading] = useState(false);
@@ -21,6 +23,7 @@ function SettingModal({ open, onHide }) {
   const [editModal, seteditModal] = useState(false);
   const [selectedObj, setSelectedObj] = useState({});
   const [error, setError] = useState(null);
+  const user = useSelector(state => state.user.user)
   useEffect(() => {
     getAllTitle();
   }, []);
@@ -45,6 +48,8 @@ function SettingModal({ open, onHide }) {
         // Define a custom formatter function to render the delete icon
         return (
           <>
+                 {
+                            PremissionChecker(user,"shift_title.update")?
             <a
            
               className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
@@ -57,6 +62,11 @@ function SettingModal({ open, onHide }) {
                 />
               </span>
             </a>
+              :
+              null
+              }
+                {
+                PremissionChecker(user,"shift_title.delete")?
             <a
              
               className="btn btn-icon btn-light btn-hover-danger btn-sm"
@@ -66,6 +76,9 @@ function SettingModal({ open, onHide }) {
                 <SVG  title="Delete title" src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
               </span>
             </a>
+             :
+             null
+             }
 
           </>
         );
@@ -150,7 +163,10 @@ const resetFormValues = () => {
     initialValues,
     validationSchema: TitleSchema,
     onSubmit: (values, { setStatus, setSubmitting, resetForm }) => {
-
+    if(!PremissionChecker(user,"shift_title.create")){
+      toast.error('You Dont Have Premission To Create Shift Titile')
+      return
+    }
     // if (title == "") {
     //   toast.error('Please Enter Title')
     //   // let arr = []
@@ -162,7 +178,7 @@ const resetFormValues = () => {
     setError(null);
 
     const dataToSend = {
-      title: title,
+      title: values.title,
     };
 
     let url = editModal
@@ -185,6 +201,7 @@ const resetFormValues = () => {
             setTitle('');
             seteditModal(false);
             setError(null)
+            resetForm()
           } else if (!data.metadata.success) {
             Object.values(data.metadata.message).map(msg => {
               toast.error(msg);
