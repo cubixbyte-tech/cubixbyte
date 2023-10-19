@@ -2,7 +2,7 @@ import React from 'react'
 import { useState } from 'react';
 import { Card, CardBody, CardHeader, CardHeaderToolbar } from '../../../_metronic/_partials/controls'
 import { Modal } from 'antd';
-import { useFormik } from "formik";
+import { useFormik  } from "formik";
 import * as Yup from "yup";
 import { baseUrl } from "../../../services/config";
 import { toast } from 'react-hot-toast';
@@ -44,7 +44,9 @@ const RotaGroup = () => {
     const initialValues = {
         name: '',
     };
-
+    const resetFormValues = () => {
+        formik.resetForm();
+      };
 
     useEffect(() => {
         getRotaGroups()
@@ -222,6 +224,7 @@ const RotaGroup = () => {
                 onOk={() => formik.handleSubmit()}
                 confirmLoading={loading}
                 onCancel={() => {
+                    resetFormValues();
                     setModal1Open(false)
                 }}
             >

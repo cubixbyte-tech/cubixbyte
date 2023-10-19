@@ -29,13 +29,13 @@ export function RolesFormatter(
       ) : null}
       {PremissionChecker(user,"role.update") ? (
         <a
-          title="Edit customer"
+         
           className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
           onClick={() => openEditCustomerDialog(row)}
         >
           <span className="svg-icon svg-icon-md svg-icon-primary">
             <SVG
-            title="Update Role"
+             title="Update Role"
               src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
             />
           </span>
@@ -44,12 +44,12 @@ export function RolesFormatter(
 
       {PremissionChecker(user,"role.delete") ? (
         <a
-          title="Delete customer"
+          
           className="btn btn-icon btn-light btn-hover-danger btn-sm"
           onClick={() => openDeleteCustomerDialog(row.id)}
         >
           <span className="svg-icon svg-icon-md svg-icon-danger">
-            <SVG title="Delete Role" src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
+            <SVG title="Delete Role"  src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
           </span>
         </a>
       ) : null}
