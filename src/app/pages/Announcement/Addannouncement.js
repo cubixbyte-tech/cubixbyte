@@ -294,6 +294,7 @@ if(images==""){
                     <>
                       <label className='text-dark'>Image</label>
                       <input
+                      accept="image/png, image/jpeg"
                         // multiple={values.type == '1' ? true : false}
                         onChange={e => {
                           setimgError(false)
@@ -316,8 +317,19 @@ if(images==""){
                         <div className='yrrkiaanu'>
                           <div></div>
                         </div>
+                        <div className='row mt-3'>
+                          <div className='col-md-3'>
+                            <label><b>Enter Title</b></label>
+                          </div>
+                          <div className='col-md-3'>
+                            <label><b>Enter Description</b></label>
+                          </div>
+                          <div className='col-md-3'>
+                          <label><b>Enter Link</b></label>
+                          </div>
+                        </div>
                         {boxes.map((box, index) => (
-                          <div key={index} className='row mt-3' style={{position:"relative"}}>
+                          <div key={index} className='row' style={{position:"relative"}}>
                             <div className='col-md-3'>
                               <input
                                 className='form-control'
@@ -351,6 +363,7 @@ if(images==""){
                               </label>
                               <input
                                 style={{ display: "none" }}
+                      accept="image/png, image/jpeg"
                                 type="file"
                                 id={`fileImage${index}`}
                                 onChange={e => handleFileChange(index, e.target.files[0])}

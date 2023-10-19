@@ -340,7 +340,7 @@ const CustomerEditSchema = Yup.object().shape({
                       name="contact"
                       component={Input}
                       type="text"
-                      placeholder="Contact number"
+                      placeholder="Enter Contact number"
                     // maxLength={120}
                     />
                   </div>
@@ -351,7 +351,7 @@ const CustomerEditSchema = Yup.object().shape({
                       name="emergency_contact"
                       component={Input}
                       type="text"
-                      placeholder="Emergency Contact number"
+                      placeholder="Enter Emergency Contact number"
                     // maxLength={120}
                     />
                   </div>
@@ -476,14 +476,14 @@ const CustomerEditSchema = Yup.object().shape({
                   </div>
                   
               
-                    <div className="col-lg-3 col-md-3 col-sm-3">
+                    {/* <div className="col-lg-3 col-md-3 col-sm-3">
                       <label>Dvla Check</label>
                       <div className="mt-2">
                         <Switch defaultChecked={editItem?.ttc_check} onChange={(e) => setStatus(e)} />
 
 
                       </div>
-                    </div>
+                    </div> */}
                     <div className="col-lg-3 col-md-3 col-sm-3 mt-7">
                       <button type="button" className="btn btn-primary" onClick={pattrenOpner}>Add Work Pattern</button>
                     </div>

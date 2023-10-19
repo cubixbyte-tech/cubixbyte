@@ -132,7 +132,7 @@ export default function AllPendingLeaves() {
 
     // },
     {
-      dataField: "username",
+      dataField: "user",
       text: "User Name",
       sort: true,
       // sortCaret: sortCaret,
@@ -144,7 +144,7 @@ export default function AllPendingLeaves() {
       // className={`label label-inline`}
       >
         {/* {console.log("filhal row", cell)} */}
-        {cell?.username}
+        {row?.username}
       </span>
       )
     },
@@ -476,7 +476,7 @@ export default function AllPendingLeaves() {
 
       >
         <Modal.Header>
-          <Modal.Title>Are You Sure You Want To Approve This Leave?</Modal.Title>
+          <Modal.Title>Are you sure you want to approve this leave?</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <div className="row">

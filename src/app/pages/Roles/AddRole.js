@@ -17,12 +17,13 @@ import Alert from 'react-bootstrap/Alert';
 const CustomerEditSchema = Yup.object().shape({
 
     name: Yup.string()
-        .required("Name is required"),
+        .required("Role Name is required"),
 
 });
 
 export default function AddRole({
     saveCustomer,
+    isEdit,
     customer,
     actionsLoading,
     onHide,
@@ -119,7 +120,7 @@ export default function AddRole({
                                     {/* First Name */}
 
                                     <div className="col-lg-12 col-md-12 col-sm-12">
-                                        <label>Enter roll name</label>
+                                        <label>Enter Role Name</label>
                                         <Field
                                             name="name"
                                             component={Input}
@@ -159,7 +160,7 @@ export default function AddRole({
                                 onClick={() => handleSubmit()}
                                 className="btn btn-primary"
                             >
-                                Save
+                                {isEdit ? 'Update':'Save'}
                             </button>
                         </Modal.Footer>
                     </>

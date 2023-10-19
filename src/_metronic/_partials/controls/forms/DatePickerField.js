@@ -23,6 +23,7 @@ export function DatePickerField({ ...props }) {
     <>
       {/* {props.label && <label>{props.label}</label>} */}
       <DatePicker
+        autoComplete=""
         dateFormat={'dd/MM/yyyy'}
         placeholderText={field.placeholderText}
         // isClearable

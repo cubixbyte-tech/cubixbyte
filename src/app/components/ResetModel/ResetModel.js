@@ -17,6 +17,7 @@ const ResetModel = ({
     const [isLoading, setisLoading] = React.useState(false);
 
     const authtoken = localStorage.getItem("userToken");
+    
     const validationSchema = Yup.object().shape({
         password: Yup.string()
             .required('Password is required')
@@ -100,12 +101,12 @@ const ResetModel = ({
                                         </div>
 
                                         <div className='text-right'>
+                                           
+                                            <button type='button' className='btn btn-light btn-danger ml-2' onClick={hideModel}>
+                                                Cancel
+                                            </button>
                                             <button className='btn btn-primary ml-2' type="submit">
                                                 Submit
-                                            </button>
-
-                                            <button className='btn btn-danger  ml-2' onClick={hideModel}>
-                                                Cancel
                                             </button>
                                         </div>
                                     </>

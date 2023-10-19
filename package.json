@@ -2,7 +2,7 @@
     "name": "demo1",
     "version": "7.2.8",
     "private": true,
-    "homepage": "",
+    "homepage": "https://www.admin.shl.film",
     "scripts": {
         "start": "react-scripts start -o",
         "build": "react-scripts build",
@@ -84,7 +84,7 @@
         "react-google-maps": "^9.4.5",
         "react-google-places-autocomplete": "^3.4.0",
         "react-hot-toast": "^2.4.0",
-        "react-icons": "^4.7.1",
+        "react-icons": "^4.11.0",
         "react-inlinesvg": "1.2.0",
         "react-intl": "3.6.2",
         "react-is": "16.13.1",

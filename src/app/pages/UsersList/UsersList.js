@@ -313,16 +313,17 @@ export default function UsersList() {
     console.log("item user side", item)
 
     setEditItem(item);
-    const weekdaysWithOneValue = weekDays.filter(weekday => item.work_pattern[weekday] === "1");
+    const weekdaysWithOneValue = weekDays.filter(weekday => item.work_pattern[weekday] == "1");
     setSelectedDays(weekdaysWithOneValue)
     setWorkingHours(item?.work_pattern?.total_weekly_working_hours)
-
     seteditModal(true);
     setaddModal(true);
   };
 
   const pattnerOpner = () => {
+   if(!editModal){
     setWorkingHours('')
+   }
     // setSelectedDays([])
     setaddpermissionModal(true);
   };
@@ -405,13 +406,23 @@ export default function UsersList() {
       .then((data) => {
         if (data.metadata.success) {
           setaddModal(false);
+          setSelectedDays([])
           toast.success(data.metadata.message);
           setactionsLoading(false);
           getAllBrands();
         } else if (!data.metadata.success) {
-          Object.values(data.metadata.message).map((msg) => {
-            toast.error(msg);
-          });
+          if (toString.call(data.metadata.message) == "[object Object]") {
+            const errorMessageArray = Object.values(
+              data.metadata.message
+            ).flatMap((messages) => messages);
+            errorMessageArray.forEach((message) => toast.error(message));
+          } else if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(data.metadata.message);
+          }
           setactionsLoading(false);
         }
       })
@@ -506,6 +517,9 @@ export default function UsersList() {
           <CardBody>
             <div className="form-group row">
               <div className="col-lg-2">
+              <small className="form-text text-muted">
+                  <b>Search</b> in username
+                </small>
                 <input
                   type="text"
                   className="form-control"
@@ -516,11 +530,12 @@ export default function UsersList() {
                     setusernameSearch(e.target.value);
                   }}
                 />
-                <small className="form-text text-muted">
-                  <b>Search</b> in username
-                </small>
+               
               </div>
               <div className="col-lg-2">
+              <small className="form-text text-muted">
+                  <b>Search</b> in email
+                </small>
                 <input
                   type="text"
                   className="form-control"
@@ -531,11 +546,12 @@ export default function UsersList() {
                     setemailsearch(e.target.value);
                   }}
                 />
-                <small className="form-text text-muted">
-                  <b>Search</b> in email
-                </small>
+              
               </div>
               <div className="col-lg-2">
+              <small className="form-text text-muted">
+                  <b>Filter</b> by Type
+                </small>
                 <select
                   className="form-control"
                   placeholder="Filter by Role"
@@ -552,9 +568,7 @@ export default function UsersList() {
                     </option>
                   ))}
                 </select>
-                <small className="form-text text-muted">
-                  <b>Filter</b> by Type
-                </small>
+               
               </div>
             </div>
 
