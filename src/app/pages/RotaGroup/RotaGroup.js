@@ -153,6 +153,8 @@ const RotaGroup = () => {
             <Card>
                 <CardHeader title="Rota Planner">
                     <CardHeaderToolbar>
+                    {
+                            PremissionChecker(user,"shift_title.list")?
                     <button
                             type="button"
                             className="btn btn-primary mx-3"
@@ -162,6 +164,9 @@ const RotaGroup = () => {
                         >
                             Setting
                         </button>
+                          :
+                          null
+                          }
                     {
                             PremissionChecker(user,"rota.create")?
                         <button
