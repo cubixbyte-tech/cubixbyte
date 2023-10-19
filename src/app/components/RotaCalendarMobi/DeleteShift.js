@@ -98,7 +98,7 @@ const DeleteShift = ({
                             <Modal.Footer>
                                 <button
                                     onClick={HideModal}
-                                    className='btn btn-secondary'>
+                                    className='btn btn-danger'>
                                     Cancel
                                 </button>
 

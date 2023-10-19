@@ -283,13 +283,18 @@ const EditDrawer = ({
                     toast.success(data.metadata.message)
                 } else if (!data.metadata.success) {
                     setAddLoading(false)
-                    if (Array.isArray(data.metadata.message)) {
-                      Object.values(data.metadata.message).map((msg) => {
-                        toast.error(msg);
-                      });
-                    } else {
-                      toast.error(data.metadata.message);
-                    }
+                    if (toString.call(data.metadata.message) == "[object Object]") {
+                        const errorMessageArray = Object.values(
+                          data.metadata.message
+                        ).flatMap((messages) => messages);
+                        errorMessageArray.forEach((message) => toast.error(message));
+                      } else if (toString.call(data.metadata.message) == "[object Array]") {
+                        Object.values(data.metadata.message).map((msg) => {
+                          toast.error(msg);
+                        });
+                      } else {
+                        toast.error(data.metadata.message);
+                      }
       
                   }
             }).catch(err => {
@@ -496,6 +501,11 @@ const handleClose=()=>{
           console.error('Error fetching location name:', error);
         }
       };
+      const handleKeyDown = (event) => {
+        if (event.keyCode === 8) {
+          event.preventDefault();
+        }
+      };
     return (
         <>
           <Drawer
@@ -551,6 +561,9 @@ const handleClose=()=>{
                                         {/* <span>Date</span> */}
                                         <KeyboardDatePicker
                                         disablePast={true}
+                                            // clearable={false}
+                                            // allowKeyboardControl={false}
+                                            onKeyDown={handleKeyDown}
                                             disableToolbar
                                             variant="inline"
                                             format="MM/dd/yyyy"

@@ -270,7 +270,7 @@ const UploadFileModel = ({
 
                             {values.type === 'file' && (
                                 <div className="form-group">
-                                    <label htmlFor="file">File:</label>
+                                    <label htmlFor="file">File:&nbsp;&nbsp;</label>
                                     <input
                                         id="file"
                                         name="file"
