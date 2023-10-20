@@ -210,7 +210,7 @@ const EditDrawer = ({
         // let lastEndTime = endTime2.split(":").map((part, index) => index === 0 && part.length === 1 ? "0" + part : part).join(":");
         const data = {
             user_id: object.user_id,
-            title: title ? title : object.title,
+            title: title ,
             date: tempshiftDate ? formatedDate2 : object.date,
             full_day: 0,
             start_time: !isfullDay && formetTime(startTime),
@@ -229,7 +229,7 @@ const EditDrawer = ({
 
         const data2 = {
             user_id: object.user_id,
-            title: title ? title : object.title,
+            title: title,
             date: tempshiftDate ? formatedDate2 : object.date,
             full_day: 1,
             color: color,
@@ -275,7 +275,7 @@ const EditDrawer = ({
         }).then(res => res.json())
             .then((data) => {
                 if (data.metadata.success) {
-        setDefaultColor('')
+                    setDefaultColor('')
                     setReCureEditModal(false)
                     setAddLoading(false)
                     hideDrawer()
@@ -283,13 +283,18 @@ const EditDrawer = ({
                     toast.success(data.metadata.message)
                 } else if (!data.metadata.success) {
                     setAddLoading(false)
-                    if (Array.isArray(data.metadata.message)) {
-                      Object.values(data.metadata.message).map((msg) => {
-                        toast.error(msg);
-                      });
-                    } else {
-                      toast.error(data.metadata.message);
-                    }
+                    if (toString.call(data.metadata.message) == "[object Object]") {
+                        const errorMessageArray = Object.values(
+                          data.metadata.message
+                        ).flatMap((messages) => messages);
+                        errorMessageArray.forEach((message) => toast.error(message));
+                      } else if (toString.call(data.metadata.message) == "[object Array]") {
+                        Object.values(data.metadata.message).map((msg) => {
+                          toast.error(msg);
+                        });
+                      } else {
+                        toast.error(data.metadata.message);
+                      }
       
                   }
             }).catch(err => {
@@ -496,6 +501,11 @@ const handleClose=()=>{
           console.error('Error fetching location name:', error);
         }
       };
+      const handleKeyDown = (event) => {
+        if (event.keyCode === 8) {
+          event.preventDefault();
+        }
+      };
     return (
         <>
           <Drawer
@@ -551,6 +561,9 @@ const handleClose=()=>{
                                         {/* <span>Date</span> */}
                                         <KeyboardDatePicker
                                         disablePast={true}
+                                            // clearable={false}
+                                            // allowKeyboardControl={false}
+                                            onKeyDown={handleKeyDown}
                                             disableToolbar
                                             variant="inline"
                                             format="MM/dd/yyyy"

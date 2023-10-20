@@ -111,6 +111,15 @@ const EditAnnoucment = ({
     //     return
     //   }
     // }
+    const checker=boxes.map((item)=>{
+      if(item.title=='' || item.description=='' || item.image==null){
+        return true
+      }
+    })
+    if(checker.includes(true)){
+      toast.error('All Fields Are Required Without Link')
+      return
+    }
     const updateObjects=  boxes.filter((item)=>{
       if(item.id){
         delete item.imagePreview;
@@ -124,7 +133,10 @@ const EditAnnoucment = ({
         return item
       }
     })
+console.log(newObjects,'program to warr gaya')
+  
 
+  
     setloading(true)
    
  for (let i = 0; i < updateObjects.length; i++) {
@@ -150,6 +162,8 @@ const EditAnnoucment = ({
     // for (let i = 0; i < editItem.length; i++) {
     //   fdata.append(`edit_ids[${i}]`,boxes[i].id);
     // }
+    console.log(newObjects,'ab ya kia hy?')
+
    }else{
     const dummy=[
       {
