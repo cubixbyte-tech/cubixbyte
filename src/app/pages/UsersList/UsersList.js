@@ -172,38 +172,38 @@ export default function UsersList() {
     {
       dataField: "sr_no",
       text: "Sr.no",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     {
       dataField: "username",
       text: "Username",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     {
       dataField: "first_name",
       text: "Firstname",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     {
       dataField: "last_name",
       text: "Last Name",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
 
     {
       dataField: "email",
       text: "Email",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     {
       dataField: "contact",
       text: "Contact number ",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     // {
@@ -215,7 +215,7 @@ export default function UsersList() {
     {
       dataField: "emergency_contact",
       text: "Emergency contact info",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     // {
@@ -228,7 +228,7 @@ export default function UsersList() {
     {
       dataField: "role[0].name",
       text: "Role",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     {

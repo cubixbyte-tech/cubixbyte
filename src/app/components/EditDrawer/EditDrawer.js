@@ -275,7 +275,7 @@ const EditDrawer = ({
         }).then(res => res.json())
             .then((data) => {
                 if (data.metadata.success) {
-        setDefaultColor('')
+                    setDefaultColor('')
                     setReCureEditModal(false)
                     setAddLoading(false)
                     hideDrawer()

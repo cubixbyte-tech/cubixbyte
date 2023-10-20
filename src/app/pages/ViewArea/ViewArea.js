@@ -19,8 +19,8 @@ import { PremissionChecker } from '../../../services/PremissionChecker';
 import { useSelector } from 'react-redux';
 import EditFileModal from '../../components/UploadFileModal/EditFileModal';
 import AssignedModal from '../../components/UploadFileModal/AssignedModal';
-
-
+import {BsFillArrowLeftCircleFill} from 'react-icons/bs'
+import {Link} from 'react-router-dom'
 
 const { DirectoryTree } = Tree;
 
@@ -384,6 +384,9 @@ const ViewArea = () => {
                     title={groupname}
                 >
                     <CardHeaderToolbar>
+                        <Link to={'/staff-area'}>
+                        <BsFillArrowLeftCircleFill style={{fontSize:"2.5rem",color:"black",marginRight:"20px",textDecoration:"none"}}/>
+                        </Link>
                         {
                             PremissionChecker(user, 'folder.create') &&
 

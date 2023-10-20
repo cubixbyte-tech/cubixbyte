@@ -29,6 +29,7 @@ import {
   Card,
   Divider,
   Modal,
+  Alert,
 } from "antd";
 import dayjs from "dayjs";
 import { useEffect } from "react";
@@ -157,6 +158,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [publishShiftArray, setPublishShiftArray] = useState(false);
   const [reCureEditModal,setReCureEditModal]=useState(false)
   const [updateData,setUpdateData]=useState()
+  const [tagLoading,setTagLoading]=useState(false)
   // new states for delete shifts
 
   const [newStartDate, setNewStartDate] = useState("");
@@ -336,6 +338,7 @@ const [testUser,setTestUser]=useState([])
   // };
 
   const getRotaCalendar = (start_date, end_date) => {
+    setTagLoading(true)
     // setIsLoading(true);
     fetch(
       `${baseUrl}/mgmt/rotas/${rotaId}/start-date/2022-01-01/end-date/2090-03-20/web-calendar`,
@@ -473,6 +476,7 @@ const [testUser,setTestUser]=useState([])
         setTestUser(newUsers)
         setEventList(newShifts);
         setUsersList(newUsers);
+        setTagLoading(false)
         setIsLoading(false);
         whyNotWorking()
       })
@@ -1537,6 +1541,10 @@ const whyNotWorking=()=>{
     }
   };
   const deleteCurrentShifts = () => {
+    if(eventList.length==0){
+      toast.error('You dont have any Shift to delete')
+      return
+    }
     // console.log(eventList,"eventlist--------")
     console.log(ableStartDate, "able start date");
     console.log(ableEndDate, "able end date");
@@ -1609,6 +1617,10 @@ const whyNotWorking=()=>{
     }
   };
   const publishCurrentShifts = () => {
+    if(eventList.length==0){
+      toast.error('You dont have any Shift to delete')
+      return
+    }
     console.log(eventList, "eventlist--------");
     console.log(ableStartDate, "able start date");
     console.log(ableEndDate, "able end date");
@@ -1759,7 +1771,12 @@ const whyNotWorking=()=>{
  
   return (
     <div className="">
-      <div className="row">
+    {usersList.length==0 && !tagLoading?  <Alert
+      message="No Can Assigned To This Group"
+      banner
+      closable
+    />:''}
+      <div className="row mt-1">
         <div className="col-md-2">
           <label>
             <strong>Search</strong>
