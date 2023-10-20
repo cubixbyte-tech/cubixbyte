@@ -476,26 +476,34 @@ console.log(itemId)
                         onChange={onChangePerm}
                         options={list}
                     /> */}
+                    <div style={{height:"500px",overflowY:"scroll"}} className="permsonScoller">
+          <div className="container-fluid">
           <Checkbox onChange={handleCheckAllChange}>Check All</Checkbox>
+          </div>
 
           <Divider style={{marginBottom:"0px"}}/>
           <div
+          // className="row"
         //   style={{
         //       display: 'flex',
         //       flexWrap: 'wrap',
 
         //   }}
           >
-    
+     <div className="row container-fluid">
             {list.map((user, i) => (
               <>
                 {myRoleIndexArray.includes(i) ? (
                 <>
-                  <h4 className={'mt-5'}>{textChanger(user.name.split(".")[0])}</h4>
+                <div className="col-md-12">
+                <h4 className={'mt-5'}>{textChanger(user.name.split(".")[0])}</h4>
+
+                </div>
                 </>
                 ) : null}
 
-                <span
+               <div className="col-md-4">
+               <span
                 //   style={{ width: "25%"}}
                 >
                   <Checkbox
@@ -504,11 +512,14 @@ console.log(itemId)
                     checked={user.checked}
                     onChange={(event) => handleCheckboxChange(user.id)}
                   >
-                    {user.name}
+                    {user.description}
                   </Checkbox>
                 </span>
+               </div>
               </>
             ))}
+            </div>
+          </div>
           </div>
         </Modal.Body>
 

@@ -2,7 +2,7 @@ import React from 'react'
 import { useState } from 'react';
 import { Card, CardBody, CardHeader, CardHeaderToolbar } from '../../../_metronic/_partials/controls'
 import { Modal } from 'antd';
-import { useFormik } from "formik";
+import { useFormik  } from "formik";
 import * as Yup from "yup";
 import { baseUrl } from "../../../services/config";
 import { toast } from 'react-hot-toast';
@@ -44,13 +44,15 @@ const RotaGroup = () => {
     const initialValues = {
         name: '',
     };
-
+    const resetFormValues = () => {
+        formik.resetForm();
+      };
 
     useEffect(() => {
         getRotaGroups()
     }, [])
 
-
+    
     const LoginSchema = Yup.object().shape({
         name: Yup.string()
             .required('Group Name is Required'),
@@ -151,6 +153,8 @@ const RotaGroup = () => {
             <Card>
                 <CardHeader title="Rota Planner">
                     <CardHeaderToolbar>
+                    {
+                            PremissionChecker(user,"shift_title.list")?
                     <button
                             type="button"
                             className="btn btn-primary mx-3"
@@ -160,6 +164,9 @@ const RotaGroup = () => {
                         >
                             Setting
                         </button>
+                          :
+                          null
+                          }
                     {
                             PremissionChecker(user,"rota.create")?
                         <button
@@ -222,6 +229,7 @@ const RotaGroup = () => {
                 onOk={() => formik.handleSubmit()}
                 confirmLoading={loading}
                 onCancel={() => {
+                    resetFormValues();
                     setModal1Open(false)
                 }}
             >
@@ -252,8 +260,10 @@ const RotaGroup = () => {
 
              <SettingModal
             open={settingmodal}
-            onHide={() => setSettingmodal(false)}
+            onHide={() => {
+                setSettingmodal(false)}}
             // onOk={() => formik.handleSubmit()}
+            reload={getRotaGroups}
             /> 
             <UpdateGroup
                 open={editModal}

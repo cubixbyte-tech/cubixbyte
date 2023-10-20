@@ -132,7 +132,7 @@ export default function AllPendingLeaves() {
 
     // },
     {
-      dataField: "username",
+      dataField: "user",
       text: "User Name",
       sort: true,
       // sortCaret: sortCaret,
@@ -144,7 +144,7 @@ export default function AllPendingLeaves() {
       // className={`label label-inline`}
       >
         {/* {console.log("filhal row", cell)} */}
-        {cell?.username}
+        {row?.username}
       </span>
       )
     },

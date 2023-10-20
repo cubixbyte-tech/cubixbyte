@@ -136,12 +136,13 @@ if(images==""){
       .then((data) => {
         setloading(false)
         if (data.metadata) {
-          setloading(false)
           if (data.metadata.success) {
             onHide()
             toast.success("Added Successfully")
             reload()
+          setloading(false)
           } else if (!data.metadata.success) {
+          setloading(false)
             Object.values(data.metadata.message).map(msg => {
               toast.error(msg)
             })

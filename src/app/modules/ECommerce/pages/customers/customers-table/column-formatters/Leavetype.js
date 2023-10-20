@@ -16,7 +16,7 @@ export function Leavetype(
     <>
       {PremissionChecker(user,"leave_type.delete") ? (
         <a
-          title="Delete customer"
+         
           style={
             row?.id == "1" || row?.id == "2" || row?.id == "7"
               ? { display: "none" }
@@ -26,18 +26,19 @@ export function Leavetype(
           onClick={() => openDeleteCustomerDialog(row?.id)}
         >
           <span className="svg-icon svg-icon-md svg-icon-danger">
-            <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
+            <SVG  title="Delete" src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
           </span>
         </a>
       ) : null}
       {PremissionChecker(user,"leave_type.update") ? (
         <a
-          title="Edit customer"
+         
           className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
           onClick={() => openEditCustomerDialog(row)}
         >
           <span className="svg-icon svg-icon-md svg-icon-primary">
             <SVG
+             title="Edit"
               src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
             />
           </span>
