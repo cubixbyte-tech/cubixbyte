@@ -54,8 +54,8 @@ const EditDrawer = ({
     currentDate2.setMinutes(0);
     currentDate2.setSeconds(0);
 
-    const [latitude, setLatitude] = useState(null)
-    const [longitude, setLongitude] = useState(null)
+    const [latitude, setLatitude] = useState(object.latitude)
+    const [longitude, setLongitude] = useState(object.longitude)
     const [address, setAddress] = useState()
     const [address2, setAddress2] = useState({
         label: object.address,
@@ -114,6 +114,8 @@ const EditDrawer = ({
         setIsFullday(object.full_day == "1" ? true : false)
         setHideShow(object.hide == "1" ? true : false)
         setColor(object.color)
+        setLatitude(object.latitude)
+        setLongitude(object.longitude)
         console.log(object.latitude,'lognigigig')
         console.log(object.longitude,'lognigigig')
        if(object.latitude && object.longitude){
@@ -191,7 +193,11 @@ const EditDrawer = ({
 
 
     const saveEvent = (future) => {
-
+        if(isGeoFence==1){
+            if(latitude==null || latitude==null){
+             return toast.error('Please Select Location');
+            }
+         }
         setAddLoading(true)
         // let stime = `${new Date(startTime).getHours()}:${new Date(startTime).getMinutes()}:${new Date(startTime).getSeconds()}`
 

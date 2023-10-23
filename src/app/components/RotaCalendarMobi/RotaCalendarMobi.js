@@ -797,7 +797,11 @@ const whyNotWorking=()=>{
   const saveEvent = () => {
     setConfirmModal(false);
     let users_idss = selectedUsers.map((item) => item.value);
-
+    if(isGeoFence==1){
+       if(latitude==null || latitude==null){
+        return toast.error('Please Select Location');
+       }
+    }
     setAddLoading(true);
     let formatedDate = moment(shiftDate).format("YYYY-MM-DD");
 
@@ -1541,10 +1545,7 @@ const whyNotWorking=()=>{
     }
   };
   const deleteCurrentShifts = () => {
-    if(eventList.length==0){
-      toast.error('You dont have any Shift to delete')
-      return
-    }
+  
     // console.log(eventList,"eventlist--------")
     console.log(ableStartDate, "able start date");
     console.log(ableEndDate, "able end date");
@@ -1566,6 +1567,10 @@ const whyNotWorking=()=>{
           return itemDate >= startDate && itemDate <= endDate;
         });
         console.log(filteredArr, "this is filter array");
+        if(filteredArr.length==0){
+          toast.error('You dont have any Shift to delete')
+          return
+        }
 
         const currentDate = new Date();
         const currentMonth = currentDate.getMonth() + 1; // Add 1 because months are zero-based
@@ -1611,16 +1616,17 @@ const whyNotWorking=()=>{
         const itemDate = new Date(item.date);
         return itemDate >= ableStartDate && itemDate < ableEndDate;
       });
+      if(filteredArr.length==0){
+        toast.error('You dont have any Shift to delete')
+        return
+      }
       setDeleteShifts(filteredArr);
       console.log(filteredArr, "this is filter array");
       setDeleteShiftModal(true);
     }
   };
   const publishCurrentShifts = () => {
-    if(eventList.length==0){
-      toast.error('You dont have any Shift to delete')
-      return
-    }
+   
     console.log(eventList, "eventlist--------");
     console.log(ableStartDate, "able start date");
     console.log(ableEndDate, "able end date");
@@ -1641,7 +1647,10 @@ const whyNotWorking=()=>{
           );
         });
         console.log(filteredArr, "this is filter array");
-
+        if(filteredArr.length==0){
+          toast.error('You dont have any Shift to Publish')
+          return
+        }
         const currentDate = new Date();
         const currentMonth = currentDate.getMonth() + 1; // Add 1 because months are zero-based
 
@@ -1680,6 +1689,10 @@ const whyNotWorking=()=>{
           item.draft == "1"
         );
       });
+      if(filteredArr.length==0){
+        toast.error('You dont have any Shift to Publish')
+        return
+      }
       console.log(filteredArr, "this is filter array");
       setPublishShiftArray(filteredArr);
       setPublishShiftModal(true);
@@ -1695,6 +1708,17 @@ const whyNotWorking=()=>{
       currentMonth < 10 ? `0${currentMonth}` : currentMonth;
 
     const final = `${currentDate.getFullYear()}-${formattedMonth}-${currentDate.getDate()}`;
+    const filteredArr = eventList.filter((item) => {
+      return (
+        item.date == final  &&
+        item.draft == "1"
+      );
+    });
+    console.log(filteredArr,"daily publish array")
+    if(filteredArr.length==0){
+      toast.error('You dont have any Shift to Publish')
+      return
+    }
     setCurrentPublishDate(final);
     setConfirmPublishModal(true);
   };
@@ -1757,6 +1781,31 @@ const whyNotWorking=()=>{
       .then((res) => res.json())
       .then((data) => {
         if (data.metadata.success) {
+          const filteredArr = eventList.filter((item) => {
+            return (
+              item.date == currentPublishDate  &&
+              item.draft == "1"
+            );
+          });
+          console.log(filteredArr,"hawa ma hok malang")
+
+          const idArray = [];
+          filteredArr.map((shi)=>{
+              if (!idArray.includes(shi.user_id)) {
+                  idArray.push(shi.user_id);
+                } else {
+                }
+          })
+        console.log(idArray)
+          
+          idArray.map((id)=>{
+              SendNotifaction(
+                  "Publish",
+                 `Your Shifts is published of ${currentPublishDate}`,
+                    id,
+                  "",
+                );
+          })
           toast.success(data.metadata.message);
           setConfirmPublishModal(false);
           getRotaCalendar();
@@ -1772,7 +1821,7 @@ const whyNotWorking=()=>{
   return (
     <div className="">
     {usersList.length==0 && !tagLoading?  <Alert
-      message="No Can Assigned To This Group"
+      message="Please Assign a User to This Rota Group"
       banner
       closable
     />:''}
@@ -2080,6 +2129,7 @@ const whyNotWorking=()=>{
           setselectedUsers([]);
           setEndRepeat(false);
           setIsDrawerOpen(false);
+          setSelectedOption("");
           setSelectedTemplate("");
         }}
         open={isDrawerOpen}
@@ -2681,6 +2731,7 @@ const whyNotWorking=()=>{
         start_date={newStartDate}
         end_date={newEndDate}
         button="Publish"
+        users={usersList}
         reload={() => getRotaCalendar()}
         url={`${baseUrl}/mgmt/custom-publish-rota-shifts`}
       />

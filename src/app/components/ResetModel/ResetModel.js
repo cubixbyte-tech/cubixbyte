@@ -102,7 +102,7 @@ const ResetModel = ({
 
                                         <div className='text-right'>
                                            
-                                            <button type='button' className='btn btn-light btn-danger ml-2' onClick={hideModel}>
+                                            <button type='button' className='btn btn-danger ml-2' onClick={hideModel}>
                                                 Cancel
                                             </button>
                                             <button className='btn btn-primary ml-2' type="submit">

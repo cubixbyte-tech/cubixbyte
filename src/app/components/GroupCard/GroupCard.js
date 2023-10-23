@@ -134,9 +134,9 @@ const GroupCard = ({
                 PremissionChecker(user,"rota.assigned_users")?  groupDropDown():null,
                 
                 
-                    PremissionChecker(user,"rota.update")?   <EditOutlined onClick={() => onEditClick(item)} key="edit" />:null,
+                    PremissionChecker(user,"rota.update")?   <EditOutlined className='text-primary' onClick={() => onEditClick(item)} key="edit" />:null,
                     
-                        PremissionChecker(user,"rota.delete")? <DeleteOutlined onClick={() => onDeleteClick(item)} key="delete" />:null,
+                        PremissionChecker(user,"rota.delete")? <DeleteOutlined className='text-danger' onClick={() => onDeleteClick(item)} key="delete" />:null,
             ]}
             loading={loading}
         >

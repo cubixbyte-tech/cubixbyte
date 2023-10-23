@@ -143,8 +143,8 @@ console.log(item,"this is")
                 PremissionChecker(user,"leave_group.assigned_users")?
                 groupDropDown():null,
                 PremissionChecker(user,"leave_group.update")?
-                <EditOutlined onClick={() => onEditClick(item)} key="edit" />:null,
-                PremissionChecker(user,"leave_group.delete")?<DeleteOutlined onClick={() => onDeleteClick(item)} key="delete" />:null,
+                <EditOutlined className='text-primary' onClick={() => onEditClick(item)} key="edit" />:null,
+                PremissionChecker(user,"leave_group.delete")?<DeleteOutlined className='text-danger' onClick={() => onDeleteClick(item)} key="delete" />:null,
             ]}
             loading={loading}
         >
