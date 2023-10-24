@@ -382,7 +382,7 @@ const CustomerEditSchema = Yup.object().shape({
                       placeholder="Enter Emergency Contact Name"
                     />
                   </div>
-                  {
+                  {/* {
                     !isEdit &&
                     <div className="col-lg-6 col-md-6 col-sm-6">
                       <label>Password</label>
@@ -391,14 +391,12 @@ const CustomerEditSchema = Yup.object().shape({
                         readOnly
                         name="password"
                         component={Input}
-                        // onChange={(e) => {
-                        //   setFieldValue("password", `shl-${values.username}`)
-                        // }}
+                  
                         placeholder="Enter Password"
                       />
                     </div>
 
-                  }
+                  } */}
                 </div>
                 {/* <div className="form-group row">
 

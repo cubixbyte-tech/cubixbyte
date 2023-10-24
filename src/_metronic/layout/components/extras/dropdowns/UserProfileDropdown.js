@@ -216,7 +216,7 @@ export function UserProfileDropdown() {
           <div className="navi-footer  px-8 py-5">
             <button
               onClick={logout}
-              className="btn btn-light-primary font-weight-bold"
+              className="btn btn-primary font-weight-bold"
             >
               Sign Out
             </button>

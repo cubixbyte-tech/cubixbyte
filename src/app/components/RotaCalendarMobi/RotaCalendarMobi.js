@@ -635,21 +635,22 @@ const whyNotWorking=()=>{
         },
       });
     } else {
-      setIsEdit(true);
       setSelectedId(event.id);
       setSelectedObject(event);
       console.log(usersList, "myuser");
       const resultant = colorOptions.find((item) => item.value == event.color);
       //  const resultant2= rotaUsers.find((item)=>item.value==event.user_id)
-      setDefaultColor(resultant);
+     console.log(resultant,"this is working")
+        setDefaultColor(resultant);
       //  setDefaultUser(resultant2)
       // setShiftdate(event.date)
       // setstartTime(event.start)
       // setendTime(event.end)
       // setTitle(event.title)
+      
       setEditDrawerModal(true);
     }
-  }, []);
+  }, [editDrawerModal]);
   function isDateBeforeToday(targetDate) {
     const currentDate = new Date(); // Create a Date object for the current date
 
@@ -670,12 +671,12 @@ const whyNotWorking=()=>{
     console.log(dayOfWeek,'chichi')
     const daysOfWeek = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
     const currentDay = daysOfWeek[dayOfWeek];
-    return resultUser.work[currentDay] === 1;
+    return resultUser.work_pattern[currentDay] == 1;
   
   }
   const onClickCell = React.useCallback((args,res) => {
     if(!newFunc(res,args.resource,new Date(args.date))){
-      toast.error("User Does Not Have Work Pattren on THis Date");
+      toast.error("User does not have work pattren on this date");
       return;
     }else if(isDateBeforeToday(new Date(args.date))){
       console.log(new Date(args.date));
@@ -797,18 +798,23 @@ const whyNotWorking=()=>{
   const saveEvent = () => {
     setConfirmModal(false);
     let users_idss = selectedUsers.map((item) => item.value);
-    if(isGeoFence==1){
-       if(latitude==null || latitude==null){
-        return toast.error('Please Select Location');
-       }
-    }
-    setAddLoading(true);
     let formatedDate = moment(shiftDate).format("YYYY-MM-DD");
 
     let formatStartDate = moment(startDate).format("YYYY-MM-DD");
     let formatEndDate = moment(endDate).format("YYYY-MM-DD");
     let formatedStartTime = moment(startTime).format("HH:mm:ss");
     let formatedEndTime = moment(endTime).format("HH:mm:ss");
+
+    if(formatStartDate=='Invalid date' || formatEndDate=='Invalid date'){
+      return toast.error('Please Select Data Range');
+    }
+    if(isGeoFence==1){
+       if(latitude==null || latitude==null){
+        return toast.error('Please Select Location');
+       }
+    }
+    setAddLoading(true);
+   
 
     const data = {
       // user_id: selectedResource,
@@ -1817,6 +1823,24 @@ const whyNotWorking=()=>{
         console.log("err", err);
       });
   };
+  const closeDrawer=()=>{
+    setIsFullday(false);
+    setHideShow(false)
+    setDraft(false)
+    setIsGeoFence(false)
+    setHideShow(false)
+    setColor("");
+    setShowEndDate("");
+    setShowStartDate("");
+    setEndDate(null);
+    setStartDate(null);
+    setDefaultColor(null);
+    setselectedUsers([]);
+    setEndRepeat(false);
+    setSelectedOption("");
+    setSelectedTemplate("");
+    setIsDrawerOpen(false);
+  }
  
   return (
     <div className="">
@@ -1865,27 +1889,20 @@ const whyNotWorking=()=>{
         ) : (
           ""
         )} */}
-        <div className="col-md-2 mt-7">
-          <button onClick={deleteCurrentShifts} className="btn btn-danger">
+        <div className="col-md-8 mt-7">
+          <button style={{width:"150px"}} onClick={deleteCurrentShifts} className="btn btn-danger">
             Delete Shifts
           </button>
-        </div>
-
-        {PremissionChecker(user, "rota_shift.create") ? (
-          <div
-            onClick={() => setIsDrawerOpen(true)}
-            className="col-md-2 text-right mt-7"
-          >
-            <button className="btn btn-primary">Add shift</button>
-          </div>
+          {PremissionChecker(user, "rota_shift.create") ? (
+            <button style={{width:"150px"}}  onClick={() => setIsDrawerOpen(true)} className="btn btn-primary mx-2">Add shift</button>
         ) : (
           ""
         )}
-        <div className="col-md-2 text-right mt-7">
-          <button onClick={publishCurrentShifts} className="btn btn-primary">
+          <button style={{width:"150px"}} onClick={publishCurrentShifts} className="btn btn-primary mx-2">
             Publish
           </button>
         </div>
+
       </div>
 
       {isLoading ? (
@@ -1975,6 +1992,7 @@ const whyNotWorking=()=>{
                 setIsCopyPressed(false)
                 setIsUpdatePressed(false)
               } else {
+              if(PremissionChecker(user, "rota_shift.update")){
                 if(e.event.isRe){
                   console.log("hahahhahhaha")
                   setUpdateData(e.event)
@@ -1987,6 +2005,10 @@ const whyNotWorking=()=>{
                   setIsCopyPressed(false)
                   setIsUpdatePressed(false)
                 }
+              }else{
+                toast.error('You do not have permission for this action')
+                getRotaCalendar()
+              }
               }
             }}
             eventDelete={true}
@@ -2117,21 +2139,10 @@ const whyNotWorking=()=>{
       )}
 
       <Drawer
+      className="addDrawer"
         // title={currentDate}
         width={450}
-        onClose={() => {
-          setColor("");
-          setShowEndDate("");
-          setShowStartDate("");
-          setEndDate(null);
-          setStartDate(null);
-          setDefaultColor(null);
-          setselectedUsers([]);
-          setEndRepeat(false);
-          setIsDrawerOpen(false);
-          setSelectedOption("");
-          setSelectedTemplate("");
-        }}
+        onClose={closeDrawer}
         open={isDrawerOpen}
         bodyStyle={{
           paddingBottom: 50,
@@ -2156,7 +2167,7 @@ const whyNotWorking=()=>{
                 value="start"
                 control={
                   <Switch
-                    value={hideShow}
+                    checked={hideShow}
                     onChange={(check) => {
                       setHideShow(check.target.checked);
                     }}
@@ -2182,7 +2193,7 @@ const whyNotWorking=()=>{
                     value="start"
                     control={
                       <Switch
-                        value={isfullDay}
+                        checked={isfullDay}
                         onChange={(check) => {
                           console.log("Checking", check.target.checked);
                           setIsFullday(check.target.checked);
@@ -2341,7 +2352,7 @@ const whyNotWorking=()=>{
                     value="start"
                     control={
                       <Switch
-                        value={isGeoFence}
+                        checked={isGeoFence}
                         onChange={(check) => {
                           console.log("Checking", check.target.checked);
                           setIsGeoFence(check.target.checked);
@@ -2360,7 +2371,7 @@ const whyNotWorking=()=>{
                     control={
                       <Switch
                         color="primary"
-                        value={draft}
+                        checked={draft}
                         onChange={(check) => {
                           console.log("Checking", check.target.checked);
                           setDraft(check.target.checked);
@@ -2425,12 +2436,7 @@ const whyNotWorking=()=>{
                 )}
 
                 <Button
-                  onClick={() => {
-                    // setDraft(false)
-                    // setIsFullday(false)
-                    // setIsGeoFence(false)
-                    setIsDrawerOpen(false);
-                  }}
+                  onClick={closeDrawer}
                   type="link"
                   danger
                 >
@@ -2667,7 +2673,9 @@ const whyNotWorking=()=>{
         defUser={defaultUser}
         defColor={defaultColor}
         drawerVisible={editDrawerModal}
-        hideDrawer={() => setEditDrawerModal(false)}
+        hideDrawer={() => {
+          setDefaultColor(null)
+          setEditDrawerModal(false)}}
         object={selectedObject}
         reload={getRotaCalendar}
         rotaId={rotaId}
@@ -2726,7 +2734,7 @@ const whyNotWorking=()=>{
         HideModal={() => setPublishShiftModal(false)}
         visible={publishShiftModal}
         shifts={publishShiftArray}
-        msg={"Are you sure you want to publish"}
+        msg={"Are you sure you want to publish this?"}
         title="Publish"
         start_date={newStartDate}
         end_date={newEndDate}

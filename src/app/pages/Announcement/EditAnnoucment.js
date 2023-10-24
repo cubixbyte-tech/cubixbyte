@@ -238,7 +238,7 @@ console.log(newObjects,'program to warr gaya')
           setloading(false)
           if (data.metadata.success) {
             onHide()
-            toast.success("Added Successfully")
+            toast.success("Updated Successfully")
             reload()
           } else if (!data.metadata.success) {
             Object.values(data.metadata.message).map(msg => {

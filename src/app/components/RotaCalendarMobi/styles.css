@@ -334,3 +334,10 @@
 .css-1okebmr-indicatorSeparator{
   display: none !important;
 }
+.addDrawer>div>div:nth-child(1){
+  flex-flow: row-reverse !important; 
+}
+.addDrawer>div>div:nth-child(1)>div:nth-child(1){
+ justify-content: end !important;
+ margin-bottom: 3px !important;
+}

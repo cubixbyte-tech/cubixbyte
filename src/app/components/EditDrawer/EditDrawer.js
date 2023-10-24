@@ -108,7 +108,12 @@ const EditDrawer = ({
         setTitle(object.title)
         setviewTitle(object.title)
         setIsGeoFence(object.isGeoFense)
-        setDefaultColor(defColor)
+        if(defColor){
+            setDefaultColor(defColor)
+        }else{
+            setDefaultColor({})
+
+        }
         setAddress(object.address)
         setDraft(object.draft == "1" ? true : false)
         setIsFullday(object.full_day == "1" ? true : false)
@@ -121,7 +126,7 @@ const EditDrawer = ({
        if(object.latitude && object.longitude){
         getDefaultLocationName(object.latitude,object.longitude)
        }
-    }, [object.date, object.start, object.end, object.title, object.isGeoFense, object.address, object.color,object.latitude,object.longitude]);
+    }, [object.date, object.start, object.end, object.title, object.isGeoFense, object.address, object.color,object.latitude,object.longitude,defColor]);
 
     useEffect(() => {
         getAllUsers()
@@ -508,17 +513,17 @@ const handleClose=()=>{
         }
       };
       const handleKeyDown = (event) => {
-        if (event.keyCode === 8) {
           event.preventDefault();
-        }
       };
     return (
         <>
           <Drawer
             // title={currentDate}
             width={420}
+            className='addDrawer'
             onClose={() =>{ 
                 setDefaultColor(null);
+                setDraft(false)
                 setColor('')
                 setIsFullday(object.full_day == "1" ? true : false)
                 hideDrawer()}}
@@ -677,7 +682,7 @@ const handleClose=()=>{
 
                     <label>Shift Color</label>
                     <Select
-                      defaultValue={defColor || ''}
+                      defaultValue={defColor==undefined ? '' : defColor}
                       value={defaultColor}
                       onChange={(e) => {
                         setDefaultColor(e)
@@ -829,8 +834,11 @@ const handleClose=()=>{
                                      }
 
                                     <Button
-                                        onClick={() => {
-                setIsFullday(object.full_day == "1" ? true : false)                                         
+                                        onClick={() =>{ 
+                                            setDefaultColor(null);
+                                            setDraft(false)
+                                            setColor('')
+                                            setIsFullday(object.full_day == "1" ? true : false)
                                             hideDrawer()}}
                                             type="dashed" success >
                                         Cancel

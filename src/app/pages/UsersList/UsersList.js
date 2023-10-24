@@ -240,7 +240,7 @@ export default function UsersList() {
         user: user,
 
         openEditCustomerDialog: (item) => openEdit(item),
-        goToViewHoliday: (id) => goToViewHolidayPage(id),
+        goToViewHoliday: (item) => goToViewHolidayPage(item),
         openDeleteCustomerDialog: (id) => {
           setdeleteModal(true);
           setSelectedId(id);
@@ -333,8 +333,8 @@ export default function UsersList() {
     setresetModel(true);
   };
 
-  const goToViewHolidayPage = (id) => {
-    history.push(`/view-holiday/${id}`);
+  const goToViewHolidayPage = (item) => {
+    history.push(`/view-holiday/${item.id}`,item);
   };
 
   const saveRole = (values) => {
