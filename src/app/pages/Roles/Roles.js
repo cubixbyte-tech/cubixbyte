@@ -210,6 +210,8 @@ console.log(list)
 
       .then((data) => {
         setloading(false);
+       let res= data.payload.sort((a, b) => a.name.localeCompare(b.name));
+       data.payload=res
         console.log("i think so permission", data.payload);
         convertToIndexArray(data.payload);
         setList(data.payload);
@@ -478,7 +480,7 @@ console.log(itemId)
                     /> */}
                     <div style={{height:"500px",overflowY:"scroll"}} className="permsonScoller">
           <div className="container-fluid">
-          <Checkbox onChange={handleCheckAllChange}>Check All</Checkbox>
+          <Checkbox checked={list.every(item => item.checked === true)} onChange={handleCheckAllChange}>Check All</Checkbox>
           </div>
 
           <Divider style={{marginBottom:"0px"}}/>

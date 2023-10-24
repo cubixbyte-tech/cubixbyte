@@ -222,7 +222,7 @@ const RotaGroup = () => {
             </Card>
 
             <Modal
-                title={"Create new Group"}
+                title={"New Rota Planner Group"}
                 centered
                 open={modal1Open}
                 okText={"Create new Group"}

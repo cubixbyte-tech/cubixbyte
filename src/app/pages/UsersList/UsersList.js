@@ -240,7 +240,7 @@ export default function UsersList() {
         user: user,
 
         openEditCustomerDialog: (item) => openEdit(item),
-        goToViewHoliday: (id) => goToViewHolidayPage(id),
+        goToViewHoliday: (item) => goToViewHolidayPage(item),
         openDeleteCustomerDialog: (id) => {
           setdeleteModal(true);
           setSelectedId(id);
@@ -333,8 +333,8 @@ export default function UsersList() {
     setresetModel(true);
   };
 
-  const goToViewHolidayPage = (id) => {
-    history.push(`/view-holiday/${id}`);
+  const goToViewHolidayPage = (item) => {
+    history.push(`/view-holiday/${item.id}`,item);
   };
 
   const saveRole = (values) => {
@@ -410,6 +410,7 @@ export default function UsersList() {
           toast.success(data.metadata.message);
           setactionsLoading(false);
           getAllBrands();
+          resetstate()
         } else if (!data.metadata.success) {
           if (toString.call(data.metadata.message) == "[object Object]") {
             const errorMessageArray = Object.values(
@@ -506,6 +507,7 @@ export default function UsersList() {
                   className="btn btn-primary"
                   onClick={() => {
                     seteditModal(false);
+                     resetstate()
                     setaddModal(true);
                   }}
                 >
@@ -518,7 +520,7 @@ export default function UsersList() {
             <div className="form-group row">
               <div className="col-lg-2">
               <small className="form-text text-muted">
-                  <b>Search</b> in username
+                  Username
                 </small>
                 <input
                   type="text"
@@ -534,7 +536,7 @@ export default function UsersList() {
               </div>
               <div className="col-lg-2">
               <small className="form-text text-muted">
-                  <b>Search</b> in email
+                  Email
                 </small>
                 <input
                   type="text"
@@ -550,7 +552,7 @@ export default function UsersList() {
               </div>
               <div className="col-lg-2">
               <small className="form-text text-muted">
-                  <b>Filter</b> by Type
+                 Type
                 </small>
                 <select
                   className="form-control"
@@ -676,16 +678,61 @@ export default function UsersList() {
         <Modal.Footer>
           <button
             onClick={() => {
+             if(editModal){
+              const weekdaysWithOneValue = weekDays.filter(weekday => editItem.work_pattern[weekday] == "1");
+              setSelectedDays(weekdaysWithOneValue)
+              setWorkingHours(editItem?.work_pattern?.total_weekly_working_hours)
+
+             }else{
+              setSelectedDays([])
+              setWorkingHours('')
+             }
               setSelectedIdForPattren('')
               setaddpermissionModal(false)
+             
             }}
             className="btn btn-danger"
           >
             Cancel
           </button>
 
+  {
+    editModal ?
+    PremissionChecker(user, "work_pattern.update") ? (
+      <button
+        disabled={loading}
+        onClick={() => {
+          if (selectedIdForPattren) {
+            getPermissions()
+          } else {
+            setaddpermissionModal(false)
+          }
+        }
+        } className="btn btn-primary">
+        {selectedIdForPattren ? "Submit" : "Save"}
+      </button>
+    ) : null
+    :
+    PremissionChecker(user, "work_pattern.create") ? (
+      <button
+        disabled={loading}
+        onClick={() => {
+          if (selectedIdForPattren) {
+            getPermissions()
+          } else {
+            setaddpermissionModal(false)
+          }
+        }
+        } className="btn btn-primary">
+        {selectedIdForPattren ? "Submit" : "Save"}
+      </button>
+    ) : null
+  }
+   
+  
 
-          {PremissionChecker(user, "work_pattern.create") ? (
+   
+          {/* {PremissionChecker(user, "work_pattern.create") ? (
             <button
               disabled={loading}
               onClick={() => {
@@ -698,7 +745,7 @@ export default function UsersList() {
               } className="btn btn-primary">
               {selectedIdForPattren ? "Submit" : "Save"}
             </button>
-          ) : null}
+          ) : null} */}
 
 
 

@@ -238,7 +238,7 @@ console.log(newObjects,'program to warr gaya')
           setloading(false)
           if (data.metadata.success) {
             onHide()
-            toast.success("Added Successfully")
+            toast.success("Updated Successfully")
             reload()
           } else if (!data.metadata.success) {
             Object.values(data.metadata.message).map(msg => {
@@ -421,6 +421,17 @@ console.log(newObjects,'program to warr gaya')
                         <h2 className='mt-4' style={{ width: "100%", textAlign: "center" }}>Upload Images and Captions</h2>
                         <div className='yrrkiaanu'>
                           <div></div>
+                        </div>
+                           <div className='row mt-3'>
+                          <div className='col-md-3'>
+                            <label><b>Enter Title</b></label>
+                          </div>
+                          <div className='col-md-3'>
+                            <label><b>Enter Description</b></label>
+                          </div>
+                          <div className='col-md-3'>
+                          <label><b>Enter Link</b></label>
+                          </div>
                         </div>
                         {boxes.map((box, index) => (
                           <div key={index} className='row mt-3' style={{position:"relative"}}>

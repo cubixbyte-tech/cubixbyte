@@ -54,8 +54,8 @@ const EditDrawer = ({
     currentDate2.setMinutes(0);
     currentDate2.setSeconds(0);
 
-    const [latitude, setLatitude] = useState(null)
-    const [longitude, setLongitude] = useState(null)
+    const [latitude, setLatitude] = useState(object.latitude)
+    const [longitude, setLongitude] = useState(object.longitude)
     const [address, setAddress] = useState()
     const [address2, setAddress2] = useState({
         label: object.address,
@@ -108,18 +108,25 @@ const EditDrawer = ({
         setTitle(object.title)
         setviewTitle(object.title)
         setIsGeoFence(object.isGeoFense)
-        setDefaultColor(defColor)
+        if(defColor){
+            setDefaultColor(defColor)
+        }else{
+            setDefaultColor({})
+
+        }
         setAddress(object.address)
         setDraft(object.draft == "1" ? true : false)
         setIsFullday(object.full_day == "1" ? true : false)
         setHideShow(object.hide == "1" ? true : false)
         setColor(object.color)
+        setLatitude(object.latitude)
+        setLongitude(object.longitude)
         console.log(object.latitude,'lognigigig')
         console.log(object.longitude,'lognigigig')
        if(object.latitude && object.longitude){
         getDefaultLocationName(object.latitude,object.longitude)
        }
-    }, [object.date, object.start, object.end, object.title, object.isGeoFense, object.address, object.color,object.latitude,object.longitude]);
+    }, [object.date, object.start, object.end, object.title, object.isGeoFense, object.address, object.color,object.latitude,object.longitude,defColor]);
 
     useEffect(() => {
         getAllUsers()
@@ -191,7 +198,11 @@ const EditDrawer = ({
 
 
     const saveEvent = (future) => {
-
+        if(isGeoFence==1){
+            if(latitude==null || latitude==null){
+             return toast.error('Please Select Location');
+            }
+         }
         setAddLoading(true)
         // let stime = `${new Date(startTime).getHours()}:${new Date(startTime).getMinutes()}:${new Date(startTime).getSeconds()}`
 
@@ -502,17 +513,17 @@ const handleClose=()=>{
         }
       };
       const handleKeyDown = (event) => {
-        if (event.keyCode === 8) {
           event.preventDefault();
-        }
       };
     return (
         <>
           <Drawer
             // title={currentDate}
             width={420}
+            className='addDrawer'
             onClose={() =>{ 
                 setDefaultColor(null);
+                setDraft(false)
                 setColor('')
                 setIsFullday(object.full_day == "1" ? true : false)
                 hideDrawer()}}
@@ -671,7 +682,7 @@ const handleClose=()=>{
 
                     <label>Shift Color</label>
                     <Select
-                      defaultValue={defColor || ''}
+                      defaultValue={defColor==undefined ? '' : defColor}
                       value={defaultColor}
                       onChange={(e) => {
                         setDefaultColor(e)
@@ -823,8 +834,11 @@ const handleClose=()=>{
                                      }
 
                                     <Button
-                                        onClick={() => {
-                setIsFullday(object.full_day == "1" ? true : false)                                         
+                                        onClick={() =>{ 
+                                            setDefaultColor(null);
+                                            setDraft(false)
+                                            setColor('')
+                                            setIsFullday(object.full_day == "1" ? true : false)
                                             hideDrawer()}}
                                             type="dashed" success >
                                         Cancel

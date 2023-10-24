@@ -66,20 +66,29 @@ if(images==""){
   return 
 }
 }else{
-  for (let i = 0; i < boxes.length; i++) {
-    if(boxes[i].title==""){
-     toast.error(`Please Enter Title On ${i+1} Row`)
+  const checker=boxes.map((item)=>{
+    if(item.title=='' || item.description=='' || item.image==null){
+      return true
     }
-    if(boxes[i].description==""){
-     toast.error(`Please Enter Description On ${i+1} Row`)
-    }
-    if(boxes[i].image==null){
-     toast.error(`Please Enter Image On ${i+1} Row`)
-    }
-    if(boxes[i].title=="" || boxes[i].description=="" || boxes[i].image==""){
-      return
-    }
+  })
+  if(checker.includes(true)){
+    toast.error('All Fields Are Required Without Link')
+    return
   }
+  // for (let i = 0; i < boxes.length; i++) {
+  //   if(boxes[i].title==""){
+  //    toast.error(`Please Enter Title On ${i+1} Row`)
+  //   }
+  //   if(boxes[i].description==""){
+  //    toast.error(`Please Enter Description On ${i+1} Row`)
+  //   }
+  //   if(boxes[i].image==null){
+  //    toast.error(`Please Enter Image On ${i+1} Row`)
+  //   }
+  //   if(boxes[i].title=="" || boxes[i].description=="" || boxes[i].image==""){
+  //     return
+  //   }
+  // }
 }
 
     setloading(true)

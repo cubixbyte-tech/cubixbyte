@@ -141,13 +141,14 @@ const ViewArea = () => {
                     }}
                 >{item.title}</span>
                 <div>
+                {PremissionChecker(user, 'file.assigned_users')?
                     <span
                         onClick={() => {
                             setSelectedObject(item)
                             setAssignedModal(true)
                         }}
                         style={{ WebkitWritingMode: 'vertical-lr' }} className="icon">
-                        <UserSwitchOutlined size={50} style={{color:"orange"}} /></span>
+                        <UserSwitchOutlined size={50} style={{color:"orange"}} /></span>:''}
 
                     {PremissionChecker(user, 'file.update') && <span title='Edit File' onClick={() => fileEdit(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon'  style={{color:"blue"}}/></span>}
 

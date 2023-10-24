@@ -117,7 +117,7 @@ export default function Dvla() {
     {
       dataField: "sr",
       text: "sr.no",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
 
 
@@ -125,7 +125,7 @@ export default function Dvla() {
     {
       dataField: "username",
       text: "Username",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     // {
@@ -146,13 +146,13 @@ export default function Dvla() {
     {
       dataField: "email",
       text: "Email",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     {
       dataField: "ttc_verified",
       text: "TTC Verified",
-      sort: true,
+      // sort: true,
 
       formatter: (row, cell) => (
         <span
@@ -167,14 +167,14 @@ export default function Dvla() {
     {
       dataField: "contact",
       text: "Contact number ",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
 
     },
     {
       dataField: "address",
       text: "Home address",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
 
     },
@@ -195,7 +195,7 @@ export default function Dvla() {
     {
       dataField: "role[0].name",
       text: "Role",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
 
     },

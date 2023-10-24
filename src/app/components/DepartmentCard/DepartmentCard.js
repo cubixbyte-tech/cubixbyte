@@ -77,7 +77,7 @@ const DepartmentCard = ({
                     </ul>
                 </Dropdown.Menu>
 
-                <AssignUsers
+              { assignModal? <AssignUsers
                 permission={PremissionChecker(user, "department.assign_user")}
                     getassignUrl={`${baseUrl}/mgmt/departments/${item.id}/assigned-users`}
                     postassignUrl={`${baseUrl}/mgmt/departments/${item.id}/assign-users`}
@@ -86,7 +86,7 @@ const DepartmentCard = ({
                     setModalVisibility={(bol) => setAssignModal(bol)}
                     refresh={refresh}
 
-                />
+                />:''}
 
             </Dropdown>
         )

@@ -3,6 +3,7 @@ import { Modal, Spinner } from 'react-bootstrap'
 import { toast } from 'react-hot-toast';
 import { baseUrl } from '../../../services/config'
 import { Button, message, Space } from 'antd';
+import { SendNotifaction } from '../../../services/SendNotifaction';
 const DeleteShift = ({
     HideModal,
     visible,
@@ -14,12 +15,13 @@ const DeleteShift = ({
     title,
     button,
     start_date,
-    end_date
+    end_date,
+    users
 }) => {
     const authToken = localStorage.getItem("userToken");
     const [loading, setLoading] = useState(false)
     const [messageApi, contextHolder] = message.useMessage();
-    console.log(url)
+    console.log(shifts)
 
     const warning = (res) => {
         messageApi.open({
@@ -48,6 +50,26 @@ const DeleteShift = ({
             .then((data) => {
                 if (data.metadata.success) {
                     reload()
+                    if(title=='Publish'){
+                        const idArray = [];
+                        shifts.map((shi)=>{
+                            if (!idArray.includes(shi.user_id)) {
+                                idArray.push(shi.user_id);
+                              } else {
+                              }
+                        })
+                      console.log(idArray)
+                        
+                        idArray.map((id)=>{
+                            SendNotifaction(
+                                "Publish",
+                               `Your Shifts is published from  ${start_date} to ${end_date}`,
+                                  id,
+                                "",
+                              );
+                        })
+                    
+                    }
                     toast.success(data.metadata.message)
                     setLoading(false)
                     HideModal()

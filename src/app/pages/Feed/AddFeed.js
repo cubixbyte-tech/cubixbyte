@@ -274,7 +274,7 @@ console.log(image)
                   className="btn btn-primary btn-elevate"
 
                 >
-                  Save
+                  {editItem ? 'Update':'Save'}
                 </button>}
               </Modal.Footer>
             </Form>
