@@ -31,7 +31,10 @@ const EditAnnoucment = ({
   const urlRegex = /^(https?|ftp):\/\/([A-Z0-9.-]+\.[A-Z]{2,})(:\d{1,5})?(\/[^\s]*)?$/i;
 
   const CustomerEditSchema = Yup.object().shape({
-    title: Yup.string().notRequired("title is required").nullable(),
+    title: Yup.string().when("type", {
+      is: "2",
+      then: Yup.string().required("Title is required"),
+    }),
     description: Yup.string().notRequired("description is required").max(500, "You cannot enter more then 500 character").nullable(),
     // link: Yup.string()
     //   .matches(urlRegex, 'Invalid URL')
@@ -512,7 +515,7 @@ console.log(newObjects,'program to warr gaya')
               <button
                 type="button"
                 onClick={onHide}
-                className="btn btn-light btn-elevate"
+                className="btn btn-danger btn-elevate"
               >
                 Cancel
               </button>

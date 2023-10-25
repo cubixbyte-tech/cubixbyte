@@ -133,9 +133,9 @@ const DepartmentCard = ({
                 PremissionChecker(user, "department.assign_user") ? groupDropDown() : null,
 
 
-                PremissionChecker(user, "department.update") ? <EditOutlined onClick={() => onEditClick(item)} key="edit" /> : null,
+                PremissionChecker(user, "department.update") ? <EditOutlined className='text-primary' onClick={() => onEditClick(item)} key="edit" /> : null,
 
-                PremissionChecker(user, "department.delete") ? <DeleteOutlined onClick={() => onDeleteClick(item)} key="delete" /> : null,
+                PremissionChecker(user, "department.delete") ? <DeleteOutlined className='text-danger' onClick={() => onDeleteClick(item)} key="delete" /> : null,
             ]}
             loading={loading}
         >

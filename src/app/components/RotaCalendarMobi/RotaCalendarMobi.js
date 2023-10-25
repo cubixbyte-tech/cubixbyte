@@ -238,6 +238,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [usersList2, setUsersList2] = useState([]);
 const [testUser,setTestUser]=useState([])
   const [rotaUsers, setrotaUsers] = useState([]);
+  const [singlePublishLoading,setSinglePublishLoading]=useState(false)
 
   useEffect(() => {
     getRotaCalendar();
@@ -1778,6 +1779,7 @@ const whyNotWorking=()=>{
   };
 
   const publishDay = () => {
+    setSinglePublishLoading(true)
     fetch(`${baseUrl}/mgmt/daily-publish-rota-shifts/${currentPublishDate}`, {
       method: "GET",
       headers: {
@@ -1786,6 +1788,7 @@ const whyNotWorking=()=>{
     })
       .then((res) => res.json())
       .then((data) => {
+    setSinglePublishLoading(false)
         if (data.metadata.success) {
           const filteredArr = eventList.filter((item) => {
             return (
@@ -1820,6 +1823,7 @@ const whyNotWorking=()=>{
         }
       })
       .catch((err) => {
+    setSinglePublishLoading(false)
         console.log("err", err);
       });
   };
@@ -2699,6 +2703,7 @@ const whyNotWorking=()=>{
       <ConfirmModal
         title={`Are you sure you want to publish this?`}
         btnText={"Publish"}
+        loading={singlePublishLoading}
         modelTitle={"Publish"}
         modalVisible={confirmPublishModal}
         hideModal={() => setConfirmPublishModal(false)}

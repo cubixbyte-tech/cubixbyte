@@ -19,7 +19,9 @@ import { useSelector } from 'react-redux';
 import { PremissionChecker } from '../../../services/PremissionChecker';
 import Select from 'react-select'
 import DeleteRecureModal from '../DeleteRecureModal/DeleteRecureModal';
+import DeleteShift from '../DeleteRecureModal/DeleteShift';
 import UpdateRecureModal from '../UpdateRecureModal/UpdateRecureModal';
+
 const { TextArea } = Input;
 const { RangePicker } = DatePicker;
 const EditDrawer = ({
@@ -81,7 +83,7 @@ const EditDrawer = ({
     const [defaultColor,setDefaultColor ] = React.useState(defColor);
     const [reCureDeleteModal,setReCureDeleteModal]=useState(false)
     const [reCureEditModal,setReCureEditModal]=useState(false)
-
+    const [deleteConfirmation,setDeleteConfirmation]=useState(false)
  console.log()
 
     useEffect(() => {
@@ -345,6 +347,7 @@ const EditDrawer = ({
                     if (data.metadata.success) {
                         toast.success(data.metadata.message)
                         setReCureDeleteModal(false)
+                        setDeleteConfirmation(false)
                         hideDrawer()
                         reload()
                     } else if (!data.metadata.success) {
@@ -822,7 +825,7 @@ const handleClose=()=>{
                                             if(object.isRe){
                                                 setReCureDeleteModal(true)
                                            }else{
-                                            removeEvent()
+                                            setDeleteConfirmation(true)
                                            }
                                         }
                                         }
@@ -852,6 +855,8 @@ const handleClose=()=>{
 
         </Drawer>
               <DeleteRecureModal futureDelete={removeFutureShift} singleDelete={removeEvent} open={reCureDeleteModal} close={handleClose}/>
+              
+              <DeleteShift handleDelete={removeEvent}  open={deleteConfirmation} close={()=>setDeleteConfirmation(false)}/>
               <UpdateRecureModal singleUpdate={saveEvent} updateOpen={reCureEditModal} updateClose={()=>setReCureEditModal(false)}/>
 
         </>

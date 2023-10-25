@@ -30,7 +30,12 @@ const [recogniseError,setRecogniseError]=useState(false)
   const urlRegex = /^(https?|ftp):\/\/([A-Z0-9.-]+\.[A-Z]{2,})(:\d{1,5})?(\/[^\s]*)?$/i;
 
   const CustomerEditSchema = Yup.object().shape({
-    title: Yup.string().notRequired("title is required").nullable(),
+    // title: Yup.string().notRequired("title is required").nullable(),
+    title: Yup.string().when("type", {
+      is: "2",
+      then: Yup.string().required("Title is required"),
+    }),
+
     description: Yup.string().notRequired("description is required").nullable(),
     // .max(500, "You cannot enter more then 500 character"),
     // link: Yup.string()
@@ -38,6 +43,7 @@ const [recogniseError,setRecogniseError]=useState(false)
     //   .required("link is required"),
     type: Yup.string().required('Please select an option'),
   });
+
 
   
 
@@ -417,7 +423,7 @@ if(images==""){
               <button
                 type="button"
                 onClick={onHide}
-                className="btn btn-light btn-elevate"
+                className="btn btn-danger btn-elevate"
               >
                 Cancel
               </button>
