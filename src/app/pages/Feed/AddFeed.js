@@ -259,7 +259,7 @@ console.log(image)
                 <button
                   type="button"
                   onClick={onHide}
-                  className="btn btn-light btn-elevate"
+                  className="btn btn-danger btn-elevate"
                 >
                   Cancel
                 </button>

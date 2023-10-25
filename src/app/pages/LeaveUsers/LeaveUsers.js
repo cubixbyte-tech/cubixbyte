@@ -118,7 +118,7 @@ export default function LeaveUsers() {
     {
       dataField: "sr_no",
       text: "Sr.no",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
 
 
@@ -126,20 +126,20 @@ export default function LeaveUsers() {
     {
       dataField: "username",
       text: "Username",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     {
       dataField: "first_name",
       text: "Firstname",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
 
     },
     {
       dataField: "last_name",
       text: "Last Name",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
 
     },
@@ -147,42 +147,42 @@ export default function LeaveUsers() {
     {
       dataField: "email",
       text: "Email",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
 
     },
     {
       dataField: "contact",
       text: "Contact number ",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
 
     },
     {
       dataField: "address",
       text: "Home address",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
 
     },
     {
       dataField: "emergency_contact",
       text: "Emergency contact info",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
 
     },
     {
       dataField: "employment_start_date",
       text: "Employment start date",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
 
     },
     {
       dataField: "role[0].name",
       text: "Role",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
 
     },
