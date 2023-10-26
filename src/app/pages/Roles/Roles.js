@@ -210,8 +210,19 @@ console.log(list)
 
       .then((data) => {
         setloading(false);
-       let res= data.payload.sort((a, b) => a.name.localeCompare(b.name));
-       data.payload=res
+
+        ///old
+      //  let res= data.payload.sort((a, b) => a.name.localeCompare(b.name));
+      //  data.payload=res
+
+      ///new
+      data.payload.sort((a, b) => {
+        const nameA = a.name.split('.')[0];
+        const nameB = b.name.split('.')[0];
+        return nameA.localeCompare(nameB);
+      });
+
+
         console.log("i think so permission", data.payload);
         convertToIndexArray(data.payload);
         setList(data.payload);

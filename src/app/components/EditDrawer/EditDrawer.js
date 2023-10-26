@@ -251,8 +251,9 @@ const EditDrawer = ({
             longitude: isGeoFence ? longitude : null,
             address: isGeoFence ? address : null,
             draft: draft ? 1 : 0,
-           hide_time:hideShow==true?1:0,
-      future_shifts_edit:future
+             hide_time:hideShow==true?1:0,
+            future_shifts_edit:future,
+            start_time:"00:00:00",
 
             // start_time: startTime ? formetTime(startTime) : object.start_time,
             // end_time: endTime ? formetTime(endTime) : object.end_time,

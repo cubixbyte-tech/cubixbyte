@@ -1854,22 +1854,26 @@ const whyNotWorking=()=>{
       closable
     />:''}
       <div className="row mt-1">
-        <div className="col-md-2">
-          <label>
+        <div className="col-md-6 d-flex">
+     <div>
+     <label>
             <strong>Search</strong>
           </label>
           <input
+          style={{width:"200px"}}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search Users"
             className="form-control"
           />
-        </div>
-        <div className="col-md-2">
-          <label>
+     </div>
+
+<div>
+<label>
             <strong>View</strong>
           </label>
           <select
-            className="form-control"
+          style={{width:"200px"}}
+            className="form-control mx-1"
             defaultValue={"week"}
             onChange={(e) => setType(e.target.value)}
           >
@@ -1878,7 +1882,9 @@ const whyNotWorking=()=>{
             <option value={"month"}>Month</option>
             <option value={"year"}>Year</option>
           </select>
+</div>
         </div>
+  
 
         {/* {PremissionChecker(user, "rota_shift.update") &&
         PremissionChecker(user, "rota_shift.create") ? (
@@ -1893,16 +1899,21 @@ const whyNotWorking=()=>{
         ) : (
           ""
         )} */}
-        <div className="col-md-8 mt-7">
+        <div className="col-md-6 mt-7 text-right">
+               {
+                                        PremissionChecker(user,'rota_shift.delete')?
           <button style={{width:"150px"}} onClick={deleteCurrentShifts} className="btn btn-danger">
             Delete Shifts
           </button>
+             :
+             null
+           }
           {PremissionChecker(user, "rota_shift.create") ? (
             <button style={{width:"150px"}}  onClick={() => setIsDrawerOpen(true)} className="btn btn-primary mx-2">Add shift</button>
         ) : (
           ""
         )}
-          <button style={{width:"150px"}} onClick={publishCurrentShifts} className="btn btn-primary mx-2">
+          <button style={{width:"150px"}} onClick={publishCurrentShifts} className="btn btn-primary">
             Publish
           </button>
         </div>

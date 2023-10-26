@@ -1,6 +1,6 @@
 import React from 'react';
 import { EditOutlined, DeleteOutlined, SettingOutlined } from '@ant-design/icons';
-import { Card, Skeleton } from 'antd';
+import { Card, Skeleton, Tooltip } from 'antd';
 
 import { Dropdown } from "react-bootstrap";
 import AssignUsers from '../AssignUsers/AssignUsers';
@@ -148,7 +148,7 @@ const GroupCard = ({
                     <Meta
 
                         // avatar={<Avatar src="https://joeschmoe.io/api/v1/random" />}
-                        title={item.name}
+                        title={<Tooltip title={item.name}>{item.name.length>27 ? item.name.slice(0,27)+'..':item.name}</Tooltip>}
                         description="Job Scheduling"
                     />
                 </div>
