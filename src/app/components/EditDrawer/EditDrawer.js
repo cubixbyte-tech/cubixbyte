@@ -519,6 +519,7 @@ const handleClose=()=>{
       const handleKeyDown = (event) => {
           event.preventDefault();
       };
+      console.log(address,'add')
     return (
         <>
           <Drawer
@@ -761,7 +762,7 @@ const handleClose=()=>{
                                     </div>
                                 </div>
                                 {
-                                    isGeoFence  &&
+                                    isGeoFence &&  address !=undefined &&
                                     <div className='row d-flex justify-content-around m-3 mt-5'>
                                         <div className='d-flex align-items-center col-md-12'>
                                             <GooglePlacesAutocomplete
@@ -777,7 +778,7 @@ const handleClose=()=>{
                                                         )
                                                     },
                                                 
-                                                    // defaultValue: address ? address : '',
+                                                    defaultInputValue:address,
                                                     address,
                                                     onChange: handleSelect,
                                                     styles: {
