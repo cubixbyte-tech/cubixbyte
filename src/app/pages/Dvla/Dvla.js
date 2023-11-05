@@ -123,7 +123,7 @@ export default function Dvla() {
 
     },
     {
-      dataField: "username",
+      dataField: "user.username",
       text: "Username",
       // sort: true,
       // sortCaret: sortCaret,
@@ -144,7 +144,7 @@ export default function Dvla() {
     // },
 
     {
-      dataField: "email",
+      dataField: "user.email",
       text: "Email",
       // sort: true,
       // sortCaret: sortCaret,
@@ -155,18 +155,18 @@ export default function Dvla() {
       // sort: true,
       // sortCaret: sortCaret,
     },
-    // {
-    //   dataField: "ttc_verified",
-    //   text: "TTC Verified",
-    //   formatter: (row, cell) => (
-    //     <span
-    //       className={`label label-lg label-light-${getClassOrder(row)} label-inline`}
-    //     >
-    //       {row ? "Yes" : "No"}
-    //     </span>
-    //   )
+    {
+      dataField: "user.ttc_verified",
+      text: "TTC Verified",
+      formatter: (row, cell) => (
+        <span
+          className={`label label-lg label-light-${getClassOrder(row)} label-inline`}
+        >
+          {row ? "Yes" : "No"}
+        </span>
+      )
 
-    // },
+     },
     // {
     //   dataField: "contact",
     //   text: "Contact number ",
@@ -279,7 +279,7 @@ export default function Dvla() {
 
 const handleChangeStatus=()=>{
   setButtonLoading(true)
-  fetch(`${baseUrl}/mgmt/change-dvla-status/${selectedId.id}`, {
+  fetch(`${baseUrl}/mgmt/change-dvla-status/${selectedId.user?.id}`, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -417,7 +417,7 @@ const handleChangeStatus=()=>{
         </Modal.Body>
         <Modal.Footer>
           <button  onClick={() => setconfirmModel(false)} className="btn btn-light">Cancel</button>
-          <button disabled={buttonLoading} onClick={()=>handleChangeStatus()}  className="btn btn-primary">Approve</button>
+          <button disabled={buttonLoading} onClick={()=>handleChangeStatus()}  className="btn btn-primary">{selectedId.status==1 ? 'Unapprove':'Approve'}</button>
         </Modal.Footer>
       </Modal>
 
