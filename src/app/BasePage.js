@@ -39,6 +39,7 @@ import MyDashboard from "./pages/MyDashboard/MyDashboard";
 import Departments from "./pages/Departments/Departments";
 import Feed from "./pages/Feed/Feed";
 import FeedView from "./pages/Feedview/View";
+import ViewDvla from "./pages/Dvla/ViewDvla.js";
 
 
 const GoogleMaterialPage = lazy(() =>
@@ -91,6 +92,7 @@ export default function BasePage() {
         <ContentRoute role={[PremissionChecker(user,'rota.list') ? user.role[0].name : '']} path="/rota-groups" component={RotaGroup} />
         <ContentRoute role={[PremissionChecker(user,"leave_calendar.show")? user.role[0].name : '' ||  PremissionChecker(user,"leave_group.list")? user.role[0].name : '']}  path="/holidaygroups" component={HolidayGroup} />
         <ContentRoute role={'admin'} path="/dvla" component={Dvla} />
+        <ContentRoute role={'admin'} path="/view-dvla" component={ViewDvla} />
         <ContentRoute role={'admin'} path="/In-Out" component={ClockInOut} />
         <ContentRoute role={'admin'} path="/In-Out-details/:id/:name" component={ClockDetails} />
         <ContentRoute role={'admin'} path="/view-equipment/:id" component={EquipmentDetails} />
