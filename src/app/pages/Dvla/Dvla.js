@@ -20,7 +20,9 @@ import {
 import { useCustomersUIContext } from "../../modules/ECommerce/pages/customers/CustomersUIContext";
 import { baseUrl } from "../../../services/config";
 import toast from "react-hot-toast";
-
+import { toAbsoluteUrl } from "../../../_metronic/_helpers";
+import SVG from "react-inlinesvg";
+import {useHistory} from 'react-router-dom'
 
 
 export default function Dvla() {
@@ -52,7 +54,7 @@ export default function Dvla() {
     getAllBrands()
   }, [])
 
-
+const history=useHistory()
   const [roles, setRoles] = useState([])
 
   useEffect(() => {
@@ -166,6 +168,23 @@ export default function Dvla() {
         </span>
       )
 
+     },
+     {
+      dataField: "licence_check",
+      text: "Endorsements",
+      formatter: (row, cell) => (
+        <a
+        className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
+        onClick={() => history.push('/view-dvla',row)}
+      >
+        <span className="svg-icon svg-icon-md svg-icon-primary">
+        <SVG
+        title="View Endorsements"
+          src={toAbsoluteUrl("/media/svg/icons/Devices/Display2.svg")}
+        />
+      </span>
+      </a>
+      ),
      },
     // {
     //   dataField: "contact",
