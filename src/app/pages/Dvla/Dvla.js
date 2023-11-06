@@ -410,14 +410,14 @@ const handleChangeStatus=()=>{
         animation
       >
         <Modal.Header>
-          <Modal.Title>{selectedId.status==1 ? 'Unapprove':'Approve'}</Modal.Title>
+          <Modal.Title>{selectedId.status==1 ? 'Disapprove':'Approve'}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-        <p>Are you sure you want to <b>{selectedId.status==1 ? 'unapprove':'approve'}</b> this?</p>
+        <p>Are you sure you want to <b>{selectedId.status==1 ? 'disapprove':'approve'}</b> this?</p>
         </Modal.Body>
         <Modal.Footer>
           <button  onClick={() => setconfirmModel(false)} className="btn btn-light">Cancel</button>
-          <button disabled={buttonLoading} onClick={()=>handleChangeStatus()}  className="btn btn-primary">{selectedId.status==1 ? 'Unapprove':'Approve'}</button>
+          <button disabled={buttonLoading} onClick={()=>handleChangeStatus()}  className="btn btn-primary">{selectedId.status==1 ? 'Disapprove':'Approve'}</button>
         </Modal.Footer>
       </Modal>
 
