@@ -15,23 +15,8 @@ export function StatusDropdown({ userId, statusList, item, reload, leaveApps, up
 
 
 
-
-
-
-    console.log("item in user", statusList);
-    // useEffect(() => {
-    //     getStatus()
-    // }, [])
-
-    // const getStatus = () => {
-    //     fetch(`${baseUrl}/asset/leave-application-statuses`).then(res => res.json())
-    //         .then((data) => {
-    //             setStatusList(data.payload)
-    //         }).catch(err => {
-    //             console.log(err)
-    //         })
-    // }
-
+    console.log("item in user", item);
+   
     const CustomerStatusCssClasses = ["info", "success", "danger", ""];
 
     const onStatusChange = (status) => {
@@ -54,17 +39,18 @@ export function StatusDropdown({ userId, statusList, item, reload, leaveApps, up
                             toast.success(res.metadata.message);
                             // getLeaveDetails()
                             // updateArray(status)
+                            SendNotifaction('Holiday', `Your holiday ${status.name}`, userId)
                             reload()
                             setbuttonLoading(false)
                             let found = statusList.find(item => item.value == status.value)
                             console.log(found);
-                            const extraData ={
+                            const extraData = {
 
-                                type:'update_leave_status',
-                                userId:item.id,
+                                type: 'update_leave_status',
+                                userId: item.id,
                                 // leave_id:
                             }
-                            SendNotifaction('Leave Status Updated', `Your Leave updated to ${found.name}`, item.id,'',extraData)
+                            SendNotifaction('Leave Status Updated', `Your Leave updated to ${found.name}`, item.id, '', extraData)
                         }
                         else if (!res.metadata.success) {
                             Object.values(res.metadata.message).map(msg => {
