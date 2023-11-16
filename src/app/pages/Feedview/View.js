@@ -11,6 +11,10 @@ import {
 import './feedsView.css'
 import { Divider } from "antd";
 import { Avatar } from "@material-ui/core";
+import {BsFillArrowLeftCircleFill} from 'react-icons/bs'
+import {Link} from 'react-router-dom'
+import { FaLongArrowAltLeft } from "react-icons/fa";
+
 function View(props) {
   const data = props?.location?.state?.item;
   console.log(data)
@@ -29,19 +33,31 @@ function View(props) {
     
   }
   return (
-    <div style={{width:"100%",display:"flex",justifyContent:"center"}}>
+    <>
+  
+    <div style={{width:"100%",display:"flex",justifyContent:"center",position:"relative"}}>
+      {/* <div style={{position:"absolute",left:"0px"}}>
+    
+      </div> */}
       <div className="card" style={{width:"85%"}}>
         <>
+        <div className="cardHeader22">
+      <Link to={'/feed'}>
+                        <FaLongArrowAltLeft style={{fontSize:"2.5rem",color:"black",marginRight:"20px",textDecoration:"none"}}/>
+                        {/* <button className="btn btn-primary">Go Back</button> */}
+                        </Link>
+      </div>
           <div className="">
             <div
-              width={100}
+            style={{display:"inline-block",textAlign:"center",height:"500px",width:"100%"}}
+              // width={100}
               //  style={{ position: "relative" }}
             >
              { data?.file?.type.split('/')[0]=="image"?
               <img
                 src={data?.file?.url}
                 alt=""
-                style={{ width: "100%" }}
+                style={{ height: "100%",maxWidth:"100%" }}
               />:
               <video  src={ data.file?.url} controls style={{width:"100%"}}/>
               }
@@ -67,9 +83,9 @@ function View(props) {
                 </button>
               </div>
               <div className="card-body pt-0">
-                <p className="card-text" style={{ fontSize: "17px" }}>
+                {/* <p className="card-text" style={{ fontSize: "17px" }}>
                  {data?.description}
-                </p>
+                </p> */}
                 <div>
                   <Divider/>
                   <div className="commentsHeading">
@@ -110,6 +126,8 @@ function View(props) {
         </>
     </div>
     </div>
+    </>
+    
   );
 }
 

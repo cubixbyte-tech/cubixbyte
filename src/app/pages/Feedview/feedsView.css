@@ -10,3 +10,11 @@
     background-color: black;
     margin-bottom: 10px;
 }
+.cardHeader{
+    background-color: white;
+    /* border-bottom: 1px solid rgb(206, 204, 204); */
+    margin-bottom: 3px;
+}
+.cardHeader22>a{
+margin-left: 10px;
+}

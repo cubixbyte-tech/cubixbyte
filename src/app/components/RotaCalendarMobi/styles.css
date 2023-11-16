@@ -341,3 +341,16 @@
  justify-content: end !important;
  margin-bottom: 3px !important;
 }
+.borderClassWhite{
+  border-top: 2px solid white;
+
+}
+.borderClasBlack{
+  border-top: 2px solid black;
+}
+.colorItWhite{
+color: white !important;
+}
+.colorITBlack{
+  color: black !important;
+}
