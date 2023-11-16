@@ -180,7 +180,7 @@ const oppner=(type)=>{
                           className="btn btn-icon btn-light btn-hover-danger btn-sm"
                         >
                           <span className="svg-icon svg-icon-md svg-icon-danger">
-                            <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
+                            <SVG title="Delete" src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
                           </span>
                         </a>
                         <a
@@ -189,6 +189,7 @@ const oppner=(type)=>{
                         >
                           <span className="svg-icon svg-icon-md svg-icon-primary">
                             <SVG
+                            title="Edit"
                               src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
                             />
                           </span>

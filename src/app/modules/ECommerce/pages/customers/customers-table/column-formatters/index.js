@@ -4,6 +4,7 @@ export { TypeColumnFormatter } from "./TypeColumnFormatter";
 export { ActionsColumnFormatter } from "./ActionsColumnFormatter";
 export { RolesFormatter } from "./RolesFormatter";
 export { ActionsColumnFormatter2 } from "./ActionsColumnFormatter2";
+export { toggleFormatter } from "./toggleFormatter";
 export { UserFormatter } from "./UserFormatter";
 export { ActionsColumnFormatterOrder } from "./ActionsColumnFormatterOrder";
 export { ApprovedFormatter } from "./ApprovedFormatter";

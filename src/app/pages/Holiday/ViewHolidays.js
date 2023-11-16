@@ -69,6 +69,10 @@ const ViewHolidays = () => {
 
   const [leaveDetail, setleaveDetail] = useState({})
   const [loading, setLoading] = useState(false)
+  const myUser = location.state;
+
+  console.log(myUser,'here we go')
+
 
   useEffect(() => {
     getLeaveDetails()
@@ -517,7 +521,7 @@ const ViewHolidays = () => {
                             Name
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {userLeaveApplications.username}
+                            {myUser?.username}
                           </div>
                         </div>
                         <div className="col px-8 py-0 rolequie mt-2">
@@ -525,7 +529,7 @@ const ViewHolidays = () => {
                             Remaining Leaves
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {userLeaveApplications.remaining_leaves}
+                            {myUser?.remaining_leaves}
 
                           </div>
                         </div>
@@ -537,7 +541,7 @@ const ViewHolidays = () => {
                             Email
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {userLeaveApplications.email}
+                            {myUser?.email}
                           </div>
                         </div>
                         <div className="col px-8 py-2 rolequie">
@@ -545,7 +549,7 @@ const ViewHolidays = () => {
                             Contact
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {userLeaveApplications.contact}
+                            {myUser?.contact}
 
                           </div>
                         </div>
@@ -556,7 +560,7 @@ const ViewHolidays = () => {
                             Joined At
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {userLeaveApplications.employment_start_date}
+                            {myUser?.employment_start_date}
 
                           </div>
                         </div>
@@ -565,7 +569,7 @@ const ViewHolidays = () => {
                             Address
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {userLeaveApplications.address}
+                            {myUser?.address}
 
                           </div>
                         </div>

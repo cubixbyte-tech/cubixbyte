@@ -210,6 +210,19 @@ console.log(list)
 
       .then((data) => {
         setloading(false);
+
+        ///old
+      //  let res= data.payload.sort((a, b) => a.name.localeCompare(b.name));
+      //  data.payload=res
+
+      ///new
+      data.payload.sort((a, b) => {
+        const nameA = a.name.split('.')[0];
+        const nameB = b.name.split('.')[0];
+        return nameA.localeCompare(nameB);
+      });
+
+
         console.log("i think so permission", data.payload);
         convertToIndexArray(data.payload);
         setList(data.payload);
@@ -476,26 +489,34 @@ console.log(itemId)
                         onChange={onChangePerm}
                         options={list}
                     /> */}
-          <Checkbox onChange={handleCheckAllChange}>Check All</Checkbox>
+                    <div style={{height:"500px",overflowY:"scroll"}} className="permsonScoller">
+          <div className="container-fluid">
+          <Checkbox checked={list.every(item => item.checked === true)} onChange={handleCheckAllChange}>Check All</Checkbox>
+          </div>
 
           <Divider style={{marginBottom:"0px"}}/>
           <div
+          // className="row"
         //   style={{
         //       display: 'flex',
         //       flexWrap: 'wrap',
 
         //   }}
           >
-    
+     <div className="row container-fluid">
             {list.map((user, i) => (
               <>
                 {myRoleIndexArray.includes(i) ? (
                 <>
-                  <h4 className={'mt-5'}>{textChanger(user.name.split(".")[0])}</h4>
+                <div className="col-md-12">
+                <h4 className={'mt-5'}>{textChanger(user.name.split(".")[0])}</h4>
+
+                </div>
                 </>
                 ) : null}
 
-                <span
+               <div className="col-md-4">
+               <span
                 //   style={{ width: "25%"}}
                 >
                   <Checkbox
@@ -504,11 +525,14 @@ console.log(itemId)
                     checked={user.checked}
                     onChange={(event) => handleCheckboxChange(user.id)}
                   >
-                    {user.name}
+                    {user.description}
                   </Checkbox>
                 </span>
+               </div>
               </>
             ))}
+            </div>
+          </div>
           </div>
         </Modal.Body>
 

@@ -9,6 +9,8 @@ import { requestPassword } from "../_redux/authCrud";
 import { baseUrl } from "../../../../services/config";
 import { toast, Toaster } from "react-hot-toast";
 import { useParams,useHistory } from "react-router-dom";
+import {PiEyeClosedDuotone,PiEyeDuotone} from 'react-icons/pi'
+
 const initialValues = {
     password: "",
     cPassword: "",
@@ -30,6 +32,8 @@ function ResetPassword(props) {
                 ),
             }),
     });
+    const [showHidePassword,setShowHidePassword]=useState(false)
+    const [showHidePassword2,setShowHidePassword2]=useState(false)
 
 
     console.log(params)
@@ -128,8 +132,9 @@ function ResetPassword(props) {
                             </div>
                         )}
                         <div className="form-group fv-plugins-icon-container">
+                        <div className="d-flex">
                             <input
-                                type="password"
+                                type={!showHidePassword? "password":'text'}
                                 placeholder="New Password"
                                 className={`form-control form-control-lg form-control-solid ${getInputClasses(
                                     "password"
@@ -137,6 +142,12 @@ function ResetPassword(props) {
                                 name="password"
                                 {...formik.getFieldProps("password")}
                             />
+                              <div onClick={()=>setShowHidePassword(!showHidePassword)} className="eye-container">
+           {!showHidePassword ? <PiEyeClosedDuotone style={{fontSize:"1.5rem"}}/> :
+            <PiEyeDuotone style={{fontSize:"1.5rem"}}/>}
+            </div>
+            </div>
+
                             {formik.touched.password && formik.errors.password ? (
                                 <div className="invalid-feedback">{formik.errors.password}</div>
                             ) : null}
@@ -146,8 +157,9 @@ function ResetPassword(props) {
 
 
                         <div className="form-group fv-plugins-icon-container">
+                        <div className="d-flex">
                             <input
-                                type="password"
+                                type={!showHidePassword2? "password":'text'}
                                 placeholder="Confirm Password"
                                 className={`form-control form-control-lg form-control-solid ${getInputClasses(
                                     "cPassword"
@@ -155,6 +167,11 @@ function ResetPassword(props) {
                                 name="cPassword"
                                 {...formik.getFieldProps("cPassword")}
                             />
+                            <div onClick={()=>setShowHidePassword2(!showHidePassword2)} className="eye-container">
+           {!showHidePassword2 ? <PiEyeClosedDuotone style={{fontSize:"1.5rem"}}/> :
+            <PiEyeDuotone style={{fontSize:"1.5rem"}}/>}
+            </div>
+            </div>
                             {formik.touched.cPassword && formik.errors.cPassword ? (
                                 <div className="invalid-feedback">
                                     {formik.errors.cPassword}

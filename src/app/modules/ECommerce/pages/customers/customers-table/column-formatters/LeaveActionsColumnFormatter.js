@@ -18,32 +18,32 @@ export function LeaveActionsColumnFormatter(
 
   return (
     <>
-      <OverlayTrigger
+      {/* <OverlayTrigger
         overlay={<Tooltip id="products-edit-tooltip">Restore User</Tooltip>}
-      >
+      > */}
         <a
-          title="Restore"
           className="btn btn-icon btn-light btn-hover-danger btn-sm"
           onClick={() => openRestore(row)}
         >
           <span className="svg-icon svg-icon-md svg-icon-primary">
-            <SVG title="Restore User" src={toAbsoluteUrl("/media/svg/icons/Text/Redo.svg")} />
+            <SVG 
+            title="Restore User" src={toAbsoluteUrl("/media/svg/icons/Text/Redo.svg")} />
           </span>
         </a>
-      </OverlayTrigger>
-      <OverlayTrigger
+      {/* </OverlayTrigger> */}
+      {/* <OverlayTrigger
         overlay={<Tooltip id="products-edit-tooltip">Delete Permanently</Tooltip>}
-      >
+      > */}
         <a
-          title="Delete"
           className="btn btn-icon btn-light btn-hover-danger btn-sm ml-2"
           onClick={() => openDelete(row)}
         >
           <span className="svg-icon svg-icon-md svg-icon-danger">
-            <SVG title="Delete Permanently" src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
+            <SVG 
+            title="Delete Permanently" src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
           </span>
         </a>
-      </OverlayTrigger>
+      {/* </OverlayTrigger> */}
     </>
   );
 }

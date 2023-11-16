@@ -18,9 +18,11 @@ import {
   KeyboardTimePicker,
   KeyboardDatePicker,
 } from "@material-ui/pickers";
+import { useSelector } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import Select from "react-select";
 import { Switch } from "antd";
+import { PremissionChecker } from "../../../services/PremissionChecker";
 
 
 //regx 
@@ -59,6 +61,7 @@ const colourStylesInvalid = {
     };
   },
 };
+
 
 export default function AddUser({
   saveCustomer,
@@ -124,16 +127,17 @@ export default function AddUser({
   };
 
   const authtoken = localStorage.getItem("userToken");
+  const user = useSelector((state) => state.user.user);
 
   const [roles, setRoles] = useState([]);
 // Validation schema
 const CustomerEditSchema = Yup.object().shape({
-  username: Yup.string().required("Username is required"),
+  username: Yup.string().required("User Name is required"),
   first_name: Yup.string().required("First Name is required").matches(/^[a-zA-Z]+$/, 'Only Alphabet Allow'),
   last_name: Yup.string().required("Last Name is required").matches(/^[a-zA-Z]+$/, 'Only Alphabet Allow'),
   email: Yup.string()
     .matches(emailRegex, 'Must be correct Email')
-    .email("Email must be correct")
+    .email("Email Address must be correct")
     .required("Email is required"),
   contact: Yup.string()
     .required("Contact number is required")
@@ -378,7 +382,7 @@ const CustomerEditSchema = Yup.object().shape({
                       placeholder="Enter Emergency Contact Name"
                     />
                   </div>
-                  {
+                  {/* {
                     !isEdit &&
                     <div className="col-lg-6 col-md-6 col-sm-6">
                       <label>Password</label>
@@ -387,14 +391,12 @@ const CustomerEditSchema = Yup.object().shape({
                         readOnly
                         name="password"
                         component={Input}
-                        // onChange={(e) => {
-                        //   setFieldValue("password", `shl-${values.username}`)
-                        // }}
+                  
                         placeholder="Enter Password"
                       />
                     </div>
 
-                  }
+                  } */}
                 </div>
                 {/* <div className="form-group row">
 
@@ -403,15 +405,17 @@ const CustomerEditSchema = Yup.object().shape({
                   {/* First Name */}
 
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Select Employment Start Date</label>
-                    <DatePickerField
+                    <label>Employment Start Date</label>
+                  <div>
+                  <DatePickerField
                       placeholderText="Select Start Date"
                       name="employment_start_date"
                       label="Date of Birth"
                     />
                   </div>
+                  </div>
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Select Role</label>
+                    <label>Role</label>
                     {/* old select */}
                     {/* <select
                                             onChange={(e) => onChangeRole(e.target.value)}
@@ -464,7 +468,7 @@ const CustomerEditSchema = Yup.object().shape({
                 </div>
                 <div className="row">
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Select Date of Birth</label>
+                    <label>Date of Birth</label>
                     <div>
                       <DatePickerField
                       placeholderText="Select Date Of Birth"
@@ -484,9 +488,11 @@ const CustomerEditSchema = Yup.object().shape({
 
                       </div>
                     </div> */}
+                      {PremissionChecker(user, "work_pattern.list") ? (
                     <div className="col-lg-3 col-md-3 col-sm-3 mt-7">
                       <button type="button" className="btn btn-primary" onClick={pattrenOpner}>Add Work Pattern</button>
                     </div>
+                        ) : null}
 
                 
 
@@ -600,7 +606,7 @@ const CustomerEditSchema = Yup.object().shape({
                   <button
                     type="button"
                     onClick={onHide}
-                    className="btn btn-light btn-danger"
+                    className="btn btn-danger"
                   >
                     Cancel
                   </button>

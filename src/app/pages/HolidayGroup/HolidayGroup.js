@@ -238,6 +238,7 @@ const HolidayGroup = () => {
                 onOk={() => formik.handleSubmit()}
                 confirmLoading={loading}
                 onCancel={() => {
+                    formik.resetForm()
                     setModal1Open(false)
                 }}
             >

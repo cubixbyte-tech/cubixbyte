@@ -90,19 +90,19 @@ const ResetModel = ({
                                     <>
                                         <div className="form-group">
                                             <label>Password</label>
-                                            <Field as={Input.Password} name="password" />
+                                            <Field placeholder="Enter Password" as={Input.Password} name="password" />
                                             <ErrorMessage name="password" component="div" className="text-danger" />
                                         </div>
 
                                         <div className="form-group">
                                             <label>Confirm Password</label>
-                                            <Field as={Input.Password} name="password_confirmation" />
+                                            <Field  placeholder="Enter Confirm Password" as={Input.Password} name="password_confirmation" />
                                             <ErrorMessage name="password_confirmation" component="div" className="text-danger" />
                                         </div>
 
                                         <div className='text-right'>
                                            
-                                            <button type='button' className='btn btn-light btn-danger ml-2' onClick={hideModel}>
+                                            <button type='button' className='btn btn-danger ml-2' onClick={hideModel}>
                                                 Cancel
                                             </button>
                                             <button className='btn btn-primary ml-2' type="submit">

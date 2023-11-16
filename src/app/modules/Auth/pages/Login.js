@@ -7,7 +7,8 @@ import { FormattedMessage, injectIntl } from "react-intl";
 import * as auth from "../_redux/authRedux";
 import { login } from "../_redux/authCrud";
 import { baseUrl } from "../../../../services/config";
-
+import {PiEyeClosedDuotone,PiEyeDuotone} from 'react-icons/pi'
+import './style.css'
 /*
   INTL (i18n) docs:
   https://github.com/formatjs/react-intl/blob/master/docs/Components.md#formattedmessage
@@ -29,6 +30,7 @@ function Login(props) {
   const { intl } = props;
   const [loading, setLoading] = useState(false);
   const [error, seterror] = useState("");
+  const [showHidePassword,setShowHidePassword]=useState(false)
   const LoginSchema = Yup.object().shape({
     email: Yup.string()
       .email("Wrong email format")
@@ -186,15 +188,21 @@ function Login(props) {
           ) : null}
         </div>
         <div className="form-group fv-plugins-icon-container">
-          <input
+        <div className="d-flex">
+        <input
             placeholder="Password"
-            type="password"
+            type={!showHidePassword? "password":'text'}
             className={`form-control form-control-solid h-auto py-5 px-6 ${getInputClasses(
               "password"
             )}`}
             name="password"
             {...formik.getFieldProps("password")}
-          />
+            />
+            <div onClick={()=>setShowHidePassword(!showHidePassword)} className="eye-container">
+           {!showHidePassword ? <PiEyeClosedDuotone style={{fontSize:"1.5rem"}}/> :
+            <PiEyeDuotone style={{fontSize:"1.5rem"}}/>}
+            </div>
+        </div>
           {formik.touched.password && formik.errors.password ? (
             <div className="fv-plugins-message-container">
               <div className="fv-help-block">{formik.errors.password}</div>

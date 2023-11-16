@@ -23,7 +23,7 @@ export function ContentRoute({ children, component, render, ...props }) {
             if (props.role?.includes(user.role[0]?.name) == false) {
               return <Redirect to={
                 {
-                  pathname: '/error/error-v1',
+                  pathname: '/error/error-v2',
                   state: {
                     from: props.location
                   }
@@ -34,7 +34,7 @@ export function ContentRoute({ children, component, render, ...props }) {
             if (props.role != user.role[0]?.name) {
               return <Redirect to={
                 {
-                  pathname: '/error/error-v1',
+                  pathname: '/error/error-v2',
                   state: {
                     from: props.location
                   }

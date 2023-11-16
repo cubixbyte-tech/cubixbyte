@@ -30,7 +30,12 @@ const [recogniseError,setRecogniseError]=useState(false)
   const urlRegex = /^(https?|ftp):\/\/([A-Z0-9.-]+\.[A-Z]{2,})(:\d{1,5})?(\/[^\s]*)?$/i;
 
   const CustomerEditSchema = Yup.object().shape({
-    title: Yup.string().notRequired("title is required").nullable(),
+    // title: Yup.string().notRequired("title is required").nullable(),
+    title: Yup.string().when("type", {
+      is: "2",
+      then: Yup.string().required("Title is required"),
+    }),
+
     description: Yup.string().notRequired("description is required").nullable(),
     // .max(500, "You cannot enter more then 500 character"),
     // link: Yup.string()
@@ -38,6 +43,7 @@ const [recogniseError,setRecogniseError]=useState(false)
     //   .required("link is required"),
     type: Yup.string().required('Please select an option'),
   });
+
 
   
 
@@ -66,20 +72,29 @@ if(images==""){
   return 
 }
 }else{
-  for (let i = 0; i < boxes.length; i++) {
-    if(boxes[i].title==""){
-     toast.error(`Please Enter Title On ${i+1} Row`)
+  const checker=boxes.map((item)=>{
+    if(item.title==''  || item.image==null){
+      return true
     }
-    if(boxes[i].description==""){
-     toast.error(`Please Enter Description On ${i+1} Row`)
-    }
-    if(boxes[i].image==null){
-     toast.error(`Please Enter Image On ${i+1} Row`)
-    }
-    if(boxes[i].title=="" || boxes[i].description=="" || boxes[i].image==""){
-      return
-    }
+  })
+  if(checker.includes(true)){
+    toast.error('Title And Image Is Required')
+    return
   }
+  // for (let i = 0; i < boxes.length; i++) {
+  //   if(boxes[i].title==""){
+  //    toast.error(`Please Enter Title On ${i+1} Row`)
+  //   }
+  //   if(boxes[i].description==""){
+  //    toast.error(`Please Enter Description On ${i+1} Row`)
+  //   }
+  //   if(boxes[i].image==null){
+  //    toast.error(`Please Enter Image On ${i+1} Row`)
+  //   }
+  //   if(boxes[i].title=="" || boxes[i].description=="" || boxes[i].image==""){
+  //     return
+  //   }
+  // }
 }
 
     setloading(true)
@@ -136,12 +151,13 @@ if(images==""){
       .then((data) => {
         setloading(false)
         if (data.metadata) {
-          setloading(false)
           if (data.metadata.success) {
             onHide()
             toast.success("Added Successfully")
             reload()
+          setloading(false)
           } else if (!data.metadata.success) {
+          setloading(false)
             Object.values(data.metadata.message).map(msg => {
               toast.error(msg)
             })
@@ -407,7 +423,7 @@ if(images==""){
               <button
                 type="button"
                 onClick={onHide}
-                className="btn btn-light btn-elevate"
+                className="btn btn-danger btn-elevate"
               >
                 Cancel
               </button>

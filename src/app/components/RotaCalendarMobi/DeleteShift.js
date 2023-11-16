@@ -3,6 +3,7 @@ import { Modal, Spinner } from 'react-bootstrap'
 import { toast } from 'react-hot-toast';
 import { baseUrl } from '../../../services/config'
 import { Button, message, Space } from 'antd';
+import { SendNotifaction } from '../../../services/SendNotifaction';
 const DeleteShift = ({
     HideModal,
     visible,
@@ -14,12 +15,13 @@ const DeleteShift = ({
     title,
     button,
     start_date,
-    end_date
+    end_date,
+    users
 }) => {
     const authToken = localStorage.getItem("userToken");
     const [loading, setLoading] = useState(false)
     const [messageApi, contextHolder] = message.useMessage();
-    console.log(url)
+    console.log(shifts)
 
     const warning = (res) => {
         messageApi.open({
@@ -48,19 +50,43 @@ const DeleteShift = ({
             .then((data) => {
                 if (data.metadata.success) {
                     reload()
+                    if(title=='Publish'){
+                        const idArray = [];
+                        shifts.map((shi)=>{
+                            if (!idArray.includes(shi.user_id)) {
+                                idArray.push(shi.user_id);
+                              } else {
+                              }
+                        })
+                      console.log(idArray)
+                        
+                        idArray.map((id)=>{
+                            SendNotifaction(
+                                "Publish",
+                               `Your Shifts is published from  ${start_date} to ${end_date}`,
+                                  id,
+                                "",
+                              );
+                        })
+                    
+                    }
                     toast.success(data.metadata.message)
                     setLoading(false)
                     HideModal()
                 } else if (!data.metadata.success) {
                     setLoading(false)
-                    if (Array.isArray(Object.values(data.metadata.message))) {
-                        Object.values(data.metadata.message).map(msg => {
-                            toast.error(msg)
-                        })
-                    } else {
-                        toast.error(data.metadata.message)
-
-                    }
+                    if (toString.call(data.metadata.message) == "[object Object]") {
+                        const errorMessageArray = Object.values(
+                          data.metadata.message
+                        ).flatMap((messages) => messages);
+                        errorMessageArray.forEach((message) => toast.error(message));
+                      } else if (toString.call(data.metadata.message) == "[object Array]") {
+                        Object.values(data.metadata.message).map((msg) => {
+                          toast.error(msg);
+                        });
+                      } else {
+                        toast.error(data.metadata.message);
+                      }
                 } else {
                     setLoading(false)
                     toast.error('Unknown error :(')
@@ -98,7 +124,7 @@ const DeleteShift = ({
                             <Modal.Footer>
                                 <button
                                     onClick={HideModal}
-                                    className='btn btn-secondary'>
+                                    className='btn btn-danger'>
                                     Cancel
                                 </button>
 

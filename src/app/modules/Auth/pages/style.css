@@ -1,0 +1,18 @@
+.eye-container{
+    display: flex;
+    background: aliceblue;
+    justify-content: center;
+    flex-direction: column;
+    border-left: 1px solid gainsboro;
+    cursor: pointer;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+.ant-modal-footer>button:nth-child(1){
+    background-color: red !important;
+    color: white  !important;
+  }
+.ant-modal-footer>button:nth-child(1):hover{
+   border: 1px solid red !important;
+  }

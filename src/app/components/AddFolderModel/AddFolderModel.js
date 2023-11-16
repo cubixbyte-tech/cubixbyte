@@ -92,8 +92,9 @@ const AddFolderModel = ({
                     <Modal
                         title={isEdit ? `Update ${title}` : `Add New Folder`}
                         centered
+                        className='my-custom-modal'
                         open={open}
-                        okText={"Save"}
+                        okText={isEdit ? "Update" : "Save"}
                         onOk={() => handleSubmit(values, resetForm)}
                         confirmLoading={loading}
                         onCancel={() => {

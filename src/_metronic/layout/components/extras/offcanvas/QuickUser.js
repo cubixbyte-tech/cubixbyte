@@ -76,7 +76,7 @@ export function QuickUser() {
                 Sign Out
               </Link> */}
             <button
-              className="btn btn-light-primary btn-bold"
+              className="btn btn-primary btn-bold"
               onClick={logoutClick}
             >
               Sign out

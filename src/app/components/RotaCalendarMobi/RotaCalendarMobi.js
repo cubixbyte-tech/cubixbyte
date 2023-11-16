@@ -29,6 +29,7 @@ import {
   Card,
   Divider,
   Modal,
+  Alert,
 } from "antd";
 import dayjs from "dayjs";
 import { useEffect } from "react";
@@ -149,7 +150,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [endRepeat, setEndRepeat] = useState(false);
   const [holidaysColor, setholidaysColor] = useState([]);
   const [endRepeatDate, setEndRepeatDate] = useState("");
-  const [hideShow, setHideShow] = useState(false);
+  const [hideShow, setHideShow] = useState(true);
   const [next7ear, setNext7Year] = useState("");
   const [ableStartDate, setAbleStartDate] = useState("");
   const [ableEndDate, setAbleEndDate] = useState("");
@@ -157,6 +158,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [publishShiftArray, setPublishShiftArray] = useState(false);
   const [reCureEditModal,setReCureEditModal]=useState(false)
   const [updateData,setUpdateData]=useState()
+  const [tagLoading,setTagLoading]=useState(false)
   // new states for delete shifts
 
   const [newStartDate, setNewStartDate] = useState("");
@@ -218,7 +220,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [isEdit, setIsEdit] = useState();
   const [type, setType] = useState("week");
   const [theme, setTheme] = useState("light");
-  const [draft, setDraft] = useState(false);
+  const [draft, setDraft] = useState(true);
   const [selectedUsers, setselectedUsers] = useState([]);
   const [currentDate, setCurrentDate] = useState("");
   const [templates, setTemplates] = useState([]);
@@ -234,8 +236,9 @@ function RotaCalendarMobi({ rotaId }) {
   const [profileUser,setProfileUser]=useState(false)
   const [usersList, setUsersList] = useState([]);
   const [usersList2, setUsersList2] = useState([]);
-
+const [testUser,setTestUser]=useState([])
   const [rotaUsers, setrotaUsers] = useState([]);
+  const [singlePublishLoading,setSinglePublishLoading]=useState(false)
 
   useEffect(() => {
     getRotaCalendar();
@@ -284,6 +287,7 @@ function RotaCalendarMobi({ rotaId }) {
 
       .then((data) => {
         let tempArray = [];
+        console.log(data.payload,'ye check')
         setUsersList2(data.payload);
         data.payload.forEach((item, index) => {
           tempArray.push({
@@ -335,6 +339,7 @@ function RotaCalendarMobi({ rotaId }) {
   // };
 
   const getRotaCalendar = (start_date, end_date) => {
+    setTagLoading(true)
     // setIsLoading(true);
     fetch(
       `${baseUrl}/mgmt/rotas/${rotaId}/start-date/2022-01-01/end-date/2090-03-20/web-calendar`,
@@ -469,9 +474,10 @@ function RotaCalendarMobi({ rotaId }) {
 
         console.log("ye shifts hain", newShifts);
         console.log("ye users hain", newUsers);
-
+        setTestUser(newUsers)
         setEventList(newShifts);
         setUsersList(newUsers);
+        setTagLoading(false)
         setIsLoading(false);
         whyNotWorking()
       })
@@ -630,21 +636,22 @@ const whyNotWorking=()=>{
         },
       });
     } else {
-      setIsEdit(true);
       setSelectedId(event.id);
       setSelectedObject(event);
       console.log(usersList, "myuser");
       const resultant = colorOptions.find((item) => item.value == event.color);
       //  const resultant2= rotaUsers.find((item)=>item.value==event.user_id)
-      setDefaultColor(resultant);
+     console.log(resultant,"this is working")
+        setDefaultColor(resultant);
       //  setDefaultUser(resultant2)
       // setShiftdate(event.date)
       // setstartTime(event.start)
       // setendTime(event.end)
       // setTitle(event.title)
+      
       setEditDrawerModal(true);
     }
-  }, []);
+  }, [editDrawerModal]);
   function isDateBeforeToday(targetDate) {
     const currentDate = new Date(); // Create a Date object for the current date
 
@@ -657,70 +664,89 @@ const whyNotWorking=()=>{
     // Compare the targetDate with the currentDate
     return targetDate < currentDate;
   }
-  const onClickCell = React.useCallback((args) => {
-    if (isDateBeforeToday(new Date(args.date))) {
+
+  const newFunc=(users,reg,date)=>{
+    let resultUser=users.find((item)=>item.id==reg)
+   console.log(resultUser,'chichi')
+    const dayOfWeek = date.getDay(); 
+    console.log(dayOfWeek,'chichi')
+    const daysOfWeek = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+    const currentDay = daysOfWeek[dayOfWeek];
+    return resultUser.work_pattern[currentDay] == 1;
+  
+  }
+  const onClickCell = React.useCallback((args,res) => {
+    if(!newFunc(res,args.resource,new Date(args.date))){
+      toast.error("User does not have work pattren on this date");
+      return;
+    }else if(isDateBeforeToday(new Date(args.date))){
       console.log(new Date(args.date));
       toast.error("You Cannot Create Past Days Shift");
       return;
-    }
-    console.log(args.date, "todays");
-    setStartDate(new Date(args.date));
-    setEndDate(new Date(args.date));
-    checkIfUseronLeave(args);
-    setIsEdit(false);
-    console.log(args.resource);
-    setSelectedResource(args.resource);
-    let dd = new Date(args.date);
-    let fd = new Intl.DateTimeFormat("en-us", {
-      dateStyle: "full",
-    });
-    setCurrentDate(fd.format(dd));
-    setShiftdate(args.date);
-    let newD = `${new Date(args.date).getFullYear()}-${new Date(
-      args.date
-    ).getMonth() + 1}-${new Date(args.date).getDate()}`;
-    console.log(dayjs(args.date, "YYYY:MM:DD"));
-
-    fetch(`${baseUrl}/mgmt/rotas/${rotaId}/assigned-users`, {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${authtoken}`,
-      },
-    })
-      .then((res) => res.json())
-
-      .then((data) => {
-        let tempArray = [];
-        data.payload.forEach((item, index) => {
-          tempArray.push({
-            label: item.first_name,
-            value: item.id,
-          });
-        });
-        console.log("getAllUsers", tempArray);
-
-        if (tempArray) {
-          let filterd = tempArray.filter((user) => user.value == args.resource);
-          let filterd2 = filterd.map((user) => user.value);
-          if (PremissionChecker(user, "rota_shift.create")) {
-            console.log("filter thek ho rha?", filterd2);
-            setselectedUsers(filterd2);
-            setDefaultColor(null);
-            setColor("");
-            setIsDrawerOpen(true);
-          } else {
-            toast.error("Do not have permission to create rota shift.");
-          }
-        }
-        // setrotaUsers(tempArray)
-
-        // setUsersList2(data.payload)
-      })
-      .catch((err) => {
-        console.log(err);
+    }else{
+      setStartDate(new Date(args.date));
+      setEndDate(new Date(args.date));
+      checkIfUseronLeave(args);
+      setIsEdit(false);
+      console.log(args.resource);
+      setSelectedResource(args.resource);
+      let dd = new Date(args.date);
+      let fd = new Intl.DateTimeFormat("en-us", {
+        dateStyle: "full",
       });
+      setCurrentDate(fd.format(dd));
+      setShiftdate(args.date);
+      let newD = `${new Date(args.date).getFullYear()}-${new Date(
+        args.date
+      ).getMonth() + 1}-${new Date(args.date).getDate()}`;
+      console.log(dayjs(args.date, "YYYY:MM:DD"));
+  
+      fetch(`${baseUrl}/mgmt/rotas/${rotaId}/assigned-users`, {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authtoken}`,
+        },
+      })
+        .then((res) => res.json())
+  
+        .then((data) => {
+          console.log(data.payload)
+          let tempArray = [];
+          data.payload.forEach((item, index) => {
+            tempArray.push({
+              label: item.first_name,
+              value: item.id,
+            });
+          });
+          console.log("getAllUsers", tempArray);
+  
+          if (tempArray) {
+            let filterd = tempArray.filter((user) => user.value == args.resource);
+            let filterd2 = filterd.map((user) => user.value);
+            if (PremissionChecker(user, "rota_shift.create")) {
+              console.log("filter thek ho rha?", filterd2);
+              setselectedUsers(filterd2);
+              setDefaultColor(null);
+              setColor("");
+              setDraft(true)
+              setHideShow(true)
+              setIsDrawerOpen(true);
+            } else {
+              toast.error("Do not have permission to create rota shift.");
+            }
+          }
+          // setrotaUsers(tempArray)
+  
+          // setUsersList2(data.payload)
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    }
+   
+ 
   }, []);
 
   const checkIfUseronLeave = (event) => {
@@ -775,14 +801,23 @@ const whyNotWorking=()=>{
   const saveEvent = () => {
     setConfirmModal(false);
     let users_idss = selectedUsers.map((item) => item.value);
-
-    setAddLoading(true);
     let formatedDate = moment(shiftDate).format("YYYY-MM-DD");
 
     let formatStartDate = moment(startDate).format("YYYY-MM-DD");
     let formatEndDate = moment(endDate).format("YYYY-MM-DD");
     let formatedStartTime = moment(startTime).format("HH:mm:ss");
     let formatedEndTime = moment(endTime).format("HH:mm:ss");
+
+    if(formatStartDate=='Invalid date' || formatEndDate=='Invalid date'){
+      return toast.error('Please Select Data Range');
+    }
+    if(isGeoFence==1){
+       if(latitude==null || latitude==null){
+        return toast.error('Please Select Location');
+       }
+    }
+    setAddLoading(true);
+   
 
     const data = {
       // user_id: selectedResource,
@@ -875,7 +910,7 @@ const whyNotWorking=()=>{
           setConfirmModal(false);
 
           if (!draft) {
-            users_idss.map((id) => {
+            selectedUsers.map((id) => {
               const extraData = {
                 type: "create_shift",
                 userId: id,
@@ -1131,7 +1166,7 @@ const whyNotWorking=()=>{
       latitude: some.latitude != null ? some.latitude : "",
       longitude: some.longitude != null ? some.longitude : "",
       address: some.address != null ? some.address : "",
-      draft: draft ? 1 : 0,
+      draft: some.draft,
       hide_time: some.hide,
       ///onlyforAddd
       user_ids: userId,
@@ -1166,7 +1201,7 @@ const whyNotWorking=()=>{
         "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
-      body: isfullDay ? JSON.stringify(data2) : JSON.stringify(data),
+      body: some.full_day ==1 ? JSON.stringify(data2) : JSON.stringify(data),
     })
       .then((res) => res.json())
       .then((data) => {
@@ -1207,6 +1242,7 @@ const whyNotWorking=()=>{
       });
   };
   const handleMove = (future) => {
+    console.log(future,'future')
     console.log(updateData, "this is for update");
     let userId = [];
     userId.push(updateData.resource);
@@ -1222,7 +1258,7 @@ const whyNotWorking=()=>{
       latitude: updateData.latitude != null ? updateData.latitude : "",
       longitude: updateData.longitude != null ? updateData.longitude : "",
       address: updateData.address != null ? updateData.address : "",
-      draft: draft ? 1 : 0,
+      draft: updateData.draft,
       hide_time: updateData.hide,
       future_shifts_edit:future
 
@@ -1301,7 +1337,7 @@ const whyNotWorking=()=>{
       latitude: some.latitude != null ? some.latitude : "",
       longitude: some.longitude != null ? some.longitude : "",
       address: some.address != null ? some.address : "",
-      draft: draft ? 1 : 0,
+      draft: some.draft,
       hide_time: some.hide,
 
       ///onlyforAddd
@@ -1321,6 +1357,7 @@ const whyNotWorking=()=>{
       address: some.address != null ? some.address : "",
       draft: some.draft,
       hide_time: some.hide,
+      future_shifts_edit:0
       ///onlyforAddd
       // user_ids: userId
     };
@@ -1517,6 +1554,7 @@ const whyNotWorking=()=>{
     }
   };
   const deleteCurrentShifts = () => {
+  
     // console.log(eventList,"eventlist--------")
     console.log(ableStartDate, "able start date");
     console.log(ableEndDate, "able end date");
@@ -1538,6 +1576,10 @@ const whyNotWorking=()=>{
           return itemDate >= startDate && itemDate <= endDate;
         });
         console.log(filteredArr, "this is filter array");
+        if(filteredArr.length==0){
+          toast.error('You dont have any Shift to delete')
+          return
+        }
 
         const currentDate = new Date();
         const currentMonth = currentDate.getMonth() + 1; // Add 1 because months are zero-based
@@ -1583,12 +1625,17 @@ const whyNotWorking=()=>{
         const itemDate = new Date(item.date);
         return itemDate >= ableStartDate && itemDate < ableEndDate;
       });
+      if(filteredArr.length==0){
+        toast.error('You dont have any Shift to delete')
+        return
+      }
       setDeleteShifts(filteredArr);
       console.log(filteredArr, "this is filter array");
       setDeleteShiftModal(true);
     }
   };
   const publishCurrentShifts = () => {
+   
     console.log(eventList, "eventlist--------");
     console.log(ableStartDate, "able start date");
     console.log(ableEndDate, "able end date");
@@ -1609,7 +1656,10 @@ const whyNotWorking=()=>{
           );
         });
         console.log(filteredArr, "this is filter array");
-
+        if(filteredArr.length==0){
+          toast.error('You dont have any Shift to Publish')
+          return
+        }
         const currentDate = new Date();
         const currentMonth = currentDate.getMonth() + 1; // Add 1 because months are zero-based
 
@@ -1648,6 +1698,10 @@ const whyNotWorking=()=>{
           item.draft == "1"
         );
       });
+      if(filteredArr.length==0){
+        toast.error('You dont have any Shift to Publish')
+        return
+      }
       console.log(filteredArr, "this is filter array");
       setPublishShiftArray(filteredArr);
       setPublishShiftModal(true);
@@ -1663,6 +1717,17 @@ const whyNotWorking=()=>{
       currentMonth < 10 ? `0${currentMonth}` : currentMonth;
 
     const final = `${currentDate.getFullYear()}-${formattedMonth}-${currentDate.getDate()}`;
+    const filteredArr = eventList.filter((item) => {
+      return (
+        item.date == final  &&
+        item.draft == "1"
+      );
+    });
+    console.log(filteredArr,"daily publish array")
+    if(filteredArr.length==0){
+      toast.error('You dont have any Shift to Publish')
+      return
+    }
     setCurrentPublishDate(final);
     setConfirmPublishModal(true);
   };
@@ -1716,6 +1781,7 @@ const whyNotWorking=()=>{
   };
 
   const publishDay = () => {
+    setSinglePublishLoading(true)
     fetch(`${baseUrl}/mgmt/daily-publish-rota-shifts/${currentPublishDate}`, {
       method: "GET",
       headers: {
@@ -1724,7 +1790,33 @@ const whyNotWorking=()=>{
     })
       .then((res) => res.json())
       .then((data) => {
+    setSinglePublishLoading(false)
         if (data.metadata.success) {
+          const filteredArr = eventList.filter((item) => {
+            return (
+              item.date == currentPublishDate  &&
+              item.draft == "1"
+            );
+          });
+          console.log(filteredArr,"hawa ma hok malang")
+
+          const idArray = [];
+          filteredArr.map((shi)=>{
+              if (!idArray.includes(shi.user_id)) {
+                  idArray.push(shi.user_id);
+                } else {
+                }
+          })
+        console.log(idArray)
+          
+          idArray.map((id)=>{
+              SendNotifaction(
+                  "Publish",
+                 `Your Shifts is published of ${currentPublishDate}`,
+                    id,
+                  "",
+                );
+          })
           toast.success(data.metadata.message);
           setConfirmPublishModal(false);
           getRotaCalendar();
@@ -1733,29 +1825,57 @@ const whyNotWorking=()=>{
         }
       })
       .catch((err) => {
+    setSinglePublishLoading(false)
         console.log("err", err);
       });
   };
+  const closeDrawer=()=>{
+    setIsFullday(false);
+    setHideShow(false)
+    setDraft(false)
+    setIsGeoFence(false)
+    setHideShow(false)
+    setColor("");
+    setShowEndDate("");
+    setShowStartDate("");
+    setEndDate(null);
+    setStartDate(null);
+    setDefaultColor(null);
+    setselectedUsers([]);
+    setEndRepeat(false);
+    setSelectedOption("");
+    setSelectedTemplate("");
+    setIsDrawerOpen(false);
+  }
  
   return (
     <div className="">
-      <div className="row">
-        <div className="col-md-2">
-          <label>
+    {usersList.length==0 && !tagLoading?  <Alert
+      message="Please Assign a User to This Rota Group"
+      banner
+      closable
+    />:''}
+      <div className="row mt-1">
+        <div className="col-md-6 d-flex">
+     <div>
+     <label>
             <strong>Search</strong>
           </label>
           <input
+          style={{width:"200px"}}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search Users"
             className="form-control"
           />
-        </div>
-        <div className="col-md-2">
-          <label>
+     </div>
+
+<div>
+<label>
             <strong>View</strong>
           </label>
           <select
-            className="form-control"
+          style={{width:"200px"}}
+            className="form-control mx-1"
             defaultValue={"week"}
             onChange={(e) => setType(e.target.value)}
           >
@@ -1764,7 +1884,9 @@ const whyNotWorking=()=>{
             <option value={"month"}>Month</option>
             <option value={"year"}>Year</option>
           </select>
+</div>
         </div>
+  
 
         {/* {PremissionChecker(user, "rota_shift.update") &&
         PremissionChecker(user, "rota_shift.create") ? (
@@ -1779,27 +1901,28 @@ const whyNotWorking=()=>{
         ) : (
           ""
         )} */}
-        <div className="col-md-2 mt-7">
-          <button onClick={deleteCurrentShifts} className="btn btn-danger">
+        <div className="col-md-6 mt-7 text-right">
+               {
+                                        PremissionChecker(user,'rota_shift.delete')?
+          <button style={{width:"150px"}} onClick={deleteCurrentShifts} className="btn btn-danger">
             Delete Shifts
           </button>
-        </div>
-
-        {PremissionChecker(user, "rota_shift.create") ? (
-          <div
-            onClick={() => setIsDrawerOpen(true)}
-            className="col-md-2 text-right mt-7"
-          >
-            <button className="btn btn-primary">Add shift</button>
-          </div>
+             :
+             null
+           }
+          {PremissionChecker(user, "rota_shift.create") ? (
+            <button style={{width:"150px"}}  onClick={() => {
+              setDraft(true)
+              setHideShow(true)
+              setIsDrawerOpen(true)}} className="btn btn-primary mx-2">Add shift</button>
         ) : (
           ""
         )}
-        <div className="col-md-2 text-right mt-7">
-          <button onClick={publishCurrentShifts} className="btn btn-primary">
+          <button style={{width:"150px"}} onClick={publishCurrentShifts} className="btn btn-primary">
             Publish
           </button>
         </div>
+
       </div>
 
       {isLoading ? (
@@ -1864,7 +1987,7 @@ const whyNotWorking=()=>{
               //     days:true,
               // }
             }}
-            onCellClick={onClickCell}
+            onCellClick={(e)=>onClickCell(e,dataSearch)}
             data={eventList}
             onEventCreateFailed={onEventCreateFailed}
             dragToMove
@@ -1889,6 +2012,7 @@ const whyNotWorking=()=>{
                 setIsCopyPressed(false)
                 setIsUpdatePressed(false)
               } else {
+              if(PremissionChecker(user, "rota_shift.update")){
                 if(e.event.isRe){
                   console.log("hahahhahhaha")
                   setUpdateData(e.event)
@@ -1901,6 +2025,10 @@ const whyNotWorking=()=>{
                   setIsCopyPressed(false)
                   setIsUpdatePressed(false)
                 }
+              }else{
+                toast.error('You do not have permission for this action')
+                getRotaCalendar()
+              }
               }
             }}
             eventDelete={true}
@@ -1949,18 +2077,25 @@ const whyNotWorking=()=>{
                   >
                     {eventdata.title.slice(0, 15)}
                   </strong>
-                  <div style={{ width: "100%", display:"flex",justifyContent:"space-between",marginTop:"5px",paddingTop:"10px",borderTop:"2px solid white" }}>
+                  <div className={eventdata?.original.draft == "1"? "borderClasBlack":"borderClassWhite"} style={{ width: "100%", display:"flex",justifyContent:"space-between",marginTop:"5px",paddingTop:"10px" }}>
+                  {PremissionChecker(user, "rota_shift.create")?
                   <AiOutlineCopy
+                  className={eventdata?.original.draft == "1" ? 'colorITBlack':'colorItWhite'}
                        onMouseDown={()=>{
                         setIsUpdatePressed(false)
                         setIsCopyPressed(true)}}
-                      style={{fontSize:"20px",marginLeft:"3px"}}/>
-                    {!eventdata.original.hideTime ? '' : <FiClock style={{fontSize:"20px"}}/>}
+                      style={{fontSize:"20px",marginLeft:"3px"}}/>:''}
+                    {!eventdata.original.hideTime ? '' : <FiClock
+                    className={eventdata?.original.draft == "1" ? 'colorITBlack':'colorItWhite'} style={{fontSize:"20px"}}/>}
+
+                    {PremissionChecker(user, "rota_shift.update")?
                     <PiArrowsCounterClockwiseBold
+                    className={eventdata?.original.draft == "1" ? 'colorITBlack':'colorItWhite'}
                        onMouseDown={()=>{
                         setIsCopyPressed(false)
                         setIsUpdatePressed(true)}}
                       style={{fontSize:"20px",marginLeft:"3px"}}/>
+                      :''}
                   </div>
                   {/* <strong>{eventdata.draft}</strong> */}
                 </div>
@@ -2027,20 +2162,10 @@ const whyNotWorking=()=>{
       )}
 
       <Drawer
+      className="addDrawer"
         // title={currentDate}
         width={450}
-        onClose={() => {
-          setColor("");
-          setShowEndDate("");
-          setShowStartDate("");
-          setEndDate(null);
-          setStartDate(null);
-          setDefaultColor(null);
-          setselectedUsers([]);
-          setEndRepeat(false);
-          setIsDrawerOpen(false);
-          setSelectedTemplate("");
-        }}
+        onClose={closeDrawer}
         open={isDrawerOpen}
         bodyStyle={{
           paddingBottom: 50,
@@ -2065,7 +2190,7 @@ const whyNotWorking=()=>{
                 value="start"
                 control={
                   <Switch
-                    value={hideShow}
+                    checked={hideShow}
                     onChange={(check) => {
                       setHideShow(check.target.checked);
                     }}
@@ -2091,7 +2216,7 @@ const whyNotWorking=()=>{
                     value="start"
                     control={
                       <Switch
-                        value={isfullDay}
+                        checked={isfullDay}
                         onChange={(check) => {
                           console.log("Checking", check.target.checked);
                           setIsFullday(check.target.checked);
@@ -2138,7 +2263,9 @@ const whyNotWorking=()=>{
 
               <div className="row d-flex justify-content-around m-3 mt-5">
                 <div className="col-md-12">
-                  <label>Title</label>
+                  <label>Title
+                  <span className="text-danger">*</span>
+                  </label>
                   <Select
                     defaultValue={selectedOption}
                     onChange={handleTiming}
@@ -2248,7 +2375,7 @@ const whyNotWorking=()=>{
                     value="start"
                     control={
                       <Switch
-                        value={isGeoFence}
+                        checked={isGeoFence}
                         onChange={(check) => {
                           console.log("Checking", check.target.checked);
                           setIsGeoFence(check.target.checked);
@@ -2267,7 +2394,7 @@ const whyNotWorking=()=>{
                     control={
                       <Switch
                         color="primary"
-                        value={draft}
+                        checked={draft}
                         onChange={(check) => {
                           console.log("Checking", check.target.checked);
                           setDraft(check.target.checked);
@@ -2332,12 +2459,7 @@ const whyNotWorking=()=>{
                 )}
 
                 <Button
-                  onClick={() => {
-                    // setDraft(false)
-                    // setIsFullday(false)
-                    // setIsGeoFence(false)
-                    setIsDrawerOpen(false);
-                  }}
+                  onClick={closeDrawer}
                   type="link"
                   danger
                 >
@@ -2418,7 +2540,7 @@ const whyNotWorking=()=>{
                                 ></div>
                                 {PremissionChecker(
                                   user,
-                                  "rota_shift_template.create"
+                                  "rota_shift_template.delete"
                                 ) ? (
                                   <a
                                     onClick={() => {
@@ -2436,7 +2558,7 @@ const whyNotWorking=()=>{
                                     </span>
                                   </a>
                                 ) : (
-                                  "rota_shift_template.delete"
+                                  ""
                                 )}
                               </div>
                             </>
@@ -2574,7 +2696,9 @@ const whyNotWorking=()=>{
         defUser={defaultUser}
         defColor={defaultColor}
         drawerVisible={editDrawerModal}
-        hideDrawer={() => setEditDrawerModal(false)}
+        hideDrawer={() => {
+          setDefaultColor(null)
+          setEditDrawerModal(false)}}
         object={selectedObject}
         reload={getRotaCalendar}
         rotaId={rotaId}
@@ -2598,6 +2722,7 @@ const whyNotWorking=()=>{
       <ConfirmModal
         title={`Are you sure you want to publish this?`}
         btnText={"Publish"}
+        loading={singlePublishLoading}
         modelTitle={"Publish"}
         modalVisible={confirmPublishModal}
         hideModal={() => setConfirmPublishModal(false)}
@@ -2633,11 +2758,12 @@ const whyNotWorking=()=>{
         HideModal={() => setPublishShiftModal(false)}
         visible={publishShiftModal}
         shifts={publishShiftArray}
-        msg={"Are you sure you want to publish"}
+        msg={"Are you sure you want to publish this?"}
         title="Publish"
         start_date={newStartDate}
         end_date={newEndDate}
         button="Publish"
+        users={usersList}
         reload={() => getRotaCalendar()}
         url={`${baseUrl}/mgmt/custom-publish-rota-shifts`}
       />

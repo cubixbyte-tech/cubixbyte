@@ -54,7 +54,7 @@ const Departments = () => {
 
     const LoginSchema = Yup.object().shape({
         name: Yup.string()
-            .required('Group Name is Required'),
+            .required('Deparment Name is Required'),
     });
 
 
@@ -145,14 +145,16 @@ const Departments = () => {
     }
 
 
-
+    const resetFormValues = () => {
+        formik.resetForm();
+      };
 
     return (
         <>
             <Card>
                 <CardHeader title="Departments">
                     <CardHeaderToolbar>
-
+                    { PremissionChecker(user, "department.create")?
                         <button
                             type="button"
                             className="btn btn-primary"
@@ -162,6 +164,7 @@ const Departments = () => {
                         >
                             New Deparment
                         </button>
+                        : ''}
 
                     </CardHeaderToolbar>
                 </CardHeader>
@@ -178,7 +181,7 @@ const Departments = () => {
                                 {
                                     groupList.length == 0 ?
                                         <div className='d-flex align-items-center justify-content-center flex-wrap'>
-                                            <span className='text-warning font-weight-bold'>No Shift scheduling</span>
+                                            <span className='text-warning font-weight-bold'>No Deparment Yet</span>
                                         </div>
                                         : null
                                 }
@@ -211,6 +214,7 @@ const Departments = () => {
                 onOk={() => formik.handleSubmit()}
                 confirmLoading={loading}
                 onCancel={() => {
+                    resetFormValues();
                     setModal1Open(false)
                 }}
             >

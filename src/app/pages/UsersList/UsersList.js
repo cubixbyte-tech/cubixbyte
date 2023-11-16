@@ -172,38 +172,38 @@ export default function UsersList() {
     {
       dataField: "sr_no",
       text: "Sr.no",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     {
       dataField: "username",
       text: "Username",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     {
       dataField: "first_name",
       text: "Firstname",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     {
       dataField: "last_name",
       text: "Last Name",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
 
     {
       dataField: "email",
       text: "Email",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     {
       dataField: "contact",
       text: "Contact number ",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     // {
@@ -215,7 +215,7 @@ export default function UsersList() {
     {
       dataField: "emergency_contact",
       text: "Emergency contact info",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     // {
@@ -228,7 +228,7 @@ export default function UsersList() {
     {
       dataField: "role[0].name",
       text: "Role",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     {
@@ -240,7 +240,7 @@ export default function UsersList() {
         user: user,
 
         openEditCustomerDialog: (item) => openEdit(item),
-        goToViewHoliday: (id) => goToViewHolidayPage(id),
+        goToViewHoliday: (item) => goToViewHolidayPage(item),
         openDeleteCustomerDialog: (id) => {
           setdeleteModal(true);
           setSelectedId(id);
@@ -313,16 +313,17 @@ export default function UsersList() {
     console.log("item user side", item)
 
     setEditItem(item);
-    const weekdaysWithOneValue = weekDays.filter(weekday => item.work_pattern[weekday] === "1");
+    const weekdaysWithOneValue = weekDays.filter(weekday => item.work_pattern[weekday] == "1");
     setSelectedDays(weekdaysWithOneValue)
     setWorkingHours(item?.work_pattern?.total_weekly_working_hours)
-
     seteditModal(true);
     setaddModal(true);
   };
 
   const pattnerOpner = () => {
+   if(!editModal){
     setWorkingHours('')
+   }
     // setSelectedDays([])
     setaddpermissionModal(true);
   };
@@ -332,8 +333,8 @@ export default function UsersList() {
     setresetModel(true);
   };
 
-  const goToViewHolidayPage = (id) => {
-    history.push(`/view-holiday/${id}`);
+  const goToViewHolidayPage = (item) => {
+    history.push(`/view-holiday/${item.id}`,item);
   };
 
   const saveRole = (values) => {
@@ -409,6 +410,7 @@ export default function UsersList() {
           toast.success(data.metadata.message);
           setactionsLoading(false);
           getAllBrands();
+          resetstate()
         } else if (!data.metadata.success) {
           if (toString.call(data.metadata.message) == "[object Object]") {
             const errorMessageArray = Object.values(
@@ -505,6 +507,7 @@ export default function UsersList() {
                   className="btn btn-primary"
                   onClick={() => {
                     seteditModal(false);
+                     resetstate()
                     setaddModal(true);
                   }}
                 >
@@ -516,6 +519,9 @@ export default function UsersList() {
           <CardBody>
             <div className="form-group row">
               <div className="col-lg-2">
+              <small className="form-text text-muted">
+                  Username
+                </small>
                 <input
                   type="text"
                   className="form-control"
@@ -526,11 +532,12 @@ export default function UsersList() {
                     setusernameSearch(e.target.value);
                   }}
                 />
-                <small className="form-text text-muted">
-                  <b>Search</b> in username
-                </small>
+               
               </div>
               <div className="col-lg-2">
+              <small className="form-text text-muted">
+                  Email
+                </small>
                 <input
                   type="text"
                   className="form-control"
@@ -541,11 +548,12 @@ export default function UsersList() {
                     setemailsearch(e.target.value);
                   }}
                 />
-                <small className="form-text text-muted">
-                  <b>Search</b> in email
-                </small>
+              
               </div>
               <div className="col-lg-2">
+              <small className="form-text text-muted">
+                 Type
+                </small>
                 <select
                   className="form-control"
                   placeholder="Filter by Role"
@@ -562,9 +570,7 @@ export default function UsersList() {
                     </option>
                   ))}
                 </select>
-                <small className="form-text text-muted">
-                  <b>Filter</b> by Type
-                </small>
+               
               </div>
             </div>
 
@@ -672,16 +678,61 @@ export default function UsersList() {
         <Modal.Footer>
           <button
             onClick={() => {
+             if(editModal){
+              const weekdaysWithOneValue = weekDays.filter(weekday => editItem.work_pattern[weekday] == "1");
+              setSelectedDays(weekdaysWithOneValue)
+              setWorkingHours(editItem?.work_pattern?.total_weekly_working_hours)
+
+             }else{
+              setSelectedDays([])
+              setWorkingHours('')
+             }
               setSelectedIdForPattren('')
               setaddpermissionModal(false)
+             
             }}
             className="btn btn-danger"
           >
             Cancel
           </button>
 
+  {
+    editModal ?
+    PremissionChecker(user, "work_pattern.update") ? (
+      <button
+        disabled={loading}
+        onClick={() => {
+          if (selectedIdForPattren) {
+            getPermissions()
+          } else {
+            setaddpermissionModal(false)
+          }
+        }
+        } className="btn btn-primary">
+        {selectedIdForPattren ? "Submit" : "Save"}
+      </button>
+    ) : null
+    :
+    PremissionChecker(user, "work_pattern.create") ? (
+      <button
+        disabled={loading}
+        onClick={() => {
+          if (selectedIdForPattren) {
+            getPermissions()
+          } else {
+            setaddpermissionModal(false)
+          }
+        }
+        } className="btn btn-primary">
+        {selectedIdForPattren ? "Submit" : "Save"}
+      </button>
+    ) : null
+  }
+   
+  
 
-          {PremissionChecker(user, "work_pattern.create") ? (
+   
+          {/* {PremissionChecker(user, "work_pattern.create") ? (
             <button
               disabled={loading}
               onClick={() => {
@@ -694,7 +745,7 @@ export default function UsersList() {
               } className="btn btn-primary">
               {selectedIdForPattren ? "Submit" : "Save"}
             </button>
-          ) : null}
+          ) : null} */}
 
 
 

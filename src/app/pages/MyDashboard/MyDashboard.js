@@ -8,6 +8,7 @@ import { useEffect } from 'react';
 import {UserSwitchOutlined} from '@ant-design/icons'
 import {Link} from 'react-router-dom'
 import CountUp from 'react-countup';
+import AllPendingLeaves from '../AllPendingLeaves/AllPendingLeaves';
 const MyDashboard = () => {
   const [users,setUsers]=useState(0)
   const [holidayGroups,setHolidayGroups]=useState(0)
@@ -209,6 +210,8 @@ useEffect(() => {
     </div>:
     null
 }
+<AllPendingLeaves />
+
     </>
   )
 }

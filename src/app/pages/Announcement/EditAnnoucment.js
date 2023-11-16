@@ -31,7 +31,10 @@ const EditAnnoucment = ({
   const urlRegex = /^(https?|ftp):\/\/([A-Z0-9.-]+\.[A-Z]{2,})(:\d{1,5})?(\/[^\s]*)?$/i;
 
   const CustomerEditSchema = Yup.object().shape({
-    title: Yup.string().notRequired("title is required").nullable(),
+    title: Yup.string().when("type", {
+      is: "2",
+      then: Yup.string().required("Title is required"),
+    }),
     description: Yup.string().notRequired("description is required").max(500, "You cannot enter more then 500 character").nullable(),
     // link: Yup.string()
     //   .matches(urlRegex, 'Invalid URL')
@@ -111,6 +114,15 @@ const EditAnnoucment = ({
     //     return
     //   }
     // }
+    const checker=boxes.map((item)=>{
+      if(item.title=='' || item.image==null){
+        return true
+      }
+    })
+    if(checker.includes(true)){
+      toast.error('Title And Image Is Required')
+      return
+    }
     const updateObjects=  boxes.filter((item)=>{
       if(item.id){
         delete item.imagePreview;
@@ -124,7 +136,10 @@ const EditAnnoucment = ({
         return item
       }
     })
+console.log(newObjects,'program to warr gaya')
+  
 
+  
     setloading(true)
    
  for (let i = 0; i < updateObjects.length; i++) {
@@ -150,6 +165,8 @@ const EditAnnoucment = ({
     // for (let i = 0; i < editItem.length; i++) {
     //   fdata.append(`edit_ids[${i}]`,boxes[i].id);
     // }
+    console.log(newObjects,'ab ya kia hy?')
+
    }else{
     const dummy=[
       {
@@ -224,7 +241,7 @@ const EditAnnoucment = ({
           setloading(false)
           if (data.metadata.success) {
             onHide()
-            toast.success("Added Successfully")
+            toast.success("Updated Successfully")
             reload()
           } else if (!data.metadata.success) {
             Object.values(data.metadata.message).map(msg => {
@@ -408,6 +425,17 @@ const EditAnnoucment = ({
                         <div className='yrrkiaanu'>
                           <div></div>
                         </div>
+                           <div className='row mt-3'>
+                          <div className='col-md-3'>
+                            <label><b>Enter Title</b></label>
+                          </div>
+                          <div className='col-md-3'>
+                            <label><b>Enter Description</b></label>
+                          </div>
+                          <div className='col-md-3'>
+                          <label><b>Enter Link</b></label>
+                          </div>
+                        </div>
                         {boxes.map((box, index) => (
                           <div key={index} className='row mt-3' style={{position:"relative"}}>
                             <div className='col-md-3'>
@@ -487,7 +515,7 @@ const EditAnnoucment = ({
               <button
                 type="button"
                 onClick={onHide}
-                className="btn btn-light btn-elevate"
+                className="btn btn-danger btn-elevate"
               >
                 Cancel
               </button>

@@ -77,7 +77,7 @@ const DepartmentCard = ({
                     </ul>
                 </Dropdown.Menu>
 
-                <AssignUsers
+              { assignModal? <AssignUsers
                 permission={PremissionChecker(user, "department.assign_user")}
                     getassignUrl={`${baseUrl}/mgmt/departments/${item.id}/assigned-users`}
                     postassignUrl={`${baseUrl}/mgmt/departments/${item.id}/assign-users`}
@@ -86,7 +86,7 @@ const DepartmentCard = ({
                     setModalVisibility={(bol) => setAssignModal(bol)}
                     refresh={refresh}
 
-                />
+                />:''}
 
             </Dropdown>
         )
@@ -133,9 +133,9 @@ const DepartmentCard = ({
                 PremissionChecker(user, "department.assign_user") ? groupDropDown() : null,
 
 
-                PremissionChecker(user, "department.update") ? <EditOutlined onClick={() => onEditClick(item)} key="edit" /> : null,
+                PremissionChecker(user, "department.update") ? <EditOutlined className='text-primary' onClick={() => onEditClick(item)} key="edit" /> : null,
 
-                PremissionChecker(user, "department.delete") ? <DeleteOutlined onClick={() => onDeleteClick(item)} key="delete" /> : null,
+                PremissionChecker(user, "department.delete") ? <DeleteOutlined className='text-danger' onClick={() => onDeleteClick(item)} key="delete" /> : null,
             ]}
             loading={loading}
         >

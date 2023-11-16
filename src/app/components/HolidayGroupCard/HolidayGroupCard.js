@@ -77,7 +77,7 @@ console.log(item,"this is")
                     </ul>
                 </Dropdown.Menu>
 
-                <AssignUsers
+              {assignModal ?  <AssignUsers
                     permission={PremissionChecker(user, "leave_group.assign_user")}
                     getassignUrl={`${baseUrl}/mgmt/leave-groups/${item.id}/assigned-users`}
                     postassignUrl={`${baseUrl}/mgmt/leave-groups/${item.id}/assign-users`}
@@ -86,7 +86,7 @@ console.log(item,"this is")
                     setModalVisibility={(bol) => setAssignModal(bol)}
                     refresh={refresh}
 
-                />
+                />:''}
 
             </Dropdown>
         )
@@ -143,8 +143,8 @@ console.log(item,"this is")
                 PremissionChecker(user,"leave_group.assigned_users")?
                 groupDropDown():null,
                 PremissionChecker(user,"leave_group.update")?
-                <EditOutlined onClick={() => onEditClick(item)} key="edit" />:null,
-                PremissionChecker(user,"leave_group.delete")?<DeleteOutlined onClick={() => onDeleteClick(item)} key="delete" />:null,
+                <EditOutlined className='text-primary' onClick={() => onEditClick(item)} key="edit" />:null,
+                PremissionChecker(user,"leave_group.delete")?<DeleteOutlined className='text-danger' onClick={() => onDeleteClick(item)} key="delete" />:null,
             ]}
             loading={loading}
         >
@@ -155,7 +155,7 @@ console.log(item,"this is")
                     
                     <Meta
                         // avatar={<Avatar src="https://joeschmoe.io/api/v1/random" />}
-                        title={<Tooltip title={item.name}>{item.name }</Tooltip>}
+                        title={<Tooltip title={item.name}>{item.name.length>27 ? item.name.slice(0,27)+'..':item.name}</Tooltip>}
                         description="Job Scheduling"
                     />
                    

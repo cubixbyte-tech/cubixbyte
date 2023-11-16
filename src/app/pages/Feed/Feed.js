@@ -202,9 +202,9 @@ if(item.comments){
          placement="top"
          //   title={item?.description}
        >
-         <Typography style={{ width: "fit-content",color:"black" }}>
+         {/* <Typography style={{ width: "fit-content",color:"black" }}>
            {item?.description.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}
-         </Typography>
+         </Typography> */}
        </Tooltip>
      </CardContent>
    </CardActionArea>
@@ -218,7 +218,9 @@ if(item.comments){
        onClick={() => oppner(item.id)}
        className="btn btn-icon btn-light btn-hover-danger btn-sm"
      >
-       <span className="svg-icon svg-icon-md svg-icon-danger">
+       <span
+       title="Delete"
+       className="svg-icon svg-icon-md svg-icon-danger">
          <SVG
            src={toAbsoluteUrl(
              "/media/svg/icons/General/Trash.svg"
@@ -239,6 +241,7 @@ if(item.comments){
      >
        <span className="svg-icon svg-icon-md svg-icon-primary">
          <SVG
+           title="Edit"
            src={toAbsoluteUrl(
              "/media/svg/icons/Communication/Write.svg"
            )}

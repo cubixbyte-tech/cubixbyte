@@ -149,7 +149,7 @@ export default function AddRole({
                             <button
                                 type="button"
                                 onClick={onHide}
-                                className="btn btn-light btn-danger"
+                                className="btn btn-danger"
                             >
                                 Cancel
                             </button>

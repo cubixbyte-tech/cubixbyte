@@ -1,5 +1,5 @@
 import React from 'react'
-import { Modal } from 'react-bootstrap'
+import { Modal, Spinner } from 'react-bootstrap'
 
 const ConfirmModal = ({
     modalVisible,
@@ -7,7 +7,8 @@ const ConfirmModal = ({
     onClickAnyWay,
     title,
     btnText,
-    modelTitle
+    modelTitle,
+    loading
 }) => {
 
 
@@ -26,7 +27,9 @@ const ConfirmModal = ({
             </Modal.Body>
             <Modal.Footer>
                 <button onClick={hideModal} className='btn btn-danger'>Cancel</button>
-                <button onClick={onClickAnyWay} className='btn btn-primary'>{btnText}</button>
+               {loading ?
+               <Spinner style={{marginLeft:"20px"}} animation='border' color='green' />:
+               <button onClick={onClickAnyWay} className='btn btn-primary'>{btnText}</button>}
             </Modal.Footer>
         </Modal>
     )

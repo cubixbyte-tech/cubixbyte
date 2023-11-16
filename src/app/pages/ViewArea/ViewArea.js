@@ -19,8 +19,8 @@ import { PremissionChecker } from '../../../services/PremissionChecker';
 import { useSelector } from 'react-redux';
 import EditFileModal from '../../components/UploadFileModal/EditFileModal';
 import AssignedModal from '../../components/UploadFileModal/AssignedModal';
-
-
+import {BsFillArrowLeftCircleFill} from 'react-icons/bs'
+import {Link} from 'react-router-dom'
 
 const { DirectoryTree } = Tree;
 
@@ -132,28 +132,35 @@ const ViewArea = () => {
             <div
                 style={{ backgroundColor: selectedFile.id == item.id ? '#e0e0e0' : 'white' }}
                 className="file">
-                <span
-                    style={{ width: "53px" }}
+                    <div className='row'>
+                        <div className='col-md-7'>
+                        <div
                     onClick={() => {
                         setselectedFile(item)
                         setActiveKey('2')
                         // handleClick()
                     }}
-                >{item.title}</span>
-                <div>
+                >{item.title}</div>
+          
+                        </div>
+                        <div className='col-md-5 d-flex'>
+                {PremissionChecker(user, 'file.assigned_users')?
                     <span
                         onClick={() => {
                             setSelectedObject(item)
                             setAssignedModal(true)
                         }}
                         style={{ WebkitWritingMode: 'vertical-lr' }} className="icon">
-                        <UserSwitchOutlined size={50} /></span>
+                        <UserSwitchOutlined size={50} style={{color:"orange"}} /></span>:''}
 
-                    {PremissionChecker(user, 'file.update') && <span title='Edit File' onClick={() => fileEdit(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon' /></span>}
+                    {PremissionChecker(user, 'file.update') && <span title='Edit File' onClick={() => fileEdit(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon'  style={{color:"blue"}}/></span>}
 
-                    {PremissionChecker(user, 'file.delete') && <span title="Delete File" onClick={() => fileDelete(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' /></span>}
+                    {PremissionChecker(user, 'file.delete') && <span title="Delete File" onClick={() => fileDelete(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2'  style={{color:"red"}}/></span>}
 
                 </div>
+                    </div>
+             
+                
             </div>
         );
     };
@@ -211,23 +218,23 @@ const ViewArea = () => {
                     <>
                         <div className="folder">
                             {/* <div style={{ WebkitWritingMode: 'vertical-lr' }}><RightOutlined /></div> */}
-                            <div onClick={handleClick} className='col-md-6 d-flex align-items-center'>
+                            <div onClick={handleClick} className='col-md-8 d-flex'>
                                 <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{!isOpen ? <DownOutlined /> : <RightOutlined />}</div>
                                 <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{!isOpen ? <FolderOpenOutlined /> : <FolderOutlined />}</div>
-                                <div className='col-md-12'>{title.length>6 ? title.slice(0,6)+'..':title}</div>
+                                <div className=''>{title}</div>
                             </div>
-                            <div className='col-md-6 d-flex align-items-center'>
+                            <div className='col-md-4 d-flex justify-content-end'>
                                 {
                                     PremissionChecker(user, 'folder.update') &&
-                                    <div title='Edit Folder' onClick={() => onEditClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon' /></div>
+                                    <div title='Edit Folder' onClick={() => onEditClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon'  style={{color:"blue"}}/></div>
                                 }
                                 {
                                     PremissionChecker(user, 'folder.delete') &&
-                                    <div title="Delete Folder" onClick={() => onDeleteClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' /></div>
+                                    <div title="Delete Folder" onClick={() => onDeleteClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2' style={{color:"red"}}/></div>
                                 }
                                 {
                                     PremissionChecker(user, 'file.create') &&
-                                    <div title={`Upload File in ${title}`} onClick={() => openUploadModel(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><UploadOutlined className='plusicon2' /></div>
+                                    <div title={`Upload File in ${title}`} onClick={() => openUploadModel(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><UploadOutlined className='plusicon2'  style={{color:"orange"}}/></div>
                                 }
                             </div>
                         </div>
@@ -384,6 +391,9 @@ const ViewArea = () => {
                     title={groupname}
                 >
                     <CardHeaderToolbar>
+                        <Link to={'/staff-area'}>
+                        <BsFillArrowLeftCircleFill style={{fontSize:"2.5rem",color:"black",marginRight:"20px",textDecoration:"none"}}/>
+                        </Link>
                         {
                             PremissionChecker(user, 'folder.create') &&
 
@@ -404,7 +414,7 @@ const ViewArea = () => {
                     <div className='row'>
                         <div style={{
                             borderRight: '1px solid black'
-                        }} className='col-md-3'>
+                        }} className='col-md-4'>
                             {
                                 PremissionChecker(user, 'folder.list') &&
 
@@ -415,7 +425,7 @@ const ViewArea = () => {
                                 </div>
                             }
                         </div>
-                        <div className='col-md-9'>
+                        <div className='col-md-8'>
                             <Tabs activeKey={activeKey} itemRef={tabRef} defaultActiveKey="1" onChange={onChange} >
                                 <TabPane tab="Users" key="1">
                                     <Statistics />
