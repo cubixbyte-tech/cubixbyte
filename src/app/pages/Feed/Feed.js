@@ -202,9 +202,9 @@ if(item.comments){
          placement="top"
          //   title={item?.description}
        >
-         <Typography style={{ width: "fit-content",color:"black" }}>
+         {/* <Typography style={{ width: "fit-content",color:"black" }}>
            {item?.description.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}
-         </Typography>
+         </Typography> */}
        </Tooltip>
      </CardContent>
    </CardActionArea>

@@ -31,15 +31,15 @@ export default function AddFeed({
   const logo = `https://cdn-icons-png.flaticon.com/512/3772/3772243.png`;
   const CustomerEditSchema = Yup.object().shape({
     title: Yup.string().required("Title is required"),
-    description: Yup.string().required("Description is required"),
+    // description: Yup.string().required("Description is required"),
   });
   const editinitialValues = {
     title: editItem.title,
-    description: editItem.description,
+    // description: editItem.description,
   };
   const addinitialValues = {
     title: "",
-    description: "",
+    // description: "",
   };
 
   const handleSubmit = (values) => {
@@ -51,7 +51,7 @@ export default function AddFeed({
     }
     const fdata = new FormData();
 fdata.append(`title`,values.title);
-fdata.append(`description`,values.description);
+// fdata.append(`description`,values.description);
 if(image){
   fdata.append('file',image);
 }
@@ -184,7 +184,7 @@ console.log(image)
                   </div>
                 </div>
 
-                <div className="form-group row">
+                {/* <div className="form-group row">
                   <div className="col-lg-12 col-md-12 col-sm-12">
                     <label>Enter Description</label>
                     <Field
@@ -195,7 +195,7 @@ console.log(image)
                       placeholder="Enter description"
                     />
                   </div>
-                </div>
+                </div> */}
 
                 <div className="form-group row" style={{marginBottom:"0px"}}>
                 {imageShow?(

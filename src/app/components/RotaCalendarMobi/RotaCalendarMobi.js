@@ -150,7 +150,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [endRepeat, setEndRepeat] = useState(false);
   const [holidaysColor, setholidaysColor] = useState([]);
   const [endRepeatDate, setEndRepeatDate] = useState("");
-  const [hideShow, setHideShow] = useState(false);
+  const [hideShow, setHideShow] = useState(true);
   const [next7ear, setNext7Year] = useState("");
   const [ableStartDate, setAbleStartDate] = useState("");
   const [ableEndDate, setAbleEndDate] = useState("");
@@ -220,7 +220,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [isEdit, setIsEdit] = useState();
   const [type, setType] = useState("week");
   const [theme, setTheme] = useState("light");
-  const [draft, setDraft] = useState(false);
+  const [draft, setDraft] = useState(true);
   const [selectedUsers, setselectedUsers] = useState([]);
   const [currentDate, setCurrentDate] = useState("");
   const [templates, setTemplates] = useState([]);
@@ -730,6 +730,8 @@ const whyNotWorking=()=>{
               setselectedUsers(filterd2);
               setDefaultColor(null);
               setColor("");
+              setDraft(true)
+              setHideShow(true)
               setIsDrawerOpen(true);
             } else {
               toast.error("Do not have permission to create rota shift.");
@@ -908,7 +910,7 @@ const whyNotWorking=()=>{
           setConfirmModal(false);
 
           if (!draft) {
-            users_idss.map((id) => {
+            selectedUsers.map((id) => {
               const extraData = {
                 type: "create_shift",
                 userId: id,
@@ -1164,7 +1166,7 @@ const whyNotWorking=()=>{
       latitude: some.latitude != null ? some.latitude : "",
       longitude: some.longitude != null ? some.longitude : "",
       address: some.address != null ? some.address : "",
-      draft: draft ? 1 : 0,
+      draft: some.draft,
       hide_time: some.hide,
       ///onlyforAddd
       user_ids: userId,
@@ -1256,7 +1258,7 @@ const whyNotWorking=()=>{
       latitude: updateData.latitude != null ? updateData.latitude : "",
       longitude: updateData.longitude != null ? updateData.longitude : "",
       address: updateData.address != null ? updateData.address : "",
-      draft: draft ? 1 : 0,
+      draft: updateData.draft,
       hide_time: updateData.hide,
       future_shifts_edit:future
 
@@ -1335,7 +1337,7 @@ const whyNotWorking=()=>{
       latitude: some.latitude != null ? some.latitude : "",
       longitude: some.longitude != null ? some.longitude : "",
       address: some.address != null ? some.address : "",
-      draft: draft ? 1 : 0,
+      draft: some.draft,
       hide_time: some.hide,
 
       ///onlyforAddd
@@ -1909,7 +1911,10 @@ const whyNotWorking=()=>{
              null
            }
           {PremissionChecker(user, "rota_shift.create") ? (
-            <button style={{width:"150px"}}  onClick={() => setIsDrawerOpen(true)} className="btn btn-primary mx-2">Add shift</button>
+            <button style={{width:"150px"}}  onClick={() => {
+              setDraft(true)
+              setHideShow(true)
+              setIsDrawerOpen(true)}} className="btn btn-primary mx-2">Add shift</button>
         ) : (
           ""
         )}
@@ -2072,17 +2077,20 @@ const whyNotWorking=()=>{
                   >
                     {eventdata.title.slice(0, 15)}
                   </strong>
-                  <div style={{ width: "100%", display:"flex",justifyContent:"space-between",marginTop:"5px",paddingTop:"10px",borderTop:"2px solid white" }}>
+                  <div className={eventdata?.original.draft == "1"? "borderClasBlack":"borderClassWhite"} style={{ width: "100%", display:"flex",justifyContent:"space-between",marginTop:"5px",paddingTop:"10px" }}>
                   {PremissionChecker(user, "rota_shift.create")?
                   <AiOutlineCopy
+                  className={eventdata?.original.draft == "1" ? 'colorITBlack':'colorItWhite'}
                        onMouseDown={()=>{
                         setIsUpdatePressed(false)
                         setIsCopyPressed(true)}}
                       style={{fontSize:"20px",marginLeft:"3px"}}/>:''}
-                    {!eventdata.original.hideTime ? '' : <FiClock style={{fontSize:"20px"}}/>}
+                    {!eventdata.original.hideTime ? '' : <FiClock
+                    className={eventdata?.original.draft == "1" ? 'colorITBlack':'colorItWhite'} style={{fontSize:"20px"}}/>}
 
                     {PremissionChecker(user, "rota_shift.update")?
                     <PiArrowsCounterClockwiseBold
+                    className={eventdata?.original.draft == "1" ? 'colorITBlack':'colorItWhite'}
                        onMouseDown={()=>{
                         setIsCopyPressed(false)
                         setIsUpdatePressed(true)}}

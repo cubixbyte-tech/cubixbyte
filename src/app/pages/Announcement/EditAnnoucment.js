@@ -115,12 +115,12 @@ const EditAnnoucment = ({
     //   }
     // }
     const checker=boxes.map((item)=>{
-      if(item.title=='' || item.description=='' || item.image==null){
+      if(item.title=='' || item.image==null){
         return true
       }
     })
     if(checker.includes(true)){
-      toast.error('All Fields Are Required Without Link')
+      toast.error('Title And Image Is Required')
       return
     }
     const updateObjects=  boxes.filter((item)=>{

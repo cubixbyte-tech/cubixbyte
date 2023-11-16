@@ -22,8 +22,8 @@
   }
   
   .file {
-    display: flex;
-    align-items: center;
+    /* display: flex; */
+    /* align-items: center; */
     padding: 5px;
     margin-left: 84px;
     border-radius: 3px;
