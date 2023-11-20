@@ -24,7 +24,7 @@ import { SendNotifaction } from "../../../services/SendNotifaction";
 
 
 
-export default function AllPendingLeaves() {
+export default function AllPendingLeaves({reloader}) {
 
   const initialFilter = {
     pageNumber: 1,
@@ -276,7 +276,7 @@ export default function AllPendingLeaves() {
           if (res.metadata) {
             if (res.metadata.success) {
               toast.success(res.metadata.message);
-
+              reloader()
               const extraData = {
                 type: 'accpet_leave',
                 userId:selectedObj.user_id

@@ -103,8 +103,10 @@ useEffect(() => {
     Ruser?.role[0].name =="admin"?
     <div>
       <div id="">
-  <div class="container pt-5">
-    <div class="row align-items-stretch">
+  <div class="pt-5">
+   <div className="row">
+      <div className="col-md-8">
+      <div class="row align-items-stretch">
       <div class="c-dashboardInfo col-lg-3 col-md-6">
       <Link to="/users">
         <div class="wrapder">
@@ -205,12 +207,19 @@ useEffect(() => {
         </Link>
       </div>
     </div>
+      </div>
+      <div className="col-md-4">
+      <AllPendingLeaves reloader={()=>{
+        console.log('nothing')
+      }}/>
+
+      </div>
+   </div>
   </div>
 </div>
     </div>:
     null
 }
-<AllPendingLeaves />
 
     </>
   )
