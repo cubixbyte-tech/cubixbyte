@@ -21,6 +21,7 @@ import EditFileModal from '../../components/UploadFileModal/EditFileModal';
 import AssignedModal from '../../components/UploadFileModal/AssignedModal';
 import {BsFillArrowLeftCircleFill} from 'react-icons/bs'
 import {Link} from 'react-router-dom'
+import AssignedModal2 from '../../components/UploadFileModal/AssignedModal2';
 
 const { DirectoryTree } = Tree;
 
@@ -40,6 +41,7 @@ const ViewArea = () => {
     const fileInputRef = useRef(null);
     const [folderList, setFolderList] = useState([])
     const [selectedObject, setSelectedObject] = useState({})
+    const [selectedObject2, setSelectedObject2] = useState({})
     const [deleteModal, setdeleteModal] = useState(false)
     const [uploadModel, setUploadModel] = useState(false)
     const [editFileModel, setEditFileModel] = useState(false)
@@ -48,6 +50,7 @@ const ViewArea = () => {
     const [activeKey, setActiveKey] = useState('1')
     const [fileDeletetruer, setFileDeletetruer] = useState(false)
     const [assignedModal, setAssignedModal] = useState(false)
+    const [assignedModal2, setAssignedModal2] = useState(false)
     useEffect(() => {
         getFolders()
         getUsers()
@@ -224,6 +227,10 @@ const ViewArea = () => {
                                 <div className=''>{title}</div>
                             </div>
                             <div className='col-md-4 d-flex justify-content-end'>
+                            <div  onClick={() => {
+                                   setSelectedObject2(item)
+                                   setAssignedModal2(true)
+                            }} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><UserSwitchOutlined size={50} style={{color:"orange"}} /></div>
                                 {
                                     PremissionChecker(user, 'folder.update') &&
                                     <div title='Edit Folder' onClick={() => onEditClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon'  style={{color:"blue"}}/></div>
@@ -477,12 +484,18 @@ const ViewArea = () => {
                 item={selectedObject}
                 reload={getFolders}
             />
-            <AssignedModal
+          {assignedModal &&  <AssignedModal
                 closeModel={() => setAssignedModal(false)}
                 visible={assignedModal}
                 users={usersList}
                 item={selectedObject}
-            />
+            />}
+         {assignedModal2 &&   <AssignedModal2
+                closeModel={() => setAssignedModal2(false)}
+                visible={assignedModal2}
+                users={usersList}
+                item={selectedObject2}
+            />}
         </>
     )
 }
