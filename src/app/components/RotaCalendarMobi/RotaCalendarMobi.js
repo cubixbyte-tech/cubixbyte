@@ -156,9 +156,9 @@ function RotaCalendarMobi({ rotaId }) {
   const [ableEndDate, setAbleEndDate] = useState("");
   const [publishShiftModal, setPublishShiftModal] = useState(false);
   const [publishShiftArray, setPublishShiftArray] = useState(false);
-  const [reCureEditModal,setReCureEditModal]=useState(false)
-  const [updateData,setUpdateData]=useState()
-  const [tagLoading,setTagLoading]=useState(false)
+  const [reCureEditModal, setReCureEditModal] = useState(false)
+  const [updateData, setUpdateData] = useState()
+  const [tagLoading, setTagLoading] = useState(false)
   // new states for delete shifts
 
   const [newStartDate, setNewStartDate] = useState("");
@@ -232,13 +232,13 @@ function RotaCalendarMobi({ rotaId }) {
   const [isCopyPressed, setIsCopyPressed] = useState(false);
   const [isUpdatePressed, setIsUpdatePressed] = useState(false);
   const [eventList, setEventList] = useState([]);
-  const [profileDrawer,setProfileDrawer]=useState(false)
-  const [profileUser,setProfileUser]=useState(false)
+  const [profileDrawer, setProfileDrawer] = useState(false)
+  const [profileUser, setProfileUser] = useState(false)
   const [usersList, setUsersList] = useState([]);
   const [usersList2, setUsersList2] = useState([]);
-const [testUser,setTestUser]=useState([])
+  const [testUser, setTestUser] = useState([])
   const [rotaUsers, setrotaUsers] = useState([]);
-  const [singlePublishLoading,setSinglePublishLoading]=useState(false)
+  const [singlePublishLoading, setSinglePublishLoading] = useState(false)
 
   useEffect(() => {
     getRotaCalendar();
@@ -246,7 +246,7 @@ const [testUser,setTestUser]=useState([])
     getTemplates();
     getNext7Years();
     getAllTitle();
-  
+
   }, []);
   const getAllTitle = () => {
     // setloading(true);
@@ -287,7 +287,7 @@ const [testUser,setTestUser]=useState([])
 
       .then((data) => {
         let tempArray = [];
-        console.log(data.payload,'ye check')
+        console.log(data.payload, 'ye check')
         setUsersList2(data.payload);
         data.payload.forEach((item, index) => {
           tempArray.push({
@@ -380,9 +380,9 @@ const [testUser,setTestUser]=useState([])
                   holidays2.push({
                     // start: `${lev.day}T00:00`,
                     // end: `${lev.day}T00:00`,
-                    title:<div className="text-center">
+                    title: <div className="text-center">
                       <p>Holiday</p>
-                      <h4>{`${subs?.type?.paid=='1'? 'Paid':'Unpaid'}`}</h4>
+                      <h4>{`${subs?.type?.paid == '1' ? 'Paid' : 'Unpaid'}`}</h4>
                     </div>,
                     resource: item.id,
                     date: `${lev.day}T00:00`,
@@ -396,7 +396,7 @@ const [testUser,setTestUser]=useState([])
         });
         // setholidaysColor(holidays2)
         console.log(holidays2, "this is yabbal");
-      
+
         let newArr = [];
         data.payload.users.map((item) => {
           if (item.work_pattern.monday == 1 || item.work_pattern.tuesday == 1) {
@@ -426,12 +426,10 @@ const [testUser,setTestUser]=useState([])
           userone["resource"] = parseInt(userone.user_id);
           userone["holiday"] = userone.user_on_leave;
           userone["hide"] = userone.hide_time;
-          userone["start"] = `${userone.date}T${
-            userone.start_time ? userone.start_time : "00:00:00"
-          }`;
-          userone["end"] = `${userone.date}T${
-            userone.end_time ? userone.end_time : "00:00:00"
-          }`;
+          userone["start"] = `${userone.date}T${userone.start_time ? userone.start_time : "00:00:00"
+            }`;
+          userone["end"] = `${userone.date}T${userone.end_time ? userone.end_time : "00:00:00"
+            }`;
           userone["isFullDay"] =
             userone.full_day == "1" ? Boolean(true) : Boolean(false);
           userone["isRe"] =
@@ -527,13 +525,13 @@ const [testUser,setTestUser]=useState([])
     console.log(str, "weekdaysstr");
     return str;
   };
-const whyNotWorking=()=>{
-  // const worldText = document.getElementsByClassName('mbsc-schedule-color-text');
-  // const styledText = worldText.replace('Unpaid', '<span style="color: blue; font-weight: bold;">Unpaid</span>');
-  // document.getElementsByClassName('mbsc-schedule-color-text').innerHTML = styledText;
-  // console.log(worldText,'had hy bhai')
-}
-  const onEventCreateFailed = React.useCallback(() => {});
+  const whyNotWorking = () => {
+    // const worldText = document.getElementsByClassName('mbsc-schedule-color-text');
+    // const styledText = worldText.replace('Unpaid', '<span style="color: blue; font-weight: bold;">Unpaid</span>');
+    // document.getElementsByClassName('mbsc-schedule-color-text').innerHTML = styledText;
+    // console.log(worldText,'had hy bhai')
+  }
+  const onEventCreateFailed = React.useCallback(() => { });
 
   const [myEvents, setMyEvents] = useState([
     {
@@ -641,14 +639,14 @@ const whyNotWorking=()=>{
       console.log(usersList, "myuser");
       const resultant = colorOptions.find((item) => item.value == event.color);
       //  const resultant2= rotaUsers.find((item)=>item.value==event.user_id)
-     console.log(resultant,"this is working")
-        setDefaultColor(resultant);
+      console.log(resultant, "this is working")
+      setDefaultColor(resultant);
       //  setDefaultUser(resultant2)
       // setShiftdate(event.date)
       // setstartTime(event.start)
       // setendTime(event.end)
       // setTitle(event.title)
-      
+
       setEditDrawerModal(true);
     }
   }, [editDrawerModal]);
@@ -665,25 +663,25 @@ const whyNotWorking=()=>{
     return targetDate < currentDate;
   }
 
-  const newFunc=(users,reg,date)=>{
-    let resultUser=users.find((item)=>item.id==reg)
-   console.log(resultUser,'chichi')
-    const dayOfWeek = date.getDay(); 
-    console.log(dayOfWeek,'chichi')
+  const newFunc = (users, reg, date) => {
+    let resultUser = users.find((item) => item.id == reg)
+    console.log(resultUser, 'chichi')
+    const dayOfWeek = date.getDay();
+    console.log(dayOfWeek, 'chichi')
     const daysOfWeek = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
     const currentDay = daysOfWeek[dayOfWeek];
     return resultUser.work_pattern[currentDay] == 1;
-  
+
   }
-  const onClickCell = React.useCallback((args,res) => {
-    if(!newFunc(res,args.resource,new Date(args.date))){
+  const onClickCell = React.useCallback((args, res) => {
+    if (!newFunc(res, args.resource, new Date(args.date))) {
       toast.error("User does not have work pattren on this date");
       return;
-    }else if(isDateBeforeToday(new Date(args.date))){
+    } else if (isDateBeforeToday(new Date(args.date))) {
       console.log(new Date(args.date));
       toast.error("You Cannot Create Past Days Shift");
       return;
-    }else{
+    } else {
       setStartDate(new Date(args.date));
       setEndDate(new Date(args.date));
       checkIfUseronLeave(args);
@@ -700,7 +698,7 @@ const whyNotWorking=()=>{
         args.date
       ).getMonth() + 1}-${new Date(args.date).getDate()}`;
       console.log(dayjs(args.date, "YYYY:MM:DD"));
-  
+
       fetch(`${baseUrl}/mgmt/rotas/${rotaId}/assigned-users`, {
         method: "GET",
         headers: {
@@ -710,7 +708,7 @@ const whyNotWorking=()=>{
         },
       })
         .then((res) => res.json())
-  
+
         .then((data) => {
           console.log(data.payload)
           let tempArray = [];
@@ -721,7 +719,7 @@ const whyNotWorking=()=>{
             });
           });
           console.log("getAllUsers", tempArray);
-  
+
           if (tempArray) {
             let filterd = tempArray.filter((user) => user.value == args.resource);
             let filterd2 = filterd.map((user) => user.value);
@@ -738,15 +736,15 @@ const whyNotWorking=()=>{
             }
           }
           // setrotaUsers(tempArray)
-  
+
           // setUsersList2(data.payload)
         })
         .catch((err) => {
           console.log(err);
         });
     }
-   
- 
+
+
   }, []);
 
   const checkIfUseronLeave = (event) => {
@@ -808,16 +806,16 @@ const whyNotWorking=()=>{
     let formatedStartTime = moment(startTime).format("HH:mm:ss");
     let formatedEndTime = moment(endTime).format("HH:mm:ss");
 
-    if(formatStartDate=='Invalid date' || formatEndDate=='Invalid date'){
+    if (formatStartDate == 'Invalid date' || formatEndDate == 'Invalid date') {
       return toast.error('Please Select Data Range');
     }
-    if(isGeoFence==1){
-       if(latitude==null || latitude==null){
+    if (isGeoFence == 1) {
+      if (latitude == null || latitude == null) {
         return toast.error('Please Select Location');
-       }
+      }
     }
     setAddLoading(true);
-   
+
 
     const data = {
       // user_id: selectedResource,
@@ -1201,7 +1199,7 @@ const whyNotWorking=()=>{
         "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
-      body: some.full_day ==1 ? JSON.stringify(data2) : JSON.stringify(data),
+      body: some.full_day == 1 ? JSON.stringify(data2) : JSON.stringify(data),
     })
       .then((res) => res.json())
       .then((data) => {
@@ -1242,7 +1240,7 @@ const whyNotWorking=()=>{
       });
   };
   const handleMove = (future) => {
-    console.log(future,'future')
+    console.log(future, 'future')
     console.log(updateData, "this is for update");
     let userId = [];
     userId.push(updateData.resource);
@@ -1260,7 +1258,7 @@ const whyNotWorking=()=>{
       address: updateData.address != null ? updateData.address : "",
       draft: updateData.draft,
       hide_time: updateData.hide,
-      future_shifts_edit:future
+      future_shifts_edit: future
 
       ///onlyforAddd
       // user_ids: userId
@@ -1279,7 +1277,7 @@ const whyNotWorking=()=>{
       address: updateData.address != null ? updateData.address : "",
       draft: updateData.draft,
       hide_time: updateData.hide,
-      future_shifts_edit:future
+      future_shifts_edit: future
 
       ///onlyforAddd
       // user_ids: userId
@@ -1298,8 +1296,8 @@ const whyNotWorking=()=>{
       .then((resp) => {
         resp.json().then((data) => {
           if (data.metadata) {
-        getRotaCalendar();
-        setReCureEditModal(false)
+            getRotaCalendar();
+            setReCureEditModal(false)
             if (data.metadata.success) {
               toast.success(data.metadata.message);
             } else if (!data.metadata.success) {
@@ -1357,7 +1355,7 @@ const whyNotWorking=()=>{
       address: some.address != null ? some.address : "",
       draft: some.draft,
       hide_time: some.hide,
-      future_shifts_edit:0
+      future_shifts_edit: 0
       ///onlyforAddd
       // user_ids: userId
     };
@@ -1375,7 +1373,7 @@ const whyNotWorking=()=>{
       .then((resp) => {
         resp.json().then((data) => {
           if (data.metadata) {
-        getRotaCalendar();
+            getRotaCalendar();
             if (data.metadata.success) {
               toast.success(data.metadata.message);
             } else if (!data.metadata.success) {
@@ -1554,7 +1552,7 @@ const whyNotWorking=()=>{
     }
   };
   const deleteCurrentShifts = () => {
-  
+
     // console.log(eventList,"eventlist--------")
     console.log(ableStartDate, "able start date");
     console.log(ableEndDate, "able end date");
@@ -1576,7 +1574,7 @@ const whyNotWorking=()=>{
           return itemDate >= startDate && itemDate <= endDate;
         });
         console.log(filteredArr, "this is filter array");
-        if(filteredArr.length==0){
+        if (filteredArr.length == 0) {
           toast.error('You dont have any Shift to delete')
           return
         }
@@ -1587,16 +1585,16 @@ const whyNotWorking=()=>{
         // Add a leading zero for single-digit months
         const formattedMonth =
           currentMonth < 10 ? `0${currentMonth}` : currentMonth;
-          const formattedDay =
+        const formattedDay =
           currentDate.getDate() +
-          1 < 10 ? `0${currentDate.getDate() +
+            1 < 10 ? `0${currentDate.getDate() +
             1}` : currentDate.getDate() +
-            1;
+          1;
 
         const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${formattedDay}`;
         const finalEndDate = `${new Date(
           endDate
-        ).getFullYear()}-${formattedMonth}-${new Date(endDate).getDate()<10?`0${new Date(endDate).getDate()}`:new Date(endDate).getDate()}`;
+        ).getFullYear()}-${formattedMonth}-${new Date(endDate).getDate() < 10 ? `0${new Date(endDate).getDate()}` : new Date(endDate).getDate()}`;
 
         console.clear();
 
@@ -1619,13 +1617,16 @@ const whyNotWorking=()=>{
       //   const
       // }
     } else {
+
       console.log("else state start", ableStartDate.getDate() + 1);
       console.log("else state end", ableEndDate.getDate() + 1);
+
+
       const filteredArr = eventList.filter((item) => {
         const itemDate = new Date(item.date);
         return itemDate >= ableStartDate && itemDate < ableEndDate;
       });
-      if(filteredArr.length==0){
+      if (filteredArr.length == 0) {
         toast.error('You dont have any Shift to delete')
         return
       }
@@ -1635,7 +1636,7 @@ const whyNotWorking=()=>{
     }
   };
   const publishCurrentShifts = () => {
-   
+
     console.log(eventList, "eventlist--------");
     console.log(ableStartDate, "able start date");
     console.log(ableEndDate, "able end date");
@@ -1656,7 +1657,7 @@ const whyNotWorking=()=>{
           );
         });
         console.log(filteredArr, "this is filter array");
-        if(filteredArr.length==0){
+        if (filteredArr.length == 0) {
           toast.error('You dont have any Shift to Publish')
           return
         }
@@ -1667,15 +1668,15 @@ const whyNotWorking=()=>{
         const formattedMonth =
           currentMonth < 10 ? `0${currentMonth}` : currentMonth;
         const formattedDay =
-        currentDate.getDate() +
-        1 < 10 ? `0${currentDate.getDate() +
-          1}` : currentDate.getDate() +
+          currentDate.getDate() +
+            1 < 10 ? `0${currentDate.getDate() +
+            1}` : currentDate.getDate() +
           1;
 
         const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${formattedDay}`;
         const finalEndDate = `${new Date(
           endDate
-        ).getFullYear()}-${formattedMonth}-${new Date(endDate).getDate()<10?`0${new Date(endDate).getDate()}`:new Date(endDate).getDate()}`;
+        ).getFullYear()}-${formattedMonth}-${new Date(endDate).getDate() < 10 ? `0${new Date(endDate).getDate()}` : new Date(endDate).getDate()}`;
         setNewStartDate(finalStartDate);
         setNewEndDate(finalEndDate);
 
@@ -1690,15 +1691,16 @@ const whyNotWorking=()=>{
       //   const
       // }
     } else {
+      console.log("this", eventList)
       const filteredArr = eventList.filter((item) => {
         const itemDate = new Date(item.date);
         return (
           itemDate >= ableStartDate &&
           itemDate < ableEndDate &&
-          item.draft == "1"
+          item.draft == 1
         );
       });
-      if(filteredArr.length==0){
+      if (filteredArr.length == 0) {
         toast.error('You dont have any Shift to Publish')
         return
       }
@@ -1709,22 +1711,28 @@ const whyNotWorking=()=>{
   };
 
   const openPublishModel = (date) => {
+
+
+    console.log("eventList",eventList)
     const currentDate = new Date(date);
     const currentMonth = currentDate.getMonth() + 1; // Add 1 because months are zero-based
 
     // Add a leading zero for single-digit months
     const formattedMonth =
       currentMonth < 10 ? `0${currentMonth}` : currentMonth;
+    const formattedDate =
+      currentDate.getDate() < 10 ? `0${currentDate.getDate()}` : currentDate.getDate();
 
-    const final = `${currentDate.getFullYear()}-${formattedMonth}-${currentDate.getDate()}`;
+    const final = `${currentDate.getFullYear()}-${formattedMonth}-${formattedDate}`;
+    console.log(final);
     const filteredArr = eventList.filter((item) => {
       return (
-        item.date == final  &&
-        item.draft == "1"
+        item.date == final &&
+        item.draft == 1
       );
     });
-    console.log(filteredArr,"daily publish array")
-    if(filteredArr.length==0){
+    console.log(filteredArr, "daily publish array")
+    if (filteredArr.length == 0) {
       toast.error('You dont have any Shift to Publish')
       return
     }
@@ -1768,7 +1776,7 @@ const whyNotWorking=()=>{
             <Button
               onClick={() => openPublishModel(date)}
               type="primary"
-              style={{backgroundColor:'black'}}
+              style={{ backgroundColor: 'black' }}
               success
             >
               Publish
@@ -1786,36 +1794,36 @@ const whyNotWorking=()=>{
       method: "GET",
       headers: {
         Authorization: `Bearer ${authtoken}`,
-      }, 
+      },
     })
       .then((res) => res.json())
       .then((data) => {
-    setSinglePublishLoading(false)
+        setSinglePublishLoading(false)
         if (data.metadata.success) {
           const filteredArr = eventList.filter((item) => {
             return (
-              item.date == currentPublishDate  &&
+              item.date == currentPublishDate &&
               item.draft == "1"
             );
           });
-          console.log(filteredArr,"hawa ma hok malang")
+          console.log(filteredArr, "hawa ma hok malang")
 
           const idArray = [];
-          filteredArr.map((shi)=>{
-              if (!idArray.includes(shi.user_id)) {
-                  idArray.push(shi.user_id);
-                } else {
-                }
+          filteredArr.map((shi) => {
+            if (!idArray.includes(shi.user_id)) {
+              idArray.push(shi.user_id);
+            } else {
+            }
           })
-        console.log(idArray)
-          
-          idArray.map((id)=>{
-              SendNotifaction(
-                  "Publish",
-                 `Your Shifts is published of ${currentPublishDate}`,
-                    id,
-                  "",
-                );
+          console.log(idArray)
+
+          idArray.map((id) => {
+            SendNotifaction(
+              "Publish",
+              `Your Shifts is published of ${currentPublishDate}`,
+              id,
+              "",
+            );
           })
           toast.success(data.metadata.message);
           setConfirmPublishModal(false);
@@ -1825,11 +1833,11 @@ const whyNotWorking=()=>{
         }
       })
       .catch((err) => {
-    setSinglePublishLoading(false)
+        setSinglePublishLoading(false)
         console.log("err", err);
       });
   };
-  const closeDrawer=()=>{
+  const closeDrawer = () => {
     setIsFullday(false);
     setHideShow(false)
     setDraft(false)
@@ -1847,46 +1855,46 @@ const whyNotWorking=()=>{
     setSelectedTemplate("");
     setIsDrawerOpen(false);
   }
- 
+
   return (
     <div className="">
-    {usersList.length==0 && !tagLoading?  <Alert
-      message="Please Assign a User to This Rota Group"
-      banner
-      closable
-    />:''}
+      {usersList.length == 0 && !tagLoading ? <Alert
+        message="Please Assign a User to This Rota Group"
+        banner
+        closable
+      /> : ''}
       <div className="row mt-1">
         <div className="col-md-6 d-flex">
-     <div>
-     <label>
-            <strong>Search</strong>
-          </label>
-          <input
-          style={{width:"200px"}}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search Users"
-            className="form-control"
-          />
-     </div>
+          <div>
+            <label>
+              <strong>Search</strong>
+            </label>
+            <input
+              style={{ width: "200px" }}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search Users"
+              className="form-control"
+            />
+          </div>
 
-<div>
-<label>
-            <strong>View</strong>
-          </label>
-          <select
-          style={{width:"200px"}}
-            className="form-control mx-1"
-            defaultValue={"week"}
-            onChange={(e) => setType(e.target.value)}
-          >
-            {/* <option value={"day"}>Day</option> */}
-            <option value={"week"}>Week</option>
-            <option value={"month"}>Month</option>
-            <option value={"year"}>Year</option>
-          </select>
-</div>
+          <div>
+            <label>
+              <strong>View</strong>
+            </label>
+            <select
+              style={{ width: "200px" }}
+              className="form-control mx-1"
+              defaultValue={"week"}
+              onChange={(e) => setType(e.target.value)}
+            >
+              {/* <option value={"day"}>Day</option> */}
+              <option value={"week"}>Week</option>
+              <option value={"month"}>Month</option>
+              <option value={"year"}>Year</option>
+            </select>
+          </div>
         </div>
-  
+
 
         {/* {PremissionChecker(user, "rota_shift.update") &&
         PremissionChecker(user, "rota_shift.create") ? (
@@ -1902,23 +1910,24 @@ const whyNotWorking=()=>{
           ""
         )} */}
         <div className="col-md-6 mt-7 text-right">
-               {
-                                        PremissionChecker(user,'rota_shift.delete')?
-          <button style={{width:"150px"}} onClick={deleteCurrentShifts} className="btn btn-danger">
-            Delete Shifts
-          </button>
-             :
-             null
-           }
+          {
+            PremissionChecker(user, 'rota_shift.delete') ?
+              <button style={{ width: "150px" }} onClick={deleteCurrentShifts} className="btn btn-danger">
+                Delete Shifts
+              </button>
+              :
+              null
+          }
           {PremissionChecker(user, "rota_shift.create") ? (
-            <button style={{width:"150px"}}  onClick={() => {
+            <button style={{ width: "150px" }} onClick={() => {
               setDraft(true)
               setHideShow(true)
-              setIsDrawerOpen(true)}} className="btn btn-primary mx-2">Add shift</button>
-        ) : (
-          ""
-        )}
-          <button style={{width:"150px"}} onClick={publishCurrentShifts} className="btn btn-primary">
+              setIsDrawerOpen(true)
+            }} className="btn btn-primary mx-2">Add shift</button>
+          ) : (
+            ""
+          )}
+          <button style={{ width: "150px" }} onClick={publishCurrentShifts} className="btn btn-primary">
             Publish
           </button>
         </div>
@@ -1987,7 +1996,7 @@ const whyNotWorking=()=>{
               //     days:true,
               // }
             }}
-            onCellClick={(e)=>onClickCell(e,dataSearch)}
+            onCellClick={(e) => onClickCell(e, dataSearch)}
             data={eventList}
             onEventCreateFailed={onEventCreateFailed}
             dragToMove
@@ -2012,23 +2021,23 @@ const whyNotWorking=()=>{
                 setIsCopyPressed(false)
                 setIsUpdatePressed(false)
               } else {
-              if(PremissionChecker(user, "rota_shift.update")){
-                if(e.event.isRe){
-                  console.log("hahahhahhaha")
-                  setUpdateData(e.event)
-                setReCureEditModal(true)
-                // handleMove(e.event);
-                setIsCopyPressed(false)
-                setIsUpdatePressed(false)
-                }else{
-                  handleMoveForSingle(e.event);
-                  setIsCopyPressed(false)
-                  setIsUpdatePressed(false)
+                if (PremissionChecker(user, "rota_shift.update")) {
+                  if (e.event.isRe) {
+                    console.log("hahahhahhaha")
+                    setUpdateData(e.event)
+                    setReCureEditModal(true)
+                    // handleMove(e.event);
+                    setIsCopyPressed(false)
+                    setIsUpdatePressed(false)
+                  } else {
+                    handleMoveForSingle(e.event);
+                    setIsCopyPressed(false)
+                    setIsUpdatePressed(false)
+                  }
+                } else {
+                  toast.error('You do not have permission for this action')
+                  getRotaCalendar()
                 }
-              }else{
-                toast.error('You do not have permission for this action')
-                getRotaCalendar()
-              }
               }
             }}
             eventDelete={true}
@@ -2046,11 +2055,11 @@ const whyNotWorking=()=>{
                     eventdata?.original.draft == "1"
                       ? { backgroundColor: "#fff", border: "1px solid red" }
                       : {
-                          backgroundColor:
-                            eventdata.color[0] != "#"
-                              ? "black"
-                              : eventdata.color,
-                        }
+                        backgroundColor:
+                          eventdata.color[0] != "#"
+                            ? "black"
+                            : eventdata.color,
+                      }
                   }
                   className="event-card"
                 >
@@ -2065,7 +2074,7 @@ const whyNotWorking=()=>{
                     {eventdata.allDay
                       ? eventdata.allDayText
                       : `${eventdata.start}-${eventdata.end}`}
-                      
+
                     {/* {eventdata?.original?.user_on_leave ? "(On Holiday)" : ""} */}
                   </p>
                   <strong
@@ -2077,45 +2086,47 @@ const whyNotWorking=()=>{
                   >
                     {eventdata.title.slice(0, 15)}
                   </strong>
-                  <div className={eventdata?.original.draft == "1"? "borderClasBlack":"borderClassWhite"} style={{ width: "100%", display:"flex",justifyContent:"space-between",marginTop:"5px",paddingTop:"10px" }}>
-                  {PremissionChecker(user, "rota_shift.create")?
-                  <AiOutlineCopy
-                  className={eventdata?.original.draft == "1" ? 'colorITBlack':'colorItWhite'}
-                       onMouseDown={()=>{
-                        setIsUpdatePressed(false)
-                        setIsCopyPressed(true)}}
-                      style={{fontSize:"20px",marginLeft:"3px"}}/>:''}
+                  <div className={eventdata?.original.draft == "1" ? "borderClasBlack" : "borderClassWhite"} style={{ width: "100%", display: "flex", justifyContent: "space-between", marginTop: "5px", paddingTop: "10px" }}>
+                    {PremissionChecker(user, "rota_shift.create") ?
+                      <AiOutlineCopy
+                        className={eventdata?.original.draft == "1" ? 'colorITBlack' : 'colorItWhite'}
+                        onMouseDown={() => {
+                          setIsUpdatePressed(false)
+                          setIsCopyPressed(true)
+                        }}
+                        style={{ fontSize: "20px", marginLeft: "3px" }} /> : ''}
                     {!eventdata.original.hideTime ? '' : <FiClock
-                    className={eventdata?.original.draft == "1" ? 'colorITBlack':'colorItWhite'} style={{fontSize:"20px"}}/>}
+                      className={eventdata?.original.draft == "1" ? 'colorITBlack' : 'colorItWhite'} style={{ fontSize: "20px" }} />}
 
-                    {PremissionChecker(user, "rota_shift.update")?
-                    <PiArrowsCounterClockwiseBold
-                    className={eventdata?.original.draft == "1" ? 'colorITBlack':'colorItWhite'}
-                       onMouseDown={()=>{
-                        setIsCopyPressed(false)
-                        setIsUpdatePressed(true)}}
-                      style={{fontSize:"20px",marginLeft:"3px"}}/>
-                      :''}
+                    {PremissionChecker(user, "rota_shift.update") ?
+                      <PiArrowsCounterClockwiseBold
+                        className={eventdata?.original.draft == "1" ? 'colorITBlack' : 'colorItWhite'}
+                        onMouseDown={() => {
+                          setIsCopyPressed(false)
+                          setIsUpdatePressed(true)
+                        }}
+                        style={{ fontSize: "20px", marginLeft: "3px" }} />
+                      : ''}
                   </div>
                   {/* <strong>{eventdata.draft}</strong> */}
                 </div>
               </div>
             )}
-             
+
             renderResource={(resource, index) => (
-              <div className="mt-9" onClick={()=>{
+              <div className="mt-9" onClick={() => {
                 setProfileUser(resource)
                 setProfileDrawer(true)
               }}>
-              <div className="d-flex">
-                <Avatar
-                  style={{ backgroundColor: `#${resource?.color}` }}
-                  alt={resource?.name?.toUpperCase()}
-                  src="#"
-                />
-                <span className="mx-1 mt-3">{resource.name}</span>
+                <div className="d-flex">
+                  <Avatar
+                    style={{ backgroundColor: `#${resource?.color}` }}
+                    alt={resource?.name?.toUpperCase()}
+                    src="#"
+                  />
+                  <span className="mx-1 mt-3">{resource.name}</span>
+                </div>
               </div>
-            </div>
               // <Popover
               //   placement={"right"}
               //   content={
@@ -2149,7 +2160,7 @@ const whyNotWorking=()=>{
               //     </div>
               //   </div>
               // </Popover>
-      )}
+            )}
             onEventClick={onEventClick}
             // onCellClick={(args)=>console.log(args.)}
             resources={dataSearch}
@@ -2162,7 +2173,7 @@ const whyNotWorking=()=>{
       )}
 
       <Drawer
-      className="addDrawer"
+        className="addDrawer"
         // title={currentDate}
         width={450}
         onClose={closeDrawer}
@@ -2264,7 +2275,7 @@ const whyNotWorking=()=>{
               <div className="row d-flex justify-content-around m-3 mt-5">
                 <div className="col-md-12">
                   <label>Title
-                  <span className="text-danger">*</span>
+                    <span className="text-danger">*</span>
                   </label>
                   <Select
                     defaultValue={selectedOption}
@@ -2509,15 +2520,13 @@ const whyNotWorking=()=>{
                                 setTitle(shift.title);
                                 setColor(shift.color);
                                 setstartTime(
-                                  `${shift.start_date}T${
-                                    shift.start_time
-                                      ? shift.start_time
-                                      : "00:00:00"
+                                  `${shift.start_date}T${shift.start_time
+                                    ? shift.start_time
+                                    : "00:00:00"
                                   }`
                                 );
                                 setendTime(
-                                  `${shift.end_date}T${
-                                    shift.end_time ? shift.end_time : "00:00:00"
+                                  `${shift.end_date}T${shift.end_time ? shift.end_time : "00:00:00"
                                   }`
                                 );
                               }}
@@ -2589,15 +2598,13 @@ const whyNotWorking=()=>{
                               setTitle(shift.title);
                               setColor(shift.color);
                               setstartTime(
-                                `${shift.start_date}T${
-                                  shift.start_time
-                                    ? shift.start_time
-                                    : "00:00:00"
+                                `${shift.start_date}T${shift.start_time
+                                  ? shift.start_time
+                                  : "00:00:00"
                                 }`
                               );
                               setendTime(
-                                `${shift.end_date}T${
-                                  shift.end_time ? shift.end_time : "00:00:00"
+                                `${shift.end_date}T${shift.end_time ? shift.end_time : "00:00:00"
                                 }`
                               );
                             }}
@@ -2698,7 +2705,8 @@ const whyNotWorking=()=>{
         drawerVisible={editDrawerModal}
         hideDrawer={() => {
           setDefaultColor(null)
-          setEditDrawerModal(false)}}
+          setEditDrawerModal(false)
+        }}
         object={selectedObject}
         reload={getRotaCalendar}
         rotaId={rotaId}
@@ -2768,7 +2776,7 @@ const whyNotWorking=()=>{
         url={`${baseUrl}/mgmt/custom-publish-rota-shifts`}
       />
       <CustomModal open={custom} close={() => setCustom(false)} />
-      <UpdateRecureModal singleUpdate={handleMove} updateOpen={reCureEditModal} updateClose={()=>setReCureEditModal(false)}/>
+      <UpdateRecureModal singleUpdate={handleMove} updateOpen={reCureEditModal} updateClose={() => setReCureEditModal(false)} />
     </div>
   );
 }

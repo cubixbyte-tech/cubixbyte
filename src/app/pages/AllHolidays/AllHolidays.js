@@ -164,13 +164,16 @@ const AllHolidays = () => {
   };
 
   const getHolidaysCalendar = (apidate, url) => {
-    console.log("ye call huya?");
-    let year = new Date().getFullYear();
-    let month = new Date().getMonth();
+    console.log("ye call huya?", apidate);
+    console.log("ye call huya?",);
+
+    let year = new Date(apidate).getFullYear();
+    let month = new Date(apidate).getMonth();
 
     const date = new Date(year, month, 1);
 
     let d = new Date();
+
     var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2);
     var curr_date = ("0" + d.getDate()).slice(-2);
     let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`;
@@ -180,7 +183,7 @@ const AllHolidays = () => {
 
     while (date.getMonth() === month) {
       customDateArray.push({
-        date: new Date(oldDate).getDate() ? new Date(oldDate).getDate() : new Date(date).getDate(),
+        date: new Date(date).getDate(),
         day: moment(date).format("dd"),
         leave: 0,
         fulldate: moment(date).format("YYYY-MM-DD"),
@@ -202,7 +205,7 @@ const AllHolidays = () => {
     const first = `${url}/${apidate}`;
     const onPaginate = url;
 
-    fetch(url?.includes("page") ? onPaginate : first, {
+    fetch(url.includes('page') ? onPaginate : first, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -220,7 +223,7 @@ const AllHolidays = () => {
           let newData = transformedArr;
           console.log(newData, "new Data");
           data.payload.data.map((userone, userIndex) => {
-            userone["thisLeaves"] = userone?.leaves?.reduce(function(
+            userone["thisLeaves"] = userone?.leaves?.reduce(function (
               map,
               obj,
               i
@@ -228,7 +231,7 @@ const AllHolidays = () => {
               map[i] = obj.day;
               return Object.values(map);
             },
-            {});
+              {});
             // Check if "leaves" array is empty
             if (!userone.leaves || userone.leaves.length === 0) {
               // Add 30 empty objects to "thisLeaves"
@@ -364,7 +367,7 @@ const AllHolidays = () => {
   let newData = payload;
 
   payload.map((userone, userIndex) => {
-    userone["thisLeaves"] = userone?.leaves?.reduce(function(map, obj, i) {
+    userone["thisLeaves"] = userone?.leaves?.reduce(function (map, obj, i) {
       map[i] = obj.day;
       return Object.values(map);
     }, {});
@@ -372,7 +375,7 @@ const AllHolidays = () => {
   });
 
   const getFunc = (arr) => {
-    var res = arr.reduce(function(map, obj, i) {
+    var res = arr.reduce(function (map, obj, i) {
       map[i] = obj.day;
       return map;
     }, {});
@@ -388,12 +391,18 @@ const AllHolidays = () => {
   };
 
   const onPaginate = (link) => {
+
+    const dateRegex = /\/(\d{4}-\d{2}-\d{2})\//;
+
+    const match = link.url.match(dateRegex);
+    const extractedDate = match ? match[1] : null;
     setOldLink(link);
-    console.log(link.url);
-    getDaysFunction();
-    var date = link.url.split("/").pop();
+    // getDaysFunction();
+    var date = link.url.split("/").pop().slice(0,10);
+
     setOldLink(link.url);
     setOldDate(date);
+    console.log("onpaginate", date)
     getHolidaysCalendar(date, link.url);
   };
 
@@ -489,7 +498,7 @@ const AllHolidays = () => {
           //@do not remove please
           let newData = data.payload.data;
           data.payload.data.map((userone, userIndex) => {
-            userone["thisLeaves"] = userone?.leaves?.reduce(function(
+            userone["thisLeaves"] = userone?.leaves?.reduce(function (
               map,
               obj,
               i
@@ -497,7 +506,7 @@ const AllHolidays = () => {
               map[i] = obj.day;
               return Object.values(map);
             },
-            {});
+              {});
             // Check if "leaves" array is empty
             if (!userone.leaves || userone.leaves.length === 0) {
               // Add 30 empty objects to "thisLeaves"
@@ -641,9 +650,7 @@ const AllHolidays = () => {
                         let d = new Date(dateee);
                         var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2);
                         var curr_date = ("0" + d.getDate()).slice(-2);
-                        let ddd = `${new Date(
-                          d
-                        ).getFullYear()}-${curr_moth}-${curr_date}`;
+                        let ddd = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`;
 
                         let url = `${baseUrl}/mgmt/leave-calendar`;
 
@@ -791,9 +798,8 @@ const AllHolidays = () => {
                     <div
                       onClick={() => onDayClick(dayo, i)}
                       style={{ cursor: "pointer" }}
-                      className={`box ${
-                        dayo.fulldate == selectedId ? "boxOuter" : ""
-                      }`}
+                      className={`box ${dayo.fulldate == selectedId ? "boxOuter" : ""
+                        }`}
                     >
                       {/* <span className="">{dayo.day}</span> */}
                       <p style={{ marginBottom: 0 }}>{dayo.date}</p>
@@ -846,7 +852,7 @@ const AllHolidays = () => {
                                           user.leaves,
                                           date.fulldate
                                         )?.leave_application_status?.status ==
-                                        "PENDING" ? (
+                                          "PENDING" ? (
                                           <b className="fw-bold">(Pending)</b>
                                         ) : null}
                                       </strong>
@@ -856,7 +862,7 @@ const AllHolidays = () => {
                                   <div className="box">
                                     {getTypeForLeave(user.leaves, date.fulldate)
                                       ?.leave_application_status?.status ==
-                                    "PENDING" ? (
+                                      "PENDING" ? (
                                       <MdPendingActions
                                         size={25}
                                         color="#FFAC1C"
@@ -986,8 +992,8 @@ const AllHolidays = () => {
                                 leav?.status == "PENDING"
                                   ? "bg-warning"
                                   : leav?.status == "REJECTED"
-                                  ? "bg-danger"
-                                  : "bg-primary"
+                                    ? "bg-danger"
+                                    : "bg-primary"
                               }
                               style={{ marginBottom: "0", color: "white" }}
                             >

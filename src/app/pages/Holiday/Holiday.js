@@ -486,7 +486,7 @@ export default function Holiday() {
 
 
             {/* <CustomersFilter />
-            {customersUIProps.ids.length > 0 && <CustomersGrouping />}
+          {customersUIProps.ids.length > 0 && <CustomersGrouping />}
             <CustomersTable /> */}
             {ids.length > 0 &&
               <GroupingTable
