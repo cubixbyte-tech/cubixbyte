@@ -27,6 +27,7 @@ import { PremissionChecker } from "../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
 import { Select, Space } from "antd";
 import { Checkbox, Divider } from "antd";
+import AssignRotaAndHoliday from "../../components/AssignRotaAndHoliday/AssignRotaAndHoliday";
 
 const Roles = () => {
   const user = useSelector((state) => state.user.user);
@@ -52,11 +53,21 @@ const Roles = () => {
   const [selecetedPerm, setselecetedPerm] = useState([]);
   const [myRoleIndexArray, setMyRoleIndexArray] = useState([]);
   const [error, setError] = useState(null);
-
+  const [open, setOpen] = useState(false);
+  const [open2, setOpen2] = useState(false);
+  const [selectedPermissionModal, setSelectedPermissionModal] = useState({});
+  const [allHoliGroups, setAllHoliGroups] = useState([]);
+  const [allRotaGroups, setAllRotaGroups] = useState([]);
+  const [defHoliGroups, setDefHoliGroups] = useState([]);
+  const [defRotaGroups, setDefRotaGroups] = useState([]);
+  const [buttonOneLoading, setButtonOneLoading] = useState(false);
+  const [buttonTwoLoading, setButtonTwoLoading] = useState(false);
   useEffect(() => {
     getAllBrands();
+    getAllHolidayGropups();
+    getAllRotaGropups();
   }, []);
-console.log(list)
+  console.log(list);
   const getAllBrands = () => {
     setloading(true);
     fetch(`${baseUrl}/mgmt/roles`, {
@@ -75,7 +86,7 @@ console.log(list)
         let newShifts = data.payload;
         data.payload.map((item, i) => {
           item["isLoading"] = false;
-          item["sr_no"] = i+1;
+          item["sr_no"] = i + 1;
           newShifts[i] = item;
         });
         console.log("ne", newShifts);
@@ -84,6 +95,101 @@ console.log(list)
       .catch((err) => {
         setloading(false);
         console.log(err);
+      });
+  };
+
+  const getAllHolidayGropups = () => {
+    fetch(`${baseUrl}/mgmt/leave-groups`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((resp) => {
+        if (resp.metadata.success) {
+          let temparr = [];
+          resp.payload.forEach((item) => {
+            temparr.push({
+              label: item.name,
+              value: item.id,
+            });
+          });
+
+          setAllHoliGroups(temparr);
+        }
+      });
+  };
+  const getAllRotaGropups = () => {
+    fetch(`${baseUrl}/mgmt/rotas`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((resp) => {
+        if (resp.metadata.success) {
+          let temparr = [];
+          resp.payload.forEach((item) => {
+            temparr.push({
+              label: item.name,
+              value: item.id,
+            });
+          });
+          setAllRotaGroups(temparr);
+        }
+      });
+  };
+  const getAlreadyAssignedGroups = (id) => {
+    setButtonOneLoading(true);
+    fetch(`${baseUrl}/mgmt/role/${id}/assigned/leave-groups`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((resp) => {
+        if (resp.metadata.success) {
+          let temparr = [];
+          resp.payload.forEach((item) => {
+            temparr.push({
+              label: item.name,
+              value: item.id,
+            });
+          });
+          setDefHoliGroups(temparr);
+          setOpen2(false);
+          setOpen(true);
+          setButtonOneLoading(false);
+        }
+      });
+  };
+
+  const getAlreadyAssignedRotaGroups = (id) => {
+    setButtonTwoLoading(true);
+    fetch(`${baseUrl}/mgmt/role/${id}/assigned/rotas`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((resp) => {
+        if (resp.metadata.success) {
+          let temparr = [];
+          resp.payload.forEach((item) => {
+            temparr.push({
+              label: item.name,
+              value: item.id,
+            });
+          });
+          setDefRotaGroups(temparr);
+          setOpen(false);
+          setOpen2(true);
+          setButtonTwoLoading(false);
+        }
       });
   };
 
@@ -136,6 +242,7 @@ console.log(list)
   ];
 
   const openAttachModal = (item, index) => {
+    setSelectedPermissionModal(item);
     let arr = [...roles];
     arr[index].isLoading = true;
     setroles(arr);
@@ -212,16 +319,15 @@ console.log(list)
         setloading(false);
 
         ///old
-      //  let res= data.payload.sort((a, b) => a.name.localeCompare(b.name));
-      //  data.payload=res
+        //  let res= data.payload.sort((a, b) => a.name.localeCompare(b.name));
+        //  data.payload=res
 
-      ///new
-      data.payload.sort((a, b) => {
-        const nameA = a.name.split('.')[0];
-        const nameB = b.name.split('.')[0];
-        return nameA.localeCompare(nameB);
-      });
-
+        ///new
+        data.payload.sort((a, b) => {
+          const nameA = a.name.split(".")[0];
+          const nameB = b.name.split(".")[0];
+          return nameA.localeCompare(nameB);
+        });
 
         console.log("i think so permission", data.payload);
         convertToIndexArray(data.payload);
@@ -316,45 +422,45 @@ console.log(list)
   };
 
   const handleCheckboxChange = (itemId) => {
-let previous = null;
+    let previous = null;
 
-// for (let i = 0; i < myRoleIndexArray.length; i++) {
-//   if (myRoleIndexArray[i] === itemId) {
-//     previous = myRoleIndexArray[i - 1];
-//     break;
-//   } else if (myRoleIndexArray[i] < itemId) {
-//     previous = myRoleIndexArray[i];
-//   } else {
-//     break;
-//   }
-// }
-console.log(itemId)
+    // for (let i = 0; i < myRoleIndexArray.length; i++) {
+    //   if (myRoleIndexArray[i] === itemId) {
+    //     previous = myRoleIndexArray[i - 1];
+    //     break;
+    //   } else if (myRoleIndexArray[i] < itemId) {
+    //     previous = myRoleIndexArray[i];
+    //   } else {
+    //     break;
+    //   }
+    // }
+    console.log(itemId);
     setList((prevData) => {
       const newData = [...prevData];
       const itemIndex = newData.findIndex((item) => item.id === itemId);
       newData[itemIndex].checked = !newData[itemIndex].checked;
       return newData;
     });
-// if(itemId !=previous){
-//   setList((prevData) => {
-//     const newData = [...prevData];
-//     const itemIndex = newData.findIndex((item) => item.id === previous+1);
-//     console.log(itemIndex)
-//     newData[itemIndex].checked = true
-//     return newData;
-//   });
-// }
-// console.log(previous)
-// console.log(itemId)
-// if(itemId ==previous){
-//   setList((prevData) => {
-//     const newData = [...prevData];
-//     const itemIndex = newData.findIndex((item) => item.id === previous+1);
-//     console.log(itemIndex)
-//     newData[itemIndex].checked = !newData[itemIndex].checked
-//     return newData;
-//   });
-// }
+    // if(itemId !=previous){
+    //   setList((prevData) => {
+    //     const newData = [...prevData];
+    //     const itemIndex = newData.findIndex((item) => item.id === previous+1);
+    //     console.log(itemIndex)
+    //     newData[itemIndex].checked = true
+    //     return newData;
+    //   });
+    // }
+    // console.log(previous)
+    // console.log(itemId)
+    // if(itemId ==previous){
+    //   setList((prevData) => {
+    //     const newData = [...prevData];
+    //     const itemIndex = newData.findIndex((item) => item.id === previous+1);
+    //     console.log(itemIndex)
+    //     newData[itemIndex].checked = !newData[itemIndex].checked
+    //     return newData;
+    //   });
+    // }
   };
 
   const handleCheckAllChange = (event) => {
@@ -388,15 +494,16 @@ console.log(itemId)
     console.log(finnal);
     setMyRoleIndexArray(finnal);
   };
-  const textChanger=(text)=>{
+  const textChanger = (text) => {
+    const spacedStr = text.replace(/_/g, " ");
 
-    const spacedStr = text.replace(/_/g, ' ');
-
-    const words = spacedStr.split(' ');
-    const capitalizedWords = words.map(word => word.charAt(0).toUpperCase() + word.slice(1));
-    const convertedStr = capitalizedWords.join(' ');
-    return  convertedStr
-  }
+    const words = spacedStr.split(" ");
+    const capitalizedWords = words.map(
+      (word) => word.charAt(0).toUpperCase() + word.slice(1)
+    );
+    const convertedStr = capitalizedWords.join(" ");
+    return convertedStr;
+  };
 
   return (
     <div>
@@ -465,7 +572,7 @@ console.log(itemId)
         />
       </Modal>
 
-      <Modal size="xl" show={attachModal}>
+      <Modal size="xl" show={attachModal}  onHide={() => setattachModal(false)}>
         <Modal.Header>{"Attach Permission"}</Modal.Header>
         <Modal.Body>
           {/* <ReactSelect
@@ -489,50 +596,103 @@ console.log(itemId)
                         onChange={onChangePerm}
                         options={list}
                     /> */}
-                    <div style={{height:"500px",overflowY:"scroll"}} className="permsonScoller">
-          <div className="container-fluid">
-          <Checkbox checked={list.every(item => item.checked === true)} onChange={handleCheckAllChange}>Check All</Checkbox>
-          </div>
-
-          <Divider style={{marginBottom:"0px"}}/>
           <div
-          // className="row"
-        //   style={{
-        //       display: 'flex',
-        //       flexWrap: 'wrap',
-
-        //   }}
+            style={{ height: "500px", overflowY: "scroll" }}
+            className="permsonScoller"
           >
-     <div className="row container-fluid">
-            {list.map((user, i) => (
-              <>
-                {myRoleIndexArray.includes(i) ? (
-                <>
-                <div className="col-md-12">
-                <h4 className={'mt-5'}>{textChanger(user.name.split(".")[0])}</h4>
-
-                </div>
-                </>
-                ) : null}
-
-               <div className="col-md-4">
-               <span
-                //   style={{ width: "25%"}}
+            <div className="row container-fluid">
+              <div className="col-md-2 pt-2">
+                <Checkbox
+                  checked={list.every((item) => item.checked === true)}
+                  onChange={handleCheckAllChange}
                 >
-                  <Checkbox
-                  style={{ paddingRight: "30px",paddingTop:"5px"}}
-                  className="givingspace"
-                    checked={user.checked}
-                    onChange={(event) => handleCheckboxChange(user.id)}
+                  Check All
+                </Checkbox>
+              </div>
+              <div className="col-md-10 d-flex">
+                {buttonOneLoading ? (
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "center",
+                      width: "150px",
+                    }}
                   >
-                    {user.description}
-                  </Checkbox>
-                </span>
-               </div>
-              </>
-            ))}
+                    <Spinner animation="border" />
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => {
+                      getAlreadyAssignedGroups(selectedPermissionModal.id);
+                    }}
+                    className="btn btn-primary"
+                  >
+                    Assign Holiday Groups
+                  </button>
+                )}
+                {buttonTwoLoading ? (
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "center",
+                      width: "150px",
+                    }}
+                  >
+                    <Spinner animation="border" />
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => {
+                      getAlreadyAssignedRotaGroups(selectedPermissionModal.id);
+                    }}
+                    className="btn btn-primary mx-2"
+                  >
+                    Assign Rota Groups
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
+
+            <Divider style={{ marginBottom: "0px" }} />
+            <div
+            // className="row"
+            //   style={{
+            //       display: 'flex',
+            //       flexWrap: 'wrap',
+
+            //   }}
+            >
+              <div className="row container-fluid">
+                {list.map((user, i) => (
+                  <>
+                    {myRoleIndexArray.includes(i) ? (
+                      <>
+                        <div className="col-md-12">
+                          <h4 className={"mt-5"}>
+                            {textChanger(user.name.split(".")[0])}
+                          </h4>
+                        </div>
+                      </>
+                    ) : null}
+
+                    <div className="col-md-4">
+                      <span
+                      //   style={{ width: "25%"}}
+                      >
+                        <Checkbox
+                          style={{ paddingRight: "30px", paddingTop: "5px" }}
+                          className="givingspace"
+                          checked={user.checked}
+                          onChange={(event) => handleCheckboxChange(user.id)}
+                        >
+                          {user.description}
+                        </Checkbox>
+                      </span>
+                    </div>
+                  </>
+                ))}
+              </div>
+            </div>
           </div>
         </Modal.Body>
 
@@ -558,6 +718,26 @@ console.log(itemId)
         method="DELETE"
         reload={getAllBrands}
         url={`${baseUrl}/mgmt/roles/${SelectedId}`}
+      />
+      <AssignRotaAndHoliday
+        url={`${baseUrl}/mgmt/role/${selectedPermissionModal.id}/assign/leave-groups`}
+        defaultValues={defHoliGroups}
+        title={"Holiday Groups"}
+        open={open}
+        role={selectedPermissionModal}
+        list={allHoliGroups}
+        handleClose={() => setOpen(false)}
+        type="holiday"
+      />
+      <AssignRotaAndHoliday
+        url={`${baseUrl}/mgmt/role/${selectedPermissionModal.id}/assign/rotas`}
+        title={"Rota Groups"}
+        defaultValues={defRotaGroups}
+        open={open2}
+        role={selectedPermissionModal}
+        list={allRotaGroups}
+        handleClose={() => setOpen2(false)}
+        type="rota"
       />
     </div>
   );
