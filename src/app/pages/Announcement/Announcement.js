@@ -165,10 +165,10 @@ const oppner=(type)=>{
                       
                         <CardContent>
                           <Typography gutterBottom variant="h5" component="h2">
-                            {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
+                            {item.title?.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
                           </Typography>
                           <Tooltip placement="top" title={item?.description}>
-                            <Typography style={{ width: "fit-content" }}>{item.description && item?.description.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}</Typography>
+                            <Typography style={{ width: "fit-content" }}>{item.description && item?.description?.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}</Typography>
                           </Tooltip>
 
                         </CardContent>
@@ -225,10 +225,10 @@ const oppner=(type)=>{
                         </div>
                         <CardContent>
                           <Typography gutterBottom variant="h5" component="h2" style={{textAlign:"left"}}>
-                            {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
+                            {item.title?.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
                           </Typography>
                           <Tooltip placement="top" title={item?.description}>
-                            <Typography style={{ width: "fit-content" }}>{item?.description.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}</Typography>
+                            <Typography style={{ width: "fit-content" }}>{item?.description?.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}</Typography>
                           </Tooltip>
 
                         </CardContent>
