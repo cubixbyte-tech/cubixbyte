@@ -1,5 +1,5 @@
 import React from 'react'
-
+import './mypaginate.css'
 function UsePagination({ links, onPaginate }) {
     return (
         <nav>
@@ -7,9 +7,7 @@ function UsePagination({ links, onPaginate }) {
                 {
                     links.map((link) => (
                         <li
-                            class={`page-item ${link.url == null || link.active ? 'disabled' : 'active'} m-2`} 
-                             style={{ backgroundColor:link.url == null || link.active ?"#3699FF":'transparent'}}
-                            >
+                            class={`page-item ${link.url == null || link.active ? 'disabled currentpage' : 'active otherpages'} m-2`} >
                             <a onClick={() => onPaginate(link)} class="page-link" tabindex="1">
                                 {link.label == 'Next &raquo;' ? <span>&raquo;</span> : link.label == "&laquo; Previous" ? <span>&laquo;</span> : link.label}
                             </a>

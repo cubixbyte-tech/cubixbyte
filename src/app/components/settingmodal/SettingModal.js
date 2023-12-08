@@ -171,10 +171,12 @@ function SettingModal({ open, onHide, reload }) {
     },
     validationSchema: TitleSchema,
     onSubmit: (values, { setStatus, setSubmitting, resetForm }) => {
+     if(!editModal){
       if (!PremissionChecker(user, "shift_title.create")) {
         toast.error("You Dont Have Premission To Create Shift Titile");
         return;
       }
+     }
       setLoading(true);
       setError(null);
 
@@ -224,11 +226,11 @@ function SettingModal({ open, onHide, reload }) {
   return (
     <div>
       <Modal
-        title={editModal ? "Edit Title" : "Add New Title"}
+        title={editModal ? "Edit Shift Title" : "Add New Shift Title"}
         isEdit={editModal ? true : false}
         centered
         open={open}
-        okText={editModal ? "Edit" : "Add "}
+        okText={editModal ? "Update" : "Add "}
         onOk={() => formik.handleSubmit()}
         confirmLoading={loading}
         onCancel={onHide}

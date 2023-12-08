@@ -19,7 +19,9 @@ import { useSelector } from 'react-redux';
 import { PremissionChecker } from '../../../services/PremissionChecker';
 import Select from 'react-select'
 import DeleteRecureModal from '../DeleteRecureModal/DeleteRecureModal';
+import DeleteShift from '../DeleteRecureModal/DeleteShift';
 import UpdateRecureModal from '../UpdateRecureModal/UpdateRecureModal';
+
 const { TextArea } = Input;
 const { RangePicker } = DatePicker;
 const EditDrawer = ({
@@ -54,8 +56,8 @@ const EditDrawer = ({
     currentDate2.setMinutes(0);
     currentDate2.setSeconds(0);
 
-    const [latitude, setLatitude] = useState(null)
-    const [longitude, setLongitude] = useState(null)
+    const [latitude, setLatitude] = useState(object.latitude)
+    const [longitude, setLongitude] = useState(object.longitude)
     const [address, setAddress] = useState()
     const [address2, setAddress2] = useState({
         label: object.address,
@@ -81,7 +83,7 @@ const EditDrawer = ({
     const [defaultColor,setDefaultColor ] = React.useState(defColor);
     const [reCureDeleteModal,setReCureDeleteModal]=useState(false)
     const [reCureEditModal,setReCureEditModal]=useState(false)
-
+    const [deleteConfirmation,setDeleteConfirmation]=useState(false)
  console.log()
 
     useEffect(() => {
@@ -108,18 +110,25 @@ const EditDrawer = ({
         setTitle(object.title)
         setviewTitle(object.title)
         setIsGeoFence(object.isGeoFense)
-        setDefaultColor(defColor)
+        if(defColor){
+            setDefaultColor(defColor)
+        }else{
+            setDefaultColor({})
+
+        }
         setAddress(object.address)
         setDraft(object.draft == "1" ? true : false)
         setIsFullday(object.full_day == "1" ? true : false)
         setHideShow(object.hide == "1" ? true : false)
         setColor(object.color)
+        setLatitude(object.latitude)
+        setLongitude(object.longitude)
         console.log(object.latitude,'lognigigig')
         console.log(object.longitude,'lognigigig')
        if(object.latitude && object.longitude){
         getDefaultLocationName(object.latitude,object.longitude)
        }
-    }, [object.date, object.start, object.end, object.title, object.isGeoFense, object.address, object.color,object.latitude,object.longitude]);
+    }, [object.date, object.start, object.end, object.title, object.isGeoFense, object.address, object.color,object.latitude,object.longitude,defColor]);
 
     useEffect(() => {
         getAllUsers()
@@ -191,7 +200,11 @@ const EditDrawer = ({
 
 
     const saveEvent = (future) => {
-
+        if(isGeoFence==1){
+            if(latitude==null || latitude==null){
+             return toast.error('Please Select Location');
+            }
+         }
         setAddLoading(true)
         // let stime = `${new Date(startTime).getHours()}:${new Date(startTime).getMinutes()}:${new Date(startTime).getSeconds()}`
 
@@ -238,8 +251,9 @@ const EditDrawer = ({
             longitude: isGeoFence ? longitude : null,
             address: isGeoFence ? address : null,
             draft: draft ? 1 : 0,
-           hide_time:hideShow==true?1:0,
-      future_shifts_edit:future
+             hide_time:hideShow==true?1:0,
+            future_shifts_edit:future,
+            start_time:"00:00:00",
 
             // start_time: startTime ? formetTime(startTime) : object.start_time,
             // end_time: endTime ? formetTime(endTime) : object.end_time,
@@ -334,6 +348,7 @@ const EditDrawer = ({
                     if (data.metadata.success) {
                         toast.success(data.metadata.message)
                         setReCureDeleteModal(false)
+                        setDeleteConfirmation(false)
                         hideDrawer()
                         reload()
                     } else if (!data.metadata.success) {
@@ -502,17 +517,18 @@ const handleClose=()=>{
         }
       };
       const handleKeyDown = (event) => {
-        if (event.keyCode === 8) {
           event.preventDefault();
-        }
       };
+      console.log(address,'add')
     return (
         <>
           <Drawer
             // title={currentDate}
             width={420}
+            className='addDrawer'
             onClose={() =>{ 
                 setDefaultColor(null);
+                setDraft(false)
                 setColor('')
                 setIsFullday(object.full_day == "1" ? true : false)
                 hideDrawer()}}
@@ -671,7 +687,7 @@ const handleClose=()=>{
 
                     <label>Shift Color</label>
                     <Select
-                      defaultValue={defColor || ''}
+                      defaultValue={defColor==undefined ? '' : defColor}
                       value={defaultColor}
                       onChange={(e) => {
                         setDefaultColor(e)
@@ -746,7 +762,7 @@ const handleClose=()=>{
                                     </div>
                                 </div>
                                 {
-                                    isGeoFence  &&
+                                    isGeoFence &&  address !=undefined &&
                                     <div className='row d-flex justify-content-around m-3 mt-5'>
                                         <div className='d-flex align-items-center col-md-12'>
                                             <GooglePlacesAutocomplete
@@ -762,7 +778,7 @@ const handleClose=()=>{
                                                         )
                                                     },
                                                 
-                                                    // defaultValue: address ? address : '',
+                                                    defaultInputValue:address,
                                                     address,
                                                     onChange: handleSelect,
                                                     styles: {
@@ -811,7 +827,7 @@ const handleClose=()=>{
                                             if(object.isRe){
                                                 setReCureDeleteModal(true)
                                            }else{
-                                            removeEvent()
+                                            setDeleteConfirmation(true)
                                            }
                                         }
                                         }
@@ -823,8 +839,11 @@ const handleClose=()=>{
                                      }
 
                                     <Button
-                                        onClick={() => {
-                setIsFullday(object.full_day == "1" ? true : false)                                         
+                                        onClick={() =>{ 
+                                            setDefaultColor(null);
+                                            setDraft(false)
+                                            setColor('')
+                                            setIsFullday(object.full_day == "1" ? true : false)
                                             hideDrawer()}}
                                             type="dashed" success >
                                         Cancel
@@ -838,6 +857,8 @@ const handleClose=()=>{
 
         </Drawer>
               <DeleteRecureModal futureDelete={removeFutureShift} singleDelete={removeEvent} open={reCureDeleteModal} close={handleClose}/>
+              
+              <DeleteShift handleDelete={removeEvent}  open={deleteConfirmation} close={()=>setDeleteConfirmation(false)}/>
               <UpdateRecureModal singleUpdate={saveEvent} updateOpen={reCureEditModal} updateClose={()=>setReCureEditModal(false)}/>
 
         </>

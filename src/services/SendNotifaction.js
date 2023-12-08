@@ -9,7 +9,7 @@ export const SendNotifaction = async (title, des, token, image,extraData) => {
   };
 
 
-  console.log(token)
+  console.log(token,"test Tokenm")
 
   await fetch('https://fcm.googleapis.com/fcm/send', {
     headers: {

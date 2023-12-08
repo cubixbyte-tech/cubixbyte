@@ -69,6 +69,10 @@ const ViewHolidays = () => {
 
   const [leaveDetail, setleaveDetail] = useState({})
   const [loading, setLoading] = useState(false)
+  const myUser = location.state;
+
+  console.log(myUser, 'here we go')
+
 
   useEffect(() => {
     getLeaveDetails()
@@ -270,15 +274,15 @@ const ViewHolidays = () => {
         console.log("vehicle", err);
       });
   };
-  const dateFormatChanger=(inputDate)=>{
-    const parts = inputDate?.split("-"); 
+  const dateFormatChanger = (inputDate) => {
+    const parts = inputDate?.split("-");
     const formattedDate = `${parts[2]}/${parts[1]}/${parts[0]}`;
     return formattedDate
-     }
-     const gussTheCount=(myArray)=>{
-     let res= myArray.filter((item)=>item.working_day=='1')
-     return res.length
-     }
+  }
+  const gussTheCount = (myArray) => {
+    let res = myArray.filter((item) => item.working_day == '1')
+    return res.length
+  }
   // console.log(location?.state?.state?.Obj)
   return (
     <div>
@@ -376,35 +380,35 @@ const ViewHolidays = () => {
                         <div className='row'>
                           <div className="card-spacer bg-white card-rounded col-md-12">
                             {/* calender part////// */}
-                          {
-                            PremissionChecker(user, "leave_application.action")
-                          ?
-                          <div className="card-toolbar">
-                              <Dropdown className="dropdown-inline" alignRight>
-                                <Dropdown.Toggle
-                                  id="dropdown-toggle-top"
-                                  as={DropdownCustomToggler}
-                                >
-                                  
-                                     
-                                      <i className="ki ki-bold-more-hor" /> 
-                                </Dropdown.Toggle>
-                                <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
-                                  <StatusDropdown
-                                    statusList={getstatus}
-                                    userId={id}
-                                    leaveApps={userLeaveApplications}
-                                    updateStatus={(arr) => setUserLeaveApplications(arr)}
-                                    reload={() => {
-                                      getLeavesApplications()
-                                      getLeaveDetails()
-                                    }}
-                                    item={item}
-                                    index={index}
-                                  />
-                                </Dropdown.Menu>
-                              </Dropdown>
-                            </div>:''}
+                            {
+                              PremissionChecker(user, "leave_application.action")
+                                ?
+                                <div className="card-toolbar">
+                                  <Dropdown className="dropdown-inline" alignRight>
+                                    <Dropdown.Toggle
+                                      id="dropdown-toggle-top"
+                                      as={DropdownCustomToggler}
+                                    >
+
+
+                                      <i className="ki ki-bold-more-hor" />
+                                    </Dropdown.Toggle>
+                                    <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
+                                      <StatusDropdown
+                                        statusList={getstatus}
+                                        userId={id}
+                                        leaveApps={userLeaveApplications}
+                                        updateStatus={(arr) => setUserLeaveApplications(arr)}
+                                        reload={() => {
+                                          getLeavesApplications()
+                                          getLeaveDetails()
+                                        }}
+                                        item={item}
+                                        index={index}
+                                      />
+                                    </Dropdown.Menu>
+                                  </Dropdown>
+                                </div> : ''}
 
                             <div className="row m-0">
                               <div className="col px-8 py-6 mr-8">
@@ -461,13 +465,13 @@ const ViewHolidays = () => {
                                   <div className='row ml-3'>
                                     {
                                       item.leaves && item?.leaves.map(leave => (
-                                        leave.working_day=="1" ?
-                                        <div className=' col-md-2'>
-                                          <p style={{ marginBottom: '0px' }}>{leave.duration}</p>
+                                        leave.working_day == "1" ?
+                                          <div className=' col-md-2'>
+                                            <p style={{ marginBottom: '0px' }}>{leave.duration}</p>
 
-                                          <b>{dateFormatChanger(leave.day)}</b>
-                                        </div>:
-                                        null
+                                            <b>{dateFormatChanger(leave.day)}</b>
+                                          </div> :
+                                          null
                                       ))
                                     }
 
@@ -517,7 +521,7 @@ const ViewHolidays = () => {
                             Name
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {userLeaveApplications.username}
+                            {myUser?.username}
                           </div>
                         </div>
                         <div className="col px-8 py-0 rolequie mt-2">
@@ -525,7 +529,7 @@ const ViewHolidays = () => {
                             Remaining Leaves
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {userLeaveApplications.remaining_leaves}
+                            {myUser?.remaining_leaves}
 
                           </div>
                         </div>
@@ -537,7 +541,7 @@ const ViewHolidays = () => {
                             Email
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {userLeaveApplications.email}
+                            {myUser?.email}
                           </div>
                         </div>
                         <div className="col px-8 py-2 rolequie">
@@ -545,7 +549,7 @@ const ViewHolidays = () => {
                             Contact
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {userLeaveApplications.contact}
+                            {myUser?.contact}
 
                           </div>
                         </div>
@@ -556,7 +560,7 @@ const ViewHolidays = () => {
                             Joined At
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {userLeaveApplications.employment_start_date}
+                            {myUser?.employment_start_date}
 
                           </div>
                         </div>
@@ -565,7 +569,7 @@ const ViewHolidays = () => {
                             Address
                           </div>
                           <div className="font-size-h5 font-weight-bolder">
-                            {userLeaveApplications.address}
+                            {myUser?.address}
 
                           </div>
                         </div>

@@ -19,7 +19,10 @@ import {
 } from "../../../_metronic/_partials/controls";
 import { useCustomersUIContext } from "../../modules/ECommerce/pages/customers/CustomersUIContext";
 import { baseUrl } from "../../../services/config";
-
+import toast from "react-hot-toast";
+import { toAbsoluteUrl } from "../../../_metronic/_helpers";
+import SVG from "react-inlinesvg";
+import {useHistory} from 'react-router-dom'
 
 
 export default function Dvla() {
@@ -33,24 +36,25 @@ export default function Dvla() {
 
   const [queryParams, setQueryParamsBase] = useState(initialFilter);
   const [addModal, setaddModal] = useState(false);
-  const [deleteModal, setdeleteModal] = useState(false);
+  const [buttonLoading, setButtonLoading] = useState(false);
   const [editModal, seteditModal] = useState(false);
   const [actionsLoading, setactionsLoading] = useState(false);
   const [brands, setBrands] = useState([])
   const [loading, setloading] = useState(false)
   const [editItem, setEditItem] = useState({})
   const customersUIContext = useCustomersUIContext();
-  const [SelectedId, setSelectedId] = useState('')
+  const [selectedId, setSelectedId] = useState('')
   const [usernameSearch, setusernameSearch] = useState('')
   const [emailsearch, setemailsearch] = useState('')
   const [role_name, setrole_name] = useState('')
+  const [confirmModal,setconfirmModel]=useState(false)
   const [selectedObj, setSelectedObj] = useState({})
 
   useEffect(() => {
     getAllBrands()
   }, [])
 
-
+const history=useHistory()
   const [roles, setRoles] = useState([])
 
   useEffect(() => {
@@ -84,7 +88,7 @@ export default function Dvla() {
 
   const getAllBrands = () => {
     setloading(true)
-    fetch(`${baseUrl}/mgmt/users`, {
+    fetch(`${baseUrl}/mgmt/users-with-license-check`, {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -96,10 +100,8 @@ export default function Dvla() {
 
       .then((data) => {
         setloading(false)
-        console.log("brands List", data.payload);
-        let filterd = data.payload.filter(item => item.ttc_check == true)
-        console.log(filterd)
-      const  result= filterd.map((item,i)=>{
+      
+      const  result= data.payload.map((item,i)=>{
         item['sr']=i+1
          return item
       }
@@ -117,15 +119,15 @@ export default function Dvla() {
     {
       dataField: "sr",
       text: "sr.no",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
 
 
     },
     {
-      dataField: "username",
+      dataField: "user.username",
       text: "Username",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     // {
@@ -144,16 +146,20 @@ export default function Dvla() {
     // },
 
     {
-      dataField: "email",
+      dataField: "user.email",
       text: "Email",
-      sort: true,
+      // sort: true,
       // sortCaret: sortCaret,
     },
     {
-      dataField: "ttc_verified",
+      dataField: "licence_check.total_points",
+      text: "Total Points",
+      // sort: true,
+      // sortCaret: sortCaret,
+    },
+    {
+      dataField: "user.ttc_verified",
       text: "TTC Verified",
-      sort: true,
-
       formatter: (row, cell) => (
         <span
           className={`label label-lg label-light-${getClassOrder(row)} label-inline`}
@@ -161,23 +167,33 @@ export default function Dvla() {
           {row ? "Yes" : "No"}
         </span>
       )
-      // sortCaret: sortCaret,
 
-    },
-    {
-      dataField: "contact",
-      text: "Contact number ",
-      sort: true,
-      // sortCaret: sortCaret,
-
-    },
-    {
-      dataField: "address",
-      text: "Home address",
-      sort: true,
-      // sortCaret: sortCaret,
-
-    },
+     },
+     {
+      dataField: "licence_check",
+      text: "Endorsements",
+      formatter: (row, cell) => (
+        <a
+        className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
+        onClick={() => history.push('/view-dvla',row)}
+      >
+        <span className="svg-icon svg-icon-md svg-icon-primary">
+        <SVG
+        title="View Endorsements"
+          src={toAbsoluteUrl("/media/svg/icons/Devices/Display2.svg")}
+        />
+      </span>
+      </a>
+      ),
+     },
+    // {
+    //   dataField: "contact",
+    //   text: "Contact number ",
+    // },
+    // {
+    //   dataField: "address",
+    //   text: "Home address",
+    // },
     // {
     //   dataField: "emergency_contact",
     //   text: "Emergency contact info",
@@ -192,31 +208,28 @@ export default function Dvla() {
     //   // sortCaret: sortCaret,
 
     // },
-    {
-      dataField: "role[0].name",
-      text: "Role",
-      sort: true,
-      // sortCaret: sortCaret,
-
-    },
     // {
-    //   dataField: "action",
-    //   text: "Actions",
-    //   formatter: columnFormatters.ActionsColumnFormatter2,
-    //   formatExtraData: {
-    //     openEditCustomerDialog: (item) => openEdit(item),
-    //     openDeleteCustomerDialog: (id) => {
-
-    //       setdeleteModal(true)
-    //       setSelectedId(id)
-    //     },
-    //   },
-    //   classes: "text-right pr-0",
-    //   headerClasses: "text-right pr-3",
-    //   style: {
-    //     minWidth: "100px",
-    //   },
+    //   dataField: "role[0].name",
+    //   text: "Role",
     // },
+    {
+      dataField: "Status",
+      text: "Approve",
+      formatter: columnFormatters.toggleFormatter,
+      formatExtraData: {
+        onStatusChange: (row) => {
+          console.log(row)
+          setSelectedId(row)
+          setconfirmModel(true)
+          // setdeleteModal(true)
+        },
+      },
+      classes: "text-right pr-0",
+      headerClasses: "text-right pr-3",
+      style: {
+        minWidth: "100px",
+      },
+    },
   ];
 
 
@@ -276,14 +289,41 @@ export default function Dvla() {
     const topicSearchData = text1 ? user?.username?.toLowerCase().includes(text1) : true;
     let text2 = emailsearch.toLowerCase()
     const appellantSearchData = text2 ? user?.email?.toLowerCase().includes(text2) : true;
-    let text3 = role_name.toLowerCase()
-    const sectionSearchData = text3 ? user?.role[0]?.name?.toLowerCase().includes(text3) : true;
+    // let text3 = role_name.toLowerCase()
+    // const sectionSearchData = text3 ? user?.role[0]?.name?.toLowerCase().includes(text3) : true;
     // let text4 = citationtext.toLowerCase()
     // const citationSearchData = text4 ? user?.citations_ref?.toLowerCase().includes(text4) : true;
-    return topicSearchData && appellantSearchData && sectionSearchData
+    return topicSearchData && appellantSearchData
   });
 
+const handleChangeStatus=()=>{
+  setButtonLoading(true)
+  fetch(`${baseUrl}/mgmt/change-dvla-status/${selectedId.user?.id}`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${authtoken}`,
+    },
+  })
+    .then((res) => res.json())
 
+    .then((data) => {
+  if(data.metadata){
+  setButtonLoading(false)
+    if(data.metadata.success){
+      setconfirmModel(false)
+
+      getAllBrands()
+      toast.success(data.metadata.message)
+    }
+  }
+    })
+    .catch((err) => {
+      setButtonLoading(false)
+      console.log(err);
+    });
+}
 
   return (
     <>
@@ -327,7 +367,7 @@ export default function Dvla() {
                   <b>Search</b> in email
                 </small>
               </div>
-              <div className="col-lg-2">
+              {/* <div className="col-lg-2">
                 <select
                   className="form-control"
                   placeholder="Filter by Role"
@@ -347,7 +387,7 @@ export default function Dvla() {
                 <small className="form-text text-muted">
                   <b>Filter</b> by Type
                 </small>
-              </div>
+              </div> */}
 
             </div>
 
@@ -383,7 +423,22 @@ export default function Dvla() {
           </CardBody>
         </>
       </Card>
-
+      <Modal
+        show={confirmModal}
+        centered
+        animation
+      >
+        <Modal.Header>
+          <Modal.Title>{selectedId.status==1 ? 'Disapprove':'Approve'}</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+        <p>Are you sure you want to <b>{selectedId.status==1 ? 'disapprove':'approve'}</b> this?</p>
+        </Modal.Body>
+        <Modal.Footer>
+          <button  onClick={() => setconfirmModel(false)} className="btn btn-light">Cancel</button>
+          <button disabled={buttonLoading} onClick={()=>handleChangeStatus()}  className="btn btn-primary">{selectedId.status==1 ? 'Disapprove':'Approve'}</button>
+        </Modal.Footer>
+      </Modal>
 
     </>
 

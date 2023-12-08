@@ -181,7 +181,7 @@ const Departments = () => {
                                 {
                                     groupList.length == 0 ?
                                         <div className='d-flex align-items-center justify-content-center flex-wrap'>
-                                            <span className='text-warning font-weight-bold'>No Shift scheduling</span>
+                                            <span className='text-warning font-weight-bold'>No Deparment Yet</span>
                                         </div>
                                         : null
                                 }

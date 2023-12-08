@@ -11,13 +11,15 @@ import { Checkbox, Divider } from 'antd';
 import { Input } from "../../../_metronic/_partials/controls";
 import { useEffect } from "react";
 import { useParams } from 'react-router-dom'
+import { PremissionChecker } from "../../../services/PremissionChecker";
+import { useSelector } from "react-redux";
 const AssignedModal = ({ visible, closeModel, item, reload,users }) => {
 const [usersList,setUsersList]=useState([])
 const authtoken = localStorage.getItem("userToken");
 const params = useParams()
 
 const { id, groupname } = params
-
+const user = useSelector(state => state.user.user)
 const [loading,setloading]=useState(false)
 const [assignedLoading,setAssignedLoading]=useState(false)
 useEffect(() => {
@@ -187,7 +189,7 @@ const assignUsersToGroup = () => {
                 
                 :
                 <>
-                          <Checkbox onChange={handleCheckAllChange}>Check All</Checkbox>
+                          <Checkbox checked={usersList.every(item => item.checked === true)} onChange={handleCheckAllChange}>Check All</Checkbox>
 
 <Divider />
 <div
@@ -216,13 +218,16 @@ const assignUsersToGroup = () => {
             <div onClick={closeModel} className="btn btn-danger ml-2">
                 Close
               </div>
+
+              {
+               PremissionChecker(user, 'file.assign_user') ?
               <button
                 onClick={assignUsersToGroup}
                 className="btn btn-primary"
                 disabled={assignedLoading}
               >
                 Assign
-              </button>
+              </button>:''}
               
               {/* <button onClick={closeModel} className="btn btn-danger">Close</button> */}
             </Modal.Footer>

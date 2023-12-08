@@ -21,6 +21,7 @@ import EditFileModal from '../../components/UploadFileModal/EditFileModal';
 import AssignedModal from '../../components/UploadFileModal/AssignedModal';
 import {BsFillArrowLeftCircleFill} from 'react-icons/bs'
 import {Link} from 'react-router-dom'
+import AssignedModal2 from '../../components/UploadFileModal/AssignedModal2';
 
 const { DirectoryTree } = Tree;
 
@@ -40,6 +41,7 @@ const ViewArea = () => {
     const fileInputRef = useRef(null);
     const [folderList, setFolderList] = useState([])
     const [selectedObject, setSelectedObject] = useState({})
+    const [selectedObject2, setSelectedObject2] = useState({})
     const [deleteModal, setdeleteModal] = useState(false)
     const [uploadModel, setUploadModel] = useState(false)
     const [editFileModel, setEditFileModel] = useState(false)
@@ -48,6 +50,7 @@ const ViewArea = () => {
     const [activeKey, setActiveKey] = useState('1')
     const [fileDeletetruer, setFileDeletetruer] = useState(false)
     const [assignedModal, setAssignedModal] = useState(false)
+    const [assignedModal2, setAssignedModal2] = useState(false)
     useEffect(() => {
         getFolders()
         getUsers()
@@ -132,28 +135,35 @@ const ViewArea = () => {
             <div
                 style={{ backgroundColor: selectedFile.id == item.id ? '#e0e0e0' : 'white' }}
                 className="file">
-                <span
-                    style={{ width: "53px" }}
+                    <div className='row'>
+                        <div className='col-md-7'>
+                        <div
                     onClick={() => {
                         setselectedFile(item)
                         setActiveKey('2')
                         // handleClick()
                     }}
-                >{item.title}</span>
-                <div>
+                >{item.title}</div>
+          
+                        </div>
+                        <div className='col-md-5 d-flex'>
+                {PremissionChecker(user, 'file.assigned_users')?
                     <span
                         onClick={() => {
                             setSelectedObject(item)
                             setAssignedModal(true)
                         }}
                         style={{ WebkitWritingMode: 'vertical-lr' }} className="icon">
-                        <UserSwitchOutlined size={50} style={{color:"orange"}} /></span>
+                        <UserSwitchOutlined size={50} style={{color:"orange"}} /></span>:''}
 
                     {PremissionChecker(user, 'file.update') && <span title='Edit File' onClick={() => fileEdit(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon'  style={{color:"blue"}}/></span>}
 
                     {PremissionChecker(user, 'file.delete') && <span title="Delete File" onClick={() => fileDelete(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><DeleteOutlined className='plusicon2'  style={{color:"red"}}/></span>}
 
                 </div>
+                    </div>
+             
+                
             </div>
         );
     };
@@ -211,12 +221,16 @@ const ViewArea = () => {
                     <>
                         <div className="folder">
                             {/* <div style={{ WebkitWritingMode: 'vertical-lr' }}><RightOutlined /></div> */}
-                            <div onClick={handleClick} className='col-md-6 d-flex align-items-center'>
+                            <div onClick={handleClick} className='col-md-8 d-flex'>
                                 <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{!isOpen ? <DownOutlined /> : <RightOutlined />}</div>
                                 <div className='mr-2' style={{ WebkitWritingMode: 'vertical-lr' }}>{!isOpen ? <FolderOpenOutlined /> : <FolderOutlined />}</div>
-                                <div className='col-md-12'>{title.length>6 ? title.slice(0,6)+'..':title}</div>
+                                <div className=''>{title}</div>
                             </div>
-                            <div className='col-md-6 d-flex align-items-center'>
+                            <div className='col-md-4 d-flex justify-content-end'>
+                            <div  onClick={() => {
+                                   setSelectedObject2(item)
+                                   setAssignedModal2(true)
+                            }} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><UserSwitchOutlined size={50} style={{color:"orange"}} /></div>
                                 {
                                     PremissionChecker(user, 'folder.update') &&
                                     <div title='Edit Folder' onClick={() => onEditClick(item)} style={{ WebkitWritingMode: 'vertical-lr' }} className="icon ml-2"><EditOutlined className='plusicon'  style={{color:"blue"}}/></div>
@@ -407,7 +421,7 @@ const ViewArea = () => {
                     <div className='row'>
                         <div style={{
                             borderRight: '1px solid black'
-                        }} className='col-md-3'>
+                        }} className='col-md-4'>
                             {
                                 PremissionChecker(user, 'folder.list') &&
 
@@ -418,7 +432,7 @@ const ViewArea = () => {
                                 </div>
                             }
                         </div>
-                        <div className='col-md-9'>
+                        <div className='col-md-8'>
                             <Tabs activeKey={activeKey} itemRef={tabRef} defaultActiveKey="1" onChange={onChange} >
                                 <TabPane tab="Users" key="1">
                                     <Statistics />
@@ -470,12 +484,18 @@ const ViewArea = () => {
                 item={selectedObject}
                 reload={getFolders}
             />
-            <AssignedModal
+          {assignedModal &&  <AssignedModal
                 closeModel={() => setAssignedModal(false)}
                 visible={assignedModal}
                 users={usersList}
                 item={selectedObject}
-            />
+            />}
+         {assignedModal2 &&   <AssignedModal2
+                closeModel={() => setAssignedModal2(false)}
+                visible={assignedModal2}
+                users={usersList}
+                item={selectedObject2}
+            />}
         </>
     )
 }

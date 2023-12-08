@@ -25,9 +25,9 @@ import set from "date-fns/fp/set/index.js";
 import collect from "collect.js";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
 import Drawer from "@material-ui/core/Drawer";
-import { Badge } from '@material-ui/core'
-import { MdPendingActions } from 'react-icons/md'
-import { useHistory } from 'react-router-dom'
+import { Badge } from "@material-ui/core";
+import { MdPendingActions } from "react-icons/md";
+import { useHistory } from "react-router-dom";
 import AllPendingLeaves from "../AllPendingLeaves/AllPendingLeaves";
 import { useSelector } from "react-redux";
 import { PremissionChecker } from "../../../services/PremissionChecker";
@@ -36,8 +36,7 @@ const AllHolidays = () => {
 
   const [drawerModal, setdrawerModal] = useState(false);
 
-
-  const history = useHistory()
+  const history = useHistory();
   const [value, setValue] = useState();
   const [getDays, setGetDays] = useState([]);
   const [tempList, settempList] = useState([]);
@@ -47,30 +46,27 @@ const AllHolidays = () => {
   const [dateIndexList, setdateIndexList] = useState([]);
   const [loading, setLoading] = useState(false);
   const [leaveTypes, setLeaveTypes] = useState([]);
-  const [selectedUser, setSelectedUser] = useState({})
+  const [selectedUser, setSelectedUser] = useState({});
   const [searchText, setSearchText] = useState("");
   const [isHighlighted, setIsHighlighted] = useState(false);
   const [selectedId, setSelectedId] = useState("");
 
   const [leaveDetails, setleaveDetails] = useState({});
 
-
-  const [searchLeave, setsearchLeave] = useState('')
-  const [searchRole, setsearchRole] = useState('')
-  const [counting, setCounting] = useState(false)
+  const [searchLeave, setsearchLeave] = useState("");
+  const [searchRole, setsearchRole] = useState("");
+  const [counting, setCounting] = useState(false);
   const [usersList, setUsersList] = useState([]);
   const [roles, setroles] = useState([]);
-
+  const [oldLink, setOldLink] = useState("");
+  const [oldDate, setOldDate] = useState("");
   useEffect(() => {
     getAllBrands();
     getAllRoles();
-    getAllBrands2()
+    getAllBrands2();
   }, []);
 
-
-
   const getAllBrands2 = () => {
-
     fetch(`${baseUrl}/mgmt/leave-applications`, {
       method: "GET",
       headers: {
@@ -82,13 +78,15 @@ const AllHolidays = () => {
       .then((res) => res.json())
 
       .then((data) => {
-
         console.log("brands List", data.payload);
-        let filterd = data.payload.filter(item => item.leave_applications.some(application => application.status === "PENDING"));
-        setCounting(filterd.length)
+        let filterd = data.payload.filter((item) =>
+          item.leave_applications.some(
+            (application) => application.status === "PENDING"
+          )
+        );
+        setCounting(filterd.length);
       })
       .catch((err) => {
-
         console.log(err);
       });
   };
@@ -111,6 +109,10 @@ const AllHolidays = () => {
         console.log(err);
       });
   };
+
+  console.log("oldDate", oldDate);
+  console.log("oldlink", oldLink);
+
   const getAllRoles = () => {
     fetch(`${baseUrl}/mgmt/roles`, {
       method: "GET",
@@ -133,13 +135,19 @@ const AllHolidays = () => {
   const [currentUserLeaves, setCurrentUserLeaves] = useState([]);
 
   useEffect(() => {
+    // if(oldDate){
+
+    // }
     let d = new Date();
     var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2);
     var curr_date = ("0" + d.getDate()).slice(-2);
     let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`;
 
-    let url = `${baseUrl}/mgmt/leave-calendar`;
+    console.log("useefff?????", enddate);
 
+    let url = `${baseUrl}/mgmt/leave-calendar`;
+    setOldLink(url);
+    setOldDate(enddate);
     getHolidaysCalendar(enddate, url);
     getLeavesTypes();
   }, []);
@@ -156,13 +164,16 @@ const AllHolidays = () => {
   };
 
   const getHolidaysCalendar = (apidate, url) => {
-    console.log("ye call huya?");
-    let year = new Date().getFullYear();
-    let month = new Date().getMonth();
+    console.log("ye call huya?", apidate);
+    console.log("ye call huya?",);
+
+    let year = new Date(apidate).getFullYear();
+    let month = new Date(apidate).getMonth();
 
     const date = new Date(year, month, 1);
 
     let d = new Date();
+
     var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2);
     var curr_date = ("0" + d.getDate()).slice(-2);
     let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`;
@@ -181,12 +192,12 @@ const AllHolidays = () => {
       date.setDate(date.getDate() + 1);
       customDateArray2.push(moment(date).format("YYYY-MM-DD"));
     }
-    
+
     console.log("arrayyyy ===>", customDateArray);
     setGetDays(customDateArray);
     setdateIndexList(customDateArray2);
 
-    console.log("customDateArray", customDateArray)
+    console.log("customDateArray", customDateArray);
     setGetDays(customDateArray);
     console.log(apidate, "this is api");
     setcurrenetSelectedDate(apidate);
@@ -194,7 +205,7 @@ const AllHolidays = () => {
     const first = `${url}/${apidate}`;
     const onPaginate = url;
 
-    fetch(url?.includes("page") ? onPaginate : first, {
+    fetch(url.includes('page') ? onPaginate : first, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -203,12 +214,14 @@ const AllHolidays = () => {
       .then((res) => res.json())
       .then((data) => {
         if (data.metadata.success) {
-          const transformedArr = data.payload.data.map(user => {
-            user.leaves=user.leaves.filter((item)=>item.leave_application_status.status!="REJECTED")
+          const transformedArr = data.payload.data.map((user) => {
+            user.leaves = user.leaves.filter(
+              (item) => item.leave_application_status.status != "REJECTED"
+            );
             return user;
           });
           let newData = transformedArr;
-          console.log(newData,"new Data")
+          console.log(newData, "new Data");
           data.payload.data.map((userone, userIndex) => {
             userone["thisLeaves"] = userone?.leaves?.reduce(function (
               map,
@@ -252,9 +265,8 @@ const AllHolidays = () => {
   // const getStatus
 
   useEffect(() => {
-    getDaysFunction()
+    getDaysFunction();
   }, []);
-
 
   const getDaysFunction = () => {
     let year = new Date().getFullYear();
@@ -284,13 +296,9 @@ const AllHolidays = () => {
     console.log("arrayyyy ===>", customDateArray);
     setGetDays(customDateArray);
     setdateIndexList(customDateArray2);
-  }
+  };
 
-
-
-
-  console.log("getDays", getDays)
-
+  console.log("getDays", getDays);
 
   //get particular leaves according to user
 
@@ -383,11 +391,23 @@ const AllHolidays = () => {
   };
 
   const onPaginate = (link) => {
-    console.log(link.url);
-    getDaysFunction()
-    var date = link.url.split("/").pop();
-    getHolidaysCalendar(date, link.url);
 
+    const dateRegex = /\/(\d{4}-\d{2}-\d{2})\//;
+
+    const match = link.url.match(dateRegex);
+    const extractedDate = match ? match[1] : null;
+    setOldLink(link);
+    // getDaysFunction();
+    var date = link.url.split("/").pop().slice(0,10);
+
+    setOldLink(link.url);
+    setOldDate(date);
+    console.log("onpaginate", date)
+    getHolidaysCalendar(date, link.url);
+  };
+
+  const reloader = () => {
+    getHolidaysCalendar(oldDate, oldLink);
   };
 
   // const dataSearch = brands.filter((user) => {
@@ -462,7 +482,6 @@ const AllHolidays = () => {
   }
 
   const onChangeType = (leaveType, roleId) => {
-
     setLoading(true);
     fetch(
       `${baseUrl}/mgmt/leave-calendar/${currenetSelectedDate}?leave_type_id=${leaveType}&role_id=${roleId}`,
@@ -529,7 +548,7 @@ const AllHolidays = () => {
   };
 
   const getLeaveDetails = (user) => {
-    setSelectedUser(user)
+    setSelectedUser(user);
     console.log(user);
     if (usersList.length > 0) {
       // const found = usersList.find(item => item.first_name == user.first_name && item.last_name == user.last_name)
@@ -560,6 +579,8 @@ const AllHolidays = () => {
     var curr_date = ("0" + d.getDate()).slice(-2);
     let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`;
     setValue(new Date());
+    setOldLink(url);
+    setOldDate(enddate);
     getHolidaysCalendar(enddate, url);
   };
 
@@ -579,134 +600,133 @@ const AllHolidays = () => {
 
   const getNumberofdays = (st, ed) => {
     const oneDay = 24 * 60 * 60 * 1000;
-    const startParts = st.split('/');
-    const endParts = ed.split('/');
+    const startParts = st.split("/");
+    const endParts = ed.split("/");
 
-    const start = new Date(`20${startParts[2]}`, startParts[1] - 1, startParts[0]);
+    const start = new Date(
+      `20${startParts[2]}`,
+      startParts[1] - 1,
+      startParts[0]
+    );
     const end = new Date(`20${endParts[2]}`, endParts[1] - 1, endParts[0]);
 
     // Calculate the difference in days
     const diffDays = Math.round(Math.abs((end - start) / oneDay)) + 1;
 
     return diffDays;
-
-  }
-  const user = useSelector(state => state.user.user)
+  };
+  const user = useSelector((state) => state.user.user);
 
   return (
     <>
       <div className="row">
-
         <div className="col-md-9">
+          {PremissionChecker(user, "leave_calendar.show") ? (
+            <Paper
+              style={{
+                marginTop: "10px",
+                marginBottom: "10px",
+                padding: "15px",
+              }}
+            >
+              <div className="row">
+                <div className="col-md-3">
+                  <MuiPickersUtilsProvider utils={DateFnsUtils}>
+                    <DatePicker
+                      views={["month", "year"]}
+                      label="Year and Month"
+                      // minDate={new Date("2012-03-01")}
+                      // maxDate={new Date()}
+                      value={value}
+                      onChange={(dateee) => {
+                        setValue(dateee);
+                        console.log("date===>", dateee);
+                        let year = new Date(dateee).getFullYear();
+                        let month = new Date(dateee).getMonth();
 
-          {
-            PremissionChecker(user, "leave_calendar.show") ?
-              <Paper
-                style={{ marginTop: "10px", marginBottom: "10px", padding: "15px" }}
-              >
-                <div className="row">
-                  <div className="col-md-3">
-                    <MuiPickersUtilsProvider utils={DateFnsUtils}>
-                      <DatePicker
-                        views={["month","year"]}
-                        label="Year and Month"
-                        // minDate={new Date("2012-03-01")}
-                        // maxDate={new Date()}
-                        value={value}
-                        onChange={(dateee) => {
-                          setValue(dateee);
-                          console.log("date===>", dateee);
-                          let year = new Date(dateee).getFullYear();
-                          let month = new Date(dateee).getMonth();
+                        const date = new Date(year, month, 1);
+                        // get Data from api
 
-                          const date = new Date(year, month, 1);
-                          // get Data from api
+                        let d = new Date(dateee);
+                        var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2);
+                        var curr_date = ("0" + d.getDate()).slice(-2);
+                        let ddd = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`;
 
-                          let d = new Date(dateee);
-                          var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2);
-                          var curr_date = ("0" + d.getDate()).slice(-2);
-                          let ddd = `${new Date(
-                            d
-                          ).getFullYear()}-${curr_moth}-${curr_date}`;
+                        let url = `${baseUrl}/mgmt/leave-calendar`;
 
+                        setOldLink(url);
+                        setOldDate(ddd);
+                        getHolidaysCalendar(ddd, url);
 
-                          let url = `${baseUrl}/mgmt/leave-calendar`;
+                        const dates = [];
 
+                        while (date.getMonth() === month) {
+                          dates.push({
+                            date: new Date(date).getDate(),
+                            day: moment(date).format("dd"),
+                            leave: 0,
+                            fulldate: moment(date).format("YYYY-MM-DD"),
+                          });
+                          date.setDate(date.getDate() + 1);
+                        }
 
-                          getHolidaysCalendar(ddd, url);
-
-                          const dates = [];
-
-                          while (date.getMonth() === month) {
-                            dates.push({
-                              date: new Date(date).getDate(),
-                              day: moment(date).format("dd"),
-                              leave: 0,
-                              fulldate: moment(date).format("YYYY-MM-DD"),
-                            });
-                            date.setDate(date.getDate() + 1);
-                          }
-
-                          console.log("arrayyyy ===>", dates);
-                          setGetDays(dates);
-                        }}
-                        renderInput={(params) => (
-                          <TextField {...params} helperText={null} />
-                        )}
-                      />
-                    </MuiPickersUtilsProvider>
-                  </div>
-
-                  <div className="col-md-3">
-                    <small className="form-text text-muted">
-                      <b>Filter</b> by holiday Type
-                    </small>
-                    <select
-                      className="form-control"
-                      placeholder="Filter by Role"
-                      name="type"
-                      onChange={(e) => {
-                        onChangeType(e.target.value, searchRole);
-                        setsearchLeave(e.target.value)
-
+                        console.log("arrayyyy ===>", dates);
+                        setGetDays(dates);
                       }}
-                      value={searchLeave}
-                    >
-                      <option value="">All</option>
-                      {leaveTypes &&
-                        leaveTypes.map((statu) => (
-                          <option key={statu.id} value={statu.id}>
-                            {statu.name}
-                          </option>
-                        ))}
-                    </select>
-                  </div>
-                  <div className="col-md-3">
-                    <small className="form-text text-muted">
-                      <b>Filter</b> by Roles
-                    </small>
-                    <select
-                      className="form-control"
-                      placeholder="Filter by Role"
-                      name="type"
-                      onChange={(e) => {
-                        onChangeType(searchLeave, e.target.value);
-                        setsearchRole(e.target.value)
+                      renderInput={(params) => (
+                        <TextField {...params} helperText={null} />
+                      )}
+                    />
+                  </MuiPickersUtilsProvider>
+                </div>
 
-
-                      }}
-                      value={searchRole}
-                    >
-                      <option value="">All</option>
-                      {roles &&
-                        roles.map((rol) => (
-                          <option key={rol.id} value={rol.id}>
-                            {rol.name}
-                          </option>
-                        ))}
-                    </select>
-                  </div>
-                  {/* 
+                <div className="col-md-3">
+                  <small className="form-text text-muted">
+                    <b>Filter</b> by holiday Type
+                  </small>
+                  <select
+                    className="form-control"
+                    placeholder="Filter by Role"
+                    name="type"
+                    onChange={(e) => {
+                      onChangeType(e.target.value, searchRole);
+                      setsearchLeave(e.target.value);
+                    }}
+                    value={searchLeave}
+                  >
+                    <option value="">All</option>
+                    {leaveTypes &&
+                      leaveTypes.map((statu) => (
+                        <option key={statu.id} value={statu.id}>
+                          {statu.name}
+                        </option>
+                      ))}
+                  </select>
+                </div>
+                <div className="col-md-3">
+                  <small className="form-text text-muted">
+                    <b>Filter</b> by Roles
+                  </small>
+                  <select
+                    className="form-control"
+                    placeholder="Filter by Role"
+                    name="type"
+                    onChange={(e) => {
+                      onChangeType(searchLeave, e.target.value);
+                      setsearchRole(e.target.value);
+                    }}
+                    value={searchRole}
+                  >
+                    <option value="">All</option>
+                    {roles &&
+                      roles.map((rol) => (
+                        <option key={rol.id} value={rol.id}>
+                          {rol.name}
+                        </option>
+                      ))}
+                  </select>
+                </div>
+                {/* 
               <div className="col-md-3">
                 <div className="pending__card" onClick={() => history.push('/allpendingleaves')}>
                   <div className="left-side">
@@ -730,146 +750,160 @@ const AllHolidays = () => {
                 </div>
               </div> */}
 
-                  <div className="col-md-5 d-flex justify-content-end">
-                    <div className="m-3">
-                      <b>Annual leave:</b>
-                      <GiPalmTree className="ml-2" size={25} color="green" />
-                    </div>
-                    <div className="m-3">
-                      <b>Sickness:</b>
-                      <BsFillCircleFill className="ml-2" size={25} color="#FF6771" />
-                    </div>
-                    <div className="m-3">
-                      <b>Lateness:</b>
-                      <BsCircleHalf className="ml-2" size={25} color="#FF6771" />
-                    </div>
-                    <div className="m-3">
-                      <b>Pending:</b>
-                      <MdPendingActions className="ml-2" size={25} color="#FFAC1C" />
-                    </div>
+                <div className="col-md-5 d-flex justify-content-end">
+                  <div className="m-3">
+                    <b>Annual leave:</b>
+                    <GiPalmTree className="ml-2" size={25} color="green" />
                   </div>
-
-                  <div
-                    style={{ cursor: "pointer" }}
-                    onClick={() => clearFilter()}
-                    className="col-md-2 mt-3"
-                  >
-                    <strong className="form-text text-muted">Clear filter</strong>
+                  <div className="m-3">
+                    <b>Sickness:</b>
+                    <BsFillCircleFill
+                      className="ml-2"
+                      size={25}
+                      color="#FF6771"
+                    />
                   </div>
-                </div>
-
-                <div className="row mt-3">
-                  <div
-                    className="col-md-2"
-                    style={{ display: "flex", alignItems: "center" }}
-                  >
-                    <h3 style={{ color: "#C6C5C9" }}>Users</h3>
+                  <div className="m-3">
+                    <b>Lateness:</b>
+                    <BsCircleHalf className="ml-2" size={25} color="#FF6771" />
                   </div>
-                  <div className="col-md-10 d-flex">
-                    {getDays.map((dayo, i) => (
-                      <div
-                        onClick={() => onDayClick(dayo, i)}
-                        style={{ cursor: "pointer" }}
-                        className={`box ${dayo.fulldate == selectedId ? "boxOuter" : ""
-                          }`}
-                      >
-                        {/* <span className="">{dayo.day}</span> */}
-                        <p style={{ marginBottom: 0 }}>{dayo.date}</p>
-                        <b>{dayo.day}</b>
-                        {/* <span className="tableDays text-black">{dayo.date}</span> */}
-                      </div>
-                    ))}
+                  <div className="m-3">
+                    <b>Pending:</b>
+                    <MdPendingActions
+                      className="ml-2"
+                      size={25}
+                      color="#FFAC1C"
+                    />
                   </div>
                 </div>
 
-                {loading ? (
-                  <div className="d-flex align-items-center justify-content-center mt-4">
-                    <Spinner animation="border" />
-                  </div>
-                ) : (
-                  holidaysList.map((user, i) => {
-                    return (
-                      <div className="row">
-                        {/* {
+                <div
+                  style={{ cursor: "pointer" }}
+                  onClick={() => clearFilter()}
+                  className="col-md-2 mt-3"
+                >
+                  <strong className="form-text text-muted">Clear filter</strong>
+                </div>
+              </div>
+
+              <div className="row mt-3">
+                <div
+                  className="col-md-2"
+                  style={{ display: "flex", alignItems: "center" }}
+                >
+                  <h3 style={{ color: "#C6C5C9" }}>Users</h3>
+                </div>
+                <div className="col-md-10 d-flex">
+                  {getDays.map((dayo, i) => (
+                    <div
+                      onClick={() => onDayClick(dayo, i)}
+                      style={{ cursor: "pointer" }}
+                      className={`box ${dayo.fulldate == selectedId ? "boxOuter" : ""
+                        }`}
+                    >
+                      {/* <span className="">{dayo.day}</span> */}
+                      <p style={{ marginBottom: 0 }}>{dayo.date}</p>
+                      <b>{dayo.day}</b>
+                      {/* <span className="tableDays text-black">{dayo.date}</span> */}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {loading ? (
+                <div className="d-flex align-items-center justify-content-center mt-4">
+                  <Spinner animation="border" />
+                </div>
+              ) : (
+                holidaysList.map((user, i) => {
+                  return (
+                    <div className="row">
+                      {/* {
                     user.leaves.length > 0 ? */}
-                        <div
-                          style={{ cursor: "pointer" }}
-                          onClick={() => getLeaveDetails(user)}
-                          className="col-md-2 d-flex align-items-center user-box"
-                        >
-                          <h3>{user.first_name}</h3>
-                        </div>
-                        {/* : null
+                      <div
+                        style={{ cursor: "pointer" }}
+                        onClick={() => getLeaveDetails(user)}
+                        className="col-md-2 d-flex align-items-center user-box"
+                      >
+                        <h3>{user.first_name}</h3>
+                      </div>
+                      {/* : null
 
                   } */}
-                        <div className="col-md-10 d-flex">
-                          {getDays.map((date, dateIndex) => {
-                            if (user.thisLeaves.length > 0) {
-                              if (user.thisLeaves.includes(date.fulldate)) {
-                                return (
-                                  <OverlayTrigger
-                                    key={date.id}
-                                    placement={"top"}
-                                    overlay={
-                                      <Tooltip id={`tooltip-${date.fulldate}`}>
-                                        <strong>
-                                          {date.fulldate}{" "}
-                                          {
-                                            getTypeForLeave(user.leaves, date.fulldate)
-                                              .type.name
-                                          }
-                                          {
-                                            getTypeForLeave(user.leaves, date.fulldate)?.leave_application_status?.status == 'PENDING' ?
-                                              <b className="fw-bold">(Pending)</b>
-
-                                              : null}
-
-                                        </strong>
-                                      </Tooltip>
-                                    }
-                                  >
-                                    <div className="box">
-                                      {
-                                        getTypeForLeave(user.leaves, date.fulldate)?.leave_application_status?.status == 'PENDING' ?
-                                          <MdPendingActions size={25} color="#FFAC1C" />
-
-                                          :
-                                          <img
-                                            height={20}
-                                            width={20}
-                                            src={
-                                              getTypeForLeave(user.leaves, date.fulldate)
-                                                .type.icon_url
-                                            }
-                                          />
-                                      }
-                                    </div>
-                                  </OverlayTrigger>
-                                );
-                              } else {
-                                return <div className="box"></div>;
-                              }
+                      <div className="col-md-10 d-flex">
+                        {getDays.map((date, dateIndex) => {
+                          if (user.thisLeaves.length > 0) {
+                            if (user.thisLeaves.includes(date.fulldate)) {
+                              return (
+                                <OverlayTrigger
+                                  key={date.id}
+                                  placement={"top"}
+                                  overlay={
+                                    <Tooltip id={`tooltip-${date.fulldate}`}>
+                                      <strong>
+                                        {date.fulldate}{" "}
+                                        {
+                                          getTypeForLeave(
+                                            user.leaves,
+                                            date.fulldate
+                                          ).type.name
+                                        }
+                                        {getTypeForLeave(
+                                          user.leaves,
+                                          date.fulldate
+                                        )?.leave_application_status?.status ==
+                                          "PENDING" ? (
+                                          <b className="fw-bold">(Pending)</b>
+                                        ) : null}
+                                      </strong>
+                                    </Tooltip>
+                                  }
+                                >
+                                  <div className="box">
+                                    {getTypeForLeave(user.leaves, date.fulldate)
+                                      ?.leave_application_status?.status ==
+                                      "PENDING" ? (
+                                      <MdPendingActions
+                                        size={25}
+                                        color="#FFAC1C"
+                                      />
+                                    ) : (
+                                      <img
+                                        height={20}
+                                        width={20}
+                                        src={
+                                          getTypeForLeave(
+                                            user.leaves,
+                                            date.fulldate
+                                          ).type.icon_url
+                                        }
+                                      />
+                                    )}
+                                  </div>
+                                </OverlayTrigger>
+                              );
+                            } else {
+                              return <div className="box"></div>;
                             }
-                          })}
-                        </div>
+                          }
+                        })}
                       </div>
-                    );
-                  })
-                )}
-                {/* NOw we will check if item is already exits in array then show box otherwise show date */}
+                    </div>
+                  );
+                })
+              )}
+              {/* NOw we will check if item is already exits in array then show box otherwise show date */}
 
-                <UsePagination links={links} onPaginate={onPaginate} />
-              </Paper> :
-
-              <Paper className="notPermission">
-                <Empty description="Do not have permission" />
-              </Paper>
-          }
-
-
+              <UsePagination links={links} onPaginate={onPaginate} />
+            </Paper>
+          ) : (
+            <Paper className="notPermission">
+              <Empty description="Do not have permission" />
+            </Paper>
+          )}
         </div>
         <div className="col-md-3">
-          <AllPendingLeaves />
+          <AllPendingLeaves reloader={reloader} />
         </div>
       </div>
       <Drawer
@@ -878,7 +912,14 @@ const AllHolidays = () => {
         onClose={() => setdrawerModal(false)}
       >
         <div style={{ width: "400px" }}>
-          <button onClick={() => history.push(`/view-holiday/${selectedUser.id}`)} className="btn btn-primary">Leave Applications</button>
+          <button
+            onClick={() =>
+              history.push(`/view-holiday/${selectedUser.id}`, selectedUser)
+            }
+            className="btn btn-primary"
+          >
+            Leave Applications
+          </button>
           <div
             className="row"
             style={{ justifyContent: "flex-end", margin: 10 }}
@@ -923,10 +964,22 @@ const AllHolidays = () => {
                           <div className="col-md-8 text-left pt-2">
                             <p>
                               {/* Duration: */}
-                              <b>{getNumberofdays(leav.start_date, leav.end_date)} {getNumberofdays(leav.start_date, leav.end_date) == 1 ? 'day' : 'days'}</b>
+                              <b>
+                                {getNumberofdays(
+                                  leav.start_date,
+                                  leav.end_date
+                                )}{" "}
+                                {getNumberofdays(
+                                  leav.start_date,
+                                  leav.end_date
+                                ) == 1
+                                  ? "day"
+                                  : "days"}
+                              </b>
                               {/* &nbsp; {leav.start_date} to {leav.end_date} */}
-                              <p>{leav.start_date} to {leav.end_date}</p>
-
+                              <p>
+                                {leav.start_date} to {leav.end_date}
+                              </p>
                             </p>
                             <p style={{ marginBottom: "0" }}>
                               {leav?.type?.name}
@@ -948,7 +1001,6 @@ const AllHolidays = () => {
                             </p>
                           </div>
                         </div>
-
                       </div>
                     </CardContent>
                   </Card>
