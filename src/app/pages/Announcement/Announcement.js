@@ -228,7 +228,7 @@ const oppner=(type)=>{
                             {item.title.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
                           </Typography>
                           <Tooltip placement="top" title={item?.description}>
-                            <Typography style={{ width: "fit-content" }}>{item?.description.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}</Typography>
+                            <Typography style={{ width: "fit-content" }}>{item?.description?.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}</Typography>
                           </Tooltip>
 
                         </CardContent>
