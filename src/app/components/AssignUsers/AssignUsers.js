@@ -87,51 +87,10 @@ const AssignUsers = ({
     };
 
 
-    useEffect(() => {
-        getDepartments()
-    }, [])
 
 
-    const getDepartments = () => {
-        fetch(`${baseUrl}/mgmt/departments`, {
-            method: "GET",
-            headers: {
-                // Accept: "application/json",
-                // "Content-Type": "application/json",
-                Authorization: `Bearer ${authtoken}`,
-            },
-        })
-            .then((res) => res.json())
-            .then((data) => {
-                // setUsersList(data.payload);
-                // setDepartments(data.payload)
-                let dummy = []
-                for (let i = 0; i < data.payload.length; i++) {
-                    dummy[i] = data.payload[i].id
-                }
-                // console.log(dummy,"this is dummy")
-                // console.log(array,"yaha per userlist")
-                // let arr=[70,21]
-                let checkboxes = data.payload;
-                data.payload.map((item, index) => {
-                    // if (dummy.includes(item.id)) {
-                    //     item["checked"] = true;
-                    //     item["selected"] = true;
-                    //     checkboxes[index] = item;
-                    // } else {
-                    item["checked"] = false;
-                    item["selected"] = false;
-                    checkboxes[index] = item;
-                    // }
-                });
-                setDepartments(checkboxes)
 
-            })
-            .catch((err) => {
-                setloading(false)
-                console.log(err);
-            });
-    }
+
 
 
 
@@ -140,7 +99,7 @@ const AssignUsers = ({
         if (rotaId) {
             getAllUsers()
         }
-    }, [rotaId])
+    }, [visible])
 
 
 
@@ -203,8 +162,15 @@ const AssignUsers = ({
                     }
                 });
                 console.log(checkboxes, "checkbox")
+                const trueItemIndexarray=checkboxes.map((item)=>{
+                    if(item.checked){
+                        return item.id
+                    }
+                })
+            
+                getDepartments(trueItemIndexarray)
+             
                 setUsersList(checkboxes)
-                setloading(false)
 
 
             })
@@ -212,13 +178,63 @@ const AssignUsers = ({
                 console.log(err);
             });
     };
-    console.log("ye selected", usersList);
+  
+    const getDepartments = (trueItemIndexarray) => {
+        fetch(`${baseUrl}/mgmt/departments`, {
+            method: "GET",
+            headers: {
+                // Accept: "application/json",
+                // "Content-Type": "application/json",
+                Authorization: `Bearer ${authtoken}`,
+            },
+        })
+            .then((res) => res.json())
+            .then((data) => {
+                // setUsersList(data.payload);
+                // setDepartments(data.payload)
+                let dummy = []
+                for (let i = 0; i < data.payload.length; i++) {
+                    dummy[i] = data.payload[i].id
+                }
+                // console.log(dummy,"this is dummy")
+                // console.log(array,"yaha per userlist")
+                // let arr=[70,21]
+                let checkboxes = data.payload;
+                // data.payload.map((item, index) => {
+                   
+                //     item["checked"] = false;
+                //     item["selected"] = false;
+                //     checkboxes[index] = item;
+            
+                // });
+                data.payload.map((item, index) => {
+                    const result=item.users.every(item =>trueItemIndexarray.includes(item.id))
+                   if(result){
+                    item["checked"] = true;
+                    item["selected"] = true;
+                    checkboxes[index] = item;
+                   }else{
+                    item["checked"] = false;
+                    item["selected"] = false;
+                    checkboxes[index] = item;
+                   }
+                   
+                });
+                console.log(checkboxes,"=====>>>>>>>")
+                setDepartments(checkboxes)
+                setloading(false)
 
+            })
+            .catch((err) => {
+                setloading(false)
+                console.log(err);
+            });
+    }
     const assignUsersToGroup = () => {
 
 
         let selectedDepartments = departments.filter(deprt => deprt.checked == true)
-
+        console.log(selectedDepartments,"selected")
         const allUsers = selectedDepartments.reduce((acc, obj) => {
             const userList = obj.users || []; // Get the 'users' list from each object
             return acc.concat(userList); // Concatenate the user list to the final list
@@ -322,6 +338,25 @@ const AssignUsers = ({
             const newData = [...prevData];
             const itemIndex = newData.findIndex(item => item.id === itemId);
             newData[itemIndex].checked = !newData[itemIndex].checked;
+            const trueItemIndexarray=newData.map((item)=>{
+                if(item.checked){
+                    return item.id
+                }
+            })
+            departments.map((item, index) => {
+                const result=item.users.every(item =>trueItemIndexarray.includes(item.id))
+               if(result){
+                item["checked"] = true;
+                item["selected"] = true;
+                departments[index] = item;
+               }else{
+                item["checked"] = false;
+                item["selected"] = false;
+                departments[index] = item;
+               }
+               
+            });
+            setDepartments(departments)
             return newData;
         });
     };
@@ -331,6 +366,29 @@ const AssignUsers = ({
             const newData = [...prevData];
             const itemIndex = newData.findIndex(item => item.id === itemId);
             newData[itemIndex].checked = !newData[itemIndex].checked;
+            const trueItemIndexarray=newData[itemIndex].users.map((item)=>{
+                    return item.id
+            })
+            if(newData[itemIndex].checked==true){
+                console.log("ya chala????")
+                usersList.map((item, index) => {
+                   if(trueItemIndexarray.includes(item.id)){
+                    item["checked"] = true;
+                    item["selected"] = true;
+                    usersList[index] = item;
+                   }
+                });
+                setUsersList(usersList)
+            }else{
+                usersList.map((item, index) => {
+                    if(trueItemIndexarray.includes(item.id)){
+                     item["checked"] = false;
+                     item["selected"] = false;
+                     usersList[index] = item;
+                    }
+                 });
+                 setUsersList(usersList)
+            }
             return newData;
         });
     };
@@ -344,8 +402,8 @@ const AssignUsers = ({
             return newData;
         });
     };
-    console.log(UsersList, "this is userlist ")
 
+    console.log(departments,"here it is??/")
 
     return (
         <Modal

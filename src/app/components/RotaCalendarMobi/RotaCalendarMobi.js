@@ -354,6 +354,26 @@ function RotaCalendarMobi({ rotaId }) {
       .then((data) => {
         console.log("api list", data.payload);
         setDataPayload(data.payload);
+        let newUsers = data.payload.users;
+        
+        console.log("isItIs",data.payload)
+        data.payload.users.map((userone, userIndex) => {
+          userone["work"] = {
+            friday: 1,
+            monday: 1,
+            total_weekly_working_hours: "6",
+            tuesday: 1,
+            wednesday: 0,
+            tuesday: 1,
+            saturday: 0,
+            sunday: 0,
+          };
+          userone["color"] = Math.floor(Math.random() * 16777215).toString(16);
+          userone["name"] = `${userone.first_name} ${userone.last_name}`;
+          newUsers[userIndex] = userone;
+        });
+        console.log("newUsers", newUsers);
+        setUsersList(newUsers);
         // const eventsArray = data.payload.flatMap(user => {
         //     const shifts = (user.rota_shifts.length > 0 && user.rota_shifts[0].shifts) || [];
         //     return shifts.map(shift => ({
@@ -452,29 +472,14 @@ function RotaCalendarMobi({ rotaId }) {
         setholidaysColor(newArr.concat(holidays2));
 
         console.log("invalid array", holidays2.concat(newArr));
-        let newUsers = data.payload.users;
-        console.log("newUsers", newUsers);
-        data.payload.users.map((userone, userIndex) => {
-          userone["work"] = {
-            friday: 1,
-            monday: 1,
-            total_weekly_working_hours: "6",
-            tuesday: 1,
-            wednesday: 0,
-            tuesday: 1,
-            saturday: 0,
-            sunday: 0,
-          };
-          userone["color"] = Math.floor(Math.random() * 16777215).toString(16);
-          userone["name"] = `${userone.first_name} ${userone.last_name}`;
-          newUsers[userIndex] = userone;
-        });
+    
+ 
 
         console.log("ye shifts hain", newShifts);
         console.log("ye users hain", newUsers);
         setTestUser(newUsers)
         setEventList(newShifts);
-        setUsersList(newUsers);
+      
         setTagLoading(false)
         setIsLoading(false);
         whyNotWorking()
@@ -1855,6 +1860,7 @@ function RotaCalendarMobi({ rotaId }) {
     setSelectedTemplate("");
     setIsDrawerOpen(false);
   }
+  console.log(usersList,"here is the list")
 
   return (
     <div className="">
