@@ -1,7 +1,4 @@
-// Form is based on Formik
-// Data validation is based on Yup
-// Please, be familiar with article first:
-// https://hackernoon.com/react-form-validation-with-formik-and-yup-8b76bda62e10
+
 import React from "react";
 import { Modal, Spinner } from "react-bootstrap";
 import { Formik, Form, Field } from "formik";
@@ -9,21 +6,19 @@ import * as Yup from "yup";
 import {
   Input,
   DatePickerField,
-  TextArea,
+  AntDatePicker,
 } from "../../../_metronic/_partials/controls";
 import { baseUrl } from "../../../services/config";
 import { useState, useEffect } from "react";
-import {
-  MuiPickersUtilsProvider,
-  KeyboardTimePicker,
-  KeyboardDatePicker,
-} from "@material-ui/pickers";
 import { useSelector } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import Select from "react-select";
-import { Switch } from "antd";
 import { PremissionChecker } from "../../../services/PremissionChecker";
-
+import DateFnsUtils from '@date-io/date-fns';
+import {
+  MuiPickersUtilsProvider,
+} from '@material-ui/pickers'
+import moment from 'moment'
 
 //regx 
 
@@ -130,29 +125,29 @@ export default function AddUser({
   const user = useSelector((state) => state.user.user);
 
   const [roles, setRoles] = useState([]);
-// Validation schema
-const CustomerEditSchema = Yup.object().shape({
-  username: Yup.string().required("User Name is required"),
-  first_name: Yup.string().required("First Name is required").matches(/^[a-zA-Z]+$/, 'Only Alphabet Allow'),
-  last_name: Yup.string().required("Last Name is required").matches(/^[a-zA-Z]+$/, 'Only Alphabet Allow'),
-  email: Yup.string()
-    .matches(emailRegex, 'Must be correct Email')
-    .email("Email Address must be correct")
-    .required("Email is required"),
-  contact: Yup.string()
-    .required("Contact number is required")
-  ,
-  address: Yup.string().required("Address is required"),
-  employment_start_date: Yup.date().required("Start date is required"),
-  date_of_birth: Yup.date().required("Date of birth is required"),
-  emergency_contact: Yup.string().required(
-    "Emergency Contact number is required"
-  ),
-  password:editItem?Yup.string().notRequired('Password is required').nullable(): Yup.string().required('Password is required'),
-  role_name: Yup.string().required("Role is required"),
-  emergency_contact_name: Yup.string().required("Emergency Contact Name is required"),
+  // Validation schema
+  const CustomerEditSchema = Yup.object().shape({
+    username: Yup.string().required("User Name is required"),
+    first_name: Yup.string().required("First Name is required").matches(/^[a-zA-Z]+$/, 'Only Alphabet Allow'),
+    last_name: Yup.string().required("Last Name is required").matches(/^[a-zA-Z]+$/, 'Only Alphabet Allow'),
+    email: Yup.string()
+      .matches(emailRegex, 'Must be correct Email')
+      .email("Email Address must be correct")
+      .required("Email is required"),
+    contact: Yup.string()
+      .required("Contact number is required")
+    ,
+    address: Yup.string().required("Address is required"),
+    employment_start_date: Yup.date().required("Start date is required"),
+    date_of_birth: Yup.date().required("Date of birth is required"),
+    emergency_contact: Yup.string().required(
+      "Emergency Contact number is required"
+    ),
+    password: editItem ? Yup.string().notRequired('Password is required').nullable() : Yup.string().required('Password is required'),
+    role_name: Yup.string().required("Role is required"),
+    emergency_contact_name: Yup.string().required("Emergency Contact Name is required"),
 
-});
+  });
   useEffect(() => {
     getRoles();
   }, []);
@@ -187,14 +182,11 @@ const CustomerEditSchema = Yup.object().shape({
   function generateUsername(name) {
     // Remove any spaces and convert name to lowercase
     const username = name.replace(/\s+/g, '').toLowerCase();
-
     // Generate random number between 100 and 999 (for 3 digits)
     // or between 10 and 99 (for 2 digits)
     const randomNumber = Math.floor(Math.random() * (900) + 100);
-
     // Combine username and random number to form final username
     const finalUsername = username + randomNumber.toString();
-
     return finalUsername;
   }
 
@@ -202,8 +194,8 @@ const CustomerEditSchema = Yup.object().shape({
 
 
 
-  // let title =['title','title','title'] 
-  // let title =['des','title','title'] 
+  // let title =['title','title','title']
+  // let title =['sdess','title','title'] 
 
 
 
@@ -245,6 +237,7 @@ const CustomerEditSchema = Yup.object().shape({
           touched,
           setFieldError,
           setFieldTouched,
+          handleChange,
           setValues
         }) => (
           <>
@@ -314,6 +307,35 @@ const CustomerEditSchema = Yup.object().shape({
                     />
                   </div>
                 </div>
+
+                <div className="form-group row">
+                  {/* First Name */}
+
+                  <div className="col-lg-6 col-md-6 col-sm-6">
+                    <label>Contact number</label>
+                    <Field
+                      value={values.contact}
+                      name="contact"
+                      component={Input}
+                      type="text"
+                      placeholder="Enter Contact number"
+                    // maxLength={120}
+                    />
+                  </div>
+                  <div className="col-lg-6 col-md-6 col-sm-6">
+                    <label>Street Address</label>
+                    <Field
+                      value={values.address}
+                      name="address"
+                      component={Input}
+                      placeholder="Enter Street Address"
+                    // maxLength={120}
+                    />
+                  </div>
+                </div>
+                {/* <div className="form-group row">
+               
+                </div> */}
                 <div className="form-group row">
                   <div className="col-lg-6 col-md-6 col-sm-6">
                     <label>Town</label>
@@ -335,17 +357,13 @@ const CustomerEditSchema = Yup.object().shape({
                   </div>
                 </div>
                 <div className="form-group row">
-                  {/* First Name */}
-
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Contact number</label>
+                    <label> Emergency Contact Name</label>
                     <Field
-                      value={values.contact}
-                      name="contact"
+                      value={values.emergency_contact_name}
+                      name="emergency_contact_name"
                       component={Input}
-                      type="text"
-                      placeholder="Enter Contact number"
-                    // maxLength={120}
+                      placeholder="Enter Emergency Contact Name"
                     />
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6">
@@ -357,29 +375,6 @@ const CustomerEditSchema = Yup.object().shape({
                       type="text"
                       placeholder="Enter Emergency Contact number"
                     // maxLength={120}
-                    />
-                  </div>
-                </div>
-                <div className="form-group row">
-                  <div className="col-lg-12 col-md-12 col-sm-12">
-                    <label> Home Address</label>
-                    <Field
-                      value={values.address}
-                      name="address"
-                      component={TextArea}
-                      placeholder="Enter Home Address"
-                    // maxLength={120}
-                    />
-                  </div>
-                </div>
-                <div className="form-group row">
-                  <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label> Emergency Contact Name</label>
-                    <Field
-                      value={values.emergency_contact_name}
-                      name="emergency_contact_name"
-                      component={Input}
-                      placeholder="Enter Emergency Contact Name"
                     />
                   </div>
                   {/* {
@@ -406,13 +401,19 @@ const CustomerEditSchema = Yup.object().shape({
 
                   <div className="col-lg-6 col-md-6 col-sm-6">
                     <label>Employment Start Date</label>
-                  <div>
-                  <DatePickerField
-                      placeholderText="Select Start Date"
-                      name="employment_start_date"
-                      label="Date of Birth"
-                    />
-                  </div>
+                    <div>
+                      {/* <DatePickerField
+                        placeholderText="Select Start Date"
+                        name="employment_start_date"
+                        label="Date of Birth"
+                      /> */}
+                        <AntDatePicker
+                        placeholderText="Select Date Of Birth"
+                        name="employment_start_date"
+                        label="Employment start Date"
+                      />
+
+                    </div>
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6">
                     <label>Role</label>
@@ -470,17 +471,46 @@ const CustomerEditSchema = Yup.object().shape({
                   <div className="col-lg-6 col-md-6 col-sm-6">
                     <label>Date of Birth</label>
                     <div>
-                      <DatePickerField
-                      placeholderText="Select Date Of Birth"
-
+                      <AntDatePicker
+                        placeholderText="Select Date Of Birth"
                         name="date_of_birth"
                         label="Date of Birth"
                       />
+
+                      {/* 
+                        <KeyboardDatePicker
+                          disableToolbar
+                          variant="dialog"
+                          format="yyyy/MM/dd"
+                          margin="normal"
+                          id="date-picker-inline"
+                          name="date_of_birth"
+                          label="Date of birth"
+                          onBlur={handleBlur}
+                          defaultValue={new Date()}
+                          value={values.date_of_birth}
+                          onChange={(date) => {
+                            const d = moment(date).format('YYYY-MM-DD')
+                            setFieldValue('date_of_birth', d)
+                          }}
+                          KeyboardButtonProps={{
+                            'aria-label': 'change date',
+                          }}
+                        />
+                        {errors.date_of_birth && touched.date_of_birth && (
+                          <span style={{ color: "red", marginTop: ".5rem" }}>
+                            {errors.date_of_birth}
+                          </span>
+                        )} */}
+
+
+
+
                     </div>
                   </div>
-                  
-              
-                    {/* <div className="col-lg-3 col-md-3 col-sm-3">
+
+
+                  {/* <div className="col-lg-3 col-md-3 col-sm-3">
                       <label>Dvla Check</label>
                       <div className="mt-2">
                         <Switch defaultChecked={editItem?.ttc_check} onChange={(e) => setStatus(e)} />
@@ -488,114 +518,16 @@ const CustomerEditSchema = Yup.object().shape({
 
                       </div>
                     </div> */}
-                      {PremissionChecker(user, "work_pattern.list") ? (
+                  {PremissionChecker(user, "work_pattern.list") ? (
                     <div className="col-lg-3 col-md-3 col-sm-3 mt-7">
                       <button type="button" className="btn btn-primary" onClick={pattrenOpner}>Add Work Pattern</button>
                     </div>
-                        ) : null}
+                  ) : null}
 
-                
+
 
                 </div>
-                {/* {
-                  status ?
-                    <>
-                      <div>
 
-                        <div className="form-group row">
-                          <div className="col-lg-6 col-md-6 col-sm-6">
-                            <label>Country</label>
-                            <Field
-                              value={values.country}
-                              name="country"
-                              component={Input}
-                              placeholder="Enter Country"
-                            />
-                          </div>
-                          <div className="col-lg-6 col-md-6 col-sm-6">
-                            <label>Driving Licence Number</label>
-                            <Field
-                              value={values.driving_licence_number}
-                              name="driving_licence_number"
-                              component={Input}
-                              placeholder="Enter Driving Licence number"
-                            />
-                          </div>
-                        </div>
-                        <div className="form-group row">
-                          <div className="col-lg-6 col-md-6 col-sm-6">
-                            <label>Enquiring Companies</label>
-                            <Field
-                              value={values.enquiring_companies}
-                              name="enquiring_companies"
-                              component={Input}
-                              placeholder="Enter enquiring companies"
-                            />
-                          </div>
-                          <div className="col-lg-6 col-md-6 col-sm-6">
-                            <label>Request Purpose</label>
-                            <Field
-                              value={values.request_purpose}
-                              name="request_purpose"
-                              component={Input}
-                              placeholder="Enter request purpose"
-                            />
-                          </div>
-
-                        </div>
-
-                        <div className="form-group row">
-                          <div className="col-lg-12 col-md-12 col-sm-12">
-                            <label>Fair Processing Declaration</label>
-                            <Field
-                              value={values.fair_processing_declaration}
-                              name="fair_processing_declaration"
-                              component={Input}
-                              placeholder="Enter fair processing declaration"
-                            />
-                          </div>
-                        </div>
-                        <div className="form-group row">
-                          <div className="col-lg-6 col-md-6 col-sm-6">
-                            <label>DVLA Consent Start Date</label>
-
-                            <input
-                              type="datetime-local"
-                              className="form-control"
-                              value={values.dvla_consent_start_date}
-                              onChange={(e) => setFieldValue('dvla_consent_start_date', e.target.value)}
-                            />
-                            <Field
-                              value={values.dvla_consent_start_date}
-                              name="dvla_consent_start_date"
-                              component={Input}
-                              type="date"
-                              // placeholder="Enter fair processing declaration"
-                            />
-                            <DatePickerField
-                              name="dvla_consent_start_date"
-                              label="Dvla Consent Start Date"
-                            />
-                          </div>
-                          <div className="col-lg-6 col-md-6 col-sm-6">
-                            <label>DVLA Consent End Date</label>
-                            <input
-                              type="datetime-local"
-                              className="form-control"
-                              value={values.dvla_consent_end_date}
-                              onChange={(e) => setFieldValue('dvla_consent_end_date', e.target.value)}
-                            />
-                            <DatePickerField
-                              name="dvla_consent_end_date"
-                              label="DVLA consent end date"
-                            />
-                          </div>
-                        </div>
-                      </div>
-
-                    </>
-                    : null
-                } */}
               </Form>
             </Modal.Body>
             <Modal.Footer>
@@ -625,5 +557,6 @@ const CustomerEditSchema = Yup.object().shape({
         )}
       </Formik>
     </>
+
   );
 }
