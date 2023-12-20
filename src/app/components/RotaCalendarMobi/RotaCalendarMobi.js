@@ -3,24 +3,17 @@ import React, { useState, useMemo, useRef } from "react";
 import { Eventcalendar, formatDate } from "@mobiscroll/react";
 // import { Drawer } from '@material-ui/core';
 import { DateRangePicker as RsuitePicker } from "rsuite";
-
 import "rsuite/dist/rsuite.min.css";
-
 import SVG from "react-inlinesvg";
 import "./styles.css";
 import {
-  PlusOutlined,
-  ArrowRightOutlined,
   CloseOutlined,
   CheckOutlined,
 } from "@ant-design/icons";
 import {
-  TimePicker,
   Switch as AntdSwitch,
-  Col,
   DatePicker,
   Drawer,
-  Popover,
   Input,
   Spin,
   Select as AntSelect,
@@ -35,17 +28,12 @@ import dayjs from "dayjs";
 import { useEffect } from "react";
 import { baseUrl } from "../../../services/config";
 import { toast } from "react-hot-toast";
-import collect from "collect.js";
-import { Switch as Switcher } from "antd";
-import { EyeInvisibleOutlined } from "@ant-design/icons";
-import { DateRangePicker } from "react-dates";
 import "react-dates/lib/css/_datepicker.css";
 import "react-dates/initialize";
 import EditDrawer from "../EditDrawer/EditDrawer";
 import {
   MuiPickersUtilsProvider,
   KeyboardTimePicker,
-  KeyboardDatePicker,
 } from "@material-ui/pickers";
 import { FiClock } from "react-icons/fi";
 import { TbClockX } from "react-icons/tb";
@@ -59,7 +47,6 @@ import GooglePlacesAutocomplete, {
   geocodeByPlaceId,
 } from "react-google-places-autocomplete";
 import ConfirmModal from "../ConfirmModal/ConfirmModal";
-import ColorPicker from "../ColorPicker/ColorPicker";
 import { Avatar } from "@material-ui/core";
 import "@mobiscroll/react/dist/css/mobiscroll.min.css";
 import { api_key } from "../../../services/utils";
@@ -67,16 +54,18 @@ import { PremissionChecker } from "../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
 import Select from "react-select";
 import { SendNotifaction } from "../../../services/SendNotifaction";
-import { object } from "prop-types";
-import { Card as Crude, CardContent } from "@material-ui/core";
 import { toAbsoluteUrl } from "../../../_metronic/_helpers";
 import DeleteModal from "../DeleteModal/DeleteModal";
 import CustomModal from "../CustomModal/CustomModal";
 import DeleteShift from "./DeleteShift";
-
-import DeleteRecureModal from "../DeleteRecureModal/DeleteRecureModal";
 import UpdateRecureModal from "../UpdateRecureModal/UpdateRecureModal";
 import UserProfileDrawer from "./UserProfileDrawer";
+import { BsFillArrowLeftCircleFill } from 'react-icons/bs'
+import { Link } from 'react-router-dom'
+import { IoMove } from "react-icons/io5";
+
+
+
 const { Option } = AntSelect;
 const { TextArea } = Input;
 
@@ -119,6 +108,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [onLeaveToday, setOnLeaveToday] = useState(false);
   const [confirmModal, setConfirmModal] = useState(false);
   const [confirmPublishModal, setConfirmPublishModal] = useState(false);
+  const [confirmdeleteModal, setConfirmDeleteModal] = useState(false);
   const [latitude, setLatitude] = useState(null);
   const [longitude, setLongitude] = useState(null);
   const [address, setAddress] = useState("");
@@ -239,6 +229,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [testUser, setTestUser] = useState([])
   const [rotaUsers, setrotaUsers] = useState([]);
   const [singlePublishLoading, setSinglePublishLoading] = useState(false)
+  const [singleDeleteLoading, setSingleDeleteLoading] = useState(false)
 
   useEffect(() => {
     getRotaCalendar();
@@ -355,8 +346,8 @@ function RotaCalendarMobi({ rotaId }) {
         console.log("api list", data.payload);
         setDataPayload(data.payload);
         let newUsers = data.payload.users;
-        
-        console.log("isItIs",data.payload)
+
+        console.log("isItIs", data.payload)
         data.payload.users.map((userone, userIndex) => {
           userone["work"] = {
             friday: 1,
@@ -472,14 +463,14 @@ function RotaCalendarMobi({ rotaId }) {
         setholidaysColor(newArr.concat(holidays2));
 
         console.log("invalid array", holidays2.concat(newArr));
-    
- 
+
+
 
         console.log("ye shifts hain", newShifts);
         console.log("ye users hain", newUsers);
         setTestUser(newUsers)
         setEventList(newShifts);
-      
+
         setTagLoading(false)
         setIsLoading(false);
         whyNotWorking()
@@ -1718,7 +1709,7 @@ function RotaCalendarMobi({ rotaId }) {
   const openPublishModel = (date) => {
 
 
-    console.log("eventList",eventList)
+    console.log("eventList", eventList)
     const currentDate = new Date(date);
     const currentMonth = currentDate.getMonth() + 1; // Add 1 because months are zero-based
 
@@ -1743,6 +1734,34 @@ function RotaCalendarMobi({ rotaId }) {
     }
     setCurrentPublishDate(final);
     setConfirmPublishModal(true);
+  };
+  const openDeleteModel = (date) => {
+
+
+    console.log("eventList", eventList)
+    const currentDate = new Date(date);
+    const currentMonth = currentDate.getMonth() + 1; // Add 1 because months are zero-based
+
+    // Add a leading zero for single-digit months
+    const formattedMonth =
+      currentMonth < 10 ? `0${currentMonth}` : currentMonth;
+    const formattedDate =
+      currentDate.getDate() < 10 ? `0${currentDate.getDate()}` : currentDate.getDate();
+
+    const final = `${currentDate.getFullYear()}-${formattedMonth}-${formattedDate}`;
+    console.log(final);
+    const filteredArr = eventList.filter((item) => {
+      return (
+        item.date == final
+      );
+    });
+    console.log(filteredArr, "daily publish array")
+    if (filteredArr.length == 0) {
+      toast.error('You dont have any shift to delete')
+      return
+    }
+    setCurrentPublishDate(final);
+    setConfirmDeleteModal(true);
   };
 
   const renderDay = (args) => {
@@ -1777,15 +1796,33 @@ function RotaCalendarMobi({ rotaId }) {
           >
             {formatDate("DD DDD MMM YYYY", date)}
           </div>
-          <div className="header-template-day m-1">
-            <Button
-              onClick={() => openPublishModel(date)}
-              type="primary"
-              style={{ backgroundColor: 'black' }}
-              success
-            >
-              Publish
-            </Button>
+          <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+          className="row">
+            <div className="header-template-day m-1">
+              <Button
+                onClick={() => openPublishModel(date)}
+                type="primary"
+                style={{ backgroundColor: 'black' }}
+                success
+              >
+                Publish
+              </Button>
+            </div>
+            <div className="header-template-day m-1">
+              <Button
+                onClick={() => openDeleteModel(date)}
+                type="ghost"
+                style={{ backgroundColor: 'red', color: 'white' }}
+                success
+              >
+                Delete
+              </Button>
+            </div>
           </div>
         </div>
         {/* <div className="header-template-task" style={{ background: task.color }}>{task.name}</div> */}
@@ -1842,6 +1879,60 @@ function RotaCalendarMobi({ rotaId }) {
         console.log("err", err);
       });
   };
+  const deleteDay = () => {
+    setSingleDeleteLoading(true)
+    fetch(`${baseUrl}/mgmt/daily-delete-rota-shifts/${currentPublishDate}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        setSingleDeleteLoading(false)
+        if (data.metadata.success) {
+          const filteredArr = eventList.filter((item) => {
+            return (
+              item.date == currentPublishDate &&
+              item.draft == "1"
+            );
+          });
+          console.log(filteredArr, "hawa ma hok malang")
+
+          const idArray = [];
+          filteredArr.map((shi) => {
+            if (!idArray.includes(shi.user_id)) {
+              idArray.push(shi.user_id);
+            } else {
+            }
+          })
+          console.log(idArray)
+
+          // idArray.map((id) => {
+          //   SendNotifaction(
+          //     "Publish",
+          //     `Your Shifts is published of ${currentPublishDate}`,
+          //     id,
+          //     "",
+          //   );
+          // })
+          toast.success(data.metadata.message);
+          setConfirmDeleteModal(false);
+          getRotaCalendar();
+        } else if (!data.metadata.success) {
+          toast.error(`Error while publishing shifts :-( `);
+          setSingleDeleteLoading(false)
+        }
+      })
+      .catch((err) => {
+        setSingleDeleteLoading(false)
+
+        console.log("err", err);
+      });
+  };
+
+
+
   const closeDrawer = () => {
     setIsFullday(false);
     setHideShow(false)
@@ -1860,10 +1951,16 @@ function RotaCalendarMobi({ rotaId }) {
     setSelectedTemplate("");
     setIsDrawerOpen(false);
   }
-  console.log(usersList,"here is the list")
+  console.log(usersList, "here is the list")
 
   return (
     <div className="">
+      <Link to={'/rota-groups'}>
+        <BsFillArrowLeftCircleFill style={{ fontSize: "2.5rem", color: "black", marginRight: "20px", textDecoration: "none" }} />
+      </Link>
+
+
+
       {usersList.length == 0 && !tagLoading ? <Alert
         message="Please Assign a User to This Rota Group"
         banner
@@ -2029,7 +2126,7 @@ function RotaCalendarMobi({ rotaId }) {
               } else {
                 if (PremissionChecker(user, "rota_shift.update")) {
                   if (e.event.isRe) {
-                    console.log("hahahhahhaha")
+
                     setUpdateData(e.event)
                     setReCureEditModal(true)
                     // handleMove(e.event);
@@ -2105,7 +2202,7 @@ function RotaCalendarMobi({ rotaId }) {
                       className={eventdata?.original.draft == "1" ? 'colorITBlack' : 'colorItWhite'} style={{ fontSize: "20px" }} />}
 
                     {PremissionChecker(user, "rota_shift.update") ?
-                      <PiArrowsCounterClockwiseBold
+                      <IoMove
                         className={eventdata?.original.draft == "1" ? 'colorITBlack' : 'colorItWhite'}
                         onMouseDown={() => {
                           setIsCopyPressed(false)
@@ -2214,7 +2311,7 @@ function RotaCalendarMobi({ rotaId }) {
                     color="primary"
                   />
                 }
-                label="Hide Show Time"
+                label="Show Time"
                 labelPlacement="start"
               />
             </div>
@@ -2742,6 +2839,17 @@ function RotaCalendarMobi({ rotaId }) {
         hideModal={() => setConfirmPublishModal(false)}
         onClickAnyWay={publishDay}
       />
+      <ConfirmModal
+        title={`Are you sure you want to delete this?`}
+        btnText={"Delete"}
+        loading={singleDeleteLoading}
+        modelTitle={"Delete"}
+        modalVisible={confirmdeleteModal}
+        hideModal={() => setConfirmDeleteModal(false)}
+        onClickAnyWay={deleteDay}
+      />
+
+
       <Modal
         className="pikkerModal"
         title="Select Start and End Date"
@@ -2751,6 +2859,7 @@ function RotaCalendarMobi({ rotaId }) {
         cancelButtonProps={{ style: { display: "none" } }}
         okButtonProps={{ style: { backgroundColor: "#151515" } }}
       ></Modal>
+
       <DeleteModal
         HideModal={() => setdeleteModal(false)}
         visible={deleteModal}
