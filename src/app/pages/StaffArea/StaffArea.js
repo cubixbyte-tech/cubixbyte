@@ -5,7 +5,7 @@ import { PlusOutlined } from '@ant-design/icons'
 import { Spinner } from 'react-bootstrap'
 import AreaCard from '../../components/AreaCard/AreaCard'
 import { Space, Table, Tag, Tooltip } from 'antd';
-import { Link,useHistory } from 'react-router-dom'
+import { Link, useHistory } from 'react-router-dom'
 import { useQuery } from "react-query";
 import { Modal } from 'antd';
 import { useFormik } from "formik";
@@ -41,7 +41,7 @@ const StaffArea = () => {
 
     color = Math.floor(Math.random() * 16777215).toString(16)
     return color
-}
+  }
 
 
 
@@ -93,12 +93,12 @@ const StaffArea = () => {
       key: 'serial',
       render: (_, item, index) => index + 1,
     },
-  
+
     {
       title: 'Name',
       dataIndex: 'name',
       key: 'name',
-      render: (_,item) => <Link to={`/view-area/${item.id}/${item.name}`}>{item.name}</Link>,
+      render: (_, item) => <Link to={`/view-area/${item.id}/${item.name}`}>{item.name}</Link>,
     },
     {
       title: 'Created By',
@@ -112,7 +112,7 @@ const StaffArea = () => {
       render: (_, record) => (
         <Space size="middle">
           <AvatarGroup max={4}>
-         
+
             {
               record?.users?.map((usr) => (
                 <Avatar style={{ backgroundColor: `#${usr.color}` }} alt={usr?.username?.toUpperCase()} src="#" />
@@ -158,28 +158,28 @@ const StaffArea = () => {
       key: 'action',
       render: (_, record) => (
         <Space size="middle">
-          
-         { PremissionChecker(user, "staff_area.assigned_users")?<div onClick={() => {
+
+          {PremissionChecker(user, "staff_area.assigned_users") ? <div onClick={() => {
             setSelectedObject(record)
             setAssignModal(true)
           }} style={{ cursor: 'pointer' }}>
             <Tooltip title={"Assign Users"}>
-            <UserSwitchOutlined size={50} style={{ color: 'orange' }} />
+              <UserSwitchOutlined size={50} style={{ color: 'orange' }} />
             </Tooltip>
-            
-            </div>:''}
-         {PremissionChecker(user, "staff_area.update")? <div onClick={() => onEditClick(record)} style={{ cursor: 'pointer' }}>
-         <Tooltip title={"Update Area"}>
-          <EditOutlined size={50} style={{ color: 'blue' }} />
-          </Tooltip>
-          
-          </div>:''}
-          {PremissionChecker(user, "staff_area.delete")?<div onClick={() => onDeleteClick(record)} style={{ cursor: 'pointer' }}>
-         <Tooltip title={"Delete Area"}>
-            <DeleteOutlined size={40} style={{ color: 'red' }} /> 
-          </Tooltip>
-            
-            </div>:''}
+
+          </div> : ''}
+          {PremissionChecker(user, "staff_area.update") ? <div onClick={() => onEditClick(record)} style={{ cursor: 'pointer' }}>
+            <Tooltip title={"Update Area"}>
+              <EditOutlined size={50} style={{ color: 'blue' }} />
+            </Tooltip>
+
+          </div> : ''}
+          {PremissionChecker(user, "staff_area.delete") ? <div onClick={() => onDeleteClick(record)} style={{ cursor: 'pointer' }}>
+            <Tooltip title={"Delete Area"}>
+              <DeleteOutlined size={40} style={{ color: 'red' }} />
+            </Tooltip>
+
+          </div> : ''}
         </Space>
       ),
     },
@@ -188,7 +188,7 @@ const StaffArea = () => {
 
 
   const onAssignClick = (item) => {
-    console.log(item,"this is item")
+    console.log(item, "this is item")
     setSelectedObject(item)
     setAssignModal(true)
   }
@@ -216,9 +216,9 @@ const StaffArea = () => {
         //     ...user,
         //     color: getColor()
         // }));
-        resp.payload.forEach((item)=>{
-          item.users.forEach((us)=>{
-            us['color']=getColor()
+        resp.payload.forEach((item) => {
+          item.users.forEach((us) => {
+            us['color'] = getColor()
           })
         })
         // return {
@@ -315,32 +315,32 @@ const StaffArea = () => {
         <CardHeader title="Staff Area">
           <CardHeaderToolbar>
             {
-              PremissionChecker(user, "staff_area.create")?
-              <button
-              type="button"
-              className="btn btn-primary"
-            // onClick={() => {
-            //     setModal1Open(true)
-            // }}
-            >
-              <div
-                onClick={() => setModal1Open(true)}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-around',
-                  cursor: 'pointer'
-                }}
+              PremissionChecker(user, "staff_area.create") ?
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                // onClick={() => {
+                //     setModal1Open(true)
+                // }}
+                >
+                  <div
+                    onClick={() => setModal1Open(true)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-around',
+                      cursor: 'pointer'
+                    }}
 
-              >
-                {/* <PlusOutlined /> */}
-                <span>Add New</span>
-              </div>
-            </button>
-              :
-              ''
+                  >
+                    {/* <PlusOutlined /> */}
+                    <span>Add New</span>
+                  </div>
+                </button>
+                :
+                ''
             }
-          
+
           </CardHeaderToolbar>
         </CardHeader>
         <CardBody>
@@ -365,7 +365,7 @@ const StaffArea = () => {
         onOk={() => formik.handleSubmit()}
         className='area-modal'
         confirmLoading={loading}
-        cancelButtonProps={{style:{backgroundColor:"red",color:"white",border:"none"}}}
+        cancelButtonProps={{ style: { backgroundColor: "red", color: "white", border: "none" } }}
         onCancel={() => {
           resetFormValues();
           setModal1Open(false)
@@ -396,7 +396,7 @@ const StaffArea = () => {
       </Modal>
 
       <AssignUsers
-      permission={PremissionChecker(user, "staff_area.assign_user")}
+        permission={PremissionChecker(user, "staff_area.assign_user")}
         getassignUrl={`${baseUrl}/mgmt/staff-areas/${selectedObject.id}/assigned-users`}
         postassignUrl={`${baseUrl}/mgmt/staff-areas/${selectedObject.id}/assign-users`}
         rotaId={selectedObject.id}

@@ -162,14 +162,14 @@ const AssignUsers = ({
                     }
                 });
                 console.log(checkboxes, "checkbox")
-                const trueItemIndexarray=checkboxes.map((item)=>{
-                    if(item.checked){
+                const trueItemIndexarray = checkboxes.map((item) => {
+                    if (item.checked) {
                         return item.id
                     }
                 })
-            
+
                 getDepartments(trueItemIndexarray)
-             
+
                 setUsersList(checkboxes)
 
 
@@ -178,7 +178,7 @@ const AssignUsers = ({
                 console.log(err);
             });
     };
-  
+
     const getDepartments = (trueItemIndexarray) => {
         fetch(`${baseUrl}/mgmt/departments`, {
             method: "GET",
@@ -201,26 +201,26 @@ const AssignUsers = ({
                 // let arr=[70,21]
                 let checkboxes = data.payload;
                 // data.payload.map((item, index) => {
-                   
+
                 //     item["checked"] = false;
                 //     item["selected"] = false;
                 //     checkboxes[index] = item;
-            
+
                 // });
                 data.payload.map((item, index) => {
-                    const result=item.users.every(item =>trueItemIndexarray.includes(item.id))
-                   if(result){
-                    item["checked"] = true;
-                    item["selected"] = true;
-                    checkboxes[index] = item;
-                   }else{
-                    item["checked"] = false;
-                    item["selected"] = false;
-                    checkboxes[index] = item;
-                   }
-                   
+                    const result = item.users.every(item => trueItemIndexarray.includes(item.id))
+                    if (result) {
+                        item["checked"] = true;
+                        item["selected"] = true;
+                        checkboxes[index] = item;
+                    } else {
+                        item["checked"] = false;
+                        item["selected"] = false;
+                        checkboxes[index] = item;
+                    }
+
                 });
-                console.log(checkboxes,"=====>>>>>>>")
+                console.log(checkboxes, "=====>>>>>>>")
                 setDepartments(checkboxes)
                 setloading(false)
 
@@ -234,7 +234,7 @@ const AssignUsers = ({
 
 
         let selectedDepartments = departments.filter(deprt => deprt.checked == true)
-        console.log(selectedDepartments,"selected")
+        console.log(selectedDepartments, "selected")
         const allUsers = selectedDepartments.reduce((acc, obj) => {
             const userList = obj.users || []; // Get the 'users' list from each object
             return acc.concat(userList); // Concatenate the user list to the final list
@@ -253,10 +253,10 @@ const AssignUsers = ({
 
         const uniqueArray = [...new Set(newarr)];
 
-        if(uniqueArray.length==0){
+        if (uniqueArray.length == 0) {
             toast.error("Please Select At Least 1 User")
-           return
-          }
+            return
+        }
 
         let formData = new FormData()
         for (let i = 0; i < uniqueArray.length; i++) {
@@ -282,11 +282,11 @@ const AssignUsers = ({
                 } else if (data.metadata.success) {
                     Object.values(data.metadata.message).map(msg => {
                         toast.error(msg)
-                       
+
                         setAssignLoading(false)
 
                     })
-                } 
+                }
                 // else {
                 //     toast.error(`At Least One User Is Required`)
                 //     setAssignLoading(false)
@@ -338,23 +338,23 @@ const AssignUsers = ({
             const newData = [...prevData];
             const itemIndex = newData.findIndex(item => item.id === itemId);
             newData[itemIndex].checked = !newData[itemIndex].checked;
-            const trueItemIndexarray=newData.map((item)=>{
-                if(item.checked){
+            const trueItemIndexarray = newData.map((item) => {
+                if (item.checked) {
                     return item.id
                 }
             })
             departments.map((item, index) => {
-                const result=item.users.every(item =>trueItemIndexarray.includes(item.id))
-               if(result){
-                item["checked"] = true;
-                item["selected"] = true;
-                departments[index] = item;
-               }else{
-                item["checked"] = false;
-                item["selected"] = false;
-                departments[index] = item;
-               }
-               
+                const result = item.users.every(item => trueItemIndexarray.includes(item.id))
+                if (result) {
+                    item["checked"] = true;
+                    item["selected"] = true;
+                    departments[index] = item;
+                } else {
+                    item["checked"] = false;
+                    item["selected"] = false;
+                    departments[index] = item;
+                }
+
             });
             setDepartments(departments)
             return newData;
@@ -366,28 +366,28 @@ const AssignUsers = ({
             const newData = [...prevData];
             const itemIndex = newData.findIndex(item => item.id === itemId);
             newData[itemIndex].checked = !newData[itemIndex].checked;
-            const trueItemIndexarray=newData[itemIndex].users.map((item)=>{
-                    return item.id
+            const trueItemIndexarray = newData[itemIndex].users.map((item) => {
+                return item.id
             })
-            if(newData[itemIndex].checked==true){
+            if (newData[itemIndex].checked == true) {
                 console.log("ya chala????")
                 usersList.map((item, index) => {
-                   if(trueItemIndexarray.includes(item.id)){
-                    item["checked"] = true;
-                    item["selected"] = true;
-                    usersList[index] = item;
-                   }
+                    if (trueItemIndexarray.includes(item.id)) {
+                        item["checked"] = true;
+                        item["selected"] = true;
+                        usersList[index] = item;
+                    }
                 });
                 setUsersList(usersList)
-            }else{
+            } else {
                 usersList.map((item, index) => {
-                    if(trueItemIndexarray.includes(item.id)){
-                     item["checked"] = false;
-                     item["selected"] = false;
-                     usersList[index] = item;
+                    if (trueItemIndexarray.includes(item.id)) {
+                        item["checked"] = false;
+                        item["selected"] = false;
+                        usersList[index] = item;
                     }
-                 });
-                 setUsersList(usersList)
+                });
+                setUsersList(usersList)
             }
             return newData;
         });
@@ -403,7 +403,7 @@ const AssignUsers = ({
         });
     };
 
-    console.log(departments,"here it is??/")
+    console.log(departments, "here it is??/")
 
     return (
         <Modal
@@ -449,26 +449,26 @@ const AssignUsers = ({
                             <div>
                                 <p>Departments</p>
                                 <div
-                                style={{
-                                    display: 'flex',
-                                    flexWrap: 'wrap',
+                                    style={{
+                                        display: 'flex',
+                                        flexWrap: 'wrap',
 
-                                }}
-                            >
-                                {
-                                    departments.map(deprt => (
-                                        <div style={{ width: '25%' }}>
-                                        <Checkbox
-                                            checked={deprt.checked}
-                                            onChange={(event) => handleCheckboxChange2(deprt.id)}
-                                        >
-                                            {deprt.name}
-                                        </Checkbox>
-                                        </div>
+                                    }}
+                                >
+                                    {
+                                        departments.map(deprt => (
+                                            <div style={{ width: '25%' }}>
+                                                <Checkbox
+                                                    checked={deprt.checked}
+                                                    onChange={(event) => handleCheckboxChange2(deprt.id)}
+                                                >
+                                                    {deprt.name}
+                                                </Checkbox>
+                                            </div>
 
-                                    ))
-                                }
-                            </div>
+                                        ))
+                                    }
+                                </div>
 
                             </div>
 

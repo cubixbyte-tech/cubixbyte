@@ -108,6 +108,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [onLeaveToday, setOnLeaveToday] = useState(false);
   const [confirmModal, setConfirmModal] = useState(false);
   const [confirmPublishModal, setConfirmPublishModal] = useState(false);
+  const [confirmdeleteModal, setConfirmDeleteModal] = useState(false);
   const [latitude, setLatitude] = useState(null);
   const [longitude, setLongitude] = useState(null);
   const [address, setAddress] = useState("");
@@ -228,6 +229,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [testUser, setTestUser] = useState([])
   const [rotaUsers, setrotaUsers] = useState([]);
   const [singlePublishLoading, setSinglePublishLoading] = useState(false)
+  const [singleDeleteLoading, setSingleDeleteLoading] = useState(false)
 
   useEffect(() => {
     getRotaCalendar();
@@ -1733,6 +1735,34 @@ function RotaCalendarMobi({ rotaId }) {
     setCurrentPublishDate(final);
     setConfirmPublishModal(true);
   };
+  const openDeleteModel = (date) => {
+
+
+    console.log("eventList", eventList)
+    const currentDate = new Date(date);
+    const currentMonth = currentDate.getMonth() + 1; // Add 1 because months are zero-based
+
+    // Add a leading zero for single-digit months
+    const formattedMonth =
+      currentMonth < 10 ? `0${currentMonth}` : currentMonth;
+    const formattedDate =
+      currentDate.getDate() < 10 ? `0${currentDate.getDate()}` : currentDate.getDate();
+
+    const final = `${currentDate.getFullYear()}-${formattedMonth}-${formattedDate}`;
+    console.log(final);
+    const filteredArr = eventList.filter((item) => {
+      return (
+        item.date == final
+      );
+    });
+    console.log(filteredArr, "daily publish array")
+    if (filteredArr.length == 0) {
+      toast.error('You dont have any shift to delete')
+      return
+    }
+    setCurrentPublishDate(final);
+    setConfirmDeleteModal(true);
+  };
 
   const renderDay = (args) => {
     console.log("render day", args);
@@ -1785,9 +1815,9 @@ function RotaCalendarMobi({ rotaId }) {
             </div>
             <div className="header-template-day m-1">
               <Button
-                // onClick={() => openPublishModel(date)}
+                onClick={() => openDeleteModel(date)}
                 type="ghost"
-                style={{ backgroundColor: 'black', color: 'white' }}
+                style={{ backgroundColor: 'red', color: 'white' }}
                 success
               >
                 Delete
@@ -1849,6 +1879,60 @@ function RotaCalendarMobi({ rotaId }) {
         console.log("err", err);
       });
   };
+  const deleteDay = () => {
+    setSingleDeleteLoading(true)
+    fetch(`${baseUrl}/mgmt/daily-delete-rota-shifts/${currentPublishDate}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        setSingleDeleteLoading(false)
+        if (data.metadata.success) {
+          const filteredArr = eventList.filter((item) => {
+            return (
+              item.date == currentPublishDate &&
+              item.draft == "1"
+            );
+          });
+          console.log(filteredArr, "hawa ma hok malang")
+
+          const idArray = [];
+          filteredArr.map((shi) => {
+            if (!idArray.includes(shi.user_id)) {
+              idArray.push(shi.user_id);
+            } else {
+            }
+          })
+          console.log(idArray)
+
+          // idArray.map((id) => {
+          //   SendNotifaction(
+          //     "Publish",
+          //     `Your Shifts is published of ${currentPublishDate}`,
+          //     id,
+          //     "",
+          //   );
+          // })
+          toast.success(data.metadata.message);
+          setConfirmDeleteModal(false);
+          getRotaCalendar();
+        } else if (!data.metadata.success) {
+          toast.error(`Error while publishing shifts :-( `);
+          setSingleDeleteLoading(false)
+        }
+      })
+      .catch((err) => {
+        setSingleDeleteLoading(false)
+
+        console.log("err", err);
+      });
+  };
+
+
+
   const closeDrawer = () => {
     setIsFullday(false);
     setHideShow(false)
@@ -2755,6 +2839,17 @@ function RotaCalendarMobi({ rotaId }) {
         hideModal={() => setConfirmPublishModal(false)}
         onClickAnyWay={publishDay}
       />
+      <ConfirmModal
+        title={`Are you sure you want to delete this?`}
+        btnText={"Delete"}
+        loading={singleDeleteLoading}
+        modelTitle={"Delete"}
+        modalVisible={confirmdeleteModal}
+        hideModal={() => setConfirmDeleteModal(false)}
+        onClickAnyWay={deleteDay}
+      />
+
+
       <Modal
         className="pikkerModal"
         title="Select Start and End Date"
@@ -2764,6 +2859,7 @@ function RotaCalendarMobi({ rotaId }) {
         cancelButtonProps={{ style: { display: "none" } }}
         okButtonProps={{ style: { backgroundColor: "#151515" } }}
       ></Modal>
+
       <DeleteModal
         HideModal={() => setdeleteModal(false)}
         visible={deleteModal}
