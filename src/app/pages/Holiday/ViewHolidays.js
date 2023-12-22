@@ -4,7 +4,7 @@ import { baseUrl } from '../../../services/config';
 import { useState } from 'react';
 import { Link, useHistory, useLocation, useParams } from "react-router-dom";
 import toast, { Toaster } from 'react-hot-toast';
-import { Spinner } from 'react-bootstrap';
+import { Modal, Spinner } from 'react-bootstrap';
 import { DateRangePicker } from 'react-date-range';
 import DateFnsUtils from "@date-io/date-fns";
 import {
@@ -21,11 +21,14 @@ import { DropdownCustomToggler, DropdownMenu1 } from '../../../_metronic/_partia
 import { StatusDropdown } from './StatusDropdown/StatusDropdown';
 import { useSelector } from 'react-redux';
 import { PremissionChecker } from '../../../services/PremissionChecker';
+import { FaRegEdit } from "react-icons/fa";
 
 
 
 
 const ViewHolidays = () => {
+
+
   const [getstatus, setGetStatus] = useState([]);
   const [status, setStatus] = useState()
   const [buttonLoading, setbuttonLoading] = useState(false);
@@ -38,6 +41,7 @@ const ViewHolidays = () => {
   const [filterYear, setfilterYear] = useState("")
   const [filterType, setFilterType] = useState("")
   const [leaveTypes, setLeaveTypes] = useState([])
+  const [editModel, setEditModel] = useState(false)
 
 
   useEffect(() => {
@@ -56,20 +60,22 @@ const ViewHolidays = () => {
   // const { Obj } = location.state.state
 
 
-  const [chapi, setChapi] = useState(true)
-
-
-  const [userLeaveApplications, setUserLeaveApplications] = useState({})
-
-  const [remaingLeaves, setRemainingLeaves] = useState()
-
-
   console.log("userLeaveApplications", userLeaveApplications)
   const user = useSelector(state => state.user.user)
 
   const [leaveDetail, setleaveDetail] = useState({})
   const [loading, setLoading] = useState(false)
   const myUser = location.state;
+  
+  const [chapi, setChapi] = useState(true)
+
+
+  const [userLeaveApplications, setUserLeaveApplications] = useState({})
+
+
+  const [remaingLeaves, setRemainingLeaves] = useState()
+
+
 
   console.log(myUser, 'here we go')
 
@@ -255,7 +261,7 @@ const ViewHolidays = () => {
   }
 
   const getTotalLeaves = async () => {
-    await fetch(`${baseUrl}/asset/setting`, {
+    await fetch(`${baseUrl}/mgmt/users/${myUser.id}`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -265,7 +271,7 @@ const ViewHolidays = () => {
       .then((data) => {
         if (data.metadata) {
           if (data.metadata.success) {
-            setRemainingLeaves(data.payload.allow_leaves - parseInt(dataSearch2.length))
+            setRemainingLeaves(data.payload.remaining_leaves)
             //  setRemainingLeaves()
           }
         }
@@ -284,6 +290,37 @@ const ViewHolidays = () => {
     return res.length
   }
   // console.log(location?.state?.state?.Obj)
+
+
+
+  const openEditModal = () => {
+    setEditModel(true)
+  }
+
+
+
+
+  const updateHolidays = () => {
+    fetch(`${baseUrl}/mgmt/update/${myUser.id}/remaining-leaves/${remaingLeaves}`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      }
+    }).then(res => res.json())
+      .then((data) => {
+        if (data.metadata.success) {
+          toast.success(data.metadata.message)
+          getTotalLeaves()
+          setEditModel(false)
+        } else if (!data.metadata.success) {
+          toast.error(data.metadata.message)
+        }
+      }).catch(err => {
+        console.log(err)
+      })
+  }
+
+
   return (
     <div>
       <Toaster />
@@ -528,10 +565,22 @@ const ViewHolidays = () => {
                           <div className="font-size-sm text-muted font-weight-bold">
                             Remaining Leaves
                           </div>
-                          <div className="font-size-h5 font-weight-bolder">
-                            {myUser?.remaining_leaves}
-
+                          <div className="d-flex font-size-h5 font-weight-bolder">
+                            <div>
+                              {remaingLeaves}
+                            </div>
+                            <div
+                              className='ml-3 mb-1'
+                              onClick={() => openEditModal()}
+                              style={{
+                                cursor: 'pointer',
+                              }}>
+                              <FaRegEdit />
+                            </div>
                           </div>
+
+
+
                         </div>
 
 
@@ -612,12 +661,29 @@ const ViewHolidays = () => {
 
                 </div> */}
               </div>
-
-
-
             </div>
           </>
       }
+
+      <Modal
+        show={editModel}
+        onHide={() => setEditModel(false)}
+      >
+        <Modal.Header closeButton>
+          <Modal.Title>Edit Remaining Leaves</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <input
+
+            defaultValue={remaingLeaves}
+            onChange={(e) => setRemainingLeaves(e.target.value)}
+            className='form-control' placeholder='Enter remaining leaves' />
+        </Modal.Body>
+        <Modal.Footer>
+          <button onClick={() => updateHolidays()} className='btn btn-primary'>Update</button>
+          <button onClick={() => setEditModel(false)} className='btn btn-danger'>Close</button>
+        </Modal.Footer>
+      </Modal>
 
 
     </div>
