@@ -150,9 +150,9 @@ function RotaCalendarMobi({ rotaId }) {
   const [publishShiftArray, setPublishShiftArray] = useState(false);
   const [reCureEditModal, setReCureEditModal] = useState(false)
   const [updateData, setUpdateData] = useState()
-  const [reCureDeleteModal,setReCureDeleteModal]=useState(false)
-  const [deleteConfirmation,setDeleteConfirmation]=useState(false)
-  const [myselectedShift,setMyselectedShift]=useState('')
+  const [reCureDeleteModal, setReCureDeleteModal] = useState(false)
+  const [deleteConfirmation, setDeleteConfirmation] = useState(false)
+  const [myselectedShift, setMyselectedShift] = useState('')
   const [tagLoading, setTagLoading] = useState(false)
   // new states for delete shifts
 
@@ -1482,50 +1482,50 @@ function RotaCalendarMobi({ rotaId }) {
 
   const removeEvent = () => {
     setAddLoading(true)
-        fetch(`${baseUrl}/mgmt/rota-shifts/${myselectedShift}`, {
-            method: 'DELETE',
-            headers: {
-                Authorization: `Bearer ${authtoken}`,
-            }
-        }).then(res => res.json())
-            .then((data) => {
-    setAddLoading(false)
-                if (data.metadata.success) {
-                    toast.success(data.metadata.message)
-                    setReCureDeleteModal(false)
-                    setDeleteConfirmation(false)
-                    getRotaCalendar()
-                } else if (!data.metadata.success) {
-                    Object.values(data.metadata.message).map(msg => {
-                        toast.error(msg)
-                    })
-                }
-            })
-    
-  
-}
-const removeFutureShift = () => {
+    fetch(`${baseUrl}/mgmt/rota-shifts/${myselectedShift}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      }
+    }).then(res => res.json())
+      .then((data) => {
+        setAddLoading(false)
+        if (data.metadata.success) {
+          toast.success(data.metadata.message)
+          setReCureDeleteModal(false)
+          setDeleteConfirmation(false)
+          getRotaCalendar()
+        } else if (!data.metadata.success) {
+          Object.values(data.metadata.message).map(msg => {
+            toast.error(msg)
+          })
+        }
+      })
+
+
+  }
+  const removeFutureShift = () => {
 
     fetch(`${baseUrl}/mgmt/delete-future-shifts/${myselectedShift}`, {
-        method: 'DELETE',
-        headers: {
-            Authorization: `Bearer ${authtoken}`,
-        }
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      }
     }).then(res => res.json())
-        .then((data) => {
-            if (data.metadata.success) {
-                toast.success(data.metadata.message)
-                setReCureDeleteModal(false)
-                getRotaCalendar()
-            } else if (!data.metadata.success) {
-                Object.values(data.metadata.message).map(msg => {
-                    toast.error(msg)
-                })
-            }
-        })
+      .then((data) => {
+        if (data.metadata.success) {
+          toast.success(data.metadata.message)
+          setReCureDeleteModal(false)
+          getRotaCalendar()
+        } else if (!data.metadata.success) {
+          Object.values(data.metadata.message).map(msg => {
+            toast.error(msg)
+          })
+        }
+      })
 
 
-}
+  }
 
   const selectProps = {
     mode: "multiple",
@@ -1869,7 +1869,7 @@ const removeFutureShift = () => {
               </button>
             </div>
             <div className="header-template-day m-1">
-              <button 
+              <button
                 onClick={() => openDeleteModel(date)}
                 style={{ backgroundColor: 'red', color: 'white' }}
                 className="myRotaButtons"
@@ -2235,7 +2235,7 @@ const removeFutureShift = () => {
             tep={2}
             renderScheduleEvent={(eventdata) => (
               <div
-              
+
                 className={
                   eventdata?.original?.user_on_leave
                     ? "holiy givingopecity"
@@ -2248,20 +2248,21 @@ const removeFutureShift = () => {
                     alert('rthis')
                   }}
                   type="button" className="btn btn-info">Delete</button> */}
-                  <MdDeleteOutline 
-                    onClick={()=>{
-                      console.log(eventdata,"here it is")
-                      if(eventdata?.original?.isRe){
-                        setMyselectedShift(eventdata?.original?.id)
-                          setReCureDeleteModal(true)
-                     }else{
+                <MdDeleteOutline
+                  color={eventdata.color == '#FF0000' ? 'white' : 'red'}
+                  onClick={() => {
+                    console.log(eventdata, "here it is")
+                    if (eventdata?.original?.isRe) {
+                      setMyselectedShift(eventdata?.original?.id)
+                      setReCureDeleteModal(true)
+                    } else {
                       setMyselectedShift(eventdata?.original?.id)
                       setDeleteConfirmation(true)
-                     }
+                    }
                   }
-                }
-                   style={ { color: eventdata?.original.draft == "1"? "black":"#fff", margin: 0,position:"absolute",right:10,fontSize:"2rem",top:"10px" }}
-                  />
+                  }
+                  style={{ margin: 0, position: "absolute", right: 10, fontSize: "2rem", top: "10px" }}
+                />
                 <div
                   onClick={() => {
                     onEventClick(eventdata.original)
@@ -2942,9 +2943,9 @@ const removeFutureShift = () => {
       />
       <CustomModal open={custom} close={() => setCustom(false)} />
       <UpdateRecureModal singleUpdate={handleMove} updateOpen={reCureEditModal} updateClose={() => setReCureEditModal(false)} />
-      <DeleteRecureModal futureDelete={removeFutureShift} singleDelete={removeEvent} open={reCureDeleteModal} close={()=>setReCureDeleteModal(false)}/>
-              
-              <DeleteShift2 handleDelete={removeEvent}  open={deleteConfirmation} close={()=>setDeleteConfirmation(false)}/>
+      <DeleteRecureModal futureDelete={removeFutureShift} singleDelete={removeEvent} open={reCureDeleteModal} close={() => setReCureDeleteModal(false)} />
+
+      <DeleteShift2 handleDelete={removeEvent} open={deleteConfirmation} close={() => setDeleteConfirmation(false)} />
     </div>
   );
 }
