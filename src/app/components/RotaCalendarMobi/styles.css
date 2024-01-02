@@ -354,3 +354,19 @@ color: white !important;
 .colorITBlack{
   color: black !important;
 }
+.myRotaButtons{
+  color: white !important;
+  font-size: 15px;
+  border-radius: 5px;
+  height: 35px !important;
+  width: 70px !important;
+}
+@media screen and (max-width:1400px) {
+  .myRotaButtons{
+    font-size: 12px;
+    border-radius: 5px;
+    height: 30px !important;
+    width: 60px !important;
+  }
+  
+}
