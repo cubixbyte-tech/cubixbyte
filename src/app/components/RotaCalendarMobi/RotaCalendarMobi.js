@@ -208,8 +208,10 @@ function RotaCalendarMobi({ rotaId }) {
   const [title, setTitle] = useState("");
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [shiftDate, setShiftdate] = useState();
-  const [startTime, setstartTime] = useState(new Date(currentDate1.getTime()));
-  const [endTime, setendTime] = useState(new Date(currentDate2.getTime()));
+  // const [startTime, setstartTime] = useState(new Date(currentDate1.getTime()));
+  const [startTime, setstartTime] = useState({ label: '9:00 am', value: '09:00:00' });
+  // const [endTime, setendTime] = useState(new Date(currentDate2.getTime()));
+  const [endTime, setendTime] = useState({ label: '6:00 pm', value: '18:00:00' });
   const [isfullDay, setIsFullday] = useState(false);
   const [selectedResource, setSelectedResource] = useState("");
   const [isEdit, setIsEdit] = useState();
@@ -827,8 +829,8 @@ function RotaCalendarMobi({ rotaId }) {
       start_date: formatStartDate || "",
       end_date: formatEndDate || "",
       full_day: 0,
-      start_time: formatedStartTime,
-      end_time: formatedEndTime,
+      start_time: startTime.value,
+      end_time: endTime.value,
       color: color,
       geo_fence: isGeoFence ? 1 : 0,
       latitude: isGeoFence ? latitude : null,
@@ -862,7 +864,7 @@ function RotaCalendarMobi({ rotaId }) {
       longitude: isGeoFence ? longitude : null,
       address: isGeoFence ? address : null,
       draft: draft ? 1 : 0,
-      start_time: formatedStartTime,
+      start_time: startTime.value,
       user_ids: selectedUsers,
       repeat: repeat,
       repeat_end_date:
@@ -895,8 +897,8 @@ function RotaCalendarMobi({ rotaId }) {
           setIsDrawerOpen(false);
           setShiftdate("");
           setIsFullday(false);
-          setstartTime(currentDate1.getTime());
-          setendTime(currentDate2.getTime());
+          setstartTime({ label: '9:00 am', value: '09:00:00' });
+          setendTime({ label: '6:00 pm', value: '18:00:00' });
           setTitle("");
           setShowEndDate("");
           setSelectedOption("");
@@ -920,8 +922,8 @@ function RotaCalendarMobi({ rotaId }) {
               SendNotifaction(
                 title,
                 isfullDay
-                  ? `Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}`
-                  : `Your shift is created at ${formatedDate} and Shift start time is ${formatedStartTime}  and ended at ${formatedEndTime} `,
+                  ? `Your shift is created at ${formatedDate} and Shift start time is ${startTime.value}`
+                  : `Your shift is created at ${formatedDate} and Shift start time is ${startTime.value}  and ended at ${endTime.value} `,
                 id,
                 "",
                 extraData
@@ -953,6 +955,30 @@ function RotaCalendarMobi({ rotaId }) {
       });
   };
 
+
+  function calculateHours(startTime, endTime) {
+    // Parse the time strings into Date objects
+    const start = new Date(`2000-01-01T${startTime}`);
+    const end = new Date(`2000-01-01T${endTime}`);
+  
+    // Calculate the difference in milliseconds
+    let timeDifference = end - start;
+  
+    // If start time is greater than end time, add 24 hours to the difference
+    if (start > end) {
+      timeDifference += 24 * 60 * 60 * 1000; // 24 hours in milliseconds
+    }
+  
+    // Convert the time difference to hours and minutes
+    const hours = Math.floor(timeDifference / (1000 * 60 * 60));
+    const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+  
+    // Format the result as 'HH:mm'
+    const formattedResult = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+  
+    return formattedResult;
+  }
+  
   const saveTemplate = () => {
     setConfirmModal(false);
     setAddLoading(true);
@@ -1602,6 +1628,61 @@ function RotaCalendarMobi({ rotaId }) {
       setStartDate(e[0]);
     }
   };
+
+  const timeArray = [
+    { label: '12:00 am', value: '00:00:00' },
+    { label: '0:30 am', value: '00:30:00' },
+    { label: '1:00 am', value: '01:00:00' },
+    { label: '1:30 am', value: '01:30:00' },
+    { label: '2:00 am', value: '02:00:00' },
+    { label: '2:30 am', value: '02:30:00' },
+    { label: '3:00 am', value: '03:00:00' },
+    { label: '3:30 am', value: '03:30:00' },
+    { label: '4:00 am', value: '04:00:00' },
+    { label: '4:30 am', value: '04:30:00' },
+    { label: '5:00 am', value: '05:00:00' },
+    { label: '5:30 am', value: '05:30:00' },
+    { label: '6:00 am', value: '06:00:00' },
+    { label: '6:30 am', value: '06:30:00' },
+    { label: '7:00 am', value: '07:00:00' },
+    { label: '7:30 am', value: '07:30:00' },
+    { label: '8:00 am', value: '08:00:00' },
+    { label: '8:30 am', value: '08:30:00' },
+    { label: '9:00 am', value: '09:00:00' },
+    { label: '9:30 am', value: '09:30:00' },
+    { label: '10:00 am', value: '10:00:00' },
+    { label: '10:30 am', value: '10:30:00' },
+    { label: '11:00 am', value: '11:00:00' },
+    { label: '11:30 am', value: '11:30:00' },
+    { label: '12:00 pm', value: '12:00:00' },
+    { label: '12:30 pm', value: '12:30:00' },
+    { label: '1:00 pm', value: '13:00:00' },
+    { label: '1:30 pm', value: '13:30:00' },
+    { label: '2:00 pm', value: '14:00:00' },
+    { label: '2:30 pm', value: '14:30:00' },
+    { label: '3:00 pm', value: '15:00:00' },
+    { label: '3:30 pm', value: '15:30:00' },
+    { label: '4:00 pm', value: '16:00:00' },
+    { label: '4:30 pm', value: '16:30:00' },
+    { label: '5:00 pm', value: '17:00:00' },
+    { label: '5:30 pm', value: '17:30:00' },
+    { label: '6:00 pm', value: '18:00:00' },
+    { label: '6:30 pm', value: '18:30:00' },
+    { label: '7:00 pm', value: '19:00:00' },
+    { label: '7:30 pm', value: '19:30:00' },
+    { label: '8:00 pm', value: '20:00:00' },
+    { label: '8:30 pm', value: '20:30:00' },
+    { label: '9:00 pm', value: '21:00:00' },
+    { label: '9:30 pm', value: '21:30:00' },
+    { label: '10:00 pm', value: '22:00:00' },
+    { label: '10:30 pm', value: '22:30:00' },
+    { label: '11:00 pm', value: '23:00:00' },
+    { label: '11:30 pm', value: '23:30:00' },
+  ];
+
+
+
+
   const deleteCurrentShifts = () => {
 
     // console.log(eventList,"eventlist--------")
@@ -1834,7 +1915,8 @@ function RotaCalendarMobi({ rotaId }) {
 
     console.log("javascript ki", new Date());
     console.log("uysky wali", date);
-
+ 
+    
     return (
       <div className="header-template-container">
         <div style={{}} className="p-2 header-template-date">
@@ -2458,8 +2540,8 @@ function RotaCalendarMobi({ rotaId }) {
                 </div>
               </div>
               <div className="row d-flex justify-content-around m-3 mt-5">
-                <div className="d-flex align-items-center col-md-5">
-                  <KeyboardTimePicker
+                <div className="col-md-5">
+                  {/* <KeyboardTimePicker
                     // disabled={isfullDay}
                     margin="normal"
                     id="start-time-picker"
@@ -2469,10 +2551,22 @@ function RotaCalendarMobi({ rotaId }) {
                     KeyboardButtonProps={{
                       "aria-label": "change time",
                     }}
-                  />
+                  /> */}
+<div>
+<lable>Start Time</lable>
+</div>
+<div>
+<Select
+// defaultValue="lucy"
+      style={{ width: 120 }}
+      onChange={(e) => onChangeStartTime(e)}
+      options={timeArray}
+      value={startTime}
+    />
+</div>
                 </div>
-                <div className="d-flex align-items-center col-md-5">
-                  <KeyboardTimePicker
+                <div className="col-md-5">
+                  {/* <KeyboardTimePicker
                     margin="normal"
                     disabled={isfullDay}
                     id="end-time-picker"
@@ -2482,10 +2576,23 @@ function RotaCalendarMobi({ rotaId }) {
                     KeyboardButtonProps={{
                       "aria-label": "change time",
                     }}
-                  />
+                  /> */}
+                  <div>
+<lable>End Time</lable>
+</div>
+<div>
+<Select
+isDisabled={isfullDay}
+      style={{ width: 120 }}
+      onChange={(e) => onChangeEndTime(e)}
+      options={timeArray}
+      value={endTime}
+    />
+</div>
                 </div>
                 <div className="d-flex align-items-center col-md-2">
-                  <b>{getHourseToString().toLocaleUpperCase()}</b>
+                  {/* <b>{getHourseToString().toLocaleUpperCase()}</b> */}
+                  <b>{calculateHours(startTime.value,endTime.value)} HOURS</b>
                 </div>
               </div>
 
