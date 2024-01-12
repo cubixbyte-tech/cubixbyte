@@ -336,6 +336,13 @@ function RotaCalendarMobi({ rotaId }) {
   //   return color;
   // };
 
+
+  const nameOfdurationChange=(name)=>{
+    let convertedString = name.toLowerCase().replace('_', ' ').replace(/\b\w/g, function (char) {
+      return char.toUpperCase();
+    })
+    return convertedString
+  }
   const getRotaCalendar = (start_date, end_date) => {
     setTagLoading(true)
     // setIsLoading(true);
@@ -392,20 +399,22 @@ function RotaCalendarMobi({ rotaId }) {
         let holidays2 = [];
         data.payload.users.map((item) => {
           item.leave_applications.map((subs) => {
-            if (subs.status == 2) {
+            if (subs.status == 'APPROVED') {
               subs.leaves.map((lev) => {
                 if (lev.working_day == "1") {
                   holidays2.push({
                     // start: `${lev.day}T00:00`,
                     // end: `${lev.day}T00:00`,
-                    title: <div className="text-center">
-                      <p>Holiday</p>
+                    title: <div className="text-center mainColerdDiv">
+                      <p style={{fontSize:"20px"}}>{subs?.type?.name}</p>
                       <h4>{`${subs?.type?.paid == '1' ? 'Paid' : 'Unpaid'}`}</h4>
+                      <i>{nameOfdurationChange(lev?.duration)}</i>
                     </div>,
                     resource: item.id,
                     date: `${lev.day}T00:00`,
                     background: "white",
-                    cssClass: "akiiaa",
+                    cssClass:lev?.duration=='FIRST_HALF'? "akiiaa firstHalfStyling" :lev?.duration=='SECOND_HALF'? 'akiiaa secondHalfStyling': 'akiiaa',
+                    background:lev?.duration=='FULL_DAY'? '#fde4c880':'',                    
                   });
                 }
               });

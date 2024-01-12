@@ -72,7 +72,7 @@ const ViewArea = () => {
   const [fileDeletetruer, setFileDeletetruer] = useState(false);
   const [assignedModal, setAssignedModal] = useState(false);
   const [assignedModal2, setAssignedModal2] = useState(false);
-  const [myDragList,setMyDraglist]=useState([])
+  const [myDragList, setMyDraglist] = useState([]);
   useEffect(() => {
     getFolders();
     getUsers();
@@ -106,13 +106,13 @@ const ViewArea = () => {
         const newArray = addIsOpenProperty(data.payload);
 
         setFolderList(newArray);
-        let arr=[]
-        newArray.map((item)=>{
-            item.id=item.id.toString()
-            arr.push(item)
-        })
-        console.log("dragableArray",arr)
-        setMyDraglist(arr)
+        let arr = [];
+        newArray.map((item) => {
+          item.id = item.id.toString();
+          arr.push(item);
+        });
+        console.log("dragableArray", arr);
+        setMyDraglist(arr);
 
         // console.log(newArray,"ssss")
       })
@@ -122,11 +122,17 @@ const ViewArea = () => {
   };
 
   function addIsOpenProperty(arr) {
-    return arr.map((obj) => {
-      // Clone the original object to avoid modifying it directly
-      const newObj = { ...obj };
-      newObj.isOpen = false; // Add the 'isOpen' property to the new object
-      return newObj;
+    return arr.map((obj, i) => {
+      if (folderList.length > 0) {
+        const newObj = { ...obj };
+        newObj.isOpen = folderList[i].isOpen;
+        return newObj;
+      } else {
+        // Clone the original object to avoid modifying it directly
+        const newObj = { ...obj };
+        newObj.isOpen = true; // Add the 'isOpen' property to the new object
+        return newObj;
+      }
     });
   }
 
@@ -144,7 +150,7 @@ const ViewArea = () => {
     },
   ];
 
-  const File = ({ item, handleClick }) => {
+  const File = ({ item, handleClick, drageAbleFilesLenght, index }) => {
     const fileDelete = () => {
       setFileDeletetruer(true);
       setSelectedObject(item);
@@ -224,12 +230,19 @@ const ViewArea = () => {
     console.log("index", props.index);
     const { item } = props;
     const { title, files, id, isOpen } = item;
-    // const [isOpen, setIsOpen] = useState(true);
+    let arr = [];
+    files.map((item) => {
+      item.id = item.id.toString();
+      arr.push(item);
+    });
+    console.log(arr, "checking file");
+
+    const [drageAbleFiles, setDragableFiles] = useState(arr);
 
     const handleClick = () => {
-      let arr = [...folderList];
+      let arr = [...myDragList];
       arr[props.index].isOpen = arr[props.index].isOpen ? false : true;
-      setFolderList(arr);
+      setMyDraglist(arr);
     };
 
     const handleClickTwo = () => {
@@ -253,6 +266,61 @@ const ViewArea = () => {
       setdeleteModal(true);
     };
 
+    const grid = 8;
+
+    const reorder = (list, startIndex, endIndex) => {
+      console.log(list, "here is the list");
+      const result = Array.from(list);
+      const [removed] = result.splice(startIndex, 1);
+      result.splice(endIndex, 0, removed);
+      if (result.length > 0) {
+        let dummyArray = [];
+        result.map((item, i) => {
+          dummyArray.push({
+            id: item.id,
+            order: i + 1,
+          });
+        });
+        console.log(dummyArray);
+
+        const senddata = {
+          staff_area_files: dummyArray,
+        };
+        dragEndsApi(
+          senddata,
+          `${baseUrl}/mgmt/staff-area-folder/${id}/files-indexing`
+        );
+      }
+      return result;
+    };
+
+    const getItemStyle = (isDragging, draggableStyle) => ({
+      userSelect: "none",
+      // padding: grid * 2,
+      // margin: `0 0 ${grid}px 0`,
+      // background: isDragging ? "lightgreen" : "",
+      ...draggableStyle,
+    });
+
+    const getListStyle = (isDraggingOver) => ({
+      // background: isDraggingOver ? "lightblue" : "lightgrey",
+      paddingBottom: "15px",
+    });
+
+    const onDragEnd = (result) => {
+      if (!result.destination) {
+        return;
+      }
+      console.log(result.source.index, result.destination.index);
+      const updatedItems = reorder(
+        drageAbleFiles,
+        result.source.index,
+        result.destination.index
+      );
+
+      setDragableFiles(updatedItems);
+    };
+
     return (
       <div>
         {
@@ -263,9 +331,16 @@ const ViewArea = () => {
           //     :
 
           <>
-            <div className="folder" style={{background:props.isDrageable? '#e0e0e0':''}}>
+            <div
+              className="folder"
+              style={{ background: props.isDrageable ? "#e0e0e0" : "" }}
+            >
               {/* <div style={{ WebkitWritingMode: 'vertical-lr' }}><RightOutlined /></div> */}
-              <div onClick={handleClick} className="col-md-8 d-flex">
+              <div
+                onClick={handleClick}
+                className="col-md-8 d-flex"
+                style={{ paddingLeft: 0 }}
+              >
                 <div
                   className="mr-2"
                   style={{ WebkitWritingMode: "vertical-lr" }}
@@ -337,14 +412,47 @@ const ViewArea = () => {
                 {!isOpen && (
                   <CSSTransition classNames="folder-contents" timeout={300}>
                     <div className="folder-contents">
-                      {files &&
-                        files.map((file, index) => (
-                          <File
-                            handleClick={handleClickTwo}
-                            key={index}
-                            item={file}
-                          />
-                        ))}
+                      <DragDropContext onDragEnd={onDragEnd}>
+                        <Droppable droppableId="droppable">
+                          {(provided, snapshot) => (
+                            <div
+                              {...provided.droppableProps}
+                              ref={provided.innerRef}
+                              style={getListStyle(snapshot.isDraggingOver)}
+                            >
+                              {drageAbleFiles &&
+                                drageAbleFiles.map((file, index) => (
+                                  <Draggable
+                                    key={file.id}
+                                    draggableId={file.id}
+                                    index={index}
+                                  >
+                                    {(provided, snapshot) => (
+                                      <div
+                                        ref={provided.innerRef}
+                                        {...provided.draggableProps}
+                                        {...provided.dragHandleProps}
+                                        style={getItemStyle(
+                                          snapshot.isDragging,
+                                          provided.draggableProps.style
+                                        )}
+                                      >
+                                        <File
+                                          drageAbleFilesLenght={
+                                            drageAbleFiles.length
+                                          }
+                                          handleClick={handleClickTwo}
+                                          key={index}
+                                          item={file}
+                                        />
+                                      </div>
+                                    )}
+                                  </Draggable>
+                                ))}
+                            </div>
+                          )}
+                        </Droppable>
+                      </DragDropContext>
                     </div>
                   </CSSTransition>
                 )}
@@ -481,19 +589,26 @@ const ViewArea = () => {
     }));
 
   const reorder = (list, startIndex, endIndex) => {
-      console.log(list,"here is the list")
+    console.log(list, "here is the list");
     const result = Array.from(list);
     const [removed] = result.splice(startIndex, 1);
     result.splice(endIndex, 0, removed);
-    if(result.length>0){
-        let dummyArray=[]
-        result.map((item,i)=>{
-            dummyArray.push({
-                id:item.id,
-               order:i+1
-            })
-        })
-        dragEndsApi(dummyArray)
+    if (result.length > 0) {
+      let dummyArray = [];
+      result.map((item, i) => {
+        dummyArray.push({
+          id: item.id,
+          order: i + 1,
+        });
+      });
+
+      const senddata = {
+        staff_area_folders: dummyArray,
+      };
+      dragEndsApi(
+        senddata,
+        `${baseUrl}/mgmt/staff-area/${params.id}/folders-indexing`
+      );
     }
     return result;
   };
@@ -522,8 +637,7 @@ const ViewArea = () => {
     if (!result.destination) {
       return;
     }
-console.log(  result.source.index,
-    result.destination.index)
+    console.log(result.source.index, result.destination.index);
     const updatedItems = reorder(
       myDragList,
       result.source.index,
@@ -533,44 +647,42 @@ console.log(  result.source.index,
     setMyDraglist(updatedItems);
   };
 
-  console.log(myDragList,"here is my")
-const dragEndsApi=(data)=>{
- 
-    fetch(`${baseUrl}/mgmt/staff-area/${params.id}/folders-indexing`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${authtoken}`,
-        },
-        body: JSON.stringify({staff_area_folders:data}),
-      })
-        .then((res) => res.json())
-        .then((data) => {
-          if (data.metadata.success) {
-            toast.success(data.metadata.message);
-     
-          
-          } else if (!data.metadata.success) {
-            if (toString.call(data.metadata.message) == "[object Object]") {
-              const errorMessageArray = Object.values(
-                data.metadata.message
-              ).flatMap((messages) => messages);
-              errorMessageArray.forEach((message) => toast.error(message));
-            } else if (toString.call(data.metadata.message) == "[object Array]") {
-              Object.values(data.metadata.message).map((msg) => {
-                toast.error(msg);
-              });
-            } else {
-              toast.error(data.metadata.message);
-            }
+  console.log(myDragList, "here is my");
+  const dragEndsApi = (data, url) => {
+    fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+      body: JSON.stringify(data),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.metadata.success) {
+          // toast.success(data.metadata.message);
+          getFolders();
+        } else if (!data.metadata.success) {
+          if (toString.call(data.metadata.message) == "[object Object]") {
+            const errorMessageArray = Object.values(
+              data.metadata.message
+            ).flatMap((messages) => messages);
+            errorMessageArray.forEach((message) => toast.error(message));
+          } else if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
           } else {
-            toast.error(`Something went wrong`);
+            toast.error(data.metadata.message);
           }
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-}
+        } else {
+          toast.error(`Something went wrong`);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
   return (
     <>
       <Card>
@@ -602,50 +714,59 @@ const dragEndsApi=(data)=>{
         </CardHeader>
         <CardBody>
           <div className="row">
-          <div style={{
-                            borderRight: '1px solid black'
-                        }} className='col-md-4'>
-
-{
-                                PremissionChecker(user, 'folder.list') &&
-                                <div className="tree-view">
-              <DragDropContext onDragEnd={onDragEnd}>
-                <Droppable droppableId="droppable">
-                  {(provided, snapshot) => (
-                    <div
-                      {...provided.droppableProps}
-                      ref={provided.innerRef}
-                      style={getListStyle(snapshot.isDraggingOver)}
-                    >
-                      {myDragList.map((item, index) => (
-                        <Draggable
-                          key={item.id}
-                          draggableId={item.id}
-                          index={index}
+            <div
+              style={{
+                borderRight: "1px solid black",
+              }}
+              className="col-md-4"
+            >
+              {PremissionChecker(user, "folder.list") && (
+                <div className="tree-view">
+                  <DragDropContext onDragEnd={onDragEnd}>
+                    <Droppable droppableId="droppable">
+                      {(provided, snapshot) => (
+                        <div
+                          {...provided.droppableProps}
+                          ref={provided.innerRef}
+                          style={getListStyle(snapshot.isDraggingOver)}
                         >
-                          {(provided, snapshot) => (
-                            <div
-                              ref={provided.innerRef}
-                              {...provided.draggableProps}
-                              {...provided.dragHandleProps}
-                              style={getItemStyle(
-                                snapshot.isDragging,
-                                provided.draggableProps.style
-                              )}
+                          {myDragList.map((item, index) => (
+                            <Draggable
+                              isDragDisabled={
+                                !item.isOpen && item.files.length > 0
+                              }
+                              key={item.id}
+                              draggableId={item.id}
+                              index={index}
                             >
-                                <Folder isDrageable={snapshot.isDragging} index={index} key={index} item={item} />
-                              {/* {item.title} */}
-                            </div>
-                          )}
-                        </Draggable>
-                      ))}
-                      {provided.placeholder}
-                    </div>
-                  )}
-                </Droppable>
-              </DragDropContext>
-            </div>
-                }
+                              {(provided, snapshot) => (
+                                <div
+                                  ref={provided.innerRef}
+                                  {...provided.draggableProps}
+                                  {...provided.dragHandleProps}
+                                  style={getItemStyle(
+                                    snapshot.isDragging,
+                                    provided.draggableProps.style
+                                  )}
+                                >
+                                  <Folder
+                                    isDrageable={snapshot.isDragging}
+                                    index={index}
+                                    key={index}
+                                    item={item}
+                                  />
+                                  {/* {item.title} */}
+                                </div>
+                              )}
+                            </Draggable>
+                          ))}
+                          {provided.placeholder}
+                        </div>
+                      )}
+                    </Droppable>
+                  </DragDropContext>
+                </div>
+              )}
             </div>
             <div className="col-md-8">
               <Tabs
