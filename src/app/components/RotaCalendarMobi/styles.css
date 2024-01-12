@@ -370,3 +370,52 @@ color: white !important;
   }
   
 }
+
+/* .firstHalfStyling{
+  height: 100px;
+  width: 200px;
+  top: -40px;
+  left: -16px;
+  position: absolute !important;
+  z-index: -11 !important;
+  background-color: #ffdaaf80 !important; 
+  
+  
+}
+.secondHalfStyling{
+  height: 100px;
+  width: 200px;
+  bottom: -40px;
+  left: -16px;
+  position: absolute !important;
+  z-index: -11 !important;
+  background-color: #ffdaaf80 !important; 
+
+  
+} */
+
+.firstHalfStyling::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background-color: #fde4c880; 
+  clip: rect(0, 100%, 100%, 0); 
+}
+.secondHalfStyling::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background-color: #fde4c880; 
+  clip: rect(0, 100%, 100%, 0); 
+}
+
+.mainColerdDiv{
+  position: relative !important;
+z-index: 11111 !important;
+}

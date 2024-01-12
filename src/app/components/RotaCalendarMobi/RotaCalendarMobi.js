@@ -405,7 +405,7 @@ function RotaCalendarMobi({ rotaId }) {
                   holidays2.push({
                     // start: `${lev.day}T00:00`,
                     // end: `${lev.day}T00:00`,
-                    title: <div className="text-center">
+                    title: <div className="text-center mainColerdDiv">
                       <p style={{fontSize:"20px"}}>{subs?.type?.name}</p>
                       <h4>{`${subs?.type?.paid == '1' ? 'Paid' : 'Unpaid'}`}</h4>
                       <i>{nameOfdurationChange(lev?.duration)}</i>
@@ -413,7 +413,8 @@ function RotaCalendarMobi({ rotaId }) {
                     resource: item.id,
                     date: `${lev.day}T00:00`,
                     background: "white",
-                    cssClass: "akiiaa",
+                    cssClass:lev?.duration=='FIRST_HALF'? "akiiaa firstHalfStyling" :lev?.duration=='SECOND_HALF'? 'akiiaa secondHalfStyling': 'akiiaa',
+                    background:lev?.duration=='FULL_DAY'? '#fde4c880':'',                    
                   });
                 }
               });
