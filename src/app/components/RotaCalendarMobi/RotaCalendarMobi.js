@@ -436,6 +436,7 @@ function RotaCalendarMobi({ rotaId }) {
                     // end: `${lev.day}T00:00`,
                     title: <div className="text-center mainColerdDiv">
                       <p style={{fontSize:"20px"}}>{subs?.type?.name}</p>
+                      <h6>{subs?.type?.type}</h6>
                       <h4>{`${subs?.type?.paid == '1' ? 'Paid' : 'Unpaid'}`}</h4>
                       <i>{nameOfdurationChange(lev?.duration)}</i>
                     </div>,

@@ -1,3 +1,43 @@
 .area-modal>div:nth-child(2)>div:nth-child(3)>button{
    color: white !important;
 }
+
+
+/* DivTable.com */
+.divTable{
+	display: table;
+	width: 100%;
+}
+.divTableRow {
+	display: table-row;
+}
+.divTableHeading {
+	background-color: #EEE;
+	display: table-header-group;
+}
+.divTableCell, .divTableHead {
+	border: 1px solid #999999;
+	display: table-cell;
+	padding: 3px 10px;
+}
+.divTableHeading {
+	background-color: #EEE;
+	display: table-header-group;
+	font-weight: bold;
+}
+.divTableFoot {
+	background-color: #EEE;
+	display: table-footer-group;
+	font-weight: bold;
+}
+.divTableBody {
+	display: table-row-group;
+}
+.changinmydiv{
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   flex-direction: column;
+   min-width: 200px;
+
+}
