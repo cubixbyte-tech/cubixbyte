@@ -30,13 +30,16 @@ export function HolidayTypeModel({
 
   const CustomerEditSchema = Yup.object().shape({
     name: Yup.string().required("Name is required"),
+    type: Yup.string().notRequired().nullable() ,
   });
 
   const editinitialValues = {
     name: editItem.name,
+    type: editItem?.type,
   };
   const addinitialValues = {
     name: "",
+    type: "",
   };
 
 
@@ -68,6 +71,7 @@ const getSettings = () => {
     console.log("this is values", values);
     const fdata = new FormData();
     fdata.append("name", values.name);
+    fdata.append("type", values.type);
     fdata.append("paid", checked == true ? 1 : 0);
     if (logo) {
       fdata.append("icon", logo);
@@ -182,6 +186,7 @@ const getSettings = () => {
                       name="name"
                     />
                   </div>
+                
                   <div className="col-lg-1 col-md-1 col-sm-1 mt-1">
                     <label>Paid</label>
                     <input type="checkbox" style={{ display: "none" }} />
@@ -194,6 +199,15 @@ const getSettings = () => {
                       />
                       <span />
                     </label>
+                  </div>
+                  <div className="col-lg-6 col-md-6 col-sm-6 mt-4">
+                    <label>Enter Type</label>
+                    <Field
+                      component={Input}
+                      placeholder="Enter Type"
+                      value={values.type}
+                      name="type"
+                    />
                   </div>
                 </div>
 

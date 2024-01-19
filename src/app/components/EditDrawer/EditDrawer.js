@@ -183,6 +183,26 @@ const EditDrawer = ({
        }
     }, [object.date, object.start, object.end, object.title, object.isGeoFense, object.address, object.color,object.latitude,object.longitude,defColor]);
 
+///for scroll in view of selected time
+
+    const [selectedElement, setSelectedElement] = useState(null);
+    const onMenuOpen = () => {
+        setTimeout(() => {
+          const selectedEl = document.getElementsByClassName("MyDropdown__option--is-selected")[0];
+          console.log(selectedEl,"this is selected Eleamnt")
+          if (selectedEl) {
+            setSelectedElement(selectedEl);
+          }
+        }, 15);
+      };
+
+    useEffect(() => {
+        if (selectedElement) {
+          selectedElement.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'start' });
+        }
+      }, [selectedElement]);
+
+
     useEffect(() => {
         getAllUsers()
     }, [])
@@ -693,11 +713,14 @@ const handleClose=()=>{
 </div>
 <div>
 <Select
+onMenuOpen={onMenuOpen}
 // defaultValue="lucy"
       style={{ width: 120 }}
       onChange={(e) => onChangeStartTime(e)}
       options={timeArray}
       value={startTime}
+      className="MyDropdown"
+      classNamePrefix="MyDropdown"
     />
 </div>
                                     </div>
@@ -707,11 +730,14 @@ const handleClose=()=>{
 </div>
 <div>
 <Select
+onMenuOpen={onMenuOpen}
 isDisabled={isfullDay}
       style={{ width: 120 }}
       onChange={(e) => onChangeEndTime(e)}
       options={timeArray}
       value={endTime}
+      className="MyDropdown"
+      classNamePrefix="MyDropdown"
     />
 </div>
                                     </div>

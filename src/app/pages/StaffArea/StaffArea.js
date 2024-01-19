@@ -20,7 +20,26 @@ import Avatar from '@material-ui/core/Avatar';
 import AvatarGroup from '@material-ui/lab/AvatarGroup';
 import { PremissionChecker } from '../../../services/PremissionChecker'
 import { useSelector } from 'react-redux'
+import {Table as Tabler} from 'react-bootstrap'
 import './styles.css'
+import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
+
+
+
+
+
+// const getItems = count =>
+// Array.from({ length: count }, (v, k) => k).map(k => ({
+//   id: `item-${k}`,
+//   content: `item ${k}`
+// }));
+
+
+
+
+
+
+
 const StaffArea = () => {
 
   const history = useHistory()
@@ -31,7 +50,8 @@ const StaffArea = () => {
   const [deleteModal, setdeleteModal] = useState(false)
   const [loading, setLoading] = useState(false);
   const [editModal, setEditModal] = useState(false);
-
+  // const [items, setItems] = useState(getItems(10));
+  const [items, setItems] = useState();
   const [assignModal, setAssignModal] = useState(false)
 
   const user = useSelector(state => state.user.user)
@@ -217,6 +237,7 @@ const StaffArea = () => {
         //     color: getColor()
         // }));
         resp.payload.forEach((item) => {
+          item.id = item.id.toString();
           item.users.forEach((us) => {
             us['color'] = getColor()
           })
@@ -225,6 +246,7 @@ const StaffArea = () => {
         //     ...resp.payload,
         //     users: modifiedUsers
         // };
+        setItems(resp.payload)
         return resp.payload
       })
   );
@@ -309,6 +331,115 @@ const StaffArea = () => {
   const resetFormValues = () => {
     formik.resetForm();
   };
+
+  const reorder = (list, startIndex, endIndex) => {
+    console.log(list,"my list ")
+    console.log(startIndex,"my list ")
+    console.log(endIndex,"my list ")
+  
+  const result = Array.from(list);
+  const [removed] = result.splice(startIndex, 1);
+  result.splice(endIndex, 0, removed);
+  if (result.length > 0) {
+    let dummyArray = [];
+    result.map((item, i) => {
+      dummyArray.push({
+        id: item.id,
+        order: i + 1,
+      });
+    });
+    console.log(dummyArray,"myIdzzz");
+  
+    const senddata = {
+      staff_areas: dummyArray,
+    };
+    dragEndsApi(
+      senddata,
+      `${baseUrl}/mgmt/staff-area/indexing`
+    );
+  }
+  return result;
+  };
+  
+  const grid = 8;
+  
+  
+  
+  const getItemStyle = (isDragging, draggableStyle) => ({
+    display:"flex",
+    minWidth: "max-content",
+    justifyContent:"space-between",
+  userSelect: "none",
+  padding: grid,
+  margin: `0 0 ${grid}px 0`,
+  background: isDragging ? "lightgreen" : "#ffffff",
+  ...draggableStyle
+  });
+  
+  const getListStyle = isDraggingOver => ({
+  background: isDraggingOver ? "lightblue" : "lightgrey",
+  padding: grid,
+  overflowX: "scroll",
+  paddingBottom: 0,
+  // width:
+  });
+  
+  
+  
+  
+  
+  const dragEndsApi = (data, url) => {
+    fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+      body: JSON.stringify(data),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.metadata.success) {
+          // toast.success(data.metadata.message);
+          // getFolders();
+        } else if (!data.metadata.success) {
+          if (toString.call(data.metadata.message) == "[object Object]") {
+            const errorMessageArray = Object.values(
+              data.metadata.message
+            ).flatMap((messages) => messages);
+            errorMessageArray.forEach((message) => toast.error(message));
+          } else if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(data.metadata.message);
+          }
+        } else {
+          toast.error(`Something went wrong`);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+
+
+
+
+
+
+const onDragEnd = result => {
+  if (!result.destination) {
+    return;
+  }
+
+  const updatedItems = reorder(items, result.source.index, result.destination.index);
+  setItems(updatedItems);
+};
+
+
   return (
     <>
       <Card>
@@ -344,7 +475,202 @@ const StaffArea = () => {
           </CardHeaderToolbar>
         </CardHeader>
         <CardBody>
-          {
+
+      
+
+        <DragDropContext onDragEnd={onDragEnd}>
+      <Droppable droppableId="droppable">
+        {(provided, snapshot) => (
+          <div
+            {...provided.droppableProps}
+            ref={provided.innerRef}
+            style={getListStyle(snapshot.isDraggingOver)}
+          >
+              <div
+            style={{display:"flex",justifyContent:"space-between",padding:"8px"}}
+                  >
+                    {/* <div className='changinmydiv'>
+                      <b>Sr. no</b>
+                    
+                    </div> */}
+                    <div className='changinmydiv'>
+                    <b>Name</b>
+                    </div>
+                    <div className='changinmydiv'>
+                    <b>Created By</b>
+                    </div>
+                    <div className='changinmydiv'>
+                    <b>Assigned Users</b>
+                    </div>
+                    <div className='changinmydiv'>
+                    <b>Date Created</b>
+                    </div>
+                    <div className='changinmydiv'>
+                    <b>Action</b>
+                    </div>
+                  </div>
+            {items?.map((item, index) => (
+              <Draggable key={item.id} draggableId={item.id} index={index}>
+                {(provided, snapshot) => (
+                  <div
+                    ref={provided.innerRef}
+                    {...provided.draggableProps}
+                    {...provided.dragHandleProps}
+                    style={getItemStyle(
+                      snapshot.isDragging,
+                      provided.draggableProps.style
+                    )}
+
+                  >
+                    {/* <div className='changinmydiv'>
+                    {index+1}
+                    </div> */}
+                    <div className='changinmydiv'>
+                    <Link to={`/view-area/${item.id}/${item.name}`}>{item.name}</Link>
+                    </div>
+                    <div className='changinmydiv'>
+                    {item.created_by}
+                    </div>
+                    <div className='changinmydiv'>
+                    <Space size="middle">
+          <AvatarGroup max={4}>
+
+            {
+              item?.users?.map((usr) => (
+                <Avatar style={{ backgroundColor: `#${usr.color}` }} alt={usr?.username?.toUpperCase()} src="#" />
+              ))
+            }
+            {/* <Avatar className={classes.orange} alt="Travis Howard" src="/static/images/avatar/2.jpg" /> */}
+            {/* <Avatar className={classes.purple} alt="Agnes Walker" src="/static/images/avatar/4.jpg" /> */}
+
+          </AvatarGroup>
+        </Space>
+                    </div>
+                    <div className='changinmydiv'>
+                    {item.created_at}
+                    </div>
+                    <div className='changinmydiv'>
+                    <Space size="middle">
+
+{PremissionChecker(user, "staff_area.assigned_users") ? <div onClick={() => {
+  setSelectedObject(item)
+  setAssignModal(true)
+}} style={{ cursor: 'pointer' }}>
+  <Tooltip title={"Assign Users"}>
+    <UserSwitchOutlined size={50} style={{ color: 'orange' }} />
+  </Tooltip>
+
+</div> : ''}
+{PremissionChecker(user, "staff_area.update") ? <div onClick={() => onEditClick(item)} style={{ cursor: 'pointer' }}>
+  <Tooltip title={"Update Area"}>
+    <EditOutlined size={50} style={{ color: 'blue' }} />
+  </Tooltip>
+
+</div> : ''}
+{PremissionChecker(user, "staff_area.delete") ? <div onClick={() => onDeleteClick(item)} style={{ cursor: 'pointer' }}>
+  <Tooltip title={"Delete Area"}>
+    <DeleteOutlined size={40} style={{ color: 'red' }} />
+  </Tooltip>
+
+</div> : ''}
+</Space>
+                    </div>
+                  </div>
+                )}
+              </Draggable>
+            ))}
+            {provided.placeholder}
+          </div>
+        )}
+      </Droppable>
+    </DragDropContext>
+
+
+        {/* <Tabler>
+                  <thead>
+                    <tr id="tbl">
+                      <th>sad</th>
+                      <th>sdsad</th>
+                      <th>sdsa</th>
+                      <th>dsad</th>
+                      <th>sdsd</th>
+              
+                    </tr>
+                  </thead>
+
+                  <tbody>
+     <tr>
+
+     <DragDropContext onDragEnd={onDragEnd}>
+      <Droppable droppableId="droppable">
+        {(provided, snapshot) => (
+          <div
+            {...provided.droppableProps}
+            ref={provided.innerRef}
+            style={getListStyle(snapshot.isDraggingOver)}
+          >
+            {items.map((item, index) => (
+              <Draggable key={item.id} draggableId={item.id} index={index}>
+                {(provided, snapshot) => (
+                  <div
+                    ref={provided.innerRef}
+                    {...provided.draggableProps}
+                    {...provided.dragHandleProps}
+                    style={getItemStyle(
+                      snapshot.isDragging,
+                      provided.draggableProps.style
+                    )}
+                  >
+                    <tr id="tbl">
+            
+            <td
+              style={{ color: "black" }}
+              className="text_align_start"
+            >
+            sadsad
+            </td>
+            <td
+              style={{ color: "black" }}
+              className="text_align_start"
+            >
+            sadsad
+            </td>
+            <td
+              style={{ color: "black" }}
+              className="text_align_start"
+            >
+              dsadsad
+            </td>
+
+            <td
+              style={{ color: "black" }}
+              className="text_align_start"
+            >
+             sadsa
+            </td>
+            <td
+              style={{ color: "black" }}
+              className="text_align_start"
+            >
+             sadsad
+            </td>
+          </tr>
+                  </div>
+                )}
+              </Draggable>
+            ))}
+            {provided.placeholder}
+          </div>
+        )}
+      </Droppable>
+    </DragDropContext>
+     </tr>
+                        
+               
+                  </tbody>
+                </Tabler> */}
+
+          {/* {
             fetchLoading ?
               <div className='d-flex justify-content-center align-items-center'>
                 <Spinner animation='border' />
@@ -354,7 +680,7 @@ const StaffArea = () => {
               <>
                 <Table columns={columns} dataSource={data} />
               </>
-          }
+          } */}
         </CardBody>
       </Card>
       <Modal
