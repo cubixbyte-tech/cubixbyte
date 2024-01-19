@@ -15,9 +15,9 @@ export { FormAlert } from "./forms/FormAlert";
 export { Input } from "./forms/Input";
 export { Select } from "./forms/Select";
 export { Checkbox } from "./forms/Checkbox";
-export {TextArea} from "./forms/TextArea";
+export { TextArea } from "./forms/TextArea";
 export { HeaderCheckbox } from "./forms/HeaderCheckbox";
-
+export { AntDatePicker } from './forms/AntDatePicker'
 
 // Paginations
 export { Pagination } from "./pagination/Pagination"

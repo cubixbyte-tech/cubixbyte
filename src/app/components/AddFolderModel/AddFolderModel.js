@@ -4,7 +4,7 @@ import { Modal } from 'antd';
 import * as Yup from "yup";
 import { toast } from 'react-hot-toast';
 import { baseUrl } from '../../../services/config';
-import { Formik, Form, Field } from "formik";
+import { Formik, Form, Field, ErrorMessage } from "formik";
 import {
     Input,
     Select,
@@ -28,28 +28,40 @@ const AddFolderModel = ({
 
     const authtoken = localStorage.getItem("userToken");
 
-
     const CustomerEditSchema = Yup.object().shape({
         title: Yup.string().required("Title is Required"),
+        icon: Yup.mixed().when('type', {
+            is: 'file',
+            then: Yup.mixed().required('Please select a icon'),
+            otherwise: Yup.mixed()
+        }),
     });
 
     const editinitialValues = {
         title: selectedObject.title
     }
     const addinitialValues = {
-        title: ''
+        title: '',
+        icon: ''
     }
 
     const handleSubmit = (values, resetForm) => {
         setLoading(true)
         let url = isEdit ? `${baseUrl}/mgmt/folders/${selectedObject.id}?_method=PUT` : `${baseUrl}/mgmt/staff-areas/${areaId}/folders`
+
+
+        let formdata = new FormData()
+
+        formdata.append('title', values.title)
+        formdata.append('icon', values.icon)
+
         fetch(url, {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json',
+                // 'Content-Type': 'application/json',
                 Authorization: `Bearer ${authtoken}`,
             },
-            body: JSON.stringify(values)
+            body: formdata
         }).then(res => res.json())
             .then((data) => {
                 if (data.metadata.success) {
@@ -83,11 +95,11 @@ const AddFolderModel = ({
             enableReinitialize={true}
             initialValues={isEdit != '' ? editinitialValues : addinitialValues}
             validationSchema={CustomerEditSchema}
-            onSubmit={(values,{resetForm}) => {
+            onSubmit={(values, { resetForm }) => {
                 handleSubmit(values, resetForm);
             }}
         >
-            {({ values, resetForm,setFieldValue, }) => (
+            {({ values, resetForm, setFieldValue, }) => (
                 <>
                     <Modal
                         title={isEdit ? `Update ${title}` : `Add New Folder`}
@@ -107,12 +119,33 @@ const AddFolderModel = ({
                             <div className="form-group row">
                                 {/* First Name */}
                                 <div className="col-lg-12 col-md-12 col-sm-12">
-                                    <Field
-                                        component={Input}
-                                        placeholder="Enter Title"
-                                        value={values.title}
-                                        name="title"
-                                    />
+                                    <div className="form-group">
+                                        <label htmlFor="icon">Title:&nbsp;&nbsp;</label>
+                                        <Field
+                                            component={Input}
+                                            placeholder="Enter Title"
+                                            value={values.title}
+                                            name="title"
+                                        />
+                                    </div>
+
+                                </div>
+                                <div className="col-lg-12 col-md-12 col-sm-12">
+
+                                    <div className="form-group">
+                                        <label htmlFor="icon">Icon:&nbsp;&nbsp;</label>
+                                        <input
+                                            id="icon"
+                                            name="icon"
+                                            type="file"
+                                            className='form-control'
+                                            onChange={(event) => {
+                                                setFieldValue('icon', event.currentTarget.files[0]);
+                                            }}
+                                        />
+                                        <ErrorMessage name="icon" component="div" className="text-danger" />
+                                    </div>
+
                                 </div>
 
                             </div>

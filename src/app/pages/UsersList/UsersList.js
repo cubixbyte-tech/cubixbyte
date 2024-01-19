@@ -643,7 +643,7 @@ export default function UsersList() {
       <Modal size="md" show={addpermissionModal}>
         <Modal.Header>{"Work pattern"}</Modal.Header>
         <Modal.Body>
-          <label class="form-label">Working Hours</label>
+          <label class="form-label">Weekly Working Hours</label>
           <input
             type="number"
             class="form-control"

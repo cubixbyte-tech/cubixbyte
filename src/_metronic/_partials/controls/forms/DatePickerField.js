@@ -33,6 +33,7 @@ export function DatePickerField({ ...props }) {
         {...props}
         selected={(field.value && new Date(field.value)) || null}
         onChange={val => {
+          console.log("old",val)
           setFieldValue(field.name, val);
         }}
       />

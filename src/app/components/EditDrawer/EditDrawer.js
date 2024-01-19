@@ -34,11 +34,62 @@ const EditDrawer = ({
     defUser,
     allUsers
 }) => {
-
+    const timeArray = [
+        { label: '12:00 am', value: '00:00:00' },
+        { label: '0:30 am', value: '00:30:00' },
+        { label: '1:00 am', value: '01:00:00' },
+        { label: '1:30 am', value: '01:30:00' },
+        { label: '2:00 am', value: '02:00:00' },
+        { label: '2:30 am', value: '02:30:00' },
+        { label: '3:00 am', value: '03:00:00' },
+        { label: '3:30 am', value: '03:30:00' },
+        { label: '4:00 am', value: '04:00:00' },
+        { label: '4:30 am', value: '04:30:00' },
+        { label: '5:00 am', value: '05:00:00' },
+        { label: '5:30 am', value: '05:30:00' },
+        { label: '6:00 am', value: '06:00:00' },
+        { label: '6:30 am', value: '06:30:00' },
+        { label: '7:00 am', value: '07:00:00' },
+        { label: '7:30 am', value: '07:30:00' },
+        { label: '8:00 am', value: '08:00:00' },
+        { label: '8:30 am', value: '08:30:00' },
+        { label: '9:00 am', value: '09:00:00' },
+        { label: '9:30 am', value: '09:30:00' },
+        { label: '10:00 am', value: '10:00:00' },
+        { label: '10:30 am', value: '10:30:00' },
+        { label: '11:00 am', value: '11:00:00' },
+        { label: '11:30 am', value: '11:30:00' },
+        { label: '12:00 pm', value: '12:00:00' },
+        { label: '12:30 pm', value: '12:30:00' },
+        { label: '1:00 pm', value: '13:00:00' },
+        { label: '1:30 pm', value: '13:30:00' },
+        { label: '2:00 pm', value: '14:00:00' },
+        { label: '2:30 pm', value: '14:30:00' },
+        { label: '3:00 pm', value: '15:00:00' },
+        { label: '3:30 pm', value: '15:30:00' },
+        { label: '4:00 pm', value: '16:00:00' },
+        { label: '4:30 pm', value: '16:30:00' },
+        { label: '5:00 pm', value: '17:00:00' },
+        { label: '5:30 pm', value: '17:30:00' },
+        { label: '6:00 pm', value: '18:00:00' },
+        { label: '6:30 pm', value: '18:30:00' },
+        { label: '7:00 pm', value: '19:00:00' },
+        { label: '7:30 pm', value: '19:30:00' },
+        { label: '8:00 pm', value: '20:00:00' },
+        { label: '8:30 pm', value: '20:30:00' },
+        { label: '9:00 pm', value: '21:00:00' },
+        { label: '9:30 pm', value: '21:30:00' },
+        { label: '10:00 pm', value: '22:00:00' },
+        { label: '10:30 pm', value: '22:30:00' },
+        { label: '11:00 pm', value: '23:00:00' },
+        { label: '11:30 pm', value: '23:30:00' },
+      ];
 
     console.log("this is object", object)
     console.log("this is object", defColor)
-
+    const filterStartTime=timeArray.find((time)=>time.value==object.start_time)
+    const filterEndTime=timeArray.find((time)=>time.value==object.end_time )
+    console.log(filterEndTime,"here it is")
     const user = useSelector(state => state.user.user)
     const isInitialMount = useRef(true);
 
@@ -68,8 +119,10 @@ const EditDrawer = ({
     const [viewTitle, setviewTitle] = useState(object.title)
     const [shiftDate, setShiftdate] = useState(object.date)
     const [tempshiftDate, setTempshiftDate] = useState('')
-    const [startTime, setstartTime] = useState(object.start ? object.start : new Date(currentDate1))
-    const [endTime, setendTime] = useState(object.end ? object.end : new Date(currentDate2))
+    // const [startTime, setstartTime] = useState(object.start ? object.start : new Date(currentDate1))
+    const [startTime, setstartTime] = useState(filterStartTime)
+    // const [endTime, setendTime] = useState(object.end ? object.end : new Date(currentDate2))
+    const [endTime, setendTime] = useState(filterEndTime==undefined ? { label: '12:00 am', value: '00:00:00' } : filterEndTime)
     const [isfullDay, setIsFullday] = useState(object.full_day == "1" ? true : false)
     const [hideShow, setHideShow] = useState(object.hide == "1" ? true : false)
 
@@ -104,8 +157,8 @@ const EditDrawer = ({
 
        setMydefUser(rescor)
         setSelectedDate(object.date);
-        setstartTime(object.start)
-        setendTime(object.end)
+        setstartTime(filterStartTime)
+        setendTime(filterEndTime==undefined ? { label: '12:00 am', value: '00:00:00' } : filterEndTime)
         // setIsFullday(object.isFullDay)
         setTitle(object.title)
         setviewTitle(object.title)
@@ -129,6 +182,26 @@ const EditDrawer = ({
         getDefaultLocationName(object.latitude,object.longitude)
        }
     }, [object.date, object.start, object.end, object.title, object.isGeoFense, object.address, object.color,object.latitude,object.longitude,defColor]);
+
+///for scroll in view of selected time
+
+    const [selectedElement, setSelectedElement] = useState(null);
+    const onMenuOpen = () => {
+        setTimeout(() => {
+          const selectedEl = document.getElementsByClassName("MyDropdown__option--is-selected")[0];
+          console.log(selectedEl,"this is selected Eleamnt")
+          if (selectedEl) {
+            setSelectedElement(selectedEl);
+          }
+        }, 15);
+      };
+
+    useEffect(() => {
+        if (selectedElement) {
+          selectedElement.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'start' });
+        }
+      }, [selectedElement]);
+
 
     useEffect(() => {
         getAllUsers()
@@ -226,8 +299,10 @@ const EditDrawer = ({
             title: title ,
             date: tempshiftDate ? formatedDate2 : object.date,
             full_day: 0,
-            start_time: !isfullDay && formetTime(startTime),
-            end_time: !isfullDay && formetTime(endTime),
+            // start_time: !isfullDay && formetTime(startTime),
+            // end_time: !isfullDay && formetTime(endTime),
+            start_time:startTime.value,
+            end_time: !isfullDay && endTime.value,
             geo_fence: isGeoFence ? 1 : 0,
             color: color,
             latitude: isGeoFence ? latitude : null,
@@ -253,7 +328,8 @@ const EditDrawer = ({
             draft: draft ? 1 : 0,
              hide_time:hideShow==true?1:0,
             future_shifts_edit:future,
-            start_time:"00:00:00",
+            // start_time:"00:00:00",
+            start_time:startTime.value,
 
             // start_time: startTime ? formetTime(startTime) : object.start_time,
             // end_time: endTime ? formetTime(endTime) : object.end_time,
@@ -520,6 +596,9 @@ const handleClose=()=>{
           event.preventDefault();
       };
       console.log(address,'add')
+
+    
+    
     return (
         <>
           <Drawer
@@ -562,7 +641,7 @@ const handleClose=()=>{
                         :
                         <>
                               <div className="d-flex align-items-center col-md-12">
-                              <span>Hide Show Time</span>
+                              <span>Show Time</span>
                                         <Switch
                                             checked={hideShow}
                                             defaultChecked={object.hide}
@@ -617,8 +696,8 @@ const handleClose=()=>{
                                 !isfullDay ? */}
                                     {/* <> */}
 
-                                    <div className='d-flex align-items-center col-md-6'>
-                                        <KeyboardTimePicker
+                                    <div className='col-md-6'>
+                                        {/* <KeyboardTimePicker
                                             // disabled={isfullDay}
                                             margin="normal"
                                             id="start-time-picker"
@@ -628,20 +707,39 @@ const handleClose=()=>{
                                             KeyboardButtonProps={{
                                                 'aria-label': 'change time',
                                             }}
-                                        />
+                                        /> */}
+                                        <div>
+<lable>Start Time</lable>
+</div>
+<div>
+<Select
+onMenuOpen={onMenuOpen}
+// defaultValue="lucy"
+      style={{ width: 120 }}
+      onChange={(e) => onChangeStartTime(e)}
+      options={timeArray}
+      value={startTime}
+      className="MyDropdown"
+      classNamePrefix="MyDropdown"
+    />
+</div>
                                     </div>
-                                    <div className='d-flex align-items-center col-md-6'>
-                                        <KeyboardTimePicker
-                                            disabled={isfullDay}
-                                            margin="normal"
-                                            id="end-time-picker"
-                                            label="End Time"
-                                            value={endTime ? endTime : new Date(currentDate2)}
-                                            onChange={(date) => onChangeEndTime(date)}
-                                            KeyboardButtonProps={{
-                                                'aria-label': 'change time',
-                                            }}
-                                        />
+                                    <div className='col-md-6'>
+                                    <div>
+<lable>End Time</lable>
+</div>
+<div>
+<Select
+onMenuOpen={onMenuOpen}
+isDisabled={isfullDay}
+      style={{ width: 120 }}
+      onChange={(e) => onChangeEndTime(e)}
+      options={timeArray}
+      value={endTime}
+      className="MyDropdown"
+      classNamePrefix="MyDropdown"
+    />
+</div>
                                     </div>
                                     {/* </> */}
                                     {/* 

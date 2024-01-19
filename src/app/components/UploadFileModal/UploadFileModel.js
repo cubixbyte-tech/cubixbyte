@@ -43,7 +43,8 @@ const UploadFileModel = ({
         title: '',
         type: '',
         link: '',
-        file: ''
+        file: '',
+        icon:''
     };
 
     const LoginSchema = Yup.object().shape({
@@ -54,6 +55,11 @@ const UploadFileModel = ({
         file: Yup.mixed().when('type', {
             is: 'file',
             then: Yup.mixed().required('Please select a file'),
+            otherwise: Yup.mixed()
+        }),
+        icon: Yup.mixed().when('type', {
+            is: 'file',
+            then: Yup.mixed().required('Please select a Icon'),
             otherwise: Yup.mixed()
         }),
         // link: Yup.string().when('type', {
@@ -215,7 +221,7 @@ const UploadFileModel = ({
         [{ 'align': [] }],
         ['link', 'image', 'video'],
         ['clean']
-      ];
+    ];
 
 
 
@@ -235,9 +241,10 @@ const UploadFileModel = ({
                 validationSchema={LoginSchema}
                 onSubmit={handleSubmit}
             >
-                {({ setFieldValue, values }) => (
+                {({ setFieldValue, values, handleBlur, errors }) => (
                     <Form>
                         <Modal.Body>
+                            {console.log("errors", errors)}
 
                             <div className="form-group">
                                 <label htmlFor="title">Title:</label>
@@ -322,15 +329,33 @@ const UploadFileModel = ({
                                     theme="snow" value={value} onChange={setValue} />
                             }
 
+                            <div className='col-md-12 col-sm-12 col-lg-12'>
+                                <div className="form-group">
+                                    <label htmlFor="link">File Icon:</label>
+                                    <input
+                                        id="icon"
+                                        name="icon"
+                                        type="file"
+
+                                        className='form-control'
+                                        onChange={(event) => {
+                                            setFieldValue('icon', event.currentTarget.files[0]);
+                                        }}
+                                    />
+                                    <ErrorMessage name="icon" component="div" className="text-danger" />
+                                </div>
+                            </div>
+
+
                         </Modal.Body>
                         <Modal.Footer>
-                        <div onClick={closeModel} className="btn btn-danger ml-2">Close</div>
-                        {loading?
-                    <div style={{width:"75px",textAlign:"center"}}>
-<Spinner animation="border" />
-                    </div>:
-                            <button disabled={loading} type="submit" className="btn btn-primary">Submit</button>
-                    }
+                            <div onClick={closeModel} className="btn btn-danger ml-2">Close</div>
+                            {loading ?
+                                <div style={{ width: "75px", textAlign: "center" }}>
+                                    <Spinner animation="border" />
+                                </div> :
+                                <button disabled={loading} type="submit" className="btn btn-primary">Submit</button>
+                            }
                             {/* <button onClick={closeModel} className="btn btn-danger">Close</button> */}
                         </Modal.Footer>
                     </Form>
