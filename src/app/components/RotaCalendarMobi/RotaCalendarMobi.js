@@ -436,7 +436,7 @@ function RotaCalendarMobi({ rotaId }) {
                     // end: `${lev.day}T00:00`,
                     title: <div className="text-center mainColerdDiv">
                       <p style={{fontSize:"20px"}}>{subs?.type?.name}</p>
-                      <h6>{subs?.type?.type}</h6>
+                      <h6>{subs?.type?.type }</h6>
                       <h4>{`${subs?.type?.paid == '1' ? 'Paid' : 'Unpaid'}`}</h4>
                       <i>{nameOfdurationChange(lev?.duration)}</i>
                     </div>,
@@ -2065,8 +2065,14 @@ console.log(selectedUsers,"here the selected user")
               "",
             );
           })
-          toast.success(data.metadata.message);
-          setConfirmPublishModal(false);
+          if(!notificationModal){
+            toast.success(data.metadata.message);
+            setConfirmPublishModal(false);
+          }else{
+            toast.success('Notification send successfully')
+            setNotificationModal(false)
+          }
+         
           getRotaCalendar();
         } else if (!data.metadata.success) {
           toast.error(`Error while publishing shifts :-( `);
@@ -3137,11 +3143,11 @@ src="#"
          <ConfirmModal
         title={`Are you sure you want to send notification?`}
         btnText={"Send"}
-        loading={false}
+        loading={singlePublishLoading}
         modelTitle={"Send Notification"}
         modalVisible={notificationModal}
         hideModal={() => setNotificationModal(false)}
-        onClickAnyWay={sendItKnow}
+        onClickAnyWay={publishDay}
       />
       <ConfirmModal
         title={`Are you sure you want to delete this?`}
