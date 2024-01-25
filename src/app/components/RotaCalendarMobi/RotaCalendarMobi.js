@@ -1371,7 +1371,7 @@ function RotaCalendarMobi({ rotaId }) {
       ...prev,
       { shift_id: some.id, date: formetTime(some.end), user_id: some.resource },
     ]);
-    console.log(some, "over");
+   
 
     let firstObject = { ...some };
     let secondObject = { ...some };
@@ -1461,7 +1461,7 @@ function RotaCalendarMobi({ rotaId }) {
   const handleMove = async (future) => {
     // setUpdateOflineShift(prev => [...prev, {shift_id:future.id,date:formetTime(future.end),user_id:future.resource,future_shifts_edit:future}])
 
-    const isAllow=await checkValidation(future,1)
+    const isAllow=await checkValidation(updateData,1)
    if(isAllow){
     setUpdateOflineShift((prev) => {
       const index = prev.findIndex((item) => item.shift_id === updateData.id);
@@ -1491,17 +1491,17 @@ function RotaCalendarMobi({ rotaId }) {
 
    }else{
     setEventList((prev) => {
-      const index = prev.findIndex((item) => item.sposedId === some.sposedId);
+      const index = prev.findIndex((item) => item.sposedId === updateData.sposedId);
         const updatedArray = [...prev];
-        some["start"] = `${formetTime(some.date)}T${
-          some.start_time ? some.start_time : "00:00:00"
+        updateData["start"] = `${formetTime(updateData.date)}T${
+          updateData.start_time ? updateData.start_time : "00:00:00"
         }`;
-        some["end"] = `${formetTime(some.date)}T${
-          some.end_time ? some.end_time : "00:00:00"
+        updateData["end"] = `${formetTime(updateData.date)}T${
+          updateData.end_time ? updateData.end_time : "00:00:00"
         }`;
-        some["resource"] = some.user_id;
+        updateData["resource"] = updateData.user_id;
         updatedArray[index] = {
-        ...some,
+        ...updateData,
         };
         return updatedArray;
     });
