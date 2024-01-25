@@ -1363,8 +1363,11 @@ function RotaCalendarMobi({ rotaId }) {
   //     });
   // };
 
-  const handleDrage = (some) => {
-    setCopyDataForapi((prev) => [
+  const handleDrage = async (some) => {
+    const isAllowCpy=await checkValidation(some,0)
+    console.log(isAllowCpy,"ya ab chala")
+  if(isAllowCpy){
+      setCopyDataForapi((prev) => [
       ...prev,
       { shift_id: some.id, date: formetTime(some.end), user_id: some.resource },
     ]);
@@ -1395,6 +1398,24 @@ function RotaCalendarMobi({ rotaId }) {
       }
     });
     setEventList((prev) => [...prev, secondObject]);
+}else{
+  console.log("ya ab chala")
+      setEventList((prev) => {
+      const index = prev.findIndex((item) => item.sposedId === some.sposedId);
+        const updatedArray = [...prev];
+        some["start"] = `${formetTime(some.date)}T${
+          some.start_time ? some.start_time : "00:00:00"
+        }`;
+        some["end"] = `${formetTime(some.date)}T${
+          some.end_time ? some.end_time : "00:00:00"
+        }`;
+        some["resource"] = some.user_id;
+        updatedArray[index] = {
+        ...some,
+        };
+        return updatedArray;
+    });
+}
     // const removeIt=  eventList.filter((item)=>(
     //   item.id !== some.id
     // ))
@@ -1437,8 +1458,11 @@ function RotaCalendarMobi({ rotaId }) {
   };
 
   console.log(eventList, "my event list");
-  const handleMove = (future) => {
+  const handleMove = async (future) => {
     // setUpdateOflineShift(prev => [...prev, {shift_id:future.id,date:formetTime(future.end),user_id:future.resource,future_shifts_edit:future}])
+
+    const isAllow=await checkValidation(future,1)
+   if(isAllow){
     setUpdateOflineShift((prev) => {
       const index = prev.findIndex((item) => item.shift_id === updateData.id);
 
@@ -1464,6 +1488,26 @@ function RotaCalendarMobi({ rotaId }) {
       }
     });
     setReCureEditModal(false);
+
+   }else{
+    setEventList((prev) => {
+      const index = prev.findIndex((item) => item.sposedId === some.sposedId);
+        const updatedArray = [...prev];
+        some["start"] = `${formetTime(some.date)}T${
+          some.start_time ? some.start_time : "00:00:00"
+        }`;
+        some["end"] = `${formetTime(some.date)}T${
+          some.end_time ? some.end_time : "00:00:00"
+        }`;
+        some["resource"] = some.user_id;
+        updatedArray[index] = {
+        ...some,
+        };
+        return updatedArray;
+    });
+    setReCureEditModal(false);
+
+   }
     // console.log(future, 'future')
     // console.log(updateData, "this is for update");
     // let userId = [];
@@ -1542,38 +1586,57 @@ function RotaCalendarMobi({ rotaId }) {
     //   });
   };
 
-  const handleMoveForSingle = (some) => {
+  const handleMoveForSingle = async (some) => {
     // setUpdateOflineShift(prev => [...prev, {shift_id:some.id,date:formetTime(some.end),user_id:some.resource,future_shifts_edit:0}])
-    setUpdateOflineShift((prev) => {
-      const index = prev.findIndex((item) => item.shift_id === some.id);
+    const isAllow=await checkValidation(some,1)
+if(isAllow){
+  setUpdateOflineShift((prev) => {
+    const index = prev.findIndex((item) => item.shift_id === some.id);
 
-      if (index !== -1) {
-        const updatedArray = [...prev];
-        updatedArray[index] = {
+    if (index !== -1) {
+      const updatedArray = [...prev];
+      updatedArray[index] = {
+        shift_id: some.id,
+        date: formetTime(some.end),
+        user_id: some.resource,
+        future_shifts_edit: 0,
+      };
+      return updatedArray;
+    } else {
+      return [
+        ...prev,
+        {
           shift_id: some.id,
           date: formetTime(some.end),
           user_id: some.resource,
           future_shifts_edit: 0,
-        };
-        return updatedArray;
-      } else {
-        return [
-          ...prev,
-          {
-            shift_id: some.id,
-            date: formetTime(some.end),
-            user_id: some.resource,
-            future_shifts_edit: 0,
-          },
-        ];
-      }
-    });
-    eventList.forEach((item) => {
-      if (item.sposedId == some.sposedId) {
-        item["date"] = formetTime(some.end);
-        item["user_id"] = some.resource;
-      }
-    });
+        },
+      ];
+    }
+  });
+  eventList.forEach((item) => {
+    if (item.sposedId == some.sposedId) {
+      item["date"] = formetTime(some.end);
+      item["user_id"] = some.resource;
+    }
+  });
+}else{
+  setEventList((prev) => {
+    const index = prev.findIndex((item) => item.sposedId === some.sposedId);
+      const updatedArray = [...prev];
+      some["start"] = `${formetTime(some.date)}T${
+        some.start_time ? some.start_time : "00:00:00"
+      }`;
+      some["end"] = `${formetTime(some.date)}T${
+        some.end_time ? some.end_time : "00:00:00"
+      }`;
+      some["resource"] = some.user_id;
+      updatedArray[index] = {
+      ...some,
+      };
+      return updatedArray;
+  });
+}
     // console.log(some, "this is for update");
     // let userId = [];
     // userId.push(some.resource);
@@ -2457,6 +2520,57 @@ function RotaCalendarMobi({ rotaId }) {
       });
   };
 
+
+
+
+
+
+  const checkValidation = async (shift, forWhat) => {
+    const data = {
+      shift_id: shift.id,
+      date: formetTime(shift.end),
+      user_id: shift.resource,
+      update: forWhat,
+    };
+  
+    try {
+      const response = await fetch(`${baseUrl}/mgmt/move-and-copy-shifts-validation-check`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authtoken}`,
+        },
+        body: JSON.stringify(data),
+      });
+  
+      const responseData = await response.json();
+  
+      if (responseData.metadata) {
+        if (responseData.metadata.success) {
+          return true;
+        } else {
+          if (toString.call(responseData.metadata.message) === "[object Object]") {
+            const errorMessageArray = Object.values(responseData.metadata.message).flatMap((messages) => messages);
+            errorMessageArray.forEach((message) => toast.error(message));
+          } else if (toString.call(responseData.metadata.message) === "[object Array]") {
+            Object.values(responseData.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(responseData.metadata.message);
+          }
+          return false;
+        }
+      } else {
+        toast.error(`Something went wrong`);
+        return false;
+      }
+    } catch (error) {
+      console.log(error);
+      return false;
+    }
+  };
+  
   return (
     <div className="">
       <Link to={"/rota-groups"}>
