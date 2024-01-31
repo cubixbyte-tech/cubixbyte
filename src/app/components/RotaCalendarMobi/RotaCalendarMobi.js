@@ -1414,6 +1414,7 @@ function RotaCalendarMobi({ rotaId }) {
         ...some,
         };
         return updatedArray;
+
     });
 }
     // const removeIt=  eventList.filter((item)=>(
@@ -1987,37 +1988,51 @@ if(isAllow){
           return itemDate >= startDate && itemDate <= endDate;
         });
         console.log(filteredArr, "this is filter array");
-        if (filteredArr.length == 0) {
-          toast.error("You dont have any Shift to delete");
-          return;
-        }
+        // if (filteredArr.length == 0) {
+        //   toast.error("You dont have any Shift to delete");
+        //   return;
+        // }
 
-        const currentDate = new Date();
-        const currentMonth = currentDate.getMonth() + 1; // Add 1 because months are zero-based
+      //   const currentDate = new Date();
+      //   const currentMonth = currentDate.getMonth() + 1; 
 
-        // Add a leading zero for single-digit months
-        const formattedMonth =
-          currentMonth < 10 ? `0${currentMonth}` : currentMonth;
-        const formattedDay =
-          currentDate.getDate() + 1 < 10
-            ? `0${currentDate.getDate() + 1}`
-            : currentDate.getDate() + 1;
-
-        const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${formattedDay}`;
-        const finalEndDate = `${new Date(
-          endDate
-        ).getFullYear()}-${formattedMonth}-${
-          new Date(endDate).getDate() < 10
-            ? `0${new Date(endDate).getDate()}`
-            : new Date(endDate).getDate()
-        }`;
-
-        console.clear();
+    
+      //   const formattedMonth =
+      //     currentMonth < 10 ? `0${currentMonth}` : currentMonth;
+      //   const formattedDay =
+      //     currentDate.getDate() + 1 < 10
+      //       ? `0${currentDate.getDate() + 1}`
+      //       : currentDate.getDate() + 1;
+      //  console.log(formattedDay,"formated Day")
+      //   const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${formattedDay}`;
+    
+      const currentDate = new Date();
+      currentDate.setDate(currentDate.getDate() + 1);
+      
+      const formattedDay = currentDate.getDate() < 10
+        ? `0${currentDate.getDate()}`
+        : currentDate.getDate();
+      
+      const formattedMonth = (currentDate.getMonth() + 1) < 10
+        ? `0${currentDate.getMonth() + 1}`
+        : currentDate.getMonth() + 1;
+      
+      const formattedYear = currentDate.getFullYear();
+      
+      const formattedDate = `${formattedYear}-${formattedMonth}-${formattedDay}`;
+      const finalEndDate = `${new Date(
+        endDate
+      ).getFullYear()}-${formattedMonth}-${
+        new Date(endDate).getDate() < 10
+          ? `0${new Date(endDate).getDate()}`
+          : new Date(endDate).getDate()
+      }`;
+      console.log(finalEndDate,"formatted date");
 
         // console.log("final date", finalStartDate)
         // console.log("final end date", finalEndDate)
 
-        setNewStartDate(finalStartDate);
+        setNewStartDate(formattedDate);
         setNewEndDate(finalEndDate);
 
         // setNewStartDate()
@@ -2070,30 +2085,39 @@ if(isAllow){
           );
         });
         console.log(filteredArr, "this is filter array");
-        if (filteredArr.length == 0) {
-          toast.error("You dont have any Shift to Publish");
-          return;
-        }
+        // if (filteredArr.length == 0) {
+        //   toast.error("You dont have any Shift to Publish");
+        //   return;
+        // }
+
+
         const currentDate = new Date();
-        const currentMonth = currentDate.getMonth() + 1; // Add 1 because months are zero-based
+      currentDate.setDate(currentDate.getDate() + 1);
+      
+      const formattedDay = currentDate.getDate() < 10
+        ? `0${currentDate.getDate()}`
+        : currentDate.getDate();
+      
+      const formattedMonth = (currentDate.getMonth() + 1) < 10
+        ? `0${currentDate.getMonth() + 1}`
+        : currentDate.getMonth() + 1;
+      
+      const formattedYear = currentDate.getFullYear();
+      
+      const formattedDate = `${formattedYear}-${formattedMonth}-${formattedDay}`;
+      const finalEndDate = `${new Date(
+        endDate
+      ).getFullYear()}-${formattedMonth}-${
+        new Date(endDate).getDate() < 10
+          ? `0${new Date(endDate).getDate()}`
+          : new Date(endDate).getDate()
+      }`;
+      console.log(finalEndDate,"formatted date");
 
-        // Add a leading zero for single-digit months
-        const formattedMonth =
-          currentMonth < 10 ? `0${currentMonth}` : currentMonth;
-        const formattedDay =
-          currentDate.getDate() + 1 < 10
-            ? `0${currentDate.getDate() + 1}`
-            : currentDate.getDate() + 1;
+        // console.log("final date", finalStartDate)
+        // console.log("final end date", finalEndDate)
 
-        const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${formattedDay}`;
-        const finalEndDate = `${new Date(
-          endDate
-        ).getFullYear()}-${formattedMonth}-${
-          new Date(endDate).getDate() < 10
-            ? `0${new Date(endDate).getDate()}`
-            : new Date(endDate).getDate()
-        }`;
-        setNewStartDate(finalStartDate);
+        setNewStartDate(formattedDate);
         setNewEndDate(finalEndDate);
 
         setPublishShiftArray(filteredArr);
@@ -2237,7 +2261,7 @@ if(isAllow){
                 className="myRotaButtons"
                 success
               >
-                Publish
+                Publish Times
               </button>
             </div>
             <div className="header-template-day m-1">
@@ -2657,7 +2681,7 @@ if(isAllow){
               onClick={HandleOfilineShifts}
               className="btn btn-primary"
             >
-              Publish Offline Shift
+              Save and Live
             </button>
           )}
 
@@ -2686,11 +2710,11 @@ if(isAllow){
             ""
           )}
           <button
-            style={{ width: "150px" }}
+            style={{ width: "170px" }}
             onClick={publishCurrentShifts}
             className="btn btn-primary"
           >
-            Publish
+            Publish Without Times
           </button>
         </div>
       </div>
@@ -2713,7 +2737,7 @@ if(isAllow){
               setAbleEndDate(e.lastDay);
               const currentDate = new Date();
               const currentMonth = currentDate.getMonth() + 1; // Add 1 because months are zero-based
-              const currentMonth2 = e.lastDay.getMonth() + 1; // Add 1 because months are zero-based
+              const currentMonth2 = e.lastDay.getMonth() + 1; 
 
               // Add a leading zero for single-digit months
               const formattedMonth =
@@ -2732,13 +2756,53 @@ if(isAllow){
                   : new Date(e.lastDay).getDate();
 
               const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${formtedDay1}`;
+
+
+
+
+
+              const cururdatr = new Date();
+              cururdatr.setDate(cururdatr.getDate() + 1);
+              
+              const formattedDay = cururdatr.getDate() < 10
+                ? `0${cururdatr.getDate()}`
+                : cururdatr.getDate();
+              
+              const fommonth = (cururdatr.getMonth() + 1) < 10
+                ? `0${cururdatr.getMonth() + 1}`
+                : cururdatr.getMonth() + 1;
+              
+              const formattedYear = cururdatr.getFullYear();
+              
+              const formattedDate = `${formattedYear}-${fommonth}-${formattedDay}`;
+
               const finalEndDate = `${new Date(
                 e.lastDay
               ).getFullYear()}-${formattedMonth2}-${formtedDay2}`;
-              console.log("fianl start date", finalStartDate);
+              console.log("fianl start date", formattedDate);
               console.log("fianl end date", finalEndDate);
-              setNewStartDate(finalStartDate);
-              setNewEndDate(finalEndDate);
+                 
+
+              
+              const givenDate = new Date(finalEndDate);
+              givenDate.setDate(givenDate.getDate() - 1);
+              
+              const formattedDay2 = givenDate.getDate() < 10
+                ? `0${givenDate.getDate()}`
+                : givenDate.getDate();
+              
+              const formattedMonth3 = (givenDate.getMonth() + 1) < 10
+                ? `0${givenDate.getMonth() + 1}`
+                : givenDate.getMonth() + 1;
+              
+              const formattedYear2 = givenDate.getFullYear();
+              
+              const formattedEnd = `${formattedYear2}-${formattedMonth3}-${formattedDay2}`;
+              console.log(formattedEnd);
+              
+
+              setNewStartDate(formattedDate);
+              setNewEndDate(formattedEnd);
             }}
             calendarHeight={200}
             themeVariant={theme}

@@ -10,10 +10,10 @@ export function ActionsColumnFormattePendingLeaves(
     cellContent,
     row,
     rowIndex,
-    { attachPermissions, approveLeave }
+    { attachPermissions, approveLeave,user }
 ) {
 
-
+  
     //console.log('ye row', row)
 
     return (
@@ -21,7 +21,11 @@ export function ActionsColumnFormattePendingLeaves(
             <a
                 title="Approve"
                 className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
-                onClick={() => approveLeave(row)}
+                onClick={() => {
+                    if(user?.role[0].name =="admin"){
+                        approveLeave(row)
+                    }
+                }}
             >
                 <span className="svg-icon svg-icon-md svg-icon-primary">
                     <FcApprove />
