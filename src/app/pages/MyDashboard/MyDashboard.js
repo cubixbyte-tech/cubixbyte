@@ -100,7 +100,7 @@ useEffect(() => {
 
     </>
     :
-    Ruser?.role[0].name =="admin"?
+    
     <div>
       <div id="">
   <div class="pt-5">
@@ -108,7 +108,7 @@ useEffect(() => {
       <div className="col-md-8">
       <div class="row align-items-stretch">
       <div class="c-dashboardInfo col-lg-3 col-md-6">
-      <Link to="/users">
+      <Link to={Ruser?.role[0].name =="admin"? "/users" : "/dashboard"}>
         <div class="wrapder">
         {/* <div>
            <UserSwitchOutlined/>
@@ -132,7 +132,7 @@ useEffect(() => {
       </div>
      
       <div class="c-dashboardInfo col-lg-3 col-md-6">
-      <Link to="/holidaygroups">
+      <Link to={Ruser?.role[0].name =="admin"? "/holidaygroups" : '/dashboard'}>
 
         <div class="wrapder">
           <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">Holiday Groups<svg
@@ -152,7 +152,7 @@ useEffect(() => {
 
       </div>
       <div class="c-dashboardInfo col-lg-3 col-md-6">
-      <Link to="/rota-groups">
+      <Link to={Ruser?.role[0].name =="admin"? "/rota-groups" : "/dashboard"}>
         <div class="wrapder">
           <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">Rota Planners<svg
               class="MuiSvgIcon-root-19" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="presentation">
@@ -171,7 +171,7 @@ useEffect(() => {
 
       </div>
       <div class="c-dashboardInfo col-lg-3 col-md-6">
-      <Link to="/department">
+      <Link to={Ruser?.role[0].name =="admin"? "/department" : 'dashboard'}>
         <div class="wrapder">
           <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">Departments<svg
               class="MuiSvgIcon-root-19" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="presentation">
@@ -189,7 +189,7 @@ useEffect(() => {
         </Link>
       </div>
       <div class="c-dashboardInfo col-lg-3 col-md-6">
-      <Link to="/holidaygroups">
+      <Link to={Ruser?.role[0].name =="admin"? "/holidaygroups" : '/dashboard'}>
         <div class="wrapder">
           <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">Pending Leaves<svg
               class="MuiSvgIcon-root-19" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="presentation">
@@ -217,8 +217,7 @@ useEffect(() => {
    </div>
   </div>
 </div>
-    </div>:
-    null
+    </div>
 }
 
     </>

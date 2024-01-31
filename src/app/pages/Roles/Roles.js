@@ -705,7 +705,7 @@ const Roles = () => {
           </button>
           {PremissionChecker(user, "role.permissions_attach") ? (
             <button onClick={() => attachSubmit()} className="btn btn-primary">
-              Attach
+              Save
             </button>
           ) : null}
         </Modal.Footer>

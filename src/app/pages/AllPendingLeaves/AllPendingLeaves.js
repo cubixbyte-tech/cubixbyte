@@ -21,6 +21,7 @@ import { useCustomersUIContext } from "../../modules/ECommerce/pages/customers/C
 import { baseUrl } from "../../../services/config";
 import { toast } from "react-hot-toast";
 import { SendNotifaction } from "../../../services/SendNotifaction";
+import { useSelector } from "react-redux";
 
 
 
@@ -59,7 +60,7 @@ export default function AllPendingLeaves({reloader}) {
     getRoles()
   }, [])
 
-
+  const Ruser = useSelector(state => state.user.user)
 
   const getRoles = () => {
     fetch(`${baseUrl}/mgmt/roles`, {
@@ -228,6 +229,7 @@ export default function AllPendingLeaves({reloader}) {
       text: "Actions",
       formatter: columnFormatters.ActionsColumnFormattePendingLeaves,
       formatExtraData: {
+        user: Ruser,
         approveLeave: (item) => openEdit(item),
         // openDeleteCustomerDialog: (id) => {
 
