@@ -2138,10 +2138,10 @@ if(isAllow){
           itemDate >= ableStartDate && itemDate < ableEndDate && item.draft == 1
         );
       });
-      if (filteredArr.length == 0) {
-        toast.error("You dont have any Shift to Publish");
-        return;
-      }
+      // if (filteredArr.length == 0) {
+      //   toast.error("You dont have any Shift to Publish");
+      //   return;
+      // }
       console.log(filteredArr, "this is filter array");
       setPublishShiftArray(filteredArr);
       setPublishShiftModal(true);
@@ -2206,10 +2206,10 @@ if(isAllow){
       return item.date == final;
     });
     console.log(filteredArr, "daily publish array");
-    if (filteredArr.length == 0) {
-      toast.error("You dont have any shift to delete");
-      return;
-    }
+    // if (filteredArr.length == 0) {
+    //   toast.error("You dont have any shift to delete");
+    //   return;
+    // }
     setCurrentPublishDate(final);
     setConfirmDeleteModal(true);
   };
