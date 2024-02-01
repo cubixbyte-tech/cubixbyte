@@ -1966,6 +1966,22 @@ if(isAllow){
     { label: "11:30 pm", value: "23:30:00" },
   ];
 
+  function isBetweenStartAndEnd(startDate, endDate) {
+    var currentDate = new Date();
+    startDate = new Date(startDate);
+    endDate = new Date(endDate);
+    return startDate <= currentDate && currentDate <= endDate;
+}
+
+function isDateGreaterThanToday(inputDate) {
+  var currentDate = new Date();
+
+  var parsedDate = new Date(inputDate);
+
+  return parsedDate > currentDate;
+}
+
+
   const deleteCurrentShifts = () => {
     // console.log(eventList,"eventlist--------")
     console.log(ableStartDate, "able start date");
@@ -2131,6 +2147,7 @@ if(isAllow){
       //   const
       // }
     } else {
+   
       console.log("this", eventList);
       const filteredArr = eventList.filter((item) => {
         const itemDate = new Date(item.date);
@@ -2735,56 +2752,84 @@ if(isAllow){
             onPageChange={(e, w) => {
               setAbleStartDate(e.firstDay);
               setAbleEndDate(e.lastDay);
-              const currentDate = new Date();
-              const currentMonth = currentDate.getMonth() + 1; // Add 1 because months are zero-based
-              const currentMonth2 = e.lastDay.getMonth() + 1; 
-
-              // Add a leading zero for single-digit months
-              const formattedMonth =
-                currentMonth < 10 ? `0${currentMonth}` : currentMonth;
-              const formattedMonth2 =
-                currentMonth2 < 10 ? `0${currentMonth2}` : currentMonth2;
-
-              const formtedDay1 =
-                currentDate.getDate() + 1 < 10
-                  ? `0${currentDate.getDate() + 1}`
-                  : currentDate.getDate() + 1;
-              console.log(formtedDay1, "day)ne");
-              const formtedDay2 =
-                new Date(e.lastDay).getDate() < 10
-                  ? `0${new Date(e.lastDay).getDate()}`
-                  : new Date(e.lastDay).getDate();
-
-              const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${formtedDay1}`;
-
-
-
-
-
-              const cururdatr = new Date();
-              cururdatr.setDate(cururdatr.getDate() + 1);
+              console.log(e.firstDay,e.firstDay,"heheheheh")
+              console.log(e.lastDay,"heheheheh")
               
-              const formattedDay = cururdatr.getDate() < 10
-                ? `0${cururdatr.getDate()}`
-                : cururdatr.getDate();
-              
-              const fommonth = (cururdatr.getMonth() + 1) < 10
-                ? `0${cururdatr.getMonth() + 1}`
-                : cururdatr.getMonth() + 1;
-              
-              const formattedYear = cururdatr.getFullYear();
-              
-              const formattedDate = `${formattedYear}-${fommonth}-${formattedDay}`;
+              // const currentDate = new Date();
+              // const currentMonth = currentDate.getMonth() + 1; // Add 1 because months are zero-based
+              // const currentMonth2 = e.lastDay.getMonth() + 1; 
 
-              const finalEndDate = `${new Date(
-                e.lastDay
-              ).getFullYear()}-${formattedMonth2}-${formtedDay2}`;
-              console.log("fianl start date", formattedDate);
-              console.log("fianl end date", finalEndDate);
+              // // Add a leading zero for single-digit months
+              // const formattedMonth =
+              //   currentMonth < 10 ? `0${currentMonth}` : currentMonth;
+              // const formattedMonth2 =
+              //   currentMonth2 < 10 ? `0${currentMonth2}` : currentMonth2;
+
+              // const formtedDay1 =
+              //   currentDate.getDate() + 1 < 10
+              //     ? `0${currentDate.getDate() + 1}`
+              //     : currentDate.getDate() + 1;
+              // console.log(formtedDay1, "day)ne");
+              // const formtedDay2 =
+              //   new Date(e.lastDay).getDate() < 10
+              //     ? `0${new Date(e.lastDay).getDate()}`
+              //     : new Date(e.lastDay).getDate();
+
+              // const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${formtedDay1}`;
+
+
+
+
+
+              // const cururdatr = new Date();
+              // cururdatr.setDate(cururdatr.getDate() + 1);
+              
+              // const formattedDay = cururdatr.getDate() < 10
+              //   ? `0${cururdatr.getDate()}`
+              //   : cururdatr.getDate();
+              
+              // const fommonth = (cururdatr.getMonth() + 1) < 10
+              //   ? `0${cururdatr.getMonth() + 1}`
+              //   : cururdatr.getMonth() + 1;
+              
+              // const formattedYear = cururdatr.getFullYear();
+              
+              // const formattedDate = `${formattedYear}-${fommonth}-${formattedDay}`;
+
+              // const finalEndDate = `${new Date(
+              //   e.lastDay
+              // ).getFullYear()}-${formattedMonth2}-${formtedDay2}`;
+              // console.log("fianl start date", formattedDate);
+              // console.log("fianl end date", finalEndDate);
                  
 
               
-              const givenDate = new Date(finalEndDate);
+              // const givenDate = new Date(finalEndDate);
+              // givenDate.setDate(givenDate.getDate() - 1);
+              
+              // const formattedDay2 = givenDate.getDate() < 10
+              //   ? `0${givenDate.getDate()}`
+              //   : givenDate.getDate();
+              
+              // const formattedMonth3 = (givenDate.getMonth() + 1) < 10
+              //   ? `0${givenDate.getMonth() + 1}`
+              //   : givenDate.getMonth() + 1;
+              
+              // const formattedYear2 = givenDate.getFullYear();
+              
+              // const formattedEnd = `${formattedYear2}-${formattedMonth3}-${formattedDay2}`;
+              // console.log(formattedEnd);
+              
+
+              // setNewStartDate(formattedDate);
+              // setNewEndDate(formattedEnd);
+
+
+
+
+
+
+                   const givenDate = new Date(e.lastDay);
               givenDate.setDate(givenDate.getDate() - 1);
               
               const formattedDay2 = givenDate.getDate() < 10
@@ -2798,11 +2843,46 @@ if(isAllow){
               const formattedYear2 = givenDate.getFullYear();
               
               const formattedEnd = `${formattedYear2}-${formattedMonth3}-${formattedDay2}`;
-              console.log(formattedEnd);
+
+
+              const givenDate2 = new Date(e.firstDay);
+              givenDate2.setDate(givenDate2.getDate());
+              
+              const formattedDayStart = givenDate2.getDate() < 10
+                ? `0${givenDate2.getDate()}`
+                : givenDate2.getDate();
+              
+              const formattedMonthStart = (givenDate2.getMonth() + 1) < 10
+                ? `0${givenDate2.getMonth() + 1}`
+                : givenDate2.getMonth() + 1;
+              
+              const formattedYearStart = givenDate2.getFullYear();
+              
+              const formattedStart = `${formattedYearStart}-${formattedMonthStart}-${formattedDayStart}`;
+
+              const chekerTodayDateincl=isBetweenStartAndEnd(formattedStart, formattedEnd)
+
+
+              const givenDate3 = new Date();
+              givenDate3.setDate(givenDate3.getDate()+1);
+              
+              const curenters = givenDate3.getDate() < 10
+                ? `0${givenDate3.getDate()}`
+                : givenDate3.getDate();
+              
+              const currentmonther = (givenDate3.getMonth() + 1) < 10
+                ? `0${givenDate3.getMonth() + 1}`
+                : givenDate3.getMonth() + 1;
+              
+              const cunteyear = givenDate3.getFullYear();
+              
+              const formattedTodayDate = `${cunteyear}-${currentmonther}-${curenters}`;
+           
+              setNewStartDate(chekerTodayDateincl ? formattedTodayDate : formattedStart);
+              setNewEndDate(formattedEnd);
               
 
-              setNewStartDate(formattedDate);
-              setNewEndDate(formattedEnd);
+              
             }}
             calendarHeight={200}
             themeVariant={theme}
