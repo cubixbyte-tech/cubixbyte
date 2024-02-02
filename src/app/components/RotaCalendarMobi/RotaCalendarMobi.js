@@ -2284,6 +2284,7 @@ function isDateGreaterThanToday(inputDate) {
                 onClick={() => openPublishModel(date)}
                 style={{ backgroundColor: "black" }}
                 className="myRotaButtons"
+                disabled={Oflinemode}
                 success
               >
                 Publish Times
@@ -2294,6 +2295,7 @@ function isDateGreaterThanToday(inputDate) {
                 onClick={() => openDeleteModel(date)}
                 style={{ backgroundColor: "red", color: "white" }}
                 className="myRotaButtons"
+                disabled={Oflinemode}
               >
                 Delete
               </button>
