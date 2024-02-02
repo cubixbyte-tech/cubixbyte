@@ -150,6 +150,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [deleteConfirmation, setDeleteConfirmation] = useState(false);
   const [myselectedShift, setMyselectedShift] = useState("");
   const [tagLoading, setTagLoading] = useState(false);
+  const [Oflinemode,setOflineMode]=useState(false)
   const [endRepeatValue, setEndRepeatValue] = useState({
     label: "Never",
     value: "never",
@@ -548,6 +549,8 @@ function RotaCalendarMobi({ rotaId }) {
 
         setTagLoading(false);
         setIsLoading(false);
+        setCopyOflineLoading(false);
+        setOflineMode(false)
         setUpdateOflineShift([]);
         setCopyDataForapi([]);
         whyNotWorking();
@@ -723,7 +726,10 @@ function RotaCalendarMobi({ rotaId }) {
         // setendTime(event.end)
         // setTitle(event.title)
         console.log(testDelete, "i am testing");
-        setEditDrawerModal(true);
+
+     
+          setEditDrawerModal(true);
+       
       }
     },
     [editDrawerModal]
@@ -1398,6 +1404,7 @@ function RotaCalendarMobi({ rotaId }) {
       }
     });
     setEventList((prev) => [...prev, secondObject]);
+    setOflineMode(true)
 }else{
   console.log("ya ab chala")
       setEventList((prev) => {
@@ -1489,7 +1496,7 @@ function RotaCalendarMobi({ rotaId }) {
       }
     });
     setReCureEditModal(false);
-
+    setOflineMode(true)
    }else{
     setEventList((prev) => {
       const index = prev.findIndex((item) => item.sposedId === updateData.sposedId);
@@ -1621,6 +1628,7 @@ if(isAllow){
       item["user_id"] = some.resource;
     }
   });
+  setOflineMode(true)
 }else{
   setEventList((prev) => {
     const index = prev.findIndex((item) => item.sposedId === some.sposedId);
@@ -2524,10 +2532,9 @@ function isDateGreaterThanToday(inputDate) {
       .then((res) => res.json())
       .then((data) => {
         getRotaCalendar();
-
+     
         if (data.metadata.success) {
           toast.success(data.metadata.message);
-          setCopyOflineLoading(false);
           setIsDrawerOpen(false);
           setShiftdate("");
           setEndRepeat(false);
@@ -2549,6 +2556,7 @@ function isDateGreaterThanToday(inputDate) {
           } else {
             toast.error(data.metadata.message);
           }
+        setOflineMode(false)
           setCopyOflineLoading(false);
         } else {
           toast.error(`Something went wrong`);
@@ -2707,6 +2715,7 @@ function isDateGreaterThanToday(inputDate) {
               style={{ width: "150px" }}
               onClick={deleteCurrentShifts}
               className="btn btn-danger mx-2"
+              disabled={Oflinemode}
             >
               Delete Shifts
             </button>
@@ -2719,6 +2728,8 @@ function isDateGreaterThanToday(inputDate) {
                 setHideShow(true);
                 setIsDrawerOpen(true);
               }}
+              disabled={Oflinemode}
+
               className="btn btn-primary mx-2"
             >
               Add shift
@@ -2730,6 +2741,8 @@ function isDateGreaterThanToday(inputDate) {
             style={{ width: "170px" }}
             onClick={publishCurrentShifts}
             className="btn btn-primary"
+            disabled={Oflinemode}
+
           >
             Publish Without Times
           </button>
@@ -2945,6 +2958,8 @@ function isDateGreaterThanToday(inputDate) {
                   }}
                   type="button" className="btn btn-info">Delete</button> */}
                 <MdDeleteOutline
+                
+              // disabled={Oflinemode}
                   color={
                     eventdata.color == "#FF0000" &&
                     eventdata.original.draft != "1"
@@ -2953,13 +2968,15 @@ function isDateGreaterThanToday(inputDate) {
                   }
                   onClick={() => {
                     console.log(eventdata, "here it is");
-                    if (eventdata?.original?.isRe) {
-                      setMyselectedShift(eventdata?.original?.id);
-                      setReCureDeleteModal(true);
-                    } else {
-                      setMyselectedShift(eventdata?.original?.id);
-                      setDeleteConfirmation(true);
-                    }
+                 if(!Oflinemode){
+                  if (eventdata?.original?.isRe) {
+                    setMyselectedShift(eventdata?.original?.id);
+                    setReCureDeleteModal(true);
+                  } else {
+                    setMyselectedShift(eventdata?.original?.id);
+                    setDeleteConfirmation(true);
+                  }
+                 }
                   }}
                   style={{
                     margin: 0,
@@ -2971,7 +2988,9 @@ function isDateGreaterThanToday(inputDate) {
                 />
                 <div
                   onClick={() => {
-                    onEventClick(eventdata.original);
+                    if(!Oflinemode){
+                      onEventClick(eventdata.original);
+                    }
                   }}
                   style={
                     eventdata?.original.draft == "1"
