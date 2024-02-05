@@ -94,43 +94,48 @@ const ViewArea = () => {
       });
   };
 
-  const getFolders = () => {
-    fetch(`${baseUrl}/mgmt/staff-areas/${id}/folders`, {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${authtoken}`,
-      },
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        const newArray = addIsOpenProperty(data.payload);
+  const getFolders = async () => {
+    console.log("iss ka issue hy")
+    try {
+      const response = await fetch(`${baseUrl}/mgmt/staff-areas/${id}/folders`, {
+          method: "GET",
+          headers: {
+              Authorization: `Bearer ${authtoken}`,
+          },
+      });
 
-        setFolderList(newArray);
-        let arr = [];
-        newArray.map((item) => {
+      const data = await response.json();
+      const newArray = await addIsOpenProperty(data.payload);
+
+      setFolderList(newArray);
+      let arr = [];
+      console.log(newArray, "iss ka issue hy??");
+      newArray.map((item) => {
           item.id = item.id.toString();
           arr.push(item);
-        });
-        console.log("dragableArray", arr);
-        setMyDraglist(arr);
-
-        // console.log(newArray,"ssss")
-      })
-      .catch((err) => {
-        console.log(err);
       });
+      console.log("dragableArray", arr);
+      setMyDraglist(arr);
+  } catch (err) {
+      console.log(err);
+  }
   };
 
   function addIsOpenProperty(arr) {
     return arr.map((obj, i) => {
       if (folderList.length > 0) {
-        const newObj = { ...obj };
+        if(folderList.length==arr.length){
+          const newObj = { ...obj };
         newObj.isOpen = folderList[i].isOpen;
         return newObj;
+        }else{
+          const newObj = { ...obj };
+          newObj.isOpen = true;
+          return newObj;
+        }
       } else {
-        // Clone the original object to avoid modifying it directly
         const newObj = { ...obj };
-        newObj.isOpen = true; // Add the 'isOpen' property to the new object
+        newObj.isOpen = true; 
         return newObj;
       }
     });
@@ -794,7 +799,7 @@ const ViewArea = () => {
         title={selectedObject.title}
         onHide={() => setfolderModel(false)}
         areaId={id}
-        reload={getFolders}
+        reload={reloader}
       />
 
       <DeleteModal
