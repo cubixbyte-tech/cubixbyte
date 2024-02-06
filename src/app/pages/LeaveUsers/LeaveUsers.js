@@ -295,7 +295,7 @@ export default function LeaveUsers() {
 
         <>
 
-          <CardHeader title="Users List">
+          <CardHeader title="Leaver List">
             <CardHeaderToolbar>
 
             </CardHeaderToolbar>

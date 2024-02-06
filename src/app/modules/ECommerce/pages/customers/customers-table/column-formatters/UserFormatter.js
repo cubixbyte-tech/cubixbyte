@@ -94,7 +94,7 @@ export function UserFormatter(
           >
             <span className="svg-icon svg-icon-md svg-icon-danger">
               <SVG 
-            title="Delete user"
+            title="Leaver"
               src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
             </span>
           </a>
