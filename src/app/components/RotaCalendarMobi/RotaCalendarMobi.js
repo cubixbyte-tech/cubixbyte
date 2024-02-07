@@ -930,6 +930,8 @@ function RotaCalendarMobi({ rotaId }) {
       repeat_end_date:
         repeat == "never" ? "" : endRepeat ? endRepeatDate : next7ear,
       hide_time: hideShow == true ? 1 : 0,
+      offline:false
+
     };
 
     let s = `${new Date(startTime).getHours()}:${new Date(
@@ -958,6 +960,8 @@ function RotaCalendarMobi({ rotaId }) {
       repeat_end_date:
         repeat == "never" ? "" : endRepeat ? endRepeatDate : next7ear,
       hide_time: hideShow == true ? 1 : 0,
+      offline:false
+
 
       // end_time: !isfullDay && endTime
     };
