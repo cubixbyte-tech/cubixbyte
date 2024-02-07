@@ -27,6 +27,7 @@ import { useHistory } from "react-router-dom";
 import ResetModel from "../../components/ResetModel/ResetModel";
 import { Checkbox, Divider } from "antd";
 import { values } from "lodash";
+import DeleteUser from "../../components/DeleteUser/DeleteUser";
 
 export default function UsersList() {
   const initialFilter = {
@@ -625,7 +626,7 @@ export default function UsersList() {
           pattrenOpner={pattnerOpner}
         />
       </Modal>
-      <DeleteModal
+      <DeleteUser
         HideModal={() => setdeleteModal(false)}
         visible={deleteModal}
         // id={SelectedId}

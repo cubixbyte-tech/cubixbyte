@@ -4,7 +4,7 @@ import { baseUrl } from '../../../services/config';
 import { useState } from 'react';
 import { Link, useHistory, useLocation, useParams } from "react-router-dom";
 import toast, { Toaster } from 'react-hot-toast';
-import { Modal, Spinner } from 'react-bootstrap';
+import { Accordion, Card, Modal, Spinner } from 'react-bootstrap';
 import { DateRangePicker } from 'react-date-range';
 import DateFnsUtils from "@date-io/date-fns";
 import {
@@ -22,8 +22,9 @@ import { StatusDropdown } from './StatusDropdown/StatusDropdown';
 import { useSelector } from 'react-redux';
 import { PremissionChecker } from '../../../services/PremissionChecker';
 import { FaRegEdit } from "react-icons/fa";
-
-
+import { MdKeyboardArrowDown } from "react-icons/md";
+import { MdKeyboardArrowUp } from "react-icons/md";
+import "./accordian.css";
 
 
 const ViewHolidays = () => {
@@ -42,7 +43,7 @@ const ViewHolidays = () => {
   const [filterType, setFilterType] = useState("")
   const [leaveTypes, setLeaveTypes] = useState([])
   const [editModel, setEditModel] = useState(false)
-
+  const [activeAccordion, setActiveAccordion] = useState(null);
 
   useEffect(() => {
     getStatus()
@@ -406,16 +407,45 @@ const ViewHolidays = () => {
               <div>
 
               </div>
-
             </div>
             <div className="card-body row p-0">
-              <div className='col-md-8'>
-                {
-                  dataSearch2 ? dataSearch2.map((item, index) => (
-                    <div className="row mainqui mt-5">
+              <div className='col-md-8 mt-3'>
+
+              {
+                  dataSearch2 ? dataSearch2.map((item, index) =>(
+           <Accordion activeKey={activeAccordion}>
+                  <div className="row">
+                
+                      <div className="" style={{width:"100%"}}>
+                        <Card className="mb-3">
+                          <Card.Header className='custom-my-header'>
+                            <div className="d-flex justify-content-between">
+                              <p className="projectNameAcc">
+                                Testing
+                              </p>
+                              <Accordion.Toggle
+                                className="myCustomBtns"
+                                eventKey={index}
+                                onClick={() =>{
+                                  setActiveAccordion(
+                                    activeAccordion === index ? null : index
+                                  )}
+                                }
+                              >
+                                {activeAccordion === index ? (
+                                  <MdKeyboardArrowUp className="opingClosing" />
+                                ) : (
+                                  <MdKeyboardArrowDown className="opingClosing" />
+                                )}
+                              </Accordion.Toggle>
+                            </div>
+                          </Card.Header>
+                          <Accordion.Collapse eventKey={index}>
+                            <Card.Body className='my-custom-card-body'>
+                            <div className="row mainqui mt-5">
                       <div className="col-lg-12 col-xxl-12 ">
                         <div className='row'>
-                          <div className="card-spacer bg-white card-rounded col-md-12">
+                          <div className=" bg-white card-rounded col-md-12 removingPaddingTop">
                             {/* calender part////// */}
                             {
                               PremissionChecker(user, "leave_application.action")
@@ -524,9 +554,18 @@ const ViewHolidays = () => {
 
                       </div>
                     </div>
-
-                  )) : <h3 className='text-center mt-7'>No Data Found</h3>
-                }
+                            </Card.Body>
+                          </Accordion.Collapse>
+                        </Card>
+                      </div>
+              
+                  </div>
+                </Accordion>
+              ))
+              : <h3 className='text-center mt-7'>No Data Found</h3>
+              }
+            
+              
               </div>
               <div style={{ marginTop: -66 }} className="col-lg-4 col-xxl-4 col-md-4">
                 <div className="row userCardquri">

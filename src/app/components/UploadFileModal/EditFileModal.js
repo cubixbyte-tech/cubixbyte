@@ -10,6 +10,12 @@ import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import { Input } from "../../../_metronic/_partials/controls";
 import { useEffect } from "react";
+import { Divider } from "antd";
+import file1 from '../../asserts/file1.png'
+import file2 from '../../asserts/file2.png'
+import file3 from '../../asserts/file3.png'
+import file4 from '../../asserts/file4.png'
+import file5 from '../../asserts/file5.png'
 
 const EditFileModal = ({ visible, closeModel, item, reload }) => {
   console.log(item, "item");
@@ -17,7 +23,9 @@ const EditFileModal = ({ visible, closeModel, item, reload }) => {
   const authtoken = localStorage.getItem("userToken");
   const [value, setValue] = useState(item.html_tags);
   const [selectedOption, setSelectedOption] = useState("");
-
+  const [selectedFolder, setSelectedFolder] = useState('');
+  const [selectedImage,setSelectedImage]=useState()
+  const [key, setKey] = useState(0);
   const handleOptionChange = (event) => {
     setSelectedOption(event.target.value);
   };
@@ -46,6 +54,7 @@ console.log(value)
     type: item.type,
     link: item.link,
     file: "",
+    icon:''
   };
 
   const LoginSchema = Yup.object().shape({
@@ -56,6 +65,11 @@ console.log(value)
       then: Yup.mixed().required("Please select a file"),
       otherwise: Yup.mixed(),
     }),
+    icon: Yup.mixed().when('type', {
+      is: 'file',
+      then: Yup.mixed().notRequired('Please select a Icon').nullable(),
+      otherwise: Yup.mixed()
+  }),
   });
 
   const handleSubmit = (values, resetForm) => {
@@ -66,7 +80,7 @@ console.log(value)
 
     formData.append("title", values.title);
     formData.append("type", values.type);
-
+    formData.append('icon', values.icon ? values.icon : selectedFolder)
     if (values.type == "file") {
       formData.append("file", values.file);
     }
@@ -90,11 +104,17 @@ console.log(value)
       .then((res) => res.json())
       .then((data) => {
         if (data.metadata.success) {
+         
+          reload();
+        setTimeout(() => {
           toast.success(data.metadata.message);
           disableLoading();
-          reload();
           closeModel();
           setValue("");
+          setSelectedFolder("")
+          setSelectedImage("")
+          setKey(prevKey => prevKey + 1);
+        }, 1000);
           // resetForm()
         } else if (!data.metadata.success) {
           if (toString.call(data.metadata.message) == "[object Array]") {
@@ -135,6 +155,16 @@ console.log(value)
     ['clean']
   ];
 
+
+  const dataURItoBlob = async (dataURI) => {
+    setSelectedImage(dataURI)
+    const response = await fetch(dataURI);
+    const blob = await response.blob();
+    // setSelectedFolder(blob);
+    // return blob;
+    setSelectedFolder(blob)
+    console.log(blob)
+};
 
   return (
     <Modal
@@ -263,6 +293,76 @@ console.log(value)
                   formats={null}
                   theme="snow" value={value} onChange={setValue} />
               )}
+        <div className='col-md-12 col-sm-12 col-lg-12'>
+                                <div className="form-group">
+                                    <label htmlFor="link">File Icon:</label>
+                                    <input
+                                        id="icon"
+                                        name="icon"
+                                        type="file"
+                                        key={key}
+                                        className='form-control'
+                                        onChange={(event) => {
+                                            setSelectedImage("")
+                                            setSelectedFolder("")
+                                            setFieldValue('icon', event.currentTarget.files[0]);
+                                        }}
+                                    />
+                                    <ErrorMessage name="icon" component="div" className="text-danger" />
+                                </div>
+                            </div>
+
+
+                            
+                              <div className='col-md-12'>
+                                 <p>Previous Icon</p>
+                                 <img src={item?.icon?.url} alt='folderIcons' style={{height:"100px"}}/>
+                                </div>
+                                <Divider/>
+                              
+                                <div className='col-md-12'>
+                                    <div className='row'>
+                                   
+                                       <div className='col-md-3 mt-2'>
+                                        <img src={file1} alt='folderIcons'  style={{marginRight:"10px",border:file1==selectedImage ? "1px solid black" : "",cursor:"pointer",height:"115px",width:"120px"}} onClick={() =>{
+                                              setKey(prevKey => prevKey + 1);
+                                            setFieldValue('icon',"")
+                                            dataURItoBlob(file1)}}/>
+                                       </div>
+
+                                       <div className='col-md-3 mt-2'>
+                                        <img src={file2} alt='folderIcons'  style={{marginRight:"10px",border:file2==selectedImage ? "1px solid black" : "",cursor:"pointer",height:"120px",width:"105px",marginTop:"5px"}} onClick={() =>{
+                                              setKey(prevKey => prevKey + 1);
+                                            setFieldValue('icon',"")
+                                            dataURItoBlob(file2)}}/>
+                                       </div>
+
+
+                                       <div className='col-md-3 mt-2'>
+                                        <img src={file3} alt='folderIcons'  style={{marginRight:"10px",border:file3==selectedImage ? "1px solid black" : "",cursor:"pointer",height:"95px",width:"90px",marginTop:"5px"}} onClick={() =>{
+                                              setKey(prevKey => prevKey + 1);
+                                            setFieldValue('icon',"")
+                                            dataURItoBlob(file3)}}/>
+                                       </div>
+
+                                       <div className='col-md-3 mt-2'>
+                                        <img src={file4} alt='folderIcons'  style={{marginRight:"10px",border:file4==selectedImage ? "1px solid black" : "",cursor:"pointer",height:"105px",width:"170px"}} onClick={() =>{
+                                              setKey(prevKey => prevKey + 1);
+                                            setFieldValue('icon',"")
+                                            dataURItoBlob(file4)}}/>
+                                       </div>
+
+                                       <div className='col-md-3 mt-2'>
+                                        <img src={file5} alt='folderIcons'  style={{marginRight:"10px",border:file5==selectedImage ? "1px solid black" : "",cursor:"pointer",height:"100px",width:"105px"}} onClick={() =>{
+                                              setKey(prevKey => prevKey + 1);
+                                            setFieldValue('icon',"")
+                                            dataURItoBlob(file5)}}/>
+                                       </div>
+                                        
+                                    </div>
+                            
+                                  
+                                </div>
             </Modal.Body>
             <Modal.Footer>
             <div onClick={closeModel} className="btn btn-danger ml-2">
