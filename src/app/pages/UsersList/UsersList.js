@@ -629,10 +629,10 @@ export default function UsersList() {
       <DeleteUser
         HideModal={() => setdeleteModal(false)}
         visible={deleteModal}
-        // id={SelectedId}
-        method="DELETE"
+        id={SelectedId}
+        method="GET"
         reload={getAllBrands}
-        url={`${baseUrl}/mgmt/users/${SelectedId}`}
+        // url={`${baseUrl}/mgmt/users/${SelectedId}`}
       />
 
       <ResetModel

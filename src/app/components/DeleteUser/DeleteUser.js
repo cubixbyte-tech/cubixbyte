@@ -16,6 +16,7 @@ const DeleteUser = ({
     const authToken = localStorage.getItem("userToken");
     const [loading, setLoading] = useState(false)
     const [messageApi, contextHolder] = message.useMessage();
+    const [date,setDate]=useState(getCurrentDate())
     console.log(url)
     const dateFormat = 'YYYY-MM-DD';
     const warning = (res) => {
@@ -27,7 +28,7 @@ const DeleteUser = ({
     const cancelSub = (e) => {
         e.preventDefault()
         setLoading(true)
-        fetch(url, {
+        fetch(`${baseUrl}/mgmt/delete/user/${id}/employment-end-date/${date}`, {
             method,
             headers: {
                 Authorization: `Bearer ${authToken}`,
@@ -85,7 +86,7 @@ const DeleteUser = ({
                                <label><b>Select leaving date</b></label>  
                                </div>
                                <div>
-                                <DatePicker style={{width:"100%"}} defaultValue={dayjs(getCurrentDate(), dateFormat)} format={dateFormat} />
+                                <DatePicker style={{width:"100%"}} defaultValue={dayjs(getCurrentDate(), dateFormat)} format={dateFormat}  onChange={(e,value)=>setDate(value)}/>
                                </div>
                                </div>
                             </div>
