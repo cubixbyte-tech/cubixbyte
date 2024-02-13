@@ -235,15 +235,16 @@ const arr3 = arr2.sort((a, b) => b.year - a.year);
 
   const dataSearch2 = userLeaveApplications.map((main) => {
     const resultait = main.data?.filter((item) => {
-      let startMonth = moment(item.start_date, "YYYY-MM-DD").month() + 1
-      let endMonth = moment(item.end_date, "YYYY-MM-DD").month() + 1
-      let startYear = moment(item.start_date, "YYYY-MM-DD").year()
-      let endYear = moment(item.start_date, "YYYY-MM-DD").year()
-  
+      let startMonth = moment(item.start_date, "DD/MM/YY").month() + 1
+      let endMonth = moment(item.end_date, "DD/MM/YY").month() + 1
+      let startYear = moment(item.start_date, "DD/MM/YY").year()
+      let endYear = moment(item.start_date, "DD/MM/YY").year()
+  console.log(startMonth,"for filtration")
+  console.log(filterMonth,"for filtration")
       if (filterMonth !== '' && filterYear !== '') {
-        if (startMonth.toString() === filterMonth && startYear.toString() === filterYear) {
+        if (startMonth.toString() == filterMonth && startYear.toString() == filterYear) {
           return item
-        } else if (endMonth.toString() === filterMonth && endYear.toString() === filterYear) {
+        } else if (endMonth.toString() == filterMonth && endYear.toString() == filterYear) {
           return item
         }
       } else if (filterType !== '') {
