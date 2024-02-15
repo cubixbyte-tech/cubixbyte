@@ -2,7 +2,7 @@ import React from 'react'
 import { useState } from 'react';
 import { Card, CardBody, CardHeader, CardHeaderToolbar } from '../../../_metronic/_partials/controls'
 import { Modal } from 'antd';
-import { useFormik  } from "formik";
+import { useFormik } from "formik";
 import * as Yup from "yup";
 import { baseUrl } from "../../../services/config";
 import { toast } from 'react-hot-toast';
@@ -46,13 +46,13 @@ const RotaGroup = () => {
     };
     const resetFormValues = () => {
         formik.resetForm();
-      };
+    };
 
     useEffect(() => {
         getRotaGroups()
     }, [])
 
-    
+
     const LoginSchema = Yup.object().shape({
         name: Yup.string()
             .required('Group Name is Required'),
@@ -153,34 +153,34 @@ const RotaGroup = () => {
             <Card>
                 <CardHeader title="Rota Planner">
                     <CardHeaderToolbar>
-                    {
-                            PremissionChecker(user,"shift_title.list")?
-                    <button
-                            type="button"
-                            className="btn btn-primary mx-3"
-                            onClick={() => {
-                                setSettingmodal(true)
-                            }}
-                        >
-                            Setting
-                        </button>
-                          :
-                          null
-                          }
-                    {
-                            PremissionChecker(user,"rota.create")?
-                        <button
-                            type="button"
-                            className="btn btn-primary"
-                            onClick={() => {
-                                setModal1Open(true)
-                            }}
-                        >
-                            New Group
-                        </button>
-                         :
-                         null
-                         }
+                        {/* {
+                            PremissionChecker(user, "shift_title.list") ?
+                                <button
+                                    type="button"
+                                    className="btn btn-primary mx-3"
+                                    onClick={() => {
+                                        setSettingmodal(true)
+                                    }}
+                                >
+                                    Setting
+                                </button>
+                                :
+                                null
+                        } */}
+                        {
+                            PremissionChecker(user, "rota.create") ?
+                                <button
+                                    type="button"
+                                    className="btn btn-primary"
+                                    onClick={() => {
+                                        setModal1Open(true)
+                                    }}
+                                >
+                                    New Group
+                                </button>
+                                :
+                                null
+                        }
                     </CardHeaderToolbar>
                 </CardHeader>
                 <CardBody>
@@ -258,13 +258,14 @@ const RotaGroup = () => {
 
             </Modal>
 
-             <SettingModal
-            open={settingmodal}
-            onHide={() => {
-                setSettingmodal(false)}}
-            // onOk={() => formik.handleSubmit()}
-            reload={getRotaGroups}
-            /> 
+            <SettingModal
+                open={settingmodal}
+                onHide={() => {
+                    setSettingmodal(false)
+                }}
+                // onOk={() => formik.handleSubmit()}
+                reload={getRotaGroups}
+            />
             <UpdateGroup
                 open={editModal}
                 selectedObject={selectedObject}

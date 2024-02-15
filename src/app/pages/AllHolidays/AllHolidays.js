@@ -31,7 +31,10 @@ import { useHistory } from "react-router-dom";
 import AllPendingLeaves from "../AllPendingLeaves/AllPendingLeaves";
 import { useSelector } from "react-redux";
 import { PremissionChecker } from "../../../services/PremissionChecker";
+import pendingLogo from './vvvvv.png'
+
 const AllHolidays = () => {
+
   const authtoken = localStorage.getItem("userToken");
 
   const [drawerModal, setdrawerModal] = useState(false);
@@ -398,7 +401,7 @@ const AllHolidays = () => {
     const extractedDate = match ? match[1] : null;
     setOldLink(link);
     // getDaysFunction();
-    var date = link.url.split("/").pop().slice(0,10);
+    var date = link.url.split("/").pop().slice(0, 10);
 
     setOldLink(link.url);
     setOldDate(date);
@@ -769,10 +772,10 @@ const AllHolidays = () => {
                   </div>
                   <div className="m-3">
                     <b>Pending:</b>
-                    <MdPendingActions
-                      className="ml-2"
-                      size={25}
-                      color="#FFAC1C"
+                    <img
+                      height={20}
+                      width={20}
+                      src={pendingLogo}
                     />
                   </div>
                 </div>
@@ -859,26 +862,46 @@ const AllHolidays = () => {
                                     </Tooltip>
                                   }
                                 >
-                                  <div className="box">
-                                    {getTypeForLeave(user.leaves, date.fulldate)
-                                      ?.leave_application_status?.status ==
-                                      "PENDING" ? (
-                                      <MdPendingActions
-                                        size={25}
-                                        color="#FFAC1C"
-                                      />
-                                    ) : (
-                                      <img
-                                        height={20}
-                                        width={20}
-                                        src={
-                                          getTypeForLeave(
-                                            user.leaves,
-                                            date.fulldate
-                                          ).type.icon_url
-                                        }
-                                      />
-                                    )}
+                                  <div
+                                    onClick={() => {
+                                      if (getTypeForLeave(user.leaves, date.fulldate)
+                                        ?.leave_application_status?.status ==
+                                        "PENDING") {
+                                          
+                                      } else {
+                                        getLeaveDetails(user)
+                                      }
+                                    }
+                                    }
+                                    className="box cursor-pointer">
+                                    {
+                                      getTypeForLeave(user.leaves, date.fulldate)
+                                        ?.leave_application_status?.status ==
+                                        "PENDING" ? (
+
+                                        // <MdPendingActions
+                                        //   size={25}
+                                        //   color="#FFAC1C"
+                                        // />
+                                        <img
+                                          height={20}
+                                          width={20}
+                                          src={pendingLogo}
+                                        />
+                                      ) : (
+                                        <img
+                                          height={20}
+                                          width={20}
+                                          src={
+                                            getTypeForLeave(
+                                              user.leaves,
+                                              date.fulldate
+                                            ).type.icon_url
+                                          }
+                                        />
+                                      )
+                                    }
+
                                   </div>
                                 </OverlayTrigger>
                               );
@@ -965,16 +988,18 @@ const AllHolidays = () => {
                             <p>
                               {/* Duration: */}
                               <b>
-                                {getNumberofdays(
-                                  leav.start_date,
-                                  leav.end_date
-                                )}{" "}
-                                {getNumberofdays(
-                                  leav.start_date,
-                                  leav.end_date
-                                ) == 1
-                                  ? "day"
-                                  : "days"}
+                                {
+                                  getNumberofdays(
+                                    leav.start_date,
+                                    leav.end_date
+                                  )}{" "}
+                                {
+                                  getNumberofdays(
+                                    leav.start_date,
+                                    leav.end_date
+                                  ) == 1
+                                    ? "day"
+                                    : "days"}
                               </b>
                               {/* &nbsp; {leav.start_date} to {leav.end_date} */}
                               <p>

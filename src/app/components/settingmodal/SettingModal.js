@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Modal } from "antd";
+import { Modal, DatePicker } from "antd";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { toast } from "react-hot-toast";
@@ -13,7 +13,10 @@ import * as uiHelpers from "../../../app/modules/ECommerce/pages/customers/Custo
 import DeleteModal from "../../components/DeleteModal/DeleteModal";
 import { PremissionChecker } from "../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
-function SettingModal({ open, onHide, reload }) {
+import Select from "react-select";
+
+
+function SettingModal({ open, onHide, reload, rotaId }) {
 
   const authtoken = localStorage.getItem("userToken");
   const user = useSelector((state) => state.user.user);
@@ -26,12 +29,81 @@ function SettingModal({ open, onHide, reload }) {
   const [editModal, seteditModal] = useState(false);
   const [selectedObj, setSelectedObj] = useState({});
   const [error, setError] = useState(null);
-
+  const [selectedElement, setSelectedElement] = useState(null);
+  const [startTime, setstartTime] = useState({
+    label: "9:00 am",
+    value: "09:00:00",
+  });
+  const [endTime, setendTime] = useState({
+    label: "6:00 pm",
+    value: "18:00:00",
+  });
 
   useEffect(() => {
     getAllTitle();
   }, []);
 
+
+  useEffect(() => {
+    if (selectedElement) {
+      selectedElement.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+        inline: "start",
+      });
+    }
+  }, [selectedElement]);
+
+  const timeArray = [
+    { label: "12:00 am", value: "00:00:00" },
+    { label: "0:30 am", value: "00:30:00" },
+    { label: "1:00 am", value: "01:00:00" },
+    { label: "1:30 am", value: "01:30:00" },
+    { label: "2:00 am", value: "02:00:00" },
+    { label: "2:30 am", value: "02:30:00" },
+    { label: "3:00 am", value: "03:00:00" },
+    { label: "3:30 am", value: "03:30:00" },
+    { label: "4:00 am", value: "04:00:00" },
+    { label: "4:30 am", value: "04:30:00" },
+    { label: "5:00 am", value: "05:00:00" },
+    { label: "5:30 am", value: "05:30:00" },
+    { label: "6:00 am", value: "06:00:00" },
+    { label: "6:30 am", value: "06:30:00" },
+    { label: "7:00 am", value: "07:00:00" },
+    { label: "7:30 am", value: "07:30:00" },
+    { label: "8:00 am", value: "08:00:00" },
+    { label: "8:30 am", value: "08:30:00" },
+    { label: "9:00 am", value: "09:00:00" },
+    { label: "9:30 am", value: "09:30:00" },
+    { label: "10:00 am", value: "10:00:00" },
+    { label: "10:30 am", value: "10:30:00" },
+    { label: "11:00 am", value: "11:00:00" },
+    { label: "11:30 am", value: "11:30:00" },
+    { label: "12:00 pm", value: "12:00:00" },
+    { label: "12:30 pm", value: "12:30:00" },
+    { label: "1:00 pm", value: "13:00:00" },
+    { label: "1:30 pm", value: "13:30:00" },
+    { label: "2:00 pm", value: "14:00:00" },
+    { label: "2:30 pm", value: "14:30:00" },
+    { label: "3:00 pm", value: "15:00:00" },
+    { label: "3:30 pm", value: "15:30:00" },
+    { label: "4:00 pm", value: "16:00:00" },
+    { label: "4:30 pm", value: "16:30:00" },
+    { label: "5:00 pm", value: "17:00:00" },
+    { label: "5:30 pm", value: "17:30:00" },
+    { label: "6:00 pm", value: "18:00:00" },
+    { label: "6:30 pm", value: "18:30:00" },
+    { label: "7:00 pm", value: "19:00:00" },
+    { label: "7:30 pm", value: "19:30:00" },
+    { label: "8:00 pm", value: "20:00:00" },
+    { label: "8:30 pm", value: "20:30:00" },
+    { label: "9:00 pm", value: "21:00:00" },
+    { label: "9:30 pm", value: "21:30:00" },
+    { label: "10:00 pm", value: "22:00:00" },
+    { label: "10:30 pm", value: "22:30:00" },
+    { label: "11:00 pm", value: "23:00:00" },
+    { label: "11:30 pm", value: "23:30:00" },
+  ];
   useEffect(() => {
     if (!open) {
       // Reset Formik values when the modal is about to open
@@ -52,6 +124,18 @@ function SettingModal({ open, onHide, reload }) {
     {
       dataField: "title",
       text: "Title",
+    },
+    {
+      dataField: "start_time",
+      text: "Start Time",
+    },
+    {
+      dataField: "end_time",
+      text: "End Time",
+    },
+    {
+      dataField: "repeat",
+      text: "Repeat",
     },
     {
       dataField: "action",
@@ -120,7 +204,7 @@ function SettingModal({ open, onHide, reload }) {
 
   const getAllTitle = () => {
     // setloading(true);
-    fetch(`${baseUrl}/mgmt/shift-titles`, {
+    fetch(`${baseUrl}/mgmt/rotas/${rotaId}/rota-settings`, {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -150,7 +234,7 @@ function SettingModal({ open, onHide, reload }) {
   const TitleSchema = Yup.object().shape({
     title: Yup.string().required("Title is Required"),
   });
- 
+
   const getInputClasses = (fieldname) => {
     if (formik.touched[fieldname] && formik.errors[fieldname]) {
       return "is-invalid";
@@ -168,60 +252,99 @@ function SettingModal({ open, onHide, reload }) {
   const formik = useFormik({
     initialValues: {
       title: editModal ? selectedObj.title : "",
+      start_time: editModal ? selectedObj.start_time : "",
+      end_time: editModal ? selectedObj.end_time : "",
+      repeat: editModal ? selectedObj.repeat : ""
+
     },
     validationSchema: TitleSchema,
     onSubmit: (values, { setStatus, setSubmitting, resetForm }) => {
-     if(!editModal){
-      if (!PremissionChecker(user, "shift_title.create")) {
-        toast.error("You Dont Have Premission To Create Shift Titile");
-        return;
+      if (!editModal) {
+        if (!PremissionChecker(user, "shift_title.create")) {
+          toast.error("You Dont Have Premission To Create Shift Titile");
+          return;
+        }
       }
-     }
       setLoading(true);
       setError(null);
 
       const dataToSend = {
         title: values.title,
+        start_time: startTime.value,
+        end_time: endTime.value,
+        repeat: values.repeat
+
       };
 
       let url = editModal
-        ? `mgmt/shift-titles/${selectedObj.id}?_method=PUT`
-        : "mgmt/shift-titles";
-      setTimeout(() => {
-        fetch(`${baseUrl}/${url}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${authtoken}`,
-          },
-          body: JSON.stringify(dataToSend),
-        })
-          .then((res) => res.json())
-          .then((data) => {
-            if (data.metadata.success) {
-              toast.success(data.metadata.message);
-              getAllTitle();
-              // setTitle('');
-              reload();
-              seteditModal(false);
-              setError(null);
-              resetForm();
-            } else if (!data.metadata.success) {
+        ? `mgmt/rota-settings/${selectedObj.id}?_method=PUT`
+        : `mgmt/rotas/${rotaId}/rota-settings`;
+      fetch(`${baseUrl}/${url}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authtoken}`,
+        },
+        body: JSON.stringify(dataToSend),
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.metadata.success) {
+            toast.success(data.metadata.message);
+            getAllTitle();
+            // setTitle('');
+            reload();
+            seteditModal(false);
+            setError(null);
+            resetForm();
+            setLoading(false);
+          } else if (!data.metadata.success) {
+            if (Array.isArray(data.metadata.message)) {
               Object.values(data.metadata.message).map((msg) => {
                 toast.error(msg);
               });
+            } else {
+              toast.error(data.metadata.message);
             }
-          })
-          .catch((err) => {
-            console.error(err);
-            toast.error("An error occurred while processing your request.");
-          })
-          .finally(() => {
+
             setLoading(false);
-          });
-      }, 1000);
+          }
+        })
+        .catch((err) => {
+          console.error(err);
+          setLoading(false);
+          // toast.error("An error occurred while processing your request.");
+        })
+
+
     },
   });
+
+
+
+  const onMenuOpen = () => {
+    setTimeout(() => {
+      const selectedEl = document.getElementsByClassName(
+        "MyDropdown__option--is-selected"
+      )[0];
+      if (selectedEl) {
+        setSelectedElement(selectedEl);
+      }
+    }, 15);
+  };
+
+
+
+  const onChangeStartTime = (time) => {
+    setstartTime(time);
+  };
+
+  const onChangeEndTime = (time) => {
+    console.log(time);
+    setendTime(time);
+  };
+
+
 
   return (
     <div>
@@ -255,7 +378,7 @@ function SettingModal({ open, onHide, reload }) {
               type="text"
               value={formik.values.title}
               onChange={handleTitleChange}
-              className={`form-control form-control-solid h-auto py-5 px-6 ${getInputClasses(
+              className={`form-control ${getInputClasses(
                 "title"
               )}`}
               name="title"
@@ -266,6 +389,66 @@ function SettingModal({ open, onHide, reload }) {
                 <div className="fv-help-block">{formik.errors.title}</div>
               </div>
             ) : null}
+
+          </div>
+
+          <div className="row">
+
+            <div className="col-md-6">
+              <label>Start Time</label>
+              <div>
+
+                <Select
+                  onMenuOpen={onMenuOpen}
+                  className="MyDropdown"
+                  classNamePrefix="MyDropdown"
+                  // defaultValue="lucy"
+                  style={{ width: 120 }}
+                  onChange={(e) => onChangeStartTime(e)}
+                  options={timeArray}
+                  value={startTime}
+                />
+              </div>
+            </div>
+            <div className="col-md-6">
+              <label>End Time</label>
+              <div>
+                <Select
+                  onMenuOpen={onMenuOpen}
+                  className="MyDropdown"
+                  classNamePrefix="MyDropdown"
+                  // isDisabled={isfullDay}
+                  style={{ width: 120 }}
+                  onChange={(e) => onChangeEndTime(e)}
+                  options={timeArray}
+                  value={endTime}
+                />
+              </div>
+            </div>
+
+            <div className="col-md-6">
+              <label>Repeat</label>
+              <select
+                value={formik.values.repeat}
+                // onChange={handleFrequencyChange}
+                className={`form-control ${getInputClasses(
+                  "repeat"
+                )}`}
+                name="repeat"
+                {...formik.getFieldProps("repeat")}
+              >
+                <option value="">Select</option>
+                {['Never', 'Every Day', 'Every Week', 'Every 2 Weeks', 'Every 3 Weeks', 'Every Month', 'Every Year'].map(op => (
+                  <option key={op} value={op}>{op}</option>
+                ))}
+              </select>
+
+              {formik.touched.repeat && formik.errors.repeat ? (
+                <div className="fv-plugins-message-container">
+                  <div className="fv-help-block">{formik.errors.repeat}</div>
+                </div>
+              ) : null}
+            </div>
           </div>
         </form>
         <BootstrapTable
@@ -330,7 +513,7 @@ function SettingModal({ open, onHide, reload }) {
         // id={SelectedId}
         method="DELETE"
         reload={getAllTitle}
-        url={`${baseUrl}/mgmt/shift-titles/${SelectedId}`}
+        url={`${baseUrl}/mgmt/rota-settings/${SelectedId}`}
       />
     </div>
   );
