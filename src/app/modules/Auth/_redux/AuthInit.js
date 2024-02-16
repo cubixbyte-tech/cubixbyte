@@ -6,6 +6,7 @@ import { getUserByToken } from "./authCrud";
 import { baseUrl } from "../../../../services/config";
 
 function AuthInit(props) {
+  
   const didRequest = useRef(false);
   const dispatch = useDispatch();
   const [showSplashScreen, setShowSplashScreen] = useState(true);

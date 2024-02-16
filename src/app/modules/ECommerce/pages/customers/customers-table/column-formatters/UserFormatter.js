@@ -16,7 +16,7 @@ export function UserFormatter(
   cellContent,
   row,
   rowIndex,
-  { attachPermissions, openEditCustomerDialog, goToViewHoliday, openDeleteCustomerDialog, user, resetPassword, gotopermissionmodal }
+  { attachPermissions, openEditCustomerDialog, goToViewHoliday, openDeleteCustomerDialog, user, resetPassword, gotopermissionmodal,goToApplyLeave }
 ) {
 
 
@@ -113,6 +113,16 @@ export function UserFormatter(
                 <SVG
               title="View Holidays"
                 src={toAbsoluteUrl("/media/svg/icons/Devices/Display2.svg")} />
+              </span>
+            </a>
+            <a
+              className="btn btn-icon btn-light btn-hover-info btn-sm ml-3"
+              onClick={() => goToApplyLeave(row)}
+            >
+              <span className="svg-icon svg-icon-md svg-icon-info">
+                <SVG
+              title="Apply Leave"
+                src={toAbsoluteUrl("/media/svg/icons/Shopping/Settings.svg")} />
               </span>
             </a>
           {/* </OverlayTrigger> */}

@@ -4,7 +4,7 @@ import HolidayGroupCard from '../../components/HolidayGroupCard/HolidayGroupCard
 import { baseUrl } from '../../../services/config';
 import { useQuery } from "react-query";
 import { Spinner } from 'react-bootstrap';
-import { Modal,Empty } from 'antd';
+import { Modal, Empty } from 'antd';
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { toast } from 'react-hot-toast';
@@ -93,9 +93,9 @@ const HolidayGroup = () => {
                 //     ...resp.payload,
                 //     users: modifiedUsers
                 // };
-                resp.payload.forEach((subs)=>{
-                    subs.users.forEach((use)=>{
-                        use['color']=getColor()
+                resp.payload.forEach((subs) => {
+                    subs.users.forEach((use) => {
+                        use['color'] = getColor()
                     })
                 })
                 return resp.payload

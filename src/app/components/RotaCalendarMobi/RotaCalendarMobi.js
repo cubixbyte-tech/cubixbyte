@@ -7,6 +7,8 @@ import "rsuite/dist/rsuite.min.css";
 import SVG from "react-inlinesvg";
 import "./styles.css";
 import { CloseOutlined, CheckOutlined } from "@ant-design/icons";
+import { MdPublish,MdDelete } from "react-icons/md";
+
 import {
   Switch as AntdSwitch,
   DatePicker,
@@ -153,6 +155,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [myselectedShift, setMyselectedShift] = useState("");
   const [tagLoading, setTagLoading] = useState(false);
   const [Oflinemode, setOflineMode] = useState(false)
+  const [showTimeVisible,setshowTimeVisible] = useState(false)
   const [endRepeatValue, setEndRepeatValue] = useState({
     label: "Never",
     value: "never",
@@ -965,7 +968,7 @@ function RotaCalendarMobi({ rotaId }) {
       repeat: repeat,
       repeat_end_date:
         repeat == "never" ? "" : endRepeat ? endRepeatDate : next7ear,
-      hide_time: hideShow == true ? 1 : 0,
+      hide_time:  0,
       offline: false,
       rota_setting_id: rotaSettingId
 
@@ -996,7 +999,7 @@ function RotaCalendarMobi({ rotaId }) {
       repeat: repeat,
       repeat_end_date:
         repeat == "never" ? "" : endRepeat ? endRepeatDate : next7ear,
-      hide_time: hideShow == true ? 1 : 0,
+      hide_time: 0,
       offline: false,
       rota_setting_id: rotaSettingId
 
@@ -2992,7 +2995,6 @@ function RotaCalendarMobi({ rotaId }) {
             eventDelete={true}
             tep={2}
             renderScheduleEvent={(eventdata) => (
-
               <div
                 className={
                   eventdata?.original?.user_on_leave
@@ -3016,7 +3018,7 @@ function RotaCalendarMobi({ rotaId }) {
                       : "red"
                   }
                   onClick={() => {
-                    console.log(eventdata, "here it is");
+          
                     if (!Oflinemode) {
                       if (eventdata?.original?.isRe) {
                         setMyselectedShift(eventdata?.original?.id);
@@ -3061,9 +3063,15 @@ function RotaCalendarMobi({ rotaId }) {
                     }
                   >
                     {" "}
-                    {eventdata.allDay
+                    {
+                      eventdata.original.rota_setting ?
+                      `${eventdata.original?.rota_setting?.start_time}-${eventdata.original?.rota_setting?.end_time}`
+                      :
+                      eventdata.allDay
                       ? `${eventdata?.original?.start_time}-No End`
-                      : `${eventdata.start}-${eventdata.end}`}
+                      : `${eventdata?.start}-${eventdata.end}`
+                    }
+                    
                     {/* {eventdata?.original?.user_on_leave ? "(On Holiday)" : ""} */}
                   </p>
 
@@ -3248,7 +3256,7 @@ function RotaCalendarMobi({ rotaId }) {
           <>
             <div className="" ref={scrollRef}></div>
             <div className="d-flex align-items-center col-md-12">
-              <FormControlLabel
+              {/* <FormControlLabel
                 value="start"
                 control={
                   <Switch
@@ -3261,7 +3269,7 @@ function RotaCalendarMobi({ rotaId }) {
                 }
                 label="Show Time"
                 labelPlacement="start"
-              />
+              /> */}
             </div>
             <MuiPickersUtilsProvider utils={DateFnsUtils}>
               <div className="row d-flex justify-content-around m-3">
@@ -3879,7 +3887,7 @@ function RotaCalendarMobi({ rotaId }) {
         onHide={() => {
           setSettingmodal(false)
         }}
-        reload={() => getAllTitle()}
+        reload={() => getRotaCalendar()}
       // onOk={() => formik.handleSubmit()}
       // reload={getRotaGroups}
       />

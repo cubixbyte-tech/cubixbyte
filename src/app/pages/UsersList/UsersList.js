@@ -242,6 +242,7 @@ export default function UsersList() {
 
         openEditCustomerDialog: (item) => openEdit(item),
         goToViewHoliday: (item) => goToViewHolidayPage(item),
+        goToApplyLeave: (item) => goToApplyLeave(item),
         openDeleteCustomerDialog: (id) => {
           setdeleteModal(true);
           setSelectedId(id);
@@ -336,6 +337,9 @@ export default function UsersList() {
 
   const goToViewHolidayPage = (item) => {
     history.push(`/view-holiday/${item.id}`,item);
+  };
+  const goToApplyLeave = (item) => {
+    history.push(`/apply-user-leaves/${item.id}`,item);
   };
 
   const saveRole = (values) => {
