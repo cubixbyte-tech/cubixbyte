@@ -70,19 +70,19 @@ export function HolidayTypes() {
         setloading(false);
 
         console.log("List", data.payload);
-          if(data.metadata.success){
-            if(data.payload){
-              let tempArray = data.payload;
-              data.payload.map((item, index) => {
-                item["sr_no"] = index + 1;
-                tempArray[index] = item;
-              });
-              console.log(data.payload)
-              setList(tempArray);
-            }
+        if (data.metadata.success) {
+          if (data.payload) {
+            let tempArray = data.payload;
+            data.payload.map((item, index) => {
+              item["sr_no"] = index + 1;
+              tempArray[index] = item;
+            });
+            console.log(data.payload)
+            setList(tempArray);
           }
+        }
 
-})
+      })
       .catch((err) => {
         setloading(false);
         console.log(err);
@@ -106,7 +106,7 @@ export function HolidayTypes() {
       text: "Actions",
       formatter: columnFormatters.Leavetype,
       formatExtraData: {
-        user:user,
+        user: user,
         openEditCustomerDialog: (item) => openEdit(item),
         openDeleteCustomerDialog: (id) => {
           setSelectedId(id);
@@ -208,23 +208,23 @@ export function HolidayTypes() {
     <>
       {loading ? <LinearProgress /> : null}
       <Card>
-        <CardHeader title="Holidays Types">
+        <CardHeader title="Holidays Settings">
           <CardHeaderToolbar>
-          {
-                            PremissionChecker(user,"leave_type.create")?
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => {
-                seteditModal(false)
-                setaddModal(true)
-              }}
-            >
-              New Type
-            </button>
- :
- null
- }
+            {
+              PremissionChecker(user, "leave_type.create") ?
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => {
+                    seteditModal(false)
+                    setaddModal(true)
+                  }}
+                >
+                  New Type
+                </button>
+                :
+                null
+            }
             {/* <button
               type="button"
               className="btn btn-primary ml-2"
@@ -270,7 +270,7 @@ export function HolidayTypes() {
         show={addModal}
       >
         <Modal.Header><h4>
-          {editModal ? 'Edit Holiday Type' : 'Holiday Type'}
+          {editModal ? 'Edit Holiday Setting' : 'Holiday Setting'}
         </h4></Modal.Header>
         <HolidayTypeModel
           editItem={editModal ? editItem : ""}
@@ -285,7 +285,7 @@ export function HolidayTypes() {
         method={'DELETE'}
         HideModal={() => setdeleteModal(false)}
         visible={deleteModal}
-        title="Delete Holiday Type"
+        title="Delete Holiday Setting"
         url={`${baseUrl}/mgmt/leave-types/${selectedId}`}
         reload={getHoliDaysTypes}
       />

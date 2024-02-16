@@ -68,85 +68,85 @@ export function AsideMenuList({ layoutProps }) {
             {/* end:: section */}
 
             {/* Error Pages */}
-           { PremissionChecker(Ruser, "user.list") || PremissionChecker(Ruser, "role.list") ?
-            <li
-              className={`menu-item menu-item-submenu ${getMenuItemActive(
-                "/error",
-                true
-              )}`}
-              aria-haspopup="true"
-              data-menu-toggle="hover"
-            >
-              <NavLink className="menu-link menu-toggle" to="/user-managment">
-                <span className="svg-icon menu-icon">
-                  <SVG
-                    src={toAbsoluteUrl("/media/svg/icons/Communication/Add-user.svg")}
-                  />
-                </span>
-                <span className="menu-text">User Managment</span>
-                <i className="menu-arrow" />
-              </NavLink>
-              <div className="menu-submenu">
-                <i className="menu-arrow" />
-                <ul className="menu-subnav">
-                  <li className="menu-item  menu-item-parent" aria-haspopup="true">
-                    <span className="menu-link">
-                      <span className="menu-text">User Managment</span>
-                    </span>
-                  </li>
-
-
-
-                  {
-                    PremissionChecker(Ruser, "user.list") ?
-                      <li
-                        className={`menu-item ${getMenuItemActive("/users")}`}
-                        aria-haspopup="true"
-                      >
-                        <NavLink className="menu-link" to="/users">
-                          <i className="menu-bullet menu-bullet-dot">
-                            <span />
-                          </i>
-                          <span className="menu-text">Users</span>
-                        </NavLink>
-                      </li>
-                      :
-                      null
-                  }
-
-
-
-
-                  {
-                    PremissionChecker(Ruser, "role.list") ?
-                      <li
-                        className={`menu-item ${getMenuItemActive("/roles")}`}
-                        aria-haspopup="true"
-                      >
-                        <NavLink className="menu-link" to="/roles">
-                          <i className="menu-bullet menu-bullet-dot">
-                            <span />
-                          </i>
-                          <span className="menu-text">Roles</span>
-                        </NavLink>
-                      </li>
-                      :
-                      null
-                  }
-                  {Ruser?.role[0].name == "admin" ?
-                    <li
-                      className={`menu-item ${getMenuItemActive("/leave-users")}`}
-                      aria-haspopup="true"
-                    >
-                      <NavLink className="menu-link" to="/leave-users">
-                        <i className="menu-bullet menu-bullet-dot">
-                          <span />
-                        </i>
-                        <span className="menu-text">Leaver</span>
-                      </NavLink>
+            {PremissionChecker(Ruser, "user.list") || PremissionChecker(Ruser, "role.list") ?
+              <li
+                className={`menu-item menu-item-submenu ${getMenuItemActive(
+                  "/error",
+                  true
+                )}`}
+                aria-haspopup="true"
+                data-menu-toggle="hover"
+              >
+                <NavLink className="menu-link menu-toggle" to="/user-managment">
+                  <span className="svg-icon menu-icon">
+                    <SVG
+                      src={toAbsoluteUrl("/media/svg/icons/Communication/Add-user.svg")}
+                    />
+                  </span>
+                  <span className="menu-text">User Managment</span>
+                  <i className="menu-arrow" />
+                </NavLink>
+                <div className="menu-submenu">
+                  <i className="menu-arrow" />
+                  <ul className="menu-subnav">
+                    <li className="menu-item  menu-item-parent" aria-haspopup="true">
+                      <span className="menu-link">
+                        <span className="menu-text">User Managment</span>
+                      </span>
                     </li>
-                    : null}
-                  {/* <li
+
+
+
+                    {
+                      PremissionChecker(Ruser, "user.list") ?
+                        <li
+                          className={`menu-item ${getMenuItemActive("/users")}`}
+                          aria-haspopup="true"
+                        >
+                          <NavLink className="menu-link" to="/users">
+                            <i className="menu-bullet menu-bullet-dot">
+                              <span />
+                            </i>
+                            <span className="menu-text">Users</span>
+                          </NavLink>
+                        </li>
+                        :
+                        null
+                    }
+
+
+
+
+                    {
+                      PremissionChecker(Ruser, "role.list") ?
+                        <li
+                          className={`menu-item ${getMenuItemActive("/roles")}`}
+                          aria-haspopup="true"
+                        >
+                          <NavLink className="menu-link" to="/roles">
+                            <i className="menu-bullet menu-bullet-dot">
+                              <span />
+                            </i>
+                            <span className="menu-text">Roles</span>
+                          </NavLink>
+                        </li>
+                        :
+                        null
+                    }
+                    {Ruser?.role[0].name == "admin" ?
+                      <li
+                        className={`menu-item ${getMenuItemActive("/leave-users")}`}
+                        aria-haspopup="true"
+                      >
+                        <NavLink className="menu-link" to="/leave-users">
+                          <i className="menu-bullet menu-bullet-dot">
+                            <span />
+                          </i>
+                          <span className="menu-text">Leaver</span>
+                        </NavLink>
+                      </li>
+                      : null}
+                    {/* <li
                       className={`menu-item ${getMenuItemActive("/permissions")}`}
                       aria-haspopup="true"
                     >
@@ -161,11 +161,11 @@ export function AsideMenuList({ layoutProps }) {
 
 
 
-                </ul>
-              </div>
-            </li>:null}
+                  </ul>
+                </div>
+              </li> : null}
 
-           
+
             <li
               className={`menu-item menu-item-submenu ${getMenuItemActive(
                 "/error",
@@ -220,7 +220,20 @@ export function AsideMenuList({ layoutProps }) {
                     </li>
                     : null} */}
 
-                  <li
+            
+                  {!PremissionChecker(Ruser, "leave_calendar.show") && !PremissionChecker(Ruser, "leave_group.list") ? null :
+                    <li
+                      className={`menu-item ${getMenuItemActive("/holidaygroups")}`}
+                      aria-haspopup="true"
+                    >
+                      <NavLink className="menu-link" to="/holidaygroups">
+                        <i className="menu-bullet menu-bullet-dot">
+                          <span />
+                        </i>
+                        <span className="menu-text">Holiday Management</span>
+                      </NavLink>
+                    </li>}
+                    <li
                     className={`menu-item ${getMenuItemActive("/holidaytypes")}`}
                     aria-haspopup="true"
                   >
@@ -228,21 +241,9 @@ export function AsideMenuList({ layoutProps }) {
                       <i className="menu-bullet menu-bullet-dot">
                         <span />
                       </i>
-                      <span className="menu-text">Holiday Types</span>
+                      <span className="menu-text">Holiday Settings</span>
                     </NavLink>
                   </li>
-                  { !PremissionChecker(Ruser,"leave_calendar.show") && !PremissionChecker(Ruser,"leave_group.list") ?null:
-                  <li
-                    className={`menu-item ${getMenuItemActive("/holidaygroups")}`}
-                    aria-haspopup="true"
-                  >
-                    <NavLink className="menu-link" to="/holidaygroups">
-                      <i className="menu-bullet menu-bullet-dot">
-                        <span />
-                      </i>
-                      <span className="menu-text">Holiday Groups</span>
-                    </NavLink>
-                  </li>}
                 </ul>
               </div>
             </li>
@@ -250,72 +251,72 @@ export function AsideMenuList({ layoutProps }) {
             {/* @@Rota Planner links */}
 
             {
-                    PremissionChecker(Ruser, "rota.list") ?
-               
-                      <li
-                        className={`menu-item ${getMenuItemActive("/rota-groups")}`}
-                        aria-haspopup="true"
-                      >
-                        <NavLink className="menu-link" to="/rota-groups">
-                        <span className="svg-icon menu-icon">
-                    <SVG src={toAbsoluteUrl("/media/svg/icons/Home/Library.svg")} />
-                  </span>
-                          <span className="menu-text">Rota Planner</span>
-                        </NavLink>
-                      </li>     
-  :
-  null
-}
+              PremissionChecker(Ruser, "rota.list") ?
+
+                <li
+                  className={`menu-item ${getMenuItemActive("/rota-groups")}`}
+                  aria-haspopup="true"
+                >
+                  <NavLink className="menu-link" to="/rota-groups">
+                    <span className="svg-icon menu-icon">
+                      <SVG src={toAbsoluteUrl("/media/svg/icons/Home/Library.svg")} />
+                    </span>
+                    <span className="menu-text">Rota Planner</span>
+                  </NavLink>
+                </li>
+                :
+                null
+            }
 
             {/* @clock in out links */}
-            {Ruser?.role[0].name == "admin" ? 
-                  <li
-                    className={`menu-item ${getMenuItemActive("/In-Out")}`}
-                    aria-haspopup="true"
-                  >
-                    <NavLink className="menu-link" to="/In-Out">
-                    <span className="svg-icon menu-icon">
+            {Ruser?.role[0].name == "admin" ?
+              <li
+                className={`menu-item ${getMenuItemActive("/In-Out")}`}
+                aria-haspopup="true"
+              >
+                <NavLink className="menu-link" to="/In-Out">
+                  <span className="svg-icon menu-icon">
                     <SVG src={toAbsoluteUrl("/media/svg/icons/Home/Library.svg")} />
                   </span>
-                      <span className="menu-text">Clock in/out</span>
-                    </NavLink>
-                  </li>
+                  <span className="menu-text">Clock in/out</span>
+                </NavLink>
+              </li>
               : null}
 
 
 
             {/* @DVLA Drivers section*/}
 
-            {Ruser?.role[0].name == "admin" ? 
-          
-                  <li
-                    className={`menu-item ${getMenuItemActive("/dvla")}`}
-                    aria-haspopup="true"
-                  >
-                    <NavLink className="menu-link" to="/dvla">
-                    <span className="svg-icon menu-icon">
+            {Ruser?.role[0].name == "admin" ?
+
+              <li
+                className={`menu-item ${getMenuItemActive("/dvla")}`}
+                aria-haspopup="true"
+              >
+                <NavLink className="menu-link" to="/dvla">
+                  <span className="svg-icon menu-icon">
                     <SVG src={toAbsoluteUrl("/media/svg/icons/Home/Library.svg")} />
                   </span>
-                      <span className="menu-text">DVLA Drivers</span>
-                    </NavLink>
-                  </li>
-             
-            : null}
+                  <span className="menu-text">DVLA Drivers</span>
+                </NavLink>
+              </li>
+
+              : null}
             {/* @staff Announcement */}
 
-            {Ruser?.role[0].name == "admin" ?           
-                  <li
-                    className={`menu-item ${getMenuItemActive("/announcement")}`}
-                    aria-haspopup="true"
-                  >
-                    <NavLink className="menu-link" to="/announcement">
-                    <span className="svg-icon menu-icon">
+            {Ruser?.role[0].name == "admin" ?
+              <li
+                className={`menu-item ${getMenuItemActive("/announcement")}`}
+                aria-haspopup="true"
+              >
+                <NavLink className="menu-link" to="/announcement">
+                  <span className="svg-icon menu-icon">
                     <SVG src={toAbsoluteUrl("/media/svg/icons/Home/Library.svg")} />
                   </span>
-                      <span className="menu-text">Staff Announcement </span>
-                    </NavLink>
-                  </li>
-           : null}
+                  <span className="menu-text">Staff Announcement </span>
+                </NavLink>
+              </li>
+              : null}
 
 
             {/* @orders  */}
@@ -431,7 +432,7 @@ export function AsideMenuList({ layoutProps }) {
             :
             null
         }
-      {
+        {
           PremissionChecker(Ruser, "feed.list") ?
             <li
               className={`menu-item ${getMenuItemActive("/feed", false)}`}
@@ -444,9 +445,9 @@ export function AsideMenuList({ layoutProps }) {
                 <span className="menu-text">Feeds</span>
               </NavLink>
             </li>
-                 :
-                 null
-             }
+            :
+            null
+        }
 
       </ul>
 

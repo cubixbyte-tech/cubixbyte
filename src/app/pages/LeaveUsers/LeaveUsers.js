@@ -21,6 +21,7 @@ import { baseUrl } from "../../../services/config";
 import { Modal } from "react-bootstrap";
 import { toast } from "react-hot-toast";
 import DeleteModal from "../../components/DeleteModal/DeleteModal";
+import { useHistory } from "react-router-dom";
 
 
 
@@ -58,6 +59,7 @@ export default function LeaveUsers() {
   useEffect(() => {
     getRoles()
   }, [])
+  const history = useHistory();
 
 
 
@@ -180,6 +182,13 @@ export default function LeaveUsers() {
 
     },
     {
+      dataField: "employment_end_date",
+      text: "Employment end date",
+      // sort: true,
+      // sortCaret: sortCaret,
+
+    },
+    {
       dataField: "role[0].name",
       text: "Role",
       // sort: true,
@@ -193,6 +202,7 @@ export default function LeaveUsers() {
       formatExtraData: {
         openRestore: (item) => openRestoreModel(item),
         openDelete: (item) => openDeleteModel(item),
+        goToViewHoliday: (item) => goToViewHolidayPage(item),
       },
       classes: "text-center",
       headerClasses: "text-center",
@@ -210,6 +220,9 @@ export default function LeaveUsers() {
     setrestoreModel(true)
   }
 
+  const goToViewHolidayPage = (item) => {
+    history.push(`/view-holiday/${item.id}`,item);
+  };
 
   const openDeleteModel = (item) => {
     setSelectedObj(item)

@@ -31,7 +31,7 @@ const UploadFileModel = ({
     const [value, setValue] = useState('');
     const [selectedOption, setSelectedOption] = useState('');
     const [selectedFolder, setSelectedFolder] = useState('');
-    const [selectedImage,setSelectedImage]=useState()
+    const [selectedImage, setSelectedImage] = useState()
     const [key, setKey] = useState(0);
 
 
@@ -51,7 +51,7 @@ const UploadFileModel = ({
         type: '',
         link: '',
         file: '',
-        icon:''
+        icon: ''
     };
 
     const LoginSchema = Yup.object().shape({
@@ -155,7 +155,7 @@ const UploadFileModel = ({
 
 
     const handleSubmit = (values, resetForm) => {
-        if(values.icon=='' && selectedFolder==''){
+        if (values.icon == '' && selectedFolder == '') {
             return toast.error("Icon is required")
         }
 
@@ -167,7 +167,7 @@ const UploadFileModel = ({
         formData.append('title', values.title)
         formData.append('type', values.type)
         formData.append('icon', values.icon ? values.icon : selectedFolder)
-           
+
         if (values.type == 'file') {
             formData.append('file', values.file)
         }
@@ -201,23 +201,23 @@ const UploadFileModel = ({
                 } else if (!data.metadata.success) {
                     if (toString.call(data.metadata.message) == "[object Array]") {
                         Object.values(data.metadata.message).map(msg => {
-                            if(msg=="The current request does not have a file in a key named `icon`"){
+                            if (msg == "The current request does not have a file in a key named `icon`") {
                                 toast.error("Icon field is required")
 
-                            }else{
-                            toast.error(msg)
+                            } else {
+                                toast.error(msg)
 
                             }
                         })
                     } else {
-                        if(data.metadata.message=="The current request does not have a file in a key named `icon`"){
+                        if (data.metadata.message == "The current request does not have a file in a key named `icon`") {
                             toast.error("Icon field is required")
 
-                        }else{
+                        } else {
                             toast.error(data.metadata.message)
 
                         }
-                        
+
                     }
                     disableLoading()
 
@@ -312,19 +312,19 @@ const UploadFileModel = ({
 
                             {values.type === 'file' && (
                                 <div className='col-md-12 col-sm-12 col-lg-12'>
-                                <div className="form-group">
-                                    <label htmlFor="file">File:&nbsp;&nbsp;</label>
-                                    <input
-                                        id="file"
-                                        name="file"
-                                        type="file"
-                                        onChange={(event) => {
-                                            
-                                            setFieldValue('file', event.currentTarget.files[0]);
-                                        }}
-                                    />
-                                    <ErrorMessage name="file" component="div" className="text-danger" />
-                                </div>
+                                    <div className="form-group">
+                                        <label htmlFor="file">File:&nbsp;&nbsp;</label>
+                                        <input
+                                            id="file"
+                                            name="file"
+                                            type="file"
+                                            onChange={(event) => {
+
+                                                setFieldValue('file', event.currentTarget.files[0]);
+                                            }}
+                                        />
+                                        <ErrorMessage name="file" component="div" className="text-danger" />
+                                    </div>
                                 </div>
                             )}
 
@@ -360,6 +360,7 @@ const UploadFileModel = ({
                             {
                                 values.type === 'page_builder' &&
                                 <ReactQuill
+                                    // style={{ maxHeight: 200 }}
                                     modules={{
                                         toolbar: toolbarOptions
                                     }}
@@ -386,48 +387,53 @@ const UploadFileModel = ({
                                 </div>
                             </div>
                             <div className='col-md-12'>
-                                    <div className='row'>
-                                   
-                                       <div className='col-md-3 mt-2'>
-                                        <img src={file1} alt='folderIcons'  style={{marginRight:"10px",border:file1==selectedImage ? "1px solid black" : "",cursor:"pointer",height:"115px",width:"120px"}} onClick={() =>{
-                                              setKey(prevKey => prevKey + 1);
-                                            setFieldValue('icon',"")
-                                            dataURItoBlob(file1)}}/>
-                                       </div>
+                                <div className='row'>
 
-                                       <div className='col-md-3 mt-2'>
-                                        <img src={file2} alt='folderIcons'  style={{marginRight:"10px",border:file2==selectedImage ? "1px solid black" : "",cursor:"pointer",height:"120px",width:"105px",marginTop:"5px"}} onClick={() =>{
-                                              setKey(prevKey => prevKey + 1);
-                                            setFieldValue('icon',"")
-                                            dataURItoBlob(file2)}}/>
-                                       </div>
-
-
-                                       <div className='col-md-3 mt-2'>
-                                        <img src={file3} alt='folderIcons'  style={{marginRight:"10px",border:file3==selectedImage ? "1px solid black" : "",cursor:"pointer",height:"95px",width:"90px",marginTop:"5px"}} onClick={() =>{
-                                              setKey(prevKey => prevKey + 1);
-                                            setFieldValue('icon',"")
-                                            dataURItoBlob(file3)}}/>
-                                       </div>
-
-                                       <div className='col-md-3 mt-2'>
-                                        <img src={file4} alt='folderIcons'  style={{marginRight:"10px",border:file4==selectedImage ? "1px solid black" : "",cursor:"pointer",height:"105px",width:"170px"}} onClick={() =>{
-                                              setKey(prevKey => prevKey + 1);
-                                            setFieldValue('icon',"")
-                                            dataURItoBlob(file4)}}/>
-                                       </div>
-
-                                       <div className='col-md-3 mt-2'>
-                                        <img src={file5} alt='folderIcons'  style={{marginRight:"10px",border:file5==selectedImage ? "1px solid black" : "",cursor:"pointer",height:"100px",width:"105px"}} onClick={() =>{
-                                              setKey(prevKey => prevKey + 1);
-                                            setFieldValue('icon',"")
-                                            dataURItoBlob(file5)}}/>
-                                       </div>
-                                        
+                                    <div className='col-md-3 mt-2'>
+                                        <img src={file1} alt='folderIcons' style={{ marginRight: "10px", border: file1 == selectedImage ? "1px solid black" : "", cursor: "pointer", height: "115px", width: "120px" }} onClick={() => {
+                                            setKey(prevKey => prevKey + 1);
+                                            setFieldValue('icon', "")
+                                            dataURItoBlob(file1)
+                                        }} />
                                     </div>
-                            
-                                  
+
+                                    <div className='col-md-3 mt-2'>
+                                        <img src={file2} alt='folderIcons' style={{ marginRight: "10px", border: file2 == selectedImage ? "1px solid black" : "", cursor: "pointer", height: "120px", width: "105px", marginTop: "5px" }} onClick={() => {
+                                            setKey(prevKey => prevKey + 1);
+                                            setFieldValue('icon', "")
+                                            dataURItoBlob(file2)
+                                        }} />
+                                    </div>
+
+
+                                    <div className='col-md-3 mt-2'>
+                                        <img src={file3} alt='folderIcons' style={{ marginRight: "10px", border: file3 == selectedImage ? "1px solid black" : "", cursor: "pointer", height: "95px", width: "90px", marginTop: "5px" }} onClick={() => {
+                                            setKey(prevKey => prevKey + 1);
+                                            setFieldValue('icon', "")
+                                            dataURItoBlob(file3)
+                                        }} />
+                                    </div>
+
+                                    <div className='col-md-3 mt-2'>
+                                        <img src={file4} alt='folderIcons' style={{ marginRight: "10px", border: file4 == selectedImage ? "1px solid black" : "", cursor: "pointer", height: "105px", width: "170px" }} onClick={() => {
+                                            setKey(prevKey => prevKey + 1);
+                                            setFieldValue('icon', "")
+                                            dataURItoBlob(file4)
+                                        }} />
+                                    </div>
+
+                                    <div className='col-md-3 mt-2'>
+                                        <img src={file5} alt='folderIcons' style={{ marginRight: "10px", border: file5 == selectedImage ? "1px solid black" : "", cursor: "pointer", height: "100px", width: "105px" }} onClick={() => {
+                                            setKey(prevKey => prevKey + 1);
+                                            setFieldValue('icon', "")
+                                            dataURItoBlob(file5)
+                                        }} />
+                                    </div>
+
                                 </div>
+
+
+                            </div>
 
                         </Modal.Body>
                         <Modal.Footer>

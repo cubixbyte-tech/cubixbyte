@@ -26,40 +26,42 @@ export function HolidayTypeModel({
   const authtoken = localStorage.getItem("userToken");
   const [leaves, setleaves] = useState('')
   const [settingObj, setsettingObj] = useState({})
-  const [updateLoading,setUpdateLoading]=useState(false)
+  const [updateLoading, setUpdateLoading] = useState(false)
 
   const CustomerEditSchema = Yup.object().shape({
     name: Yup.string().required("Name is required"),
-    type: Yup.string().notRequired().nullable() ,
+    type: Yup.string().notRequired().nullable(),
   });
 
   const editinitialValues = {
     name: editItem.name,
     type: editItem?.type,
+    color: editItem.color
   };
   const addinitialValues = {
     name: "",
     type: "",
+    color: ""
   };
 
 
 
   useEffect(() => {
     getSettings()
-}, [])
+  }, [])
 
 
-const getSettings = () => {
+  const getSettings = () => {
     fetch(`${baseUrl}/asset/setting`)
-        .then(res => res.json())
-        .then(data => {
-            setsettingObj(data.payload)
-            setleaves(data?.payload?.allow_leaves)
-        })
-        .catch(err => {
-            console.log(err)
-        })
-}
+      .then(res => res.json())
+      .then(data => {
+        setsettingObj(data.payload)
+        setleaves(data?.payload?.allow_leaves)
+      })
+      .catch(err => {
+        console.log(err)
+      })
+  }
 
 
   const handleSubmit = (values) => {
@@ -72,6 +74,7 @@ const getSettings = () => {
     const fdata = new FormData();
     fdata.append("name", values.name);
     fdata.append("type", values.type);
+    fdata.append("color", values.color);
     fdata.append("paid", checked == true ? 1 : 0);
     if (logo) {
       fdata.append("icon", logo);
@@ -94,18 +97,18 @@ const getSettings = () => {
         resp.json().then((data) => {
           if (data.metadata) {
             if (data.metadata.success) {
-                reload();
-                onHide();
-         setUpdateLoading(false)
-                setlogo("");
-                toast.success(data.metadata.message);
+              reload();
+              onHide();
+              setUpdateLoading(false)
+              setlogo("");
+              toast.success(data.metadata.message);
 
-              
+
             } else if (!data.metadata.success) {
               Object.values(data.metadata.message).map((msg) => {
                 toast.error(msg);
               });
-         setUpdateLoading(false)
+              setUpdateLoading(false)
 
             }
           }
@@ -186,7 +189,7 @@ const getSettings = () => {
                       name="name"
                     />
                   </div>
-                
+
                   <div className="col-lg-1 col-md-1 col-sm-1 mt-1">
                     <label>Paid</label>
                     <input type="checkbox" style={{ display: "none" }} />
@@ -201,6 +204,15 @@ const getSettings = () => {
                     </label>
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6 mt-4">
+                    <label>Color</label>
+                    <Field
+                      type="color"
+                      component={Input}
+                      value={values.color}
+                      name="color"
+                    />
+                  </div>
+                  {/* <div className="col-lg-6 col-md-6 col-sm-6 mt-4">
                     <label>Enter Type</label>
                     <Field
                       component={Input}
@@ -208,10 +220,10 @@ const getSettings = () => {
                       value={values.type}
                       name="type"
                     />
-                  </div>
+                  </div> */}
                 </div>
 
-                  <div className="form-group row">
+                <div className="form-group row">
                   {
                     editItem.name == 'Annual leave' ?
                       <div className="col-lg-6 col-md-6 col-sm-6 mt-3">
@@ -227,13 +239,13 @@ const getSettings = () => {
                       : null
 
                   }
-                  </div>
-               
-                  <div className="form-group row">
+                </div>
+
+                <div className="form-group row">
                   <div className="col-md-6 col-lg-6 col-sm-12">
-                  <div className="mt-5">
-                  <label>Please select image</label>
-                  </div>
+                    <div className="mt-5">
+                      <label>Please select image</label>
+                    </div>
                     <label
                       htmlFor="fileImage"
                       style={{
@@ -277,11 +289,11 @@ const getSettings = () => {
                     // onChange={(e) => handleChange(e.target.files[0])}
                     />
                   </div>
-                 
+
                   <div className="col-md-6 col-lg-6 col-sm-12">
-                  <div className="mt-5">
-                    <label>Please select icon</label>
-                  </div>
+                    <div className="mt-5">
+                      <label>Please select icon</label>
+                    </div>
                     <label
                       htmlFor="fileImage2"
                       style={{
@@ -325,13 +337,13 @@ const getSettings = () => {
                     // onChange={(e) => handleChange(e.target.files[0])}
                     />
                   </div>
-                  </div>
+                </div>
 
               </Modal.Body>
               <Modal.Footer>
                 <button
                   type="button"
-                  onClick={()=>onHide()}
+                  onClick={() => onHide()}
                   className="btn btn-danger btn-elevate"
                 >
                   Cancel

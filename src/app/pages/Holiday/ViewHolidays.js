@@ -61,7 +61,6 @@ const ViewHolidays = () => {
   // const { Obj } = location.state.state
 
 
-  console.log("userLeaveApplications", userLeaveApplications)
   const user = useSelector(state => state.user.user)
 
   const [leaveDetail, setleaveDetail] = useState({})
@@ -71,7 +70,7 @@ const ViewHolidays = () => {
   const [chapi, setChapi] = useState(true)
 
 
-  const [userLeaveApplications, setUserLeaveApplications] = useState({})
+  const [userLeaveApplications, setUserLeaveApplications] = useState([])
 
 
   const [remaingLeaves, setRemainingLeaves] = useState()
@@ -102,7 +101,30 @@ const ViewHolidays = () => {
     }).then(res => res.json())
       .then((data) => {
         console.log(data.payload)
-        setUserLeaveApplications(data.payload)
+        const arr=data.payload.leave_applications
+    const groupedByYear = arr.reduce((acc, obj) => {
+  const year = obj.start_date.substring(6, 8);
+  if (!acc[year]) {
+   acc[year] = { data: [], counts: { APPROVED: 0, REJECTED: 0, PENDING: 0 } };
+  }
+  acc[year].data.push(obj);
+   acc[year].counts[obj.status]++;
+  return acc;
+}, {});
+
+const arr2 = Object.entries(groupedByYear).map(([year, { data, counts }]) => ({
+  year:"20"+year,
+  data,
+  counts,
+}));
+const arr3 = arr2.sort((a, b) => b.year - a.year);
+
+
+
+
+
+
+        setUserLeaveApplications(arr3)
         setLoading(false)
       }).catch(err => {
         setLoading(false)
@@ -211,50 +233,34 @@ const ViewHolidays = () => {
 
   }
 
-
-  const dataSearch2 = userLeaveApplications.leave_applications?.filter((item) => {
-
-    // console.log("start date month", moment(item.start_date, "YYYY-MM-DD").year())
-    let startMonth = moment(item.start_date, "YYYY-MM-DD").month() + 1
-    let endMonth = moment(item.end_date, "YYYY-MM-DD").month() + 1
-    let startYear = moment(item.start_date, "YYYY-MM-DD").year()
-    let endYear = moment(item.start_date, "YYYY-MM-DD").year()
-    if (filterMonth != '' && filterYear != '') {
-      if (startMonth.toString() == filterMonth && startYear.toString() == filterYear) {
-        // console.log("search filter in if 1", item)
-        // console.log("search filter in start mont", startMonth)
-        // console.log("search filter in start year", startYear)
-        // console.log("search filter in start selected", filterMonth)
-        // console.log("search filter in start selected", filterYear)
+  const dataSearch2 = userLeaveApplications.map((main) => {
+    const resultait = main.data?.filter((item) => {
+      let startMonth = moment(item.start_date, "DD/MM/YY").month() + 1
+      let endMonth = moment(item.end_date, "DD/MM/YY").month() + 1
+      let startYear = moment(item.start_date, "DD/MM/YY").year()
+      let endYear = moment(item.start_date, "DD/MM/YY").year()
+  console.log(startMonth,"for filtration")
+  console.log(filterMonth,"for filtration")
+      if (filterMonth !== '' && filterYear !== '') {
+        if (startMonth.toString() == filterMonth && startYear.toString() == filterYear) {
+          return item
+        } else if (endMonth.toString() == filterMonth && endYear.toString() == filterYear) {
+          return item
+        }
+      } else if (filterType !== '') {
+        if (item.type.name === filterType) {
+          return item
+        }
+      } else {
         return item
       }
-      else if (endMonth.toString() == filterMonth && endYear.toString() == filterYear) {
-        // console.log("search filter in if 2", item)
-        // console.log("search filter in start mont", startMonth)
-        // console.log("search filter in start year", startYear)
-        // console.log("search filter in start selected", filterMonth)
-        // console.log("search filter in start selected", filterYear)
-
-        return item
-      }
-
-    }
-
-    else if (filterType != '') {
-      if (item.type.name == filterType) {
-        return item
-      }
-    }
-
-    else {
-      // console.log("search filter in else", item)
-      // console.log("search filter in else", startMonth)
-      // console.log("search filter in else", startYear)
-      // console.log("search filter in else", filterMonth)
-      // console.log("search filter in else", filterYear)
-      return item
-    }
+    })
+    const newData = { ...main, data: resultait } 
+    return newData
   })
+  
+ console.log(dataSearch2,"dataSearch")
+ console.log(userLeaveApplications,"dataSearchzzzzzzzzzzzzzzz")
 
 
   const getDurationDays = (start_date, end_date) => {
@@ -272,7 +278,10 @@ const ViewHolidays = () => {
       .then((data) => {
         if (data.metadata) {
           if (data.metadata.success) {
-            setRemainingLeaves(data.payload.remaining_leaves)
+            const currentYear = new Date().getFullYear();
+
+const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year === currentYear.toString());
+            setRemainingLeaves(currentYearObject.remaining_leaves)
             //  setRemainingLeaves()
           }
         }
@@ -310,7 +319,7 @@ const ViewHolidays = () => {
     }).then(res => res.json())
       .then((data) => {
         if (data.metadata.success) {
-          toast.success(data.metadata.message)
+          toast.success("Remaining Leaves updated successfully")
           getTotalLeaves()
           setEditModel(false)
         } else if (!data.metadata.success) {
@@ -320,6 +329,7 @@ const ViewHolidays = () => {
         console.log(err)
       })
   }
+  // console.log(dataSearch2,"datasearch")
 
 
   return (
@@ -412,7 +422,7 @@ const ViewHolidays = () => {
               <div className='col-md-8 mt-3'>
 
               {
-                  dataSearch2 ? dataSearch2.map((item, index) =>(
+                  dataSearch2 ? dataSearch2.map((main, index) =>(
            <Accordion activeKey={activeAccordion}>
                   <div className="row">
                 
@@ -421,8 +431,11 @@ const ViewHolidays = () => {
                           <Card.Header className='custom-my-header'>
                             <div className="d-flex justify-content-between">
                               <p className="projectNameAcc">
-                                Testing
+                                {main.year}
                               </p>
+                              <p><b>Pending: {main.counts.PENDING}</b></p>
+                              <p><b>Approved: {main.counts.APPROVED}</b></p>
+                              <p><b>Reject: {main.counts.REJECTED}</b></p>
                               <Accordion.Toggle
                                 className="myCustomBtns"
                                 eventKey={index}
@@ -441,12 +454,13 @@ const ViewHolidays = () => {
                             </div>
                           </Card.Header>
                           <Accordion.Collapse eventKey={index}>
+                            <div>
+                            {main.data &&  main.data.map((item)=>(
                             <Card.Body className='my-custom-card-body'>
-                            <div className="row mainqui mt-5">
+                    <div className="row mainqui mt-5">
                       <div className="col-lg-12 col-xxl-12 ">
                         <div className='row'>
                           <div className=" bg-white card-rounded col-md-12 removingPaddingTop">
-                            {/* calender part////// */}
                             {
                               PremissionChecker(user, "leave_application.action")
                                 ?
@@ -524,7 +538,6 @@ const ViewHolidays = () => {
                               </div>
                             </div>
 
-                            {/* leaves */}
                             <div className=" m-0">
                               <div className='col px-8 mr-8'>
                                 <div className="font-size-sm text-muted font-weight-bold">Duration:</div>
@@ -554,7 +567,14 @@ const ViewHolidays = () => {
 
                       </div>
                     </div>
+                 
+                       
+                    
                             </Card.Body>
+                               ))}
+                            </div>
+
+                   
                           </Accordion.Collapse>
                         </Card>
                       </div>

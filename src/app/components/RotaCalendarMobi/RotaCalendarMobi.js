@@ -7,6 +7,8 @@ import "rsuite/dist/rsuite.min.css";
 import SVG from "react-inlinesvg";
 import "./styles.css";
 import { CloseOutlined, CheckOutlined } from "@ant-design/icons";
+import { MdPublish,MdDelete } from "react-icons/md";
+
 import {
   Switch as AntdSwitch,
   DatePicker,
@@ -65,6 +67,7 @@ import { MdDeleteOutline } from "react-icons/md";
 import DeleteRecureModal from "../DeleteRecureModal/DeleteRecureModal";
 import { RiWifiOffLine } from "react-icons/ri";
 import { Spinner } from "react-bootstrap";
+import SettingModal from "../settingmodal/SettingModal";
 
 const { Option } = AntSelect;
 const { TextArea } = Input;
@@ -151,13 +154,16 @@ function RotaCalendarMobi({ rotaId }) {
   const [deleteConfirmation, setDeleteConfirmation] = useState(false);
   const [myselectedShift, setMyselectedShift] = useState("");
   const [tagLoading, setTagLoading] = useState(false);
-  const [Oflinemode,setOflineMode]=useState(false)
+  const [Oflinemode, setOflineMode] = useState(false)
+  const [showTimeVisible,setshowTimeVisible] = useState(false)
   const [endRepeatValue, setEndRepeatValue] = useState({
     label: "Never",
     value: "never",
   });
   const [copyDataForapi, setCopyDataForapi] = useState([]);
   // new states for delete shifts
+
+  const [settingmodal, setSettingmodal] = useState(false);
 
   const [newStartDate, setNewStartDate] = useState("");
   const [newEndDate, setNewEndDate] = useState("");
@@ -256,6 +262,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [filterdCurrentDaysShit, setFilterdCurrentDaysShit] = useState([]);
   const [copyOflineLoading, setCopyOflineLoading] = useState(false);
   const [updateOflineShift, setUpdateOflineShift] = useState([]);
+  const [rotaSettingId, setRotaSettingId] = useState(null)
   useEffect(() => {
     getRotaCalendar();
     getAllUsers();
@@ -291,7 +298,7 @@ function RotaCalendarMobi({ rotaId }) {
 
   const getAllTitle = () => {
     // setloading(true);
-    fetch(`${baseUrl}/mgmt/shift-titles`, {
+    fetch(`${baseUrl}/mgmt/rotas/${rotaId}/rota-settings`, {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -305,7 +312,11 @@ function RotaCalendarMobi({ rotaId }) {
         let arr = [{ label: "Other", value: "Other" }];
         // setloading(false);
         data.payload.map((item) => {
-          arr.push({ label: item.title, value: item.title });
+          arr.push({
+            ...item,
+            label: item.title,
+            value: item.title
+          });
         });
         setTitlesArray(arr);
       })
@@ -364,6 +375,23 @@ function RotaCalendarMobi({ rotaId }) {
       });
   };
 
+
+  const convertTo12Hours = time => {
+    console.log("time aya?", time)
+    let result;
+    const date = new Date(`2024-01-01T${time}`);
+
+    const formattedTime = new Intl.DateTimeFormat('en-US', {
+      hour: 'numeric',
+      minute: 'numeric',
+      second: 'numeric',
+      hour12: true
+    }).format(date);
+    result = formattedTime
+    return result
+  }
+
+
   const handleTiming = (selected) => {
     setValueOftitme(selected);
     setSelectedOption(selected.value);
@@ -371,6 +399,20 @@ function RotaCalendarMobi({ rotaId }) {
       setShowTextBox(true);
     } else {
       setShowTextBox(false);
+      setRotaSettingId(selected.id)
+      setstartTime({
+        value: selected.start_time,
+        label: convertTo12Hours(selected.start_time)
+      })
+      setendTime({
+        label: convertTo12Hours(selected.end_time),
+        value: selected.end_time
+      })
+      setRepeatValue({
+        label: selected.repeat,
+        value: selected.repeat
+      })
+
     }
   };
 
@@ -387,7 +429,7 @@ function RotaCalendarMobi({ rotaId }) {
     let convertedString = name
       .toLowerCase()
       .replace("_", " ")
-      .replace(/\b\w/g, function(char) {
+      .replace(/\b\w/g, function (char) {
         return char.toUpperCase();
       });
     return convertedString;
@@ -459,9 +501,8 @@ function RotaCalendarMobi({ rotaId }) {
                       <div className="text-center mainColerdDiv">
                         <p style={{ fontSize: "20px" }}>{subs?.type?.name}</p>
                         <h6>{subs?.type?.type}</h6>
-                        <h4>{`${
-                          subs?.type?.paid == "1" ? "Paid" : "Unpaid"
-                        }`}</h4>
+                        <h4>{`${subs?.type?.paid == "1" ? "Paid" : "Unpaid"
+                          }`}</h4>
                         <i>{nameOfdurationChange(lev?.duration)}</i>
                       </div>
                     ),
@@ -472,8 +513,8 @@ function RotaCalendarMobi({ rotaId }) {
                       lev?.duration == "FIRST_HALF"
                         ? "akiiaa firstHalfStyling"
                         : lev?.duration == "SECOND_HALF"
-                        ? "akiiaa secondHalfStyling"
-                        : "akiiaa",
+                          ? "akiiaa secondHalfStyling"
+                          : "akiiaa",
                     background: lev?.duration == "FULL_DAY" ? "#fde4c880" : "",
                   });
                 }
@@ -513,12 +554,10 @@ function RotaCalendarMobi({ rotaId }) {
           userone["resource"] = parseInt(userone.user_id);
           userone["holiday"] = userone.user_on_leave;
           userone["hide"] = userone.hide_time;
-          userone["start"] = `${userone.date}T${
-            userone.start_time ? userone.start_time : "00:00:00"
-          }`;
-          userone["end"] = `${userone.date}T${
-            userone.end_time ? userone.end_time : "00:00:00"
-          }`;
+          userone["start"] = `${userone.date}T${userone.start_time ? userone.start_time : "00:00:00"
+            }`;
+          userone["end"] = `${userone.date}T${userone.end_time ? userone.end_time : "00:00:00"
+            }`;
           userone["isFullDay"] =
             userone.full_day == "1" ? Boolean(true) : Boolean(false);
           userone["isRe"] =
@@ -609,7 +648,7 @@ function RotaCalendarMobi({ rotaId }) {
     // document.getElementsByClassName('mbsc-schedule-color-text').innerHTML = styledText;
     // console.log(worldText,'had hy bhai')
   };
-  const onEventCreateFailed = React.useCallback(() => {});
+  const onEventCreateFailed = React.useCallback(() => { });
 
   const [myEvents, setMyEvents] = useState([
     {
@@ -729,9 +768,9 @@ function RotaCalendarMobi({ rotaId }) {
         // setTitle(event.title)
         console.log(testDelete, "i am testing");
 
-     
-          setEditDrawerModal(true);
-       
+
+        setEditDrawerModal(true);
+
       }
     },
     [editDrawerModal]
@@ -929,8 +968,9 @@ function RotaCalendarMobi({ rotaId }) {
       repeat: repeat,
       repeat_end_date:
         repeat == "never" ? "" : endRepeat ? endRepeatDate : next7ear,
-      hide_time: hideShow == true ? 1 : 0,
-      offline:false
+      hide_time:  0,
+      offline: false,
+      rota_setting_id: rotaSettingId
 
     };
 
@@ -959,8 +999,10 @@ function RotaCalendarMobi({ rotaId }) {
       repeat: repeat,
       repeat_end_date:
         repeat == "never" ? "" : endRepeat ? endRepeatDate : next7ear,
-      hide_time: hideShow == true ? 1 : 0,
-      offline:false
+      hide_time: 0,
+      offline: false,
+      rota_setting_id: rotaSettingId
+
 
 
       // end_time: !isfullDay && endTime
@@ -1304,8 +1346,8 @@ function RotaCalendarMobi({ rotaId }) {
       ///onlyforAddd
       user_ids: userId,
       repeat: repeat,
-      offline:true
-      
+      offline: true
+
     };
     const data2 = {
       // user_id: some.resource,
@@ -1326,8 +1368,8 @@ function RotaCalendarMobi({ rotaId }) {
       user_ids: userId,
       hide_time: some.hide,
       repeat: repeat,
-      offline:true
-      
+      offline: true
+
     };
 
     ///addd
@@ -1379,152 +1421,152 @@ function RotaCalendarMobi({ rotaId }) {
       });
   };
 
-//   const handleDrage = async (some) => {
-//     const isAllowCpy=await checkValidation(some,0)
-//     console.log(isAllowCpy,"ya ab chala")
-//   if(isAllowCpy){
-//       setCopyDataForapi((prev) => [
-//       ...prev,
-//       { shift_id: some.id, date: formetTime(some.end), user_id: some.resource },
-//     ]);
-   
+  //   const handleDrage = async (some) => {
+  //     const isAllowCpy=await checkValidation(some,0)
+  //     console.log(isAllowCpy,"ya ab chala")
+  //   if(isAllowCpy){
+  //       setCopyDataForapi((prev) => [
+  //       ...prev,
+  //       { shift_id: some.id, date: formetTime(some.end), user_id: some.resource },
+  //     ]);
 
-//     let firstObject = { ...some };
-//     let secondObject = { ...some };
-//     secondObject["date"] = formetTime(secondObject.date);
-//     secondObject["start"] = `${formetTime(secondObject.date)}T${
-//       secondObject.start_time ? secondObject.start_time : "00:00:00"
-//     }`;
-//     secondObject["end"] = `${formetTime(secondObject.date)}T${
-//       secondObject.end_time ? secondObject.end_time : "00:00:00"
-//     }`;
-//     secondObject["end"] = `${formetTime(secondObject.date)}T${
-//       secondObject.end_time ? secondObject.end_time : "00:00:00"
-//     }`;
-//     secondObject["resource"] = some.user_id;
-//     secondObject["sposedId"] = randstr(Math.floor(Math.random() * 100));
-//     // firstObject['date']=formetTime(firstObject.end)
-//     // firstObject['start']=`${formetTime(firstObject.end)}T${firstObject.start_time ? firstObject.start_time : "00:00:00"}`
-//     // firstObject['end']=`${formetTime(firstObject.end)}T${firstObject.end_time ? firstObject.end_time : "00:00:00" }`
-//     // firstObject['sposedId']=randstr(Math.floor(Math.random() * 100));
-//     eventList.forEach((item) => {
-//       if (item.sposedId == some.sposedId) {
-//         item["date"] = formetTime(firstObject.end);
-//         item["user_id"] = firstObject.resource;
-//       }
-//     });
-//     setEventList((prev) => [...prev, secondObject]);
-//     setOflineMode(true)
-// }else{
-//   console.log("ya ab chala")
-//       setEventList((prev) => {
-//       const index = prev.findIndex((item) => item.sposedId === some.sposedId);
-//         const updatedArray = [...prev];
-//         some["start"] = `${formetTime(some.date)}T${
-//           some.start_time ? some.start_time : "00:00:00"
-//         }`;
-//         some["end"] = `${formetTime(some.date)}T${
-//           some.end_time ? some.end_time : "00:00:00"
-//         }`;
-//         some["resource"] = some.user_id;
-//         updatedArray[index] = {
-//         ...some,
-//         };
-//         return updatedArray;
 
-//     });
-// }
-//     // const removeIt=  eventList.filter((item)=>(
-//     //   item.id !== some.id
-//     // ))
-//     // let newObj=some
-//     // let newObj2=some
-//     // console.log(newObj,"had he hogai1111111")
-//     // console.log(newObj2,"had he hogai2222222")
-//     //  newObj['date']= formetTime(newObj.end)
-//     //   newObj["resource"] = parseInt(newObj.user_id);
-//     //   newObj["holiday"] = newObj.user_on_leave;
-//     //   newObj["hide"] = newObj.hide_time;
-//     //   newObj["start"] = `${formetTime(newObj.end)}T${newObj.start_time ? newObj.start_time : "00:00:00"
-//     //     }`;
-//     //   newObj["end"] = `${formetTime(newObj.end)}T${newObj.end_time ? newObj.end_time : "00:00:00"
-//     //     }`;
-//     //     console.log(newObj,"had he hogai1111111")
-//     // removeIt.push(newObj)
+  //     let firstObject = { ...some };
+  //     let secondObject = { ...some };
+  //     secondObject["date"] = formetTime(secondObject.date);
+  //     secondObject["start"] = `${formetTime(secondObject.date)}T${
+  //       secondObject.start_time ? secondObject.start_time : "00:00:00"
+  //     }`;
+  //     secondObject["end"] = `${formetTime(secondObject.date)}T${
+  //       secondObject.end_time ? secondObject.end_time : "00:00:00"
+  //     }`;
+  //     secondObject["end"] = `${formetTime(secondObject.date)}T${
+  //       secondObject.end_time ? secondObject.end_time : "00:00:00"
+  //     }`;
+  //     secondObject["resource"] = some.user_id;
+  //     secondObject["sposedId"] = randstr(Math.floor(Math.random() * 100));
+  //     // firstObject['date']=formetTime(firstObject.end)
+  //     // firstObject['start']=`${formetTime(firstObject.end)}T${firstObject.start_time ? firstObject.start_time : "00:00:00"}`
+  //     // firstObject['end']=`${formetTime(firstObject.end)}T${firstObject.end_time ? firstObject.end_time : "00:00:00" }`
+  //     // firstObject['sposedId']=randstr(Math.floor(Math.random() * 100));
+  //     eventList.forEach((item) => {
+  //       if (item.sposedId == some.sposedId) {
+  //         item["date"] = formetTime(firstObject.end);
+  //         item["user_id"] = firstObject.resource;
+  //       }
+  //     });
+  //     setEventList((prev) => [...prev, secondObject]);
+  //     setOflineMode(true)
+  // }else{
+  //   console.log("ya ab chala")
+  //       setEventList((prev) => {
+  //       const index = prev.findIndex((item) => item.sposedId === some.sposedId);
+  //         const updatedArray = [...prev];
+  //         some["start"] = `${formetTime(some.date)}T${
+  //           some.start_time ? some.start_time : "00:00:00"
+  //         }`;
+  //         some["end"] = `${formetTime(some.date)}T${
+  //           some.end_time ? some.end_time : "00:00:00"
+  //         }`;
+  //         some["resource"] = some.user_id;
+  //         updatedArray[index] = {
+  //         ...some,
+  //         };
+  //         return updatedArray;
 
-//     // newObj2['date']= formetTime(newObj2.date)
-//     // newObj2["resource"] = parseInt(newObj2.user_id);
-//     // newObj2["holiday"] = newObj2.user_on_leave;
-//     // newObj2["hide"] = newObj2.hide_time;
-//     // newObj2["start"] = `${formetTime(newObj2.date)}T${newObj2.start_time ? newObj2.start_time : "00:00:00"
-//     //   }`;
-//     // newObj2["end"] = `${formetTime(newObj2.date)}T${newObj2.end_time ? newObj2.end_time : "00:00:00"
-//     //   }`;
-//     //   console.log(newObj2,"had he hogai2222222")
-//     // removeIt.push(newObj2)
+  //     });
+  // }
+  //     // const removeIt=  eventList.filter((item)=>(
+  //     //   item.id !== some.id
+  //     // ))
+  //     // let newObj=some
+  //     // let newObj2=some
+  //     // console.log(newObj,"had he hogai1111111")
+  //     // console.log(newObj2,"had he hogai2222222")
+  //     //  newObj['date']= formetTime(newObj.end)
+  //     //   newObj["resource"] = parseInt(newObj.user_id);
+  //     //   newObj["holiday"] = newObj.user_on_leave;
+  //     //   newObj["hide"] = newObj.hide_time;
+  //     //   newObj["start"] = `${formetTime(newObj.end)}T${newObj.start_time ? newObj.start_time : "00:00:00"
+  //     //     }`;
+  //     //   newObj["end"] = `${formetTime(newObj.end)}T${newObj.end_time ? newObj.end_time : "00:00:00"
+  //     //     }`;
+  //     //     console.log(newObj,"had he hogai1111111")
+  //     // removeIt.push(newObj)
 
-//     // console.log(removeIt,"had he hogai")
-//     // some['date']= formetTime(some.date)
-//     // some["resource"] = parseInt(some.user_id);
-//     // some["holiday"] = some.user_on_leave;
-//     // some["hide"] = some.hide_time;
-//     // some["start"] = `${formetTime(some.date)}T${some.start_time ? some.start_time : "00:00:00"
-//     //   }`;
-//     // some["end"] = `${formetTime(some.date)}T${some.end_time ? some.end_time : "00:00:00"
-//     //   }`;
-//     // setEventList(prev => [...prev, some])
-//   };
+  //     // newObj2['date']= formetTime(newObj2.date)
+  //     // newObj2["resource"] = parseInt(newObj2.user_id);
+  //     // newObj2["holiday"] = newObj2.user_on_leave;
+  //     // newObj2["hide"] = newObj2.hide_time;
+  //     // newObj2["start"] = `${formetTime(newObj2.date)}T${newObj2.start_time ? newObj2.start_time : "00:00:00"
+  //     //   }`;
+  //     // newObj2["end"] = `${formetTime(newObj2.date)}T${newObj2.end_time ? newObj2.end_time : "00:00:00"
+  //     //   }`;
+  //     //   console.log(newObj2,"had he hogai2222222")
+  //     // removeIt.push(newObj2)
+
+  //     // console.log(removeIt,"had he hogai")
+  //     // some['date']= formetTime(some.date)
+  //     // some["resource"] = parseInt(some.user_id);
+  //     // some["holiday"] = some.user_on_leave;
+  //     // some["hide"] = some.hide_time;
+  //     // some["start"] = `${formetTime(some.date)}T${some.start_time ? some.start_time : "00:00:00"
+  //     //   }`;
+  //     // some["end"] = `${formetTime(some.date)}T${some.end_time ? some.end_time : "00:00:00"
+  //     //   }`;
+  //     // setEventList(prev => [...prev, some])
+  //   };
 
   console.log(eventList, "my event list");
   const handleMove = async (future) => {
     // setUpdateOflineShift(prev => [...prev, {shift_id:future.id,date:formetTime(future.end),user_id:future.resource,future_shifts_edit:future}])
 
-  //   const isAllow=await checkValidation(updateData,1)
-  //  if(isAllow){
-  //   setUpdateOflineShift((prev) => {
-  //     const index = prev.findIndex((item) => item.shift_id === updateData.id);
+    //   const isAllow=await checkValidation(updateData,1)
+    //  if(isAllow){
+    //   setUpdateOflineShift((prev) => {
+    //     const index = prev.findIndex((item) => item.shift_id === updateData.id);
 
-  //     if (index !== -1) {
-  //       const updatedArray = [...prev];
-  //       updatedArray[index] = {
-  //         shift_id: updateData.id,
-  //         date: formetTime(updateData.end),
-  //         user_id: updateData.resource,
-  //         future_shifts_edit: future,
-  //       };
-  //       return updatedArray;
-  //     } else {
-  //       return [
-  //         ...prev,
-  //         {
-  //           shift_id: updateData.id,
-  //           date: formetTime(updateData.end),
-  //           user_id: updateData.resource,
-  //           future_shifts_edit: future,
-  //         },
-  //       ];
-  //     }
-  //   });
-  //   setReCureEditModal(false);
-  //   setOflineMode(true)
-  //  }else{
-  //   setEventList((prev) => {
-  //     const index = prev.findIndex((item) => item.sposedId === updateData.sposedId);
-  //       const updatedArray = [...prev];
-  //       updateData["start"] = `${formetTime(updateData.date)}T${
-  //         updateData.start_time ? updateData.start_time : "00:00:00"
-  //       }`;
-  //       updateData["end"] = `${formetTime(updateData.date)}T${
-  //         updateData.end_time ? updateData.end_time : "00:00:00"
-  //       }`;
-  //       updateData["resource"] = updateData.user_id;
-  //       updatedArray[index] = {
-  //       ...updateData,
-  //       };
-  //       return updatedArray;
-  //   });
-  //   setReCureEditModal(false);
-  //  }
+    //     if (index !== -1) {
+    //       const updatedArray = [...prev];
+    //       updatedArray[index] = {
+    //         shift_id: updateData.id,
+    //         date: formetTime(updateData.end),
+    //         user_id: updateData.resource,
+    //         future_shifts_edit: future,
+    //       };
+    //       return updatedArray;
+    //     } else {
+    //       return [
+    //         ...prev,
+    //         {
+    //           shift_id: updateData.id,
+    //           date: formetTime(updateData.end),
+    //           user_id: updateData.resource,
+    //           future_shifts_edit: future,
+    //         },
+    //       ];
+    //     }
+    //   });
+    //   setReCureEditModal(false);
+    //   setOflineMode(true)
+    //  }else{
+    //   setEventList((prev) => {
+    //     const index = prev.findIndex((item) => item.sposedId === updateData.sposedId);
+    //       const updatedArray = [...prev];
+    //       updateData["start"] = `${formetTime(updateData.date)}T${
+    //         updateData.start_time ? updateData.start_time : "00:00:00"
+    //       }`;
+    //       updateData["end"] = `${formetTime(updateData.date)}T${
+    //         updateData.end_time ? updateData.end_time : "00:00:00"
+    //       }`;
+    //       updateData["resource"] = updateData.user_id;
+    //       updatedArray[index] = {
+    //       ...updateData,
+    //       };
+    //       return updatedArray;
+    //   });
+    //   setReCureEditModal(false);
+    //  }
 
 
     console.log(future, 'future')
@@ -1546,7 +1588,7 @@ function RotaCalendarMobi({ rotaId }) {
       draft: updateData.draft,
       hide_time: updateData.hide,
       future_shifts_edit: future,
-      offline:true
+      offline: true
 
       ///onlyforAddd
       // user_ids: userId
@@ -1566,7 +1608,7 @@ function RotaCalendarMobi({ rotaId }) {
       draft: updateData.draft,
       hide_time: updateData.hide,
       future_shifts_edit: future,
-      offline:true
+      offline: true
 
       ///onlyforAddd
       // user_ids: userId
@@ -1609,56 +1651,56 @@ function RotaCalendarMobi({ rotaId }) {
 
   const handleMoveForSingle = async (some) => {
     // setUpdateOflineShift(prev => [...prev, {shift_id:some.id,date:formetTime(some.end),user_id:some.resource,future_shifts_edit:0}])
-//     const isAllow=await checkValidation(some,1)
-// if(isAllow){
-//   setUpdateOflineShift((prev) => {
-//     const index = prev.findIndex((item) => item.shift_id === some.id);
+    //     const isAllow=await checkValidation(some,1)
+    // if(isAllow){
+    //   setUpdateOflineShift((prev) => {
+    //     const index = prev.findIndex((item) => item.shift_id === some.id);
 
-//     if (index !== -1) {
-//       const updatedArray = [...prev];
-//       updatedArray[index] = {
-//         shift_id: some.id,
-//         date: formetTime(some.end),
-//         user_id: some.resource,
-//         future_shifts_edit: 0,
-//       };
-//       return updatedArray;
-//     } else {
-//       return [
-//         ...prev,
-//         {
-//           shift_id: some.id,
-//           date: formetTime(some.end),
-//           user_id: some.resource,
-//           future_shifts_edit: 0,
-//         },
-//       ];
-//     }
-//   });
-//   eventList.forEach((item) => {
-//     if (item.sposedId == some.sposedId) {
-//       item["date"] = formetTime(some.end);
-//       item["user_id"] = some.resource;
-//     }
-//   });
-//   setOflineMode(true)
-// }else{
-//   setEventList((prev) => {
-//     const index = prev.findIndex((item) => item.sposedId === some.sposedId);
-//       const updatedArray = [...prev];
-//       some["start"] = `${formetTime(some.date)}T${
-//         some.start_time ? some.start_time : "00:00:00"
-//       }`;
-//       some["end"] = `${formetTime(some.date)}T${
-//         some.end_time ? some.end_time : "00:00:00"
-//       }`;
-//       some["resource"] = some.user_id;
-//       updatedArray[index] = {
-//       ...some,
-//       };
-//       return updatedArray;
-//   });
-// }
+    //     if (index !== -1) {
+    //       const updatedArray = [...prev];
+    //       updatedArray[index] = {
+    //         shift_id: some.id,
+    //         date: formetTime(some.end),
+    //         user_id: some.resource,
+    //         future_shifts_edit: 0,
+    //       };
+    //       return updatedArray;
+    //     } else {
+    //       return [
+    //         ...prev,
+    //         {
+    //           shift_id: some.id,
+    //           date: formetTime(some.end),
+    //           user_id: some.resource,
+    //           future_shifts_edit: 0,
+    //         },
+    //       ];
+    //     }
+    //   });
+    //   eventList.forEach((item) => {
+    //     if (item.sposedId == some.sposedId) {
+    //       item["date"] = formetTime(some.end);
+    //       item["user_id"] = some.resource;
+    //     }
+    //   });
+    //   setOflineMode(true)
+    // }else{
+    //   setEventList((prev) => {
+    //     const index = prev.findIndex((item) => item.sposedId === some.sposedId);
+    //       const updatedArray = [...prev];
+    //       some["start"] = `${formetTime(some.date)}T${
+    //         some.start_time ? some.start_time : "00:00:00"
+    //       }`;
+    //       some["end"] = `${formetTime(some.date)}T${
+    //         some.end_time ? some.end_time : "00:00:00"
+    //       }`;
+    //       some["resource"] = some.user_id;
+    //       updatedArray[index] = {
+    //       ...some,
+    //       };
+    //       return updatedArray;
+    //   });
+    // }
     console.log(some, "this is for update");
     let userId = [];
     userId.push(some.resource);
@@ -1676,7 +1718,7 @@ function RotaCalendarMobi({ rotaId }) {
       address: some.address != null ? some.address : "",
       draft: some.draft,
       hide_time: some.hide,
-      offline:true
+      offline: true
 
       ///onlyforAddd
       // user_ids: userId
@@ -1696,7 +1738,7 @@ function RotaCalendarMobi({ rotaId }) {
       draft: some.draft,
       hide_time: some.hide,
       future_shifts_edit: 0,
-      offline:true
+      offline: true
       ///onlyforAddd
       // user_ids: userId
     };
@@ -1994,15 +2036,15 @@ function RotaCalendarMobi({ rotaId }) {
     startDate = new Date(startDate);
     endDate = new Date(endDate);
     return startDate <= currentDate && currentDate <= endDate;
-}
+  }
 
-function isDateGreaterThanToday(inputDate) {
-  var currentDate = new Date();
+  function isDateGreaterThanToday(inputDate) {
+    var currentDate = new Date();
 
-  var parsedDate = new Date(inputDate);
+    var parsedDate = new Date(inputDate);
 
-  return parsedDate > currentDate;
-}
+    return parsedDate > currentDate;
+  }
 
 
   const deleteCurrentShifts = () => {
@@ -2032,41 +2074,40 @@ function isDateGreaterThanToday(inputDate) {
         //   return;
         // }
 
-      //   const currentDate = new Date();
-      //   const currentMonth = currentDate.getMonth() + 1; 
+        //   const currentDate = new Date();
+        //   const currentMonth = currentDate.getMonth() + 1; 
 
-    
-      //   const formattedMonth =
-      //     currentMonth < 10 ? `0${currentMonth}` : currentMonth;
-      //   const formattedDay =
-      //     currentDate.getDate() + 1 < 10
-      //       ? `0${currentDate.getDate() + 1}`
-      //       : currentDate.getDate() + 1;
-      //  console.log(formattedDay,"formated Day")
-      //   const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${formattedDay}`;
-    
-      const currentDate = new Date();
-      currentDate.setDate(currentDate.getDate() + 1);
-      
-      const formattedDay = currentDate.getDate() < 10
-        ? `0${currentDate.getDate()}`
-        : currentDate.getDate();
-      
-      const formattedMonth = (currentDate.getMonth() + 1) < 10
-        ? `0${currentDate.getMonth() + 1}`
-        : currentDate.getMonth() + 1;
-      
-      const formattedYear = currentDate.getFullYear();
-      
-      const formattedDate = `${formattedYear}-${formattedMonth}-${formattedDay}`;
-      const finalEndDate = `${new Date(
-        endDate
-      ).getFullYear()}-${formattedMonth}-${
-        new Date(endDate).getDate() < 10
+
+        //   const formattedMonth =
+        //     currentMonth < 10 ? `0${currentMonth}` : currentMonth;
+        //   const formattedDay =
+        //     currentDate.getDate() + 1 < 10
+        //       ? `0${currentDate.getDate() + 1}`
+        //       : currentDate.getDate() + 1;
+        //  console.log(formattedDay,"formated Day")
+        //   const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${formattedDay}`;
+
+        const currentDate = new Date();
+        currentDate.setDate(currentDate.getDate() + 1);
+
+        const formattedDay = currentDate.getDate() < 10
+          ? `0${currentDate.getDate()}`
+          : currentDate.getDate();
+
+        const formattedMonth = (currentDate.getMonth() + 1) < 10
+          ? `0${currentDate.getMonth() + 1}`
+          : currentDate.getMonth() + 1;
+
+        const formattedYear = currentDate.getFullYear();
+
+        const formattedDate = `${formattedYear}-${formattedMonth}-${formattedDay}`;
+        const finalEndDate = `${new Date(
+          endDate
+        ).getFullYear()}-${formattedMonth}-${new Date(endDate).getDate() < 10
           ? `0${new Date(endDate).getDate()}`
           : new Date(endDate).getDate()
-      }`;
-      console.log(finalEndDate,"formatted date");
+          }`;
+        console.log(finalEndDate, "formatted date");
 
         // console.log("final date", finalStartDate)
         // console.log("final end date", finalEndDate)
@@ -2103,6 +2144,8 @@ function isDateGreaterThanToday(inputDate) {
       setDeleteShiftModal(true);
     }
   };
+
+
   const publishCurrentShifts = () => {
     console.log(eventList, "eventlist--------");
     console.log(ableStartDate, "able start date");
@@ -2128,30 +2171,27 @@ function isDateGreaterThanToday(inputDate) {
         //   toast.error("You dont have any Shift to Publish");
         //   return;
         // }
-
-
         const currentDate = new Date();
-      currentDate.setDate(currentDate.getDate() + 1);
-      
-      const formattedDay = currentDate.getDate() < 10
-        ? `0${currentDate.getDate()}`
-        : currentDate.getDate();
-      
-      const formattedMonth = (currentDate.getMonth() + 1) < 10
-        ? `0${currentDate.getMonth() + 1}`
-        : currentDate.getMonth() + 1;
-      
-      const formattedYear = currentDate.getFullYear();
-      
-      const formattedDate = `${formattedYear}-${formattedMonth}-${formattedDay}`;
-      const finalEndDate = `${new Date(
-        endDate
-      ).getFullYear()}-${formattedMonth}-${
-        new Date(endDate).getDate() < 10
+        currentDate.setDate(currentDate.getDate() + 1);
+
+        const formattedDay = currentDate.getDate() < 10
+          ? `0${currentDate.getDate()}`
+          : currentDate.getDate();
+
+        const formattedMonth = (currentDate.getMonth() + 1) < 10
+          ? `0${currentDate.getMonth() + 1}`
+          : currentDate.getMonth() + 1;
+
+        const formattedYear = currentDate.getFullYear();
+
+        const formattedDate = `${formattedYear}-${formattedMonth}-${formattedDay}`;
+        const finalEndDate = `${new Date(
+          endDate
+        ).getFullYear()}-${formattedMonth}-${new Date(endDate).getDate() < 10
           ? `0${new Date(endDate).getDate()}`
           : new Date(endDate).getDate()
-      }`;
-      console.log(finalEndDate,"formatted date");
+          }`;
+        console.log(finalEndDate, "formatted date");
 
         // console.log("final date", finalStartDate)
         // console.log("final end date", finalEndDate)
@@ -2170,7 +2210,6 @@ function isDateGreaterThanToday(inputDate) {
       //   const
       // }
     } else {
-   
       console.log("this", eventList);
       const filteredArr = eventList.filter((item) => {
         const itemDate = new Date(item.date);
@@ -2227,6 +2266,8 @@ function isDateGreaterThanToday(inputDate) {
     }
     setConfirmPublishModal(true);
   };
+
+
   const openDeleteModel = (date) => {
     console.log("eventList", eventList);
     const currentDate = new Date(date);
@@ -2267,8 +2308,6 @@ function isDateGreaterThanToday(inputDate) {
 
     const isToday = date1 == currentdate ? true : false;
 
-    console.log("javascript ki", new Date());
-    console.log("uysky wali", date);
 
     return (
       <div className="header-template-container">
@@ -2536,7 +2575,7 @@ function isDateGreaterThanToday(inputDate) {
     setCopyOflineLoading(true);
     const data = {
       copy_shifts: copyDataForapi,
-      move_shifts:updateOflineShift
+      move_shifts: updateOflineShift
     };
     fetch(`${baseUrl}/mgmt/rotas/${rotaId}/move-and-copy-local-shifts`, {
       method: "GET",
@@ -2549,7 +2588,7 @@ function isDateGreaterThanToday(inputDate) {
       .then((res) => res.json())
       .then((data) => {
         getRotaCalendar();
-     
+
         if (data.metadata.success) {
           toast.success(data.metadata.message);
           setIsDrawerOpen(false);
@@ -2573,7 +2612,7 @@ function isDateGreaterThanToday(inputDate) {
           } else {
             toast.error(data.metadata.message);
           }
-        setOflineMode(false)
+          setOflineMode(false)
           setCopyOflineLoading(false);
         } else {
           toast.error(`Something went wrong`);
@@ -2587,10 +2626,6 @@ function isDateGreaterThanToday(inputDate) {
   };
 
 
-
-
-
-
   const checkValidation = async (shift, forWhat) => {
     const data = {
       shift_id: shift.id,
@@ -2598,7 +2633,7 @@ function isDateGreaterThanToday(inputDate) {
       user_id: shift.resource,
       update: forWhat,
     };
-  
+
     try {
       const response = await fetch(`${baseUrl}/mgmt/move-and-copy-shifts-validation-check`, {
         method: "POST",
@@ -2608,9 +2643,9 @@ function isDateGreaterThanToday(inputDate) {
         },
         body: JSON.stringify(data),
       });
-  
+
       const responseData = await response.json();
-  
+
       if (responseData.metadata) {
         if (responseData.metadata.success) {
           return true;
@@ -2636,7 +2671,7 @@ function isDateGreaterThanToday(inputDate) {
       return false;
     }
   };
-  
+
   return (
     <div className="">
       <Link to={"/rota-groups"}>
@@ -2763,6 +2798,13 @@ function isDateGreaterThanToday(inputDate) {
           >
             Publish Without Times
           </button>
+          <button
+            style={{ width: "150px", marginLeft: 5 }}
+            onClick={() => setSettingmodal(true)}
+            className="btn btn-primary"
+          >
+            Setting
+          </button>
         </div>
       </div>
 
@@ -2782,9 +2824,8 @@ function isDateGreaterThanToday(inputDate) {
             onPageChange={(e, w) => {
               setAbleStartDate(e.firstDay);
               setAbleEndDate(e.lastDay);
-              console.log(e.firstDay,e.firstDay,"heheheheh")
-              console.log(e.lastDay,"heheheheh")
-              
+
+
               // const currentDate = new Date();
               // const currentMonth = currentDate.getMonth() + 1; // Add 1 because months are zero-based
               // const currentMonth2 = e.lastDay.getMonth() + 1; 
@@ -2813,17 +2854,17 @@ function isDateGreaterThanToday(inputDate) {
 
               // const cururdatr = new Date();
               // cururdatr.setDate(cururdatr.getDate() + 1);
-              
+
               // const formattedDay = cururdatr.getDate() < 10
               //   ? `0${cururdatr.getDate()}`
               //   : cururdatr.getDate();
-              
+
               // const fommonth = (cururdatr.getMonth() + 1) < 10
               //   ? `0${cururdatr.getMonth() + 1}`
               //   : cururdatr.getMonth() + 1;
-              
+
               // const formattedYear = cururdatr.getFullYear();
-              
+
               // const formattedDate = `${formattedYear}-${fommonth}-${formattedDay}`;
 
               // const finalEndDate = `${new Date(
@@ -2831,88 +2872,81 @@ function isDateGreaterThanToday(inputDate) {
               // ).getFullYear()}-${formattedMonth2}-${formtedDay2}`;
               // console.log("fianl start date", formattedDate);
               // console.log("fianl end date", finalEndDate);
-                 
 
-              
+
+
               // const givenDate = new Date(finalEndDate);
               // givenDate.setDate(givenDate.getDate() - 1);
-              
+
               // const formattedDay2 = givenDate.getDate() < 10
               //   ? `0${givenDate.getDate()}`
               //   : givenDate.getDate();
-              
+
               // const formattedMonth3 = (givenDate.getMonth() + 1) < 10
               //   ? `0${givenDate.getMonth() + 1}`
               //   : givenDate.getMonth() + 1;
-              
+
               // const formattedYear2 = givenDate.getFullYear();
-              
+
               // const formattedEnd = `${formattedYear2}-${formattedMonth3}-${formattedDay2}`;
               // console.log(formattedEnd);
-              
+
 
               // setNewStartDate(formattedDate);
               // setNewEndDate(formattedEnd);
 
-
-
-
-
-
-                   const givenDate = new Date(e.lastDay);
+              const givenDate = new Date(e.lastDay);
               givenDate.setDate(givenDate.getDate() - 1);
-              
+
               const formattedDay2 = givenDate.getDate() < 10
                 ? `0${givenDate.getDate()}`
                 : givenDate.getDate();
-              
+
               const formattedMonth3 = (givenDate.getMonth() + 1) < 10
                 ? `0${givenDate.getMonth() + 1}`
                 : givenDate.getMonth() + 1;
-              
+
               const formattedYear2 = givenDate.getFullYear();
-              
+
               const formattedEnd = `${formattedYear2}-${formattedMonth3}-${formattedDay2}`;
 
 
               const givenDate2 = new Date(e.firstDay);
               givenDate2.setDate(givenDate2.getDate());
-              
+
               const formattedDayStart = givenDate2.getDate() < 10
                 ? `0${givenDate2.getDate()}`
                 : givenDate2.getDate();
-              
+
               const formattedMonthStart = (givenDate2.getMonth() + 1) < 10
                 ? `0${givenDate2.getMonth() + 1}`
                 : givenDate2.getMonth() + 1;
-              
+
               const formattedYearStart = givenDate2.getFullYear();
-              
+
               const formattedStart = `${formattedYearStart}-${formattedMonthStart}-${formattedDayStart}`;
 
-              const chekerTodayDateincl=isBetweenStartAndEnd(formattedStart, formattedEnd)
+              const chekerTodayDateincl = isBetweenStartAndEnd(formattedStart, formattedEnd)
 
 
               const givenDate3 = new Date();
-              givenDate3.setDate(givenDate3.getDate()+1);
-              
+              givenDate3.setDate(givenDate3.getDate() + 1);
+
               const curenters = givenDate3.getDate() < 10
                 ? `0${givenDate3.getDate()}`
                 : givenDate3.getDate();
-              
+
               const currentmonther = (givenDate3.getMonth() + 1) < 10
                 ? `0${givenDate3.getMonth() + 1}`
                 : givenDate3.getMonth() + 1;
-              
+
               const cunteyear = givenDate3.getFullYear();
-              
+
               const formattedTodayDate = `${cunteyear}-${currentmonther}-${curenters}`;
-           
+
               setNewStartDate(chekerTodayDateincl ? formattedTodayDate : formattedStart);
               setNewEndDate(formattedEnd);
-              
 
-              
             }}
             calendarHeight={200}
             themeVariant={theme}
@@ -2968,6 +3002,7 @@ function isDateGreaterThanToday(inputDate) {
                     : "holiy"
                 }
               >
+
                 {/* <button
                   onClick={() => {
                     // setEditDrawerModal(false)
@@ -2975,25 +3010,24 @@ function isDateGreaterThanToday(inputDate) {
                   }}
                   type="button" className="btn btn-info">Delete</button> */}
                 <MdDeleteOutline
-                
-              // disabled={Oflinemode}
+                  // disabled={Oflinemode}
                   color={
                     eventdata.color == "#FF0000" &&
-                    eventdata.original.draft != "1"
+                      eventdata.original.draft != "1"
                       ? "white"
                       : "red"
                   }
                   onClick={() => {
-                    console.log(eventdata, "here it is");
-                 if(!Oflinemode){
-                  if (eventdata?.original?.isRe) {
-                    setMyselectedShift(eventdata?.original?.id);
-                    setReCureDeleteModal(true);
-                  } else {
-                    setMyselectedShift(eventdata?.original?.id);
-                    setDeleteConfirmation(true);
-                  }
-                 }
+          
+                    if (!Oflinemode) {
+                      if (eventdata?.original?.isRe) {
+                        setMyselectedShift(eventdata?.original?.id);
+                        setReCureDeleteModal(true);
+                      } else {
+                        setMyselectedShift(eventdata?.original?.id);
+                        setDeleteConfirmation(true);
+                      }
+                    }
                   }}
                   style={{
                     margin: 0,
@@ -3005,7 +3039,7 @@ function isDateGreaterThanToday(inputDate) {
                 />
                 <div
                   onClick={() => {
-                    if(!Oflinemode){
+                    if (!Oflinemode) {
                       onEventClick(eventdata.original);
                     }
                   }}
@@ -3013,11 +3047,11 @@ function isDateGreaterThanToday(inputDate) {
                     eventdata?.original.draft == "1"
                       ? { backgroundColor: "#fff", border: "1px solid red" }
                       : {
-                          backgroundColor:
-                            eventdata.color[0] != "#"
-                              ? "black"
-                              : eventdata.color,
-                        }
+                        backgroundColor:
+                          eventdata.color[0] != "#"
+                            ? "black"
+                            : eventdata.color,
+                      }
                   }
                   className="event-card"
                 >
@@ -3029,9 +3063,15 @@ function isDateGreaterThanToday(inputDate) {
                     }
                   >
                     {" "}
-                    {eventdata.allDay
-                      ? eventdata.allDayText
-                      : `${eventdata.start}-${eventdata.end}`}
+                    {
+                      eventdata.original.rota_setting ?
+                      `${eventdata.original?.rota_setting?.start_time}-${eventdata.original?.rota_setting?.end_time}`
+                      :
+                      eventdata.allDay
+                      ? `${eventdata?.original?.start_time}-No End`
+                      : `${eventdata?.start}-${eventdata.end}`
+                    }
+                    
                     {/* {eventdata?.original?.user_on_leave ? "(On Holiday)" : ""} */}
                   </p>
 
@@ -3042,7 +3082,10 @@ function isDateGreaterThanToday(inputDate) {
                         : { color: "#fff" }
                     }
                   >
-                    {eventdata.title.slice(0, 15)}
+                    {/* {eventdata.title.slice(0, 15)} */}
+                    {
+                      eventdata.original.rota_setting ? eventdata.original.rota_setting.title : eventdata.title.slice(0, 15)
+                    }
                   </strong>
                   <div
                     className={
@@ -3075,7 +3118,7 @@ function isDateGreaterThanToday(inputDate) {
                       ""
                     )}
                     {!eventdata.original.hideTime ? (
-                        !!eventdata.original.offline &&        <RiWifiOffLine
+                      !!eventdata.original.offline && <RiWifiOffLine
                         className={
                           eventdata?.original.draft == "1"
                             ? "colorITBlack"
@@ -3085,24 +3128,24 @@ function isDateGreaterThanToday(inputDate) {
                       />
                     ) : (
                       <>
-     <FiClock
-                        className={
-                          eventdata?.original.draft == "1"
-                            ? "colorITBlack"
-                            : "colorItWhite"
-                        }
-                        style={{ fontSize: "20px" }}
-                      />
-                 { !!eventdata.original.offline &&        <RiWifiOffLine
-                        className={
-                          eventdata?.original.draft == "1"
-                            ? "colorITBlack mx-2"
-                            : "colorItWhite mx-2"
-                        }
-                        style={{ fontSize: "20px" }}
-                      />}
+                        <FiClock
+                          className={
+                            eventdata?.original.draft == "1"
+                              ? "colorITBlack"
+                              : "colorItWhite"
+                          }
+                          style={{ fontSize: "20px" }}
+                        />
+                        {!!eventdata.original.offline && <RiWifiOffLine
+                          className={
+                            eventdata?.original.draft == "1"
+                              ? "colorITBlack mx-2"
+                              : "colorItWhite mx-2"
+                          }
+                          style={{ fontSize: "20px" }}
+                        />}
                       </>
-                 
+
                     )}
 
                     {PremissionChecker(user, "rota_shift.update") ? (
@@ -3213,7 +3256,7 @@ function isDateGreaterThanToday(inputDate) {
           <>
             <div className="" ref={scrollRef}></div>
             <div className="d-flex align-items-center col-md-12">
-              <FormControlLabel
+              {/* <FormControlLabel
                 value="start"
                 control={
                   <Switch
@@ -3226,7 +3269,7 @@ function isDateGreaterThanToday(inputDate) {
                 }
                 label="Show Time"
                 labelPlacement="start"
-              />
+              /> */}
             </div>
             <MuiPickersUtilsProvider utils={DateFnsUtils}>
               <div className="row d-flex justify-content-around m-3">
@@ -3236,6 +3279,7 @@ function isDateGreaterThanToday(inputDate) {
                     value={[startDate, endDate]}
                     onChange={handlePickerChange}
                     defaultValue={[startDate, endDate]}
+                    format="dd-MM-yyyy"
                   />
                 </div>
                 <div className="d-flex align-items-center col-md-4">
@@ -3251,7 +3295,7 @@ function isDateGreaterThanToday(inputDate) {
                         color="primary"
                       />
                     }
-                    label="All Day"
+                    label="No End"
                     labelPlacement="start"
                   />
                 </div>
@@ -3430,6 +3474,7 @@ function isDateGreaterThanToday(inputDate) {
                       <label>End Repeat Date</label>
                       <div>
                         <DatePicker
+                          format={'MM-DD-YYYY'}
                           disabledDate={disabledDate}
                           style={{ width: "100%" }}
                           onChange={(dd, fD) => setEndRepeatDate(fD)}
@@ -3835,6 +3880,16 @@ function isDateGreaterThanToday(inputDate) {
         handleDelete={removeEvent}
         open={deleteConfirmation}
         close={() => setDeleteConfirmation(false)}
+      />
+      <SettingModal
+        open={settingmodal}
+        rotaId={rotaId}
+        onHide={() => {
+          setSettingmodal(false)
+        }}
+        reload={() => getRotaCalendar()}
+      // onOk={() => formik.handleSubmit()}
+      // reload={getRotaGroups}
       />
     </div>
   );

@@ -10,7 +10,7 @@ export function LeaveActionsColumnFormatter(
   cellContent,
   row,
   rowIndex,
-  { attachPermissions, openEditCustomerDialog, openRestore, openDelete }
+  { attachPermissions, openEditCustomerDialog, openRestore, openDelete,goToViewHoliday }
 ) {
 
 
@@ -43,6 +43,24 @@ export function LeaveActionsColumnFormatter(
             title="Delete Permanently" src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
           </span>
         </a>
+        <>
+        {/* {PremissionChecker(user, "leave_application.show") ? ( */}
+          {/* <OverlayTrigger
+            overlay={<Tooltip id="products-edit-tooltip">View Holidays</Tooltip>}
+          > */}
+            <a
+              className="btn btn-icon btn-light btn-hover-info btn-sm ml-3"
+              onClick={() => goToViewHoliday(row)}
+            >
+              <span className="svg-icon svg-icon-md svg-icon-info">
+                <SVG
+              title="View Holidays"
+                src={toAbsoluteUrl("/media/svg/icons/Devices/Display2.svg")} />
+              </span>
+            </a>
+          {/* </OverlayTrigger> */}
+        {/* ) : null} */}
+      </>
       {/* </OverlayTrigger> */}
     </>
   );

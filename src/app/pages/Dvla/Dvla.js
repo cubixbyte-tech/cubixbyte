@@ -22,7 +22,8 @@ import { baseUrl } from "../../../services/config";
 import toast from "react-hot-toast";
 import { toAbsoluteUrl } from "../../../_metronic/_helpers";
 import SVG from "react-inlinesvg";
-import {useHistory} from 'react-router-dom'
+import { useHistory } from 'react-router-dom'
+import { SendNotifaction } from "../../../services/SendNotifaction";
 
 
 export default function Dvla() {
@@ -47,14 +48,14 @@ export default function Dvla() {
   const [usernameSearch, setusernameSearch] = useState('')
   const [emailsearch, setemailsearch] = useState('')
   const [role_name, setrole_name] = useState('')
-  const [confirmModal,setconfirmModel]=useState(false)
+  const [confirmModal, setconfirmModel] = useState(false)
   const [selectedObj, setSelectedObj] = useState({})
 
   useEffect(() => {
     getAllBrands()
   }, [])
 
-const history=useHistory()
+  const history = useHistory()
   const [roles, setRoles] = useState([])
 
   useEffect(() => {
@@ -100,12 +101,12 @@ const history=useHistory()
 
       .then((data) => {
         setloading(false)
-      
-      const  result= data.payload.map((item,i)=>{
-        item['sr']=i+1
-         return item
-      }
-        
+
+        const result = data.payload.map((item, i) => {
+          item['sr'] = i + 1
+          return item
+        }
+
         )
         setBrands(result)
       })
@@ -168,24 +169,24 @@ const history=useHistory()
         </span>
       )
 
-     },
-     {
+    },
+    {
       dataField: "licence_check",
       text: "Endorsements",
       formatter: (row, cell) => (
         <a
-        className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
-        onClick={() => history.push('/view-dvla',row)}
-      >
-        <span className="svg-icon svg-icon-md svg-icon-primary">
-        <SVG
-        title="View Endorsements"
-          src={toAbsoluteUrl("/media/svg/icons/Devices/Display2.svg")}
-        />
-      </span>
-      </a>
+          className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
+          onClick={() => history.push('/view-dvla', row)}
+        >
+          <span className="svg-icon svg-icon-md svg-icon-primary">
+            <SVG
+              title="View Endorsements"
+              src={toAbsoluteUrl("/media/svg/icons/Devices/Display2.svg")}
+            />
+          </span>
+        </a>
       ),
-     },
+    },
     // {
     //   dataField: "contact",
     //   text: "Contact number ",
@@ -296,44 +297,46 @@ const history=useHistory()
     return topicSearchData && appellantSearchData
   });
 
-const handleChangeStatus=()=>{
-  setButtonLoading(true)
-  fetch(`${baseUrl}/mgmt/change-dvla-status/${selectedId.user?.id}`, {
-    method: "GET",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${authtoken}`,
-    },
-  })
-    .then((res) => res.json())
 
-    .then((data) => {
-  if(data.metadata){
-  setButtonLoading(false)
-    if(data.metadata.success){
-      setconfirmModel(false)
 
-      getAllBrands()
-      toast.success(data.metadata.message)
-    }
-  }
+  const handleChangeStatus = () => {
+    setButtonLoading(true)
+    fetch(`${baseUrl}/mgmt/change-dvla-status/${selectedId.user?.id}`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
     })
-    .catch((err) => {
-      setButtonLoading(false)
-      console.log(err);
-    });
-}
+      .then((res) => res.json())
+
+      .then((data) => {
+
+        if (data.metadata) {
+          setButtonLoading(false)
+          if (data.metadata.success) {
+
+            let status = data.payload.status == 1 ? 'Approve' : 'Rejected'
+            SendNotifaction('DVLA Alert', `Permit to Drive ${status}`, selectedId.user?.id)
+            setconfirmModel(false)
+            getAllBrands()
+            toast.success(data.metadata.message)
+          }
+        }
+      })
+      .catch((err) => {
+        setButtonLoading(false)
+        console.log(err);
+      });
+  }
 
   return (
     <>
       {loading ? <LinearProgress /> : null}
       <Card>
-
         <>
-
           <CardHeader title="Dvla">
-
           </CardHeader>
           <CardBody>
             <div className="form-group row">
@@ -390,8 +393,6 @@ const handleChangeStatus=()=>{
               </div> */}
 
             </div>
-
-
             <PaginationProvider pagination={paginationFactory(options)}>
               {({ paginationProps, paginationTableProps }) => {
                 return (
@@ -429,14 +430,14 @@ const handleChangeStatus=()=>{
         animation
       >
         <Modal.Header>
-          <Modal.Title>{selectedId.status==1 ? 'Disapprove':'Approve'}</Modal.Title>
+          <Modal.Title>{selectedId.status == 1 ? 'Disapprove' : 'Approve'}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-        <p>Are you sure you want to <b>{selectedId.status==1 ? 'disapprove':'approve'}</b> this?</p>
+          <p>Are you sure you want to <b>{selectedId.status == 1 ? 'disapprove' : 'approve'}</b> this?</p>
         </Modal.Body>
         <Modal.Footer>
-          <button  onClick={() => setconfirmModel(false)} className="btn btn-light">Cancel</button>
-          <button disabled={buttonLoading} onClick={()=>handleChangeStatus()}  className="btn btn-primary">{selectedId.status==1 ? 'Disapprove':'Approve'}</button>
+          <button onClick={() => setconfirmModel(false)} className="btn btn-light">Cancel</button>
+          <button disabled={buttonLoading} onClick={() => handleChangeStatus()} className="btn btn-primary">{selectedId.status == 1 ? 'Disapprove' : 'Approve'}</button>
         </Modal.Footer>
       </Modal>
 

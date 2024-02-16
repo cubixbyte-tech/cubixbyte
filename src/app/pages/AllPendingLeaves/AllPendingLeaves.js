@@ -25,7 +25,7 @@ import { useSelector } from "react-redux";
 
 
 
-export default function AllPendingLeaves({reloader}) {
+export default function AllPendingLeaves({ reloader }) {
 
   const initialFilter = {
     pageNumber: 1,
@@ -281,9 +281,9 @@ export default function AllPendingLeaves({reloader}) {
               reloader()
               const extraData = {
                 type: 'accpet_leave',
-                userId:selectedObj.user_id
+                userId: selectedObj.user_id
               }
-              SendNotifaction("Leave Status Updated", `Your ${selectedObj.type.name} updated to Approved. Your ${selectedObj.type.name} starts from ${selectedObj.start_date} and ended on ${selectedObj.end_date}`, selectedObj.user_id, '',extraData)
+              SendNotifaction("Leave Status Updated", `Your ${selectedObj.type.name} updated to Approved. Your ${selectedObj.type.name} starts from ${selectedObj.start_date} and ended on ${selectedObj.end_date}`, selectedObj.user_id, '', extraData)
               setconfirmModel(false)
               // getLeaveDetails()
               // updateArray(status)
@@ -506,13 +506,13 @@ export default function AllPendingLeaves({reloader}) {
             </div>
             <div className="col-md-6">
               {selectedObj?.end_date}
-            </div>    
+            </div>
           </div>
         </Modal.Body>
         <Modal.Footer>
-          <button  onClick={() => setconfirmModel(false)} className="btn btn-light">Cancel</button>
-          <button disabled={actionsLoading} onClick={()=>onStatusChange(2)} className="btn btn-primary">Approve</button>
-          <button disabled={actionsLoading} onClick={()=>onStatusChange(3)} className="btn btn-danger">Reject</button>
+          <button onClick={() => setconfirmModel(false)} className="btn btn-light">Cancel</button>
+          <button disabled={actionsLoading} onClick={() => onStatusChange(2)} className="btn btn-primary">Approve</button>
+          <button disabled={actionsLoading} onClick={() => onStatusChange(3)} className="btn btn-danger">Reject</button>
         </Modal.Footer>
       </Modal>
     </>

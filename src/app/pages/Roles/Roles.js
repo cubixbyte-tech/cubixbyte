@@ -28,6 +28,9 @@ import { useSelector } from "react-redux";
 import { Select, Space } from "antd";
 import { Checkbox, Divider } from "antd";
 import AssignRotaAndHoliday from "../../components/AssignRotaAndHoliday/AssignRotaAndHoliday";
+import Tabs from '@material-ui/core/Tabs';
+import Tab from '@material-ui/core/Tab';
+import { Box, Typography } from "@material-ui/core";
 
 const Roles = () => {
   const user = useSelector((state) => state.user.user);
@@ -62,6 +65,15 @@ const Roles = () => {
   const [defRotaGroups, setDefRotaGroups] = useState([]);
   const [buttonOneLoading, setButtonOneLoading] = useState(false);
   const [buttonTwoLoading, setButtonTwoLoading] = useState(false);
+
+
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+  };
+
+
   useEffect(() => {
     getAllBrands();
     getAllHolidayGropups();
@@ -214,6 +226,13 @@ const Roles = () => {
     });
   };
 
+  function a11yProps(index) {
+    return {
+      id: `simple-tab-${index}`,
+      'aria-controls': `simple-tabpanel-${index}`,
+    };
+  }
+
   const columns = [
     {
       dataField: "sr_no",
@@ -331,6 +350,8 @@ const Roles = () => {
 
         console.log("i think so permission", data.payload);
         convertToIndexArray(data.payload);
+
+
         setList(data.payload);
       })
       .catch((err) => {
@@ -369,8 +390,24 @@ const Roles = () => {
           }
         });
         console.log("List", checkboxes);
+        console.log(checkboxes, "fsdfhgsdhf")
 
-        setList(checkboxes);
+        const outputArray = [];
+
+        checkboxes.forEach((item) => {
+          const [category, action] = item.name.split(".");
+          let existingCategory = outputArray.find((categoryObj) => categoryObj.name === category);
+
+          if (!existingCategory) {
+            existingCategory = { name: category, data: [] };
+            outputArray.push(existingCategory);
+          }
+
+          existingCategory.data.push(item);
+        });
+
+        console.log(outputArray, "12334");
+        setList(outputArray);
         setSelectedId(id);
         arrCopy[index].isLoading = false;
 
@@ -421,7 +458,7 @@ const Roles = () => {
       });
   };
 
-  const handleCheckboxChange = (itemId) => {
+  const handleCheckboxChange = (parentId, itemId) => {
     let previous = null;
 
     // for (let i = 0; i < myRoleIndexArray.length; i++) {
@@ -434,13 +471,20 @@ const Roles = () => {
     //     break;
     //   }
     // }
-    console.log(itemId);
     setList((prevData) => {
       const newData = [...prevData];
-      const itemIndex = newData.findIndex((item) => item.id === itemId);
-      newData[itemIndex].checked = !newData[itemIndex].checked;
+      const parentIndex = newData.findIndex((parent) => parent.id === parentId);
+      const childIndex = newData[parentIndex].data.findIndex((item) => item.id === itemId);
+      newData[parentIndex].data[childIndex].checked = !newData[parentIndex].data[childIndex].checked;
       return newData;
     });
+
+    // setList((prevData) => {
+    //   const newData = [...prevData];
+    //   const itemIndex = newData.findIndex((item) => item.id === itemId);
+    //   newData[itemIndex].checked = !newData[itemIndex].checked;
+    //   return newData;
+    // });
     // if(itemId !=previous){
     //   setList((prevData) => {
     //     const newData = [...prevData];
@@ -466,7 +510,15 @@ const Roles = () => {
   const handleCheckAllChange = (event) => {
     setList((prevData) => {
       const newData = [...prevData];
-      newData.forEach((item) => (item.checked = event.target.checked));
+
+      // Update the checked status for all checkboxes
+      newData.forEach((parent) => {
+        parent.data = parent?.data?.map((item) => ({
+          ...item,
+          checked: event.target.checked,
+        }));
+      });
+
       return newData;
     });
   };
@@ -494,6 +546,8 @@ const Roles = () => {
     console.log(finnal);
     setMyRoleIndexArray(finnal);
   };
+
+
   const textChanger = (text) => {
     const spacedStr = text.replace(/_/g, " ");
 
@@ -504,6 +558,34 @@ const Roles = () => {
     const convertedStr = capitalizedWords.join(" ");
     return convertedStr;
   };
+
+
+
+
+
+  function TabPanel(props) {
+    const { children, value, index, ...other } = props;
+
+    console.log("gulraiz value", value);
+    console.log("gulraiz index", index);
+
+    return (
+      <div
+        role="tabpanel"
+        hidden={value !== index}
+        id={`simple-tabpanel-${index}`}
+        aria-labelledby={`simple-tab-${index}`}
+        {...other}
+      >
+        {value === index && (
+          <div className="row">
+            {children}
+          </div>
+        )}
+      </div>
+    );
+  }
+
 
   return (
     <div>
@@ -572,7 +654,7 @@ const Roles = () => {
         />
       </Modal>
 
-      <Modal size="xl" show={attachModal}  onHide={() => setattachModal(false)}>
+      <Modal size="xl" show={attachModal} onHide={() => setattachModal(false)}>
         <Modal.Header>{"Attach Permission"}</Modal.Header>
         <Modal.Body>
           {/* <ReactSelect
@@ -603,7 +685,8 @@ const Roles = () => {
             <div className="row container-fluid">
               <div className="col-md-2 pt-2">
                 <Checkbox
-                  checked={list.every((item) => item.checked === true)}
+                  checked={list.every((parent) => parent?.data?.every((item) => item.checked === true))}
+
                   onChange={handleCheckAllChange}
                 >
                   Check All
@@ -662,7 +745,7 @@ const Roles = () => {
 
             //   }}
             >
-              <div className="row container-fluid">
+              {/* <div className="row container-fluid">
                 {list.map((user, i) => (
                   <>
                     {myRoleIndexArray.includes(i) ? (
@@ -691,7 +774,42 @@ const Roles = () => {
                     </div>
                   </>
                 ))}
-              </div>
+              </div> */}
+              <Tabs
+                variant="scrollable"
+                scrollButtons="auto"
+                value={value}
+                onChange={handleChange}
+                aria-label="simple tabs example"
+              >
+                {list.map((tab, i) => (
+                  <Tab label={tab.name.replace(/_/g, ' ')} {...a11yProps(i)} key={i} />
+                ))}
+              </Tabs>
+              {
+                list.map((tab, i) => (
+                  <TabPanel value={value} index={i}>
+                    {
+                      tab?.data?.map((item) => (
+                        <div className="col-md-4">
+                  
+                            <Checkbox
+                              style={{ paddingRight: "30px", paddingTop: "5px" }}
+                              className="givingspace"
+                              checked={item.checked}
+                              onChange={(event) => handleCheckboxChange(tab.id, item.id)}
+                            >
+                              {item.description}
+                            </Checkbox>
+                   
+
+                        </div>
+                      ))
+                    }
+
+                  </TabPanel>
+                ))
+              }
             </div>
           </div>
         </Modal.Body>
