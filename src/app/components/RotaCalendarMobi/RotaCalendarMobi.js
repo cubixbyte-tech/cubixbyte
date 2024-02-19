@@ -1432,16 +1432,22 @@ function RotaCalendarMobi({ rotaId }) {
   //     });
   // };
 
+  function generateRandomId() {
+    return Math.random().toString(36).substr(2, 9); // Generates a random alphanumeric string
+  }
+  
     const handleDrage = async (some) => {
       const isAllowCpy=await checkValidation(some,0)
       console.log(isAllowCpy,"ya ab chala")
     if(isAllowCpy){
-        setCopyDataForapi((prev) => [
-        ...prev,
-        { shift_id: some.id, date: formetTime(some.end), user_id: some.resource },
-      ]);
+      
 
+      var randomId = generateRandomId();
 
+   setCopyDataForapi((prev) => [
+    ...prev,
+    { shift_id: some.id, date: formetTime(some.end), user_id: some.resource,sposedId:randomId },
+  ]);
       let firstObject = { ...some };
       let secondObject = { ...some };
       secondObject["date"] = formetTime(secondObject.date);
@@ -1455,7 +1461,7 @@ function RotaCalendarMobi({ rotaId }) {
         secondObject.end_time ? secondObject.end_time : "00:00:00"
       }`;
       secondObject["resource"] = some.user_id;
-      secondObject["sposedId"] = randstr(Math.floor(Math.random() * 100));
+      secondObject["sposedId"] = randomId;
       // firstObject['date']=formetTime(firstObject.end)
       // firstObject['start']=`${formetTime(firstObject.end)}T${firstObject.start_time ? firstObject.start_time : "00:00:00"}`
       // firstObject['end']=`${formetTime(firstObject.end)}T${firstObject.end_time ? firstObject.end_time : "00:00:00" }`
@@ -1528,12 +1534,14 @@ function RotaCalendarMobi({ rotaId }) {
       // setEventList(prev => [...prev, some])
     };
 
-  console.log(updateOflineShift, "my event list");
+  console.log(eventList, "my event list");
   const handleMove = async (future) => {
     // setUpdateOflineShift(prev => [...prev, {shift_id:future.id,date:formetTime(future.end),user_id:future.resource,future_shifts_edit:future}])
   //  console.log(updateData,"this is")
       const isAllow=await checkValidation(updateData,1)
      if(isAllow){
+      const res=copyDataForapi.filter((copy)=>copy.sposedId !=future.sposedId)
+      setCopyDataForapi(res)
       eventList.forEach((item) => {
         if (item.sposedId == updateData.sposedId) {
           item["date"] = formetTime(updateData.end);
@@ -1670,6 +1678,9 @@ function RotaCalendarMobi({ rotaId }) {
     // setUpdateOflineShift(prev => [...prev, {shift_id:some.id,date:formetTime(some.end),user_id:some.resource,future_shifts_edit:0}])
         const isAllow=await checkValidation(some,1)
     if(isAllow){
+      console.log(some,"hurrahhhhhh")
+      const res=copyDataForapi.filter((copy)=>copy.sposedId !=some.sposedId)
+      setCopyDataForapi(res)
       eventList.forEach((item) => {
         if (item.sposedId == some.sposedId) {
           item["date"] = formetTime(some.end);
@@ -2587,7 +2598,8 @@ function RotaCalendarMobi({ rotaId }) {
     setNotificationModal(false);
   };
 
-  console.log(updateOflineShift, "hurrahhhhhh");
+  console.log(copyDataForapi, "hurrahhhhhh");
+  console.log(updateOflineShift, "hurrahhhhhh2222222222");
 
   const HandleOfilineShifts = () => {
     setCopyOflineLoading(true);
@@ -2777,7 +2789,7 @@ function RotaCalendarMobi({ rotaId }) {
               onClick={HandleOfilineShifts}
               className="btn btn-primary"
             >
-              Save and Live
+              Save
             </button>
           )}
 

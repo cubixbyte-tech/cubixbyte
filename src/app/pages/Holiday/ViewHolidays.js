@@ -74,7 +74,7 @@ const ViewHolidays = () => {
 
 
   const [remaingLeaves, setRemainingLeaves] = useState()
-
+ const [apiRemaningLeaves,setApiRemaningLeaves]=useState("")
 
 
   console.log(myUser, 'here we go')
@@ -102,6 +102,7 @@ const ViewHolidays = () => {
       .then((data) => {
         console.log(data.payload)
         const arr=data.payload.leave_applications
+        const remain=data.payload.remaining_leaves
     const groupedByYear = arr.reduce((acc, obj) => {
   const year = obj.start_date.substring(6, 8);
   if (!acc[year]) {
@@ -118,8 +119,15 @@ const arr2 = Object.entries(groupedByYear).map(([year, { data, counts }]) => ({
   counts,
 }));
 const arr3 = arr2.sort((a, b) => b.year - a.year);
-
-
+const arr4 = remain.sort((a, b) => b.year - a.year);
+arr3.forEach((item)=>{
+  arr4.map((subitem)=>{
+    if(item.year==subitem.year){
+      item['remaning']=subitem
+    }
+  })
+})
+  console.log(arr3,"gheheheasj")
 
 
 
@@ -281,7 +289,8 @@ const arr3 = arr2.sort((a, b) => b.year - a.year);
             const currentYear = new Date().getFullYear();
 
 const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year === currentYear.toString());
-            setRemainingLeaves(currentYearObject.remaining_leaves)
+            setRemainingLeaves(currentYearObject)
+            setApiRemaningLeaves(currentYearObject.remaining_leaves)
             //  setRemainingLeaves()
           }
         }
@@ -311,7 +320,7 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
 
 
   const updateHolidays = () => {
-    fetch(`${baseUrl}/mgmt/update/${myUser.id}/remaining-leaves/${remaingLeaves}`, {
+    fetch(`${baseUrl}/mgmt/update/${myUser.id}/remaining-leaves/${apiRemaningLeaves}`, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -321,6 +330,7 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
         if (data.metadata.success) {
           toast.success("Remaining Leaves updated successfully")
           getTotalLeaves()
+          getLeavesApplications()
           setEditModel(false)
         } else if (!data.metadata.success) {
           toast.error(data.metadata.message)
@@ -433,6 +443,8 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
                               <p className="projectNameAcc">
                                 {main.year}
                               </p>
+                              <p><b>Remaining Leaves: {main.remaning ? main.remaning.remaining_leaves : 0}</b></p>
+                              <p><b>Rollback Leaves: {main.remaning ? main.remaning.rollback_leaves : 0}</b></p>
                               <p><b>Pending: {main.counts.PENDING}</b></p>
                               <p><b>Approved: {main.counts.APPROVED}</b></p>
                               <p><b>Reject: {main.counts.REJECTED}</b></p>
@@ -626,7 +638,7 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
                           </div>
                           <div className="d-flex font-size-h5 font-weight-bolder">
                             <div>
-                              {remaingLeaves}
+                              {`${remaingLeaves?.remaining_leaves} + ${remaingLeaves?.rollback_leaves} = ${Number(remaingLeaves?.remaining_leaves) + Number(remaingLeaves?.rollback_leaves)}`}
                             </div>
                             <div
                               className='ml-3 mb-1'
@@ -734,8 +746,8 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
         <Modal.Body>
           <input
 
-            defaultValue={remaingLeaves}
-            onChange={(e) => setRemainingLeaves(e.target.value)}
+            defaultValue={apiRemaningLeaves}
+            onChange={(e) => setApiRemaningLeaves(e.target.value)}
             className='form-control' placeholder='Enter remaining leaves' />
         </Modal.Body>
         <Modal.Footer>
