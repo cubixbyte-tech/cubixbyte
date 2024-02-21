@@ -13,7 +13,7 @@ import { baseUrl } from '../../../services/config';
 import { PremissionChecker } from '../../../services/PremissionChecker';
 import { toast } from 'react-hot-toast';
 import { useSelector } from 'react-redux';
-
+import { FaAngleDown } from "react-icons/fa";
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -54,7 +54,11 @@ const DepartmentCard = ({
     const groupDropDown = () => {
 
         return (
-            <Dropdown className="dropdown-inline" drop="down" alignRight>
+            <>
+             <FaAngleDown
+            onClick={() => setAssignModal(true)}
+            />
+                {/* <Dropdown className="dropdown-inline" drop="down" alignRight>
                 <Dropdown.Toggle
                     className="btn btn-sm font-weight-bolder dropdown-toggle px-5"
                     variant="transparent"
@@ -62,14 +66,11 @@ const DepartmentCard = ({
                 </Dropdown.Toggle>
                 <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
                     <ul className="navi navi-hover">
-                        {/* <li className="navi-header pb-1">
-                        <span className="text-primary text-uppercase font-weight-bold font-size-sm">Setting:</span>
-                    </li> */}
+
                         <li className="navi-item">
                             <div
                                 onClick={() => setAssignModal(true)}
                                 className="navi-link">
-                                {/* <span className="navi-icon"><i className="flaticon2-shopping-cart-1"></i></span> */}
                                 <span className="navi-text">Edit assignments</span>
                             </div>
                         </li>
@@ -77,7 +78,10 @@ const DepartmentCard = ({
                     </ul>
                 </Dropdown.Menu>
 
-              { assignModal? <AssignUsers
+       
+
+            </Dropdown> */}
+                   { assignModal? <AssignUsers
                 permission={PremissionChecker(user, "department.assign_user")}
                     getassignUrl={`${baseUrl}/mgmt/departments/${item.id}/assigned-users`}
                     postassignUrl={`${baseUrl}/mgmt/departments/${item.id}/assign-users`}
@@ -87,8 +91,8 @@ const DepartmentCard = ({
                     refresh={refresh}
 
                 />:''}
-
-            </Dropdown>
+            </>
+        
         )
     }
 

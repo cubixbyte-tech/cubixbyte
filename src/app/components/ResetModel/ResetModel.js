@@ -99,6 +99,9 @@ const ResetModel = ({
                                             <Field  placeholder="Enter Confirm Password" as={Input.Password} name="password_confirmation" />
                                             <ErrorMessage name="password_confirmation" component="div" className="text-danger" />
                                         </div>
+                                        <div className='mt-2 mb-2'>
+                                            <a style={{textDecoration:"underline"}}>Send reset password link</a>
+                                        </div>
 
                                         <div className='text-right'>
                                            
