@@ -14,7 +14,7 @@ import { baseUrl } from '../../../services/config';
 import { PremissionChecker } from '../../../services/PremissionChecker';
 import { useSelector } from 'react-redux';
 import { toast } from 'react-hot-toast';
-
+import { FaAngleDown } from "react-icons/fa";
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -54,7 +54,8 @@ console.log(item,"this is")
     const groupDropDown = () => {
 
         return (
-            <Dropdown className="dropdown-inline" drop="down" alignRight>
+            <>
+            {/* <Dropdown className="dropdown-inline" drop="down" alignRight>
                 <Dropdown.Toggle
                     className="btn btn-sm font-weight-bolder dropdown-toggle px-5"
                     variant="transparent"
@@ -62,14 +63,12 @@ console.log(item,"this is")
                 </Dropdown.Toggle>
                 <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
                     <ul className="navi navi-hover">
-                        {/* <li className="navi-header pb-1">
-                        <span className="text-primary text-uppercase font-weight-bold font-size-sm">Setting:</span>
-                    </li> */}
+ 
                         <li className="navi-item">
                             <div
                                 onClick={() => setAssignModal(true)}
                                 className="navi-link">
-                                {/* <span className="navi-icon"><i className="flaticon2-shopping-cart-1"></i></span> */}
+                               
                                 <span className="navi-text">Edit assignments</span>
                             </div>
                         </li>
@@ -77,7 +76,13 @@ console.log(item,"this is")
                     </ul>
                 </Dropdown.Menu>
 
-              {assignModal ?  <AssignUsers
+          
+
+            </Dropdown> */}
+            <FaAngleDown
+            onClick={() => setAssignModal(true)}
+            />
+            {assignModal ?  <AssignUsers
                     permission={PremissionChecker(user, "leave_group.assign_user")}
                     getassignUrl={`${baseUrl}/mgmt/leave-groups/${item.id}/assigned-users`}
                     postassignUrl={`${baseUrl}/mgmt/leave-groups/${item.id}/assign-users`}
@@ -87,8 +92,8 @@ console.log(item,"this is")
                     refresh={refresh}
 
                 />:''}
-
-            </Dropdown>
+            </>
+            
         )
     }
 

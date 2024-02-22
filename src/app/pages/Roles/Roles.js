@@ -31,6 +31,7 @@ import AssignRotaAndHoliday from "../../components/AssignRotaAndHoliday/AssignRo
 import Tabs from '@material-ui/core/Tabs';
 import Tab from '@material-ui/core/Tab';
 import { Box, Typography } from "@material-ui/core";
+import AssignRoleModal from "../../components/AssignRoleModal/AssignRoleModal";
 
 const Roles = () => {
   const user = useSelector((state) => state.user.user);
@@ -65,8 +66,9 @@ const Roles = () => {
   const [defRotaGroups, setDefRotaGroups] = useState([]);
   const [buttonOneLoading, setButtonOneLoading] = useState(false);
   const [buttonTwoLoading, setButtonTwoLoading] = useState(false);
-
-
+  const [rolesWithoutIt,setRolesWithoutIt]=useState([])
+  const [assingRoleModal,setAssignRoleModal]=useState(false)
+  const [mySelectedRole,setMyselectedRole]=useState({})
   const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
@@ -179,6 +181,7 @@ const Roles = () => {
       });
   };
 
+
   const getAlreadyAssignedRotaGroups = (id) => {
     setButtonTwoLoading(true);
     fetch(`${baseUrl}/mgmt/role/${id}/assigned/rotas`, {
@@ -251,6 +254,7 @@ const Roles = () => {
         attachPermissions: (item, i) => openAttachModal(item, i),
         openEditCustomerDialog: (item) => openEdit(item),
         openDeleteCustomerDialog: (id) => opendeleteModal(id),
+        assignRoles: (item) => assignRolesOpner(item),
       },
       classes: "text-right pr-0",
       headerClasses: "text-right pr-3",
@@ -259,7 +263,26 @@ const Roles = () => {
       },
     },
   ];
-
+const assignRolesOpner=(data)=>{
+  console.log(data)
+  if(data.children.length>0){
+    data.children.forEach((item)=>{
+      item['label']=item.name
+      item['value']=item.id
+  })
+  }
+  setMyselectedRole(data)
+  const myroles=roles.filter((item)=>item.id !=data.id )
+  let dummy=[]
+  myroles.map((item)=>{
+    dummy.push({
+      label:item.name,
+      value:item.id
+    })
+  })
+  setRolesWithoutIt(dummy)
+  setAssignRoleModal(true)
+}
   const openAttachModal = (item, index) => {
     setSelectedPermissionModal(item);
     let arr = [...roles];
@@ -836,6 +859,14 @@ const Roles = () => {
         method="DELETE"
         reload={getAllBrands}
         url={`${baseUrl}/mgmt/roles/${SelectedId}`}
+      />
+
+<AssignRoleModal
+ reload={getAllBrands}
+data={rolesWithoutIt}
+        HideModal={() => setAssignRoleModal(false)}
+        visible={assingRoleModal}
+        selectedItem={mySelectedRole}
       />
       <AssignRotaAndHoliday
         url={`${baseUrl}/mgmt/role/${selectedPermissionModal.id}/assign/leave-groups`}

@@ -11,12 +11,20 @@ export function RolesFormatter(
   cellContent,
   row,
   rowIndex,
-  { attachPermissions, openEditCustomerDialog, openDeleteCustomerDialog,user }
+  { attachPermissions, openEditCustomerDialog, openDeleteCustomerDialog,user,assignRoles }
 ) {
   //console.log('ye row', row)
 
   return (
     <>
+       <button
+          title="Attach Permissions"
+          className="btn btn-primary mx-2"
+          // disabled={row.isLoading}
+          onClick={() => assignRoles(row)}
+        >
+          Assign Roles
+        </button>
       {PremissionChecker(user,"role.permission_list") ? (
         <button
           title="Attach Permissions"

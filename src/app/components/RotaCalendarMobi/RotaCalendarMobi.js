@@ -929,6 +929,17 @@ function RotaCalendarMobi({ rotaId }) {
     }
   };
 
+
+  function formatDateEndRepeat(dateString) {
+     // Split the date string into an array using '-' as the delimiter
+     var parts = dateString.split('-');
+    
+     // Rearrange the parts to form the desired format
+     var formattedDate = parts[2] + '-' + parts[0] + '-' + parts[1];
+     
+     return formattedDate;
+}
+
   const saveEvent = () => {
     setConfirmModal(false);
     let users_idss = selectedUsers.map((item) => item.value);
@@ -967,7 +978,7 @@ function RotaCalendarMobi({ rotaId }) {
       user_ids: selectedUsers,
       repeat: repeat,
       repeat_end_date:
-        repeat == "never" ? "" : endRepeat ? endRepeatDate : next7ear,
+        repeat == "never" ? "" : endRepeat ? formatDateEndRepeat(endRepeatDate) : next7ear,
       hide_time:  0,
       offline: false,
       rota_setting_id: rotaSettingId
@@ -998,7 +1009,7 @@ function RotaCalendarMobi({ rotaId }) {
       user_ids: selectedUsers,
       repeat: repeat,
       repeat_end_date:
-        repeat == "never" ? "" : endRepeat ? endRepeatDate : next7ear,
+        repeat == "never" ? "" : endRepeat ? formatDateEndRepeat(endRepeatDate)  : next7ear,
       hide_time: 0,
       offline: false,
       rota_setting_id: rotaSettingId
@@ -1323,458 +1334,476 @@ function RotaCalendarMobi({ rotaId }) {
     return newdate;
   };
 
-  const handleDrage = (some) => {
-    console.log(some, "over");
-    let userId = [];
-    userId.push(some.resource);
-    const data = {
-      // user_id: some.resource,
-      title: some.title,
-      // date: formetTime(some.end),
-      start_date: formetTime(some.end),
-      end_date: formetTime(some.end),
-      full_day: some.full_day,
-      start_time: some.start_time != null ? some.start_time : "00:00:00",
-      end_time: some.end_time != null ? some.end_time : "00:00:00",
-      color: some.color != null ? some.color : "",
-      geo_fence: some.geo_fence,
-      latitude: some.latitude != null ? some.latitude : "",
-      longitude: some.longitude != null ? some.longitude : "",
-      address: some.address != null ? some.address : "",
-      draft: some.draft,
-      hide_time: some.hide,
-      ///onlyforAddd
-      user_ids: userId,
-      repeat: repeat,
-      offline: true
+  // const handleDrage = (some) => {
+  //   console.log(some, "over");
+  //   let userId = [];
+  //   userId.push(some.resource);
+  //   const data = {
+  //     // user_id: some.resource,
+  //     title: some.title,
+  //     // date: formetTime(some.end),
+  //     start_date: formetTime(some.end),
+  //     end_date: formetTime(some.end),
+  //     full_day: some.full_day,
+  //     start_time: some.start_time != null ? some.start_time : "00:00:00",
+  //     end_time: some.end_time != null ? some.end_time : "00:00:00",
+  //     color: some.color != null ? some.color : "",
+  //     geo_fence: some.geo_fence,
+  //     latitude: some.latitude != null ? some.latitude : "",
+  //     longitude: some.longitude != null ? some.longitude : "",
+  //     address: some.address != null ? some.address : "",
+  //     draft: some.draft,
+  //     hide_time: some.hide,
+  //     ///onlyforAddd
+  //     user_ids: userId,
+  //     repeat: repeat,
+  //     offline: true
 
-    };
-    const data2 = {
-      // user_id: some.resource,
-      title: some.title,
-      // date: formetTime(some.end),
-      start_date: formetTime(some.end),
-      end_date: formetTime(some.end),
-      full_day: some.full_day,
-      start_time: some.start_time != null ? some.start_time : "00:00:00",
-      // end_time: some.end_time !=null?some.end_time:"00:00:00" ,
-      color: some.color != null ? some.color : "",
-      geo_fence: some.geo_fence,
-      latitude: some.latitude != null ? some.latitude : "",
-      longitude: some.longitude != null ? some.longitude : "",
-      address: some.address != null ? some.address : "",
-      draft: some.draft,
-      ///onlyforAddd
-      user_ids: userId,
-      hide_time: some.hide,
-      repeat: repeat,
-      offline: true
-
-    };
-
-    ///addd
-    let url = `${baseUrl}/mgmt/rotas/${rotaId}/rota-shifts`;
-    fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${authtoken}`,
-      },
-      body: some.full_day == 1 ? JSON.stringify(data2) : JSON.stringify(data),
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        getRotaCalendar();
-        if (data.metadata.success) {
-          toast.success(data.metadata.message);
-          setAddLoading(false);
-          setIsDrawerOpen(false);
-          setShiftdate("");
-          setEndRepeat(false);
-          setIsFullday(false);
-          setstartTime({ label: '9:00 am', value: '09:00:00' });
-          setendTime({ label: '6:00 pm', value: '18:00:00' });
-          setTitle("");
-          setConfirmModal(false);
-        } else if (!data.metadata.success) {
-          if (toString.call(data.metadata.message) == "[object Object]") {
-            const errorMessageArray = Object.values(
-              data.metadata.message
-            ).flatMap((messages) => messages);
-            errorMessageArray.forEach((message) => toast.error(message));
-          } else if (toString.call(data.metadata.message) == "[object Array]") {
-            Object.values(data.metadata.message).map((msg) => {
-              toast.error(msg);
-            });
-          } else {
-            toast.error(data.metadata.message);
-          }
-          setAddLoading(false);
-        } else {
-          toast.error(`Something went wrong`);
-          setAddLoading(false);
-        }
-      })
-      .catch((err) => {
-        console.log(err);
-        setAddLoading(false);
-      });
-  };
-
-  //   const handleDrage = async (some) => {
-  //     const isAllowCpy=await checkValidation(some,0)
-  //     console.log(isAllowCpy,"ya ab chala")
-  //   if(isAllowCpy){
-  //       setCopyDataForapi((prev) => [
-  //       ...prev,
-  //       { shift_id: some.id, date: formetTime(some.end), user_id: some.resource },
-  //     ]);
-
-
-  //     let firstObject = { ...some };
-  //     let secondObject = { ...some };
-  //     secondObject["date"] = formetTime(secondObject.date);
-  //     secondObject["start"] = `${formetTime(secondObject.date)}T${
-  //       secondObject.start_time ? secondObject.start_time : "00:00:00"
-  //     }`;
-  //     secondObject["end"] = `${formetTime(secondObject.date)}T${
-  //       secondObject.end_time ? secondObject.end_time : "00:00:00"
-  //     }`;
-  //     secondObject["end"] = `${formetTime(secondObject.date)}T${
-  //       secondObject.end_time ? secondObject.end_time : "00:00:00"
-  //     }`;
-  //     secondObject["resource"] = some.user_id;
-  //     secondObject["sposedId"] = randstr(Math.floor(Math.random() * 100));
-  //     // firstObject['date']=formetTime(firstObject.end)
-  //     // firstObject['start']=`${formetTime(firstObject.end)}T${firstObject.start_time ? firstObject.start_time : "00:00:00"}`
-  //     // firstObject['end']=`${formetTime(firstObject.end)}T${firstObject.end_time ? firstObject.end_time : "00:00:00" }`
-  //     // firstObject['sposedId']=randstr(Math.floor(Math.random() * 100));
-  //     eventList.forEach((item) => {
-  //       if (item.sposedId == some.sposedId) {
-  //         item["date"] = formetTime(firstObject.end);
-  //         item["user_id"] = firstObject.resource;
-  //       }
-  //     });
-  //     setEventList((prev) => [...prev, secondObject]);
-  //     setOflineMode(true)
-  // }else{
-  //   console.log("ya ab chala")
-  //       setEventList((prev) => {
-  //       const index = prev.findIndex((item) => item.sposedId === some.sposedId);
-  //         const updatedArray = [...prev];
-  //         some["start"] = `${formetTime(some.date)}T${
-  //           some.start_time ? some.start_time : "00:00:00"
-  //         }`;
-  //         some["end"] = `${formetTime(some.date)}T${
-  //           some.end_time ? some.end_time : "00:00:00"
-  //         }`;
-  //         some["resource"] = some.user_id;
-  //         updatedArray[index] = {
-  //         ...some,
-  //         };
-  //         return updatedArray;
-
-  //     });
-  // }
-  //     // const removeIt=  eventList.filter((item)=>(
-  //     //   item.id !== some.id
-  //     // ))
-  //     // let newObj=some
-  //     // let newObj2=some
-  //     // console.log(newObj,"had he hogai1111111")
-  //     // console.log(newObj2,"had he hogai2222222")
-  //     //  newObj['date']= formetTime(newObj.end)
-  //     //   newObj["resource"] = parseInt(newObj.user_id);
-  //     //   newObj["holiday"] = newObj.user_on_leave;
-  //     //   newObj["hide"] = newObj.hide_time;
-  //     //   newObj["start"] = `${formetTime(newObj.end)}T${newObj.start_time ? newObj.start_time : "00:00:00"
-  //     //     }`;
-  //     //   newObj["end"] = `${formetTime(newObj.end)}T${newObj.end_time ? newObj.end_time : "00:00:00"
-  //     //     }`;
-  //     //     console.log(newObj,"had he hogai1111111")
-  //     // removeIt.push(newObj)
-
-  //     // newObj2['date']= formetTime(newObj2.date)
-  //     // newObj2["resource"] = parseInt(newObj2.user_id);
-  //     // newObj2["holiday"] = newObj2.user_on_leave;
-  //     // newObj2["hide"] = newObj2.hide_time;
-  //     // newObj2["start"] = `${formetTime(newObj2.date)}T${newObj2.start_time ? newObj2.start_time : "00:00:00"
-  //     //   }`;
-  //     // newObj2["end"] = `${formetTime(newObj2.date)}T${newObj2.end_time ? newObj2.end_time : "00:00:00"
-  //     //   }`;
-  //     //   console.log(newObj2,"had he hogai2222222")
-  //     // removeIt.push(newObj2)
-
-  //     // console.log(removeIt,"had he hogai")
-  //     // some['date']= formetTime(some.date)
-  //     // some["resource"] = parseInt(some.user_id);
-  //     // some["holiday"] = some.user_on_leave;
-  //     // some["hide"] = some.hide_time;
-  //     // some["start"] = `${formetTime(some.date)}T${some.start_time ? some.start_time : "00:00:00"
-  //     //   }`;
-  //     // some["end"] = `${formetTime(some.date)}T${some.end_time ? some.end_time : "00:00:00"
-  //     //   }`;
-  //     // setEventList(prev => [...prev, some])
   //   };
+  //   const data2 = {
+  //     // user_id: some.resource,
+  //     title: some.title,
+  //     // date: formetTime(some.end),
+  //     start_date: formetTime(some.end),
+  //     end_date: formetTime(some.end),
+  //     full_day: some.full_day,
+  //     start_time: some.start_time != null ? some.start_time : "00:00:00",
+  //     // end_time: some.end_time !=null?some.end_time:"00:00:00" ,
+  //     color: some.color != null ? some.color : "",
+  //     geo_fence: some.geo_fence,
+  //     latitude: some.latitude != null ? some.latitude : "",
+  //     longitude: some.longitude != null ? some.longitude : "",
+  //     address: some.address != null ? some.address : "",
+  //     draft: some.draft,
+  //     ///onlyforAddd
+  //     user_ids: userId,
+  //     hide_time: some.hide,
+  //     repeat: repeat,
+  //     offline: true
+
+  //   };
+
+  //   ///addd
+  //   let url = `${baseUrl}/mgmt/rotas/${rotaId}/rota-shifts`;
+  //   fetch(url, {
+  //     method: "POST",
+  //     headers: {
+  //       "Content-Type": "application/json",
+  //       Authorization: `Bearer ${authtoken}`,
+  //     },
+  //     body: some.full_day == 1 ? JSON.stringify(data2) : JSON.stringify(data),
+  //   })
+  //     .then((res) => res.json())
+  //     .then((data) => {
+  //       getRotaCalendar();
+  //       if (data.metadata.success) {
+  //         toast.success(data.metadata.message);
+  //         setAddLoading(false);
+  //         setIsDrawerOpen(false);
+  //         setShiftdate("");
+  //         setEndRepeat(false);
+  //         setIsFullday(false);
+  //         setstartTime({ label: '9:00 am', value: '09:00:00' });
+  //         setendTime({ label: '6:00 pm', value: '18:00:00' });
+  //         setTitle("");
+  //         setConfirmModal(false);
+  //       } else if (!data.metadata.success) {
+  //         if (toString.call(data.metadata.message) == "[object Object]") {
+  //           const errorMessageArray = Object.values(
+  //             data.metadata.message
+  //           ).flatMap((messages) => messages);
+  //           errorMessageArray.forEach((message) => toast.error(message));
+  //         } else if (toString.call(data.metadata.message) == "[object Array]") {
+  //           Object.values(data.metadata.message).map((msg) => {
+  //             toast.error(msg);
+  //           });
+  //         } else {
+  //           toast.error(data.metadata.message);
+  //         }
+  //         setAddLoading(false);
+  //       } else {
+  //         toast.error(`Something went wrong`);
+  //         setAddLoading(false);
+  //       }
+  //     })
+  //     .catch((err) => {
+  //       console.log(err);
+  //       setAddLoading(false);
+  //     });
+  // };
+
+  function generateRandomId() {
+    return Math.random().toString(36).substr(2, 9); // Generates a random alphanumeric string
+  }
+  
+    const handleDrage = async (some) => {
+      const isAllowCpy=await checkValidation(some,0)
+      console.log(isAllowCpy,"ya ab chala")
+    if(isAllowCpy){
+      
+
+      var randomId = generateRandomId();
+
+   setCopyDataForapi((prev) => [
+    ...prev,
+    { shift_id: some.id, date: formetTime(some.end), user_id: some.resource,sposedId:randomId },
+  ]);
+      let firstObject = { ...some };
+      let secondObject = { ...some };
+      secondObject["date"] = formetTime(secondObject.date);
+      secondObject["start"] = `${formetTime(secondObject.date)}T${
+        secondObject.start_time ? secondObject.start_time : "00:00:00"
+      }`;
+      secondObject["end"] = `${formetTime(secondObject.date)}T${
+        secondObject.end_time ? secondObject.end_time : "00:00:00"
+      }`;
+      secondObject["end"] = `${formetTime(secondObject.date)}T${
+        secondObject.end_time ? secondObject.end_time : "00:00:00"
+      }`;
+      secondObject["resource"] = some.user_id;
+      secondObject["sposedId"] = randomId;
+      // firstObject['date']=formetTime(firstObject.end)
+      // firstObject['start']=`${formetTime(firstObject.end)}T${firstObject.start_time ? firstObject.start_time : "00:00:00"}`
+      // firstObject['end']=`${formetTime(firstObject.end)}T${firstObject.end_time ? firstObject.end_time : "00:00:00" }`
+      // firstObject['sposedId']=randstr(Math.floor(Math.random() * 100));
+      eventList.forEach((item) => {
+        if (item.sposedId == some.sposedId) {
+          item["date"] = formetTime(firstObject.end);
+          item["user_id"] = firstObject.resource;
+        }
+      });
+      setEventList((prev) => [...prev, secondObject]);
+      setOflineMode(true)
+  }else{
+    console.log("ya ab chala")
+        setEventList((prev) => {
+        const index = prev.findIndex((item) => item.sposedId === some.sposedId);
+          const updatedArray = [...prev];
+          some["start"] = `${formetTime(some.date)}T${
+            some.start_time ? some.start_time : "00:00:00"
+          }`;
+          some["end"] = `${formetTime(some.date)}T${
+            some.end_time ? some.end_time : "00:00:00"
+          }`;
+          some["resource"] = some.user_id;
+          updatedArray[index] = {
+          ...some,
+          };
+          return updatedArray;
+
+      });
+  }
+      // const removeIt=  eventList.filter((item)=>(
+      //   item.id !== some.id
+      // ))
+      // let newObj=some
+      // let newObj2=some
+      // console.log(newObj,"had he hogai1111111")
+      // console.log(newObj2,"had he hogai2222222")
+      //  newObj['date']= formetTime(newObj.end)
+      //   newObj["resource"] = parseInt(newObj.user_id);
+      //   newObj["holiday"] = newObj.user_on_leave;
+      //   newObj["hide"] = newObj.hide_time;
+      //   newObj["start"] = `${formetTime(newObj.end)}T${newObj.start_time ? newObj.start_time : "00:00:00"
+      //     }`;
+      //   newObj["end"] = `${formetTime(newObj.end)}T${newObj.end_time ? newObj.end_time : "00:00:00"
+      //     }`;
+      //     console.log(newObj,"had he hogai1111111")
+      // removeIt.push(newObj)
+
+      // newObj2['date']= formetTime(newObj2.date)
+      // newObj2["resource"] = parseInt(newObj2.user_id);
+      // newObj2["holiday"] = newObj2.user_on_leave;
+      // newObj2["hide"] = newObj2.hide_time;
+      // newObj2["start"] = `${formetTime(newObj2.date)}T${newObj2.start_time ? newObj2.start_time : "00:00:00"
+      //   }`;
+      // newObj2["end"] = `${formetTime(newObj2.date)}T${newObj2.end_time ? newObj2.end_time : "00:00:00"
+      //   }`;
+      //   console.log(newObj2,"had he hogai2222222")
+      // removeIt.push(newObj2)
+
+      // console.log(removeIt,"had he hogai")
+      // some['date']= formetTime(some.date)
+      // some["resource"] = parseInt(some.user_id);
+      // some["holiday"] = some.user_on_leave;
+      // some["hide"] = some.hide_time;
+      // some["start"] = `${formetTime(some.date)}T${some.start_time ? some.start_time : "00:00:00"
+      //   }`;
+      // some["end"] = `${formetTime(some.date)}T${some.end_time ? some.end_time : "00:00:00"
+      //   }`;
+      // setEventList(prev => [...prev, some])
+    };
 
   console.log(eventList, "my event list");
   const handleMove = async (future) => {
     // setUpdateOflineShift(prev => [...prev, {shift_id:future.id,date:formetTime(future.end),user_id:future.resource,future_shifts_edit:future}])
-
-    //   const isAllow=await checkValidation(updateData,1)
-    //  if(isAllow){
-    //   setUpdateOflineShift((prev) => {
-    //     const index = prev.findIndex((item) => item.shift_id === updateData.id);
-
-    //     if (index !== -1) {
-    //       const updatedArray = [...prev];
-    //       updatedArray[index] = {
-    //         shift_id: updateData.id,
-    //         date: formetTime(updateData.end),
-    //         user_id: updateData.resource,
-    //         future_shifts_edit: future,
-    //       };
-    //       return updatedArray;
-    //     } else {
-    //       return [
-    //         ...prev,
-    //         {
-    //           shift_id: updateData.id,
-    //           date: formetTime(updateData.end),
-    //           user_id: updateData.resource,
-    //           future_shifts_edit: future,
-    //         },
-    //       ];
-    //     }
-    //   });
-    //   setReCureEditModal(false);
-    //   setOflineMode(true)
-    //  }else{
-    //   setEventList((prev) => {
-    //     const index = prev.findIndex((item) => item.sposedId === updateData.sposedId);
-    //       const updatedArray = [...prev];
-    //       updateData["start"] = `${formetTime(updateData.date)}T${
-    //         updateData.start_time ? updateData.start_time : "00:00:00"
-    //       }`;
-    //       updateData["end"] = `${formetTime(updateData.date)}T${
-    //         updateData.end_time ? updateData.end_time : "00:00:00"
-    //       }`;
-    //       updateData["resource"] = updateData.user_id;
-    //       updatedArray[index] = {
-    //       ...updateData,
-    //       };
-    //       return updatedArray;
-    //   });
-    //   setReCureEditModal(false);
-    //  }
-
-
-    console.log(future, 'future')
-    console.log(updateData, "this is for update");
-    let userId = [];
-    userId.push(updateData.resource);
-    const data = {
-      user_id: updateData.resource,
-      title: updateData.title,
-      date: formetTime(updateData.end),
-      full_day: updateData.full_day,
-      start_time: updateData.start_time != null ? updateData.start_time : "00:00:00",
-      end_time: updateData.end_time != null ? updateData.end_time : "00:00:00",
-      color: updateData.color != null ? updateData.color : "",
-      geo_fence: updateData.geo_fence,
-      latitude: updateData.latitude != null ? updateData.latitude : "",
-      longitude: updateData.longitude != null ? updateData.longitude : "",
-      address: updateData.address != null ? updateData.address : "",
-      draft: updateData.draft,
-      hide_time: updateData.hide,
-      future_shifts_edit: future,
-      offline: true
-
-      ///onlyforAddd
-      // user_ids: userId
-    };
-    const data2 = {
-      user_id: updateData.resource,
-      title: updateData.title,
-      date: formetTime(updateData.end),
-      full_day: updateData.full_day,
-      start_time: updateData.start_time != null ? updateData.start_time : "00:00:00",
-      // end_time: updateData.end_time !=null?updateData.end_time:"00:00:00" ,
-      color: updateData.color != null ? updateData.color : "",
-      geo_fence: updateData.geo_fence,
-      latitude: updateData.latitude != null ? updateData.latitude : "",
-      longitude: updateData.longitude != null ? updateData.longitude : "",
-      address: updateData.address != null ? updateData.address : "",
-      draft: updateData.draft,
-      hide_time: updateData.hide,
-      future_shifts_edit: future,
-      offline: true
-
-      ///onlyforAddd
-      // user_ids: userId
-    };
-
-    //update
-
-    fetch(`${baseUrl}/mgmt/rota-shifts/${updateData.id}?_method=PUT `, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${authtoken}`,
-      },
-      body: JSON.stringify(updateData.full_day == "1" ? data2 : data),
-    })
-      .then((resp) => {
-        resp.json().then((data) => {
-          if (data.metadata) {
-            getRotaCalendar();
-            setReCureEditModal(false)
-            if (data.metadata.success) {
-              toast.success(data.metadata.message);
-            } else if (!data.metadata.success) {
-              if (Array.isArray(data.metadata.message)) {
-                Object.values(data.metadata.message).map((msg) => {
-                  toast.error(msg);
-                });
-              } else {
-                toast.error(data.metadata.message);
-              }
-            }
-          }
-        });
-      })
-      .catch((err) => {
-        console.log(err);
-        toast.error("Opps something wents wronge");
+  //  console.log(updateData,"this is")
+      const isAllow=await checkValidation(updateData,1)
+     if(isAllow){
+      const res=copyDataForapi.filter((copy)=>copy.sposedId !=future.sposedId)
+      setCopyDataForapi(res)
+      eventList.forEach((item) => {
+        if (item.sposedId == updateData.sposedId) {
+          item["date"] = formetTime(updateData.end);
+          item["user_id"] = updateData.resource;
+        }
       });
+      setUpdateOflineShift((prev) => {
+        const index = prev.findIndex((item) => item.shift_id === updateData.id);
+          console.log(index,"my event listzzzzzzzzzzz")
+        if (index !== -1) {
+          const updatedArray = [...prev];
+          updatedArray[index] = {
+            shift_id: updateData.id,
+            date: formetTime(updateData.end),
+            user_id: updateData.resource,
+            future_shifts_edit: future,
+          };
+          return updatedArray;
+        } else {
+          return [
+            ...prev,
+            {
+              shift_id: updateData.id,
+              date: formetTime(updateData.end),
+              user_id: updateData.resource,
+              future_shifts_edit: future,
+            },
+          ];
+        }
+      });
+      setReCureEditModal(false);
+      setOflineMode(true)
+     }else{
+      setEventList((prev) => {
+        const index = prev.findIndex((item) => item.sposedId === updateData.sposedId);
+          const updatedArray = [...prev];
+          updateData["start"] = `${formetTime(updateData.date)}T${
+            updateData.start_time ? updateData.start_time : "00:00:00"
+          }`;
+          updateData["end"] = `${formetTime(updateData.date)}T${
+            updateData.end_time ? updateData.end_time : "00:00:00"
+          }`;
+          updateData["resource"] = updateData.user_id;
+          updatedArray[index] = {
+          ...updateData,
+          };
+          return updatedArray;
+      });
+      setReCureEditModal(false);
+     }
+
+
+    // console.log(future, 'future')
+    // console.log(updateData, "this is for update");
+    // let userId = [];
+    // userId.push(updateData.resource);
+    // const data = {
+    //   user_id: updateData.resource,
+    //   title: updateData.title,
+    //   date: formetTime(updateData.end),
+    //   full_day: updateData.full_day,
+    //   start_time: updateData.start_time != null ? updateData.start_time : "00:00:00",
+    //   end_time: updateData.end_time != null ? updateData.end_time : "00:00:00",
+    //   color: updateData.color != null ? updateData.color : "",
+    //   geo_fence: updateData.geo_fence,
+    //   latitude: updateData.latitude != null ? updateData.latitude : "",
+    //   longitude: updateData.longitude != null ? updateData.longitude : "",
+    //   address: updateData.address != null ? updateData.address : "",
+    //   draft: updateData.draft,
+    //   hide_time: updateData.hide,
+    //   future_shifts_edit: future,
+    //   offline: true
+
+    //   ///onlyforAddd
+    //   // user_ids: userId
+    // };
+    // const data2 = {
+    //   user_id: updateData.resource,
+    //   title: updateData.title,
+    //   date: formetTime(updateData.end),
+    //   full_day: updateData.full_day,
+    //   start_time: updateData.start_time != null ? updateData.start_time : "00:00:00",
+    //   // end_time: updateData.end_time !=null?updateData.end_time:"00:00:00" ,
+    //   color: updateData.color != null ? updateData.color : "",
+    //   geo_fence: updateData.geo_fence,
+    //   latitude: updateData.latitude != null ? updateData.latitude : "",
+    //   longitude: updateData.longitude != null ? updateData.longitude : "",
+    //   address: updateData.address != null ? updateData.address : "",
+    //   draft: updateData.draft,
+    //   hide_time: updateData.hide,
+    //   future_shifts_edit: future,
+    //   offline: true
+
+    //   ///onlyforAddd
+    //   // user_ids: userId
+    // };
+
+    // //update
+
+    // fetch(`${baseUrl}/mgmt/rota-shifts/${updateData.id}?_method=PUT `, {
+    //   method: "POST",
+    //   headers: {
+    //     "Content-Type": "application/json",
+    //     Authorization: `Bearer ${authtoken}`,
+    //   },
+    //   body: JSON.stringify(updateData.full_day == "1" ? data2 : data),
+    // })
+    //   .then((resp) => {
+    //     resp.json().then((data) => {
+    //       if (data.metadata) {
+    //         getRotaCalendar();
+    //         setReCureEditModal(false)
+    //         if (data.metadata.success) {
+    //           toast.success(data.metadata.message);
+    //         } else if (!data.metadata.success) {
+    //           if (Array.isArray(data.metadata.message)) {
+    //             Object.values(data.metadata.message).map((msg) => {
+    //               toast.error(msg);
+    //             });
+    //           } else {
+    //             toast.error(data.metadata.message);
+    //           }
+    //         }
+    //       }
+    //     });
+    //   })
+    //   .catch((err) => {
+    //     console.log(err);
+    //     toast.error("Opps something wents wronge");
+    //   });
   };
 
   const handleMoveForSingle = async (some) => {
     // setUpdateOflineShift(prev => [...prev, {shift_id:some.id,date:formetTime(some.end),user_id:some.resource,future_shifts_edit:0}])
-    //     const isAllow=await checkValidation(some,1)
-    // if(isAllow){
-    //   setUpdateOflineShift((prev) => {
-    //     const index = prev.findIndex((item) => item.shift_id === some.id);
-
-    //     if (index !== -1) {
-    //       const updatedArray = [...prev];
-    //       updatedArray[index] = {
-    //         shift_id: some.id,
-    //         date: formetTime(some.end),
-    //         user_id: some.resource,
-    //         future_shifts_edit: 0,
-    //       };
-    //       return updatedArray;
-    //     } else {
-    //       return [
-    //         ...prev,
-    //         {
-    //           shift_id: some.id,
-    //           date: formetTime(some.end),
-    //           user_id: some.resource,
-    //           future_shifts_edit: 0,
-    //         },
-    //       ];
-    //     }
-    //   });
-    //   eventList.forEach((item) => {
-    //     if (item.sposedId == some.sposedId) {
-    //       item["date"] = formetTime(some.end);
-    //       item["user_id"] = some.resource;
-    //     }
-    //   });
-    //   setOflineMode(true)
-    // }else{
-    //   setEventList((prev) => {
-    //     const index = prev.findIndex((item) => item.sposedId === some.sposedId);
-    //       const updatedArray = [...prev];
-    //       some["start"] = `${formetTime(some.date)}T${
-    //         some.start_time ? some.start_time : "00:00:00"
-    //       }`;
-    //       some["end"] = `${formetTime(some.date)}T${
-    //         some.end_time ? some.end_time : "00:00:00"
-    //       }`;
-    //       some["resource"] = some.user_id;
-    //       updatedArray[index] = {
-    //       ...some,
-    //       };
-    //       return updatedArray;
-    //   });
-    // }
-    console.log(some, "this is for update");
-    let userId = [];
-    userId.push(some.resource);
-    const data = {
-      user_id: some.resource,
-      title: some.title,
-      date: formetTime(some.end),
-      full_day: some.full_day,
-      start_time: some.start_time != null ? some.start_time : "00:00:00",
-      end_time: some.end_time != null ? some.end_time : "00:00:00",
-      color: some.color != null ? some.color : "",
-      geo_fence: some.geo_fence,
-      latitude: some.latitude != null ? some.latitude : "",
-      longitude: some.longitude != null ? some.longitude : "",
-      address: some.address != null ? some.address : "",
-      draft: some.draft,
-      hide_time: some.hide,
-      offline: true
-
-      ///onlyforAddd
-      // user_ids: userId
-    };
-    const data2 = {
-      user_id: some.resource,
-      title: some.title,
-      date: formetTime(some.end),
-      full_day: some.full_day,
-      start_time: some.start_time != null ? some.start_time : "00:00:00",
-      // end_time: some.end_time !=null?some.end_time:"00:00:00" ,
-      color: some.color != null ? some.color : "",
-      geo_fence: some.geo_fence,
-      latitude: some.latitude != null ? some.latitude : "",
-      longitude: some.longitude != null ? some.longitude : "",
-      address: some.address != null ? some.address : "",
-      draft: some.draft,
-      hide_time: some.hide,
-      future_shifts_edit: 0,
-      offline: true
-      ///onlyforAddd
-      // user_ids: userId
-    };
-
-    //update
-
-    fetch(`${baseUrl}/mgmt/rota-shifts/${some.id}?_method=PUT `, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${authtoken}`,
-      },
-      body: JSON.stringify(some.full_day == "1" ? data2 : data),
-    })
-      .then((resp) => {
-        resp.json().then((data) => {
-          if (data.metadata) {
-            getRotaCalendar();
-            if (data.metadata.success) {
-              toast.success(data.metadata.message);
-            } else if (!data.metadata.success) {
-              if (Array.isArray(data.metadata.message)) {
-                Object.values(data.metadata.message).map((msg) => {
-                  toast.error(msg);
-                });
-              } else {
-                toast.error(data.metadata.message);
-              }
-            }
-          }
-        });
-      })
-      .catch((err) => {
-        console.log(err);
-        toast.error("Opps something wents wronge");
+        const isAllow=await checkValidation(some,1)
+    if(isAllow){
+      console.log(some,"hurrahhhhhh")
+      const res=copyDataForapi.filter((copy)=>copy.sposedId !=some.sposedId)
+      setCopyDataForapi(res)
+      eventList.forEach((item) => {
+        if (item.sposedId == some.sposedId) {
+          item["date"] = formetTime(some.end);
+          item["user_id"] = some.resource;
+        }
       });
+      setUpdateOflineShift((prev) => {
+        const index = prev.findIndex((item) => item.shift_id === some.id);
+
+        if (index !== -1) {
+          const updatedArray = [...prev];
+          updatedArray[index] = {
+            shift_id: some.id,
+            date: formetTime(some.end),
+            user_id: some.resource,
+            future_shifts_edit: 0,
+          };
+          return updatedArray;
+        } else {
+          return [
+            ...prev,
+            {
+              shift_id: some.id,
+              date: formetTime(some.end),
+              user_id: some.resource,
+              future_shifts_edit: 0,
+            },
+          ];
+        }
+      });
+    
+      setOflineMode(true)
+    }else{
+      setEventList((prev) => {
+        const index = prev.findIndex((item) => item.sposedId === some.sposedId);
+          const updatedArray = [...prev];
+          some["start"] = `${formetTime(some.date)}T${
+            some.start_time ? some.start_time : "00:00:00"
+          }`;
+          some["end"] = `${formetTime(some.date)}T${
+            some.end_time ? some.end_time : "00:00:00"
+          }`;
+          some["resource"] = some.user_id;
+          updatedArray[index] = {
+          ...some,
+          };
+          return updatedArray;
+      });
+    }
+    // console.log(some, "this is for update");
+    // let userId = [];
+    // userId.push(some.resource);
+    // const data = {
+    //   user_id: some.resource,
+    //   title: some.title,
+    //   date: formetTime(some.end),
+    //   full_day: some.full_day,
+    //   start_time: some.start_time != null ? some.start_time : "00:00:00",
+    //   end_time: some.end_time != null ? some.end_time : "00:00:00",
+    //   color: some.color != null ? some.color : "",
+    //   geo_fence: some.geo_fence,
+    //   latitude: some.latitude != null ? some.latitude : "",
+    //   longitude: some.longitude != null ? some.longitude : "",
+    //   address: some.address != null ? some.address : "",
+    //   draft: some.draft,
+    //   hide_time: some.hide,
+    //   offline: true
+
+    //   ///onlyforAddd
+    //   // user_ids: userId
+    // };
+    // const data2 = {
+    //   user_id: some.resource,
+    //   title: some.title,
+    //   date: formetTime(some.end),
+    //   full_day: some.full_day,
+    //   start_time: some.start_time != null ? some.start_time : "00:00:00",
+    //   // end_time: some.end_time !=null?some.end_time:"00:00:00" ,
+    //   color: some.color != null ? some.color : "",
+    //   geo_fence: some.geo_fence,
+    //   latitude: some.latitude != null ? some.latitude : "",
+    //   longitude: some.longitude != null ? some.longitude : "",
+    //   address: some.address != null ? some.address : "",
+    //   draft: some.draft,
+    //   hide_time: some.hide,
+    //   future_shifts_edit: 0,
+    //   offline: true
+    //   ///onlyforAddd
+    //   // user_ids: userId
+    // };
+
+    // //update
+
+    // fetch(`${baseUrl}/mgmt/rota-shifts/${some.id}?_method=PUT `, {
+    //   method: "POST",
+    //   headers: {
+    //     "Content-Type": "application/json",
+    //     Authorization: `Bearer ${authtoken}`,
+    //   },
+    //   body: JSON.stringify(some.full_day == "1" ? data2 : data),
+    // })
+    //   .then((resp) => {
+    //     resp.json().then((data) => {
+    //       if (data.metadata) {
+    //         getRotaCalendar();
+    //         if (data.metadata.success) {
+    //           toast.success(data.metadata.message);
+    //         } else if (!data.metadata.success) {
+    //           if (Array.isArray(data.metadata.message)) {
+    //             Object.values(data.metadata.message).map((msg) => {
+    //               toast.error(msg);
+    //             });
+    //           } else {
+    //             toast.error(data.metadata.message);
+    //           }
+    //         }
+    //       }
+    //     });
+    //   })
+    //   .catch((err) => {
+    //     console.log(err);
+    //     toast.error("Opps something wents wronge");
+    //   });
   };
   console.log(selectedUsers, "here the selected user");
   const dataSearch = usersList.filter((user) => {
@@ -2569,7 +2598,8 @@ function RotaCalendarMobi({ rotaId }) {
     setNotificationModal(false);
   };
 
-  console.log(updateOflineShift, "hurrahhhhhh");
+  console.log(copyDataForapi, "hurrahhhhhh");
+  console.log(updateOflineShift, "hurrahhhhhh2222222222");
 
   const HandleOfilineShifts = () => {
     setCopyOflineLoading(true);
@@ -2578,12 +2608,12 @@ function RotaCalendarMobi({ rotaId }) {
       move_shifts: updateOflineShift
     };
     fetch(`${baseUrl}/mgmt/rotas/${rotaId}/move-and-copy-local-shifts`, {
-      method: "GET",
+      method: "POST",
       headers: {
-        // "Content-Type": "application/json",
+        "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
-      // body: JSON.stringify(data),
+      body: JSON.stringify(data),
     })
       .then((res) => res.json())
       .then((data) => {
@@ -2627,6 +2657,7 @@ function RotaCalendarMobi({ rotaId }) {
 
 
   const checkValidation = async (shift, forWhat) => {
+    console.log(shift)
     const data = {
       shift_id: shift.id,
       date: formetTime(shift.end),
@@ -2758,7 +2789,7 @@ function RotaCalendarMobi({ rotaId }) {
               onClick={HandleOfilineShifts}
               className="btn btn-primary"
             >
-              Save and Live
+              Save
             </button>
           )}
 
