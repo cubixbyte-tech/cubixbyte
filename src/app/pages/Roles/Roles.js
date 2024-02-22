@@ -264,6 +264,13 @@ const Roles = () => {
     },
   ];
 const assignRolesOpner=(data)=>{
+  console.log(data)
+  if(data.children.length>0){
+    data.children.forEach((item)=>{
+      item['label']=item.name
+      item['value']=item.id
+  })
+  }
   setMyselectedRole(data)
   const myroles=roles.filter((item)=>item.id !=data.id )
   let dummy=[]
@@ -855,6 +862,7 @@ const assignRolesOpner=(data)=>{
       />
 
 <AssignRoleModal
+ reload={getAllBrands}
 data={rolesWithoutIt}
         HideModal={() => setAssignRoleModal(false)}
         visible={assingRoleModal}
