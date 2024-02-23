@@ -1083,7 +1083,7 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
             }
             className="btn btn-primary"
           >
-            Leave Applications
+            See More
           </button>
           <div
             className="row"
