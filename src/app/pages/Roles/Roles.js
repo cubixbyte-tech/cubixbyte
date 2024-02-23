@@ -80,7 +80,7 @@ const Roles = () => {
     getAllBrands();
     getAllHolidayGropups();
     getAllRotaGropups();
-  }, []);
+  }, [attachSubmit]);
   console.log(list);
   const getAllBrands = () => {
     setloading(true);
@@ -250,6 +250,7 @@ const Roles = () => {
       text: "Actions",
       formatter: columnFormatters.RolesFormatter,
       formatExtraData: {
+        loading:loading,
         user: user,
         attachPermissions: (item, i) => openAttachModal(item, i),
         openEditCustomerDialog: (item) => openEdit(item),
@@ -429,7 +430,6 @@ const assignRolesOpner=(data)=>{
           existingCategory.data.push(item);
         });
 
-        console.log(outputArray, "12334");
         setList(outputArray);
         setSelectedId(id);
         arrCopy[index].isLoading = false;
@@ -448,13 +448,24 @@ const assignRolesOpner=(data)=>{
   };
 
   const attachSubmit = () => {
-    const permissionsList = list
-      .filter((item) => item.checked)
-      .map((item) => item.id);
+    // const permissionsList = list
+    //   .filter((item) => item.checked)
+    //   .map((item) => item.id);
+    let arr=[]
+     list.map((mainItem)=>(
+      mainItem.data.filter((item) => {
+        if(item.checked){
+          arr.push(item.id)
+        }
+      
+      })
+    ))
+    console.log(arr)
+      
     const formData = new FormData();
 
-    for (let i = 0; i < permissionsList.length; i++) {
-      formData.append(`permissions[${i}]`, permissionsList[i]);
+    for (let i = 0; i < arr.length; i++) {
+      formData.append(`permissions[${i}]`, arr[i]);
     }
 
     fetch(`${baseUrl}/mgmt/roles/${SelectedId}/attach-permissions`, {
@@ -468,6 +479,8 @@ const assignRolesOpner=(data)=>{
       .then((data) => {
         if (data.metadata.success) {
           setattachModal(false);
+          getPermissions();
+
           toast.success(data.metadata.message);
         } else if (!data.metadata.success) {
           Object.values(data.metadata.message).map((msg) => {
@@ -481,7 +494,7 @@ const assignRolesOpner=(data)=>{
       });
   };
 
-  const handleCheckboxChange = (parentId, itemId) => {
+  const handleCheckboxChange = (parentIndex, childIndex) => {
     let previous = null;
 
     // for (let i = 0; i < myRoleIndexArray.length; i++) {
@@ -496,8 +509,11 @@ const assignRolesOpner=(data)=>{
     // }
     setList((prevData) => {
       const newData = [...prevData];
-      const parentIndex = newData.findIndex((parent) => parent.id === parentId);
-      const childIndex = newData[parentIndex].data.findIndex((item) => item.id === itemId);
+      // const parentIndex = newData.findIndex((parent) => parent.id == parentId);
+      // const childIndex = newData[parentIndex].data.findIndex((item) => item.id == itemId);
+      // console.log(parentIndex)
+      // console.log(childIndex)
+
       newData[parentIndex].data[childIndex].checked = !newData[parentIndex].data[childIndex].checked;
       return newData;
     });
@@ -589,8 +605,6 @@ const assignRolesOpner=(data)=>{
   function TabPanel(props) {
     const { children, value, index, ...other } = props;
 
-    console.log("gulraiz value", value);
-    console.log("gulraiz index", index);
 
     return (
       <div
@@ -608,6 +622,8 @@ const assignRolesOpner=(data)=>{
       </div>
     );
   }
+
+  console.log(list,"kiaa issue")
 
 
   return (
@@ -677,7 +693,9 @@ const assignRolesOpner=(data)=>{
         />
       </Modal>
 
-      <Modal size="xl" show={attachModal} onHide={() => setattachModal(false)}>
+      <Modal size="xl" show={attachModal} onHide={() => {
+         getPermissions();
+        setattachModal(false)}}>
         <Modal.Header>{"Attach Permission"}</Modal.Header>
         <Modal.Body>
           {/* <ReactSelect
@@ -705,7 +723,8 @@ const assignRolesOpner=(data)=>{
             style={{ height: "500px", overflowY: "scroll" }}
             className="permsonScoller"
           >
-            <div className="row container-fluid">
+            <div className="container-fluid">
+            <div className="row">
               <div className="col-md-2 pt-2">
                 <Checkbox
                   checked={list.every((parent) => parent?.data?.every((item) => item.checked === true))}
@@ -758,6 +777,8 @@ const assignRolesOpner=(data)=>{
                 )}
               </div>
             </div>
+            </div>
+           
 
             <Divider style={{ marginBottom: "0px" }} />
             <div
@@ -813,14 +834,14 @@ const assignRolesOpner=(data)=>{
                 list.map((tab, i) => (
                   <TabPanel value={value} index={i}>
                     {
-                      tab?.data?.map((item) => (
+                      tab?.data?.map((item,index) => (
                         <div className="col-md-4">
                   
                             <Checkbox
                               style={{ paddingRight: "30px", paddingTop: "5px" }}
                               className="givingspace"
                               checked={item.checked}
-                              onChange={(event) => handleCheckboxChange(tab.id, item.id)}
+                              onChange={(event) => handleCheckboxChange(i, index)}
                             >
                               {item.description}
                             </Checkbox>
@@ -839,7 +860,9 @@ const assignRolesOpner=(data)=>{
 
         <Modal.Footer>
           <button
-            onClick={() => setattachModal(false)}
+            onClick={() => {
+         getPermissions()
+              setattachModal(false)}}
             className="btn btn-danger"
           >
             Cancel
@@ -867,6 +890,7 @@ data={rolesWithoutIt}
         HideModal={() => setAssignRoleModal(false)}
         visible={assingRoleModal}
         selectedItem={mySelectedRole}
+        allRoles={roles}
       />
       <AssignRotaAndHoliday
         url={`${baseUrl}/mgmt/role/${selectedPermissionModal.id}/assign/leave-groups`}

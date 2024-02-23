@@ -60,24 +60,20 @@ console.log(value)
   const LoginSchema = Yup.object().shape({
     title: Yup.string().required("File Name is Required"),
     type: Yup.string().required("Please select Type"),
-    file: Yup.mixed().when("type", {
-      is: "file",
-      then: Yup.mixed().required("Please select a file"),
-      otherwise: Yup.mixed(),
-    }),
-    icon: Yup.mixed().when('type', {
-      is: 'file',
-      then: Yup.mixed().notRequired('Please select a Icon').nullable(),
-      otherwise: Yup.mixed()
-  }),
+    file: Yup.mixed().notRequired('Please select a Icon').nullable(),
+    icon: Yup.mixed().notRequired('Please select a Icon').nullable(),
   });
 
   const handleSubmit = (values, resetForm) => {
+    
+    if(values.type=="file" && item.file ==null && values.file==""){
+      return  toast.error("Please choose the file")
+    }
     enableLoading();
 
     console.log(values);
     let formData = new FormData();
-
+     
     formData.append("title", values.title);
     formData.append("type", values.type);
     formData.append('icon', values.icon ? values.icon : selectedFolder)

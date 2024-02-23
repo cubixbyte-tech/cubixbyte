@@ -11,7 +11,7 @@ export function RolesFormatter(
   cellContent,
   row,
   rowIndex,
-  { attachPermissions, openEditCustomerDialog, openDeleteCustomerDialog,user,assignRoles }
+  { attachPermissions, openEditCustomerDialog, openDeleteCustomerDialog,user,assignRoles,loading }
 ) {
   //console.log('ye row', row)
 
@@ -29,7 +29,7 @@ export function RolesFormatter(
         <button
           title="Attach Permissions"
           className="btn btn-primary"
-          // disabled={row.isLoading}
+          disabled={loading}
           onClick={() => attachPermissions(row, rowIndex)}
         >
           Permissions

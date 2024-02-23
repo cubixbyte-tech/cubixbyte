@@ -91,9 +91,6 @@ const EditDrawer = ({
   console.log("this is object", object)
   console.log("this is object", defColor)
 
-  const filterStartTime = timeArray.find((time) => time.value == object.rota_setting ? object.rota_setting.start_time : object.start_time)
-  const filterEndTime = timeArray.find((time) => time.value == object.rota_setting ? object.rota_setting.end_time : object.end_time)
-  console.log(filterEndTime, "here it is")
   const user = useSelector(state => state.user.user)
   const isInitialMount = useRef(true);
 
@@ -124,9 +121,9 @@ const EditDrawer = ({
   const [shiftDate, setShiftdate] = useState(object.date)
   const [tempshiftDate, setTempshiftDate] = useState('')
   // const [startTime, setstartTime] = useState(object.start ? object.start : new Date(currentDate1))
-  const [startTime, setstartTime] = useState(filterStartTime)
+  const [startTime, setstartTime] = useState()
   // const [endTime, setendTime] = useState(object.end ? object.end : new Date(currentDate2))
-  const [endTime, setendTime] = useState(filterEndTime == undefined ? { label: '12:00 am', value: '00:00:00' } : filterEndTime)
+  const [endTime, setendTime] = useState()
   const [isfullDay, setIsFullday] = useState(object.full_day == "1" ? true : false)
   const [hideShow, setHideShow] = useState(object.hide == "1" ? true : false)
 
@@ -159,6 +156,30 @@ const EditDrawer = ({
     const rescor = allUsers?.find((item) => item.id == object.user_id)
     console.log("allUsers", rescor)
 
+    const filterStartTime = timeArray.find((time) => {
+      if(object){
+        if(object.rota_setting){
+          return  time.value ==  object.rota_setting.start_time
+        }else{
+          return  time.value == object.start_time
+
+        }
+      }
+    })
+    const filterEndTime = timeArray.find((time) => {
+      if(object){
+        if(object.rota_setting){
+          return  time.value ==  object.rota_setting.end_time
+        }else{
+          return  time.value == object.end_time
+
+        }
+      }
+    })
+
+    // const filterEndTime = timeArray.find((time) => time.value == object.rota_setting !=null ? object.rota_setting?.end_time : object.end_time)
+    console.log(filterStartTime,"timesss")
+    console.log(filterEndTime,"timesss")
     setMydefUser(rescor)
     setSelectedDate(object.date);
     setstartTime(filterStartTime)
@@ -687,7 +708,7 @@ const EditDrawer = ({
 
                     </div>
                     <div className='d-flex align-items-center col-md-4'>
-                      <span>All day</span>
+                      <span>No End</span>
                       <Switch
                         checked={isfullDay}
                         defaultChecked={object.isfullDay}

@@ -14,6 +14,7 @@ import DeleteModal from "../../components/DeleteModal/DeleteModal";
 import { PremissionChecker } from "../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
 import Select from "react-select";
+import { FormControlLabel, Switch } from "@material-ui/core";
 
 
 function SettingModal({ open, onHide, reload, rotaId }) {
@@ -30,6 +31,8 @@ function SettingModal({ open, onHide, reload, rotaId }) {
   const [selectedObj, setSelectedObj] = useState({});
   const [error, setError] = useState(null);
   const [selectedElement, setSelectedElement] = useState(null);
+  const [isfullDay, setIsFullday] = useState(false);
+
   const [startTime, setstartTime] = useState({
     label: "9:00 am",
     value: "09:00:00",
@@ -193,8 +196,15 @@ function SettingModal({ open, onHide, reload, rotaId }) {
   const openEdit = (item) => {
     formik.setValues({
       title: item.title,
+      repeat: item.repeat,
     });
+    console.log(item,"editClick")
+  const gettingStart=  timeArray.find((ti)=>ti.value==item.start_time)
+  const gettingEnd=  timeArray.find((ti)=>ti.value==item.end_time)
+  setstartTime(gettingStart)
+  setendTime(gettingEnd)
     setSelectedObj(item);
+    setIsFullday(item.full_day);
     seteditModal(true);
   };
   const opendeleteModal = (id) => {
@@ -272,7 +282,15 @@ function SettingModal({ open, onHide, reload, rotaId }) {
         title: values.title,
         start_time: startTime.value,
         end_time: endTime.value,
-        repeat: values.repeat
+        repeat: values.repeat,
+        full_day: 0,
+
+      };
+      const dataToSend2 = {
+        title: values.title,
+        start_time: startTime.value,
+        repeat: values.repeat,
+        full_day: 1,
 
       };
 
@@ -285,7 +303,7 @@ function SettingModal({ open, onHide, reload, rotaId }) {
           "Content-Type": "application/json",
           Authorization: `Bearer ${authtoken}`,
         },
-        body: JSON.stringify(dataToSend),
+        body: JSON.stringify(!isfullDay ?  dataToSend : dataToSend2),
       })
         .then((res) => res.json())
         .then((data) => {
@@ -297,17 +315,29 @@ function SettingModal({ open, onHide, reload, rotaId }) {
             seteditModal(false);
             setError(null);
             resetForm();
+            setstartTime({label: "9:00 am",value: "09:00:00"})
+            setendTime({ label: "6:00 pm", value: "18:00:00",})
+            setIsFullday(false)
             setLoading(false);
-          } else if (!data.metadata.success) {
-            if (Array.isArray(data.metadata.message)) {
+          }else if (!data.metadata.success) {
+            setLoading(false);
+
+            if (toString.call(data.metadata.message) == "[object Object]") {
+              const errorMessageArray = Object.values(
+                data.metadata.message
+              ).flatMap((messages) => messages);
+              errorMessageArray.forEach((message) => toast.error(message));
+            } else if (toString.call(data.metadata.message) == "[object Array]") {
               Object.values(data.metadata.message).map((msg) => {
                 toast.error(msg);
               });
             } else {
               toast.error(data.metadata.message);
             }
-
+          } else {
+            toast.error(`Something went wrong`);
             setLoading(false);
+
           }
         })
         .catch((err) => {
@@ -417,7 +447,7 @@ function SettingModal({ open, onHide, reload, rotaId }) {
                   onMenuOpen={onMenuOpen}
                   className="MyDropdown"
                   classNamePrefix="MyDropdown"
-                  // isDisabled={isfullDay}
+                  isDisabled={isfullDay}
                   style={{ width: 120 }}
                   onChange={(e) => onChangeEndTime(e)}
                   options={timeArray}
@@ -448,6 +478,23 @@ function SettingModal({ open, onHide, reload, rotaId }) {
                   <div className="fv-help-block">{formik.errors.repeat}</div>
                 </div>
               ) : null}
+            </div>
+            <div className="col-md-6 mt-9">
+            <FormControlLabel
+                    value="start"
+                    control={
+                      <Switch
+                        checked={isfullDay}
+                        onChange={(check) => {
+                          console.log("Checking", check.target.checked);
+                          setIsFullday(check.target.checked);
+                        }}
+                        color="primary"
+                      />
+                    }
+                    label="No End"
+                    labelPlacement="start"
+                  />
             </div>
           </div>
         </form>

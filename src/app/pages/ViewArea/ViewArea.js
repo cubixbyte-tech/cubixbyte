@@ -509,7 +509,7 @@ const ViewArea = () => {
         {selectedFile.type == "page_builder" || selectedFile.type == "link" ? (
           <>
             <h4 className="text-center">{selectedFile.title}</h4>
-            <div class="iframe-container">
+            <div class="iframe-container" style={{overflowY:"scroll"}}>
               <div class="iframe-content">
                 {selectedFile.html_tags ? (
                   <div
