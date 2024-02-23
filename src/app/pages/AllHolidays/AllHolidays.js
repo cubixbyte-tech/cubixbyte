@@ -67,7 +67,7 @@ const AllHolidays = () => {
   const [oldDate, setOldDate] = useState("");
   const [selectedObj, setSelectedObj] = useState(null)
   const [confirmModel, setconfirmModel] = useState(false)
-
+  const [notiUser,setNotiUser]=useState()
   useEffect(() => {
     getAllBrands();
     getAllRoles();
@@ -636,17 +636,23 @@ const AllHolidays = () => {
 
     console.log("select?", found)
     console.log("user select", user)
-
+    setNotiUser(user)
     setSelectedObj(found)
     setconfirmModel(true)
   }
+  function convertToSimpleDate(timestamp) {
+    var date = new Date(timestamp);
+    
+    var simpleDate = date.toISOString().split('T')[0];
+    
+    return simpleDate;
+}
 
-
-
+console.log(selectedObj,"hasdhasdjkhsadkjsa")
 
   const onStatusChange = (status) => {
     setactionsLoading(true)
-    fetch(`${baseUrl}/mgmt/leave-applications/${selectedObj.leave_application_id}?_method=PUT`, {
+    fetch(`${baseUrl}/mgmt/leave-applications/${selectedObj.leave_application.id}?_method=PUT`, {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -666,9 +672,9 @@ const AllHolidays = () => {
               reloader()
               const extraData = {
                 type: 'accpet_leave',
-                userId: selectedObj.user_id
+                userId: notiUser.id
               }
-              SendNotifaction("Leave Status Updated", `Your ${selectedObj.type.name} updated to Approved. Your ${selectedObj.type.name} starts from ${selectedObj.start_date} and ended on ${selectedObj.end_date}`, selectedObj.user_id, '', extraData)
+              SendNotifaction("Leave Status Updated", `Your ${selectedObj.type.name} updated to Approved. Your ${selectedObj.type.name} starts from ${convertToSimpleDate(selectedObj.leave_application.start_date)} and ended on ${convertToSimpleDate(selectedObj.leave_application.end_date)}`, notiUser.id, '', extraData)
               setconfirmModel(false)
               // getLeaveDetails()
               // updateArray(status)

@@ -115,6 +115,7 @@ export function UserFormatter(
                 src={toAbsoluteUrl("/media/svg/icons/Devices/Display2.svg")} />
               </span>
             </a>
+            {PremissionChecker(user, "leave_application.apply_leave_application") ? (
             <a
               className="btn btn-icon btn-light btn-hover-info btn-sm ml-3"
               onClick={() => goToApplyLeave(row)}
@@ -125,6 +126,7 @@ export function UserFormatter(
                 src={toAbsoluteUrl("/media/svg/icons/Shopping/Settings.svg")} />
               </span>
             </a>
+            ) : null}
           {/* </OverlayTrigger> */}
         {/* ) : null} */}
       </>

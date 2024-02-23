@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Modal, Spinner } from "react-bootstrap";
 import { toast } from "react-hot-toast";
 import Select from "react-select";
@@ -7,12 +7,25 @@ const AssignRoleModal = ({ HideModal, visible, selectedItem, data,reload }) => {
   const authToken = localStorage.getItem("userToken");
   const [loading, setLoading] = useState(false);
   const [selectedItems, setSelectedItems] = useState([]);
+useEffect(() => {
+    setSelectedItems(selectedItem.children)
+}, [visible])
 
   const submit = () => {
-    // for(let i=0; i<data.length; i++){
-    //     item.children.some((i)=>i.id==selectedItem.id))
-    // }
     const getindexArray = selectedItems.map((i) => i.value);
+// console.log(selectedItems)
+//   const datameker=   allRoles.filter((items)=>
+//   {
+//     if(getindexArray.includes(items.id)){
+//         return  items;
+//     }
+//   }
+//   )
+//   console.log(datameker)
+//     for(let i=0; i<datameker.length; i++){
+//      const res=datameker[i].children?.some((i)=>i.id==selectedItem.id)
+//      return res
+//     }
     if (getindexArray.length > 0) {
         setLoading(true)
       fetch(

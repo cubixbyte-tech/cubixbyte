@@ -252,7 +252,7 @@ export default function AddUser({
                   {/* First Name */}
 
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>First Name</label>
+                    <label>First Name <span className="text-danger">*</span></label>
                     <Field
                       value={values.first_name}
                       name="first_name"
@@ -267,7 +267,7 @@ export default function AddUser({
                     />
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Last Name</label>
+                    <label>Last Name <span className="text-danger">*</span></label>
                     <Field
                       value={values.last_name}
                       name="last_name"
@@ -286,7 +286,7 @@ export default function AddUser({
                   {/* First Name */}
 
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label> User Name</label>
+                    <label> User Name <span className="text-danger">*</span></label>
                     <Field
                       value={values.username}
                       name="username"
@@ -297,7 +297,7 @@ export default function AddUser({
                     />
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label> Email Address</label>
+                    <label> Email Address <span className="text-danger">*</span></label>
                     <Field
                       value={values.email}
                       name="email"
@@ -312,7 +312,7 @@ export default function AddUser({
                   {/* First Name */}
 
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Contact number</label>
+                    <label>Contact number <span className="text-danger">*</span></label>
                     <Field
                       value={values.contact}
                       name="contact"
@@ -323,7 +323,7 @@ export default function AddUser({
                     />
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Street Address</label>
+                    <label>Street Address <span className="text-danger">*</span></label>
                     <Field
                       value={values.address}
                       name="address"
@@ -358,7 +358,7 @@ export default function AddUser({
                 </div>
                 <div className="form-group row">
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label> Emergency Contact Name</label>
+                    <label> Emergency Contact Name <span className="text-danger">*</span></label>
                     <Field
                       value={values.emergency_contact_name}
                       name="emergency_contact_name"
@@ -367,7 +367,7 @@ export default function AddUser({
                     />
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Emergency contact number</label>
+                    <label>Emergency contact number <span className="text-danger">*</span></label>
                     <Field
                       value={values.emergency_contact}
                       name="emergency_contact"
@@ -400,7 +400,7 @@ export default function AddUser({
                   {/* First Name */}
 
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Employment Start Date</label>
+                    <label>Employment Start Date <span className="text-danger">*</span></label>
                     <div>
                       {/* <DatePickerField
                         placeholderText="Select Start Date"
@@ -416,7 +416,7 @@ export default function AddUser({
                     </div>
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Role</label>
+                    <label>Role <span className="text-danger">*</span></label>
                     {/* old select */}
                     {/* <select
                                             onChange={(e) => onChangeRole(e.target.value)}
@@ -469,7 +469,7 @@ export default function AddUser({
                 </div>
                 <div className="row">
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Date of Birth</label>
+                    <label>Date of Birth <span className="text-danger">*</span></label>
                     <div>
                       <AntDatePicker
                         placeholderText="Select Date Of Birth"

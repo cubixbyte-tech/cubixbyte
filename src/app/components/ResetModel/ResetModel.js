@@ -1,6 +1,6 @@
 import { EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons';
 import { Button, Input, Space } from 'antd';
-import React from 'react'
+import React, { useState } from 'react'
 import { Modal, Spinner } from 'react-bootstrap';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
@@ -15,7 +15,7 @@ const ResetModel = ({
     userObj
 }) => {
     const [isLoading, setisLoading] = React.useState(false);
-
+    const [emailLoading,setEmailLoading]=useState(false)
     const authtoken = localStorage.getItem("userToken");
     
     const validationSchema = Yup.object().shape({
@@ -66,6 +66,37 @@ const ResetModel = ({
 
     }
 
+    const sendEmail = () => {
+        setEmailLoading(true)
+        fetch(`${baseUrl}/mgmt/send-password-reset-email/${userObj.email}`, {
+            method: 'GET',
+            headers: {
+                Authorization: `Bearer ${authtoken}`,
+            },
+        }).then(res => res.json())
+            .then((data) => {
+                if (data.metadata.success) {
+        setEmailLoading(false)
+                    toast.success(data.metadata.message)
+                    hideModel()
+
+                } else if (!data.metadata.success) {
+                    setEmailLoading(false)
+
+                    // if (Array.isArray(data.metadata.message)) {
+                    Object.values(data.metadata.message).map(msg => {
+                        toast.error(msg)
+                    })
+                    // } 
+
+                }
+            }).catch(err => {
+                setEmailLoading(false)
+                console.log(err);
+            })
+
+    }
+
 
     return (
         <Modal show={visible} animation >
@@ -99,9 +130,13 @@ const ResetModel = ({
                                             <Field  placeholder="Enter Confirm Password" as={Input.Password} name="password_confirmation" />
                                             <ErrorMessage name="password_confirmation" component="div" className="text-danger" />
                                         </div>
+                                        {emailLoading ? 
+                                         <div style={{display:"flex",justifyContent:"start"}}>
+                                           <Spinner animation='border' variant='dark'/>
+                                         </div> :
                                         <div className='mt-2 mb-2'>
-                                            <a style={{textDecoration:"underline"}}>Send reset password link</a>
-                                        </div>
+                                            <a onClick={sendEmail} style={{textDecoration:"underline"}}>Send reset password link</a>
+                                        </div>}
 
                                         <div className='text-right'>
                                            

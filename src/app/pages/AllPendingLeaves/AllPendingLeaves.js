@@ -258,6 +258,7 @@ export default function AllPendingLeaves({ reloader }) {
   }
 
 
+  console.log(selectedObj,"ehehehhehefsadfsdf")
 
   const onStatusChange = (status) => {
     setactionsLoading(true)

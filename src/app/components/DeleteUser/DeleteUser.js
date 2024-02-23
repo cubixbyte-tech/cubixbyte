@@ -27,6 +27,9 @@ const DeleteUser = ({
       };
     const cancelSub = (e) => {
         e.preventDefault()
+        if(!date){
+          return toast.error("Please select the Date")
+        }
         setLoading(true)
         fetch(`${baseUrl}/mgmt/delete/user/${id}/employment-end-date/${date}`, {
             method,

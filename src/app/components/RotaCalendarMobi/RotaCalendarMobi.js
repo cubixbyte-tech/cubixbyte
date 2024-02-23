@@ -394,24 +394,41 @@ function RotaCalendarMobi({ rotaId }) {
 
   const handleTiming = (selected) => {
     setValueOftitme(selected);
+    console.log(selected,"ya hy issue")
     setSelectedOption(selected.value);
-    if (selected.value === "Other") {
+    if (selected.value == "Other") {
       setShowTextBox(true);
+      setRotaSettingId(null)
     } else {
+      setIsFullday(selected.full_day);
       setShowTextBox(false);
       setRotaSettingId(selected.id)
       setstartTime({
         value: selected.start_time,
         label: convertTo12Hours(selected.start_time)
       })
-      setendTime({
-        label: convertTo12Hours(selected.end_time),
-        value: selected.end_time
-      })
+      if(selected.end_time){
+        setendTime({
+          label:convertTo12Hours(selected.end_time),
+          value: selected.end_time
+        })
+      }else{
+        setendTime({
+          label: "6:00 pm",
+          value: "18:00:00",
+        })
+      }
+     
+
       setRepeatValue({
         label: selected.repeat,
         value: selected.repeat
       })
+      setRepeat(selected.repeat);
+      if (selected.repeat == "never") {
+        setEndRepeat(false);
+      }
+     
 
     }
   };
@@ -1058,6 +1075,8 @@ function RotaCalendarMobi({ rotaId }) {
           setConfirmModal(false);
           setValueOftitme({});
           setRepeatValue({ label: "Never", value: "never" });
+          setShowTextBox(false);
+          setRotaSettingId(null)
 
           if (!draft) {
             selectedUsers.map((id) => {
@@ -2702,6 +2721,10 @@ function RotaCalendarMobi({ rotaId }) {
       return false;
     }
   };
+  const myReloader=()=>{
+    getAllTitle()
+    getRotaCalendar()
+  }
 
   return (
     <div className="">
@@ -3095,10 +3118,17 @@ function RotaCalendarMobi({ rotaId }) {
                   >
                     {" "}
                     {
-                      eventdata.original.rota_setting ?
-                      `${eventdata.original?.rota_setting?.start_time}-${eventdata.original?.rota_setting?.end_time}`
+                      eventdata.original.rota_setting !=null ?
+                      
+                      (
+                        eventdata.original.rota_setting?.full_day==1 ?
+                        `${eventdata.original?.rota_setting?.start_time}-No End`:
+                        `${eventdata.original?.rota_setting?.start_time}-${eventdata.original?.rota_setting?.end_time}`
+
+                      )
+                    
                       :
-                      eventdata.allDay
+                      eventdata.original?.allDay 
                       ? `${eventdata?.original?.start_time}-No End`
                       : `${eventdata?.start}-${eventdata.end}`
                     }
@@ -3918,7 +3948,7 @@ function RotaCalendarMobi({ rotaId }) {
         onHide={() => {
           setSettingmodal(false)
         }}
-        reload={() => getRotaCalendar()}
+        reload={() => myReloader()}
       // onOk={() => formik.handleSubmit()}
       // reload={getRotaGroups}
       />
