@@ -1109,8 +1109,10 @@ function RotaCalendarMobi({ rotaId }) {
           } else {
             toast.error(data.metadata.message);
           }
+          setEndRepeatDate("");
           setAddLoading(false);
         } else {
+          setEndRepeatDate("");
           toast.error(`Something went wrong`);
           setAddLoading(false);
         }
