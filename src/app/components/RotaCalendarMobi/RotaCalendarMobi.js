@@ -2081,6 +2081,17 @@ function RotaCalendarMobi({ rotaId }) {
     { label: "11:30 pm", value: "23:30:00" },
   ];
 
+  function removeSeconds(timeStr) {
+    // Split the time string into hours, minutes, and seconds
+    var parts = timeStr.split(':');
+    
+    // Remove the seconds part
+    var timeWithoutSeconds = parts.slice(0, -1).join(':');
+    
+    return timeWithoutSeconds;
+}
+
+
   function isBetweenStartAndEnd(startDate, endDate) {
     var currentDate = new Date();
     startDate = new Date(startDate);
@@ -2810,6 +2821,7 @@ function RotaCalendarMobi({ rotaId }) {
             </div>
           ) : (
             <button
+              disabled={updateOflineShift.length>0 || copyDataForapi.length>0 ?false :true}
               style={{ width: "150px" }}
               onClick={HandleOfilineShifts}
               className="btn btn-primary"
@@ -3124,15 +3136,15 @@ function RotaCalendarMobi({ rotaId }) {
                       
                       (
                         eventdata.original.rota_setting?.full_day==1 ?
-                        `${eventdata.original?.rota_setting?.start_time}-No End`:
-                        `${eventdata.original?.rota_setting?.start_time}-${eventdata.original?.rota_setting?.end_time}`
+                        `${removeSeconds(eventdata.original?.rota_setting?.start_time)}-No End`:
+                        `${removeSeconds(eventdata.original?.rota_setting?.start_time)}-${removeSeconds(eventdata.original?.rota_setting?.end_time)}`
 
                       )
                     
                       :
                       eventdata.original?.allDay 
-                      ? `${eventdata?.original?.start_time}-No End`
-                      : `${eventdata?.start}-${eventdata.end}`
+                      ? `${removeSeconds(eventdata?.original?.start_time)}-No End`
+                      : `${removeSeconds(eventdata?.start)}-${removeSeconds(eventdata.end)}`
                     }
                     
                     {/* {eventdata?.original?.user_on_leave ? "(On Holiday)" : ""} */}

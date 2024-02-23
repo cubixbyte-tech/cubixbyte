@@ -23,7 +23,7 @@ export function RolesFormatter(
           // disabled={row.isLoading}
           onClick={() => assignRoles(row)}
         >
-          Assign Roles
+         Assign Hierarchy
         </button>
       {PremissionChecker(user,"role.permission_list") ? (
         <button
