@@ -61,6 +61,7 @@ const DeleteModal = ({
         <>
         {contextHolder}
         <Modal
+          onHide={HideModal}
             centered
             show={visible}>
             <Modal.Header>
