@@ -263,6 +263,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [copyOflineLoading, setCopyOflineLoading] = useState(false);
   const [updateOflineShift, setUpdateOflineShift] = useState([]);
   const [rotaSettingId, setRotaSettingId] = useState(null)
+  const [deleteDraftModal,setdeleteDraftModal]=useState(false)
   useEffect(() => {
     getRotaCalendar();
     getAllUsers();
@@ -2030,6 +2031,7 @@ function RotaCalendarMobi({ rotaId }) {
     }
   };
 
+  console.log(eventList,"hahdhasdsad")
   const timeArray = [
     { label: "12:00 am", value: "00:00:00" },
     { label: "0:30 am", value: "00:30:00" },
@@ -2082,13 +2084,11 @@ function RotaCalendarMobi({ rotaId }) {
   ];
 
   function removeSeconds(timeStr) {
-    // Split the time string into hours, minutes, and seconds
-    var parts = timeStr.split(':');
+    // var parts = timeStr.split(':');
     
-    // Remove the seconds part
-    var timeWithoutSeconds = parts.slice(0, -1).join(':');
+    // var timeWithoutSeconds = parts.slice(0, -1).join(':');
     
-    return timeWithoutSeconds;
+    return timeStr;
 }
 
 
@@ -2840,6 +2840,14 @@ function RotaCalendarMobi({ rotaId }) {
               Delete Shifts
             </button>
           ) : null}
+            <button
+              style={{ width: "150px" }}
+              onClick={()=>setdeleteDraftModal(true)}
+              className="btn btn-danger"
+              disabled={Oflinemode}
+            >
+              Delete All Draft
+            </button>
           {PremissionChecker(user, "rota_shift.create") ? (
             <button
               style={{ width: "150px" }}
@@ -3916,6 +3924,14 @@ function RotaCalendarMobi({ rotaId }) {
         reload={() => getTemplates()}
         url={`${baseUrl}/mgmt/rota-shift-templates/${templateId}`}
       />
+       <DeleteModal
+        HideModal={() => setdeleteDraftModal(false)}
+        visible={deleteDraftModal}
+        // id={SelectedId}
+        method="DELETE"
+        reload={() => getRotaCalendar()}
+        url={`${baseUrl}/mgmt/rota/${rotaId}/delete-all-draft-shifts`}
+      />
       <DeleteShift
         HideModal={() => setDeleteShiftModal(false)}
         visible={deleteShiftModal}
@@ -3956,6 +3972,7 @@ function RotaCalendarMobi({ rotaId }) {
         open={deleteConfirmation}
         close={() => setDeleteConfirmation(false)}
       />
+     
       <SettingModal
         open={settingmodal}
         rotaId={rotaId}
