@@ -1,168 +1,273 @@
 import React from "react";
 import { Modal, Spinner } from "react-bootstrap";
 import { useState } from "react";
-import { Formik, Form, Field, ErrorMessage, } from "formik";
+import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import { toast } from "react-hot-toast";
 import { baseUrl } from "../../../services/config";
-import { Checkbox, Divider } from 'antd';
+import { Checkbox, Divider } from "antd";
 // import ReactQuill from "react-quill";
 // import "react-quill/dist/quill.snow.css";
+import Tabs from "@material-ui/core/Tabs";
+import Tab from "@material-ui/core/Tab";
 import { Input } from "../../../_metronic/_partials/controls";
 import { useEffect } from "react";
-import { useParams } from 'react-router-dom'
+import { useParams } from "react-router-dom";
 import { PremissionChecker } from "../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
-const AssignedModal2 = ({ visible, closeModel, item, reload,users }) => {
-const [usersList,setUsersList]=useState([])
-const authtoken = localStorage.getItem("userToken");
-const params = useParams()
+const AssignedModal2 = ({ visible, closeModel, item, reload, users }) => {
+  const [usersList, setUsersList] = useState([]);
+  const authtoken = localStorage.getItem("userToken");
+  const params = useParams();
 
-const { id, groupname } = params
-const user = useSelector(state => state.user.user)
-const [loading,setloading]=useState(false)
-const [assignedLoading,setAssignedLoading]=useState(false)
-useEffect(() => {
-  getUsers()
-}, [item])
+  const { id, groupname } = params;
+  const user = useSelector((state) => state.user.user);
+  const [loading, setloading] = useState(false);
+  const [assignedLoading, setAssignedLoading] = useState(false);
+  const [secondUserList, setSecondUserList] = useState([]);
+  useEffect(() => {
+    getUsers();
+  }, [item]);
+  const [value, setValue] = React.useState(0);
 
-const getUsers = () => {
-  setloading(true)
-  fetch(`${baseUrl}/mgmt/staff-areas/${id}/assigned-users`, {
-      method: 'GET',
-      headers: {
-          Authorization: `Bearer ${authtoken}`,
-
-      }
-  }).then(res => res.json())
-      .then((data) => {
-  getAssignedUsers(data.payload,item.id)
-
-      }).catch(err => {
-          console.log(err);
-      })
-}
-
-const getAssignedUsers = (array, id) => {
-  
-  fetch(`${baseUrl}/mgmt/folder/${id}/assigned-users`, {
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+  };
+  const getUsers = () => {
+    setloading(true);
+    fetch(`${baseUrl}/mgmt/staff-areas/${id}/assigned-users`, {
       method: "GET",
       headers: {
-          // Accept: "application/json",
-          // "Content-Type": "application/json",
-          Authorization: `Bearer ${authtoken}`,
+        Authorization: `Bearer ${authtoken}`,
       },
-  })
+    })
       .then((res) => res.json())
-
       .then((data) => {
-
-          console.log(data.payload, "this is yrr")
-          let dummy = []
-          for (let i = 0; i < data.payload.length; i++) {
-              dummy[i] = data.payload[i].id
-          }
-          console.log(dummy,"this is dummy")
-          // console.log(array,"yaha per userlist")
-          // let arr=[70,21]
-          let checkboxes = array;
-          array.map((item, index) => {
-              if (dummy.includes(item.id)) {
-                  item["checked"] = true;
-                  item["selected"] = true;
-                  checkboxes[index] = item;
-              } else {
-                  item["checked"] = false;
-                  item["selected"] = false;
-                  checkboxes[index] = item;
-              }
-          });
-          console.log(checkboxes, "checkbox")
-          setUsersList(checkboxes)
-          setloading(false)
-
-
+      
+        getAssignedUsers(data.payload, item.id);
       })
       .catch((err) => {
-        setloading(false)
-          console.log(err);
+        console.log(err);
       });
-};
+  };
+ 
+  const getAssignedUsers = (users, id) => {
+    let array = [...users]; // Make a copy of the users array
+    fetch(`${baseUrl}/mgmt/folder/${id}/assigned-users`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${authtoken}`,
+        },
+      })
+      .then((res) => res.json())
+      .then((data) => {
+        console.log(data.payload, "this is yrr");
+        let dummy = data.payload.map(item => item.id); // Extract ids from data.payload
+        console.log(dummy, "this is dummy");
+        let checkboxes = array.map(item => ({ ...item })); // Create a copy of array
+        checkboxes.forEach((item, index) => {
+          if (dummy.includes(item.id)) {
+            item.checked = true;
+            item.selected = true;
+          } else {
+            item.checked = false;
+            item.selected = false;
+          }
+        });
+        setUsersList(checkboxes);
+        changinMyData([...checkboxes]); // Pass a copy of checkboxes to avoid mutation
+        setloading(false);
+      })
+      .catch((err) => {
+        setloading(false);
+        console.log(err);
+      });
+  };
+  const changinMyData = (users) => {
+    let myAllusers = [...users.map(user => ({...user}))]; // Create a deep copy of the users array
+    console.log(myAllusers, "myUsers");
+  
+    if (item.files.length > 0) {
+      let arr = [];
+      item.files.forEach((fi) => {
+        let dummy = [];
+        fi.users.forEach((u) => dummy.push(u.id)); 
+  
+        let updatedUsers = myAllusers.map((item) => {
+          if (dummy.includes(item.id)) {
+            return { ...item, checked: true, selected: true }; 
+          } else {
+            return { ...item, checked: false, selected: false  }; 
+          }
+        });
+  
+        arr.push({ fileId: fi.id, users: updatedUsers });
+      });
+  
+      console.log(arr, "dd=>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+      setSecondUserList(arr);
+    }
+  };
+  function TabPanel(props) {
+    const { children, value, index, ...other } = props;
 
-const handleCheckboxChange = (itemId) => {
-  setUsersList(prevData => {
+    return (
+      <div
+        role="tabpanel"
+        hidden={value !== index}
+        id={`simple-tabpanel-${index}`}
+        aria-labelledby={`simple-tab-${index}`}
+        {...other}
+      >
+        {value === index && <div className="row">{children}</div>}
+      </div>
+    );
+  }
+
+  const handleCheckboxChange = (itemId) => {
+    setUsersList((prevData) => {
       const newData = [...prevData];
-      const itemIndex = newData.findIndex(item => item.id === itemId);
+      const itemIndex = newData.findIndex((item) => item.id === itemId);
       newData[itemIndex].checked = !newData[itemIndex].checked;
       return newData;
-  });
-};
+    });
+  };
 
-
-
-const handleCheckAllChange = (event) => {
-  setUsersList(prevData => {
+  const handleCheckboxChange2 = (parentIndex,childIndex) => {
+    setSecondUserList((prevData) => {
       const newData = [...prevData];
-      newData.forEach(item => item.checked = event.target.checked);
+      newData[parentIndex].users[childIndex].checked = !newData[parentIndex]
+        .users[childIndex].checked;
       return newData;
-  });
-};
+    });
+  };
 
+  const handleCheckAllChange = (event) => {
+    setUsersList((prevData) => {
+      const newData = [...prevData];
+      newData.forEach((item) => (item.checked = event.target.checked));
+      return newData;
+    });
+  };
 
+  const assignUsersToGroup = () => {
+    let filterdUsers = usersList.filter((item) => item.checked == true);
+    let ids = filterdUsers.map((item) => item.id);
+    if (ids.length == 0) {
+      toast.error("Please Select At Least 1 User");
+      return;
+    }
+    setAssignedLoading(true);
 
-
-const assignUsersToGroup = () => {
- 
-
-  let filterdUsers = usersList.filter(item => item.checked == true)
-  let ids = filterdUsers.map(item => item.id)
-  if(ids.length==0){
-    toast.error("Please Select At Least 1 User")
-   return
-  }
-  setAssignedLoading(true)
-
-
-  let formData = new FormData()
-  for (let i = 0; i < filterdUsers.length; i++) {
+    let formData = new FormData();
+    for (let i = 0; i < filterdUsers.length; i++) {
       formData.append(`user_ids[${i}]`, ids[i]);
-  }
+    }
 
-  fetch(`${baseUrl}/mgmt/folder/${item.id}/assign-users`, {
-      method: 'POST',
+    fetch(`${baseUrl}/mgmt/folder/${item.id}/assign-users`, {
+      method: "POST",
       headers: {
-
-          Authorization: `Bearer ${authtoken}`,
+        Authorization: `Bearer ${authtoken}`,
       },
-      body: formData
-  }).then(res => res.json())
+      body: formData,
+    })
+      .then((res) => res.json())
       .then((data) => {
-          if (data.metadata.success) {
-              toast.success(data.metadata.message)
-              setAssignedLoading(false)
-              closeModel()
-          } else if (!data.metadata.success) {
-            if (toString.call(data.metadata.message) == "[object Array]") {
-        
-              Object.values(data.metadata.message).map(msg => {
-                toast.error(msg)
-              })
-            } else {
-              toast.error(data.metadata.message)
-            }
-            setAssignedLoading(false)
-          } 
-          // else {
-          //     toast.error(`At Least One User Is Required`)
-          //     setAssignLoading(false)
+        if (data.metadata.success) {
+          assignUsersToFiles()
+          // toast.success(data.metadata.message);
+          // setAssignedLoading(false);
+          // closeModel();
+        } else if (!data.metadata.success) {
+          if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(data.metadata.message);
+          }
+          setAssignedLoading(false);
+        }
+        // else {
+        //     toast.error(`At Least One User Is Required`)
+        //     setAssignLoading(false)
 
-          // }
-      }).catch(err => {
-  setAssignedLoading(false)
-          console.log(err)
-
+        // }
       })
-}
+      .catch((err) => {
+        setAssignedLoading(false);
+        console.log(err);
+      });
+  };
+
+  const assignUsersToFiles = () => {
+    let arr=[]
+   secondUserList.map((fi)=>{
+    const userIds=[]
+    fi.users.filter((use)=>{
+        if(use.checked == true){
+          userIds.push(use.id)
+        }
+      })
+     arr.push({file_id:fi.fileId,user_ids:userIds})
+    });
+
+    console.log(arr,"????????????????")
+
+ 
+    setAssignedLoading(true);
+
+  
+
+    fetch(`${baseUrl}/mgmt/assign-users-to-files`, {
+      method: "POST",
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${authtoken}`,
+      },
+      body: JSON.stringify({data_array:arr}),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.metadata.success) {
+          toast.success(data.metadata.message);
+          reload()
+          setAssignedLoading(false);
+          closeModel();
+        } else if (!data.metadata.success) {
+          if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(data.metadata.message);
+          }
+          setAssignedLoading(false);
+        }
+      
+      })
+      .catch((err) => {
+        setAssignedLoading(false);
+        console.log(err);
+      });
+  };
+
+  const handleSingleCheckAll = (index, event) => {
+    console.log(event.target.checked, "this is working");
+    setSecondUserList((prevData) => {
+      const newData = [...prevData];
+      newData.forEach((parent, ind) => {
+        if (index == ind) {
+          parent.users = parent?.users?.map((item) => ({
+            ...item,
+            checked: event.target.checked,
+          }));
+        } else {
+        }
+      });
+      return newData;
+    });
+  };
   return (
     <Modal
       show={visible}
@@ -174,65 +279,120 @@ const assignUsersToGroup = () => {
       <Modal.Header closeButton={true}>
         <Modal.Title>Assign Users</Modal.Title>
       </Modal.Header>
-    
-            <Modal.Body>
 
-              {
-                loading?
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center'
-              }}>
-                  <Spinner animation='border' />
-              </div>
-                
-                :
-                <>
-                          <Checkbox checked={usersList.every(item => item.checked === true)} onChange={handleCheckAllChange}>Check All</Checkbox>
+      <Modal.Body>
+        {loading ? (
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Spinner animation="border" />
+          </div>
+        ) : (
+          <>
+            <Checkbox
+              checked={usersList.every((item) => item.checked === true)}
+              onChange={handleCheckAllChange}
+            >
+              Check All
+            </Checkbox>
 
-<Divider />
-<div
-    style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-
-    }}
->
-    {
-        usersList.map((user, i) => (
-            <div style={{ width: '25%' }}>
-
-                <Checkbox checked={user.checked} onChange={(event) => handleCheckboxChange(user.id)}>{user.username}</Checkbox>
+            <Divider />
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+              }}
+            >
+              {usersList.map((user, i) => (
+                <div style={{ width: "25%" }}>
+                  <Checkbox
+                    checked={user.checked}
+                    onChange={(event) => handleCheckboxChange(user.id)}
+                  >
+                    {user.username}
+                  </Checkbox>
+                </div>
+              ))}
             </div>
-        ))
-    }
+            <Divider />
+            <div className="mb-2">
+              <h4>Files</h4>
+            </div>
+            <Divider />
 
-</div>
+            <Tabs
+              variant="scrollable"
+              scrollButtons="auto"
+              value={value}
+              onChange={handleChange}
+              aria-label="simple tabs example"
+            >
+              {item.files.length &&
+                item.files.map((tab, i) => <Tab label={tab.title} key={i} />)}
+            </Tabs>
+            {secondUserList.map((item, i) => (
+              <TabPanel value={value} index={i}>
+                <Divider />
+                <div style={{ padding: "0px 13px" }}>
+                  <Checkbox
+                    checked={secondUserList[i]?.users?.every(
+                      (item) => item.checked === true
+                    )}
+                    onChange={(event) => handleSingleCheckAll(i, event)}
+                  >
+                    Check All
+                  </Checkbox>
+                </div>
 
-                </>
-              }
-  
-            </Modal.Body>
-            <Modal.Footer>
-            <div onClick={closeModel} className="btn btn-danger ml-2">
-                Close
-              </div>
+                <Divider />
+                <div
+                  style={{
+                    padding: "0px 13px",
+                    width: "100%",
+                    display: "flex",
+                    flexWrap: "wrap",
+                  }}
+                >
+                  {item.users.map((user, index) => (
+                    <div style={{ width: "25%" }}>
+                      <Checkbox
+                        checked={user.checked}
+                        onChange={(event) => handleCheckboxChange2(i, index)}
+                      >
+                        {user.username}
+                      </Checkbox>
+                    </div>
+                  ))}
+                </div>
+              </TabPanel>
+            ))}
+          </>
+        )}
+      </Modal.Body>
+      <Modal.Footer>
+        <div onClick={closeModel} className="btn btn-danger ml-2">
+          Close
+        </div>
 
-              {
-               PremissionChecker(user, 'folder.assign_user') ?
-              <button
-                onClick={assignUsersToGroup}
-                className="btn btn-primary"
-                disabled={assignedLoading}
-              >
-                Assign
-              </button>:''}
-              
-              {/* <button onClick={closeModel} className="btn btn-danger">Close</button> */}
-            </Modal.Footer>
-      </Modal>
-    
+        {PremissionChecker(user, "folder.assign_user") ? (
+          <button
+            onClick={assignUsersToGroup}
+            className="btn btn-primary"
+            disabled={assignedLoading}
+          >
+            Assign
+          </button>
+        ) : (
+          ""
+        )}
+
+        {/* <button onClick={closeModel} className="btn btn-danger">Close</button> */}
+      </Modal.Footer>
+    </Modal>
   );
 };
 

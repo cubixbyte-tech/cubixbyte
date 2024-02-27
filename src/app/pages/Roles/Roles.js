@@ -561,6 +561,26 @@ const assignRolesOpner=(data)=>{
       return newData;
     });
   };
+  const handleSingleCheckAll = (index,event) => {
+    console.log(event.target.checked,"this is working")
+    setList((prevData) => {
+      const newData = [...prevData];
+
+      // Update the checked status for all checkboxes
+      newData.forEach((parent,ind) => {
+        if(index==ind){
+          parent.data = parent?.data?.map((item) => ({
+            ...item,
+            checked: event.target.checked,
+          }));
+        }else{
+          parent.data
+        }
+      });
+
+      return newData;
+    });
+  };
 
   const convertToIndexArray = (array) => {
     const dummy = array.map((item, i) => {
@@ -833,6 +853,17 @@ const assignRolesOpner=(data)=>{
               {
                 list.map((tab, i) => (
                   <TabPanel value={value} index={i}>
+                    <div className="col-md-4">
+                    <Checkbox
+                              style={{ paddingRight: "30px", paddingTop: "5px" }}
+                              className="givingspace"
+                              checked={list[i]?.data?.every((item) => item.checked === true)}
+                              onChange={(event) => handleSingleCheckAll(i,event)}
+                            >
+                              Check All
+                            </Checkbox>
+                    </div>
+                     
                     {
                       tab?.data?.map((item,index) => (
                         <div className="col-md-4">

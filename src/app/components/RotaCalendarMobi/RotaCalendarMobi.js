@@ -2087,8 +2087,7 @@ function RotaCalendarMobi({ rotaId }) {
     // var parts = timeStr.split(':');
     
     // var timeWithoutSeconds = parts.slice(0, -1).join(':');
-    
-    return timeStr;
+   return timeStr.substring(0, 5);
 }
 
 
@@ -2735,6 +2734,7 @@ function RotaCalendarMobi({ rotaId }) {
     }
   };
   const myReloader=()=>{
+    setSettingmodal(false)
     getAllTitle()
     getRotaCalendar()
   }

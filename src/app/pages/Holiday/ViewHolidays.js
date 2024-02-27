@@ -341,7 +341,7 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
   }
   // console.log(dataSearch2,"datasearch")
 
-
+  const CustomerStatusCssClasses = ["info", "success", "danger", ""];
   return (
     <div>
       <Toaster />
@@ -513,7 +513,8 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
                               <div className="col px-8 py-6 mr-8" style={{ marginLeft: "20px" }}>
                                 <div className="font-size-sm text-muted font-weight-bold">Status:</div>
                                 <div className="font-size-h6 font-weight-bolder  ml-5">
-                                  {item.status}
+                                <span className={`label label-xl label-inline label-light-${CustomerStatusCssClasses[item.status=="PENDING" ? 0  :item.status=="APPROVED" ? 1 : 2]}`}>{item.status}</span>
+                                  {/* {item.status} */}
                                 </div>
                               </div>
                             </div>

@@ -831,6 +831,7 @@ const ViewArea = () => {
           closeModel={() => setAssignedModal(false)}
           visible={assignedModal}
           users={usersList}
+          reload={getFolders}
           item={selectedObject}
         />
       )}
@@ -839,6 +840,7 @@ const ViewArea = () => {
           closeModel={() => setAssignedModal2(false)}
           visible={assignedModal2}
           users={usersList}
+          reload={getFolders}
           item={selectedObject2}
         />
       )}

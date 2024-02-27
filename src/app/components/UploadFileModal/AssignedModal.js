@@ -139,6 +139,7 @@ const assignUsersToGroup = () => {
       .then((data) => {
           if (data.metadata.success) {
               toast.success(data.metadata.message)
+              reload()
               setAssignedLoading(false)
               closeModel()
           } else if (!data.metadata.success) {

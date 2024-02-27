@@ -309,6 +309,7 @@ function SettingModal({ open, onHide, reload, rotaId }) {
         .then((data) => {
           if (data.metadata.success) {
             toast.success(data.metadata.message);
+            onHide()
             getAllTitle();
             // setTitle('');
             reload();
@@ -319,6 +320,7 @@ function SettingModal({ open, onHide, reload, rotaId }) {
             setendTime({ label: "6:00 pm", value: "18:00:00",})
             setIsFullday(false)
             setLoading(false);
+           
           }else if (!data.metadata.success) {
             setLoading(false);
 
