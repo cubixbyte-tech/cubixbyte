@@ -574,7 +574,6 @@ const assignRolesOpner=(data)=>{
             checked: event.target.checked,
           }));
         }else{
-          parent.data
         }
       });
 
