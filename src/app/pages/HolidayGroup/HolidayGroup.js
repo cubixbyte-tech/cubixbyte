@@ -24,7 +24,7 @@ const HolidayGroup = () => {
     const [deleteModal, setdeleteModal] = useState(false)
     const [loading, setLoading] = useState(false);
     const [editModal, setEditModal] = useState(false);
-
+  const   [currentId,setCurrentId]=useState("")
     // init values
     const initialValues = {
         name: '',
@@ -84,6 +84,7 @@ const HolidayGroup = () => {
             }
         }).then((res) => res.json())
             .then((resp) => {
+                setCurrentId(resp.payload[0].id)
                 // const modifiedUsers = resp.payload.users.map(user => ({
                 //     ...user,
                 //     color: getColor()
@@ -184,10 +185,14 @@ const HolidayGroup = () => {
         setdeleteModal(true)
     }
 
+    const callBackFun=(id)=>{
+        setCurrentId(id)
+    }
+
 
     return (
         <>
-            <AllHolidays />
+            <AllHolidays groupsId={currentId} />
             <Card>
                 <CardHeader title="Holiday Groups">
                     <CardHeaderToolbar>
@@ -209,6 +214,7 @@ const HolidayGroup = () => {
                             {
                                 data && data.map((item, i) => (
                                     <HolidayGroupCard
+                                    callBackFun={callBackFun}
                                         item={item}
                                         loading={isLoading}
                                         refresh={reloadGroup}

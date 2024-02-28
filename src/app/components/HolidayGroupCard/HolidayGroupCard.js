@@ -42,7 +42,8 @@ const HolidayGroupCard = ({
     item,
     onEditClick,
     onDeleteClick,
-    refresh
+    refresh,
+    callBackFun
 }) => {
 
     const classes = useStyles();
@@ -120,9 +121,10 @@ console.log(item,"this is")
 
     const user = useSelector(state => state.user.user)
 
-    const gotToCalendar = (url) => {
-        if(PremissionChecker(user,'staff_area.list')){
-            history.push(url)
+    const gotToCalendar = (id) => {
+        if(PremissionChecker(user,'leave_calendar.show')){
+            callBackFun(id)
+            // history.push(url)
 
         }else{
             toast.error("Do Not Have Permission")
@@ -138,7 +140,8 @@ console.log(item,"this is")
             }}
             cover={
                 <img
-                    onClick={() => gotToCalendar(`/group/${item.id}/${item.name}`)}
+                    // onClick={() => gotToCalendar(`/group/${item.id}/${item.name}`)}
+                    onClick={() => gotToCalendar(item.id)}
                     alt="example"
                     src="https://app.connecteam.com/images/categories/shift-scheduler/calendar-icon@2x.svg"
                 />

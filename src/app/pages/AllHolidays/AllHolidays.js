@@ -34,7 +34,7 @@ import { PremissionChecker } from "../../../services/PremissionChecker";
 import pendingLogo from './vvvvv.png'
 import { SendNotifaction } from "../../../services/SendNotifaction";
 
-const AllHolidays = () => {
+const AllHolidays = ({groupsId}) => {
 
   const authtoken = localStorage.getItem("userToken");
 
@@ -153,12 +153,13 @@ const AllHolidays = () => {
 
     console.log("useefff?????", enddate);
 
-    let url = `${baseUrl}/mgmt/leave-calendar`;
+    // let url = `${baseUrl}/mgmt/leave-calendar`;
+  let url=  `${baseUrl}/mgmt/leave-group/${groupsId}/leave-calendar`
     setOldLink(url);
     setOldDate(enddate);
     getHolidaysCalendar(enddate, url);
     getLeavesTypes();
-  }, []);
+  }, [groupsId]);
 
   const getLeavesTypes = () => {
     fetch(`${baseUrl}/asset/leave-types`)
