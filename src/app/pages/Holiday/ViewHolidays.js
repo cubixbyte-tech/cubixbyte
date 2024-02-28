@@ -635,7 +635,7 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
                         </div>
                         <div className="col px-8 py-0 rolequie mt-2">
                           <div className="font-size-sm text-muted font-weight-bold">
-                            Remaining Leaves
+                            Total Leaves
                           </div>
                           <div className="d-flex font-size-h5 font-weight-bolder">
                             <div>
@@ -653,6 +653,23 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
 
 
 
+                        </div>
+                        <div className="col px-8 py-0 rolequie">
+                          <div className="font-size-sm text-muted font-weight-bold">
+                          Used Leaves
+                          </div>
+                          <div className="font-size-h5 font-weight-bolder">
+                            {remaingLeaves?.used_leaves}
+                          </div>
+                        </div>
+
+                        <div className="col px-8 py-0 rolequie">
+                          <div className="font-size-sm text-muted font-weight-bold">
+                          Remaining Leaves
+                          </div>
+                          <div className="font-size-h5 font-weight-bolder">
+                            {remaingLeaves?.remaining_leaves}
+                          </div>
                         </div>
 
 
