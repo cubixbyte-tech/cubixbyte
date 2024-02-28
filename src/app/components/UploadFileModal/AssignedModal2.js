@@ -154,7 +154,8 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users }) => {
     let filterdUsers = usersList.filter((item) => item.checked == true);
     let ids = filterdUsers.map((item) => item.id);
     if (ids.length == 0) {
-      toast.error("Please Select At Least 1 User");
+      assignUsersToFiles()
+      // toast.error("Please Select At Least 1 User");
       return;
     }
     setAssignedLoading(true);
@@ -293,6 +294,11 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users }) => {
           </div>
         ) : (
           <>
+          <div className="mb-2">
+              <h4>Folder</h4>
+            </div>
+            <Divider />
+
             <Checkbox
               checked={usersList.every((item) => item.checked === true)}
               onChange={handleCheckAllChange}

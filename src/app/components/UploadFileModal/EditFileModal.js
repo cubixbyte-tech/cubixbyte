@@ -289,6 +289,46 @@ console.log(value)
                   formats={null}
                   theme="snow" value={value} onChange={setValue} />
               )}
+                                  {item.type == "file" ? (
+                                  <>
+                                   <div className='col-md-12'>
+                                 <p>Previous File</p>
+                                </div>
+                                   <div>
+            {item?.file?.type == "application/msword" ||
+            item?.file?.type ==
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
+            item?.file?.type == "text/csv" ||
+            item?.file?.type == "application/vnd.ms-excel" ||
+            item?.file?.type ==
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ? (
+              <div>
+                <object
+                  data={`https://docs.google.com/gview?url=${encodeURIComponent(
+                    item?.file?.url
+                  )}&embedded=true`}
+                  title="Document Viewer"
+                  height="150px"
+                />
+
+              </div>
+            ) : (
+           
+
+              <object
+                height="150px"
+                type={item?.file?.type}
+                // sandbox="allow-same-origin allow-scripts allow-forms"
+                data={item?.file?.url}
+              ></object>
+            )}
+       
+          </div>
+          <Divider/>
+
+                                  </>
+         
+        ) : null}
         <div className='col-md-12 col-sm-12 col-lg-12'>
                                 <div className="form-group">
                                     <label htmlFor="link">File Icon:</label>
@@ -307,7 +347,9 @@ console.log(value)
                                     <ErrorMessage name="icon" component="div" className="text-danger" />
                                 </div>
                             </div>
+                           
 
+            
 
                             
                               <div className='col-md-12'>
