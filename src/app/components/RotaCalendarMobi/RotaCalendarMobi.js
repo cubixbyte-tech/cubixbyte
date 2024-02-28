@@ -68,6 +68,7 @@ import DeleteRecureModal from "../DeleteRecureModal/DeleteRecureModal";
 import { RiWifiOffLine } from "react-icons/ri";
 import { Spinner } from "react-bootstrap";
 import SettingModal from "../settingmodal/SettingModal";
+import DeleteDraftModal from "../DeleteModal/DeleteDraftModal";
 
 const { Option } = AntSelect;
 const { TextArea } = Input;
@@ -2084,10 +2085,14 @@ function RotaCalendarMobi({ rotaId }) {
   ];
 
   function removeSeconds(timeStr) {
-    // var parts = timeStr.split(':');
-    
-    // var timeWithoutSeconds = parts.slice(0, -1).join(':');
-   return timeStr.substring(0, 5);
+    console.log(timeStr,"ya hy all time ssdsdsd")
+   const response= timeArray.find((item)=>item.value==timeStr)
+   if(response==undefined){
+     return timeStr
+   }else{
+   return response.label.toUpperCase()
+   }
+  //  return timeStr.substring(0, 5);
 }
 
 
@@ -2105,7 +2110,16 @@ function RotaCalendarMobi({ rotaId }) {
 
     return parsedDate > currentDate;
   }
+  function adjustedEndDate(startDate, endDate) {
+    startDate = new Date(startDate);
+    endDate = new Date(endDate);
 
+    if (startDate > endDate) {
+        endDate.setMonth(endDate.getMonth() + 1);
+    }
+
+    return endDate;
+}
 
   const deleteCurrentShifts = () => {
     // console.log(eventList,"eventlist--------")
@@ -2119,8 +2133,7 @@ function RotaCalendarMobi({ rotaId }) {
         const dayOfWeek = startDate.getDay();
         startDate.setDate(startDate.getDate() - dayOfWeek);
 
-        console.log("this is current start date", newd.getDate() + 1);
-        console.log("this is current end date", endDate);
+
         const endDate = new Date();
         endDate.setDate(endDate.getDate() + (6 - dayOfWeek));
 
@@ -2129,23 +2142,6 @@ function RotaCalendarMobi({ rotaId }) {
           return itemDate >= startDate && itemDate <= endDate;
         });
         console.log(filteredArr, "this is filter array");
-        // if (filteredArr.length == 0) {
-        //   toast.error("You dont have any Shift to delete");
-        //   return;
-        // }
-
-        //   const currentDate = new Date();
-        //   const currentMonth = currentDate.getMonth() + 1; 
-
-
-        //   const formattedMonth =
-        //     currentMonth < 10 ? `0${currentMonth}` : currentMonth;
-        //   const formattedDay =
-        //     currentDate.getDate() + 1 < 10
-        //       ? `0${currentDate.getDate() + 1}`
-        //       : currentDate.getDate() + 1;
-        //  console.log(formattedDay,"formated Day")
-        //   const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${formattedDay}`;
 
         const currentDate = new Date();
         currentDate.setDate(currentDate.getDate() + 1);
@@ -2173,7 +2169,7 @@ function RotaCalendarMobi({ rotaId }) {
         // console.log("final end date", finalEndDate)
 
         setNewStartDate(formattedDate);
-        setNewEndDate(finalEndDate);
+        setNewEndDate(adjustedEndDate(formattedDate, finalEndDate).toISOString().slice(0, 10));
 
         // setNewStartDate()
 
@@ -2257,7 +2253,7 @@ function RotaCalendarMobi({ rotaId }) {
         // console.log("final end date", finalEndDate)
 
         setNewStartDate(formattedDate);
-        setNewEndDate(finalEndDate);
+        setNewEndDate(adjustedEndDate(formattedDate, finalEndDate).toISOString().slice(0, 10));
 
         setPublishShiftArray(filteredArr);
         setPublishShiftModal(true);
@@ -2844,7 +2840,6 @@ function RotaCalendarMobi({ rotaId }) {
               style={{ width: "150px" }}
               onClick={()=>setdeleteDraftModal(true)}
               className="btn btn-danger"
-              disabled={Oflinemode}
             >
               Delete All Draft
             </button>
@@ -3924,10 +3919,11 @@ function RotaCalendarMobi({ rotaId }) {
         reload={() => getTemplates()}
         url={`${baseUrl}/mgmt/rota-shift-templates/${templateId}`}
       />
-       <DeleteModal
+       <DeleteDraftModal
         HideModal={() => setdeleteDraftModal(false)}
         visible={deleteDraftModal}
         // id={SelectedId}
+        isIMove={Oflinemode}
         method="DELETE"
         reload={() => getRotaCalendar()}
         url={`${baseUrl}/mgmt/rota/${rotaId}/delete-all-draft-shifts`}

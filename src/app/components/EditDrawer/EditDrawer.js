@@ -336,7 +336,7 @@ const EditDrawer = ({
       draft: draft ? 1 : 0,
       hide_time: hideShow == true ? 1 : 0,
       future_shifts_edit: future,
-      offline: false
+      offline: object.offline,
 
 
     }
@@ -357,7 +357,7 @@ const EditDrawer = ({
       future_shifts_edit: future,
       // start_time:"00:00:00",
       start_time: startTime.value,
-      offline: false
+      offline: object.offline,
 
 
       // start_time: startTime ? formetTime(startTime) : object.start_time,

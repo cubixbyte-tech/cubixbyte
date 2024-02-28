@@ -375,7 +375,16 @@ function SettingModal({ open, onHide, reload, rotaId }) {
     console.log(time);
     setendTime(time);
   };
-
+  const repeatoptions = [
+    { label: "Never", value: "never" },
+    { label: "Every Day", value: "everyday" },
+    { label: "Every Week", value: "weekly" },
+    { label: "Every 2 Weeks", value: "every_two_week" },
+    { label: "Every 3 Weeks", value: "every_three_week" },
+    { label: "Every Month", value: "monthly" },
+    { label: "Every Year", value: "yearly" },
+    // { label: "Custom", value: "custom" },
+  ];
 
 
   return (
@@ -470,8 +479,8 @@ function SettingModal({ open, onHide, reload, rotaId }) {
                 {...formik.getFieldProps("repeat")}
               >
                 <option value="">Select</option>
-                {['Never', 'Every Day', 'Every Week', 'Every 2 Weeks', 'Every 3 Weeks', 'Every Month', 'Every Year'].map(op => (
-                  <option key={op} value={op}>{op}</option>
+                {repeatoptions.map(op => (
+                  <option key={op.value} value={op.value}>{op.label}</option>
                 ))}
               </select>
 
@@ -557,7 +566,9 @@ function SettingModal({ open, onHide, reload, rotaId }) {
         ></BootstrapTable>
       </Modal>  */}
       <DeleteModal
-        HideModal={() => setdeleteModal(false)}
+        HideModal={() => {
+          reload()
+          setdeleteModal(false)}}
         visible={deleteModal}
         // id={SelectedId}
         method="DELETE"
