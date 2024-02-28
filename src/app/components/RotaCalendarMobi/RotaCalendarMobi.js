@@ -421,11 +421,8 @@ function RotaCalendarMobi({ rotaId }) {
         })
       }
      
-
-      setRepeatValue({
-        label: selected.repeat,
-        value: selected.repeat
-      })
+const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
+      setRepeatValue(filterRepeats)
       setRepeat(selected.repeat);
       if (selected.repeat == "never") {
         setEndRepeat(false);
