@@ -290,7 +290,7 @@ arr3.forEach((item)=>{
 
 const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year === currentYear.toString());
             setRemainingLeaves(currentYearObject)
-            setApiRemaningLeaves(currentYearObject.remaining_leaves)
+            setApiRemaningLeaves(currentYearObject?.adjustment_leaves)
             //  setRemainingLeaves()
           }
         }
@@ -320,7 +320,7 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
 
 
   const updateHolidays = () => {
-    fetch(`${baseUrl}/mgmt/update/${myUser.id}/remaining-leaves/${apiRemaningLeaves}`, {
+    fetch(`${baseUrl}/mgmt/update/${myUser.id}/adjustment-leaves/${apiRemaningLeaves}`, {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -639,7 +639,7 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
                           </div>
                           <div className="d-flex font-size-h5 font-weight-bolder">
                             <div>
-                              {`${remaingLeaves?.remaining_leaves} + ${remaingLeaves?.rollback_leaves} = ${Number(remaingLeaves?.remaining_leaves) + Number(remaingLeaves?.rollback_leaves)}`}
+                              {`${remaingLeaves?.hard_coded_total} + ${remaingLeaves?.adjustment_leaves} + ${remaingLeaves?.rollback_leaves} = ${remaingLeaves?.total_leaves}`}
                             </div>
                             <div
                               className='ml-3 mb-1'

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { Card, CardBody, CardHeader, CardHeaderToolbar } from '../../../_metronic/_partials/controls'
 import HolidayGroupCard from '../../components/HolidayGroupCard/HolidayGroupCard'
 import { baseUrl } from '../../../services/config';
@@ -24,7 +24,10 @@ const HolidayGroup = () => {
     const [deleteModal, setdeleteModal] = useState(false)
     const [loading, setLoading] = useState(false);
     const [editModal, setEditModal] = useState(false);
-
+  const   [currentId,setCurrentId]=useState("")
+  const [haveError,setHaveError]=useState(false)
+  const [trigger, setTrigger] = useState(false); 
+  const scrollRef=useRef(null)
     // init values
     const initialValues = {
         name: '',
@@ -38,7 +41,10 @@ const HolidayGroup = () => {
         setLoading(false);
     };
 
-
+    const handleGroupsIdChange = (newGroupsId) => {
+        setTrigger(prev => !prev); // Toggle trigger state to force useEffect to run again
+        // You can set groupsId state here if needed
+      };
 
 
     // validation schema 
@@ -74,6 +80,7 @@ const HolidayGroup = () => {
 
 
 
+
     // fetching data from api using react qeury
 
     const { isLoading, error, data, refetch: reloadGroup, isError } = useQuery("getHolidayGroups", () =>
@@ -84,6 +91,11 @@ const HolidayGroup = () => {
             }
         }).then((res) => res.json())
             .then((resp) => {
+              if(resp.metadata){
+              if(resp.metadata.success){
+                setCurrentId(resp.payload[0].id)
+        // handleGroupsIdChange()
+
                 // const modifiedUsers = resp.payload.users.map(user => ({
                 //     ...user,
                 //     color: getColor()
@@ -93,15 +105,23 @@ const HolidayGroup = () => {
                 //     ...resp.payload,
                 //     users: modifiedUsers
                 // };
+                setHaveError(false)
                 resp.payload.forEach((subs) => {
                     subs.users.forEach((use) => {
                         use['color'] = getColor()
                     })
                 })
                 return resp.payload
+              }else{
+                setHaveError(true)
+              }
+              }
             })
     );
 
+// if(haveError){
+//     isLoading=false
+// }
 
     // post data with formik 
 
@@ -151,17 +171,17 @@ const HolidayGroup = () => {
 
 
     // handling loading states
-    if (isLoading || !data) {
-        return (
-            <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center'
-            }}>
-                <Spinner animation='border' />
-            </div>
-        )
-    }
+    // if (isLoading || !data) {
+    //     return (
+    //         <div style={{
+    //             display: 'flex',
+    //             alignItems: 'center',
+    //             justifyContent: 'center'
+    //         }}>
+    //             <Spinner animation='border' />
+    //         </div>
+    //     )
+    // }
 
 
     // handling error 
@@ -184,10 +204,17 @@ const HolidayGroup = () => {
         setdeleteModal(true)
     }
 
+    const callBackFun=(id)=>{
+        handleGroupsIdChange()
+        scrollRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setCurrentId(id)
+    }
+
 
     return (
         <>
-            <AllHolidays />
+        <div ref={scrollRef}></div>
+            <AllHolidays groupsId={currentId} trigger={trigger}/>
             <Card>
                 <CardHeader title="Holiday Groups">
                     <CardHeaderToolbar>
@@ -209,6 +236,7 @@ const HolidayGroup = () => {
                             {
                                 data && data.map((item, i) => (
                                     <HolidayGroupCard
+                                    callBackFun={callBackFun}
                                         item={item}
                                         loading={isLoading}
                                         refresh={reloadGroup}

@@ -22,9 +22,7 @@ export function ActionsColumnFormattePendingLeaves(
                 title="Approve"
                 className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
                 onClick={() => {
-                    if(user?.role[0].name =="admin"){
                         approveLeave(row)
-                    }
                 }}
             >
                 <span className="svg-icon svg-icon-md svg-icon-primary">

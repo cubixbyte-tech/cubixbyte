@@ -47,8 +47,23 @@ useEffect(() => {
               toast.success(data.metadata.message);
               HideModal()
               reload()
+            }else if (!data.metadata.success) {
+              setLoading(false)
+              if (toString.call(data.metadata.message) == "[object Object]") {
+                const errorMessageArray = Object.values(
+                  data.metadata.message
+                ).flatMap((messages) => messages);
+                errorMessageArray.forEach((message) => toast.error(message));
+              } else if (toString.call(data.metadata.message) == "[object Array]") {
+                Object.values(data.metadata.message).map((msg) => {
+                  toast.error(msg);
+                });
+              } else {
+                toast.error(data.metadata.message);
+              }
             } else {
-              toast.error("Something wents wronge");
+              setLoading(false)
+              toast.error(`Something went wrong`);
             }
           }
         })
