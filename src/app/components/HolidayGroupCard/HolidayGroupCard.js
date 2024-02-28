@@ -158,7 +158,7 @@ console.log(item,"this is")
         >
             <Skeleton loading={loading} avatar active>
                 <div
-                    onClick={() => gotToCalendar(`/group/${item.id}/${item.name}`)}
+                     onClick={() => gotToCalendar(item.id)}
                 >
                     
                     <Meta
@@ -170,7 +170,7 @@ console.log(item,"this is")
                 </div>
 
                 <div
-                 onClick={() => gotToCalendar(`/group/${item.id}/${item.name}`)}
+                  onClick={() => gotToCalendar(item.id)}
                   className='d-flex align-items-center justify-content-between'>
                     <div>
                         <h6>Assigned:</h6>

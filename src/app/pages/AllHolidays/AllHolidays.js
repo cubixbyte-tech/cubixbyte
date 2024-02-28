@@ -34,7 +34,7 @@ import { PremissionChecker } from "../../../services/PremissionChecker";
 import pendingLogo from './vvvvv.png'
 import { SendNotifaction } from "../../../services/SendNotifaction";
 
-const AllHolidays = ({groupsId}) => {
+const AllHolidays = ({groupsId,trigger}) => {
 
   const authtoken = localStorage.getItem("userToken");
 
@@ -141,7 +141,7 @@ const AllHolidays = ({groupsId}) => {
   };
 
   const [currentUserLeaves, setCurrentUserLeaves] = useState([]);
-
+  
   useEffect(() => {
     // if(oldDate){
 
@@ -155,11 +155,17 @@ const AllHolidays = ({groupsId}) => {
 
     // let url = `${baseUrl}/mgmt/leave-calendar`;
   let url=  `${baseUrl}/mgmt/leave-group/${groupsId}/leave-calendar`
+  if(groupsId==""){
+
+  }else{
     setOldLink(url);
-    setOldDate(enddate);
     getHolidaysCalendar(enddate, url);
+  }
+
+    setOldDate(enddate);
+
     getLeavesTypes();
-  }, [groupsId]);
+  }, [groupsId,trigger]);
 
   const getLeavesTypes = () => {
     fetch(`${baseUrl}/asset/leave-types`)
