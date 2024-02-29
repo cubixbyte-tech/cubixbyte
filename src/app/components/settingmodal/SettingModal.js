@@ -107,12 +107,44 @@ function SettingModal({ open, onHide, reload, rotaId }) {
     { label: "11:00 pm", value: "23:00:00" },
     { label: "11:30 pm", value: "23:30:00" },
   ];
+
+  const repeatoptions = [
+    { label: "Never", value: "never" },
+    { label: "Every Day", value: "everyday" },
+    { label: "Every Week", value: "weekly" },
+    { label: "Every 2 Weeks", value: "every_two_week" },
+    { label: "Every 3 Weeks", value: "every_three_week" },
+    { label: "Every Month", value: "monthly" },
+    { label: "Every Year", value: "yearly" },
+    // { label: "Custom", value: "custom" },
+  ];
+
+ 
   useEffect(() => {
     if (!open) {
       // Reset Formik values when the modal is about to open
       formik.resetForm();
     }
   }, [open]);
+  function removeSeconds(timeStr) {
+   const response= timeArray.find((item)=>item.value==timeStr)
+   if(response==undefined){
+     return timeStr
+   }else{
+   return response.label.toUpperCase()
+   }
+  //  return timeStr.substring(0, 5);
+}
+  function gettingRepeat(repeat) {
+   const response= repeatoptions.find((item)=>item.value==repeat)
+   if(response==undefined){
+     return repeat
+   }else{
+   return response.label
+   }
+  //  return timeStr.substring(0, 5);
+}
+
 
   const handleTitleChange = (event) => {
     formik.handleChange(event);
@@ -131,14 +163,40 @@ function SettingModal({ open, onHide, reload, rotaId }) {
     {
       dataField: "start_time",
       text: "Start Time",
+      formatter: (cell, row) => {
+        // Define a custom formatter function to render the delete icon
+        return (
+          <>
+            {removeSeconds(row.start_time)}
+          </>
+        );
+      },
     },
     {
       dataField: "end_time",
       text: "End Time",
-    },
+    
+        formatter: (cell, row) => {
+          // Define a custom formatter function to render the delete icon
+          return (
+            <>
+              {removeSeconds(row.end_time)}
+            </>
+          );
+        },
+      },
+  
     {
       dataField: "repeat",
       text: "Repeat",
+      formatter: (cell, row) => {
+        // Define a custom formatter function to render the delete icon
+        return (
+          <>
+            {gettingRepeat(row.repeat)}
+          </>
+        );
+      },
     },
     {
       dataField: "action",
@@ -375,16 +433,6 @@ function SettingModal({ open, onHide, reload, rotaId }) {
     console.log(time);
     setendTime(time);
   };
-  const repeatoptions = [
-    { label: "Never", value: "never" },
-    { label: "Every Day", value: "everyday" },
-    { label: "Every Week", value: "weekly" },
-    { label: "Every 2 Weeks", value: "every_two_week" },
-    { label: "Every 3 Weeks", value: "every_three_week" },
-    { label: "Every Month", value: "monthly" },
-    { label: "Every Year", value: "yearly" },
-    // { label: "Custom", value: "custom" },
-  ];
 
 
   return (

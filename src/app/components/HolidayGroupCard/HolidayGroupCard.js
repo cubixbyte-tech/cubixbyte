@@ -49,7 +49,10 @@ const HolidayGroupCard = ({
     const classes = useStyles();
     const history = useHistory()
     const [assignModal, setAssignModal] = useState(false)
-
+  const customReload=()=>{
+    refresh()
+    gotToCalendar(item.id)
+  }
 console.log(item,"this is")
 
     const groupDropDown = () => {
@@ -90,7 +93,7 @@ console.log(item,"this is")
                     rotaId={item.id}
                     visible={assignModal}
                     setModalVisibility={(bol) => setAssignModal(bol)}
-                    refresh={refresh}
+                    refresh={customReload}
 
                 />:''}
             </>

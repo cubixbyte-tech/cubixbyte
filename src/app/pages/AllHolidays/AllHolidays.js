@@ -153,10 +153,13 @@ const AllHolidays = ({groupsId,trigger}) => {
 
     console.log("useefff?????", enddate);
 
-    // let url = `${baseUrl}/mgmt/leave-calendar`;
+    let url2 = `${baseUrl}/mgmt/leave-calendar`;
   let url=  `${baseUrl}/mgmt/leave-group/${groupsId}/leave-calendar`
   if(groupsId==""){
 
+  }else if(groupsId==null){
+    setOldLink(url2);
+    getHolidaysCalendar(enddate, url2);
   }else{
     setOldLink(url);
     getHolidaysCalendar(enddate, url);
@@ -727,8 +730,10 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
                 padding: "15px",
               }}
             >
-              <div className="row">
-                <div className="col-md-6">
+             <div className="row">
+             {user.role[0]?.name=="admin" &&
+             <>
+             <div className="col-md-6">
                   <MuiPickersUtilsProvider utils={DateFnsUtils}>
                     <div className="row">
                       <div className="col-md-6">
@@ -878,6 +883,9 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
                       ))}
                   </select>
                 </div>
+             </>
+             }
+                
                 {/* 
               <div className="col-md-3">
                 <div className="pending__card" onClick={() => history.push('/allpendingleaves')}>
@@ -922,6 +930,7 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
                   <div className="m-3">
                     <b>Pending:</b>
                     <img
+                    // className="ml-2"
                       height={20}
                       width={20}
                       src={pendingLogo}

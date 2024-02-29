@@ -506,7 +506,7 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
                             <div className="row m-0">
                               <div className="col px-8 py-6 mr-8">
                                 <div className="font-size-sm text-muted font-weight-bold">Name:</div>
-                                <div className="font-size-h6 font-weight-bolder  ml-5">
+                                <div className="font-size-h6 font-weight-bolder  ml-5" style={{color:item?.type?.color || "black"}}>
                                   {item?.type?.name}
                                 </div>
                               </div>

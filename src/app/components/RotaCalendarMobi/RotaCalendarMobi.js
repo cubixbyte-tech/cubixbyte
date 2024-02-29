@@ -400,7 +400,16 @@ function RotaCalendarMobi({ rotaId }) {
     setSelectedOption(selected.value);
     if (selected.value == "Other") {
       setShowTextBox(true);
-      setRotaSettingId(null)
+       setRotaSettingId(null)
+
+
+       setEndRepeat(false);
+       setSelectedTemplate("");
+       setRepeat("never");
+       setRepeatValue({ label: "Never", value: "never" });
+       setEndRepeatValue({ label: "Never", value: "never" });
+       setEndRepeatDate("");
+
     } else {
       setIsFullday(selected.full_day);
       setShowTextBox(false);
@@ -2534,6 +2543,10 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     setIsDrawerOpen(false);
     setValueOftitme({});
     setRepeatValue({ label: "Never", value: "never" });
+    setRepeat("never");
+    setEndRepeatValue({ label: "Never", value: "never" });
+    setEndRepeatDate("");
+    setShowTextBox(false);
   };
   console.log(usersList, "here is the list");
 

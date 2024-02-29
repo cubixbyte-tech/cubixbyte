@@ -153,17 +153,25 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users }) => {
   const assignUsersToGroup = () => {
     let filterdUsers = usersList.filter((item) => item.checked == true);
     let ids = filterdUsers.map((item) => item.id);
-    if (ids.length == 0) {
-      assignUsersToFiles()
-      // toast.error("Please Select At Least 1 User");
-      return;
-    }
+    // if (ids.length == 0) {
+    //   if(item.files.length>0 ){
+    //     assignUsersToFiles()
+    //   }else{
+    //     setAssignedLoading(false);
+    //     closeModel();
+    //   }
+    //   // toast.error("Please Select At Least 1 User");
+    //   return;
+    // }
     setAssignedLoading(true);
 
     let formData = new FormData();
-    for (let i = 0; i < filterdUsers.length; i++) {
-      formData.append(`user_ids[${i}]`, ids[i]);
+    if(filterdUsers.length>0){
+      for (let i = 0; i < filterdUsers.length; i++) {
+        formData.append(`user_ids[${i}]`, ids[i]);
+      }
     }
+    
 
     fetch(`${baseUrl}/mgmt/folder/${item.id}/assign-users`, {
       method: "POST",
@@ -175,7 +183,13 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users }) => {
       .then((res) => res.json())
       .then((data) => {
         if (data.metadata.success) {
+          if(item.files.length>0 ){
           assignUsersToFiles()
+          }else{
+            toast.success("Users assigned successfully");
+            setAssignedLoading(false);
+            closeModel();
+          }
           // toast.success(data.metadata.message);
           // setAssignedLoading(false);
           // closeModel();
