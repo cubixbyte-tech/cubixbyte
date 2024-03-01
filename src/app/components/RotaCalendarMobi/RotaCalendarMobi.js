@@ -618,6 +618,8 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         console.log(checkingDisable,"dgsajdhsgadhjsafgsajf")
         if(checkingDisable.length==0){
           setDraftButtonDisable(true)
+        }else{
+          setDraftButtonDisable(false)
         }
         setTagLoading(false);
         setIsLoading(false);
