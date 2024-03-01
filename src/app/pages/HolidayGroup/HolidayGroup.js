@@ -1,5 +1,6 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Card, CardBody, CardHeader, CardHeaderToolbar } from '../../../_metronic/_partials/controls'
+import { Card as Carder, Skeleton, Tooltip } from 'antd';
 import HolidayGroupCard from '../../components/HolidayGroupCard/HolidayGroupCard'
 import { baseUrl } from '../../../services/config';
 import { useQuery } from "react-query";
@@ -27,6 +28,8 @@ const HolidayGroup = () => {
   const   [currentId,setCurrentId]=useState("")
   const [haveError,setHaveError]=useState(false)
   const [trigger, setTrigger] = useState(false); 
+  const [isLoading,setIsLoading]=useState(true)
+  const [data,setdata]=useState([])
   const scrollRef=useRef(null)
     // init values
     const initialValues = {
@@ -83,41 +86,51 @@ const HolidayGroup = () => {
 
     // fetching data from api using react qeury
 
-    const { isLoading, error, data, refetch: reloadGroup, isError } = useQuery("getHolidayGroups", () =>
-        fetch(`${baseUrl}/mgmt/leave-groups`, {
-            method: 'GET',
-            headers: {
-                Authorization: `Bearer ${authtoken}`,
-            }
-        }).then((res) => res.json())
-            .then((resp) => {
-              if(resp.metadata){
-              if(resp.metadata.success){
+    // const { isLoading, error, data, refetch: getLeaveGroups, isError } = useQuery("getHolidayGroups", () =>
+ 
+    // );
+
+    useEffect(() => {
+      
+        getLeaveGroups()
+    }, [])
+    
+
+  const getLeaveGroups=()=>{
+    fetch(`${baseUrl}/mgmt/leave-groups`, {
+        method: 'GET',
+        headers: {
+            Authorization: `Bearer ${authtoken}`,
+        }
+    }).then((res) => res.json())
+        .then((resp) => {
+          if(resp.metadata){
+          if(resp.metadata.success){
+            if(user.role[0]?.name=="admin" && isLoading){
+                setCurrentId(null)
+            }else if(isLoading){
+                handleGroupsIdChange()
                 setCurrentId(resp.payload[0].id)
-        // handleGroupsIdChange()
-
-                // const modifiedUsers = resp.payload.users.map(user => ({
-                //     ...user,
-                //     color: getColor()
-                // }));
-
-                // return {
-                //     ...resp.payload,
-                //     users: modifiedUsers
-                // };
-                setHaveError(false)
-                resp.payload.forEach((subs) => {
-                    subs.users.forEach((use) => {
-                        use['color'] = getColor()
-                    })
+            }
+          
+            resp.payload.forEach((subs) => {
+                subs.users.forEach((use) => {
+                    use['color'] = getColor()
                 })
-                return resp.payload
-              }else{
-                setHaveError(true)
-              }
-              }
             })
-    );
+            setdata(resp.payload)
+    setIsLoading(false)
+          }else{
+    setIsLoading(false)
+          }
+          }
+        }).catch((err)=>(
+    setIsLoading(false)
+            
+        ))
+  }
+
+    const { Meta } = Carder;
 
 // if(haveError){
 //     isLoading=false
@@ -142,7 +155,7 @@ const HolidayGroup = () => {
                     if (data.metadata.success) {
                         toast.success(data.metadata.message)
                         disableLoading()
-                        reloadGroup()
+                        getLeaveGroups()
                         setModal1Open(false)
                         resetForm()
                     } else if (!data.metadata.success) {
@@ -171,27 +184,21 @@ const HolidayGroup = () => {
 
 
     // handling loading states
-    // if (isLoading || !data) {
-    //     return (
-    //         <div style={{
-    //             display: 'flex',
-    //             alignItems: 'center',
-    //             justifyContent: 'center'
-    //         }}>
-    //             <Spinner animation='border' />
-    //         </div>
-    //     )
-    // }
-
-
-    // handling error 
-    if (isError) {
+    if (isLoading) {
         return (
-            <div className='d-flex'>
-                <span>{error.toString()}</span>
+            <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+            }}>
+                <Spinner animation='border' />
             </div>
         )
     }
+
+
+    // handling error 
+
 
 
 
@@ -233,13 +240,54 @@ const HolidayGroup = () => {
                 <CardBody>
                     {PremissionChecker(user, "leave_group.list") ?
                         <div className='row d-flex justify-content-center'>
+          {user.role[0]?.name=="admin"  &&                <Carder
+          onClick={() => callBackFun(null)}
+            hoverable
+            style={{
+                width: 270,
+                margin: 10
+            }}
+           
+            cover={
+                <img
+                    // onClick={() => gotToCalendar(`/group/${item.id}/${item.name}`)}
+                    onClick={() => callBackFun(null)}
+                    alt="example"
+                    src="https://app.connecteam.com/images/categories/shift-scheduler/calendar-icon@2x.svg"
+                />
+
+            }
+            actions={[
+                // PremissionChecker(user,"leave_group.assigned_users")?
+                // groupDropDown():null,
+                // PremissionChecker(user,"leave_group.update")?
+                // <EditOutlined className='text-primary' onClick={() => onEditClick(item)} key="edit" />:null,
+                // PremissionChecker(user,"leave_group.delete")?<DeleteOutlined className='text-danger' onClick={() => onDeleteClick(item)} key="delete" />:null,
+            ]}
+            loading={loading}
+        >
+            <Skeleton loading={loading} avatar active>
+                <div
+                     onClick={() => callBackFun(null)}
+                >
+                    
+                    <Meta
+                        // avatar={<Avatar src="https://joeschmoe.io/api/v1/random" />}
+                        title={<Tooltip title={'Entire company'}>Entire company</Tooltip>}
+                        // description="Job Scheduling"
+                    />
+                   
+                </div>
+            </Skeleton>
+
+        </Carder>}
                             {
                                 data && data.map((item, i) => (
                                     <HolidayGroupCard
                                     callBackFun={callBackFun}
                                         item={item}
                                         loading={isLoading}
-                                        refresh={reloadGroup}
+                                        refresh={getLeaveGroups}
                                         onEditClick={(item) => onEditClick(item)}
                                         onDeleteClick={(item) => onDeleteClick(item)}
                                     />
@@ -299,7 +347,7 @@ const HolidayGroup = () => {
             <UpdateHolidayGroup
                 open={editModal}
                 selectedObject={selectedObject}
-                reload={reloadGroup}
+                reload={getLeaveGroups}
                 onHide={() => setEditModal(false)}
                 name={selectedObject.name}
             />
@@ -309,7 +357,7 @@ const HolidayGroup = () => {
                 HideModal={() => setdeleteModal(false)}
                 method={'DELETE'}
                 url={`${baseUrl}/mgmt/leave-groups/${selectedObject.id}`}
-                reload={reloadGroup}
+                reload={getLeaveGroups}
 
             />
         </>

@@ -400,18 +400,27 @@ function RotaCalendarMobi({ rotaId }) {
     setSelectedOption(selected.value);
     if (selected.value == "Other") {
       setShowTextBox(true);
-      setRotaSettingId(null)
+       setRotaSettingId(null)
+
+
+       setEndRepeat(false);
+       setSelectedTemplate("");
+       setRepeat("never");
+       setRepeatValue({ label: "Never", value: "never" });
+       setEndRepeatValue({ label: "Never", value: "never" });
+       setEndRepeatDate("");
+
     } else {
       setIsFullday(selected.full_day);
       setShowTextBox(false);
       setRotaSettingId(selected.id)
       setstartTime({
         value: selected.start_time,
-        label: convertTo12Hours(selected.start_time)
+        label: removeSeconds(selected.start_time)
       })
       if(selected.end_time){
         setendTime({
-          label:convertTo12Hours(selected.end_time),
+          label:removeSeconds(selected.end_time),
           value: selected.end_time
         })
       }else{
@@ -1458,44 +1467,53 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   
     const handleDrage = async (some) => {
       const isAllowCpy=await checkValidation(some,0)
-      console.log(isAllowCpy,"ya ab chala")
     if(isAllowCpy){
-      
-
       var randomId = generateRandomId();
-
-   setCopyDataForapi((prev) => [
+        setCopyDataForapi((prev) => [
     ...prev,
     { shift_id: some.id, date: formetTime(some.end), user_id: some.resource,sposedId:randomId },
   ]);
-      let firstObject = { ...some };
+     
+
+ 
       let secondObject = { ...some };
-      secondObject["date"] = formetTime(secondObject.date);
-      secondObject["start"] = `${formetTime(secondObject.date)}T${
+      console.log(secondObject.end,"ya hy end Date")
+      secondObject["date"] = formetTime(secondObject.end);
+      secondObject["start"] = `${formetTime(secondObject.end)}T${
         secondObject.start_time ? secondObject.start_time : "00:00:00"
       }`;
-      secondObject["end"] = `${formetTime(secondObject.date)}T${
+      secondObject["end"] = `${formetTime(secondObject.end)}T${
         secondObject.end_time ? secondObject.end_time : "00:00:00"
       }`;
-      secondObject["end"] = `${formetTime(secondObject.date)}T${
-        secondObject.end_time ? secondObject.end_time : "00:00:00"
-      }`;
-      secondObject["resource"] = some.user_id;
+      secondObject["resource"] = some.resource;
+      secondObject["user_id"] = some.resource;
+      secondObject["isICopyed"] = true;
+      secondObject["isRe"] = false;
       secondObject["sposedId"] = randomId;
-      // firstObject['date']=formetTime(firstObject.end)
-      // firstObject['start']=`${formetTime(firstObject.end)}T${firstObject.start_time ? firstObject.start_time : "00:00:00"}`
-      // firstObject['end']=`${formetTime(firstObject.end)}T${firstObject.end_time ? firstObject.end_time : "00:00:00" }`
-      // firstObject['sposedId']=randstr(Math.floor(Math.random() * 100));
-      eventList.forEach((item) => {
-        if (item.sposedId == some.sposedId) {
-          item["date"] = formetTime(firstObject.end);
-          item["user_id"] = firstObject.resource;
-        }
-      });
       setEventList((prev) => [...prev, secondObject]);
+
+      setEventList((prev) => {
+        const index = prev.findIndex((item) => item.sposedId === some.sposedId);
+          const updatedArray = [...prev];
+          some["start"] = `${formetTime(some.date)}T${
+            some.start_time ? some.start_time : "00:00:00"
+          }`;
+          some["end"] = `${formetTime(some.date)}T${
+            some.end_time ? some.end_time : "00:00:00"
+          }`;
+          some["resource"] = some.user_id;
+          updatedArray[index] = {
+          ...some,
+          };
+          return updatedArray;
+
+      });
+
+
+
+ 
       setOflineMode(true)
   }else{
-    console.log("ya ab chala")
         setEventList((prev) => {
         const index = prev.findIndex((item) => item.sposedId === some.sposedId);
           const updatedArray = [...prev];
@@ -1698,6 +1716,21 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     // setUpdateOflineShift(prev => [...prev, {shift_id:some.id,date:formetTime(some.end),user_id:some.resource,future_shifts_edit:0}])
         const isAllow=await checkValidation(some,1)
     if(isAllow){
+     if(some.isICopyed){
+      setCopyDataForapi((prev) => {
+        const index = prev.findIndex((item) => item.sposedId ==some.sposedId);
+
+       
+          const updatedArray = [...prev];
+          updatedArray[index] = {
+            shift_id: some.id,
+            date: formetTime(some.end),
+            user_id: some.resource,
+            sposedId:some.sposedId
+          };
+          return updatedArray;
+      });
+     }else{
       console.log(some,"hurrahhhhhh")
       const res=copyDataForapi.filter((copy)=>copy.sposedId !=some.sposedId)
       setCopyDataForapi(res)
@@ -1731,6 +1764,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           ];
         }
       });
+     }
     
       setOflineMode(true)
     }else{
@@ -2534,6 +2568,11 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     setIsDrawerOpen(false);
     setValueOftitme({});
     setRepeatValue({ label: "Never", value: "never" });
+    setRepeat("never");
+    setEndRepeatValue({ label: "Never", value: "never" });
+    setEndRepeatDate("");
+    setShowTextBox(false);
+    setTitle("")
   };
   console.log(usersList, "here is the list");
 
