@@ -731,8 +731,8 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
               }}
             >
              <div className="row">
-             {user.role[0]?.name=="admin" &&
-             <>
+            
+          
              <div className="col-md-6">
                   <MuiPickersUtilsProvider utils={DateFnsUtils}>
                     <div className="row">
@@ -860,6 +860,7 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
                       ))}
                   </select>
                 </div>
+                {user.role[0]?.name=="admin" &&
                 <div className="col-md-3">
                   <small className="form-text text-muted">
                     <b>Filter</b> by Roles
@@ -883,8 +884,9 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
                       ))}
                   </select>
                 </div>
-             </>
-             }
+                 }
+           
+            
                 
                 {/* 
               <div className="col-md-3">
