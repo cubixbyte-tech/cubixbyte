@@ -416,11 +416,11 @@ function RotaCalendarMobi({ rotaId }) {
       setRotaSettingId(selected.id)
       setstartTime({
         value: selected.start_time,
-        label: convertTo12Hours(selected.start_time)
+        label: removeSeconds(selected.start_time)
       })
       if(selected.end_time){
         setendTime({
-          label:convertTo12Hours(selected.end_time),
+          label:removeSeconds(selected.end_time),
           value: selected.end_time
         })
       }else{
