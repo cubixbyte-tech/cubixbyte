@@ -3845,13 +3845,13 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
                               <span>
                                 <b>Start Time</b>
                               </span>
-                              <span className="mx-2">{shift.start_time}</span>
+                              <span className="mx-2">{removeSeconds(shift.start_time)}</span>
                             </div>
                             <div className="col-md-6">
                               <span>
                                 <b>End Time</b>
                               </span>
-                              <span className="mx-2">{shift.end_time}</span>
+                              <span className="mx-2">{removeSeconds(shift.end_time)}</span>
                             </div>
                             <div className="col-md-12">
                               <hr />
