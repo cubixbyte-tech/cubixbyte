@@ -321,12 +321,13 @@ function SettingModal({ open, onHide, reload, rotaId }) {
     initialValues: {
       title: editModal ? selectedObj.title : "",
       start_time: editModal ? selectedObj.start_time : "",
-      end_time: editModal ? selectedObj.end_time : "",
+      end_time: editModal ? selectedObj.end_time ? selectedObj.end_time : "" : "",
       repeat: editModal ? selectedObj.repeat : ""
 
     },
     validationSchema: TitleSchema,
     onSubmit: (values, { setStatus, setSubmitting, resetForm }) => {
+      console.log(startTime.value,"ya hy issue seeting ka")
       if (!editModal) {
         if (!PremissionChecker(user, "shift_title.create")) {
           toast.error("You Dont Have Premission To Create Shift Titile");
@@ -339,7 +340,7 @@ function SettingModal({ open, onHide, reload, rotaId }) {
       const dataToSend = {
         title: values.title,
         start_time: startTime.value,
-        end_time: endTime.value,
+        end_time: endTime?.value,
         repeat: values.repeat,
         full_day: 0,
 
