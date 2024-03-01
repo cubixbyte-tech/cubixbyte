@@ -265,6 +265,7 @@ function RotaCalendarMobi({ rotaId }) {
   const [updateOflineShift, setUpdateOflineShift] = useState([]);
   const [rotaSettingId, setRotaSettingId] = useState(null)
   const [deleteDraftModal,setdeleteDraftModal]=useState(false)
+  const [draftButtonDisable,setDraftButtonDisable]=useState(false)
   useEffect(() => {
     getRotaCalendar();
     getAllUsers();
@@ -613,9 +614,15 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         setTestUser(newUsers);
         setEventList(newShifts);
 
+        const checkingDisable=newShifts.filter((item)=>item.offline)
+        console.log(checkingDisable,"dgsajdhsgadhjsafgsajf")
+        if(checkingDisable.length==0){
+          setDraftButtonDisable(true)
+        }
         setTagLoading(false);
         setIsLoading(false);
         setCopyOflineLoading(false);
+        
         setOflineMode(false)
         setUpdateOflineShift([]);
         setCopyDataForapi([]);
@@ -1511,7 +1518,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
 
 
 
- 
+      setDraftButtonDisable(false)
       setOflineMode(true)
   }else{
         setEventList((prev) => {
@@ -1610,6 +1617,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           ];
         }
       });
+      setDraftButtonDisable(false)
       setReCureEditModal(false);
       setOflineMode(true)
      }else{
@@ -1765,7 +1773,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         }
       });
      }
-    
+     setDraftButtonDisable(false)
       setOflineMode(true)
     }else{
       setEventList((prev) => {
@@ -2873,6 +2881,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
             </button>
           ) : null}
             <button
+              disabled={draftButtonDisable}
               style={{ width: "150px" }}
               onClick={()=>setdeleteDraftModal(true)}
               className="btn btn-danger"
