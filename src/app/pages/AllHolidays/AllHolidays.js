@@ -502,7 +502,7 @@ const AllHolidays = ({groupsId,trigger}) => {
   const onChangeType = (leaveType, roleId) => {
     setLoading(true);
     fetch(
-      `${baseUrl}/mgmt/leave-calendar/${currenetSelectedDate}?leave_type_id=${leaveType}&role_id=${roleId}`,
+      `${baseUrl}/mgmt/leave-calendar/${currenetSelectedDate}?leave_type_id=${leaveType}&role_id=${roleId}&leave_group_id=${groupsId}`,
       {
         method: "GET",
         headers: {
