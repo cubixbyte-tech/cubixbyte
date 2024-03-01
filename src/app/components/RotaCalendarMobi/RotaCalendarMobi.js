@@ -1740,10 +1740,17 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           };
           return updatedArray;
       });
+
+      eventList.forEach((item) => {
+        if (item.sposedId == some.sposedId) {
+          item["date"] = formetTime(some.end);
+          item["user_id"] = some.resource;
+        }
+      });
      }else{
       console.log(some,"hurrahhhhhh")
-      const res=copyDataForapi.filter((copy)=>copy.sposedId !=some.sposedId)
-      setCopyDataForapi(res)
+      // const res=copyDataForapi.filter((copy)=>copy.sposedId !=some.sposedId)
+      // setCopyDataForapi(res)
       eventList.forEach((item) => {
         if (item.sposedId == some.sposedId) {
           item["date"] = formetTime(some.end);
