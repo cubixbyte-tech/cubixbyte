@@ -1488,6 +1488,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       secondObject["resource"] = some.resource;
       secondObject["user_id"] = some.resource;
       secondObject["isICopyed"] = true;
+      secondObject["isRe"] = false;
       secondObject["sposedId"] = randomId;
       setEventList((prev) => [...prev, secondObject]);
 
@@ -2571,6 +2572,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     setEndRepeatValue({ label: "Never", value: "never" });
     setEndRepeatDate("");
     setShowTextBox(false);
+    setTitle("")
   };
   console.log(usersList, "here is the list");
 
