@@ -31,11 +31,10 @@ import { useHistory } from "react-router-dom";
 import AllPendingLeaves from "../AllPendingLeaves/AllPendingLeaves";
 import { useSelector } from "react-redux";
 import { PremissionChecker } from "../../../services/PremissionChecker";
-import pendingLogo from './vvvvv.png'
+import pendingLogo from "./vvvvv.png";
 import { SendNotifaction } from "../../../services/SendNotifaction";
 
-const AllHolidays = ({groupsId,trigger}) => {
-
+const AllHolidays = ({ groupsId, trigger }) => {
   const authtoken = localStorage.getItem("userToken");
 
   const [drawerModal, setdrawerModal] = useState(false);
@@ -65,9 +64,9 @@ const AllHolidays = ({groupsId,trigger}) => {
   const [roles, setroles] = useState([]);
   const [oldLink, setOldLink] = useState("");
   const [oldDate, setOldDate] = useState("");
-  const [selectedObj, setSelectedObj] = useState(null)
-  const [confirmModel, setconfirmModel] = useState(false)
-  const [notiUser,setNotiUser]=useState()
+  const [selectedObj, setSelectedObj] = useState(null);
+  const [confirmModel, setconfirmModel] = useState(false);
+  const [notiUser, setNotiUser] = useState();
   useEffect(() => {
     getAllBrands();
     getAllRoles();
@@ -141,7 +140,7 @@ const AllHolidays = ({groupsId,trigger}) => {
   };
 
   const [currentUserLeaves, setCurrentUserLeaves] = useState([]);
-  
+
   useEffect(() => {
     // if(oldDate){
 
@@ -154,21 +153,20 @@ const AllHolidays = ({groupsId,trigger}) => {
     console.log("useefff?????", enddate);
 
     let url2 = `${baseUrl}/mgmt/leave-calendar`;
-  let url=  `${baseUrl}/mgmt/leave-group/${groupsId}/leave-calendar`
-  if(groupsId==""){
-
-  }else if(groupsId==null){
-    setOldLink(url2);
-    getHolidaysCalendar(enddate, url2);
-  }else{
-    setOldLink(url);
-    getHolidaysCalendar(enddate, url);
-  }
-
+    let url = `${baseUrl}/mgmt/leave-group/${groupsId}/leave-calendar`;
+    if (groupsId == "") {
+    } else if (groupsId == null) {
+      setOldLink(url2);
+      getHolidaysCalendar(enddate, url2);
+    } else {
+      setOldLink(url);
+      getHolidaysCalendar(enddate, url);
+    }
+    setValue(new Date());
     setOldDate(enddate);
 
     getLeavesTypes();
-  }, [groupsId,trigger]);
+  }, [groupsId, trigger]);
 
   const getLeavesTypes = () => {
     fetch(`${baseUrl}/asset/leave-types`)
@@ -183,7 +181,7 @@ const AllHolidays = ({groupsId,trigger}) => {
 
   const getHolidaysCalendar = (apidate, url) => {
     console.log("ye call huya?", apidate);
-    console.log("ye call huya?",);
+    console.log("ye call huya?");
 
     let year = new Date(apidate).getFullYear();
     let month = new Date(apidate).getMonth();
@@ -223,7 +221,7 @@ const AllHolidays = ({groupsId,trigger}) => {
     const first = `${url}/${apidate}`;
     const onPaginate = url;
 
-    fetch(url.includes('page') ? onPaginate : first, {
+    fetch(url.includes("page") ? onPaginate : first, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -241,7 +239,7 @@ const AllHolidays = ({groupsId,trigger}) => {
           let newData = transformedArr;
           console.log(newData, "new Data");
           data.payload.data.map((userone, userIndex) => {
-            userone["thisLeaves"] = userone?.leaves?.reduce(function (
+            userone["thisLeaves"] = userone?.leaves?.reduce(function(
               map,
               obj,
               i
@@ -249,7 +247,7 @@ const AllHolidays = ({groupsId,trigger}) => {
               map[i] = obj.day;
               return Object.values(map);
             },
-              {});
+            {});
             // Check if "leaves" array is empty
             if (!userone.leaves || userone.leaves.length === 0) {
               // Add 30 empty objects to "thisLeaves"
@@ -385,7 +383,7 @@ const AllHolidays = ({groupsId,trigger}) => {
   let newData = payload;
 
   payload.map((userone, userIndex) => {
-    userone["thisLeaves"] = userone?.leaves?.reduce(function (map, obj, i) {
+    userone["thisLeaves"] = userone?.leaves?.reduce(function(map, obj, i) {
       map[i] = obj.day;
       return Object.values(map);
     }, {});
@@ -393,7 +391,7 @@ const AllHolidays = ({groupsId,trigger}) => {
   });
 
   const getFunc = (arr) => {
-    var res = arr.reduce(function (map, obj, i) {
+    var res = arr.reduce(function(map, obj, i) {
       map[i] = obj.day;
       return map;
     }, {});
@@ -409,18 +407,20 @@ const AllHolidays = ({groupsId,trigger}) => {
   };
 
   const onPaginate = (link) => {
-
     const dateRegex = /\/(\d{4}-\d{2}-\d{2})\//;
 
     const match = link.url.match(dateRegex);
     const extractedDate = match ? match[1] : null;
     setOldLink(link);
     // getDaysFunction();
-    var date = link.url.split("/").pop().slice(0, 10);
+    var date = link.url
+      .split("/")
+      .pop()
+      .slice(0, 10);
 
     setOldLink(link.url);
     setOldDate(date);
-    console.log("onpaginate", date)
+    console.log("onpaginate", date);
     getHolidaysCalendar(date, link.url);
   };
 
@@ -516,7 +516,7 @@ const AllHolidays = ({groupsId,trigger}) => {
           //@do not remove please
           let newData = data.payload.data;
           data.payload.data.map((userone, userIndex) => {
-            userone["thisLeaves"] = userone?.leaves?.reduce(function (
+            userone["thisLeaves"] = userone?.leaves?.reduce(function(
               map,
               obj,
               i
@@ -524,7 +524,7 @@ const AllHolidays = ({groupsId,trigger}) => {
               map[i] = obj.day;
               return Object.values(map);
             },
-              {});
+            {});
             // Check if "leaves" array is empty
             if (!userone.leaves || userone.leaves.length === 0) {
               // Add 30 empty objects to "thisLeaves"
@@ -591,15 +591,25 @@ const AllHolidays = ({groupsId,trigger}) => {
   };
 
   const clearFilter = () => {
-    let url = `${baseUrl}/mgmt/leave-calendar`;
+    // let url = `${baseUrl}/mgmt/leave-calendar`;
     let d = new Date();
     var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2);
     var curr_date = ("0" + d.getDate()).slice(-2);
     let enddate = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`;
     setValue(new Date());
-    setOldLink(url);
+    let url2 = `${baseUrl}/mgmt/leave-calendar`;
+    let url = `${baseUrl}/mgmt/leave-group/${groupsId}/leave-calendar`;
+    if (groupsId == "") {
+    } else if (groupsId == null) {
+      setOldLink(url2);
+      getHolidaysCalendar(enddate, url2);
+    } else {
+      setOldLink(url);
+      getHolidaysCalendar(enddate, url);
+    }
+    // setOldLink(url);
     setOldDate(enddate);
-    getHolidaysCalendar(enddate, url);
+    // getHolidaysCalendar(enddate, url);
   };
 
   const getDurationDays = (start_date, end_date) => {
@@ -635,88 +645,88 @@ const AllHolidays = ({groupsId,trigger}) => {
   };
   const user = useSelector((state) => state.user.user);
 
-
-
-
-
   const openLeaveApprove = (user, date) => {
+    const found = user?.leaves.find((leav) => leav.day == date.fulldate);
 
-
-    const found = user?.leaves.find(leav => leav.day == date.fulldate)
-
-    console.log("select?", found)
-    console.log("user select", user)
-    setNotiUser(user)
-    setSelectedObj(found)
-    setconfirmModel(true)
-  }
+    console.log("select?", found);
+    console.log("user select", user);
+    setNotiUser(user);
+    setSelectedObj(found);
+    setconfirmModel(true);
+  };
   function convertToSimpleDate(timestamp) {
     var date = new Date(timestamp);
-    
-    var simpleDate = date.toISOString().split('T')[0];
-    
-    return simpleDate;
-}
 
-console.log(selectedObj,"hasdhasdjkhsadkjsa")
+    var simpleDate = date.toISOString().split("T")[0];
+
+    return simpleDate;
+  }
+
+  console.log(selectedObj, "hasdhasdjkhsadkjsa");
 
   const onStatusChange = (status) => {
-    setactionsLoading(true)
-    fetch(`${baseUrl}/mgmt/leave-applications/${selectedObj.leave_application.id}?_method=PUT`, {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${authtoken}`,
-      },
-      body: JSON.stringify({ status: status }),
-
-    })
+    setactionsLoading(true);
+    fetch(
+      `${baseUrl}/mgmt/leave-applications/${selectedObj.leave_application.id}?_method=PUT`,
+      {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authtoken}`,
+        },
+        body: JSON.stringify({ status: status }),
+      }
+    )
       .then((resp) => {
         resp.json().then((res) => {
-          setactionsLoading(false)
+          setactionsLoading(false);
 
           if (res.metadata) {
             if (res.metadata.success) {
               toast.success(res.metadata.message);
-              reloader()
+              reloader();
               const extraData = {
-                type: 'accpet_leave',
-                userId: notiUser.id
-              }
-              SendNotifaction("Leave Status Updated", `Your ${selectedObj.type.name} updated to Approved. Your ${selectedObj.type.name} starts from ${convertToSimpleDate(selectedObj.leave_application.start_date)} and ended on ${convertToSimpleDate(selectedObj.leave_application.end_date)}`, notiUser.id, '', extraData)
-              setconfirmModel(false)
+                type: "accpet_leave",
+                userId: notiUser.id,
+              };
+              SendNotifaction(
+                "Leave Status Updated",
+                `Your ${selectedObj.type.name} updated to Approved. Your ${
+                  selectedObj.type.name
+                } starts from ${convertToSimpleDate(
+                  selectedObj.leave_application.start_date
+                )} and ended on ${convertToSimpleDate(
+                  selectedObj.leave_application.end_date
+                )}`,
+                notiUser.id,
+                "",
+                extraData
+              );
+              setconfirmModel(false);
               // getLeaveDetails()
               // updateArray(status)
               // getAllBrands()
               // SendNotifaction('Leave Status Updated', `Your Leave updated to ${'Approved'}`, item.id)
-
-            }
-            else if (!res.metadata.success) {
+            } else if (!res.metadata.success) {
               if (Array.isArray(res.metadata.message)) {
-                Object.values(res.metadata.message).map(msg => {
+                Object.values(res.metadata.message).map((msg) => {
                   toast.error(msg);
-
-                })
-
+                });
               } else {
                 toast.error(res.metadata.message);
-
               }
             }
           }
         });
-      }).catch(err => {
-        setactionsLoading(false)
-        console.log(err)
       })
-  }
+      .catch((err) => {
+        setactionsLoading(false);
+        console.log(err);
+      });
+  };
 
-
-
-
-  console.log("selectedObj", selectedObj)
-
+  console.log("selectedObj", selectedObj);
 
   return (
     <>
@@ -730,10 +740,8 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
                 padding: "15px",
               }}
             >
-             <div className="row">
-            
-          
-             <div className="col-md-6">
+              <div className="row">
+                <div className="col-md-6">
                   <MuiPickersUtilsProvider utils={DateFnsUtils}>
                     <div className="row">
                       <div className="col-md-6">
@@ -753,15 +761,29 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
                             // get Data from api
 
                             let d = new Date(dateee);
-                            var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2);
+                            var curr_moth = ("0" + (d.getMonth() + 1)).slice(
+                              -2
+                            );
                             var curr_date = ("0" + d.getDate()).slice(-2);
-                            let ddd = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`;
+                            let ddd = `${new Date(
+                              d
+                            ).getFullYear()}-${curr_moth}-${curr_date}`;
 
-                            let url = `${baseUrl}/mgmt/leave-calendar`;
+                            // let url = `${baseUrl}/mgmt/leave-calendar`;
+                            let url2 = `${baseUrl}/mgmt/leave-calendar`;
+                            let url = `${baseUrl}/mgmt/leave-group/${groupsId}/leave-calendar`;
+                            if (groupsId == "") {
+                            } else if (groupsId == null) {
+                              setOldLink(url2);
+                              getHolidaysCalendar(ddd, url2);
+                            } else {
+                              setOldLink(url);
+                              getHolidaysCalendar(ddd, url);
+                            }
 
-                            setOldLink(url);
+                            // setOldLink(url);
                             setOldDate(ddd);
-                            getHolidaysCalendar(ddd, url);
+                            // getHolidaysCalendar(ddd, url);
 
                             const dates = [];
 
@@ -778,7 +800,6 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
                             console.log("arrayyyy ===>", dates);
                             setGetDays(dates);
                           }}
-
                           renderInput={(params) => (
                             <TextField {...params} helperText={null} />
                           )}
@@ -801,15 +822,29 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
                             // get Data from api
 
                             let d = new Date(dateee);
-                            var curr_moth = ("0" + (d.getMonth() + 1)).slice(-2);
+                            var curr_moth = ("0" + (d.getMonth() + 1)).slice(
+                              -2
+                            );
                             var curr_date = ("0" + d.getDate()).slice(-2);
-                            let ddd = `${new Date(d).getFullYear()}-${curr_moth}-${curr_date}`;
+                            let ddd = `${new Date(
+                              d
+                            ).getFullYear()}-${curr_moth}-${curr_date}`;
 
-                            let url = `${baseUrl}/mgmt/leave-calendar`;
+                            // let url = `${baseUrl}/mgmt/leave-calendar`;
 
-                            setOldLink(url);
+                            let url2 = `${baseUrl}/mgmt/leave-calendar`;
+                            let url = `${baseUrl}/mgmt/leave-group/${groupsId}/leave-calendar`;
+                            if (groupsId == "") {
+                            } else if (groupsId == null) {
+                              setOldLink(url2);
+                              getHolidaysCalendar(ddd, url2);
+                            } else {
+                              setOldLink(url);
+                              getHolidaysCalendar(ddd, url);
+                            }
+                            // setOldLink(url);
                             setOldDate(ddd);
-                            getHolidaysCalendar(ddd, url);
+                            // getHolidaysCalendar(ddd, url);
 
                             const dates = [];
 
@@ -826,13 +861,11 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
                             console.log("arrayyyy ===>", dates);
                             setGetDays(dates);
                           }}
-
                           renderInput={(params) => (
                             <TextField {...params} helperText={null} />
                           )}
                         />
                       </div>
-
                     </div>
                   </MuiPickersUtilsProvider>
                 </div>
@@ -860,34 +893,32 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
                       ))}
                   </select>
                 </div>
-                {user.role[0]?.name=="admin" &&
-                <div className="col-md-3">
-                  <small className="form-text text-muted">
-                    <b>Filter</b> by Roles
-                  </small>
-                  <select
-                    className="form-control"
-                    placeholder="Filter by Role"
-                    name="type"
-                    onChange={(e) => {
-                      onChangeType(searchLeave, e.target.value);
-                      setsearchRole(e.target.value);
-                    }}
-                    value={searchRole}
-                  >
-                    <option value="">All</option>
-                    {roles &&
-                      roles.map((rol) => (
-                        <option key={rol.id} value={rol.id}>
-                          {rol.name}
-                        </option>
-                      ))}
-                  </select>
-                </div>
-                 }
-           
-            
-                
+                {user.role[0]?.name == "admin" && (
+                  <div className="col-md-3">
+                    <small className="form-text text-muted">
+                      <b>Filter</b> by Roles
+                    </small>
+                    <select
+                      className="form-control"
+                      placeholder="Filter by Role"
+                      name="type"
+                      onChange={(e) => {
+                        onChangeType(searchLeave, e.target.value);
+                        setsearchRole(e.target.value);
+                      }}
+                      value={searchRole}
+                    >
+                      <option value="">All</option>
+                      {roles &&
+                        roles.map((rol) => (
+                          <option key={rol.id} value={rol.id}>
+                            {rol.name}
+                          </option>
+                        ))}
+                    </select>
+                  </div>
+                )}
+
                 {/* 
               <div className="col-md-3">
                 <div className="pending__card" onClick={() => history.push('/allpendingleaves')}>
@@ -932,7 +963,7 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
                   <div className="m-3">
                     <b>Pending:</b>
                     <img
-                    // className="ml-2"
+                      // className="ml-2"
                       height={20}
                       width={20}
                       src={pendingLogo}
@@ -961,8 +992,9 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
                     <div
                       onClick={() => onDayClick(dayo, i)}
                       style={{ cursor: "pointer" }}
-                      className={`box ${dayo.fulldate == selectedId ? "boxOuter" : ""
-                        }`}
+                      className={`box ${
+                        dayo.fulldate == selectedId ? "boxOuter" : ""
+                      }`}
                     >
                       {/* <span className="">{dayo.day}</span> */}
                       <p style={{ marginBottom: 0 }}>{dayo.date}</p>
@@ -1015,7 +1047,7 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
                                           user.leaves,
                                           date.fulldate
                                         )?.leave_application_status?.status ==
-                                          "PENDING" ? (
+                                        "PENDING" ? (
                                           <b className="fw-bold">(Pending)</b>
                                         ) : null}
                                       </strong>
@@ -1024,44 +1056,44 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
                                 >
                                   <div
                                     onClick={() => {
-                                      if (getTypeForLeave(user.leaves, date.fulldate)
-                                        ?.leave_application_status?.status ==
-                                        "PENDING") {
-                                        openLeaveApprove(user, date)
+                                      if (
+                                        getTypeForLeave(
+                                          user.leaves,
+                                          date.fulldate
+                                        )?.leave_application_status?.status ==
+                                        "PENDING"
+                                      ) {
+                                        openLeaveApprove(user, date);
                                       } else {
-                                        getLeaveDetails(user)
+                                        getLeaveDetails(user);
                                       }
-                                    }
-                                    }
-                                    className="box cursor-pointer">
-                                    {
-                                      getTypeForLeave(user.leaves, date.fulldate)
-                                        ?.leave_application_status?.status ==
-                                        "PENDING" ? (
-
-                                        // <MdPendingActions
-                                        //   size={25}
-                                        //   color="#FFAC1C"
-                                        // />
-                                        <img
-                                          height={20}
-                                          width={20}
-                                          src={pendingLogo}
-                                        />
-                                      ) : (
-                                        <img
-                                          height={20}
-                                          width={20}
-                                          src={
-                                            getTypeForLeave(
-                                              user.leaves,
-                                              date.fulldate
-                                            ).type.icon_url
-                                          }
-                                        />
-                                      )
-                                    }
-
+                                    }}
+                                    className="box cursor-pointer"
+                                  >
+                                    {getTypeForLeave(user.leaves, date.fulldate)
+                                      ?.leave_application_status?.status ==
+                                    "PENDING" ? (
+                                      // <MdPendingActions
+                                      //   size={25}
+                                      //   color="#FFAC1C"
+                                      // />
+                                      <img
+                                        height={20}
+                                        width={20}
+                                        src={pendingLogo}
+                                      />
+                                    ) : (
+                                      <img
+                                        height={20}
+                                        width={20}
+                                        src={
+                                          getTypeForLeave(
+                                            user.leaves,
+                                            date.fulldate
+                                          ).type.icon_url
+                                        }
+                                      />
+                                    )}
                                   </div>
                                 </OverlayTrigger>
                               );
@@ -1148,18 +1180,16 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
                             <p>
                               {/* Duration: */}
                               <b>
-                                {
-                                  getNumberofdays(
-                                    leav.start_date,
-                                    leav.end_date
-                                  )}{" "}
-                                {
-                                  getNumberofdays(
-                                    leav.start_date,
-                                    leav.end_date
-                                  ) == 1
-                                    ? "day"
-                                    : "days"}
+                                {getNumberofdays(
+                                  leav.start_date,
+                                  leav.end_date
+                                )}{" "}
+                                {getNumberofdays(
+                                  leav.start_date,
+                                  leav.end_date
+                                ) == 1
+                                  ? "day"
+                                  : "days"}
                               </b>
                               {/* &nbsp; {leav.start_date} to {leav.end_date} */}
                               <p>
@@ -1177,8 +1207,8 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
                                 leav?.status == "PENDING"
                                   ? "bg-warning"
                                   : leav?.status == "REJECTED"
-                                    ? "bg-danger"
-                                    : "bg-primary"
+                                  ? "bg-danger"
+                                  : "bg-primary"
                               }
                               style={{ marginBottom: "0", color: "white" }}
                             >
@@ -1213,38 +1243,46 @@ console.log(selectedObj,"hasdhasdjkhsadkjsa")
             ))}
         </div>
       </Drawer>
-      <Modal
-        show={confirmModel}
-        centered
-        animation
-
-      >
+      <Modal show={confirmModel} centered animation>
         <Modal.Header>
-          <Modal.Title>Are you sure you want to approve this leave?</Modal.Title>
+          <Modal.Title>
+            Are you sure you want to approve this leave?
+          </Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <div className="row">
             <div className="col-md-6 text-dark">
               <b>Leave Type</b>
             </div>
-            <div className="col-md-6">
-              {selectedObj?.type?.name}
-            </div>
+            <div className="col-md-6">{selectedObj?.type?.name}</div>
 
-            
             <div className="col-md-6">
               <b>Date</b>
             </div>
-            <div className="col-md-6">
-              {selectedObj?.day}
-            </div>
-          
+            <div className="col-md-6">{selectedObj?.day}</div>
           </div>
         </Modal.Body>
         <Modal.Footer>
-          <button onClick={() => setconfirmModel(false)} className="btn btn-light">Cancel</button>
-          <button disabled={actionsLoading} onClick={() => onStatusChange(2)} className="btn btn-primary">Approve</button>
-          <button disabled={actionsLoading} onClick={() => onStatusChange(3)} className="btn btn-danger">Reject</button>
+          <button
+            onClick={() => setconfirmModel(false)}
+            className="btn btn-light"
+          >
+            Cancel
+          </button>
+          <button
+            disabled={actionsLoading}
+            onClick={() => onStatusChange(2)}
+            className="btn btn-primary"
+          >
+            Approve
+          </button>
+          <button
+            disabled={actionsLoading}
+            onClick={() => onStatusChange(3)}
+            className="btn btn-danger"
+          >
+            Reject
+          </button>
         </Modal.Footer>
       </Modal>
     </>

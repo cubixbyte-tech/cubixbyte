@@ -110,9 +110,9 @@ const GroupCard = ({
 
 
 
-    const gotToCalendar = (url) => {
+    const gotToCalendar = (url,item) => {
         if(PremissionChecker(user,'rota.calendar')){
-            history.push(url)
+            history.push(url, { customData: item })
 
         }else{
            toast.error('Do not have permission to see rota calendar')
@@ -128,7 +128,7 @@ const GroupCard = ({
             }}
             cover={
                 <img
-                    onClick={() => gotToCalendar(`/rota-calendar/${item.id}`)}
+                    onClick={() => gotToCalendar(`/rota-calendar/${item.id}`,item)}
                     alt="example"
                     src="https://app.connecteam.com/images/categories/shift-scheduler/calendar-icon@2x.svg"
                 />
@@ -147,7 +147,7 @@ const GroupCard = ({
             <Skeleton loading={loading} avatar active>
                 <div
                    
-                    onClick={() => gotToCalendar(`/rota-calendar/${item.id}`)}
+                    onClick={() => gotToCalendar(`/rota-calendar/${item.id}`,item)}
                 >
                     <Meta
 
@@ -157,7 +157,7 @@ const GroupCard = ({
                     />
                 </div>
 
-                <div onClick={() => gotToCalendar(`/rota-calendar/${item.id}`)} className='d-flex align-items-center justify-content-between'>
+                <div onClick={() => gotToCalendar(`/rota-calendar/${item.id}`,item)} className='d-flex align-items-center justify-content-between'>
                     <div>
                         <h6>Assigned:</h6>
                     </div>

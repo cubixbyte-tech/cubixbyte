@@ -35,7 +35,8 @@ const EditDrawer = ({
   reload,
   rotaId,
   defUser,
-  allUsers
+  allUsers,
+  rotaPlannerDraft
 }) => {
   const timeArray = [
     { label: '12:00 am', value: '00:00:00' },
@@ -382,9 +383,10 @@ const EditDrawer = ({
     console.log("form data2", data2);
 
     let url = `${baseUrl}/mgmt/rota-shifts/${object.id}?_method=PUT`
+    let draftUrl = `${baseUrl}/mgmt/draft-rota-shifts/${object.id}?_method=PUT`
 
-    console.log(url);
-    fetch(url, {
+    console.log(rotaPlannerDraft ? draftUrl : url);
+    fetch(rotaPlannerDraft ? draftUrl : url, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -442,7 +444,10 @@ const EditDrawer = ({
 
   const removeEvent = () => {
     setAddLoading(true)
-    fetch(`${baseUrl}/mgmt/rota-shifts/${object.id}`, {
+    const url=`mgmt/rota-shifts/${object.id}`
+    const draftUrl=`mgmt/draft-rota-shifts/${object.id}`
+
+    fetch(`${baseUrl}/${rotaPlannerDraft ? draftUrl : url}`, {
       method: 'DELETE',
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -466,8 +471,9 @@ const EditDrawer = ({
 
   }
   const removeFutureShift = () => {
-
-    fetch(`${baseUrl}/mgmt/delete-future-shifts/${object.id}`, {
+    let url=`mgmt/delete-future-shifts/${object.id}`
+    let draftUrl=`mgmt/delete-future-draft-shifts/${object.id}`
+    fetch(`${baseUrl}/${rotaPlannerDraft ? draftUrl : url}`, {
       method: 'DELETE',
       headers: {
         Authorization: `Bearer ${authtoken}`,
