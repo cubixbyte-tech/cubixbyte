@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import RotaCalendarMobi from '../../components/RotaCalendarMobi/RotaCalendarMobi'
 import CalendarTwo from '../../components/CalendarTwo/CalendarTwo';
 
-import { useParams } from 'react-router-dom';
+import { useParams,useLocation } from 'react-router-dom';
 import { baseUrl } from '../../../services/config';
 import { useEffect } from 'react';
 import RotaCalendarTwo from '../../components/RotaCalendarTwo/RotaCalendarTwo';
@@ -12,7 +12,8 @@ import { Spinner } from 'react-bootstrap';
 const RotaCalendar = () => {
     const params = useParams()
     const { id } = params
-
+    const location = useLocation();
+    const { customData } = location.state;
     let componentId = parseInt(id, 10);
 
     const authtoken = localStorage.getItem("userToken");
@@ -22,7 +23,7 @@ const RotaCalendar = () => {
 
     const [groupList, setgroupList] = useState([])
     const [eventList, setEventList] = useState([])
-
+    const [mySelectedRota,setMySelectedRota]=useState({})
     const [usersList, setUsersList] = useState([])
     const [selectUsers, setselectUsers] = useState([])
 
@@ -41,6 +42,8 @@ const RotaCalendar = () => {
             }
         }).then((res) => res.json().then((data) => {
             console.log(data)
+            const filterSelectedRota=data?.payload?.find((item)=>item.id==id)
+            setMySelectedRota(filterSelectedRota)
             setgroupList(data.payload)
         })).catch(err => {
             console.log(err)
@@ -126,7 +129,7 @@ const RotaCalendar = () => {
 
     return (
         <div>
-            <RotaCalendarMobi rotaId={id} />
+             <RotaCalendarMobi rotaId={id} rota={mySelectedRota}/>
             <hr />
             <div className='col-md-4'>
                 <label>Select Rota</label>

@@ -76,7 +76,7 @@ const { TextArea } = Input;
 const { RangePicker } = DatePicker;
 const { beforeToday } = RsuitePicker;
 
-function RotaCalendarMobi({ rotaId }) {
+function RotaCalendarMobi({ rotaId,rota,refectchRota}) {
   // useRef to create a reference for the autoComplete component
   const autoCompleteRef = useRef();
   const scrollRef = useRef();
@@ -154,9 +154,16 @@ function RotaCalendarMobi({ rotaId }) {
   const [reCureDeleteModal, setReCureDeleteModal] = useState(false);
   const [deleteConfirmation, setDeleteConfirmation] = useState(false);
   const [myselectedShift, setMyselectedShift] = useState("");
-  const [tagLoading, setTagLoading] = useState(false);
+  const [tagLoading, setTagLoading] = useState(true);
   const [Oflinemode, setOflineMode] = useState(false)
   const [showTimeVisible,setshowTimeVisible] = useState(false)
+  const [rotaPlannerDraft,setRotaPlannerDraft]=useState(false)
+  const [moveDraftModal,setMoveDraftModal]=useState(false)
+  const [moveDraftModalLoading,setMoveDraftModalLoading]=useState(false)
+  const [moveDraftToLiveModal,setMoveDraftToLiveModal]=useState(false)
+  const [moveDraftToLiveModalLoading,setMoveDraftToLiveModalLoading]=useState(false)
+  const [revertModal,setRevertModal]=useState(false)
+  const [revertModalLoading,setRevertModalLoading]=useState(false)
   const [endRepeatValue, setEndRepeatValue] = useState({
     label: "Never",
     value: "never",
@@ -267,12 +274,18 @@ function RotaCalendarMobi({ rotaId }) {
   const [deleteDraftModal,setdeleteDraftModal]=useState(false)
   const [draftButtonDisable,setDraftButtonDisable]=useState(false)
   useEffect(() => {
-    getRotaCalendar();
     getAllUsers();
     getTemplates();
     getNext7Years();
     getAllTitle();
   }, []);
+  useEffect(() => {
+    if(rota.id !=undefined){
+      getRotaCalendar();
+    }
+  }, [rota.id])
+  
+  
   function randstr(prefix) {
     return Math.random()
       .toString(36)
@@ -463,8 +476,12 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   const getRotaCalendar = (start_date, end_date) => {
     setTagLoading(true);
     // setIsLoading(true);
+    const isDraft=rota?.is_draft
+    setRotaPlannerDraft(isDraft)
+    const url=`mgmt/rotas/${rotaId}/start-date/2022-01-01/end-date/2090-03-20/web-calendar`
+    const urlDraft=`mgmt/rotas/${rotaId}/draft-shifts/start-date/2022-01-01/end-date/2090-03-20/web-calendar`
     fetch(
-      `${baseUrl}/mgmt/rotas/${rotaId}/start-date/2022-01-01/end-date/2090-03-20/web-calendar`,
+      `${baseUrl}/${isDraft ? urlDraft : url}`,
       {
         method: "GET",
         headers: {
@@ -621,14 +638,19 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         }else{
           setDraftButtonDisable(false)
         }
-        setTagLoading(false);
         setIsLoading(false);
         setCopyOflineLoading(false);
-        
+        setMoveDraftModalLoading(false)
+        setMoveDraftModal(false)
+        setMoveDraftToLiveModalLoading(false)
+        setMoveDraftToLiveModal(false)
+        setRevertModalLoading(false)
+        setRevertModal(false)
         setOflineMode(false)
         setUpdateOflineShift([]);
         setCopyDataForapi([]);
         whyNotWorking();
+        setTagLoading(false);
       })
       .catch((err) => {
         console.log(err);
@@ -684,63 +706,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   };
   const onEventCreateFailed = React.useCallback(() => { });
 
-  const [myEvents, setMyEvents] = useState([
-    {
-      start: "2023-07-30T00:00",
-      end: "2023-07-30T00:00",
-      title: "Shift one",
-      resource: 3,
-    },
 
-    {
-      start: "2023-02-12T00:00",
-      end: "2023-02-14T00:00",
-      title: "Event 3",
-      resource: 4,
-    },
-    {
-      start: "2023-02-15T07:00",
-      end: "2023-02-20T12:00",
-      title: "Event 4",
-      resource: 5,
-    },
-    {
-      start: "2023-02-03T00:00",
-      end: "2023-02-10T00:00",
-      title: "Event 5",
-      resource: 6,
-    },
-    {
-      start: "2023-02-10T08:00",
-      end: "2023-02-11T20:00",
-      title: "Event 6",
-      resource: 7,
-    },
-    {
-      start: "2023-02-22T00:00",
-      end: "2023-02-28T00:00",
-      title: "Event 7",
-      resource: 7,
-    },
-    {
-      start: "2023-02-08T00:00",
-      end: "2023-02-13T00:00",
-      title: "Event 8",
-      resource: 15,
-    },
-    {
-      start: "2023-02-25T00:00",
-      end: "2023-02-27T00:00",
-      title: "Event 9",
-      resource: 10,
-    },
-    {
-      start: "2023-02-20T00:00",
-      end: "2023-02-23T00:00",
-      title: "Event 10",
-      resource: 12,
-    },
-  ]);
 
   const colorOptions = [
     { value: "#FF0000", label: "Red" },
@@ -1057,9 +1023,9 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     console.log(data2);
 
     let url = `${baseUrl}/mgmt/rotas/${rotaId}/rota-shifts`;
+    let draftUrl = `${baseUrl}/mgmt/rotas/${rotaId}/draft-rota-shifts`;
 
-    console.log(url);
-    fetch(url, {
+    fetch(rotaPlannerDraft ? draftUrl : url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -1961,7 +1927,9 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
 
   const removeEvent = () => {
     setAddLoading(true);
-    fetch(`${baseUrl}/mgmt/rota-shifts/${myselectedShift}`, {
+    const url=`mgmt/rota-shifts/${myselectedShift}`
+    const draftUrl=`mgmt/draft-rota-shifts/${myselectedShift}`
+    fetch(`${baseUrl}/${rotaPlannerDraft ? draftUrl : url}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -1983,7 +1951,10 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       });
   };
   const removeFutureShift = () => {
-    fetch(`${baseUrl}/mgmt/delete-future-shifts/${myselectedShift}`, {
+    const url=`mgmt/delete-future-shifts/${myselectedShift}`
+    const draftUrl=`mgmt/delete-future-draft-shifts/${myselectedShift}`
+
+    fetch(`${baseUrl}/${rotaPlannerDraft ? draftUrl : url}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -2173,7 +2144,11 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     // console.log(eventList,"eventlist--------")
     console.log(ableStartDate, "able start date");
     console.log(ableEndDate, "able end date");
-
+    console.log(rotaPlannerDraft,"selectedRota")
+   if(!rotaPlannerDraft){
+    setMoveDraftModal(true)
+    return
+   }
     if (ableStartDate == "" && ableEndDate == "") {
       if (type == "week") {
         const startDate = new Date();
@@ -2467,7 +2442,9 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
 
   const publishDay = () => {
     setSinglePublishLoading(true);
-    fetch(`${baseUrl}/mgmt/daily-publish-rota-shifts/${currentPublishDate}`, {
+    const url=`mgmt/daily-publish-rota-shifts/${currentPublishDate}`
+    const draftUrl=`mgmt/daily-publish-draft-rota-shifts/${currentPublishDate}`
+    fetch(`${baseUrl}/${rotaPlannerDraft ? draftUrl : url }`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -2519,7 +2496,9 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   };
   const deleteDay = () => {
     setSingleDeleteLoading(true);
-    fetch(`${baseUrl}/mgmt/daily-delete-rota-shifts/${currentPublishDate}`, {
+    const url=`mgmt/daily-delete-rota-shifts/${currentPublishDate}`
+    const draftUrl=`mgmt/daily-delete-draft-rota-shifts/${currentPublishDate}`
+    fetch(`${baseUrl}/${rotaPlannerDraft ? draftUrl : url}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -2687,7 +2666,9 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       copy_shifts: copyDataForapi,
       move_shifts: updateOflineShift
     };
-    fetch(`${baseUrl}/mgmt/rotas/${rotaId}/move-and-copy-local-shifts`, {
+    const url=`mgmt/rotas/${rotaId}/move-and-copy-local-shifts`
+    const draftUrl=`mgmt/rotas/${rotaId}/move-and-copy-local-draft-shifts`
+    fetch(`${baseUrl}/${rotaPlannerDraft ? draftUrl : url}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -2745,8 +2726,10 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       update: forWhat,
     };
 
+    const url=`mgmt/move-and-copy-shifts-validation-check`
+    const draftUrl=`mgmt/move-and-copy-draft-shifts-validation-check`
     try {
-      const response = await fetch(`${baseUrl}/mgmt/move-and-copy-shifts-validation-check`, {
+      const response = await fetch(`${baseUrl}/${rotaPlannerDraft ? draftUrl :url}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -2788,6 +2771,141 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     getRotaCalendar()
   }
 
+
+
+  const moveAllShiftsToDraft = () => {
+    setMoveDraftModalLoading(true)
+    fetch(`${baseUrl}/mgmt/rota-shifts/${rotaId}/move-to-draft`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+
+      .then((data) => {
+         if(data.metadata){
+          if(data.metadata.success){
+            rota['is_draft']=true
+            getRotaCalendar()
+            toast.success(data.metadata.message)
+          }else {
+            setMoveDraftModalLoading(false)
+            setMoveDraftModal(false)
+            if (toString.call(data.metadata.message) === "[object Object]") {
+              const errorMessageArray = Object.values(data.metadata.message).flatMap((messages) => messages);
+              errorMessageArray.forEach((message) => toast.error(message));
+            } else if (toString.call(data.metadata.message) === "[object Array]") {
+              Object.values(data.metadata.message).map((msg) => {
+                toast.error(msg);
+              });
+            } else {
+              toast.error(data.metadata.message);
+            }
+          }
+         }else{
+          toast.error('Error occurred while processing your request')
+         }
+      })
+
+      .catch((err) => {
+        setMoveDraftModalLoading(false)
+        setMoveDraftModalLoading(false)
+        setMoveDraftModal(false)
+        console.log(err);
+      });
+  };
+
+
+  const moveToLive = () => {
+    setMoveDraftToLiveModalLoading(true)
+    fetch(`${baseUrl}/mgmt/draft-rota-shifts/${rotaId}/move-to-live`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+
+      .then((data) => {
+         if(data.metadata){
+          if(data.metadata.success){
+            rota['is_draft']=false
+            getRotaCalendar()
+            toast.success(data.metadata.message)
+          }else {
+            setMoveDraftToLiveModalLoading(false)
+            setMoveDraftToLiveModal(false)
+            if (toString.call(data.metadata.message) === "[object Object]") {
+              const errorMessageArray = Object.values(data.metadata.message).flatMap((messages) => messages);
+              errorMessageArray.forEach((message) => toast.error(message));
+            } else if (toString.call(data.metadata.message) === "[object Array]") {
+              Object.values(data.metadata.message).map((msg) => {
+                toast.error(msg);
+              });
+            } else {
+              toast.error(data.metadata.message);
+            }
+          }
+         }else{
+          toast.error('Error occurred while processing your request')
+         }
+      })
+
+      .catch((err) => {
+        setMoveDraftToLiveModalLoading(false)
+        setMoveDraftToLiveModal(false)
+        console.log(err);
+      });
+  };
+
+  const revertRota = () => {
+    setRevertModalLoading(true)
+    fetch(`${baseUrl}/mgmt/rotas/${rotaId}/revert-rota-shifts`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+
+      .then((data) => {
+         if(data.metadata){
+          if(data.metadata.success){
+            rota['is_draft']=false
+            getRotaCalendar()
+            toast.success(data.metadata.message)
+          }else {
+            setRevertModalLoading(false)
+            setRevertModal(false)
+            if (toString.call(data.metadata.message) === "[object Object]") {
+              const errorMessageArray = Object.values(data.metadata.message).flatMap((messages) => messages);
+              errorMessageArray.forEach((message) => toast.error(message));
+            } else if (toString.call(data.metadata.message) === "[object Array]") {
+              Object.values(data.metadata.message).map((msg) => {
+                toast.error(msg);
+              });
+            } else {
+              toast.error(data.metadata.message);
+            }
+          }
+         }else{
+          toast.error('Error occurred while processing your request')
+         }
+      })
+
+      .catch((err) => {
+        setRevertModalLoading(false)
+        setRevertModal(false)
+        console.log(err);
+      });
+  };
   return (
     <div className="">
       <Link to={"/rota-groups"}>
@@ -2809,8 +2927,8 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       ) : (
         ""
       )}
-      <div className="row mt-1">
-        <div className="col-md-4 d-flex">
+      <div className="d-flex justify-content-between">
+        <div className="d-flex">
           <div>
             <label>
               <strong>Search</strong>
@@ -2855,11 +2973,28 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           ""
         )} */}
         <div
-          className="col-md-8 mt-7 text-right"
-          style={{ display: "flex", justifyContent: "end" }}
+          className="text-right"
+          style={{ display: "flex",flexWrap:"wrap",justifyContent:"end" }}
         >
+           {rotaPlannerDraft &&  <button
+              disabled={Oflinemode}
+              style={{ width: "150px" }}
+              onClick={()=>setRevertModal(true)}
+              className="btn btn-primary mx-2 mt-7"
+            >
+              Revert
+            </button>}
+            {rotaPlannerDraft &&  <button
+              disabled={Oflinemode}
+              style={{ width: "150px" }}
+              onClick={()=>setMoveDraftToLiveModal(true)}
+              className="btn btn-primary mx-2 mt-7"
+            >
+              Save Shifts
+            </button>}
           {copyOflineLoading ? (
             <div
+            className="mt-7"
               style={{
                 display: "flex",
                 justifyContent: "center",
@@ -2873,17 +3008,18 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               disabled={updateOflineShift.length>0 || copyDataForapi.length>0 ?false :true}
               style={{ width: "150px" }}
               onClick={HandleOfilineShifts}
-              className="btn btn-primary"
+              className="btn btn-primary  mt-7"
             >
               Save
             </button>
           )}
+         
 
           {PremissionChecker(user, "rota_shift.delete") ? (
             <button
               style={{ width: "150px" }}
               onClick={deleteCurrentShifts}
-              className="btn btn-danger mx-2"
+              className="btn btn-danger mx-2  mt-7"
               disabled={Oflinemode}
             >
               Delete Shifts
@@ -2893,7 +3029,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               disabled={draftButtonDisable}
               style={{ width: "150px" }}
               onClick={()=>setdeleteDraftModal(true)}
-              className="btn btn-danger"
+              className="btn btn-danger  mt-7"
             >
               Delete All Draft
             </button>
@@ -2907,7 +3043,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               }}
               disabled={Oflinemode}
 
-              className="btn btn-primary mx-2"
+              className="btn btn-primary mx-2  mt-7"
             >
               Add shift
             </button>
@@ -2917,7 +3053,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           <button
             style={{ width: "170px" }}
             onClick={publishCurrentShifts}
-            className="btn btn-primary"
+            className="btn btn-primary  mt-7"
             disabled={Oflinemode}
 
           >
@@ -2926,7 +3062,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           <button
             style={{ width: "150px", marginLeft: 5 }}
             onClick={() => setSettingmodal(true)}
-            className="btn btn-primary"
+            className="btn btn-primary  mt-7"
           >
             Setting
           </button>
@@ -3910,6 +4046,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         object={selectedObject}
         reload={getRotaCalendar}
         rotaId={rotaId}
+        rotaPlannerDraft={rotaPlannerDraft}
       />
       <UserProfileDrawer
         drawerVisible={profileDrawer}
@@ -3954,6 +4091,33 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         hideModal={() => setConfirmDeleteModal(false)}
         onClickAnyWay={deleteDay}
       />
+      <ConfirmModal
+        title={`Are you sure you want to move shifts to draft?`}
+        btnText={"Yes"}
+        loading={moveDraftModalLoading}
+        modelTitle={"Move Shifts To Draft"}
+        modalVisible={moveDraftModal}
+        hideModal={() => setMoveDraftModal(false)}
+        onClickAnyWay={moveAllShiftsToDraft}
+      />
+      <ConfirmModal
+        title={`Are you sure you want to move shifts to live?`}
+        btnText={"Yes"}
+        loading={moveDraftToLiveModalLoading}
+        modelTitle={"Move Shifts To Live"}
+        modalVisible={moveDraftToLiveModal}
+        hideModal={() => setMoveDraftToLiveModal(false)}
+        onClickAnyWay={moveToLive}
+      />
+      <ConfirmModal
+        title={`Are you sure you want to move to the live rota?`}
+        btnText={"Yes"}
+        loading={revertModalLoading}
+        modelTitle={"Move To Live Rota"}
+        modalVisible={revertModal}
+        hideModal={() => setMoveDraftToLiveModal(false)}
+        onClickAnyWay={revertRota}
+      />
 
       <Modal
         className="pikkerModal"
@@ -3980,7 +4144,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         isIMove={Oflinemode}
         method="DELETE"
         reload={() => getRotaCalendar()}
-        url={`${baseUrl}/mgmt/rota/${rotaId}/delete-all-draft-shifts`}
+        url={rotaPlannerDraft ? `${baseUrl}/mgmt/rota/${rotaId}/delete-all-draft-draft-shifts` : `${baseUrl}/mgmt/rota/${rotaId}/delete-all-draft-shifts`}
       />
       <DeleteShift
         HideModal={() => setDeleteShiftModal(false)}
@@ -3989,7 +4153,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         start_date={newStartDate}
         end_date={newEndDate}
         reload={() => getRotaCalendar()}
-        url={`${baseUrl}/mgmt/custom-destroy-rota-shifts`}
+        url={rotaPlannerDraft ? `${baseUrl}/mgmt/custom-destroy-draft-rota-shifts` : `${baseUrl}/mgmt/custom-destroy-rota-shifts`}
       />
       <DeleteShift
         HideModal={() => setPublishShiftModal(false)}
@@ -4002,7 +4166,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         button="Publish"
         users={usersList}
         reload={() => getRotaCalendar()}
-        url={`${baseUrl}/mgmt/custom-publish-rota-shifts`}
+        url={rotaPlannerDraft ? `${baseUrl}/mgmt/custom-publish-draft-rota-shifts` : `${baseUrl}/mgmt/custom-publish-rota-shifts`}
       />
       <CustomModal open={custom} close={() => setCustom(false)} />
       <UpdateRecureModal
