@@ -443,7 +443,8 @@ function RotaCalendarMobi({ rotaId,rota,refectchRota}) {
           value: "18:00:00",
         })
       }
-     
+      setEndRepeatValue({ label: "Never", value: "never" });
+      setEndRepeatDate("");
 const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       setRepeatValue(filterRepeats)
       setRepeat(selected.repeat);
@@ -931,13 +932,24 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
 
 
   function formatDateEndRepeat(dateString) {
-     // Split the date string into an array using '-' as the delimiter
-     var parts = dateString.split('-');
-    
-     // Rearrange the parts to form the desired format
-     var formattedDate = parts[2] + '-' + parts[0] + '-' + parts[1];
+     var date = new Date(dateString);
+
+     var year = date.getFullYear();
+     var month = ('0' + (date.getMonth() + 1)).slice(-2); 
+     var day = ('0' + date.getDate()).slice(-2);
      
-     return formattedDate;
+     var formattedDate = year + '-' + month + '-' + day;
+     return  formattedDate;
+}
+  function formatDateEndRepeat2(dateString) {
+     var date = new Date(dateString);
+
+     var year = date.getFullYear();
+     var month = ('0' + (date.getMonth() + 1)).slice(-2); 
+     var day = ('0' + date.getDate()).slice(-2);
+     
+     var formattedDate =month + '-' + day + '-' + year
+     return  formattedDate;
 }
 
   const saveEvent = () => {
@@ -968,7 +980,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       end_date: formatEndDate || "",
       full_day: 0,
       start_time: startTime.value,
-      end_time: !isfullDay && endTime.value,
+      end_time: !isfullDay && endTime?.value,
       color: color,
       geo_fence: isGeoFence ? 1 : 0,
       latitude: isGeoFence ? latitude : null,
@@ -1159,7 +1171,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       hide_time: hideShow == true ? 1 : 0,
       repeat: repeat,
       repeat_end_date:
-        repeat == "never" ? "" : endRepeat ? endRepeatDate : next7ear,
+        repeat == "never" ? "" : endRepeat ? formatDateEndRepeat(endRepeatDate) : next7ear,
     };
 
     let s = `${new Date(startTime).getHours()}:${new Date(
@@ -1185,7 +1197,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       hide_time: hideShow == true ? 1 : 0,
       repeat: repeat,
       repeat_end_date:
-        repeat == "never" ? "" : endRepeat ? endRepeatDate : next7ear,
+      repeat == "never" ? "" : endRepeat ? formatDateEndRepeat(endRepeatDate) : next7ear,
     };
 
     console.log(data);
@@ -1230,15 +1242,18 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         } else if (!data.metadata.success) {
           Object.values(data.metadata.message).map((msg) => {
             toast.error(msg);
+            setEndRepeatDate("");
             setAddLoading(false);
           });
         } else {
           toast.error(`Something went wrong`);
+          setEndRepeatDate("");
           setAddLoading(false);
         }
       })
       .catch((err) => {
         console.log(err);
+        setEndRepeatDate("");
         setAddLoading(false);
       });
   };
@@ -2652,8 +2667,8 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
 
     if (shift.repeat_end_date != null) {
       setEndRepeatValue({ label: "Select Date", value: "date" });
+      setEndRepeatDate(formatDateEndRepeat2(shift.repeat_end_date));
       setEndRepeat(true);
-      setEndRepeatDate(shift.repeat_end_date);
     } else {
       setEndRepeat(false);
       setEndRepeatDate("");
@@ -2923,6 +2938,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         console.log(err);
       });
   };
+  console.log(endRepeatDate,"dsghah")
   return (
     <div className="">
       <Link to={"/rota-groups"}>
@@ -3763,9 +3779,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
                           disabledDate={disabledDate}
                           style={{ width: "100%" }}
                           onChange={(dd, fD) => setEndRepeatDate(fD)}
-                          defaultValue={
-                            endRepeatDate ? moment(endRepeatDate) : ""
-                          }
+                          defaultValue={endRepeatDate ? dayjs(endRepeatDate, 'MM-DD-YYYY') : ''}
                         />
                       </div>
                     </div>
