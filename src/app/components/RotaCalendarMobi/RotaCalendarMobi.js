@@ -4115,7 +4115,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         loading={revertModalLoading}
         modelTitle={"Move To Live Rota"}
         modalVisible={revertModal}
-        hideModal={() => setMoveDraftToLiveModal(false)}
+        hideModal={() => setRevertModal(false)}
         onClickAnyWay={revertRota}
       />
 
