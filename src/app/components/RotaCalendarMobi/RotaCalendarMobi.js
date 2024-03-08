@@ -1072,7 +1072,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           setRepeatValue({ label: "Never", value: "never" });
           setShowTextBox(false);
           setRotaSettingId(null)
-
+          setselectedUsers([]);
           if (!draft) {
             selectedUsers.map((id) => {
               const extraData = {
@@ -1241,6 +1241,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           setRepeat("never");
           setShowTextBox(false);
           setRotaSettingId(null)
+          setselectedUsers([]);
           // getTemplates();
         } else if (!data.metadata.success) {
           Object.values(data.metadata.message).map((msg) => {
