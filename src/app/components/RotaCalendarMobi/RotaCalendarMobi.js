@@ -1237,7 +1237,10 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           setDefaultColor(null);
           setDraft(false);
           setRepeatValue({ label: "Never", value: "never" });
-
+          setSelectedOption("");
+          setRepeat("never");
+          setShowTextBox(false);
+          setRotaSettingId(null)
           // getTemplates();
         } else if (!data.metadata.success) {
           Object.values(data.metadata.message).map((msg) => {
@@ -2580,6 +2583,14 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   const closeDrawer = () => {
     setIsFullday(false);
     setHideShow(false);
+    setstartTime({
+      label: "9:00 am",
+      value: "09:00:00",
+    })
+    setendTime({
+      label: "6:00 pm",
+      value: "18:00:00",
+    })
     setDraft(false);
     setIsGeoFence(false);
     setHideShow(false);
@@ -2643,6 +2654,17 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     const findEndTime = timeArray.find((sigletime) =>
       (sigletime.value == shift.end_time) == null ? "18:00:00" : shift.end_time
     );
+
+
+    if(shift.end_time){
+      setendTime({
+        label:removeSeconds(shift.end_time),
+        value: shift.end_time
+      })
+    }else{
+      setendTime({ label: "12:00 am", value: "00:00:00" })
+    }
+
     // setstartTime(
     //   `${shift.start_date}T${shift.start_time
     //     ? shift.start_time
@@ -2656,7 +2678,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
 
     console.log(findEndTime, "here it ismdm,sldsad");
     setstartTime(findStartTime);
-    setendTime(findEndTime);
 
     // const users = shift.users.map(user => ({
     //   label: user.username,
