@@ -70,6 +70,7 @@ import { Spinner } from "react-bootstrap";
 import SettingModal from "../settingmodal/SettingModal";
 import DeleteDraftModal from "../DeleteModal/DeleteDraftModal";
 import { RiDraftFill } from "react-icons/ri";
+import { MdOutlineDrafts } from "react-icons/md";
 const { Option } = AntSelect;
 const { TextArea } = Input;
 
@@ -3526,7 +3527,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
                       ""
                     )}
                     {!eventdata.original.hideTime ? (
-                      !!eventdata.original.offline && <RiDraftFill
+                      !!eventdata.original.offline && <MdOutlineDrafts
                         className={
                           eventdata?.original.draft == "1"
                             ? "colorITBlack"
@@ -3544,7 +3545,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
                           }
                           style={{ fontSize: "20px" }}
                         />
-                        {!!eventdata.original.offline && <RiDraftFill
+                        {!!eventdata.original.offline && <MdOutlineDrafts
                           className={
                             eventdata?.original.draft == "1"
                               ? "colorITBlack mx-2"
