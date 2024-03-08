@@ -13,7 +13,6 @@ const RotaCalendar = () => {
     const params = useParams()
     const { id } = params
     const location = useLocation();
-    const { customData } = location.state;
     let componentId = parseInt(id, 10);
 
     const authtoken = localStorage.getItem("userToken");
