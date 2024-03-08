@@ -69,7 +69,7 @@ import { RiWifiOffLine } from "react-icons/ri";
 import { Spinner } from "react-bootstrap";
 import SettingModal from "../settingmodal/SettingModal";
 import DeleteDraftModal from "../DeleteModal/DeleteDraftModal";
-
+import { RiDraftFill } from "react-icons/ri";
 const { Option } = AntSelect;
 const { TextArea } = Input;
 
@@ -164,6 +164,7 @@ function RotaCalendarMobi({ rotaId,rota,refectchRota}) {
   const [moveDraftToLiveModalLoading,setMoveDraftToLiveModalLoading]=useState(false)
   const [revertModal,setRevertModal]=useState(false)
   const [revertModalLoading,setRevertModalLoading]=useState(false)
+  const [loadingRevertLive,setLoadingRevertLive]=useState(false)
   const [endRepeatValue, setEndRepeatValue] = useState({
     label: "Never",
     value: "never",
@@ -476,6 +477,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   };
   const getRotaCalendar = (start_date, end_date) => {
     setTagLoading(true);
+    setLoadingRevertLive(true)
     // setIsLoading(true);
     const isDraft=rota?.is_draft
     setRotaPlannerDraft(isDraft)
@@ -652,6 +654,8 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         setCopyDataForapi([]);
         whyNotWorking();
         setTagLoading(false);
+    setLoadingRevertLive(false)
+
       })
       .catch((err) => {
         console.log(err);
@@ -3074,20 +3078,46 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           style={{ display: "flex",flexWrap:"wrap",justifyContent:"end" }}
         >
            {rotaPlannerDraft &&  <button
-              disabled={Oflinemode}
+              // disabled={Oflinemode}
               style={{ width: "150px" }}
               onClick={()=>setRevertModal(true)}
               className="btn btn-primary mx-2 mt-7"
             >
               Revert
             </button>}
-            {rotaPlannerDraft &&  <button
-              disabled={Oflinemode}
+
+          {!rotaPlannerDraft  && <>
+           
+            {
+            updateOflineShift.length>0 || copyDataForapi.length>0 && loadingRevertLive ? (
+            <div
+            className="mt-7"
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                width: "150px",
+              }}
+            >
+             {!copyOflineLoading && <Spinner animation="border" />}
+            </div>
+          ) : 
+              updateOflineShift.length>0 || copyDataForapi.length>0 && 
+             <button
+              style={{ width: "150px" }}
+              onClick={()=>getRotaCalendar()}
+              className="btn btn-primary mx-2 mt-7"
+            >
+              Revert
+            </button>
+            }
+             </>}
+            {rotaPlannerDraft && !Oflinemode &&  <button
+              // disabled={Oflinemode}
               style={{ width: "150px" }}
               onClick={()=>setMoveDraftToLiveModal(true)}
               className="btn btn-primary mx-2 mt-7"
             >
-              Save Shifts
+              Live
             </button>}
           {copyOflineLoading ? (
             <div
@@ -3101,8 +3131,9 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               <Spinner animation="border" />
             </div>
           ) : (
+            updateOflineShift.length>0 || copyDataForapi.length>0 &&
             <button
-              disabled={updateOflineShift.length>0 || copyDataForapi.length>0 ?false :true}
+              // disabled={updateOflineShift.length>0 || copyDataForapi.length>0 ?false :true}
               style={{ width: "150px" }}
               onClick={HandleOfilineShifts}
               className="btn btn-primary  mt-7"
@@ -3122,15 +3153,15 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               Delete Shifts
             </button>
           ) : null}
-            <button
-              disabled={draftButtonDisable}
+            {!draftButtonDisable && <button
+              // disabled={draftButtonDisable}
               style={{ width: "150px" }}
               onClick={()=>setdeleteDraftModal(true)}
               className="btn btn-danger  mt-7"
             >
               Delete All Draft
-            </button>
-          {PremissionChecker(user, "rota_shift.create") ? (
+            </button>}
+          {/* {PremissionChecker(user, "rota_shift.create") ? (
             <button
               style={{ width: "150px" }}
               onClick={() => {
@@ -3146,23 +3177,35 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
             </button>
           ) : (
             ""
-          )}
+          )} */}
           <button
             style={{ width: "170px" }}
             onClick={publishCurrentShifts}
-            className="btn btn-primary  mt-7"
+            className="btn btn-primary  mt-7 mx-2"
             disabled={Oflinemode}
 
           >
             Publish Without Times
           </button>
-          <button
+          {/* <button
             style={{ width: "150px", marginLeft: 5 }}
             onClick={() => setSettingmodal(true)}
             className="btn btn-primary  mt-7"
           >
             Setting
-          </button>
+          </button> */}
+             <a
+             style={{marginTop:"25px"}}
+            className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
+            onClick={() => setSettingmodal(true)}
+          >
+            <span className="svg-icon svg-icon-md svg-icon-primary">
+              <SVG
+               title="Settings"
+                src={toAbsoluteUrl("/media/svg/icons/General/Settings-2.svg")}
+              />
+            </span>
+          </a>
         </div>
       </div>
 
@@ -3483,7 +3526,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
                       ""
                     )}
                     {!eventdata.original.hideTime ? (
-                      !!eventdata.original.offline && <RiWifiOffLine
+                      !!eventdata.original.offline && <RiDraftFill
                         className={
                           eventdata?.original.draft == "1"
                             ? "colorITBlack"
@@ -3501,7 +3544,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
                           }
                           style={{ fontSize: "20px" }}
                         />
-                        {!!eventdata.original.offline && <RiWifiOffLine
+                        {!!eventdata.original.offline && <RiDraftFill
                           className={
                             eventdata?.original.draft == "1"
                               ? "colorITBlack mx-2"
