@@ -1963,9 +1963,21 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           setDeleteConfirmation(false);
           getRotaCalendar();
         } else if (!data.metadata.success) {
-          Object.values(data.metadata.message).map((msg) => {
-            toast.error(msg);
-          });
+          if (toString.call(data.metadata.message) == "[object Object]") {
+            const errorMessageArray = Object.values(
+              data.metadata.message
+            ).flatMap((messages) => messages);
+            errorMessageArray.forEach((message) => toast.error(message));
+          } else if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(data.metadata.message);
+          }
+        
+        } else {
+          toast.error(`Something went wrong`);
         }
       });
   };
@@ -1986,9 +1998,21 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           setReCureDeleteModal(false);
           getRotaCalendar();
         } else if (!data.metadata.success) {
-          Object.values(data.metadata.message).map((msg) => {
-            toast.error(msg);
-          });
+          if (toString.call(data.metadata.message) == "[object Object]") {
+            const errorMessageArray = Object.values(
+              data.metadata.message
+            ).flatMap((messages) => messages);
+            errorMessageArray.forEach((message) => toast.error(message));
+          } else if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(data.metadata.message);
+          }
+        
+        } else {
+          toast.error(`Something went wrong`);
         }
       });
   };
@@ -2505,10 +2529,28 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
 
           getRotaCalendar();
         } else if (!data.metadata.success) {
-          toast.error(`Error while publishing shifts :-( `);
+        setConfirmPublishModal(false);
+        setNotificationModal(false);
+          if (toString.call(data.metadata.message) == "[object Object]") {
+            const errorMessageArray = Object.values(
+              data.metadata.message
+            ).flatMap((messages) => messages);
+            errorMessageArray.forEach((message) => toast.error(message));
+          } else if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(data.metadata.message);
+          }
+        
+        } else {
+        setConfirmPublishModal(false);
+          toast.error(`Something went wrong`);
         }
       })
       .catch((err) => {
+        setConfirmPublishModal(false);
         setSinglePublishLoading(false);
         console.log("err", err);
       });
