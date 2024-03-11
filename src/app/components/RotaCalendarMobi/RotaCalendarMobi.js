@@ -3246,7 +3246,22 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
          {!draftButtonDisable && <button
               // disabled={draftButtonDisable}
               style={{ width: "150px" }}
-              onClick={()=>setdeleteDraftModal(true)}
+              onClick={()=>{
+                if (rota?.is_draft == false) {
+                  moveAllShiftsToDraftOnly()
+                    .then((success) => {
+                      if (success) {
+                        setdeleteDraftModal(true)
+                      } else {
+                      }
+                    })
+                    .catch((error) => {
+                    });
+                }else{
+                  setdeleteDraftModal(true)
+
+                }
+              }}
               className="btn btn-danger ml-2 mt-7"
             >
               Delete All Draft
