@@ -31,6 +31,10 @@ const RotaCalendar = () => {
     }, [])
 
 
+
+
+    console.log("mySelectedRota",mySelectedRota)
+
     // console.log('This is component Id', componentId + 1);
 
     const getRotaGroups = () => {
