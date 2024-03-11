@@ -8,12 +8,14 @@ const ConfirmModal = ({
     title,
     btnText,
     modelTitle,
-    loading
+    loading,
+    mainLoading=false
 }) => {
 
 
     return (
         <Modal
+        style={{opacity:mainLoading ? 0.3:1}}
             centered
             show={modalVisible}
 
