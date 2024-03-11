@@ -22,6 +22,7 @@ import {
   Divider,
   Modal,
   Alert,
+  Watermark,
 } from "antd";
 import dayjs from "dayjs";
 import { useEffect } from "react";
@@ -2979,8 +2980,8 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
             if (data.metadata.success) {
               rota["is_draft"] = true;
               await getRotaCalendar();
-              setMovingDraftLoading(false);
               toast.success(data.metadata.message);
+              setMovingDraftLoading(false);
               resolve(true);
             } else {
               setMovingDraftLoading(false);
@@ -3099,7 +3100,14 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   };
   console.log(endRepeatDate,"dsghah")
   return (
+    <Watermark content={rota?.is_draft ? "Draft" : "Live"}>
     <div className="">
+       {/* <div style={{display:"flex",justifyContent:"center"}}>
+       {rota?.is_draft ? <div className="mt-7">
+             <div><p>Draft</p></div>
+          </div> :  <div>
+          <Alert className="mt-7" message="You are in live rota" type="success" /></div>}
+       </div> */}
   {movingDraftLoading &&  <div class="loader-overlay-calander">
     <div class="loader-calander"></div>
     <div class="content-behind-calander">
@@ -3155,10 +3163,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               <option value={"year"}>Year</option>
             </select>
           </div>
-          {rota?.is_draft ? <div className="mt-7">
-             <Alert message="You are in draft rota" type="success" />
-          </div> :  <div>
-          <Alert className="mt-7" message="You are in live rota" type="success" /></div>}
+         
         </div>
 
         {/* {PremissionChecker(user, "rota_shift.update") &&
@@ -4511,6 +4516,8 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       // reload={getRotaGroups}
       />
     </div>
+  </Watermark>
+  
   );
 }
 
