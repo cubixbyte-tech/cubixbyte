@@ -8,10 +8,14 @@ const DeleteDraftModal = ({
     visible,
     id,
     reload,
-    url,
+    url1,
+    url2,
     method,
     msg,
-    isIMove
+    isIMove,
+    isDraft,
+    moveAllShiftsToDraftOnly,
+    mainLoading
 }) => {
     const authToken = localStorage.getItem("userToken");
     const [loading, setLoading] = useState(false)
@@ -24,8 +28,9 @@ const DeleteDraftModal = ({
           content: `${res}`,
         });
       };
-    const cancelSub = (e) => {
+    const cancelSub = (e,isDraft) => {
         e.preventDefault()
+    const url=    isDraft ? url2 : url1
         setLoading(true)
         fetch(url, {
             method,
@@ -66,6 +71,7 @@ const DeleteDraftModal = ({
         <>
         {contextHolder}
         <Modal
+        style={{opacity:mainLoading ? 0.3:1}}
           onHide={HideModal}
             centered
             show={visible}>
@@ -93,7 +99,23 @@ const DeleteDraftModal = ({
                             </button>
 
                             <button
-                                onClick={cancelSub}
+                                onClick={(e)=>{
+                                    if (isDraft == false) {
+                                        moveAllShiftsToDraftOnly()
+                                          .then((success) => {
+                                            console.log(success,"sadhsafjhsajkfa")
+                                            if (success) {
+                                                cancelSub(e,true)
+                                            } else {
+                                            }
+                                          })
+                                          .catch((error) => {
+                                          });
+                                      }else{
+                                        cancelSub(e,false)
+                                      }
+                                }
+                                }
                                 className='btn btn-primary'>
                                 Delete
                             </button>

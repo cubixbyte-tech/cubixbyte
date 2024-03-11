@@ -2451,19 +2451,9 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     //   return;
     // }
     setCurrentPublishDate(final);
-    if (rota?.is_draft == false) {
-      moveAllShiftsToDraftOnly()
-        .then((success) => {
-          if (success) {
-            setConfirmDeleteModal(true);
-          } else {
-          }
-        })
-        .catch((error) => {
-        });
-    }else{
+   
       setConfirmDeleteModal(true);
-    }
+
   };
 
   const renderDay = (args) => {
@@ -2604,11 +2594,12 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         console.log("err", err);
       });
   };
-  const deleteDay = () => {
+  const deleteDay = (drafter) => {
+    
     setSingleDeleteLoading(true);
     const url=`mgmt/daily-delete-rota-shifts/${currentPublishDate}`
     const draftUrl=`mgmt/daily-delete-draft-rota-shifts/${currentPublishDate}`
-    fetch(`${baseUrl}/${rotaPlannerDraft ? draftUrl : url}`, {
+    fetch(`${baseUrl}/${drafter ? draftUrl : url}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -3100,14 +3091,13 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   };
   console.log(endRepeatDate,"dsghah")
   return (
-    <Watermark content={rota?.is_draft ? "Draft" : "Live"}>
     <div className="">
-       {/* <div style={{display:"flex",justifyContent:"center"}}>
+       <div style={{display:"flex",justifyContent:"center"}}>
        {rota?.is_draft ? <div className="mt-7">
-             <div><p>Draft</p></div>
-          </div> :  <div>
-          <Alert className="mt-7" message="You are in live rota" type="success" /></div>}
-       </div> */}
+             <div><h3>Draft</h3></div>
+          </div> :  <div className="mt-7">
+          <div><h3>Live</h3></div></div>}
+       </div>
   {movingDraftLoading &&  <div class="loader-overlay-calander">
     <div class="loader-calander"></div>
     <div class="content-behind-calander">
@@ -3252,20 +3242,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               // disabled={draftButtonDisable}
               style={{ width: "150px" }}
               onClick={()=>{
-                if (rota?.is_draft == false) {
-                  moveAllShiftsToDraftOnly()
-                    .then((success) => {
-                      if (success) {
-                        setdeleteDraftModal(true)
-                      } else {
-                      }
-                    })
-                    .catch((error) => {
-                    });
-                }else{
                   setdeleteDraftModal(true)
-
-                }
               }}
               className="btn btn-danger ml-2 mt-7"
             >
@@ -4404,10 +4381,26 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         title={`Are you sure you want to delete this?`}
         btnText={"Delete"}
         loading={singleDeleteLoading}
+        mainLoading={movingDraftLoading}
         modelTitle={"Delete"}
         modalVisible={confirmdeleteModal}
         hideModal={() => setConfirmDeleteModal(false)}
-        onClickAnyWay={deleteDay}
+        onClickAnyWay={()=>{
+          if (rota?.is_draft == false) {
+            moveAllShiftsToDraftOnly()
+              .then((success) => {
+                if (success) {
+                  deleteDay(true)
+                } else {
+                }
+              })
+              .catch((error) => {
+              });
+          }else{
+            deleteDay(false)
+          }
+          }
+        }
       />
       <ConfirmModal
         title={`Are you sure you want to move shifts to draft?`}
@@ -4459,10 +4452,14 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         HideModal={() => setdeleteDraftModal(false)}
         visible={deleteDraftModal}
         // id={SelectedId}
+        mainLoading={movingDraftLoading}
+        isDraft={rota?.is_draft}
+        moveAllShiftsToDraftOnly={moveAllShiftsToDraftOnly}
         isIMove={Oflinemode}
         method="DELETE"
         reload={() => getRotaCalendar()}
-        url={rotaPlannerDraft ? `${baseUrl}/mgmt/rota/${rotaId}/delete-all-draft-draft-shifts` : `${baseUrl}/mgmt/rota/${rotaId}/delete-all-draft-shifts`}
+        url1={ `${baseUrl}/mgmt/rota/${rotaId}/delete-all-draft-shifts`}
+        url2={`${baseUrl}/mgmt/rota/${rotaId}/delete-all-draft-draft-shifts`}
       />
       <DeleteShift
         HideModal={() => setDeleteShiftModal(false)}
@@ -4516,7 +4513,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       // reload={getRotaGroups}
       />
     </div>
-  </Watermark>
   
   );
 }
