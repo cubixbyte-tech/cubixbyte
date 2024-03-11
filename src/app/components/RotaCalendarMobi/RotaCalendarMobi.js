@@ -8,7 +8,7 @@ import SVG from "react-inlinesvg";
 import "./styles.css";
 import { CloseOutlined, CheckOutlined } from "@ant-design/icons";
 import { MdPublish,MdDelete } from "react-icons/md";
-
+import './loader.css'
 import {
   Switch as AntdSwitch,
   DatePicker,
@@ -166,6 +166,7 @@ function RotaCalendarMobi({ rotaId,rota,refectchRota}) {
   const [revertModal,setRevertModal]=useState(false)
   const [revertModalLoading,setRevertModalLoading]=useState(false)
   const [loadingRevertLive,setLoadingRevertLive]=useState(false)
+  const [movingDraftLoading,setMovingDraftLoading]=useState(false)
   const [endRepeatValue, setEndRepeatValue] = useState({
     label: "Never",
     value: "never",
@@ -481,6 +482,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     setLoadingRevertLive(true)
     // setIsLoading(true);
     const isDraft=rota?.is_draft
+    console.log(rota,"lets go with it")
     setRotaPlannerDraft(isDraft)
     const url=`mgmt/rotas/${rotaId}/start-date/2022-01-01/end-date/2090-03-20/web-calendar`
     const urlDraft=`mgmt/rotas/${rotaId}/draft-shifts/start-date/2022-01-01/end-date/2090-03-20/web-calendar`
@@ -744,10 +746,10 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     // { label: "Custom", value: "custom" },
   ];
 
-  const onEventClick = React.useCallback(
-    (event) => {
+  const onEventClick =async (event) => {
       // const event = args.event;
       console.log(event, "this is event");
+
       if (event?.completed == "1") {
         toast("Shif is completed you cannot edit it", {
           icon: "👏",
@@ -772,15 +774,24 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         // setstartTime(event.start)
         // setendTime(event.end)
         // setTitle(event.title)
-        console.log(testDelete, "i am testing");
+        console.log(rota, "lets go with it");
 
-
-        setEditDrawerModal(true);
+        if (rota?.is_draft == false) {
+          moveAllShiftsToDraftOnly()
+            .then((success) => {
+              if (success) {
+                setEditDrawerModal(true);
+              } else {
+              }
+            })
+            .catch((error) => {
+            });
+        }else{
+          setEditDrawerModal(true);
+        }
 
       }
-    },
-    [editDrawerModal]
-  );
+    }
 
   function isDateBeforeToday(targetDate) {
     const currentDate = new Date(); // Create a Date object for the current date
@@ -812,7 +823,8 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     const currentDay = daysOfWeek[dayOfWeek];
     return resultUser.work_pattern[currentDay] == 1;
   };
-  const onClickCell = React.useCallback((args, res) => {
+  
+  const onClickCell =(args, res) => {
     if (!newFunc(res, args.resource, new Date(args.date))) {
       toast.error("User does not have work pattren on this date");
       return;
@@ -848,7 +860,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       })
         .then((res) => res.json())
 
-        .then((data) => {
+        .then(async (data) => {
           console.log(data.payload);
           let tempArray = [];
           data.payload.forEach((item, index) => {
@@ -871,7 +883,19 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               setColor("");
               setDraft(true);
               setHideShow(true);
-              setIsDrawerOpen(true);
+              if (rota?.is_draft == false) {
+                moveAllShiftsToDraftOnly()
+                  .then((success) => {
+                    if (success) {
+                      setIsDrawerOpen(true);
+                    } else {
+                    }
+                  })
+                  .catch((error) => {
+                  });
+              }else{
+                setIsDrawerOpen(true);
+              }
             } else {
               toast.error("Do not have permission to create rota shift.");
             }
@@ -884,7 +908,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           console.log(err);
         });
     }
-  }, []);
+  }
 
   const checkIfUseronLeave = (event) => {
     let newDate = moment(event.date).format("YYYY-MM-DD");
@@ -1465,6 +1489,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   }
   
     const handleDrage = async (some) => {
+      console.log(some,"copyyyyy")
       const isAllowCpy=await checkValidation(some,0)
     if(isAllowCpy){
       var randomId = generateRandomId();
@@ -1478,12 +1503,18 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       let secondObject = { ...some };
       console.log(secondObject.end,"ya hy end Date")
       secondObject["date"] = formetTime(secondObject.end);
-      secondObject["start"] = `${formetTime(secondObject.end)}T${
+      // secondObject["start"] = `${formetTime(secondObject.end)}T${
+      //   secondObject.start_time ? secondObject.start_time : "00:00:00"
+      // }`;
+      // secondObject["end"] = `${formetTime(secondObject.end)}T${
+      //   secondObject.end_time ? secondObject.end_time : "00:00:00"
+      // }`;
+      secondObject["start"] = new Date (`${formetTime(secondObject.end)}T${
         secondObject.start_time ? secondObject.start_time : "00:00:00"
-      }`;
-      secondObject["end"] = `${formetTime(secondObject.end)}T${
+      }`);
+      secondObject["end"] =new Date(`${formetTime(secondObject.end)}T${
         secondObject.end_time ? secondObject.end_time : "00:00:00"
-      }`;
+      }`);
       secondObject["resource"] = some.resource;
       secondObject["user_id"] = some.resource;
       secondObject["isICopyed"] = true;
@@ -2913,10 +2944,57 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
 
       .catch((err) => {
         setMoveDraftModalLoading(false)
-        setMoveDraftModalLoading(false)
         setMoveDraftModal(false)
         console.log(err);
       });
+  };
+
+
+  const moveAllShiftsToDraftOnly = () => {
+    return new Promise((resolve, reject) => {
+      setMovingDraftLoading(true);
+      fetch(`${baseUrl}/mgmt/rota-shifts/${rotaId}/move-to-draft-only`, {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authtoken}`,
+        },
+      })
+        .then((res) => res.json())
+        .then(async (data) => {
+          if (data.metadata) {
+            if (data.metadata.success) {
+              rota["is_draft"] = true;
+              await getRotaCalendar();
+              setMovingDraftLoading(false);
+              toast.success(data.metadata.message);
+              resolve(true);
+            } else {
+              setMovingDraftLoading(false);
+              if (toString.call(data.metadata.message) === "[object Object]") {
+                const errorMessageArray = Object.values(data.metadata.message).flatMap((messages) => messages);
+                errorMessageArray.forEach((message) => toast.error(message));
+              } else if (toString.call(data.metadata.message) === "[object Array]") {
+                Object.values(data.metadata.message).map((msg) => {
+                  toast.error(msg);
+                });
+              } else {
+                toast.error(data.metadata.message);
+              }
+              resolve(false); 
+            }
+          } else {
+            toast.error("Error occurred while processing your request");
+            resolve(false); 
+          }
+        })
+        .catch((err) => {
+          setMovingDraftLoading(false);
+          console.log(err);
+          reject(err);
+        });
+    });
   };
 
 
@@ -3010,6 +3088,12 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   console.log(endRepeatDate,"dsghah")
   return (
     <div className="">
+  {movingDraftLoading &&  <div class="loader-overlay-calander">
+    <div class="loader-calander"></div>
+    <div class="content-behind-calander">
+         <h3>Moving to draft...</h3>
+    </div>
+  </div>}
       <Link to={"/rota-groups"}>
         <BsFillArrowLeftCircleFill
           style={{
@@ -3143,6 +3227,14 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
             </button>
           )}
          
+         {!draftButtonDisable && <button
+              // disabled={draftButtonDisable}
+              style={{ width: "150px" }}
+              onClick={()=>setdeleteDraftModal(true)}
+              className="btn btn-danger ml-2 mt-7"
+            >
+              Delete All Draft
+            </button>}
 
           {PremissionChecker(user, "rota_shift.delete") ? (
             <button
@@ -3154,14 +3246,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               Delete Shifts
             </button>
           ) : null}
-            {!draftButtonDisable && <button
-              // disabled={draftButtonDisable}
-              style={{ width: "150px" }}
-              onClick={()=>setdeleteDraftModal(true)}
-              className="btn btn-danger  mt-7"
-            >
-              Delete All Draft
-            </button>}
+            
           {/* {PremissionChecker(user, "rota_shift.create") ? (
             <button
               style={{ width: "150px" }}
@@ -3217,12 +3302,16 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           </Spin>
         </div>
       ) : (
-        <div style={{ width: "100%", height: "73vh" }}>
+        <div style={{ width: "100%", height: "83vh" }}>
           <Eventcalendar
             // height={'100%'}
             width={"100%"}
             theme={"material"}
             renderDay={renderDay}
+            // dragToCreate={false}
+            // clickToCreate={false}
+            // dragToResize={false}
+            // selectMultipleEvents={false}
             onPageChange={(e, w) => {
               setAbleStartDate(e.firstDay);
               setAbleEndDate(e.lastDay);
@@ -3370,7 +3459,11 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               console.log(catchStartEvent);
               console.log(e);
               setCatchEndEvent(e.resource);
-
+              if (rota?.is_draft == false) {
+                moveAllShiftsToDraftOnly()
+                  .then((success) => {
+                    if (success) {
+                     
               if (isCopyPressed) {
                 handleDrage(e.event);
                 setIsCopyPressed(false);
@@ -3393,6 +3486,37 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
                   getRotaCalendar();
                 }
               }
+                    } else {
+                    }
+                  })
+                  .catch((error) => {
+                  });
+              }else{
+
+                if (isCopyPressed) {
+                  handleDrage(e.event);
+                  setIsCopyPressed(false);
+                  setIsUpdatePressed(false);
+                } else {
+                  if (PremissionChecker(user, "rota_shift.update")) {
+                    if (e.event.isRe) {
+                      setUpdateData(e.event);
+                      setReCureEditModal(true);
+                      // handleMove(e.event);
+                      setIsCopyPressed(false);
+                      setIsUpdatePressed(false);
+                    } else {
+                      handleMoveForSingle(e.event);
+                      setIsCopyPressed(false);
+                      setIsUpdatePressed(false);
+                    }
+                  } else {
+                    toast.error("You do not have permission for this action");
+                    getRotaCalendar();
+                  }
+                }
+              }
+
             }}
             eventDelete={true}
             tep={2}
@@ -3422,13 +3546,32 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
                   onClick={() => {
           
                     if (!Oflinemode) {
-                      if (eventdata?.original?.isRe) {
-                        setMyselectedShift(eventdata?.original?.id);
-                        setReCureDeleteModal(true);
-                      } else {
-                        setMyselectedShift(eventdata?.original?.id);
-                        setDeleteConfirmation(true);
+                      if (rota?.is_draft == false) {
+                        moveAllShiftsToDraftOnly()
+                          .then((success) => {
+                            if (success) {
+                              if (eventdata?.original?.isRe) {
+                                setMyselectedShift(eventdata?.original?.id);
+                                setReCureDeleteModal(true);
+                              } else {
+                                setMyselectedShift(eventdata?.original?.id);
+                                setDeleteConfirmation(true);
+                              }
+                            } else {
+                            }
+                          })
+                          .catch((error) => {
+                          });
+                      }else{
+                        if (eventdata?.original?.isRe) {
+                          setMyselectedShift(eventdata?.original?.id);
+                          setReCureDeleteModal(true);
+                        } else {
+                          setMyselectedShift(eventdata?.original?.id);
+                          setDeleteConfirmation(true);
+                        }
                       }
+                    
                     }
                   }}
                   style={{
