@@ -2450,7 +2450,19 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     //   return;
     // }
     setCurrentPublishDate(final);
-    setConfirmDeleteModal(true);
+    if (rota?.is_draft == false) {
+      moveAllShiftsToDraftOnly()
+        .then((success) => {
+          if (success) {
+            setConfirmDeleteModal(true);
+          } else {
+          }
+        })
+        .catch((error) => {
+        });
+    }else{
+      setConfirmDeleteModal(true);
+    }
   };
 
   const renderDay = (args) => {
@@ -3143,6 +3155,10 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               <option value={"year"}>Year</option>
             </select>
           </div>
+          {rota?.is_draft ? <div className="mt-7">
+             <Alert message="You are in draft rota" type="success" />
+          </div> :  <div>
+          <Alert className="mt-7" message="You are in live rota" type="success" /></div>}
         </div>
 
         {/* {PremissionChecker(user, "rota_shift.update") &&
@@ -3271,7 +3287,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
             disabled={Oflinemode}
 
           >
-            Publish Without Times
+            Publish
           </button>
           {/* <button
             style={{ width: "150px", marginLeft: 5 }}
