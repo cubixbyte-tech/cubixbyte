@@ -776,21 +776,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         // setendTime(event.end)
         // setTitle(event.title)
         console.log(rota, "lets go with it");
-
-        if (rota?.is_draft == false) {
-          moveAllShiftsToDraftOnly()
-            .then((success) => {
-              if (success) {
-                setEditDrawerModal(true);
-              } else {
-              }
-            })
-            .catch((error) => {
-            });
-        }else{
           setEditDrawerModal(true);
-        }
-
       }
     }
 
@@ -884,19 +870,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               setColor("");
               setDraft(true);
               setHideShow(true);
-              if (rota?.is_draft == false) {
-                moveAllShiftsToDraftOnly()
-                  .then((success) => {
-                    if (success) {
-                      setIsDrawerOpen(true);
-                    } else {
-                    }
-                  })
-                  .catch((error) => {
-                  });
-              }else{
                 setIsDrawerOpen(true);
-              }
             } else {
               toast.error("Do not have permission to create rota shift.");
             }
@@ -945,7 +919,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     setendTime(time);
   };
 
-  const CheckerEvent = () => {
+  const CheckerEvent = (isDraft) => {
     setlocError("");
     if (onLeaveToday) {
       setConfirmModal(true);
@@ -955,7 +929,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       if (selectedUsers.length < 0) {
         toast.error("Please select Users");
       } else {
-        saveEvent();
+        saveEvent(isDraft);
       }
     }
   };
@@ -982,7 +956,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
      return  formattedDate;
 }
 
-  const saveEvent = () => {
+  const saveEvent = (isDraft) => {
     setConfirmModal(false);
     let users_idss = selectedUsers.map((item) => item.value);
     let formatedDate = moment(shiftDate).format("YYYY-MM-DD");
@@ -1067,7 +1041,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     let url = `${baseUrl}/mgmt/rotas/${rotaId}/rota-shifts`;
     let draftUrl = `${baseUrl}/mgmt/rotas/${rotaId}/draft-rota-shifts`;
 
-    fetch(rotaPlannerDraft ? draftUrl : url, {
+    fetch(isDraft ? draftUrl : url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -1981,11 +1955,11 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     </div>
   );
 
-  const removeEvent = () => {
+  const removeEvent = (isDraft) => {
     setAddLoading(true);
     const url=`mgmt/rota-shifts/${myselectedShift}`
     const draftUrl=`mgmt/draft-rota-shifts/${myselectedShift}`
-    fetch(`${baseUrl}/${rotaPlannerDraft ? draftUrl : url}`, {
+    fetch(`${baseUrl}/${isDraft ? draftUrl : url}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -2018,11 +1992,11 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         }
       });
   };
-  const removeFutureShift = () => {
+  const removeFutureShift = (isDraft) => {
     const url=`mgmt/delete-future-shifts/${myselectedShift}`
     const draftUrl=`mgmt/delete-future-draft-shifts/${myselectedShift}`
-
-    fetch(`${baseUrl}/${rotaPlannerDraft ? draftUrl : url}`, {
+    setAddLoading(true);
+    fetch(`${baseUrl}/${isDraft ? draftUrl : url}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -2030,6 +2004,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     })
       .then((res) => res.json())
       .then((data) => {
+    setAddLoading(false);
         if (data.metadata.success) {
           toast.success(data.metadata.message);
           setReCureDeleteModal(false);
@@ -2049,6 +2024,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           }
         
         } else {
+    setAddLoading(false);
           toast.error(`Something went wrong`);
         }
       });
@@ -3559,23 +3535,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
                   onClick={() => {
           
                     if (!Oflinemode) {
-                      if (rota?.is_draft == false) {
-                        moveAllShiftsToDraftOnly()
-                          .then((success) => {
-                            if (success) {
-                              if (eventdata?.original?.isRe) {
-                                setMyselectedShift(eventdata?.original?.id);
-                                setReCureDeleteModal(true);
-                              } else {
-                                setMyselectedShift(eventdata?.original?.id);
-                                setDeleteConfirmation(true);
-                              }
-                            } else {
-                            }
-                          })
-                          .catch((error) => {
-                          });
-                      }else{
+                   
                         if (eventdata?.original?.isRe) {
                           setMyselectedShift(eventdata?.original?.id);
                           setReCureDeleteModal(true);
@@ -3583,7 +3543,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
                           setMyselectedShift(eventdata?.original?.id);
                           setDeleteConfirmation(true);
                         }
-                      }
+                     
                     
                     }
                   }}
@@ -4130,7 +4090,21 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
                 </div>
               )}
               <div className="row d-flex justify-content-around m-3 mt-5">
-                <Button onClick={() => CheckerEvent()} type="primary" success>
+                <Button onClick={() => {
+                      if (rota?.is_draft == false) {
+                        moveAllShiftsToDraftOnly()
+                          .then((success) => {
+                            if (success) {
+                              CheckerEvent(true)
+                            } else {
+                            }
+                          })
+                          .catch((error) => {
+                          });
+                      }else{
+                        CheckerEvent(true)
+                      }
+                  }} type="primary" success>
                   Save
                 </Button>
                 {PremissionChecker(user, "rota_shift_template.create") ? (
@@ -4330,6 +4304,9 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       {/* edit drawer majburi wala drawer */}
 
       <EditDrawer
+       mainLoading={movingDraftLoading}
+       moveAllShiftsToDraftOnly={moveAllShiftsToDraftOnly}
+       isDraft={rota?.is_draft}
         allUsers={usersList}
         defUser={defaultUser}
         defColor={defaultColor}
@@ -4397,7 +4374,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               .catch((error) => {
               });
           }else{
-            deleteDay(false)
+            deleteDay(true)
           }
           }
         }
@@ -4490,14 +4467,63 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         updateClose={() => setReCureEditModal(false)}
       />
       <DeleteRecureModal
-        futureDelete={removeFutureShift}
-        singleDelete={removeEvent}
+        mainLoading={movingDraftLoading}
+        muLoading={addLoading}
+        futureDelete={()=>{
+          if (rota?.is_draft == false) {
+            moveAllShiftsToDraftOnly()
+              .then((success) => {
+                if (success) {
+                  removeFutureShift(true)
+                } else {
+                }
+              })
+              .catch((error) => {
+              });
+          }else{
+            removeFutureShift(true)
+          }
+        }}
+        singleDelete={()=>{
+          if (rota?.is_draft == false) {
+            moveAllShiftsToDraftOnly()
+              .then((success) => {
+                if (success) {
+                  removeEvent(true)
+                } else {
+                }
+              })
+              .catch((error) => {
+              });
+          }else{
+            removeEvent(true)
+          }
+
+        }}
         open={reCureDeleteModal}
         close={() => setReCureDeleteModal(false)}
       />
 
       <DeleteShift2
-        handleDelete={removeEvent}
+       mainLoading={movingDraftLoading}
+       muLoading={addLoading}
+        handleDelete={()=>{
+          if (rota?.is_draft == false) {
+            moveAllShiftsToDraftOnly()
+              .then((success) => {
+                if (success) {
+                  removeEvent(true)
+                } else {
+                }
+              })
+              .catch((error) => {
+              });
+          }else{
+            removeEvent(true)
+          }
+
+        }
+        }
         open={deleteConfirmation}
         close={() => setDeleteConfirmation(false)}
       />
