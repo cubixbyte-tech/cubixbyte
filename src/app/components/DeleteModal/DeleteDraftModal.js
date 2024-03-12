@@ -112,7 +112,7 @@ const DeleteDraftModal = ({
                                           .catch((error) => {
                                           });
                                       }else{
-                                        cancelSub(e,false)
+                                        cancelSub(e,true)
                                       }
                                 }
                                 }
