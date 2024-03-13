@@ -624,6 +624,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           userone["draft"] = userone.draft;
           userone["sposedId"] = randstr(Math.floor(Math.random() * 100));
           userone["offline"] = userone.offline == "1" ? Boolean(true) : Boolean(false);
+          userone["parentId"] ='';
 
           newShifts[userIndex] = userone;
           delete userone.recurring;
@@ -1464,13 +1465,12 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   }
   
     const handleDrage = async (some) => {
-      console.log(some,"copyyyyy")
       const isAllowCpy=await checkValidation(some,0)
     if(isAllowCpy){
       var randomId = generateRandomId();
         setCopyDataForapi((prev) => [
     ...prev,
-    { shift_id: some.id, date: formetTime(some.end), user_id: some.resource,sposedId:randomId },
+    { shift_id:some.parentId =='' ?  some.parentId =='' ?  some.id : some.parentId : some.parentId, date: formetTime(some.end), user_id: some.resource,sposedId:randomId },
   ]);
      
 
@@ -1495,6 +1495,8 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       secondObject["isICopyed"] = true;
       secondObject["isRe"] = false;
       secondObject["sposedId"] = randomId;
+      secondObject["id"] = randomId;
+      secondObject["parentId"] = some.parentId =='' ?  some.parentId =='' ?  some.id : some.parentId : some.parentId;
       setEventList((prev) => [...prev, secondObject]);
 
       setEventList((prev) => {
@@ -1537,7 +1539,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       });
   }
       // const removeIt=  eventList.filter((item)=>(
-      //   item.id !== some.id
+      //   item.id !== some.parentId =='' ?  some.id : some.parentId
       // ))
       // let newObj=some
       // let newObj2=some
@@ -1592,12 +1594,12 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         }
       });
       setUpdateOflineShift((prev) => {
-        const index = prev.findIndex((item) => item.shift_id === updateData.id);
+        const index = prev.findIndex((item) => item.shift_id === updateData.parentId =='' ?  updateData.id : updateData.parentId);
           console.log(index,"my event listzzzzzzzzzzz")
         if (index !== -1) {
           const updatedArray = [...prev];
           updatedArray[index] = {
-            shift_id: updateData.id,
+            shift_id: updateData.parentId =='' ?  updateData.id : updateData.parentId,
             date: formetTime(updateData.end),
             user_id: updateData.resource,
             future_shifts_edit: future,
@@ -1607,7 +1609,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           return [
             ...prev,
             {
-              shift_id: updateData.id,
+              shift_id: updateData.parentId =='' ?  updateData.id : updateData.parentId,
               date: formetTime(updateData.end),
               user_id: updateData.resource,
               future_shifts_edit: future,
@@ -1719,7 +1721,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   };
 
   const handleMoveForSingle = async (some) => {
-    // setUpdateOflineShift(prev => [...prev, {shift_id:some.id,date:formetTime(some.end),user_id:some.resource,future_shifts_edit:0}])
+    // setUpdateOflineShift(prev => [...prev, {shift_id:some.parentId =='' ?  some.id : some.parentId,date:formetTime(some.end),user_id:some.resource,future_shifts_edit:0}])
         const isAllow=await checkValidation(some,1)
     if(isAllow){
      if(some.isICopyed){
@@ -1729,7 +1731,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
        
           const updatedArray = [...prev];
           updatedArray[index] = {
-            shift_id: some.id,
+            shift_id: some.parentId =='' ?  some.id : some.parentId,
             date: formetTime(some.end),
             user_id: some.resource,
             sposedId:some.sposedId
@@ -1754,12 +1756,12 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         }
       });
       setUpdateOflineShift((prev) => {
-        const index = prev.findIndex((item) => item.shift_id === some.id);
+        const index = prev.findIndex((item) => item.shift_id === some.parentId =='' ?  some.id : some.parentId);
 
         if (index !== -1) {
           const updatedArray = [...prev];
           updatedArray[index] = {
-            shift_id: some.id,
+            shift_id: some.parentId =='' ?  some.id : some.parentId,
             date: formetTime(some.end),
             user_id: some.resource,
             future_shifts_edit: 0,
@@ -1769,7 +1771,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           return [
             ...prev,
             {
-              shift_id: some.id,
+              shift_id: some.parentId =='' ?  some.id : some.parentId,
               date: formetTime(some.end),
               user_id: some.resource,
               future_shifts_edit: 0,
@@ -1841,7 +1843,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
 
     // //update
 
-    // fetch(`${baseUrl}/mgmt/rota-shifts/${some.id}?_method=PUT `, {
+    // fetch(`${baseUrl}/mgmt/rota-shifts/${some.parentId =='' ?  some.id : some.parentId}?_method=PUT `, {
     //   method: "POST",
     //   headers: {
     //     "Content-Type": "application/json",
@@ -2482,14 +2484,24 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               </button>
             </div>
             <div className="header-template-day m-1">
-              <button
+            <a
+            className="btn btn-icon btn-light btn-hover-danger btn-sm"
+            onClick={() => openDeleteModel(date)}
+          >
+            <span className="svg-icon svg-icon-md svg-icon-danger">
+              <SVG 
+            title="Delete"
+              src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
+            </span>
+          </a>
+              {/* <button
                 onClick={() => openDeleteModel(date)}
                 style={{ backgroundColor: "red", color: "white" }}
                 className="myRotaButtons"
                 disabled={Oflinemode}
               >
                 Delete
-              </button>
+              </button> */}
             </div>
           </div>
         </div>
@@ -2832,7 +2844,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   const checkValidation = async (shift, forWhat) => {
     console.log(shift)
     const data = {
-      shift_id: shift.id,
+      shift_id: shift.parentId =='' ?  shift.id : shift.parentId,
       date: formetTime(shift.end),
       user_id: shift.resource,
       update: forWhat,
@@ -3129,27 +3141,8 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               <option value={"year"}>Year</option>
             </select>
           </div>
-         
-        </div>
-
-        {/* {PremissionChecker(user, "rota_shift.update") &&
-        PremissionChecker(user, "rota_shift.create") ? (
-          <div className="col-md-2 mt-9">
-            <label></label>
-            <Switcher
-              onChange={(e) => setCopyUpdate(e)}
-              checkedChildren="Copy"
-              unCheckedChildren="Move"
-            />
-          </div>
-        ) : (
-          ""
-        )} */}
-        <div
-          className="text-right"
-          style={{ display: "flex",flexWrap:"wrap",justifyContent:"end" }}
-        >
-           {rotaPlannerDraft &&  <button
+          <div>
+          {rotaPlannerDraft &&  <button
               // disabled={Oflinemode}
               style={{ width: "150px" }}
               onClick={()=>setRevertModal(true)}
@@ -3191,6 +3184,27 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
             >
               Live
             </button>}
+          </div>
+        </div>
+
+        {/* {PremissionChecker(user, "rota_shift.update") &&
+        PremissionChecker(user, "rota_shift.create") ? (
+          <div className="col-md-2 mt-9">
+            <label></label>
+            <Switcher
+              onChange={(e) => setCopyUpdate(e)}
+              checkedChildren="Copy"
+              unCheckedChildren="Move"
+            />
+          </div>
+        ) : (
+          ""
+        )} */}
+        <div
+          className="text-right"
+          style={{ display: "flex",flexWrap:"wrap",justifyContent:"end" }}
+        >
+          
           {copyOflineLoading ? (
             <div
             className="mt-7"
@@ -3203,7 +3217,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               <Spinner animation="border" />
             </div>
           ) : (
-            updateOflineShift.length>0 || copyDataForapi.length>0 &&
+            updateOflineShift.length>0 || copyDataForapi.length>0 ?
             <button
               // disabled={updateOflineShift.length>0 || copyDataForapi.length>0 ?false :true}
               style={{ width: "150px" }}
@@ -3211,7 +3225,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               className="btn btn-primary  mt-7"
             >
               Save
-            </button>
+            </button> :''
           )}
          
          {!draftButtonDisable && <button
