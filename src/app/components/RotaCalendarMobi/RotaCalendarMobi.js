@@ -72,6 +72,7 @@ import SettingModal from "../settingmodal/SettingModal";
 import DeleteDraftModal from "../DeleteModal/DeleteDraftModal";
 import { RiDraftFill } from "react-icons/ri";
 import { MdOutlineDrafts } from "react-icons/md";
+import OverlapModal from "../OverlapModal/OverlapModal";
 const { Option } = AntSelect;
 const { TextArea } = Input;
 
@@ -168,6 +169,7 @@ function RotaCalendarMobi({ rotaId,rota,refectchRota}) {
   const [revertModalLoading,setRevertModalLoading]=useState(false)
   const [loadingRevertLive,setLoadingRevertLive]=useState(false)
   const [movingDraftLoading,setMovingDraftLoading]=useState(false)
+  const [overLapShifts,setOverLapShifts]=useState([])
   const [endRepeatValue, setEndRepeatValue] = useState({
     label: "Never",
     value: "never",
@@ -277,6 +279,8 @@ function RotaCalendarMobi({ rotaId,rota,refectchRota}) {
   const [rotaSettingId, setRotaSettingId] = useState(null)
   const [deleteDraftModal,setdeleteDraftModal]=useState(false)
   const [draftButtonDisable,setDraftButtonDisable]=useState(false)
+  const [overLapModal,setOverLapModal]=useState(false)
+  const [overLapModalLoading,setOverLapModalLoading]=useState(false)
   useEffect(() => {
     getAllUsers();
     getTemplates();
@@ -625,6 +629,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           userone["draft"] = userone.draft;
           userone["sposedId"] = randstr(Math.floor(Math.random() * 100));
           userone["offline"] = userone.offline == "1" ? Boolean(true) : Boolean(false);
+          userone["is_overlapped"] = userone.is_overlapped == "1" ? Boolean(true) : Boolean(false);
           userone["parentId"] ='';
 
           newShifts[userIndex] = userone;
@@ -641,6 +646,8 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         setEventList(newShifts);
 
         const checkingDisable=newShifts.filter((item)=>item.offline)
+        const overLap=newShifts.filter((item)=>item.is_overlapped)
+        setOverLapShifts(overLap)
         console.log(checkingDisable,"dgsajdhsgadhjsafgsajf")
         if(checkingDisable.length==0){
           setDraftButtonDisable(true)
@@ -1499,6 +1506,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       secondObject["isRe"] = false;
       secondObject["sposedId"] = randomId;
       secondObject["id"] = randomId;
+      secondObject["is_overlapped"] = false;
       secondObject["parentId"] = some.parentId =='' ?  some.parentId =='' ?  some.id : some.parentId : some.parentId;
       setEventList((prev) => [...prev, secondObject]);
 
@@ -1582,23 +1590,33 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       // setEventList(prev => [...prev, some])
     };
 
-  console.log(eventList, "my event list");
   const handleMove = async (future) => {
     // setUpdateOflineShift(prev => [...prev, {shift_id:future.id,date:formetTime(future.end),user_id:future.resource,future_shifts_edit:future}])
   //  console.log(updateData,"this is")
       const isAllow=await checkValidation(updateData,1)
      if(isAllow){
+      // if(rota?.is_draft == false){
+      //   setEventList((prev) => {
+      //     const index = prev.findIndex((item) => item.id === updateData.id);
+      //       const updatedArray = [...prev];
+      //       updateData['date']=updateData.end,
+      //       updatedArray[index] = {
+      //       ...updateData,
+      //       };
+      //       return updatedArray;
+      //   });
+      // }
       const res=copyDataForapi.filter((copy)=>copy.sposedId !=future.sposedId)
       setCopyDataForapi(res)
       eventList.forEach((item) => {
         if (item.sposedId == updateData.sposedId) {
           item["date"] = formetTime(updateData.end);
           item["user_id"] = updateData.resource;
+          item["is_overlapped"] = false;
         }
       });
       setUpdateOflineShift((prev) => {
         const index = prev.findIndex((item) => item.shift_id === (updateData.parentId === '' ? updateData.id : updateData.parentId));
-        console.log(updateData.parentId =='' ?  updateData.id : updateData.parentId,"sajkfhsjkafhsajkfh")
         if (index !== -1) {
           const updatedArray = [...prev];
           updatedArray[index] = {
@@ -1723,10 +1741,21 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     //   });
   };
 
-  const handleMoveForSingle = async (some) => {
+  const handleMoveForSingle = async (some,comingFromDraft) => {
     // setUpdateOflineShift(prev => [...prev, {shift_id:some.parentId =='' ?  some.id : some.parentId,date:formetTime(some.end),user_id:some.resource,future_shifts_edit:0}])
         const isAllow=await checkValidation(some,1)
     if(isAllow){
+    //  if(comingFromDraft){
+    //    setEventList((prev) => {
+    //      const index = prev.findIndex((item) => item.id === some.id);
+    //        const updatedArray = [...prev];
+    //        some['date']=some.end,
+    //        updatedArray[index] = {
+    //        ...some,
+    //        };
+    //        return updatedArray;
+    //    });
+    //  }
      if(some.isICopyed){
       setCopyDataForapi((prev) => {
         const index = prev.findIndex((item) => item.sposedId ==some.sposedId);
@@ -1746,6 +1775,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         if (item.sposedId == some.sposedId) {
           item["date"] = formetTime(some.end);
           item["user_id"] = some.resource;
+          item["is_overlapped"] = false;
         }
       });
      }else{
@@ -1756,6 +1786,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         if (item.sposedId == some.sposedId) {
           item["date"] = formetTime(some.end);
           item["user_id"] = some.resource;
+          item["is_overlapped"] = false;
         }
       });
       setUpdateOflineShift((prev) => {
@@ -1958,6 +1989,45 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       {label}
     </div>
   );
+
+  const deleteOverlapShifts = () => {
+    setOverLapModalLoading(true);
+    const url=`mgmt/rotas/${rotaId}/delete-overlapped-shifts`
+    fetch(`${baseUrl}/${url}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.metadata.success) {
+          toast.success(data.metadata.message);
+          moveToLive()
+          setOverLapModalLoading(false);
+          setOverLapModal(false)
+        } else if (!data.metadata.success) {
+          setOverLapModalLoading(false);
+          if (toString.call(data.metadata.message) == "[object Object]") {
+            const errorMessageArray = Object.values(
+              data.metadata.message
+            ).flatMap((messages) => messages);
+            errorMessageArray.forEach((message) => toast.error(message));
+          } else if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(data.metadata.message);
+          }
+        
+        } else {
+          toast.error(`Something went wrong`);
+        }
+      }).catch(()=>{
+        setOverLapModalLoading(false)
+      })
+  };
 
   const removeEvent = (isDraft) => {
     setAddLoading(true);
@@ -2852,10 +2922,10 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       update: forWhat,
     };
 
-    const url=`mgmt/move-and-copy-shifts-validation-check`
+    // const url=`mgmt/move-and-copy-shifts-validation-check`
     const draftUrl=`mgmt/move-and-copy-draft-shifts-validation-check`
     try {
-      const response = await fetch(`${baseUrl}/${rotaPlannerDraft ? draftUrl :url}`, {
+      const response = await fetch(`${baseUrl}/${draftUrl}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -3010,6 +3080,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           if (data.metadata) {
             if (data.metadata.success) {
               rota["is_draft"] = true;
+              setRotaPlannerDraft(true)
               await getRotaCalendar().then((success) => {
                 if (success) {
               toast.success(data.metadata.message);
@@ -3217,7 +3288,9 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
                 width: "150px",
               }}
             >
-             {!copyOflineLoading && <Spinner animation="border" />}
+             {!copyOflineLoading && 
+             <Spinner animation="border" />
+             }
             </div>
           ) : 
               updateOflineShift.length>0 || copyDataForapi.length>0 && 
@@ -3233,7 +3306,13 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
             {rotaPlannerDraft && !Oflinemode &&  <button
               // disabled={Oflinemode}
               style={{ width: "150px" }}
-              onClick={()=>setMoveDraftToLiveModal(true)}
+              onClick={()=>{
+                if(overLapShifts.length>0){
+                   setOverLapModal(true)
+                }else{
+                  setMoveDraftToLiveModal(true)
+                }
+              }}
               className="btn btn-primary mx-2 mt-7"
             >
               Live
@@ -3509,6 +3588,9 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
             onEventCreateFailed={onEventCreateFailed}
             dragToMove
             onEventDragStart={(e) => {
+              if (rota?.is_draft == false) {
+                moveAllShiftsToDraftOnlyForCopy()
+              }
               console.log(e, "sth discription likh dena koi");
               setCatchStartEvent(e);
             }}
@@ -3517,37 +3599,37 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               console.log(e);
               setCatchEndEvent(e.resource);
               if (rota?.is_draft == false) {
-                moveAllShiftsToDraftOnly()
-                  .then((success) => {
-                    if (success) {
+              //   moveAllShiftsToDraftOnlyForCopy()
+              //     .then((success) => {
+              //       if (success) {
                      
-              if (isCopyPressed) {
-                handleDrage(e.event);
-                setIsCopyPressed(false);
-                setIsUpdatePressed(false);
-              } else {
-                if (PremissionChecker(user, "rota_shift.update")) {
-                  if (e.event.isRe) {
-                    setUpdateData(e.event);
-                    setReCureEditModal(true);
-                    // handleMove(e.event);
-                    setIsCopyPressed(false);
-                    setIsUpdatePressed(false);
-                  } else {
-                    handleMoveForSingle(e.event);
-                    setIsCopyPressed(false);
-                    setIsUpdatePressed(false);
-                  }
-                } else {
-                  toast.error("You do not have permission for this action");
-                  getRotaCalendar();
-                }
-              }
-                    } else {
-                    }
-                  })
-                  .catch((error) => {
-                  });
+              // if (isCopyPressed) {
+              //   handleDrage(e.event);
+              //   setIsCopyPressed(false);
+              //   setIsUpdatePressed(false);
+              // } else {
+              //   if (PremissionChecker(user, "rota_shift.update")) {
+              //     if (e.event.isRe) {
+              //       setUpdateData(e.event);
+              //       setReCureEditModal(true);
+              //       // handleMove(e.event);
+              //       setIsCopyPressed(false);
+              //       setIsUpdatePressed(false);
+              //     } else {
+              //       handleMoveForSingle(e.event,true);
+              //       setIsCopyPressed(false);
+              //       setIsUpdatePressed(false);
+              //     }
+              //   } else {
+              //     toast.error("You do not have permission for this action");
+              //     getRotaCalendar();
+              //   }
+              // }
+              //       } else {
+              //       }
+              //     })
+              //     .catch((error) => {
+              //     });
               }else{
 
                 if (isCopyPressed) {
@@ -3563,7 +3645,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
                       setIsCopyPressed(false);
                       setIsUpdatePressed(false);
                     } else {
-                      handleMoveForSingle(e.event);
+                      handleMoveForSingle(e.event,false);
                       setIsCopyPressed(false);
                       setIsUpdatePressed(false);
                     }
@@ -3581,8 +3663,8 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               <div
                 className={
                   eventdata?.original?.user_on_leave
-                    ? "holiy givingopecity"
-                    : "holiy"
+                    ? `holiy givingopecity ${eventdata?.original?.is_overlapped && 'makingHighlight'}`
+                    : eventdata?.original?.is_overlapped ? 'makingHighlight holiy':"holiy"
                 }
               >
 
@@ -4570,6 +4652,14 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         }}
         open={reCureDeleteModal}
         close={() => setReCureDeleteModal(false)}
+      />
+
+
+<OverlapModal
+        muLoading={overLapModalLoading}
+        singleDelete={deleteOverlapShifts}
+        open={overLapModal}
+        close={() => setOverLapModal(false)}
       />
 
       <DeleteShift2
