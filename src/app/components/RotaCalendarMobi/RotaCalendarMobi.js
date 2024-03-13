@@ -479,6 +479,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     return convertedString;
   };
   const getRotaCalendar = (start_date, end_date) => {
+    return new Promise((resolve, reject) => {
     setTagLoading(true);
     setLoadingRevertLive(true)
     // setIsLoading(true);
@@ -660,12 +661,14 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         whyNotWorking();
         setTagLoading(false);
     setLoadingRevertLive(false)
-
+    resolve(true); 
       })
       .catch((err) => {
         console.log(err);
         setIsLoading(false);
+        reject(err);
       });
+    });
   };
 
   const renderrecoue = (item) => {
@@ -1594,8 +1597,8 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         }
       });
       setUpdateOflineShift((prev) => {
-        const index = prev.findIndex((item) => item.shift_id === updateData.parentId =='' ?  updateData.id : updateData.parentId);
-          console.log(index,"my event listzzzzzzzzzzz")
+        const index = prev.findIndex((item) => item.shift_id === (updateData.parentId === '' ? updateData.id : updateData.parentId));
+        console.log(updateData.parentId =='' ?  updateData.id : updateData.parentId,"sajkfhsjkafhsajkfh")
         if (index !== -1) {
           const updatedArray = [...prev];
           updatedArray[index] = {
@@ -1756,8 +1759,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         }
       });
       setUpdateOflineShift((prev) => {
-        const index = prev.findIndex((item) => item.shift_id === some.parentId =='' ?  some.id : some.parentId);
-
+        const index = prev.findIndex((item) => item.shift_id === (some.parentId === '' ? some.id : some.parentId));
         if (index !== -1) {
           const updatedArray = [...prev];
           updatedArray[index] = {
@@ -2989,6 +2991,58 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     });
   };
 
+
+
+
+  const moveAllShiftsToDraftOnlyForCopy = () => {
+    return new Promise((resolve, reject) => {
+      setMovingDraftLoading(true);
+      fetch(`${baseUrl}/mgmt/rota-shifts/${rotaId}/move-to-draft-only`, {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authtoken}`,
+        },
+      })
+        .then((res) => res.json())
+        .then(async (data) => {
+          if (data.metadata) {
+            if (data.metadata.success) {
+              rota["is_draft"] = true;
+              await getRotaCalendar().then((success) => {
+                if (success) {
+              toast.success(data.metadata.message);
+              setMovingDraftLoading(false);
+              resolve(true);
+            }
+          })
+            } else {
+              setMovingDraftLoading(false);
+              if (toString.call(data.metadata.message) === "[object Object]") {
+                const errorMessageArray = Object.values(data.metadata.message).flatMap((messages) => messages);
+                errorMessageArray.forEach((message) => toast.error(message));
+              } else if (toString.call(data.metadata.message) === "[object Array]") {
+                Object.values(data.metadata.message).map((msg) => {
+                  toast.error(msg);
+                });
+              } else {
+                toast.error(data.metadata.message);
+              }
+              resolve(false); 
+            }
+          } else {
+            toast.error("Error occurred while processing your request");
+            resolve(false); 
+          }
+        })
+        .catch((err) => {
+          setMovingDraftLoading(false);
+          console.log(err);
+          reject(err);
+        });
+    });
+  };
 
   const moveToLive = () => {
     setMoveDraftToLiveModalLoading(true)
