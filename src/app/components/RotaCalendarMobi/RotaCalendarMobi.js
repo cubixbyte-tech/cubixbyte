@@ -2452,7 +2452,16 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     const final = `${currentDate.getFullYear()}-${formattedMonth}-${formattedDate}`;
     console.log(final);
     const filteredArr = eventList.filter((item) => {
-      return item.date == final && item.draft == 1;
+      // return item.date == final && item.draft == 1;
+      if(item.date == final){
+        if(item.draft == 1){
+          return item
+        }else if(!item.hideTime){
+          return item
+        }else{
+
+        }
+      }
     });
     const notificationSending = eventList.filter((item) => {
       return item.date == final;
@@ -2466,12 +2475,15 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     //   );
     // })
     setCurrentPublishDate(final);
-    console.log(filteredArr, "daily publish array");
     if (filteredArr.length == 0) {
-      setFilterdCurrentDaysShit(notificationSending);
-      setNotificationModal(true);
-      // toast.error('You dont have any Shift to Publish')
-      return;
+      if(rota?.is_draft){
+        return toast.error('You dont have any Shift to Publish')
+      }else{
+        setFilterdCurrentDaysShit(notificationSending);
+        setNotificationModal(true);
+        // toast.error('You dont have any Shift to Publish')
+        return;
+      }
     }
     setConfirmPublishModal(true);
   };
@@ -2609,15 +2621,16 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
             }
           });
           console.log(idArray);
-
-          idArray.map((id) => {
-            SendNotifaction(
-              "Publish",
-              `Your Shifts is published of ${currentPublishDate}`,
-              id,
-              ""
-            );
-          });
+if(rota?.is_draft==false){
+  idArray.map((id) => {
+    SendNotifaction(
+      "Publish",
+      `Your Shifts is published of ${currentPublishDate}`,
+      id,
+      ""
+    );
+  });
+}
           if (!notificationModal) {
             toast.success(data.metadata.message);
             setConfirmPublishModal(false);
