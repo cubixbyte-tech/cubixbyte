@@ -422,3 +422,8 @@ color: white !important;
   position: relative !important;
 z-index: 11111 !important;
 }
+.makingHighlight > div {
+  background-image: url('./lines.jpg') !important;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
