@@ -1094,7 +1094,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
                 type: "create_shift",
                 userId: id,
               };
-
+              if(rota?.is_draft==false){
               SendNotifaction(
                 title,
                 isfullDay
@@ -1104,6 +1104,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
                 "",
                 extraData
               );
+              }
             });
           }
         } else if (!data.metadata.success) {
@@ -2855,12 +2856,14 @@ if(rota?.is_draft==false){
 
   const sendItKnow = () => {
     filterdCurrentDaysShit.map((shift) => {
+      if(rota?.is_draft==false){
       SendNotifaction(
         "Publish",
         `Your Shifts is published of ${currentPublishDate}`,
         shift.user_id,
         ""
       );
+      }
     });
     toast.success("Notification send successfully");
     setNotificationModal(false);
