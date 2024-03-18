@@ -281,14 +281,35 @@ function RotaCalendarMobi({ rotaId,rota,refectchRota}) {
   const [draftButtonDisable,setDraftButtonDisable]=useState(false)
   const [overLapModal,setOverLapModal]=useState(false)
   const [overLapModalLoading,setOverLapModalLoading]=useState(false)
+  const [validateStartDate,setValidateStartDate]=useState('')
+  const [validateEndDate,setValidateEndDate]=useState('')
+  const [validatingLoading,setValidatingLoading]=useState(false)
   useEffect(() => {
     getAllUsers();
     getTemplates();
     getNext7Years();
     getAllTitle();
+    const [startDate, endDate] = getStartEndDateCurrentMonth(new Date());
+
+    setValidateStartDate(startDate.toISOString().split("T")[0])
+    setValidateEndDate(endDate.toISOString().split("T")[0])
   }, []);
+
+  function getStartEndDateCurrentMonth(today) {
+    let startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    let endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+  
+    startOfMonth.setDate(startOfMonth.getDate() + 1);
+  
+    endOfMonth.setDate(endOfMonth.getDate() + 1);
+  
+    return [startOfMonth, endOfMonth];
+  }
+  
+
   useEffect(() => {
     if(rota.id !=undefined){
+     
       getRotaCalendar();
     }
   }, [rota.id])
@@ -483,6 +504,11 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     return convertedString;
   };
   const getRotaCalendar = (start_date, end_date) => {
+    console.log(start_date,"hehe heh hehe .....")
+    console.log(end_date,"hehe heh hehe .....")
+    if(start_date !=undefined){
+      setValidatingLoading(true)
+    }
     return new Promise((resolve, reject) => {
     setTagLoading(true);
     setLoadingRevertLive(true)
@@ -490,8 +516,8 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     const isDraft=rota?.is_draft
     console.log(rota,"lets go with it")
     setRotaPlannerDraft(isDraft)
-    const url=`mgmt/rotas/${rotaId}/start-date/2022-01-01/end-date/2090-03-20/web-calendar`
-    const urlDraft=`mgmt/rotas/${rotaId}/draft-shifts/start-date/2022-01-01/end-date/2090-03-20/web-calendar`
+    const url=`mgmt/rotas/${rotaId}/start-date/${start_date==undefined ? validateStartDate : start_date}/end-date/${end_date==undefined ? validateEndDate : end_date}/web-calendar`
+    const urlDraft=`mgmt/rotas/${rotaId}/draft-shifts/start-date/${start_date==undefined ? validateStartDate : start_date}/end-date/${end_date==undefined ? validateEndDate : end_date}/web-calendar`
     fetch(
       `${baseUrl}/${isDraft ? urlDraft : url}`,
       {
@@ -663,6 +689,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         setRevertModalLoading(false)
         setRevertModal(false)
         setOflineMode(false)
+        setValidatingLoading(false)
         setUpdateOflineShift([]);
         setCopyDataForapi([]);
         whyNotWorking();
@@ -3218,7 +3245,41 @@ if(rota?.is_draft==false){
         console.log(err);
       });
   };
-  console.log(endRepeatDate,"dsghah")
+  const formatThen=(dateStr)=>{
+const parts = dateStr?.split('/');
+const formattedDate = `${parts[2]}-${parts[1]}-${parts[0]}`;
+return formattedDate
+  }
+  const handleFetchData=(startDate,endDate)=>{
+    if (type === 'week') {
+      const [startDate1, endDate1] = getStartEndDateCurrentMonth(new Date(startDate));
+      const [startDate2, endDate2] = getStartEndDateCurrentMonth(new Date(endDate));
+      
+      const configerStartDate = startDate1.toISOString().split("T")[0];
+      const configerEndDate = endDate2.toISOString().split("T")[0];
+      console.log(validateStartDate,validateEndDate,"ada rasta apda")
+      console.log(configerStartDate,configerEndDate,"ada rasta apda2")
+      if ( configerEndDate !== validateEndDate) {
+          setValidateStartDate(configerStartDate);
+          setValidateEndDate(configerEndDate);
+          getRotaCalendar(configerStartDate, configerEndDate);
+      }
+  }else{
+    const start = new Date(startDate);
+    const formattedStartDate = start.toLocaleDateString('en-GB', {year: 'numeric', month: '2-digit', day: '2-digit'});
+    const end = new Date(endDate);
+    end.setDate(end.getDate() - 1);
+    const formattedEndDate = end.toLocaleDateString('en-GB', {year: 'numeric', month: '2-digit', day: '2-digit'});
+    console.log(formatThen(formattedStartDate),"hello hello hello ..........");
+    console.log(formatThen(formattedEndDate),"hello hello hello ..........");
+    if ( formatThen(formattedEndDate) !== validateEndDate) {
+    setValidateStartDate(formatThen(formattedStartDate))
+    setValidateEndDate(formatThen(formattedEndDate))
+    getRotaCalendar(formatThen(formattedStartDate),formatThen(formattedEndDate))
+   }
+  }
+
+  }
   return (
     <div className="">
        <div style={{display:"flex",justifyContent:"center"}}>
@@ -3231,6 +3292,12 @@ if(rota?.is_draft==false){
     <div class="loader-calander"></div>
     <div class="content-behind-calander">
          <h3>Moving to draft...</h3>
+    </div>
+  </div>}
+  {validatingLoading &&  <div class="loader-overlay-calander">
+    <div class="loader-calander"></div>
+    <div class="content-behind-calander">
+         <h3>Loading...</h3>
     </div>
   </div>}
       <Link to={"/rota-groups"}>
@@ -3467,76 +3534,8 @@ if(rota?.is_draft==false){
             onPageChange={(e, w) => {
               setAbleStartDate(e.firstDay);
               setAbleEndDate(e.lastDay);
-
-
-              // const currentDate = new Date();
-              // const currentMonth = currentDate.getMonth() + 1; // Add 1 because months are zero-based
-              // const currentMonth2 = e.lastDay.getMonth() + 1; 
-
-              // // Add a leading zero for single-digit months
-              // const formattedMonth =
-              //   currentMonth < 10 ? `0${currentMonth}` : currentMonth;
-              // const formattedMonth2 =
-              //   currentMonth2 < 10 ? `0${currentMonth2}` : currentMonth2;
-
-              // const formtedDay1 =
-              //   currentDate.getDate() + 1 < 10
-              //     ? `0${currentDate.getDate() + 1}`
-              //     : currentDate.getDate() + 1;
-              // console.log(formtedDay1, "day)ne");
-              // const formtedDay2 =
-              //   new Date(e.lastDay).getDate() < 10
-              //     ? `0${new Date(e.lastDay).getDate()}`
-              //     : new Date(e.lastDay).getDate();
-
-              // const finalStartDate = `${currentDate.getFullYear()}-${formattedMonth}-${formtedDay1}`;
-
-
-
-
-
-              // const cururdatr = new Date();
-              // cururdatr.setDate(cururdatr.getDate() + 1);
-
-              // const formattedDay = cururdatr.getDate() < 10
-              //   ? `0${cururdatr.getDate()}`
-              //   : cururdatr.getDate();
-
-              // const fommonth = (cururdatr.getMonth() + 1) < 10
-              //   ? `0${cururdatr.getMonth() + 1}`
-              //   : cururdatr.getMonth() + 1;
-
-              // const formattedYear = cururdatr.getFullYear();
-
-              // const formattedDate = `${formattedYear}-${fommonth}-${formattedDay}`;
-
-              // const finalEndDate = `${new Date(
-              //   e.lastDay
-              // ).getFullYear()}-${formattedMonth2}-${formtedDay2}`;
-              // console.log("fianl start date", formattedDate);
-              // console.log("fianl end date", finalEndDate);
-
-
-
-              // const givenDate = new Date(finalEndDate);
-              // givenDate.setDate(givenDate.getDate() - 1);
-
-              // const formattedDay2 = givenDate.getDate() < 10
-              //   ? `0${givenDate.getDate()}`
-              //   : givenDate.getDate();
-
-              // const formattedMonth3 = (givenDate.getMonth() + 1) < 10
-              //   ? `0${givenDate.getMonth() + 1}`
-              //   : givenDate.getMonth() + 1;
-
-              // const formattedYear2 = givenDate.getFullYear();
-
-              // const formattedEnd = `${formattedYear2}-${formattedMonth3}-${formattedDay2}`;
-              // console.log(formattedEnd);
-
-
-              // setNewStartDate(formattedDate);
-              // setNewEndDate(formattedEnd);
+             
+              handleFetchData(e.firstDay,e.lastDay)
 
               const givenDate = new Date(e.lastDay);
               givenDate.setDate(givenDate.getDate() - 1);
@@ -3586,7 +3585,7 @@ if(rota?.is_draft==false){
               const cunteyear = givenDate3.getFullYear();
 
               const formattedTodayDate = `${cunteyear}-${currentmonther}-${curenters}`;
-
+             
               setNewStartDate(chekerTodayDateincl ? formattedTodayDate : formattedStart);
               setNewEndDate(formattedEnd);
 
