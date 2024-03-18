@@ -3272,11 +3272,11 @@ return formattedDate
     const formattedEndDate = end.toLocaleDateString('en-GB', {year: 'numeric', month: '2-digit', day: '2-digit'});
     console.log(formatThen(formattedStartDate),"hello hello hello ..........");
     console.log(formatThen(formattedEndDate),"hello hello hello ..........");
-    if ( formatThen(formattedEndDate) !== validateEndDate) {
+    // if ( formatThen(formattedEndDate) !== validateEndDate) {
     setValidateStartDate(formatThen(formattedStartDate))
     setValidateEndDate(formatThen(formattedEndDate))
     getRotaCalendar(formatThen(formattedStartDate),formatThen(formattedEndDate))
-   }
+  //  }
   }
 
   }
