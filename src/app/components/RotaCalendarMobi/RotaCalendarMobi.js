@@ -2624,8 +2624,8 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
 
   const publishDay = () => {
     setSinglePublishLoading(true);
-    const url=`mgmt/daily-publish-rota-shifts/${currentPublishDate}`
-    const draftUrl=`mgmt/daily-publish-draft-rota-shifts/${currentPublishDate}`
+    const url=`mgmt/daily-publish-rota/${rotaId}/shifts/${currentPublishDate}`
+    const draftUrl=`mgmt/daily-publish-draft-rota/${rotaId}/shifts/${currentPublishDate}`
     fetch(`${baseUrl}/${rotaPlannerDraft ? draftUrl : url }`, {
       method: "GET",
       headers: {
@@ -2699,7 +2699,7 @@ if(rota?.is_draft==false){
     
     setSingleDeleteLoading(true);
     const url=`mgmt/daily-delete-rota-shifts/${currentPublishDate}`
-    const draftUrl=`mgmt/daily-delete-draft-rota-shifts/${currentPublishDate}`
+    const draftUrl=`mgmt/daily-delete-draft-rota/${rotaId}/shifts/${currentPublishDate}`
     fetch(`${baseUrl}/${drafter ? draftUrl : url}`, {
       method: "DELETE",
       headers: {
@@ -4610,7 +4610,7 @@ return formattedDate
         start_date={newStartDate}
         end_date={newEndDate}
         reload={() => getRotaCalendar()}
-        url={rotaPlannerDraft ? `${baseUrl}/mgmt/custom-destroy-draft-rota-shifts` : `${baseUrl}/mgmt/custom-destroy-rota-shifts`}
+        url={rotaPlannerDraft ? `${baseUrl}/mgmt/custom-destroy-draft-rota/${rotaId}/shifts` : `${baseUrl}/mgmt/custom-destroy-rota-shifts`}
       />
       <DeleteShift
         HideModal={() => setPublishShiftModal(false)}
@@ -4623,7 +4623,7 @@ return formattedDate
         button="Publish"
         users={usersList}
         reload={() => getRotaCalendar()}
-        url={rotaPlannerDraft ? `${baseUrl}/mgmt/custom-publish-draft-rota-shifts` : `${baseUrl}/mgmt/custom-publish-rota-shifts`}
+        url={rotaPlannerDraft ? `${baseUrl}/mgmt/custom-publish-draft-rota/${rotaId}/shifts` : `${baseUrl}/mgmt/custom-publish-rota/${rotaId}/shifts`}
       />
       <CustomModal open={custom} close={() => setCustom(false)} />
       <UpdateRecureModal
