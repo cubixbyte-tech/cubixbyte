@@ -29,7 +29,7 @@ export function HeaderMobile() {
         >
           {/*begin::Logo*/}
           <Link to="/">
-            <img alt="logo" src={layoutProps.headerLogo}/>
+            <img height={100} alt="logo" src={layoutProps.headerLogo}/>
           </Link>
           {/*end::Logo*/}
 

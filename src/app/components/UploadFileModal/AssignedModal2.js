@@ -15,6 +15,7 @@ import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { PremissionChecker } from "../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
+import './tabs.css'
 const AssignedModal2 = ({ visible, closeModel, item, reload, users }) => {
   const [usersList, setUsersList] = useState([]);
   const authtoken = localStorage.getItem("userToken");
@@ -308,6 +309,7 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users }) => {
           </div>
         ) : (
           <>
+          <div className="folder-container">
           <div className="mb-2">
               <h4>Folder</h4>
             </div>
@@ -338,6 +340,7 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users }) => {
                 </div>
               ))}
             </div>
+          </div>
             <Divider />
             <div className="mb-2">
               <h4>Files</h4>
@@ -350,12 +353,13 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users }) => {
               value={value}
               onChange={handleChange}
               aria-label="simple tabs example"
+              className="staff-area-tabs"
             >
               {item.files.length &&
                 item.files.map((tab, i) => <Tab label={tab.title} key={i} />)}
             </Tabs>
             {secondUserList.map((item, i) => (
-              <TabPanel value={value} index={i}>
+              <TabPanel className="staff-area-tab-pannel" value={value} index={i}>
                 <Divider />
                 <div style={{ padding: "0px 13px" }}>
                   <Checkbox

@@ -726,8 +726,26 @@ const AllHolidays = ({ groupsId, trigger }) => {
       });
   };
 
-  console.log("selectedObj", selectedObj);
-
+  function isDurationGreaterThanOneDay(startDate, endDate) {
+    const startDateTime = new Date(startDate);
+    const endDateTime = new Date(endDate);
+    const durationInMilliseconds = endDateTime - startDateTime;
+    const durationInDays = durationInMilliseconds / (1000 * 60 * 60 * 24);
+    if (durationInDays >= 1) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+  function extractDate(dateTimeString) {
+    var dateTime = new Date(dateTimeString);
+    
+    var year = dateTime.getFullYear();
+    var month = ("0" + (dateTime.getMonth() + 1)).slice(-2); 
+    var day = ("0" + dateTime.getDate()).slice(-2);
+    var date = year + "-" + month + "-" + day;
+    return date;
+}
   return (
     <>
       <div className="row">
@@ -1244,6 +1262,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
         </div>
       </Drawer>
       <Modal show={confirmModel} centered animation>
+        {console.log(selectedObj,"fghjfgsdjfh")}
         <Modal.Header>
           <Modal.Title>
             Are you sure you want to approve this leave?
@@ -1260,6 +1279,22 @@ const AllHolidays = ({ groupsId, trigger }) => {
               <b>Date</b>
             </div>
             <div className="col-md-6">{selectedObj?.day}</div>
+           {isDurationGreaterThanOneDay(extractDate(selectedObj?.leave_application?.start_date),extractDate(selectedObj?.leave_application?.end_date)) && 
+           <>
+            <div className="col-md-6">
+              <b>Starting Date</b>
+            </div>
+            <div className="col-md-6">
+              {extractDate(selectedObj?.leave_application?.start_date)}
+            </div>
+            <div className="col-md-6">
+              <b>End Date</b>
+            </div>
+            <div className="col-md-6">
+              {extractDate(selectedObj?.leave_application?.end_date)}
+            </div>
+           </>
+          }
           </div>
         </Modal.Body>
         <Modal.Footer>
