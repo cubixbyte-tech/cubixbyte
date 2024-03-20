@@ -1,0 +1,20 @@
+.staff-area-tabs>div:nth-child(2)>div:nth-child(1)> .MuiTab-textColorInherit.Mui-selected{
+background-color: lightgray !important;
+box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+.staff-area-tabs>div:nth-child(2)>span{
+background-color: black !important;
+}
+.folder-container{
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    padding: 10px;
+    border-radius: 10px;
+}
+.staff-area-tab-pannel{
+    /* background-color: rgb(233, 231, 231) !important; */
+    padding: 10px !important;
+    border-top-right-radius: 10px !important;
+    border-bottom-left-radius: 10px !important;
+    border-bottom-right-radius: 10px !important;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
+}

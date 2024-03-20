@@ -180,7 +180,7 @@ function SettingModal({ open, onHide, reload, rotaId }) {
           // Define a custom formatter function to render the delete icon
           return (
             <>
-              {removeSeconds(row.end_time)}
+              {removeSeconds(row.end_time)==null ? 'No End' : removeSeconds(row.end_time)}
             </>
           );
         },
@@ -258,9 +258,11 @@ function SettingModal({ open, onHide, reload, rotaId }) {
     });
     console.log(item,"editClick")
   const gettingStart=  timeArray.find((ti)=>ti.value==item.start_time)
-  const gettingEnd=  timeArray.find((ti)=>ti.value==item.end_time)
+  const gettingEnd=  timeArray.find((ti)=>ti.value== item.end_time )
+  console.log(gettingEnd,"editClick")
+
   setstartTime(gettingStart)
-  setendTime(gettingEnd)
+  setendTime(gettingEnd == undefined ?  { label: "6:00 pm", value: "18:00:00"} : gettingEnd)
     setSelectedObj(item);
     setIsFullday(item.full_day);
     seteditModal(true);
@@ -301,6 +303,7 @@ function SettingModal({ open, onHide, reload, rotaId }) {
   };
   const TitleSchema = Yup.object().shape({
     title: Yup.string().required("Title is Required"),
+    repeat: Yup.string().required("Repeat is Required"),
   });
 
   const getInputClasses = (fieldname) => {
@@ -327,6 +330,7 @@ function SettingModal({ open, onHide, reload, rotaId }) {
     },
     validationSchema: TitleSchema,
     onSubmit: (values, { setStatus, setSubmitting, resetForm }) => {
+      console.log(endTime?.value,"is my full day")
       console.log(startTime.value,"ya hy issue seeting ka")
       if (!editModal) {
         if (!PremissionChecker(user, "shift_title.create")) {
@@ -340,7 +344,7 @@ function SettingModal({ open, onHide, reload, rotaId }) {
       const dataToSend = {
         title: values.title,
         start_time: startTime.value,
-        end_time: endTime?.value,
+        end_time: endTime?.value == undefined ? '18:00:00' : endTime?.value,
         repeat: values.repeat,
         full_day: 0,
 
@@ -362,7 +366,7 @@ function SettingModal({ open, onHide, reload, rotaId }) {
           "Content-Type": "application/json",
           Authorization: `Bearer ${authtoken}`,
         },
-        body: JSON.stringify(!isfullDay ?  dataToSend : dataToSend2),
+        body:!isfullDay ?  JSON.stringify(dataToSend) : JSON.stringify(dataToSend2),
       })
         .then((res) => res.json())
         .then((data) => {
@@ -451,7 +455,9 @@ function SettingModal({ open, onHide, reload, rotaId }) {
           console.log("Formik Values (Before Reset):", formik.values);
           resetFormValues();
           seteditModal(false);
-
+          setstartTime({label: "9:00 am",value: "09:00:00"})
+          setendTime({ label: "6:00 pm", value: "18:00:00",})
+          setIsFullday(false)
           setTimeout(() => {
             formik.resetForm();
             console.log("Formik Values (After Reset):", formik.values);
@@ -498,6 +504,7 @@ function SettingModal({ open, onHide, reload, rotaId }) {
                   options={timeArray}
                   value={startTime}
                 />
+              
               </div>
             </div>
             <div className="col-md-6">
