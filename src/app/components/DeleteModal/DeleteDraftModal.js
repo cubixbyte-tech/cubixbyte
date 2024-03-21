@@ -20,7 +20,6 @@ const DeleteDraftModal = ({
     const authToken = localStorage.getItem("userToken");
     const [loading, setLoading] = useState(false)
     const [messageApi, contextHolder] = message.useMessage();
-    console.log(isIMove,"imove hhher")
 
     const warning = (res) => {
         messageApi.open({
@@ -61,7 +60,6 @@ const DeleteDraftModal = ({
                 
             }).catch(err => {
                 setLoading(false)
-                console.log(err);
             })
     }
 
@@ -103,7 +101,6 @@ const DeleteDraftModal = ({
                                     if (isDraft == false) {
                                         moveAllShiftsToDraftOnly()
                                           .then((success) => {
-                                            console.log(success,"sadhsafjhsajkfa")
                                             if (success) {
                                                 cancelSub(e,true)
                                             } else {

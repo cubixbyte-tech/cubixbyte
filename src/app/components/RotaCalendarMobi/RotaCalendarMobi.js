@@ -284,6 +284,7 @@ function RotaCalendarMobi({ rotaId,rota,refectchRota}) {
   const [validateStartDate,setValidateStartDate]=useState('')
   const [validateEndDate,setValidateEndDate]=useState('')
   const [validatingLoading,setValidatingLoading]=useState(false)
+  const [orignalData,setOrignalData]=useState([])
   useEffect(() => {
     getAllUsers();
     getTemplates();
@@ -387,7 +388,7 @@ function RotaCalendarMobi({ rotaId,rota,refectchRota}) {
         setUsersList2(data.payload);
         data.payload.forEach((item, index) => {
           tempArray.push({
-            label: item.username,
+            label: `${item.first_name} ${item.last_name}`,
             value: item.id,
           });
         });
@@ -421,25 +422,11 @@ function RotaCalendarMobi({ rotaId,rota,refectchRota}) {
   };
 
 
-  const convertTo12Hours = time => {
-    console.log("time aya?", time)
-    let result;
-    const date = new Date(`2024-01-01T${time}`);
 
-    const formattedTime = new Intl.DateTimeFormat('en-US', {
-      hour: 'numeric',
-      minute: 'numeric',
-      second: 'numeric',
-      hour12: true
-    }).format(date);
-    result = formattedTime
-    return result
-  }
 
 
   const handleTiming = (selected) => {
     setValueOftitme(selected);
-    console.log(selected,"ya hy issue")
     setSelectedOption(selected.value);
     if (selected.value == "Other") {
       setShowTextBox(true);
@@ -485,7 +472,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     }
   };
 
-  console.log(usersList);
 
   // const getColor = () => {
   //   let color = "";
@@ -504,8 +490,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     return convertedString;
   };
   const getRotaCalendar = (start_date, end_date) => {
-    console.log(start_date,"hehe heh hehe .....")
-    console.log(end_date,"hehe heh hehe .....")
     if(start_date !=undefined){
       setValidatingLoading(true)
     }
@@ -514,7 +498,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     setLoadingRevertLive(true)
     // setIsLoading(true);
     const isDraft=rota?.is_draft
-    console.log(rota,"lets go with it")
     setRotaPlannerDraft(isDraft)
     const url=`mgmt/rotas/${rotaId}/start-date/${start_date==undefined ? validateStartDate : start_date}/end-date/${end_date==undefined ? validateEndDate : end_date}/web-calendar`
     const urlDraft=`mgmt/rotas/${rotaId}/draft-shifts/start-date/${start_date==undefined ? validateStartDate : start_date}/end-date/${end_date==undefined ? validateEndDate : end_date}/web-calendar`
@@ -530,11 +513,10 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       .then((res) => res.json())
       .then((data) => {
         setEventList([]);
-        console.log("api list", data.payload);
+        setOrignalData([]);
         setDataPayload(data.payload);
         let newUsers = data.payload.users;
 
-        console.log("isItIs", data.payload);
         data.payload.users.map((userone, userIndex) => {
           userone["work"] = {
             friday: 1,
@@ -550,7 +532,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           userone["name"] = `${userone.first_name} ${userone.last_name}`;
           newUsers[userIndex] = userone;
         });
-        console.log("newUsers", newUsers);
+
         setUsersList(newUsers);
         // const eventsArray = data.payload.flatMap(user => {
         //     const shifts = (user.rota_shifts.length > 0 && user.rota_shifts[0].shifts) || [];
@@ -567,7 +549,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         //     color: user.color
         // }));
 
-        console.log(data.payload, "sfaf data");
+
         let newShifts = data.payload.shifts;
         let holidays2 = [];
         data.payload.users.map((item) => {
@@ -604,7 +586,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           });
         });
         // setholidaysColor(holidays2)
-        console.log(holidays2, "this is yabbal");
 
         let newArr = [];
         data.payload.users.map((item) => {
@@ -664,17 +645,14 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         // setInvalid(newArr)
         setholidaysColor(newArr.concat(holidays2));
 
-        console.log("invalid array", holidays2.concat(newArr));
-
-        console.log("ye shifts hain", newShifts);
-        console.log("ye users hain", newUsers);
+  
         setTestUser(newUsers);
         setEventList(newShifts);
+        setOrignalData(newShifts);
 
         const checkingDisable=newShifts.filter((item)=>item.offline)
         const overLap=newShifts.filter((item)=>item.is_overlapped)
         setOverLapShifts(overLap)
-        console.log(checkingDisable,"dgsajdhsgadhjsafgsajf")
         if(checkingDisable.length==0){
           setDraftButtonDisable(true)
         }else{
@@ -698,7 +676,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     resolve(true); 
       })
       .catch((err) => {
-        console.log(err);
         setIsLoading(false);
         reject(err);
       });
@@ -706,7 +683,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   };
 
   const renderrecoue = (item) => {
-    console.log("", item);
 
     let str = "MO";
     // const daysOfWeek = [
@@ -731,18 +707,15 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       (weekday) => item.work_pattern[weekday] == 1
     );
 
-    console.log("weekdaysWithOneValue", weekdaysWithOneValue);
+
 
     const firstTwoLettersOfWeek = weekdaysWithOneValue.map((day) =>
       day.substring(0, 2)
     );
-    console.log("weekdaysWithOneValue", weekdaysWithOneValue);
 
     const formattedString = firstTwoLettersOfWeek.slice(0, 7).join(",");
-    console.log("formattedString ", formattedString);
     str = formattedString;
 
-    console.log(str, "weekdaysstr");
     return str;
   };
   const whyNotWorking = () => {
@@ -787,7 +760,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
 
   const onEventClick =async (event) => {
       // const event = args.event;
-      console.log(event, "this is event");
 
       if (event?.completed == "1") {
         toast("Shif is completed you cannot edit it", {
@@ -801,19 +773,16 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       } else {
         setSelectedId(event.id);
         setSelectedObject(event);
-        console.log(usersList, "myuser");
         const resultant = colorOptions.find(
           (item) => item.value == event.color
         );
         //  const resultant2= rotaUsers.find((item)=>item.value==event.user_id)
-        console.log(resultant, "this is working");
         setDefaultColor(resultant);
         //  setDefaultUser(resultant2)
         // setShiftdate(event.date)
         // setstartTime(event.start)
         // setendTime(event.end)
         // setTitle(event.title)
-        console.log(rota, "lets go with it");
           setEditDrawerModal(true);
       }
     }
@@ -833,9 +802,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
 
   const newFunc = (users, reg, date) => {
     let resultUser = users.find((item) => item.id == reg);
-    console.log(resultUser, "chichi");
     const dayOfWeek = date.getDay();
-    console.log(dayOfWeek, "chichi");
     const daysOfWeek = [
       "sunday",
       "monday",
@@ -854,7 +821,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       toast.error("User does not have work pattren on this date");
       return;
     } else if (isDateBeforeToday(new Date(args.date))) {
-      console.log(new Date(args.date));
       toast.error("You Cannot Create Past Days Shift");
       return;
     } else {
@@ -862,7 +828,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       setEndDate(new Date(args.date));
       checkIfUseronLeave(args);
       setIsEdit(false);
-      console.log(args.resource);
       setSelectedResource(args.resource);
       let dd = new Date(args.date);
       let fd = new Intl.DateTimeFormat("en-us", {
@@ -873,7 +838,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       let newD = `${new Date(args.date).getFullYear()}-${new Date(
         args.date
       ).getMonth() + 1}-${new Date(args.date).getDate()}`;
-      console.log(dayjs(args.date, "YYYY:MM:DD"));
 
       fetch(`${baseUrl}/mgmt/rotas/${rotaId}/assigned-users`, {
         method: "GET",
@@ -886,7 +850,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         .then((res) => res.json())
 
         .then(async (data) => {
-          console.log(data.payload);
           let tempArray = [];
           data.payload.forEach((item, index) => {
             tempArray.push({
@@ -894,7 +857,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               value: item.id,
             });
           });
-          console.log("getAllUsers", tempArray);
 
           if (tempArray) {
             let filterd = tempArray.filter(
@@ -902,7 +864,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
             );
             let filterd2 = filterd.map((user) => user.value);
             if (PremissionChecker(user, "rota_shift.create")) {
-              console.log("filter thek ho rha?", filterd2);
               setselectedUsers(filterd2);
               setDefaultColor(null);
               setColor("");
@@ -939,12 +900,12 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         setOnLeaveToday(data?.payload?.has_leave);
       })
       .catch((err) => {
-        console.log(err);
+       
       });
   };
 
   const onChangeDate = (date, dateString) => {
-    console.log(date);
+
     setShiftdate(dateString);
   };
 
@@ -953,7 +914,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   };
 
   const onChangeEndTime = (time) => {
-    console.log(time);
+  
     setendTime(time);
   };
 
@@ -962,7 +923,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     if (onLeaveToday) {
       setConfirmModal(true);
     } else {
-      console.log("tum chl rhy ho?");
+  
       setConfirmModal(false);
       if (selectedUsers.length < 0) {
         toast.error("Please select Users");
@@ -1073,8 +1034,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       // end_time: !isfullDay && endTime
     };
 
-    console.log(data);
-    console.log(data2);
+
 
     let url = `${baseUrl}/mgmt/rotas/${rotaId}/rota-shifts`;
     let draftUrl = `${baseUrl}/mgmt/rotas/${rotaId}/draft-rota-shifts`;
@@ -1156,7 +1116,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         }
       })
       .catch((err) => {
-        console.log(err);
+      
         setAddLoading(false);
       });
   };
@@ -1243,12 +1203,9 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       repeat == "never" ? "" : endRepeat ? formatDateEndRepeat(endRepeatDate) : next7ear,
     };
 
-    console.log(data);
-    console.log(data2);
 
     let url = `${baseUrl}/mgmt/rota-shift-templates`;
 
-    console.log(url);
     fetch(url, {
       method: "POST",
       headers: {
@@ -1299,67 +1256,32 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         }
       })
       .catch((err) => {
-        console.log(err);
         setEndRepeatDate("");
         setAddLoading(false);
       });
   };
 
-  const dateFormat = "YYYY-MM-DD";
 
-  const handleDateChange = (date) => {
-    console.log(date);
-    setShiftdate(date);
-  };
 
-  function renderEventContent(event) {
-    // Customize this function to render your own component for each event
-    return (
-      <div>
-        <p>{event.title}2</p>
-        <p>{event.start.toLocaleString()}</p>
-      </div>
-    );
-  }
+  
 
-  console.log("address", address);
+
 
   const handleSelect = (result) => {
-    console.log(result.value.place_id);
+
     geocodeByPlaceId(result.value.place_id)
       .then((results) => {
         const { lat, lng } = results[0].geometry.location;
 
-        console.log(results);
         setAddress(results[0].formatted_address);
         setLatitude(lat());
         setLongitude(lng());
-        console.log(`Latitude: ${lat()}, Longitude: ${lng()}`);
       })
       .catch((error) => {
-        console.log("Error", error);
       });
   };
 
-  const renderCurrentLocationSuggestion = () => {
-    return (
-      <div
-        className="autocomplete-item"
-        onClick={() =>
-          navigator.geolocation.getCurrentPosition(
-            (position) => {
-              const { latitude, longitude } = position.coords;
-              console.log(`Latitude: ${latitude}, Longitude: ${longitude}`);
-            },
-            (error) => console.log("Error", error)
-          )
-        }
-      >
-        <span className="autocomplete-icon">&#9679;</span>
-        <span className="autocomplete-text">Use current location</span>
-      </div>
-    );
-  };
+ 
   const getNext7Years = () => {
     var currentDate = new Date();
     var year = currentDate.getFullYear();
@@ -1375,7 +1297,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       (day < 10 ? "0" : "") +
       day;
     setNext7Year(todayDateString);
-    console.log(todayDateString);
   };
   const disabledDate = (current) => {
     // Can not select days before today and today
@@ -1401,7 +1322,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   };
 
   // const handleDrage = (some) => {
-  //   console.log(some, "over");
   //   let userId = [];
   //   userId.push(some.resource);
   //   const data = {
@@ -1493,7 +1413,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   //       }
   //     })
   //     .catch((err) => {
-  //       console.log(err);
   //       setAddLoading(false);
   //     });
   // };
@@ -1514,7 +1433,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
 
  
       let secondObject = { ...some };
-      console.log(secondObject.end,"ya hy end Date")
       secondObject["date"] = formetTime(secondObject.end);
       // secondObject["start"] = `${formetTime(secondObject.end)}T${
       //   secondObject.start_time ? secondObject.start_time : "00:00:00"
@@ -1582,8 +1500,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       // ))
       // let newObj=some
       // let newObj2=some
-      // console.log(newObj,"had he hogai1111111")
-      // console.log(newObj2,"had he hogai2222222")
       //  newObj['date']= formetTime(newObj.end)
       //   newObj["resource"] = parseInt(newObj.user_id);
       //   newObj["holiday"] = newObj.user_on_leave;
@@ -1592,7 +1508,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       //     }`;
       //   newObj["end"] = `${formetTime(newObj.end)}T${newObj.end_time ? newObj.end_time : "00:00:00"
       //     }`;
-      //     console.log(newObj,"had he hogai1111111")
       // removeIt.push(newObj)
 
       // newObj2['date']= formetTime(newObj2.date)
@@ -1603,10 +1518,8 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       //   }`;
       // newObj2["end"] = `${formetTime(newObj2.date)}T${newObj2.end_time ? newObj2.end_time : "00:00:00"
       //   }`;
-      //   console.log(newObj2,"had he hogai2222222")
       // removeIt.push(newObj2)
 
-      // console.log(removeIt,"had he hogai")
       // some['date']= formetTime(some.date)
       // some["resource"] = parseInt(some.user_id);
       // some["holiday"] = some.user_on_leave;
@@ -1620,7 +1533,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
 
   const handleMove = async (future) => {
     // setUpdateOflineShift(prev => [...prev, {shift_id:future.id,date:formetTime(future.end),user_id:future.resource,future_shifts_edit:future}])
-  //  console.log(updateData,"this is")
       const isAllow=await checkValidation(updateData,1)
      if(isAllow){
       // if(rota?.is_draft == false){
@@ -1689,8 +1601,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
      }
 
 
-    // console.log(future, 'future')
-    // console.log(updateData, "this is for update");
     // let userId = [];
     // userId.push(updateData.resource);
     // const data = {
@@ -1807,7 +1717,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         }
       });
      }else{
-      console.log(some,"hurrahhhhhh")
       // const res=copyDataForapi.filter((copy)=>copy.sposedId !=some.sposedId)
       // setCopyDataForapi(res)
       eventList.forEach((item) => {
@@ -1935,7 +1844,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     //     toast.error("Opps something wents wronge");
     //   });
   };
-  console.log(selectedUsers, "here the selected user");
   const dataSearch = usersList.filter((user) => {
     let text2 = search.toLowerCase();
     const usered = text2 ? user?.name?.toLowerCase().includes(text2) : true;
@@ -2172,7 +2080,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   };
 
   const handleFocusChange = (focusedInput) => {
-    console.log(focusedInput);
     setFocusedInput(focusedInput);
   };
   const handleSetDefaultDates = (dd, dd2) => {
@@ -2199,7 +2106,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   };
 
   const handlePickerChange = (e) => {
-    console.log(e);
     if (e == null) {
       setStartDate(null);
       setEndDate(null);
@@ -2209,7 +2115,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
     }
   };
 
-  console.log(eventList,"hahdhasdsad")
   const timeArray = [
     { label: "12:00 am", value: "00:00:00" },
     { label: "0:30 am", value: "00:30:00" },
@@ -2262,7 +2167,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
   ];
 
   function removeSeconds(timeStr) {
-    console.log(timeStr,"ya hy all time ssdsdsd")
    const response= timeArray.find((item)=>item.value==timeStr)
    if(response==undefined){
      return timeStr
@@ -2299,10 +2203,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
 }
 
   const deleteCurrentShifts = () => {
-    // console.log(eventList,"eventlist--------")
-    console.log(ableStartDate, "able start date");
-    console.log(ableEndDate, "able end date");
-    console.log(rotaPlannerDraft,"selectedRota")
    if(!rotaPlannerDraft){
     setMoveDraftModal(true)
     return
@@ -2322,7 +2222,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           const itemDate = new Date(item.date);
           return itemDate >= startDate && itemDate <= endDate;
         });
-        console.log(filteredArr, "this is filter array");
 
         const currentDate = new Date();
         currentDate.setDate(currentDate.getDate() + 1);
@@ -2344,10 +2243,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           ? `0${new Date(endDate).getDate()}`
           : new Date(endDate).getDate()
           }`;
-        console.log(finalEndDate, "formatted date");
-
-        // console.log("final date", finalStartDate)
-        // console.log("final end date", finalEndDate)
 
         setNewStartDate(formattedDate);
         setNewEndDate(adjustedEndDate(formattedDate, finalEndDate).toISOString().slice(0, 10));
@@ -2365,8 +2260,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       //   const
       // }
     } else {
-      console.log("else state start", ableStartDate.getDate() + 1);
-      console.log("else state end", ableEndDate.getDate() + 1);
 
       const filteredArr = eventList.filter((item) => {
         const itemDate = new Date(item.date);
@@ -2377,16 +2270,12 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         return;
       }
       setDeleteShifts(filteredArr);
-      console.log(filteredArr, "this is filter array");
       setDeleteShiftModal(true);
     }
   };
 
 
   const publishCurrentShifts = () => {
-    console.log(eventList, "eventlist--------");
-    console.log(ableStartDate, "able start date");
-    console.log(ableEndDate, "able end date");
 
     if (ableStartDate == "" && ableEndDate == "") {
       if (type == "week") {
@@ -2403,7 +2292,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
             itemDate >= startDate && itemDate <= endDate && item.draft == "1"
           );
         });
-        console.log(filteredArr, "this is filter array");
         // if (filteredArr.length == 0) {
         //   toast.error("You dont have any Shift to Publish");
         //   return;
@@ -2428,10 +2316,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           ? `0${new Date(endDate).getDate()}`
           : new Date(endDate).getDate()
           }`;
-        console.log(finalEndDate, "formatted date");
 
-        // console.log("final date", finalStartDate)
-        // console.log("final end date", finalEndDate)
 
         setNewStartDate(formattedDate);
         setNewEndDate(adjustedEndDate(formattedDate, finalEndDate).toISOString().slice(0, 10));
@@ -2447,7 +2332,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       //   const
       // }
     } else {
-      console.log("this", eventList);
       const filteredArr = eventList.filter((item) => {
         const itemDate = new Date(item.date);
         return (
@@ -2458,14 +2342,12 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
       //   toast.error("You dont have any Shift to Publish");
       //   return;
       // }
-      console.log(filteredArr, "this is filter array");
       setPublishShiftArray(filteredArr);
       setPublishShiftModal(true);
     }
   };
 
   const openPublishModel = (date) => {
-    console.log("eventList", eventList);
     const currentDate = new Date(date);
     const currentMonth = currentDate.getMonth() + 1; // Add 1 because months are zero-based
 
@@ -2478,7 +2360,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         : currentDate.getDate();
 
     const final = `${currentDate.getFullYear()}-${formattedMonth}-${formattedDate}`;
-    console.log(final);
     const filteredArr = eventList.filter((item) => {
       // return item.date == final && item.draft == 1;
       if(item.date == final){
@@ -2518,7 +2399,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
 
 
   const openDeleteModel = (date) => {
-    console.log("eventList", eventList);
     const currentDate = new Date(date);
     const currentMonth = currentDate.getMonth() + 1; // Add 1 because months are zero-based
 
@@ -2531,11 +2411,9 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
         : currentDate.getDate();
 
     const final = `${currentDate.getFullYear()}-${formattedMonth}-${formattedDate}`;
-    console.log(final);
     const filteredArr = eventList.filter((item) => {
       return item.date == final;
     });
-    console.log(filteredArr, "daily publish array");
     // if (filteredArr.length == 0) {
     //   toast.error("You dont have any shift to delete");
     //   return;
@@ -2546,8 +2424,37 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
 
   };
 
+  const dateFormatChanger=(date)=>{
+    const currentDate = new Date(date);
+    const currentMonth = currentDate.getMonth() + 1; 
+
+    const formattedMonth =
+      currentMonth < 10 ? `0${currentMonth}` : currentMonth;
+    const formattedDate =
+      currentDate.getDate() < 10
+        ? `0${currentDate.getDate()}`
+        : currentDate.getDate();
+
+    const final = `${currentDate.getFullYear()}-${formattedMonth}-${formattedDate}`;
+    return final
+  }
+
+  const checingHideTimeFalse=(mydate)=>{
+    const filteredArr = orignalData.filter((item) => {
+      if(item.date == mydate){
+        if(item.draft == 1){
+          return item
+        }else if(!item.hideTime){
+          return item
+        }else{
+          
+        }
+      }
+    });
+    let resultant=filteredArr.length>0 ? true : false
+    return resultant
+  }
   const renderDay = (args) => {
-    console.log("render day", args);
     const date = args.date;
     const dayNr = date.getDay();
     // const task = milestones.find((obj) => { return +new Date(obj.date) === +date }) || {};
@@ -2584,7 +2491,7 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
             }}
             className="row"
           >
-            <div className="header-template-day m-1">
+          {checingHideTimeFalse(dateFormatChanger(date))  ?  <div className="header-template-day m-1">
               <button
                 onClick={() => openPublishModel(date)}
                 style={{ backgroundColor: "black" }}
@@ -2594,11 +2501,13 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
               >
                 Publish Times
               </button>
-            </div>
+            </div>:''}
             <div className="header-template-day m-1">
             <a
+            style={{cursor:Oflinemode ? "inherit" : "pointer"}}
             className="btn btn-icon btn-light btn-hover-danger btn-sm"
-            onClick={() => openDeleteModel(date)}
+            onClick={() =>{Oflinemode ? ' ' : openDeleteModel(date)}}
+            disabled  
           >
             <span className="svg-icon svg-icon-md svg-icon-danger">
               <SVG 
@@ -2639,7 +2548,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
           const filteredArr = eventList.filter((item) => {
             return item.date == currentPublishDate;
           });
-          console.log(filteredArr, "hawa ma hok malang");
 
           const idArray = [];
           filteredArr.map((shi) => {
@@ -2648,7 +2556,6 @@ const filterRepeats=repeatoptions.find((item)=>item.value==selected.repeat)
             } else {
             }
           });
-          console.log(idArray);
 if(rota?.is_draft==false){
   idArray.map((id) => {
     SendNotifaction(
@@ -2692,7 +2599,6 @@ if(rota?.is_draft==false){
       .catch((err) => {
         setConfirmPublishModal(false);
         setSinglePublishLoading(false);
-        console.log("err", err);
       });
   };
   const deleteDay = (drafter) => {
@@ -2713,7 +2619,7 @@ if(rota?.is_draft==false){
           const filteredArr = eventList.filter((item) => {
             return item.date == currentPublishDate && item.draft == "1";
           });
-          console.log(filteredArr, "hawa ma hok malang");
+
 
           const idArray = [];
           filteredArr.map((shi) => {
@@ -2722,7 +2628,7 @@ if(rota?.is_draft==false){
             } else {
             }
           });
-          console.log(idArray);
+
 
           // idArray.map((id) => {
           //   SendNotifaction(
@@ -2760,7 +2666,6 @@ if(rota?.is_draft==false){
       .catch((err) => {
         setSingleDeleteLoading(false);
         setConfirmDeleteModal(false);
-        console.log("err", err);
       });
   };
 
@@ -2797,7 +2702,7 @@ if(rota?.is_draft==false){
     setShowTextBox(false);
     setTitle("")
   };
-  console.log(usersList, "here is the list");
+
 
   const onTemplateShiftClick = (shift) => {
     setEndRepeat(false);
@@ -2860,7 +2765,6 @@ if(rota?.is_draft==false){
     //   }`
     // );
 
-    console.log(findEndTime, "here it ismdm,sldsad");
     setstartTime(findStartTime);
 
     // const users = shift.users.map(user => ({
@@ -2896,8 +2800,7 @@ if(rota?.is_draft==false){
     setNotificationModal(false);
   };
 
-  console.log(copyDataForapi, "hurrahhhhhh");
-  console.log(updateOflineShift, "hurrahhhhhh2222222222");
+
 
   const HandleOfilineShifts = () => {
     setCopyOflineLoading(true);
@@ -2950,14 +2853,12 @@ if(rota?.is_draft==false){
         }
       })
       .catch((err) => {
-        console.log(err);
         setCopyOflineLoading(false);
       });
   };
 
 
   const checkValidation = async (shift, forWhat) => {
-    console.log(shift)
     const data = {
       shift_id: shift.parentId =='' ?  shift.id : shift.parentId,
       date: formetTime(shift.end),
@@ -3000,7 +2901,6 @@ if(rota?.is_draft==false){
         return false;
       }
     } catch (error) {
-      console.log(error);
       return false;
     }
   };
@@ -3052,7 +2952,6 @@ if(rota?.is_draft==false){
       .catch((err) => {
         setMoveDraftModalLoading(false)
         setMoveDraftModal(false)
-        console.log(err);
       });
   };
 
@@ -3098,7 +2997,6 @@ if(rota?.is_draft==false){
         })
         .catch((err) => {
           setMovingDraftLoading(false);
-          console.log(err);
           reject(err);
         });
     });
@@ -3152,7 +3050,6 @@ if(rota?.is_draft==false){
         })
         .catch((err) => {
           setMovingDraftLoading(false);
-          console.log(err);
           reject(err);
         });
     });
@@ -3198,7 +3095,7 @@ if(rota?.is_draft==false){
       .catch((err) => {
         setMoveDraftToLiveModalLoading(false)
         setMoveDraftToLiveModal(false)
-        console.log(err);
+
       });
   };
 
@@ -3242,7 +3139,6 @@ if(rota?.is_draft==false){
       .catch((err) => {
         setRevertModalLoading(false)
         setRevertModal(false)
-        console.log(err);
       });
   };
   const formatThen=(dateStr)=>{
@@ -3257,8 +3153,6 @@ return formattedDate
       
       const configerStartDate = startDate1.toISOString().split("T")[0];
       const configerEndDate = endDate2.toISOString().split("T")[0];
-      console.log(validateStartDate,validateEndDate,"ada rasta apda")
-      console.log(configerStartDate,configerEndDate,"ada rasta apda2")
       if ( configerEndDate !== validateEndDate) {
           setValidateStartDate(configerStartDate);
           setValidateEndDate(configerEndDate);
@@ -3270,8 +3164,6 @@ return formattedDate
     const end = new Date(endDate);
     end.setDate(end.getDate() - 1);
     const formattedEndDate = end.toLocaleDateString('en-GB', {year: 'numeric', month: '2-digit', day: '2-digit'});
-    console.log(formatThen(formattedStartDate),"hello hello hello ..........");
-    console.log(formatThen(formattedEndDate),"hello hello hello ..........");
     // if ( formatThen(formattedEndDate) !== validateEndDate) {
     setValidateStartDate(formatThen(formattedStartDate))
     setValidateEndDate(formatThen(formattedEndDate))
@@ -3398,7 +3290,7 @@ return formattedDate
               }}
               className="btn btn-primary mx-2 mt-7"
             >
-              Live
+              Publish Changes
             </button>}
           </div>
         </div>
@@ -3490,7 +3382,7 @@ return formattedDate
             disabled={Oflinemode}
 
           >
-            Publish
+            Publish Drafts
           </button>
           {/* <button
             style={{ width: "150px", marginLeft: 5 }}
@@ -3527,10 +3419,7 @@ return formattedDate
             width={"100%"}
             theme={"material"}
             renderDay={renderDay}
-            // dragToCreate={false}
-            // clickToCreate={false}
-            // dragToResize={false}
-            // selectMultipleEvents={false}
+            dragToMove={true}
             onPageChange={(e, w) => {
               setAbleStartDate(e.firstDay);
               setAbleEndDate(e.lastDay);
@@ -3601,7 +3490,6 @@ return formattedDate
             onCellClick={(e) => onClickCell(e, dataSearch)}
             data={eventList}
             onEventCreateFailed={onEventCreateFailed}
-            dragToMove
             onEventDragStart={(e) => {
               if (rota?.is_draft == false) {
                 moveAllShiftsToDraftOnlyForCopy()
@@ -3610,8 +3498,6 @@ return formattedDate
               setCatchStartEvent(e);
             }}
             onEventDragEnd={(e) => {
-              console.log(catchStartEvent);
-              console.log(e);
               setCatchEndEvent(e.resource);
               if (rota?.is_draft == false) {
               //   moveAllShiftsToDraftOnlyForCopy()
@@ -3913,7 +3799,6 @@ return formattedDate
             // onEventClick={onEventClick}
             // onCellClick={(args)=>console.log(args.)}
             resources={dataSearch}
-            onMonthChange={(event) => console.log(event)}
             invalidateEvent="strict"
             invalid={invalid}
             colors={holidaysColor}
@@ -3979,7 +3864,6 @@ return formattedDate
                       <Switch
                         checked={isfullDay}
                         onChange={(check) => {
-                          console.log("Checking", check.target.checked);
                           setIsFullday(check.target.checked);
                         }}
                         color="primary"
@@ -4046,8 +3930,6 @@ return formattedDate
                       value={endTime}
                     />
                   </div>
-                  {console.log(startTime, "myStartTime")}
-                  {console.log(endTime, "myStartTime")}
                 </div>
                 <div className="d-flex align-items-center col-md-2">
                   {/* <b>{getHourseToString().toLocaleUpperCase()}</b> */}
@@ -4185,7 +4067,6 @@ return formattedDate
                       <Switch
                         checked={isGeoFence}
                         onChange={(check) => {
-                          console.log("Checking", check.target.checked);
                           setIsGeoFence(check.target.checked);
                         }}
                         color="primary"
@@ -4204,7 +4085,6 @@ return formattedDate
                         color="primary"
                         checked={draft}
                         onChange={(check) => {
-                          console.log("Checking", check.target.checked);
                           setDraft(check.target.checked);
                         }}
                       />

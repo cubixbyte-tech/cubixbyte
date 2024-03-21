@@ -104,8 +104,6 @@ const EditDrawer = ({
     { label: "11:30 pm", value: "23:30:00" },
   ];
 
-  console.log("this is object", object);
-  console.log("this is object", defColor);
 
   const user = useSelector((state) => state.user.user);
   const isInitialMount = useRef(true);
@@ -156,7 +154,6 @@ const EditDrawer = ({
   const [reCureDeleteModal, setReCureDeleteModal] = useState(false);
   const [reCureEditModal, setReCureEditModal] = useState(false);
   const [deleteConfirmation, setDeleteConfirmation] = useState(false);
-  console.log();
 
   useEffect(() => {
     // This code will only run once on the initial mount of the component
@@ -171,7 +168,6 @@ const EditDrawer = ({
 
   useEffect(() => {
     const rescor = allUsers?.find((item) => item.id == object.user_id);
-    console.log("allUsers", rescor);
 
     const filterStartTime = timeArray.find((time) => {
       if (object) {
@@ -193,8 +189,6 @@ const EditDrawer = ({
     });
 
     // const filterEndTime = timeArray.find((time) => time.value == object.rota_setting !=null ? object.rota_setting?.end_time : object.end_time)
-    console.log(filterStartTime, "timesss");
-    console.log(filterEndTime, "timesss");
     setMydefUser(rescor);
     setSelectedDate(object.date);
     setstartTime(filterStartTime);
@@ -219,8 +213,6 @@ const EditDrawer = ({
     setColor(object.color);
     setLatitude(object.latitude);
     setLongitude(object.longitude);
-    console.log(object.latitude, "lognigigig");
-    console.log(object.longitude, "lognigigig");
     if (object.latitude && object.longitude) {
       getDefaultLocationName(object.latitude, object.longitude);
     }
@@ -245,7 +237,6 @@ const EditDrawer = ({
       const selectedEl = document.getElementsByClassName(
         "MyDropdown__option--is-selected"
       )[0];
-      console.log(selectedEl, "this is selected Eleamnt");
       if (selectedEl) {
         setSelectedElement(selectedEl);
       }
@@ -282,22 +273,18 @@ const EditDrawer = ({
         let tempArray = [];
         data.payload.forEach((item, index) => {
           tempArray.push({
-            label: item.first_name,
+            label: `${item.first_name} ${item.last_name}`,
             value: item.id,
           });
         });
-        console.log("getAllUsers", tempArray);
         const lastdata = tempArray.find((item) => item.value == object.user_id);
-        console.log(lastdata, "last");
         setrotaUsers(lastdata);
         // setUsersList2(data.payload)
       })
       .catch((err) => {
-        console.log(err);
       });
   };
 
-  console.log("complete", object);
 
   // useEffect(async () => {
   //     const results = await geocodeByAddress(value.label);
@@ -306,19 +293,16 @@ const EditDrawer = ({
   // }, [])
 
   const onChangeDate = (date, dateString) => {
-    console.log(date, dateString);
     setShiftdate(dateString);
   };
 
   const onChangeStartTime = (time) => {
     let stime = `${new Date(time).getHours()}:${new Date(time).getMinutes()}`;
-    console.log(time);
     setstartTime(time);
   };
 
   const onChangeEndTime = (time) => {
     let etime = `${new Date(time).getHours()}:${new Date(time).getMinutes()}`;
-    console.log(etime);
     setendTime(time);
   };
 
@@ -393,13 +377,10 @@ const EditDrawer = ({
     //     start_time: startTime,
     //     end_time: endTime
     // }
-    console.log("form data", data);
-    console.log("form data2", data2);
 
     // let url = `${baseUrl}/mgmt/rota-shifts/${object.id}?_method=PUT`
     let draftUrl = `${baseUrl}/mgmt/draft-rota-shifts/${object.id}?_method=PUT`;
 
-    console.log(draftUrl);
     fetch(draftUrl, {
       method: "POST",
       headers: {
@@ -434,7 +415,6 @@ const EditDrawer = ({
         }
       })
       .catch((err) => {
-        console.log(err);
         setAddLoading(false);
       });
   };
@@ -449,7 +429,6 @@ const EditDrawer = ({
     return fd.format(dd);
   };
 
-  console.log("isfullDay", isfullDay);
 
   const removeEvent = () => {
     setAddLoading(true);
@@ -511,27 +490,21 @@ const EditDrawer = ({
   };
 
   const handleDateChange = (date) => {
-    console.log(date);
     setShiftdate(date);
     setSelectedDate(date);
     setTempshiftDate(date);
   };
 
-  console.log("shiftDate", shiftDate);
 
   const handleSelect = (result) => {
-    console.log(result.value.place_id);
     geocodeByPlaceId(result.value.place_id)
       .then((results) => {
         const { lat, lng } = results[0].geometry.location;
-        console.log(results);
         setAddress(results[0].formatted_address);
         setLatitude(lat());
         setLongitude(lng());
-        console.log(`Latitude: ${lat()}, Longitude: ${lng()}`);
       })
       .catch((error) => {
-        console.log("Error", error);
       });
   };
   const colorOptions = [
@@ -603,7 +576,7 @@ const EditDrawer = ({
     style: {
       width: "100%",
     },
-    value: myDefUser?.first_name,
+    value:`${myDefUser?.first_name} ${myDefUser?.last_name}`,
     options: [],
     onChange: (newValue) => {
       setselectedUsers(newValue);
@@ -611,7 +584,6 @@ const EditDrawer = ({
     placeholder: "Select Users...",
     maxTagCount: "responsive",
   };
-  console.log(rotaUsers, "usered");
   const getDefaultLocationName = async (defaultLatitude, defaultLongitude) => {
     try {
       const response = await fetch(
@@ -625,13 +597,11 @@ const EditDrawer = ({
         setAddress(locationName);
       }
     } catch (error) {
-      console.error("Error fetching location name:", error);
     }
   };
   const handleKeyDown = (event) => {
     event.preventDefault();
   };
-  console.log(address, "add");
 
   return (
     <>

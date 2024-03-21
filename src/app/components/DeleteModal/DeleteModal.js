@@ -15,7 +15,6 @@ const DeleteModal = ({
     const authToken = localStorage.getItem("userToken");
     const [loading, setLoading] = useState(false)
     const [messageApi, contextHolder] = message.useMessage();
-    console.log(url)
 
     const warning = (res) => {
         messageApi.open({

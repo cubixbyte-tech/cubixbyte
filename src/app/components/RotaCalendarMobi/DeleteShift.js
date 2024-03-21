@@ -21,7 +21,6 @@ const DeleteShift = ({
     const authToken = localStorage.getItem("userToken");
     const [loading, setLoading] = useState(false)
     const [messageApi, contextHolder] = message.useMessage();
-    console.log(shifts)
 
     const warning = (res) => {
         messageApi.open({
@@ -58,7 +57,6 @@ const DeleteShift = ({
                               } else {
                               }
                         })
-                      console.log(idArray)
                         
                         idArray.map((id)=>{
                             SendNotifaction(
@@ -93,7 +91,6 @@ const DeleteShift = ({
                 }
             }).catch(err => {
                 setLoading(false)
-                console.log(err);
             })
     }
 

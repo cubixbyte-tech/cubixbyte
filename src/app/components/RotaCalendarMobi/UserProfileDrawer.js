@@ -12,7 +12,6 @@ const UserProfileDrawer = ({
 }) => {
 
 
-console.log(user)
     return (
         <>
           <Drawer
