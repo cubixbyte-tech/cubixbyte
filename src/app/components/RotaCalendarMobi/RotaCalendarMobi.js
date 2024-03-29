@@ -3197,7 +3197,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                 // disabled={Oflinemode}
                 style={{ width: "150px" }}
                 onClick={() => {
-                  if (overLapShifts.length > 0) {
+                  const overLap = eventList.filter((item) => item.is_overlapped);
+                  if (overLap.length > 0) {
                     setOverLapModal(true);
                   } else {
                     setMoveDraftToLiveModal(true);
@@ -3480,6 +3481,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                 }
               }
             }}
+            
             eventDelete={true}
             tep={2}
             renderScheduleEvent={(eventdata) => (
