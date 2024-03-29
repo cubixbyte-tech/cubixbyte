@@ -33,9 +33,7 @@ const RotaCalendar = () => {
 
 
 
-    console.log("mySelectedRota",mySelectedRota)
 
-    // console.log('This is component Id', componentId + 1);
 
     const getRotaGroups = () => {
         fetch(`${baseUrl}/mgmt/rotas`, {
@@ -44,12 +42,10 @@ const RotaCalendar = () => {
                 Authorization: `Bearer ${authtoken}`,
             }
         }).then((res) => res.json().then((data) => {
-            console.log(data)
             const filterSelectedRota=data?.payload?.find((item)=>item.id==id)
             setMySelectedRota(filterSelectedRota)
             setgroupList(data.payload)
         })).catch(err => {
-            console.log(err)
         })
 
 
@@ -114,14 +110,11 @@ const RotaCalendar = () => {
                     });
                   });
                   setselectUsers(tempArray)
-                console.log("ye shifts hain", newShifts);
-                console.log("ye users hain", newUsers);
 
                 setEventList(newShifts)
                 setUsersList(newUsers)
                 setIsLoading(false)
             }).catch(err => {
-                console.log(err);
                 setIsLoading(false)
 
             })

@@ -3,7 +3,6 @@ import React, { useEffect, useState } from "react";
 import Select from "react-select";
 import "./custommodal.css";
 const CustomModal = ({ open, close }) => {
-  console.log(open, "antd");
   const [seletedValue, setSelectedValue] = useState("");
   const [daily, setDaily] = useState("");
   const [week,setWeek]=useState("")
@@ -42,7 +41,6 @@ const CustomModal = ({ open, close }) => {
     if(collectWeeks.includes(resultent)){
       const remover=  collectWeeks.filter((item)=>item != resultent)
       setCollectWeeks(remover)
-      console.log(remover)
       }else{
         setCollectWeeks((prev)=>[...prev,resultent])
       }
@@ -51,7 +49,6 @@ const CustomModal = ({ open, close }) => {
       if(collectMonthDays.includes(resultent)){
       const remover=  collectMonthDays.filter((item)=>item != resultent)
       setCollectMonthdays(remover)
-      console.log(remover)
       }else{
         setCollectMonthdays((prev)=>[...prev,resultent])
       }

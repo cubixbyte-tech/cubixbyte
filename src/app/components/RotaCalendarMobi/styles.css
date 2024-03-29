@@ -427,3 +427,10 @@ z-index: 11111 !important;
   background-repeat: no-repeat;
   background-size: cover;
 }
+.makingHighlight > div >p,
+.makingHighlight > div >strong,
+.makingHighlight > div >div >svg
+{
+  color: white !important;
+}
+
