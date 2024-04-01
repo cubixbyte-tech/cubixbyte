@@ -73,16 +73,28 @@ const DeleteShift = ({
                     HideModal()
                 } else if (!data.metadata.success) {
                     setLoading(false)
+                    HideModal()
+
                     if (toString.call(data.metadata.message) == "[object Object]") {
                         const errorMessageArray = Object.values(
                           data.metadata.message
                         ).flatMap((messages) => messages);
-                        errorMessageArray.forEach((message) => toast.error(message));
+                        errorMessageArray.forEach((message) =>{
+                            if(message=="Sorry you can not publish shifts, because there are some overlapping shifts."){
+                                reload()
+                              }
+                            toast.error(message)});
                       } else if (toString.call(data.metadata.message) == "[object Array]") {
                         Object.values(data.metadata.message).map((msg) => {
+                            if(msg=="Sorry you can not publish shifts, because there are some overlapping shifts."){
+                                reload()
+                              }
                           toast.error(msg);
                         });
                       } else {
+                        if(data.metadata.message=="Sorry you can not publish shifts, because there are some overlapping shifts."){
+                            reload()
+                          }
                         toast.error(data.metadata.message);
                       }
                 } else {

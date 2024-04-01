@@ -2957,14 +2957,24 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
               const errorMessageArray = Object.values(
                 data.metadata.message
               ).flatMap((messages) => messages);
-              errorMessageArray.forEach((message) => toast.error(message));
+              errorMessageArray.forEach((message) => {
+                if(message=="Sorry you can not publish shifts, because there are some overlapping shifts."){
+                  getRotaCalendar()
+                }
+                toast.error(message)});
             } else if (
               toString.call(data.metadata.message) === "[object Array]"
             ) {
               Object.values(data.metadata.message).map((msg) => {
+                if(msg=="Sorry you can not publish shifts, because there are some overlapping shifts."){
+                  getRotaCalendar()
+                }
                 toast.error(msg);
               });
             } else {
+              if(data.metadata.message=="Sorry you can not publish shifts, because there are some overlapping shifts."){
+                getRotaCalendar()
+              }
               toast.error(data.metadata.message);
             }
           }
@@ -3197,8 +3207,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                 // disabled={Oflinemode}
                 style={{ width: "150px" }}
                 onClick={() => {
-                  const overLap = eventList.filter((item) => item.is_overlapped);
-                  if (overLap.length > 0) {
+                  if (overLapShifts.length>0) {
                     setOverLapModal(true);
                   } else {
                     setMoveDraftToLiveModal(true);
@@ -3296,7 +3305,13 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
           )} */}
           <button
             style={{ width: "170px" }}
-            onClick={publishCurrentShifts}
+            onClick={()=>{
+              if (overLapShifts.length>0) {
+                setOverLapModal(true);
+              } else {
+                publishCurrentShifts()
+              }
+            }}
             className="btn btn-primary  mt-7 mx-2"
             disabled={Oflinemode}
           >
