@@ -16,7 +16,8 @@ const DeleteShift = ({
     button,
     start_date,
     end_date,
-    users
+    users,
+    openOverlap
 }) => {
     const authToken = localStorage.getItem("userToken");
     const [loading, setLoading] = useState(false)
@@ -82,18 +83,21 @@ const DeleteShift = ({
                         errorMessageArray.forEach((message) =>{
                             if(message=="Sorry you can not publish shifts, because there are some overlapping shifts."){
                                 reload()
+                                openOverlap()
                               }
                             toast.error(message)});
                       } else if (toString.call(data.metadata.message) == "[object Array]") {
                         Object.values(data.metadata.message).map((msg) => {
                             if(msg=="Sorry you can not publish shifts, because there are some overlapping shifts."){
                                 reload()
+                                openOverlap()
                               }
                           toast.error(msg);
                         });
                       } else {
                         if(data.metadata.message=="Sorry you can not publish shifts, because there are some overlapping shifts."){
                             reload()
+                            openOverlap()
                           }
                         toast.error(data.metadata.message);
                       }

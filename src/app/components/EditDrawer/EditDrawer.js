@@ -1032,6 +1032,7 @@ const EditDrawer = ({
           }}
         open={deleteConfirmation}
         close={() => setDeleteConfirmation(false)}
+        openOverlap={()=>{}}
       />
       <UpdateRecureModal
         addLoading={addLoading}
