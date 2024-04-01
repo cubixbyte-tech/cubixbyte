@@ -659,6 +659,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
 
           const checkingDisable = newShifts.filter((item) => item.offline);
           const overLap = newShifts.filter((item) => item.is_overlapped);
+         
           setOverLapShifts(overLap);
           if (checkingDisable.length == 0) {
             setDraftButtonDisable(true);
@@ -2944,7 +2945,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     })
       .then((res) => res.json())
 
-      .then((data) => {
+      .then(async (data) => {
         if (data.metadata) {
           if (data.metadata.success) {
             rota["is_draft"] = false;
@@ -2957,14 +2958,27 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
               const errorMessageArray = Object.values(
                 data.metadata.message
               ).flatMap((messages) => messages);
-              errorMessageArray.forEach((message) => toast.error(message));
+              errorMessageArray.forEach((message) => {
+                if(message=="Sorry you can not publish shifts, because there are some overlapping shifts."){
+                  getRotaCalendar()
+                  setOverLapModal(true)
+                }
+                toast.error(message)});
             } else if (
               toString.call(data.metadata.message) === "[object Array]"
             ) {
               Object.values(data.metadata.message).map((msg) => {
+                if(msg=="Sorry you can not publish shifts, because there are some overlapping shifts."){
+                  getRotaCalendar()
+                  setOverLapModal(true)
+                }
                 toast.error(msg);
               });
             } else {
+              if(data.metadata.message=="Sorry you can not publish shifts, because there are some overlapping shifts."){
+                getRotaCalendar()
+                setOverLapModal(true)
+              }
               toast.error(data.metadata.message);
             }
           }
@@ -3197,8 +3211,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                 // disabled={Oflinemode}
                 style={{ width: "150px" }}
                 onClick={() => {
-                  const overLap = eventList.filter((item) => item.is_overlapped);
-                  if (overLap.length > 0) {
+                  if (overLapShifts.length>0) {
                     setOverLapModal(true);
                   } else {
                     setMoveDraftToLiveModal(true);
@@ -3296,7 +3309,13 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
           )} */}
           <button
             style={{ width: "170px" }}
-            onClick={publishCurrentShifts}
+            onClick={()=>{
+              if (overLapShifts.length>0) {
+                setOverLapModal(true);
+              } else {
+                publishCurrentShifts()
+              }
+            }}
             className="btn btn-primary  mt-7 mx-2"
             disabled={Oflinemode}
           >
@@ -4432,6 +4451,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             ? `${baseUrl}/mgmt/custom-destroy-draft-rota/${rotaId}/shifts`
             : `${baseUrl}/mgmt/custom-destroy-rota-shifts`
         }
+        openOverlap={()=>{}}
       />
       <DeleteShift
         HideModal={() => setPublishShiftModal(false)}
@@ -4444,6 +4464,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         button="Publish"
         users={usersList}
         reload={() => getRotaCalendar()}
+        openOverlap={()=>setOverLapModal(true)}
         url={
           rotaPlannerDraft
             ? `${baseUrl}/mgmt/custom-publish-draft-rota/${rotaId}/shifts`
