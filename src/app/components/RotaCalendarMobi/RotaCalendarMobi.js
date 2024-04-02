@@ -1666,6 +1666,14 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             if (data.metadata.success) {
                 // const convertshifts= await dataConverterForClander(data.payload)
                 // setEventList((prevEventList) => prevEventList.concat(convertshifts));
+
+
+                let newShifts =toString.call(data.payload) == "[object Object]" ? [data.payload] : data.payload ;
+                const indexAyyyaOfIdz=[]
+                newShifts.map((shift)=>indexAyyyaOfIdz.push(shift.id))
+              const filterAlreadyExitItems=  eventList.filter((shift)=>!indexAyyyaOfIdz.includes(shift.id))
+                const convertshifts= await dataConverterForClander(data.payload)
+                setEventList(filterAlreadyExitItems.concat(convertshifts));
             } else if (!data.metadata.success) {
               setEventList((prev) => {
                 const index = prev.findIndex(
