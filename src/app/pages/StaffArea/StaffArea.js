@@ -23,6 +23,7 @@ import { useSelector } from 'react-redux'
 import { Table as Tabler } from 'react-bootstrap'
 import './styles.css'
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
+import Departments from '../Departments/Departments'
 
 
 
@@ -430,6 +431,7 @@ const StaffArea = () => {
 
   return (
     <>
+    <Departments/>
       <Card>
         <CardHeader title="Staff Area">
           <CardHeaderToolbar>

@@ -29,6 +29,7 @@ import { Link } from "react-router-dom";
 import AddFeed from "./AddFeed";
 import { PremissionChecker } from "../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
+import Departments from "../Departments/Departments";
 // import EditAnnoucment from "./EditAnnoucment";
 
 export default function Feed() {
@@ -149,6 +150,8 @@ if(item.comments){
   const classes = useStyles();
   return (
     <>
+    <Departments/>
+
       {loading ? <LinearProgress /> : null}
       <Card>
         <>
