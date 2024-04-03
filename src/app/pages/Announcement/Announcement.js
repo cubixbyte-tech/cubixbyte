@@ -26,6 +26,7 @@ import "react-responsive-carousel/lib/styles/carousel.min.css"; // requires a lo
 import { Carousel } from 'react-responsive-carousel';
 import { toast } from "react-hot-toast";
 import EditAnnoucment from "./EditAnnoucment";
+import Departments from "../Departments/Departments";
 
 
 export function Announcement() {
@@ -122,6 +123,8 @@ const oppner=(type)=>{
   const classes = useStyles();
   return (
     <>
+    <Departments/>
+
       {loading ? <LinearProgress /> : null}
       <Card>
         <>
@@ -143,7 +146,7 @@ const oppner=(type)=>{
             {
               announce?
               <div className="row">
-                <div className="col-md-6">
+                <div className="col-md-4">
                 {
               announce?.static_announcement?.map((item) => (
                   <div style={{ height: 430 }} className="mt-5">
@@ -168,7 +171,7 @@ const oppner=(type)=>{
                             {item.title?.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
                           </Typography>
                           <Tooltip placement="top" title={item?.description}>
-                            <Typography style={{ width: "fit-content" }}>{item.description && item?.description?.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}</Typography>
+                            <Typography style={{ width: "fit-content",height:"40px" }}>{item.description && item?.description?.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}</Typography>
                           </Tooltip>
 
                         </CardContent>
@@ -208,7 +211,7 @@ const oppner=(type)=>{
                 </div>
             
 
-<div className="col-md-6">
+<div className="col-md-4">
 
 
 <Carousel showStatus={false} showThumbs={false} className="announceSlider">
@@ -228,7 +231,7 @@ const oppner=(type)=>{
                             {item.title?.length > 50 ? item.title.slice(0, 50) + '...' : item.title}
                           </Typography>
                           <Tooltip placement="top" title={item?.description}>
-                            <Typography style={{ width: "fit-content" }}>{item?.description?.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}</Typography>
+                            <Typography style={{ width: "fit-content",height:"40px",textAlign:"left" }}>{item?.description?.length > 50 ? item?.description.slice(0, 50) + "...." : item?.description}</Typography>
                           </Tooltip>
 
                         </CardContent>

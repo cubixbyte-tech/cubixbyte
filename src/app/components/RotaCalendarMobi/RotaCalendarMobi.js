@@ -297,6 +297,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
 
     setValidateStartDate(startDate.toISOString().split("T")[0]);
     setValidateEndDate(endDate.toISOString().split("T")[0]);
+    setNewStartDate(startDate.toISOString().split("T")[0]);
+    setNewEndDate(endDate.toISOString().split("T")[0]);
   }, []);
 
   function getStartEndDateCurrentMonth(today) {
@@ -2941,6 +2943,31 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     });
   };
 
+  console.log(eventList,"here is the eventList")
+  const checkerIsDraf=()=>{
+    const result = eventList.filter((item) => {
+      const itemDate = item.date;
+      if(itemDate >= newStartDate && itemDate <= newEndDate){
+        if(item.draft == 1 || item.offline){
+          return item
+        }
+      }
+    });
+
+    return result.length>0 ? true : false;
+  }
+  const checkerOfline=()=>{
+    const result = eventList.filter((item) => {
+      const itemDate = item.date;
+      if(itemDate >= newStartDate && itemDate <= newEndDate){
+        if(item.offline){
+          return item
+        }
+      }
+    });
+
+    return result.length>0 ? true : false;
+  }
   const moveToLive = () => {
     setMoveDraftToLiveModalLoading(true);
     fetch(`${baseUrl}/mgmt/draft-rota-shifts/${rotaId}/move-to-live`, {
@@ -3274,7 +3301,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             ""
           )}
 
-          {!draftButtonDisable && (
+          {checkerOfline() && (
             <button
               // disabled={draftButtonDisable}
               style={{ width: "150px" }}
@@ -3315,7 +3342,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
           ) : (
             ""
           )} */}
-          <button
+      {checkerIsDraf() &&    <button
             style={{ width: "170px" }}
             onClick={()=>{
               if (overLapShifts.length>0) {
@@ -3328,7 +3355,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             disabled={Oflinemode}
           >
             Publish Drafts
-          </button>
+          </button>}
           {/* <button
             style={{ width: "150px", marginLeft: 5 }}
             onClick={() => setSettingmodal(true)}
