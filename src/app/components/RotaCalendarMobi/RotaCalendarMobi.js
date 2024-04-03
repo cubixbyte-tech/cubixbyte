@@ -288,6 +288,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   const [validateEndDate, setValidateEndDate] = useState("");
   const [validatingLoading, setValidatingLoading] = useState(false);
   const [orignalData, setOrignalData] = useState([]);
+  const [overlapDraft,setOverlapDraft]=useState(false)
   useEffect(() => {
     getAllUsers();
     getTemplates();
@@ -1800,7 +1801,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     </div>
   );
 
-  const deleteOverlapShifts = () => {
+  const deleteOverlapShifts = (nu) => {
     setOverLapModalLoading(true);
     const url = `mgmt/rotas/${rotaId}/delete-overlapped-shifts`;
     fetch(`${baseUrl}/${url}`, {
@@ -1813,9 +1814,14 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       .then((data) => {
         if (data.metadata.success) {
           toast.success(data.metadata.message);
-          moveToLive();
+          if(nu==0){
+            moveToLive();
+          }else{
+            publishShiftof()
+          }
           setOverLapModalLoading(false);
           setOverLapModal(false);
+          setOverlapDraft(false)
         } else if (!data.metadata.success) {
           setOverLapModalLoading(false);
           if (toString.call(data.metadata.message) == "[object Object]") {
@@ -1838,6 +1844,47 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         setOverLapModalLoading(false);
       });
   };
+
+  const publishShiftof = (e) => {
+    
+    const fdata = new FormData();
+    for (let i = 0; i < publishShiftArray.length; i++) {
+        fdata.append(`shift_ids[${i}]`, shifts[i].id);
+    }
+    fetch(`${baseUrl}/mgmt/custom-publish-draft-rota/${rotaId}/shifts`, {
+        method: "POST",
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${authtoken}`,
+        },
+        body: JSON.stringify({
+            start_date: newStartDate,
+            end_date: newEndDate
+        }),
+    }).then(res => res.json())
+        .then((data) => {
+            if (data.metadata.success) {
+            getRotaCalendar();
+            } else if (!data.metadata.success) {
+                if (toString.call(data.metadata.message) == "[object Object]") {
+                    const errorMessageArray = Object.values(
+                      data.metadata.message
+                    ).flatMap((messages) => messages);
+                    errorMessageArray.forEach((message) =>{
+                        toast.error(message)});
+                  } else if (toString.call(data.metadata.message) == "[object Array]") {
+                    Object.values(data.metadata.message).map((msg) => {
+                      toast.error(msg);
+                    });
+                  } else {
+                    toast.error(data.metadata.message);
+                  }
+            } else {
+                toast.error('Unknown error :(')
+            }
+        }).catch(err => {
+        })
+}
 
   const removeEvent = (isDraft) => {
     setAddLoading(true);
@@ -4499,7 +4546,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         button="Publish"
         users={usersList}
         reload={() => getRotaCalendar()}
-        openOverlap={()=>setOverLapModal(true)}
+        openOverlap={()=>setOverlapDraft(true)}
         url={
           rotaPlannerDraft
             ? `${baseUrl}/mgmt/custom-publish-draft-rota/${rotaId}/shifts`
@@ -4549,9 +4596,15 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
 
       <OverlapModal
         muLoading={overLapModalLoading}
-        singleDelete={deleteOverlapShifts}
+        singleDelete={()=>deleteOverlapShifts(0)}
         open={overLapModal}
         close={() => setOverLapModal(false)}
+      />
+      <OverlapModal
+        muLoading={overLapModalLoading}
+        singleDelete={()=>deleteOverlapShifts(1)}
+        open={overlapDraft}
+        close={() => setOverlapDraft(false)}
       />
 
       <DeleteShift2
