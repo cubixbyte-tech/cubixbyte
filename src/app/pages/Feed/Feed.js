@@ -150,7 +150,6 @@ if(item.comments){
   const classes = useStyles();
   return (
     <>
-    <Departments/>
 
       {loading ? <LinearProgress /> : null}
       <Card>

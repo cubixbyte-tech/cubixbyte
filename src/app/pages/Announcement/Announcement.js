@@ -27,6 +27,7 @@ import { Carousel } from 'react-responsive-carousel';
 import { toast } from "react-hot-toast";
 import EditAnnoucment from "./EditAnnoucment";
 import Departments from "../Departments/Departments";
+import Feed from "../Feed/Feed";
 
 
 export function Announcement() {
@@ -123,7 +124,6 @@ const oppner=(type)=>{
   const classes = useStyles();
   return (
     <>
-    <Departments/>
 
       {loading ? <LinearProgress /> : null}
       <Card>
@@ -335,6 +335,7 @@ const oppner=(type)=>{
                     </>
             }
         </Modal>
+        <Feed/>
     </>
   );
 }
