@@ -1896,7 +1896,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     
     const fdata = new FormData();
     for (let i = 0; i < publishShiftArray.length; i++) {
-        fdata.append(`shift_ids[${i}]`, shifts[i].id);
+        fdata.append(`shift_ids[${i}]`, publishShiftArray[i].id);
     }
     fetch(`${baseUrl}/mgmt/custom-publish-draft-rota/${rotaId}/shifts`, {
         method: "POST",
