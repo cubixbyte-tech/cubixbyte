@@ -179,7 +179,7 @@ if(item.comments){
               {/* <div className="col-l-4"> */}
               <>
                 {feeds?.map((item)=>(
- <div style={{ height: 430 }} className="mt-5 col-4">
+ <div style={{ height: 430 }} className="mt-5 col-3">
  <div className="annouccard" style={{minHeight:"400px"}}>
      <Link to={{ pathname: '/feed-view', state: { item } }}>
    <CardActionArea>
