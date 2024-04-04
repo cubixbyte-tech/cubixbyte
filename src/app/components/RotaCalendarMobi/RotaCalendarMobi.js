@@ -303,7 +303,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     gettingCurrentViewDates()
   }, []);
 
- const  gettingCurrentViewDates=()=>{
+  const gettingCurrentViewDates = () => {
     if (type == "week") {
       const startDate = new Date();
       const dayOfWeek = startDate.getDay();
@@ -312,6 +312,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       const endDate = new Date();
       endDate.setDate(endDate.getDate() + (6 - dayOfWeek));
 
+     
+     
       const currentDate = new Date();
       currentDate.setDate(currentDate.getDate() + 1);
 
@@ -344,7 +346,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       );
 
     }
-  }
+  };
+  
 
   function getStartEndDateCurrentMonth(today) {
     let startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -3051,7 +3054,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     const result = eventList.filter((item) => {
       const itemDate = item.date;
       if(itemDate >= newStartDate && itemDate <= newEndDate){
-        if(item.offline){
+        if(item.draft=='1'){
           return item
         }
       }
