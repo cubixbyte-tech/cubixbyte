@@ -289,6 +289,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   const [validatingLoading, setValidatingLoading] = useState(false);
   const [orignalData, setOrignalData] = useState([]);
   const [overlapDraft,setOverlapDraft]=useState(false)
+ const [allowCopyMove,setAllowCopyMove]=useState(true)
+
   useEffect(() => {
     getAllUsers();
     getTemplates();
@@ -298,9 +300,51 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
 
     setValidateStartDate(startDate.toISOString().split("T")[0]);
     setValidateEndDate(endDate.toISOString().split("T")[0]);
-    setNewStartDate(startDate.toISOString().split("T")[0]);
-    setNewEndDate(endDate.toISOString().split("T")[0]);
+    gettingCurrentViewDates()
   }, []);
+
+ const  gettingCurrentViewDates=()=>{
+    if (type == "week") {
+      const startDate = new Date();
+      const dayOfWeek = startDate.getDay();
+      startDate.setDate(startDate.getDate() - dayOfWeek);
+
+      const endDate = new Date();
+      endDate.setDate(endDate.getDate() + (6 - dayOfWeek));
+
+      const currentDate = new Date();
+      currentDate.setDate(currentDate.getDate() + 1);
+
+      const formattedDay =
+        currentDate.getDate() < 10
+          ? `0${currentDate.getDate()}`
+          : currentDate.getDate();
+
+      const formattedMonth =
+        currentDate.getMonth() + 1 < 10
+          ? `0${currentDate.getMonth() + 1}`
+          : currentDate.getMonth() + 1;
+
+      const formattedYear = currentDate.getFullYear();
+
+      const formattedDate = `${formattedYear}-${formattedMonth}-${formattedDay}`;
+      const finalEndDate = `${new Date(
+        endDate
+      ).getFullYear()}-${formattedMonth}-${
+        new Date(endDate).getDate() < 10
+          ? `0${new Date(endDate).getDate()}`
+          : new Date(endDate).getDate()
+      }`;
+
+      setNewStartDate(formattedDate);
+      setNewEndDate(
+        adjustedEndDate(formattedDate, finalEndDate)
+          .toISOString()
+          .slice(0, 10)
+      );
+
+    }
+  }
 
   function getStartEndDateCurrentMonth(today) {
     let startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -3016,6 +3060,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     return result.length>0 ? true : false;
   }
   const moveToLive = () => {
+    setAllowCopyMove(false)
     setMoveDraftToLiveModalLoading(true);
     fetch(`${baseUrl}/mgmt/draft-rota-shifts/${rotaId}/move-to-live`, {
       method: "GET",
@@ -3033,6 +3078,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             rota["is_draft"] = false;
             getRotaCalendar();
             toast.success(data.metadata.message);
+            setAllowCopyMove(true)
           } else {
             setMoveDraftToLiveModalLoading(false);
             setMoveDraftToLiveModal(false);
@@ -3518,15 +3564,14 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             data={eventList}
             onEventCreateFailed={onEventCreateFailed}
             onEventDragStart={(e) => {
-              if (rota?.is_draft == false) {
-                moveAllShiftsToDraftOnlyForCopy();
-              }
+             
               console.log(e, "sth discription likh dena koi");
               setCatchStartEvent(e);
             }}
             onEventDragEnd={(e) => {
               setCatchEndEvent(e.resource);
               if (rota?.is_draft == false) {
+                  moveAllShiftsToDraftOnlyForCopy();
                 //   moveAllShiftsToDraftOnlyForCopy()
                 //     .then((success) => {
                 //       if (success) {
