@@ -416,7 +416,7 @@ export function AsideMenuList({ layoutProps }) {
                 null
             }
           </>}
-        {
+        {/* {
           PremissionChecker(Ruser, "department.list") ?
             <li
               className={`menu-item ${getMenuItemActive("/department", false)}`}
@@ -431,8 +431,8 @@ export function AsideMenuList({ layoutProps }) {
             </li>
             :
             null
-        }
-        {
+        } */}
+        {/* {
           PremissionChecker(Ruser, "feed.list") ?
             <li
               className={`menu-item ${getMenuItemActive("/feed", false)}`}
@@ -447,7 +447,7 @@ export function AsideMenuList({ layoutProps }) {
             </li>
             :
             null
-        }
+        } */}
 
       </ul>
 
