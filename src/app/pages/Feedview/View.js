@@ -42,7 +42,7 @@ function View(props) {
       <div className="card" style={{width:"85%"}}>
         <>
         <div className="cardHeader22">
-      <Link to={'/feed'}>
+      <Link to={'/announcement'}>
                         <FaLongArrowAltLeft style={{fontSize:"2.5rem",color:"black",marginRight:"20px",textDecoration:"none"}}/>
                         {/* <button className="btn btn-primary">Go Back</button> */}
                         </Link>

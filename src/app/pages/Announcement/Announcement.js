@@ -146,7 +146,7 @@ const oppner=(type)=>{
             {
               announce?
               <div className="row">
-                <div className="col-md-4">
+                <div className="col-md-3">
                 {
               announce?.static_announcement?.map((item) => (
                   <div style={{ height: 430 }} className="mt-5">
@@ -211,7 +211,7 @@ const oppner=(type)=>{
                 </div>
             
 
-<div className="col-md-4">
+<div className="col-md-3">
 
 
 <Carousel showStatus={false} showThumbs={false} className="announceSlider">
