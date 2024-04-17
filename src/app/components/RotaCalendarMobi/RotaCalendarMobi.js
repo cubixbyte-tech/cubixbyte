@@ -290,6 +290,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   const [orignalData, setOrignalData] = useState([]);
   const [overlapDraft,setOverlapDraft]=useState(false)
  const [allowCopyMove,setAllowCopyMove]=useState(true)
+ const [hasUnpublish,setHasUnpublish]=useState(false)
 
   useEffect(() => {
     getAllUsers();
@@ -2359,7 +2360,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     setCurrentPublishDate(final);
     if (filteredArr.length == 0) {
       if (rota?.is_draft) {
-        return toast.error("You dont have any Shift to Publish");
+        // return toast.error("You dont have any Shift to Publish");
       } else {
         setFilterdCurrentDaysShit(notificationSending);
         setNotificationModal(true);
@@ -2411,14 +2412,27 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   };
 
   const checingHideTimeFalse = (mydate) => {
-    const filteredArr = orignalData.filter((item) => {
+//  if(rotaPlannerDraft){
+  const filteredArr = eventList.filter((item) => {
+    if (item.date == mydate) {
+      if (item.draft == 1) {
+        return item;
+      } else if (!item.hideTime) {
+        return item;
+      } else {
+      }
+    }
+  });
+  let resultant = filteredArr.length > 0 ? true : false;
+  return resultant;
+//  }else{
+//   return true
+//  }
+  };
+  const checingHideTimeFalse2 = (mydate) => {
+    const filteredArr = eventList.filter((item) => {
       if (item.date == mydate) {
-        if (item.draft == 1) {
           return item;
-        } else if (!item.hideTime) {
-          return item;
-        } else {
-        }
       }
     });
     let resultant = filteredArr.length > 0 ? true : false;
@@ -2460,17 +2474,35 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             }}
             className="row"
           >
-            {checingHideTimeFalse(dateFormatChanger(date)) ? (
+            {checingHideTimeFalse2(dateFormatChanger(date)) ? (
               <div className="header-template-day m-1">
+                {checingHideTimeFalse(dateFormatChanger(date)) ? 
                 <button
-                  onClick={() => openPublishModel(date)}
+                onClick={() => {
+                  setHasUnpublish(false)
+                  openPublishModel(date)}}
+                style={{ backgroundColor: "black" }}
+                className="myRotaButtons"
+                disabled={Oflinemode}
+                success
+              >
+                Publish Times
+              </button>
+              :
+              rotaPlannerDraft &&
+              <button
+                  onClick={() => {
+                    setHasUnpublish(true)
+                    openPublishModel(date)}}
                   style={{ backgroundColor: "black" }}
                   className="myRotaButtons"
                   disabled={Oflinemode}
                   success
                 >
-                  Publish Times
+                  Unpublish Times
                 </button>
+              }
+                
               </div>
             ) : (
               ""
@@ -2514,7 +2546,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     setSinglePublishLoading(true);
     const url = `mgmt/daily-publish-rota/${rotaId}/shifts/${currentPublishDate}`;
     const draftUrl = `mgmt/daily-publish-draft-rota/${rotaId}/shifts/${currentPublishDate}`;
-    fetch(`${baseUrl}/${rotaPlannerDraft ? draftUrl : url}`, {
+    const drafUntUrl = `mgmt/daily-unpublish-draft-rota/${rotaId}/shifts/${currentPublishDate}`;
+    fetch(`${baseUrl}/${rotaPlannerDraft ? hasUnpublish ? drafUntUrl : draftUrl : url}`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -3037,7 +3070,6 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     });
   };
 
-  console.log(eventList,"here is the eventList")
   const checkerIsDraf=()=>{
     const result = eventList.filter((item) => {
       const itemDate = item.date;
@@ -3062,6 +3094,29 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
 
     return result.length>0 ? true : false;
   }
+
+  function convertArray(arr) {
+    const groupedByDateAndUserId = {};
+    arr.forEach(item => {
+        const key = item.action + '-' + item.user_id;
+        if (!groupedByDateAndUserId[key]) {
+            groupedByDateAndUserId[key] = {
+                action: item.action,
+                date: item.date,
+                start_time: item.start_time,
+                end_time: item.end_time,
+                user_id: item.user_id,
+                isMulti: false
+            };
+        } else {
+            groupedByDateAndUserId[key].isMulti = true;
+        }
+    });
+
+    const arr2 = Object.values(groupedByDateAndUserId);
+    return arr2;
+}
+
   const moveToLive = () => {
     setAllowCopyMove(false)
     setMoveDraftToLiveModalLoading(true);
@@ -3082,6 +3137,41 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             getRotaCalendar();
             toast.success(data.metadata.message);
             setAllowCopyMove(true)
+            // const converter=convertArray(data.payload)
+            // console.log(converter,"notification data")
+            // converter.map((item)=>{
+            //   if(item.action=='create'){
+            //     const extraData = {
+            //       type: "create_shift",
+            //       userId: item.user_id,
+            //     };
+            //     if(item.isMulti){
+            //       SendNotifaction(
+            //         'Shift Created',
+            //         'Your multiple shifts have been created.',
+            //         item.user_id,
+            //         "",
+            //         extraData
+            //       );
+            //     }else{
+
+            //     }
+            
+            //   }else if(item.action=='publish'){
+            //     if(item.isMulti){
+            //       SendNotifaction(
+            //         "Publish",
+            //         `Your multiple shifts have been published.`,
+            //         item.user_id,
+            //         ""
+            //       );
+            //     }else{
+
+            //     }
+              
+            //   }
+
+            // })
           } else {
             setMoveDraftToLiveModalLoading(false);
             setMoveDraftToLiveModal(false);
@@ -3305,38 +3395,11 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                 onClick={() => setRevertModal(true)}
                 className="btn btn-primary mx-2 mt-7"
               >
-                Revert
+                Cancel Changes
               </button>
             )}
 
-            {!rotaPlannerDraft && (
-              <>
-                {updateOflineShift.length > 0 ||
-                (copyDataForapi.length > 0 && loadingRevertLive) ? (
-                  <div
-                    className="mt-7"
-                    style={{
-                      display: "flex",
-                      justifyContent: "center",
-                      width: "150px",
-                    }}
-                  >
-                    {!copyOflineLoading && <Spinner animation="border" />}
-                  </div>
-                ) : (
-                  updateOflineShift.length > 0 ||
-                  (copyDataForapi.length > 0 && (
-                    <button
-                      style={{ width: "150px" }}
-                      onClick={() => getRotaCalendar()}
-                      className="btn btn-primary mx-2 mt-7"
-                    >
-                      Revert
-                    </button>
-                  ))
-                )}
-              </>
-            )}
+          
             {rotaPlannerDraft && !Oflinemode && (
               <button
                 // disabled={Oflinemode}
@@ -4470,10 +4533,10 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         onClickAnyWay={saveEvent}
       />
       <ConfirmModal
-        title={`Are you sure you want to publish this?`}
-        btnText={"Publish"}
+        title={`Are you sure you want to ${hasUnpublish ? 'unpublish' : 'publish'} this?`}
+        btnText={hasUnpublish ? 'Unpublish' : 'Publish'}
         loading={singlePublishLoading}
-        modelTitle={"Publish"}
+        modelTitle={hasUnpublish ? 'Unpublish' : 'Publish'}
         modalVisible={confirmPublishModal}
         hideModal={() => setConfirmPublishModal(false)}
         onClickAnyWay={publishDay}
