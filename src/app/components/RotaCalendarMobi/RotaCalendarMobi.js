@@ -288,9 +288,9 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   const [validateEndDate, setValidateEndDate] = useState("");
   const [validatingLoading, setValidatingLoading] = useState(false);
   const [orignalData, setOrignalData] = useState([]);
-  const [overlapDraft,setOverlapDraft]=useState(false)
- const [allowCopyMove,setAllowCopyMove]=useState(true)
- const [hasUnpublish,setHasUnpublish]=useState(false)
+  const [overlapDraft, setOverlapDraft] = useState(false);
+  const [allowCopyMove, setAllowCopyMove] = useState(true);
+  const [hasUnpublish, setHasUnpublish] = useState(false);
 
   useEffect(() => {
     getAllUsers();
@@ -301,7 +301,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
 
     setValidateStartDate(startDate.toISOString().split("T")[0]);
     setValidateEndDate(endDate.toISOString().split("T")[0]);
-    gettingCurrentViewDates()
+    gettingCurrentViewDates();
   }, []);
 
   const gettingCurrentViewDates = () => {
@@ -313,8 +313,6 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       const endDate = new Date();
       endDate.setDate(endDate.getDate() + (6 - dayOfWeek));
 
-     
-     
       const currentDate = new Date();
       currentDate.setDate(currentDate.getDate() + 1);
 
@@ -345,10 +343,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
           .toISOString()
           .slice(0, 10)
       );
-
     }
   };
-  
 
   function getStartEndDateCurrentMonth(today) {
     let startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -710,7 +706,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
 
           const checkingDisable = newShifts.filter((item) => item.offline);
           const overLap = newShifts.filter((item) => item.is_overlapped);
-         
+
           setOverLapShifts(overLap);
           if (checkingDisable.length == 0) {
             setDraftButtonDisable(true);
@@ -1368,29 +1364,28 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   };
 
   const checkerHoliday = (item, date) => {
-    console.log(item,date, "ya hy user");
+    console.log(item, date, "ya hy user");
     let hasLeave = false;
     item.leave_applications.forEach((subs) => {
-        if (subs.status === "APPROVED") {
-            subs.leaves.forEach((lev) => {
-                if (lev.working_day == "1" && lev.day == date) {
-                    hasLeave = true;
-                }
-            });
-        }
+      if (subs.status === "APPROVED") {
+        subs.leaves.forEach((lev) => {
+          if (lev.working_day == "1" && lev.day == date) {
+            hasLeave = true;
+          }
+        });
+      }
     });
     return hasLeave;
-};
+  };
 
-  const dataConverterForClander=(array)=>{
-    
-    let newShifts =toString.call(array) == "[object Object]" ? [array] : array ;
+  const dataConverterForClander = (array) => {
+    let newShifts = toString.call(array) == "[object Object]" ? [array] : array;
     newShifts.forEach((userone, userIndex) => {
-    const findUser=  usersList.find((user)=>user.id==userone.user_id)
-    console.log(checkerHoliday(findUser,userone.date),"ya hy user")
+      const findUser = usersList.find((user) => user.id == userone.user_id);
+      console.log(checkerHoliday(findUser, userone.date), "ya hy user");
       userone["resource"] = parseInt(userone.user_id);
       // userone["holiday"] = userone.user_on_leave;
-      userone["holiday"] = checkerHoliday(findUser,userone.date);
+      userone["holiday"] = checkerHoliday(findUser, userone.date);
       userone["hide"] = userone.hide_time;
       userone["start"] = `${userone.date}T${
         userone.start_time ? userone.start_time : "00:00:00"
@@ -1407,7 +1402,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       userone["isGeoFense"] =
         userone.geo_fence == "1" ? Boolean(true) : Boolean(false);
       // userone['color'] = `#${getColor()}`
-  
+
       // userone['timeShow'] = `${userone.title}`
       userone["allDay"] =
         userone.full_day == "1" ? Boolean(true) : Boolean(false);
@@ -1418,12 +1413,12 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       userone["is_overlapped"] =
         userone.is_overlapped == "1" ? Boolean(true) : Boolean(false);
       userone["parentId"] = "";
-  
+
       newShifts[userIndex] = userone;
       delete userone.recurring;
     });
     return newShifts;
-  }
+  };
 
   const handleDrage = async (some) => {
     let userId = [];
@@ -1485,7 +1480,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       .then((res) => res.json())
       .then(async (data) => {
         if (data.metadata.success) {
-        const convertshifts= await dataConverterForClander(data.payload)
+          const convertshifts = await dataConverterForClander(data.payload);
           setEventList((prevEventList) => prevEventList.concat(convertshifts));
           setEventList((prev) => {
             const index = prev.findIndex(
@@ -1545,11 +1540,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       });
   };
 
-  
-
   const handleMove = async (future) => {
-   
-
     let userId = [];
     userId.push(updateData.resource);
     const data = {
@@ -1610,12 +1601,17 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
           if (data.metadata) {
             setReCureEditModal(false);
             if (data.metadata.success) {
-              let newShifts =toString.call(data.payload) == "[object Object]" ? [data.payload] : data.payload ;
-                const indexAyyyaOfIdz=[]
-                newShifts.map((shift)=>indexAyyyaOfIdz.push(shift.id))
-              const filterAlreadyExitItems=  eventList.filter((shift)=>!indexAyyyaOfIdz.includes(shift.id))
-                const convertshifts= await dataConverterForClander(data.payload)
-                setEventList(filterAlreadyExitItems.concat(convertshifts));
+              let newShifts =
+                toString.call(data.payload) == "[object Object]"
+                  ? [data.payload]
+                  : data.payload;
+              const indexAyyyaOfIdz = [];
+              newShifts.map((shift) => indexAyyyaOfIdz.push(shift.id));
+              const filterAlreadyExitItems = eventList.filter(
+                (shift) => !indexAyyyaOfIdz.includes(shift.id)
+              );
+              const convertshifts = await dataConverterForClander(data.payload);
+              setEventList(filterAlreadyExitItems.concat(convertshifts));
             } else if (!data.metadata.success) {
               setEventList((prev) => {
                 const index = prev.findIndex(
@@ -1659,7 +1655,6 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   };
 
   const handleMoveForSingle = async (some) => {
-
     let userId = [];
     userId.push(some.resource);
     const data = {
@@ -1715,16 +1710,20 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         resp.json().then(async (data) => {
           if (data.metadata) {
             if (data.metadata.success) {
-                // const convertshifts= await dataConverterForClander(data.payload)
-                // setEventList((prevEventList) => prevEventList.concat(convertshifts));
+              // const convertshifts= await dataConverterForClander(data.payload)
+              // setEventList((prevEventList) => prevEventList.concat(convertshifts));
 
-
-                let newShifts =toString.call(data.payload) == "[object Object]" ? [data.payload] : data.payload ;
-                const indexAyyyaOfIdz=[]
-                newShifts.map((shift)=>indexAyyyaOfIdz.push(shift.id))
-              const filterAlreadyExitItems=  eventList.filter((shift)=>!indexAyyyaOfIdz.includes(shift.id))
-                const convertshifts= await dataConverterForClander(data.payload)
-                setEventList(filterAlreadyExitItems.concat(convertshifts));
+              let newShifts =
+                toString.call(data.payload) == "[object Object]"
+                  ? [data.payload]
+                  : data.payload;
+              const indexAyyyaOfIdz = [];
+              newShifts.map((shift) => indexAyyyaOfIdz.push(shift.id));
+              const filterAlreadyExitItems = eventList.filter(
+                (shift) => !indexAyyyaOfIdz.includes(shift.id)
+              );
+              const convertshifts = await dataConverterForClander(data.payload);
+              setEventList(filterAlreadyExitItems.concat(convertshifts));
             } else if (!data.metadata.success) {
               setEventList((prev) => {
                 const index = prev.findIndex(
@@ -1862,14 +1861,14 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       .then((data) => {
         if (data.metadata.success) {
           toast.success(data.metadata.message);
-          if(nu==0){
+          if (nu == 0) {
             moveToLive();
-          }else{
-            publishShiftof()
+          } else {
+            publishShiftof();
           }
           setOverLapModalLoading(false);
           setOverLapModal(false);
-          setOverlapDraft(false)
+          setOverlapDraft(false);
         } else if (!data.metadata.success) {
           setOverLapModalLoading(false);
           if (toString.call(data.metadata.message) == "[object Object]") {
@@ -1894,45 +1893,46 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   };
 
   const publishShiftof = (e) => {
-    
     const fdata = new FormData();
     for (let i = 0; i < publishShiftArray.length; i++) {
-        fdata.append(`shift_ids[${i}]`, publishShiftArray[i].id);
+      fdata.append(`shift_ids[${i}]`, publishShiftArray[i].id);
     }
     fetch(`${baseUrl}/mgmt/custom-publish-draft-rota/${rotaId}/shifts`, {
-        method: "POST",
-        headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${authtoken}`,
-        },
-        body: JSON.stringify({
-            start_date: newStartDate,
-            end_date: newEndDate
-        }),
-    }).then(res => res.json())
-        .then((data) => {
-            if (data.metadata.success) {
-            getRotaCalendar();
-            } else if (!data.metadata.success) {
-                if (toString.call(data.metadata.message) == "[object Object]") {
-                    const errorMessageArray = Object.values(
-                      data.metadata.message
-                    ).flatMap((messages) => messages);
-                    errorMessageArray.forEach((message) =>{
-                        toast.error(message)});
-                  } else if (toString.call(data.metadata.message) == "[object Array]") {
-                    Object.values(data.metadata.message).map((msg) => {
-                      toast.error(msg);
-                    });
-                  } else {
-                    toast.error(data.metadata.message);
-                  }
-            } else {
-                toast.error('Unknown error :(')
-            }
-        }).catch(err => {
-        })
-}
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+      body: JSON.stringify({
+        start_date: newStartDate,
+        end_date: newEndDate,
+      }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.metadata.success) {
+          getRotaCalendar();
+        } else if (!data.metadata.success) {
+          if (toString.call(data.metadata.message) == "[object Object]") {
+            const errorMessageArray = Object.values(
+              data.metadata.message
+            ).flatMap((messages) => messages);
+            errorMessageArray.forEach((message) => {
+              toast.error(message);
+            });
+          } else if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(data.metadata.message);
+          }
+        } else {
+          toast.error("Unknown error :(");
+        }
+      })
+      .catch((err) => {});
+  };
 
   const removeEvent = (isDraft) => {
     setAddLoading(true);
@@ -2412,27 +2412,27 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   };
 
   const checingHideTimeFalse = (mydate) => {
-//  if(rotaPlannerDraft){
-  const filteredArr = eventList.filter((item) => {
-    if (item.date == mydate) {
-      if (item.draft == 1) {
-        return item;
-      } else if (!item.hideTime) {
-        return item;
-      } else {
+    //  if(rotaPlannerDraft){
+    const filteredArr = eventList.filter((item) => {
+      if (item.date == mydate) {
+        if (item.draft == 1) {
+          return item;
+        } else if (!item.hideTime) {
+          return item;
+        } else {
+        }
       }
-    }
-  });
-  let resultant = filteredArr.length > 0 ? true : false;
-  return resultant;
-//  }else{
-//   return true
-//  }
+    });
+    let resultant = filteredArr.length > 0 ? true : false;
+    return resultant;
+    //  }else{
+    //   return true
+    //  }
   };
   const checingHideTimeFalse2 = (mydate) => {
     const filteredArr = eventList.filter((item) => {
       if (item.date == mydate) {
-          return item;
+        return item;
       }
     });
     let resultant = filteredArr.length > 0 ? true : false;
@@ -2476,33 +2476,35 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
           >
             {checingHideTimeFalse2(dateFormatChanger(date)) ? (
               <div className="header-template-day m-1">
-                {checingHideTimeFalse(dateFormatChanger(date)) ? 
-                <button
-                onClick={() => {
-                  setHasUnpublish(false)
-                  openPublishModel(date)}}
-                style={{ backgroundColor: "black" }}
-                className="myRotaButtons"
-                disabled={Oflinemode}
-                success
-              >
-                Publish Times
-              </button>
-              :
-              rotaPlannerDraft &&
-              <button
-                  onClick={() => {
-                    setHasUnpublish(true)
-                    openPublishModel(date)}}
-                  style={{ backgroundColor: "black" }}
-                  className="myRotaButtons"
-                  disabled={Oflinemode}
-                  success
-                >
-                  Unpublish Times
-                </button>
-              }
-                
+                {checingHideTimeFalse(dateFormatChanger(date)) ? (
+                  <button
+                    onClick={() => {
+                      setHasUnpublish(false);
+                      openPublishModel(date);
+                    }}
+                    style={{ backgroundColor: "black" }}
+                    className="myRotaButtons"
+                    disabled={Oflinemode}
+                    success
+                  >
+                    Publish Times
+                  </button>
+                ) : (
+                  rotaPlannerDraft && (
+                    <button
+                      onClick={() => {
+                        setHasUnpublish(true);
+                        openPublishModel(date);
+                      }}
+                      style={{ backgroundColor: "black" }}
+                      className="myRotaButtons"
+                      disabled={Oflinemode}
+                      success
+                    >
+                      Unpublish Times
+                    </button>
+                  )
+                )}
               </div>
             ) : (
               ""
@@ -2547,12 +2549,17 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     const url = `mgmt/daily-publish-rota/${rotaId}/shifts/${currentPublishDate}`;
     const draftUrl = `mgmt/daily-publish-draft-rota/${rotaId}/shifts/${currentPublishDate}`;
     const drafUntUrl = `mgmt/daily-unpublish-draft-rota/${rotaId}/shifts/${currentPublishDate}`;
-    fetch(`${baseUrl}/${rotaPlannerDraft ? hasUnpublish ? drafUntUrl : draftUrl : url}`, {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${authtoken}`,
-      },
-    })
+    fetch(
+      `${baseUrl}/${
+        rotaPlannerDraft ? (hasUnpublish ? drafUntUrl : draftUrl) : url
+      }`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${authtoken}`,
+        },
+      }
+    )
       .then((res) => res.json())
       .then((data) => {
         setSinglePublishLoading(false);
@@ -3070,55 +3077,121 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     });
   };
 
-  const checkerIsDraf=()=>{
+  const checkerIsDraf = () => {
     const result = eventList.filter((item) => {
       const itemDate = item.date;
-      if(itemDate >= newStartDate && itemDate <= newEndDate){
-        if(item.draft == 1 || item.offline){
-          return item
+      if (itemDate >= newStartDate && itemDate <= newEndDate) {
+        if (item.draft == 1 || item.offline) {
+          return item;
         }
       }
     });
 
-    return result.length>0 ? true : false;
-  }
-  const checkerOfline=()=>{
+    return result.length > 0 ? true : false;
+  };
+  const checkerOfline = () => {
     const result = eventList.filter((item) => {
       const itemDate = item.date;
-      if(itemDate >= newStartDate && itemDate <= newEndDate){
-        if(item.draft=='1'){
-          return item
+      if (itemDate >= newStartDate && itemDate <= newEndDate) {
+        if (item.draft == "1") {
+          return item;
         }
       }
     });
 
-    return result.length>0 ? true : false;
-  }
+    return result.length > 0 ? true : false;
+  };
 
   function convertArray(arr) {
     const groupedByDateAndUserId = {};
-    arr.forEach(item => {
-        const key = item.action + '-' + item.user_id;
-        if (!groupedByDateAndUserId[key]) {
-            groupedByDateAndUserId[key] = {
-                action: item.action,
-                date: item.date,
-                start_time: item.start_time,
-                end_time: item.end_time,
-                user_id: item.user_id,
-                isMulti: false
-            };
-        } else {
-            groupedByDateAndUserId[key].isMulti = true;
-        }
+    arr.forEach((item) => {
+      const key = item.action + "-" + item.user_id;
+      if (!groupedByDateAndUserId[key]) {
+        groupedByDateAndUserId[key] = {
+          action: item.action,
+          title: item.title,
+          isfullDay: item.full_day == 1 ? true : false,
+          date: item.date,
+          start_time: item.start_time,
+          end_time: item.end_time,
+          user_id: item.user_id,
+          isMulti: false,
+        };
+      } else {
+        groupedByDateAndUserId[key].isMulti = true;
+      }
     });
 
     const arr2 = Object.values(groupedByDateAndUserId);
     return arr2;
-}
+  }
+
+  const sendNotificationsToUsers = (converter) => {
+    converter.map((item) => {
+      if (item.action == "create") {
+        const extraData = {
+          type: "create_shift",
+          userId: item.user_id,
+        };
+        if (item.isMulti) {
+          SendNotifaction(
+            "Shift Created",
+            "Your multiple shifts have been created.",
+            item.user_id,
+            "",
+            extraData
+          );
+        } else {
+          SendNotifaction(
+            item.title,
+            item.isfullDay
+              ? `Your shift is created at ${item.date} and Shift start time is ${item.start_time}`
+              : `Your shift is created at ${item.date} and Shift start time is ${item.start_time}  and ended at ${item.end_time} `,
+            item.user_id,
+            "",
+            extraData
+          );
+        }
+      } else if (item.action == "update") {
+        if (item.isMulti) {
+          SendNotifaction(
+            "Shift Updated",
+            "Your multiple shifts have been updated.",
+            item.user_id,
+            ""
+          );
+        } else {
+          SendNotifaction(
+            item.title,
+            item.isfullDay
+              ? `Your shift is updated at ${item.date} and Shift start time is ${item.start_time}`
+              : `Your shift is updated at ${item.date} and Shift start time is ${item.start_time}  and ended at ${item.end_time} `,
+            item.user_id,
+            ""
+          );
+        }
+      } else {
+        if (item.isMulti) {
+          SendNotifaction(
+            "Publish",
+            `Your multiple shifts have been published.`,
+            item.user_id,
+            ""
+          );
+        } else {
+          SendNotifaction(
+            "Publish",
+            `Your Shifts is published of ${item.date}`,
+            item.user_id,
+            ""
+          );
+        }
+      }
+    });
+  };
 
   const moveToLive = () => {
-    setAllowCopyMove(false)
+    setAllowCopyMove(false);
     setMoveDraftToLiveModalLoading(true);
     fetch(`${baseUrl}/mgmt/draft-rota-shifts/${rotaId}/move-to-live`, {
       method: "GET",
@@ -3136,42 +3209,10 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             rota["is_draft"] = false;
             getRotaCalendar();
             toast.success(data.metadata.message);
-            setAllowCopyMove(true)
-            // const converter=convertArray(data.payload)
-            // console.log(converter,"notification data")
-            // converter.map((item)=>{
-            //   if(item.action=='create'){
-            //     const extraData = {
-            //       type: "create_shift",
-            //       userId: item.user_id,
-            //     };
-            //     if(item.isMulti){
-            //       SendNotifaction(
-            //         'Shift Created',
-            //         'Your multiple shifts have been created.',
-            //         item.user_id,
-            //         "",
-            //         extraData
-            //       );
-            //     }else{
-
-            //     }
-            
-            //   }else if(item.action=='publish'){
-            //     if(item.isMulti){
-            //       SendNotifaction(
-            //         "Publish",
-            //         `Your multiple shifts have been published.`,
-            //         item.user_id,
-            //         ""
-            //       );
-            //     }else{
-
-            //     }
-              
-            //   }
-
-            // })
+            setAllowCopyMove(true);
+            const converter = await convertArray(data.payload);
+            console.log(converter, "notification data");
+            sendNotificationsToUsers(converter);
           } else {
             setMoveDraftToLiveModalLoading(false);
             setMoveDraftToLiveModal(false);
@@ -3180,25 +3221,35 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                 data.metadata.message
               ).flatMap((messages) => messages);
               errorMessageArray.forEach((message) => {
-                if(message=="Sorry you can not publish shifts, because there are some overlapping shifts."){
-                  getRotaCalendar()
-                  setOverLapModal(true)
+                if (
+                  message ==
+                  "Sorry you can not publish shifts, because there are some overlapping shifts."
+                ) {
+                  getRotaCalendar();
+                  setOverLapModal(true);
                 }
-                toast.error(message)});
+                toast.error(message);
+              });
             } else if (
               toString.call(data.metadata.message) === "[object Array]"
             ) {
               Object.values(data.metadata.message).map((msg) => {
-                if(msg=="Sorry you can not publish shifts, because there are some overlapping shifts."){
-                  getRotaCalendar()
-                  setOverLapModal(true)
+                if (
+                  msg ==
+                  "Sorry you can not publish shifts, because there are some overlapping shifts."
+                ) {
+                  getRotaCalendar();
+                  setOverLapModal(true);
                 }
                 toast.error(msg);
               });
             } else {
-              if(data.metadata.message=="Sorry you can not publish shifts, because there are some overlapping shifts."){
-                getRotaCalendar()
-                setOverLapModal(true)
+              if (
+                data.metadata.message ==
+                "Sorry you can not publish shifts, because there are some overlapping shifts."
+              ) {
+                getRotaCalendar();
+                setOverLapModal(true);
               }
               toast.error(data.metadata.message);
             }
@@ -3399,13 +3450,12 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
               </button>
             )}
 
-          
             {rotaPlannerDraft && !Oflinemode && (
               <button
                 // disabled={Oflinemode}
                 style={{ width: "150px" }}
                 onClick={() => {
-                  if (overLapShifts.length>0) {
+                  if (overLapShifts.length > 0) {
                     setOverLapModal(true);
                   } else {
                     setMoveDraftToLiveModal(true);
@@ -3501,20 +3551,22 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
           ) : (
             ""
           )} */}
-      {checkerIsDraf() &&    <button
-            style={{ width: "170px" }}
-            onClick={()=>{
-              if (overLapShifts.length>0) {
-                setOverLapModal(true);
-              } else {
-                publishCurrentShifts()
-              }
-            }}
-            className="btn btn-primary  mt-7 mx-2"
-            disabled={Oflinemode}
-          >
-            Publish Drafts
-          </button>}
+          {checkerIsDraf() && (
+            <button
+              style={{ width: "170px" }}
+              onClick={() => {
+                if (overLapShifts.length > 0) {
+                  setOverLapModal(true);
+                } else {
+                  publishCurrentShifts();
+                }
+              }}
+              className="btn btn-primary  mt-7 mx-2"
+              disabled={Oflinemode}
+            >
+              Publish Drafts
+            </button>
+          )}
           {/* <button
             style={{ width: "150px", marginLeft: 5 }}
             onClick={() => setSettingmodal(true)}
@@ -3630,14 +3682,13 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             data={eventList}
             onEventCreateFailed={onEventCreateFailed}
             onEventDragStart={(e) => {
-             
               console.log(e, "sth discription likh dena koi");
               setCatchStartEvent(e);
             }}
             onEventDragEnd={(e) => {
               setCatchEndEvent(e.resource);
               if (rota?.is_draft == false) {
-                  moveAllShiftsToDraftOnlyForCopy();
+                moveAllShiftsToDraftOnlyForCopy();
                 //   moveAllShiftsToDraftOnlyForCopy()
                 //     .then((success) => {
                 //       if (success) {
@@ -3693,14 +3744,13 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                 }
               }
             }}
-            
             eventDelete={true}
             tep={2}
             renderScheduleEvent={(eventdata) => (
               <div
                 className={
-                  // eventdata?.original?.user_on_leave 
-                  eventdata?.original?.holiday 
+                  // eventdata?.original?.user_on_leave
+                  eventdata?.original?.holiday
                     ? `holiy givingopecity ${eventdata?.original
                         ?.is_overlapped && "makingHighlight"}`
                     : eventdata?.original?.is_overlapped
@@ -3724,7 +3774,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                   }
                   onClick={() => {
                     if (!Oflinemode) {
-                      console.log(eventdata,"ya hy user")
+                      console.log(eventdata, "ya hy user");
                       if (eventdata?.original?.isRe) {
                         setMyselectedShift(eventdata?.original?.id);
                         setReCureDeleteModal(true);
@@ -4533,10 +4583,12 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         onClickAnyWay={saveEvent}
       />
       <ConfirmModal
-        title={`Are you sure you want to ${hasUnpublish ? 'unpublish' : 'publish'} this?`}
-        btnText={hasUnpublish ? 'Unpublish' : 'Publish'}
+        title={`Are you sure you want to ${
+          hasUnpublish ? "unpublish" : "publish"
+        } this?`}
+        btnText={hasUnpublish ? "Unpublish" : "Publish"}
         loading={singlePublishLoading}
-        modelTitle={hasUnpublish ? 'Unpublish' : 'Publish'}
+        modelTitle={hasUnpublish ? "Unpublish" : "Publish"}
         modalVisible={confirmPublishModal}
         hideModal={() => setConfirmPublishModal(false)}
         onClickAnyWay={publishDay}
@@ -4644,7 +4696,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             ? `${baseUrl}/mgmt/custom-destroy-draft-rota/${rotaId}/shifts`
             : `${baseUrl}/mgmt/custom-destroy-rota-shifts`
         }
-        openOverlap={()=>{}}
+        openOverlap={() => {}}
       />
       <DeleteShift
         HideModal={() => setPublishShiftModal(false)}
@@ -4657,7 +4709,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         button="Publish"
         users={usersList}
         reload={() => getRotaCalendar()}
-        openOverlap={()=>setOverlapDraft(true)}
+        openOverlap={() => setOverlapDraft(true)}
         url={
           rotaPlannerDraft
             ? `${baseUrl}/mgmt/custom-publish-draft-rota/${rotaId}/shifts`
@@ -4707,13 +4759,13 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
 
       <OverlapModal
         muLoading={overLapModalLoading}
-        singleDelete={()=>deleteOverlapShifts(0)}
+        singleDelete={() => deleteOverlapShifts(0)}
         open={overLapModal}
         close={() => setOverLapModal(false)}
       />
       <OverlapModal
         muLoading={overLapModalLoading}
-        singleDelete={()=>deleteOverlapShifts(1)}
+        singleDelete={() => deleteOverlapShifts(1)}
         open={overlapDraft}
         close={() => setOverlapDraft(false)}
       />
