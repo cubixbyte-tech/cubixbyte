@@ -73,6 +73,7 @@ import DeleteDraftModal from "../DeleteModal/DeleteDraftModal";
 import { RiDraftFill } from "react-icons/ri";
 import { MdOutlineDrafts } from "react-icons/md";
 import OverlapModal from "../OverlapModal/OverlapModal";
+import { IoIosUndo } from "react-icons/io";
 const { Option } = AntSelect;
 const { TextArea } = Input;
 
@@ -291,7 +292,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   const [overlapDraft, setOverlapDraft] = useState(false);
   const [allowCopyMove, setAllowCopyMove] = useState(true);
   const [hasUnpublish, setHasUnpublish] = useState(false);
-
+  const [undoLoading, setUndoLoading] = useState(false);
+  
   useEffect(() => {
     getAllUsers();
     getTemplates();
@@ -529,6 +531,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       });
     return convertedString;
   };
+  console.log(validateStartDate,"ya kiaa")
   const getRotaCalendar = (start_date, end_date) => {
     if (start_date != undefined) {
       setValidatingLoading(true);
@@ -3023,6 +3026,59 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     });
   };
 
+  const handleKeyPress = async (event) => {
+    if (event.key === 'z') {
+      try {
+        const response = await undoShifts();
+        if (response.metadata.success) {
+          getRotaCalendar();
+        }
+      } catch (error) {
+        console.error('Error during undoShifts:', error);
+        toast.error("An error occurred while processing your request");
+      }
+    }
+  };
+
+  const undoShifts = async () => {
+    console.log('Ctrl + Z pressed!');
+    setUndoLoading(true)
+    try {
+      const res = await fetch(`${baseUrl}/mgmt/rotas/${rotaId}/undo`, {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authtoken}`,
+        },
+      });
+      if (!res.ok) {
+        throw new Error('Network response was not ok');
+      }
+      const data = await res.json();
+      if (data.metadata) {
+        if (data.metadata.success) {
+          toast.success(data.metadata.message);
+        } else {
+          const errorMessage =
+            toString.call(data.metadata.message) === "[object Object]"
+              ? Object.values(data.metadata.message).flatMap((messages) => messages)
+              : Array.isArray(data.metadata.message)
+              ? data.metadata.message
+              : [data.metadata.message];
+          errorMessage.forEach((message) => toast.error(message));
+        }
+      } else {
+        toast.error("Error occurred while processing your request");
+      }
+    setUndoLoading(false)
+      return data; 
+    } catch (err) {
+    setUndoLoading(false)
+      console.error('Error during fetch:', err);
+      throw err; 
+    }
+  };
   const moveAllShiftsToDraftOnlyForCopy = () => {
     return new Promise((resolve, reject) => {
       setMovingDraftLoading(true);
@@ -3438,7 +3494,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
               <option value={"year"}>Year</option>
             </select>
           </div>
-          <div>
+          <div className="d-flex" style={{maxHeight:"70px",flexWrap:"wrap"}}>
             {rotaPlannerDraft && (
               <button
                 // disabled={Oflinemode}
@@ -3464,6 +3520,39 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                 className="btn btn-primary mx-2 mt-7"
               >
                 Publish Changes
+              </button>
+            )}
+                  {rotaPlannerDraft && !Oflinemode && (
+                    undoLoading ? 
+                    <>
+                   <span
+              className="mt-7"
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                width: "150px",
+              }}
+            >
+              <Spinner style={{marginTop:"5px"}} animation="border" />
+            </span>
+                    </>:
+              <button
+                style={{ width: "150px",position:"relative"}}
+                onClick={async () => {
+                  try {
+                    const response = await undoShifts();
+                    if(response.metadata.success){
+                      getRotaCalendar()
+                    }
+                  } catch (error) {
+                    console.error('Error during undoShifts:', error);
+                    toast.error("An error occurred while processing your request");
+                  }
+                }}
+                className="btn btn-primary mx-2 mt-7"
+              >
+                {/* <IoIosUndo className="undoIcon"/> */}
+                Undo
               </button>
             )}
           </div>
