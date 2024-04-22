@@ -173,6 +173,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   const [revertModalLoading, setRevertModalLoading] = useState(false);
   const [loadingRevertLive, setLoadingRevertLive] = useState(false);
   const [movingDraftLoading, setMovingDraftLoading] = useState(false);
+  const [isChange,setIsChange]=useState(false)
   const [overLapShifts, setOverLapShifts] = useState([]);
   const [endRepeatValue, setEndRepeatValue] = useState({
     label: "Never",
@@ -563,6 +564,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
           setEventList([]);
           setOrignalData([]);
           setDataPayload(data.payload);
+          setIsChange(data.payload.is_changes_occur);
           let newUsers = data.payload.users;
 
           data.payload.users.map((userone, userIndex) => {
@@ -1502,6 +1504,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             };
             return updatedArray;
           });
+          setIsChange(true)
         } else if (!data.metadata.success) {
           setEventList((prev) => {
             const index = prev.findIndex(
@@ -1615,6 +1618,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
               );
               const convertshifts = await dataConverterForClander(data.payload);
               setEventList(filterAlreadyExitItems.concat(convertshifts));
+          setIsChange(true)
+
             } else if (!data.metadata.success) {
               setEventList((prev) => {
                 const index = prev.findIndex(
@@ -1727,6 +1732,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
               );
               const convertshifts = await dataConverterForClander(data.payload);
               setEventList(filterAlreadyExitItems.concat(convertshifts));
+          setIsChange(true)
+
             } else if (!data.metadata.success) {
               setEventList((prev) => {
                 const index = prev.findIndex(
@@ -3522,7 +3529,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                 Publish Changes
               </button>
             )}
-                  {rotaPlannerDraft && !Oflinemode && (
+                  {rotaPlannerDraft && !Oflinemode && isChange &&  (
                     undoLoading ? 
                     <>
                    <span
@@ -3536,24 +3543,19 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
               <Spinner style={{marginTop:"5px"}} animation="border" />
             </span>
                     </>:
-              <button
-                style={{ width: "150px",position:"relative"}}
-                onClick={async () => {
-                  try {
-                    const response = await undoShifts();
-                    if(response.metadata.success){
-                      getRotaCalendar()
-                    }
-                  } catch (error) {
-                    console.error('Error during undoShifts:', error);
-                    toast.error("An error occurred while processing your request");
-                  }
-                }}
-                className="btn btn-primary mx-2 mt-7"
-              >
-                {/* <IoIosUndo className="undoIcon"/> */}
-                Undo
-              </button>
+                    <IoIosUndo className="undoIcon"
+                    onClick={async () => {
+                      try {
+                        const response = await undoShifts();
+                        if(response.metadata.success){
+                          getRotaCalendar()
+                        }
+                      } catch (error) {
+                        console.error('Error during undoShifts:', error);
+                        toast.error("An error occurred while processing your request");
+                      }
+                    }}
+                    />
             )}
           </div>
         </div>
