@@ -3543,19 +3543,23 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
               <Spinner style={{marginTop:"5px"}} animation="border" />
             </span>
                     </>:
-                    <IoIosUndo className="undoIcon"
-                    onClick={async () => {
-                      try {
-                        const response = await undoShifts();
-                        if(response.metadata.success){
-                          getRotaCalendar()
+                      <button
+                      style={{ width: "150px" }}
+                      onClick={async () => {
+                        try {
+                          const response = await undoShifts();
+                          if(response.metadata.success){
+                            getRotaCalendar()
+                          }
+                        } catch (error) {
+                          console.error('Error during undoShifts:', error);
+                          toast.error("An error occurred while processing your request");
                         }
-                      } catch (error) {
-                        console.error('Error during undoShifts:', error);
-                        toast.error("An error occurred while processing your request");
-                      }
-                    }}
-                    />
+                      }}
+                      className="btn btn-primary mx-2 mt-7"
+                    >
+                     Undo
+                    </button>
             )}
           </div>
         </div>
