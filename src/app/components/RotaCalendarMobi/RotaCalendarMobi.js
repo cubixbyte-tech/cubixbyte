@@ -158,6 +158,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   const [reCureDeleteModal, setReCureDeleteModal] = useState(false);
   const [deleteConfirmation, setDeleteConfirmation] = useState(false);
   const [myselectedShift, setMyselectedShift] = useState("");
+  const [liveRotaSelectedShift,setLiveRotaSelectedShift]=useState({})
   const [tagLoading, setTagLoading] = useState(true);
   const [Oflinemode, setOflineMode] = useState(false);
   const [showTimeVisible, setshowTimeVisible] = useState(false);
@@ -733,7 +734,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
           whyNotWorking();
           setTagLoading(false);
           setLoadingRevertLive(false);
-          resolve(true);
+          resolve({ success: true, shifts: newShifts });
         })
         .catch((err) => {
           setIsLoading(false);
@@ -1944,10 +1945,10 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       .catch((err) => {});
   };
 
-  const removeEvent = (isDraft) => {
+  const removeEvent = (isDraft,id) => {
     setAddLoading(true);
-    const url = `mgmt/rota-shifts/${myselectedShift}`;
-    const draftUrl = `mgmt/draft-rota-shifts/${myselectedShift}`;
+    const url = `mgmt/rota-shifts/${id !=undefined ? id : liveRotaSelectedShift.id}`;
+    const draftUrl = `mgmt/draft-rota-shifts/${id !=undefined ? id : liveRotaSelectedShift.id}`;
     fetch(`${baseUrl}/${isDraft ? draftUrl : url}`, {
       method: "DELETE",
       headers: {
@@ -1980,9 +1981,9 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         }
       });
   };
-  const removeFutureShift = (isDraft) => {
-    const url = `mgmt/delete-future-shifts/${myselectedShift}`;
-    const draftUrl = `mgmt/delete-future-draft-shifts/${myselectedShift}`;
+  const removeFutureShift = (isDraft,id) => {
+    const url = `mgmt/delete-future-shifts/${id !=undefined ? id : liveRotaSelectedShift.id}`;
+    const draftUrl = `mgmt/delete-future-draft-shifts/${id !=undefined ? id : liveRotaSelectedShift.id}`;
     setAddLoading(true);
     fetch(`${baseUrl}/${isDraft ? draftUrl : url}`, {
       method: "DELETE",
@@ -2368,16 +2369,16 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     //   );
     // })
     setCurrentPublishDate(final);
-    if (filteredArr.length == 0) {
-      if (rota?.is_draft) {
-        // return toast.error("You dont have any Shift to Publish");
-      } else {
-        setFilterdCurrentDaysShit(notificationSending);
-        setNotificationModal(true);
-        // toast.error('You dont have any Shift to Publish')
-        return;
-      }
-    }
+    // if (filteredArr.length == 0) {
+    //   if (rota?.is_draft) {
+    //     // return toast.error("You dont have any Shift to Publish");
+    //   } else {
+    //     setFilterdCurrentDaysShit(notificationSending);
+    //     setNotificationModal(true);
+    //     // toast.error('You dont have any Shift to Publish')
+    //     return;
+    //   }
+    // }
     setConfirmPublishModal(true);
   };
 
@@ -2500,7 +2501,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                     Publish Times
                   </button>
                 ) : (
-                  rotaPlannerDraft && (
+                 
                     <button
                       onClick={() => {
                         setHasUnpublish(true);
@@ -2513,7 +2514,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                     >
                       Unpublish Times
                     </button>
-                  )
+        
                 )}
               </div>
             ) : (
@@ -2557,11 +2558,12 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   const publishDay = () => {
     setSinglePublishLoading(true);
     const url = `mgmt/daily-publish-rota/${rotaId}/shifts/${currentPublishDate}`;
+    const unUrl = `mgmt/daily-unpublish-rota/${rotaId}/shifts/${currentPublishDate}`;
     const draftUrl = `mgmt/daily-publish-draft-rota/${rotaId}/shifts/${currentPublishDate}`;
     const drafUntUrl = `mgmt/daily-unpublish-draft-rota/${rotaId}/shifts/${currentPublishDate}`;
     fetch(
       `${baseUrl}/${
-        rotaPlannerDraft ? (hasUnpublish ? drafUntUrl : draftUrl) : url
+        rotaPlannerDraft ? (hasUnpublish ? drafUntUrl : draftUrl) : (hasUnpublish ? unUrl : url)
       }`,
       {
         method: "GET",
@@ -2585,7 +2587,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             } else {
             }
           });
-          if (rota?.is_draft == false) {
+          if (rota?.is_draft == false && !hasUnpublish) {
             idArray.map((id) => {
               SendNotifaction(
                 "Publish",
@@ -2935,6 +2937,14 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     getAllTitle();
     getRotaCalendar();
   };
+  const findingLiveShiftInDraft=(shifts)=>{
+    const result=shifts.find((item)=>{
+      if(item.date==liveRotaSelectedShift.date && item.end_time==liveRotaSelectedShift.end_time &&  item.start_time==liveRotaSelectedShift.start_time &&  item.user_id==liveRotaSelectedShift.user_id ){
+        return item
+      }
+     })
+     return result
+  }
 
   const moveAllShiftsToDraft = () => {
     setMoveDraftModalLoading(true);
@@ -2999,10 +3009,11 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
           if (data.metadata) {
             if (data.metadata.success) {
               rota["is_draft"] = true;
-              await getRotaCalendar();
+           const response=   await getRotaCalendar();
+           console.log(response.shifts,"ya hy shifts")
               toast.success(data.metadata.message);
               setMovingDraftLoading(false);
-              resolve(true);
+              resolve({ success: true, shifts: response.shifts });
             } else {
               setMovingDraftLoading(false);
               if (toString.call(data.metadata.message) === "[object Object]") {
@@ -3870,11 +3881,12 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                   onClick={() => {
                     if (!Oflinemode) {
                       console.log(eventdata, "ya hy user");
+                      setLiveRotaSelectedShift(eventdata?.original)
                       if (eventdata?.original?.isRe) {
-                        setMyselectedShift(eventdata?.original?.id);
+                        // setMyselectedShift(eventdata?.original?.id);
                         setReCureDeleteModal(true);
                       } else {
-                        setMyselectedShift(eventdata?.original?.id);
+                        // setMyselectedShift(eventdata?.original?.id);
                         setDeleteConfirmation(true);
                       }
                     }
@@ -4331,7 +4343,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                       <label>End Repeat Date</label>
                       <div>
                         <DatePicker
-                          format={"MM-DD-YYYY"}
+                          format={"DD-MM-YYYY"}
                           disabledDate={disabledDate}
                           style={{ width: "100%" }}
                           onChange={(dd, fD) => setEndRepeatDate(fD)}
@@ -4825,7 +4837,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             moveAllShiftsToDraftOnly()
               .then((success) => {
                 if (success) {
-                  removeFutureShift(true);
+                  const  result=  findingLiveShiftInDraft(success.shifts)
+                  removeFutureShift(true,result.id);
                 } else {
                 }
               })
@@ -4839,7 +4852,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             moveAllShiftsToDraftOnly()
               .then((success) => {
                 if (success) {
-                  removeEvent(true);
+                  const  result=  findingLiveShiftInDraft(success.shifts)
+                  removeEvent(true,result.id);
                 } else {
                 }
               })
@@ -4873,7 +4887,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             moveAllShiftsToDraftOnly()
               .then((success) => {
                 if (success) {
-                  removeEvent(true);
+               const  result=  findingLiveShiftInDraft(success.shifts)
+                  removeEvent(true,result.id);
                 } else {
                 }
               })
