@@ -4343,7 +4343,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                       <label>End Repeat Date</label>
                       <div>
                         <DatePicker
-                          format={"DD-MM-YYYY"}
+                          format={"MM-DD-YYYY"}
                           disabledDate={disabledDate}
                           style={{ width: "100%" }}
                           onChange={(dd, fD) => setEndRepeatDate(fD)}
