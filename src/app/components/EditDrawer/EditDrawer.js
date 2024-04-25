@@ -295,7 +295,14 @@ const EditDrawer = ({
   const onChangeDate = (date, dateString) => {
     setShiftdate(dateString);
   };
-
+  const findingLiveShiftInDraft=(shifts)=>{
+    const result=shifts.find((item)=>{
+      if(item.date==object.date && item.end_time==object.end_time &&  item.start_time==object.start_time &&  item.user_id==object.user_id ){
+        return item
+      }
+     })
+     return result
+  }
   const onChangeStartTime = (time) => {
     let stime = `${new Date(time).getHours()}:${new Date(time).getMinutes()}`;
     setstartTime(time);
@@ -306,7 +313,7 @@ const EditDrawer = ({
     setendTime(time);
   };
 
-  const saveEvent = (future) => {
+  const saveEvent = (future,id) => {
     if (isGeoFence == 1) {
       if (latitude == null || latitude == null) {
         return toast.error("Please Select Location");
@@ -379,7 +386,7 @@ const EditDrawer = ({
     // }
 
     // let url = `${baseUrl}/mgmt/rota-shifts/${object.id}?_method=PUT`
-    let draftUrl = `${baseUrl}/mgmt/draft-rota-shifts/${object.id}?_method=PUT`;
+    let draftUrl = `${baseUrl}/mgmt/draft-rota-shifts/${id !=undefined ? id : object.id}?_method=PUT`;
 
     fetch(draftUrl, {
       method: "POST",
@@ -928,7 +935,8 @@ const EditDrawer = ({
                           moveAllShiftsToDraftOnly()
                             .then((success) => {
                               if (success) {
-                                saveEvent(0);
+                                const  result=  findingLiveShiftInDraft(success.shifts)
+                                saveEvent(0,result.id);
                               } else {
                               }
                             })
@@ -1042,7 +1050,8 @@ const EditDrawer = ({
             moveAllShiftsToDraftOnly()
               .then((success) => {
                 if (success) {
-                  saveEvent(future);
+                  const  result=  findingLiveShiftInDraft(success.shifts)
+                  saveEvent(future,result.id);
                 } else {
                 }
               })
