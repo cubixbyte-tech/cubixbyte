@@ -1448,7 +1448,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       ///onlyforAddd
       user_ids: userId,
       repeat: repeat,
-      offline: true,
+      offline: false,
     };
     const data2 = {
       // user_id: some.resource,
@@ -1469,7 +1469,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       user_ids: userId,
       hide_time: some.hide,
       repeat: repeat,
-      offline: true,
+      offline: false,
     };
 
     ///addd
@@ -3155,7 +3155,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     const result = eventList.filter((item) => {
       const itemDate = item.date;
       if (itemDate >= newStartDate && itemDate <= newEndDate) {
-        if (item.draft == 1 || item.offline) {
+        if (item.draft == 1) {
           return item;
         }
       }
@@ -3524,9 +3524,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
               </button>
             )}
 
-            {rotaPlannerDraft && !Oflinemode && (
+            {rotaPlannerDraft && (
               <button
-                // disabled={Oflinemode}
                 style={{ width: "150px" }}
                 onClick={() => {
                   if (overLapShifts.length > 0) {
@@ -3540,7 +3539,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                 Publish Changes
               </button>
             )}
-                  {rotaPlannerDraft && !Oflinemode && isChange &&  (
+                  {rotaPlannerDraft  && isChange &&  (
                     undoLoading ? 
                     <>
                    <span
@@ -3987,18 +3986,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                     ) : (
                       ""
                     )}
-                    {!eventdata.original.hideTime ? (
-                      !!eventdata.original.offline && (
-                        <MdOutlineDrafts
-                          className={
-                            eventdata?.original.draft == "1"
-                              ? "colorITBlack"
-                              : "colorItWhite"
-                          }
-                          style={{ fontSize: "20px" }}
-                        />
-                      )
-                    ) : (
+                    {!eventdata.original.hideTime ? ''
+                     : (
                       <>
                         <FiClock
                           className={
@@ -4008,16 +3997,6 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                           }
                           style={{ fontSize: "20px" }}
                         />
-                        {!!eventdata.original.offline && (
-                          <MdOutlineDrafts
-                            className={
-                              eventdata?.original.draft == "1"
-                                ? "colorITBlack mx-2"
-                                : "colorItWhite mx-2"
-                            }
-                            style={{ fontSize: "20px" }}
-                          />
-                        )}
                       </>
                     )}
 
