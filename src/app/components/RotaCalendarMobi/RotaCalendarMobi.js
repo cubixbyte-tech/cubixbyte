@@ -2750,6 +2750,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         .then((data) => {
             if (data.metadata.success) {
               getRotaCalendar();
+              setIsPublishDraftShifts(false)
                 if(title=='Publish'){
                     const idArray = [];
                     publishShiftArray.map((shi)=>{
