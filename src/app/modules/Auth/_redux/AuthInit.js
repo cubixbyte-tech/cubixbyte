@@ -58,8 +58,7 @@ function AuthInit(props) {
     const requestUser = async () => {
       try {
         if (!didRequest.current) {
-          const { data: user } = await getUserByToken();
-          // gulraizRequest()
+          // const { data: user } = await getUserByToken();
           dispatch(props.fulfillUser(user));
         }
       } catch (error) {

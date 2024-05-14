@@ -8,6 +8,7 @@ import SVG from "react-inlinesvg";
 import "./styles.css";
 import { CloseOutlined, CheckOutlined } from "@ant-design/icons";
 import { MdPublish, MdDelete } from "react-icons/md";
+import { DatePicker as RsuiteDatePicker} from 'rsuite';
 import "./loader.css";
 import {
   Switch as AntdSwitch,
@@ -174,6 +175,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   const [revertModalLoading, setRevertModalLoading] = useState(false);
   const [loadingRevertLive, setLoadingRevertLive] = useState(false);
   const [movingDraftLoading, setMovingDraftLoading] = useState(false);
+  const [isPublishDraftShifts,setIsPublishDraftShifts]=useState(false)
   const [isChange,setIsChange]=useState(false)
   const [overLapShifts, setOverLapShifts] = useState([]);
   const [endRepeatValue, setEndRepeatValue] = useState({
@@ -533,7 +535,6 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       });
     return convertedString;
   };
-  console.log(validateStartDate,"ya kiaa")
   const getRotaCalendar = (start_date, end_date) => {
     if (start_date != undefined) {
       setValidatingLoading(true);
@@ -983,26 +984,37 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   };
 
   function formatDateEndRepeat(dateString) {
-    var date = new Date(dateString);
-
-    var year = date.getFullYear();
-    var month = ("0" + (date.getMonth() + 1)).slice(-2);
-    var day = ("0" + date.getDate()).slice(-2);
-
+    if(!dateString){
+      return
+    }
+    var parts = dateString.split(dateString.includes("-") ? "-" : "/");
+    var day = parts[0];
+    var month = parts[1];
+    var year = parts[2];
+  
+    day = day.padStart(2, '0');
+    month = month.padStart(2, '0');
+  
     var formattedDate = year + "-" + month + "-" + day;
     return formattedDate;
   }
+  
   function formatDateEndRepeat2(dateString) {
-    var date = new Date(dateString);
-
-    var year = date.getFullYear();
-    var month = ("0" + (date.getMonth() + 1)).slice(-2);
-    var day = ("0" + date.getDate()).slice(-2);
-
-    var formattedDate = month + "-" + day + "-" + year;
+    if(!dateString){
+      return
+    }
+    var parts = dateString.split(dateString.includes("-") ? "-" : "/");
+    var day = parts[2];
+    var month = parts[1];
+    var year = parts[0];
+  
+    day = day.padStart(2, '0');
+    month = month.padStart(2, '0');
+  
+    var formattedDate = day + "/" + month + "/" +  year ;
     return formattedDate;
   }
-
+  
   const saveEvent = (isDraft) => {
     setConfirmModal(false);
     let users_idss = selectedUsers.map((item) => item.value);
@@ -1277,7 +1289,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
           toast.success(data.metadata.message);
           setAddLoading(false);
           getTemplates();
-          setIsDrawerOpen(false);
+          // setIsDrawerOpen(false);
           setShiftdate("");
           setIsFullday(false);
           setstartTime({ label: "9:00 am", value: "09:00:00" });
@@ -1332,20 +1344,20 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
 
   const getNext7Years = () => {
     var currentDate = new Date();
-    var year = currentDate.getFullYear();
+    var year = currentDate.getFullYear() + 1; // Add 1 to the current year
     var month = currentDate.getMonth() + 1;
     var day = currentDate.getDate();
     var todayDateString =
       year +
-      7 +
       "-" +
       (month < 10 ? "0" : "") +
       month +
       "-" +
       (day < 10 ? "0" : "") +
       day;
-    setNext7Year(todayDateString);
+      setNext7Year(todayDateString);
   };
+  
   const disabledDate = (current) => {
     // Can not select days before today and today
     return current && current < dayjs().startOf("day");
@@ -2255,7 +2267,17 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       setDeleteShiftModal(true);
     }
   };
-
+  const changer = (dateString) => {
+    let currentDate = new Date(dateString);
+    currentDate.setDate(currentDate.getDate() - 1);
+    let year = currentDate.getFullYear();
+    let month = ("0" + (currentDate.getMonth() + 1)).slice(-2);
+    let day = ("0" + currentDate.getDate()).slice(-2);
+    
+    let oneDayBefore = `${year}-${month}-${day}`;
+    
+    return oneDayBefore
+  };
   const publishCurrentShifts = () => {
     if (ableStartDate == "" && ableEndDate == "") {
       if (type == "week") {
@@ -2308,7 +2330,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         );
 
         setPublishShiftArray(filteredArr);
-        setPublishShiftModal(true);
+        // setPublishShiftModal(true);
       }
       // if(type=='month'){
       //   const monthStartDate=new Date(date.getFullYear(), date.getMonth(), 1);
@@ -2329,7 +2351,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       //   return;
       // }
       setPublishShiftArray(filteredArr);
-      setPublishShiftModal(true);
+      // setPublishShiftModal(true);
     }
   };
 
@@ -2482,38 +2504,51 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
+              marginBottom:checingHideTimeFalse2(dateFormatChanger(date))  ? "0px" :"5px"
             }}
             className="row"
           >
             {checingHideTimeFalse2(dateFormatChanger(date)) ? (
               <div className="header-template-day m-1">
                 {checingHideTimeFalse(dateFormatChanger(date)) ? (
-                  <button
-                    onClick={() => {
-                      setHasUnpublish(false);
-                      openPublishModel(date);
-                    }}
-                    style={{ backgroundColor: "black" }}
-                    className="myRotaButtons"
-                    disabled={Oflinemode}
-                    success
-                  >
-                    Publish Times
-                  </button>
+                  <Switch
+                  color="primary"
+                  checked={false}  onChange={() => {
+                       setHasUnpublish(false);
+                    openPublishModel(date);
+                     }} />
+                  // <button
+                  //   onClick={() => {
+                  //     setHasUnpublish(false);
+                  //     openPublishModel(date);
+                  //   }}
+                  //   style={{ backgroundColor: "black" }}
+                  //   className="myRotaButtons"
+                  //   disabled={Oflinemode}
+                  //   success
+                  // >
+                  //   Publish Times
+                  // </button>
                 ) : (
-                 
-                    <button
-                      onClick={() => {
+                  <Switch 
+                  color="primary"
+                  checked={true}  onChange={() => {
                         setHasUnpublish(true);
-                        openPublishModel(date);
-                      }}
-                      style={{ backgroundColor: "black" }}
-                      className="myRotaButtons"
-                      disabled={Oflinemode}
-                      success
-                    >
-                      Unpublish Times
-                    </button>
+                       openPublishModel(date);
+                      }} />
+                 
+                    // <button
+                    //   onClick={() => {
+                    //     setHasUnpublish(true);
+                    //     openPublishModel(date);
+                    //   }}
+                    //   style={{ backgroundColor: "black" }}
+                    //   className="myRotaButtons"
+                    //   disabled={Oflinemode}
+                    //   success
+                    // >
+                    //   Unpublish Times
+                    // </button>
         
                 )}
               </div>
@@ -2696,6 +2731,55 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       });
   };
 
+  const publishShifts = () => {
+    const fdata = new FormData();
+    for (let i = 0; i < publishShiftArray.length; i++) {
+        fdata.append(`shift_ids[${i}]`, publishShiftArray[i].id);
+    }
+    fetch(`${baseUrl}/mgmt/custom-publish-rota/${rotaId}/shifts`, {
+        method: "POST",
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${authtoken}`,
+        },
+        body: JSON.stringify({
+            start_date: changer(newStartDate),
+            end_date: newEndDate
+        }),
+    }).then(res => res.json())
+        .then((data) => {
+            if (data.metadata.success) {
+              getRotaCalendar();
+                if(title=='Publish'){
+                    const idArray = [];
+                    publishShiftArray.map((shi)=>{
+                        if (!idArray.includes(shi.user_id)) {
+                            idArray.push(shi.user_id);
+                          } else {
+                          }
+                    })
+                    
+                    idArray.map((id)=>{
+                        SendNotifaction(
+                            "Publish",
+                           `Your Shifts is published from  ${changer(newStartDate)} to ${newEndDate}`,
+                              id,
+                            "",
+                          );
+                    })
+                
+                }
+      
+            } else if (!data.metadata.success) {
+            
+            } else {
+               
+            }
+        }).catch(err => {
+          
+        })
+}
+
   const closeDrawer = () => {
     setIsFullday(false);
     setHideShow(false);
@@ -2779,30 +2863,20 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       setendTime({ label: "12:00 am", value: "00:00:00" });
     }
 
-    // setstartTime(
-    //   `${shift.start_date}T${shift.start_time
-    //     ? shift.start_time
-    //     : "00:00:00"
-    //   }`
-    // );
-    // setendTime(
-    //   `${shift.end_date}T${shift.end_time ? shift.end_time : "00:00:00"
-    //   }`
-    // );
+  
 
     setstartTime(findStartTime);
 
-    // const users = shift.users.map(user => ({
-    //   label: user.username,
-    //   value: user.user_id
-    // }));
+
     const users = shift.users.map((user) => user.user_id);
     setselectedUsers(users);
 
     if (shift.repeat_end_date != null) {
       setEndRepeatValue({ label: "Select Date", value: "date" });
       setEndRepeatDate(formatDateEndRepeat2(shift.repeat_end_date));
-      setEndRepeat(true);
+     setTimeout(() => {
+      setEndRepeat(true)
+     }, 500);;
     } else {
       setEndRepeat(false);
       setEndRepeatDate("");
@@ -3154,7 +3228,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   const checkerIsDraf = () => {
     const result = eventList.filter((item) => {
       const itemDate = item.date;
-      if (itemDate >= newStartDate && itemDate <= newEndDate) {
+      if (itemDate >= changer(newStartDate) && itemDate <= newEndDate) {
         if (item.draft == 1) {
           return item;
         }
@@ -3265,6 +3339,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   };
 
   const moveToLive = () => {
+    publishCurrentShifts();
     setAllowCopyMove(false);
     setMoveDraftToLiveModalLoading(true);
     fetch(`${baseUrl}/mgmt/draft-rota-shifts/${rotaId}/move-to-live`, {
@@ -3283,6 +3358,10 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             rota["is_draft"] = false;
             getRotaCalendar();
             toast.success(data.metadata.message);
+            if(isPublishDraftShifts){
+              publishShifts()
+            }
+
             setAllowCopyMove(true);
             const converter = await convertArray(data.payload);
             console.log(converter, "notification data");
@@ -3536,7 +3615,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                 }}
                 className="btn btn-primary mx-2 mt-7"
               >
-                Publish Changes
+                Save Changes
               </button>
             )}
                   {rotaPlannerDraft  && isChange &&  (
@@ -3656,7 +3735,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
           ) : (
             ""
           )} */}
-          {checkerIsDraf() && (
+          {!rotaPlannerDraft && checkerIsDraf() && (
             <button
               style={{ width: "170px" }}
               onClick={() => {
@@ -3664,6 +3743,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                   setOverLapModal(true);
                 } else {
                   publishCurrentShifts();
+                  setPublishShiftModal(true);
                 }
               }}
               className="btn btn-primary  mt-7 mx-2"
@@ -3943,8 +4023,9 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                         )}`}
                     {/* {eventdata?.original?.user_on_leave ? "(On Holiday)" : ""} */}
                   </p>
+<div className="d-flex justify-content-between">
 
-                  <strong
+<strong
                     style={
                       eventdata?.original.draft == "1"
                         ? { color: "black" }
@@ -3956,6 +4037,11 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                       ? eventdata.original.rota_setting.title
                       : eventdata.title.slice(0, 15)}
                   </strong>
+                  <strong style={{color:"black",fontSize:"15px"}}>
+                    {eventdata.original.draft == "1" ? 'Draft' : ''}
+                  </strong>
+</div>
+             
                   <div
                     className={
                       eventdata?.original.draft == "1"
@@ -4130,7 +4216,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                     value={[startDate, endDate]}
                     onChange={handlePickerChange}
                     defaultValue={[startDate, endDate]}
-                    format="dd-MM-yyyy"
+                    format="dd/MM/yyyy"
                   />
                 </div>
                 <div className="d-flex align-items-center col-md-4">
@@ -4322,17 +4408,18 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                       <label>End Repeat Date</label>
                       <div>
                         <DatePicker
-                          format={"MM-DD-YYYY"}
+                          format={"DD/MM/YYYY"}
                           disabledDate={disabledDate}
                           style={{ width: "100%" }}
                           onChange={(dd, fD) => setEndRepeatDate(fD)}
                           defaultValue={
                             endRepeatDate
-                              ? dayjs(endRepeatDate, "MM-DD-YYYY")
+                              ? dayjs(endRepeatDate,"DD/MM/YYYY")
                               : ""
                           }
                         />
                       </div>
+                     
                     </div>
                   </div>
                 ) : (
@@ -4723,6 +4810,10 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       <ConfirmModal
         title={`Are you sure you want to move shifts to live?`}
         btnText={"Yes"}
+        hasPublishDraft={checkerIsDraf}
+        handleCheck={(value)=>{
+          setIsPublishDraftShifts(value)
+        }}
         loading={moveDraftToLiveModalLoading}
         modelTitle={"Move Shifts To Live"}
         modalVisible={moveDraftToLiveModal}
@@ -4790,7 +4881,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         shifts={publishShiftArray}
         msg={"Are you sure you want to publish this?"}
         title="Publish"
-        start_date={newStartDate}
+        start_date={changer(newStartDate)}
         end_date={newEndDate}
         button="Publish"
         users={usersList}
