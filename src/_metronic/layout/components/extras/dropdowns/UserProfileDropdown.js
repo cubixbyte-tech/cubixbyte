@@ -144,7 +144,7 @@ export function UserProfileDropdown() {
           </div>
         )}
          <div className="navi navi-spacer-x-0 pt-5">
-          <Link className="navi-item px-8 cursor-pointer">
+          <div className="navi-item px-8 cursor-pointer">
             <div className="navi-link">
               <div className="navi-icon mr-2">
                 <MailOutlined />
@@ -159,7 +159,7 @@ export function UserProfileDropdown() {
                 </div>
               </div>
             </div>
-          </Link>
+          </div>
           <div className="navi-item px-8 cursor-pointer">
             <div className="navi-link">
               <div className="navi-icon mr-2">
