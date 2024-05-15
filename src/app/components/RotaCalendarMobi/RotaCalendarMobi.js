@@ -1168,7 +1168,9 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
               toast.error(msg);
             });
           } else {
-            toast.error(data.metadata.message);
+            if(data.metadata.message !=""){
+              toast.error(data.metadata.message);
+            }
           }
           setEndRepeatDate("");
           setAddLoading(false);
@@ -1546,7 +1548,9 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
               toast.error(msg);
             });
           } else {
-            toast.error(data.metadata.message);
+            if(data.metadata.message !=""){
+              toast.error(data.metadata.message);
+            }
           }
           setAddLoading(false);
         } else {
@@ -1630,6 +1634,9 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                 (shift) => !indexAyyyaOfIdz.includes(shift.id)
               );
               const convertshifts = await dataConverterForClander(data.payload);
+              const updatedData=filterAlreadyExitItems.concat(convertshifts)
+              const overLap = updatedData.filter((item) => item.is_overlapped);
+              setOverLapShifts(overLap);
               setEventList(filterAlreadyExitItems.concat(convertshifts));
           setIsChange(true)
 
@@ -1663,7 +1670,9 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                   toast.error(msg);
                 });
               } else {
-                toast.error(data.metadata.message);
+                if(data.metadata.message !=""){
+                  toast.error(data.metadata.message);
+                }
               }
             }
           }
@@ -1744,6 +1753,9 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                 (shift) => !indexAyyyaOfIdz.includes(shift.id)
               );
               const convertshifts = await dataConverterForClander(data.payload);
+              const updatedData=filterAlreadyExitItems.concat(convertshifts)
+              const overLap = updatedData.filter((item) => item.is_overlapped);
+              setOverLapShifts(overLap);
               setEventList(filterAlreadyExitItems.concat(convertshifts));
           setIsChange(true)
 
@@ -1778,7 +1790,9 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                   toast.error(msg);
                 });
               } else {
-                toast.error(data.metadata.message);
+                if(data.metadata.message !=""){
+                  toast.error(data.metadata.message);
+                }
               }
             }
           }
@@ -2750,7 +2764,6 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         .then((data) => {
             if (data.metadata.success) {
               getRotaCalendar();
-              setIsPublishDraftShifts(false)
                 if(title=='Publish'){
                     const idArray = [];
                     publishShiftArray.map((shi)=>{
@@ -3362,7 +3375,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             if(isPublishDraftShifts){
               publishShifts()
             }
-
+            setIsPublishDraftShifts(false)
             setAllowCopyMove(true);
             const converter = await convertArray(data.payload);
             console.log(converter, "notification data");
