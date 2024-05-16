@@ -2462,9 +2462,10 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     //  if(rotaPlannerDraft){
     const filteredArr = eventList.filter((item) => {
       if (item.date == mydate) {
-        if (item.draft == 1) {
-          return item;
-        } else if (!item.hideTime) {
+        // if (item.draft == 1) {
+        //   return item;
+        // } else
+         if (!item.hideTime) {
           return item;
         } else {
         }
