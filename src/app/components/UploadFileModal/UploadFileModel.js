@@ -207,7 +207,20 @@ const UploadFileModel = ({
                     hidePreviousModal()
                     // resetForm()
                 } else if (!data.metadata.success) {
-                    if (toString.call(data.metadata.message) == "[object Array]") {
+                    if (toString.call(data.metadata.message) === "[object Object]") {
+                        const errorMessageArray = Object.values(
+                          data.metadata.message
+                        ).flatMap((messages) => messages);
+                        errorMessageArray.forEach((message) => {
+                            if (message == "The current request does not have a file in a key named `icon`") {
+                                toast.error("Icon field is required")
+
+                            } else {
+                                toast.error(message)
+                            }
+                        });
+                      }
+                    else if (toString.call(data.metadata.message) == "[object Array]") {
                         Object.values(data.metadata.message).map(msg => {
                             if (msg == "The current request does not have a file in a key named `icon`") {
                                 toast.error("Icon field is required")

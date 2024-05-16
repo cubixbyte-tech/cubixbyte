@@ -18,11 +18,17 @@ const FileFolderType = ({ onHide, open,folderOpner,fileOpner }) => {
         }}
       >
         <div className="d-flex" style={{ justifyContent: "space-around" }}>
-          <div>
+          <div style={{textAlign:"center"}}>
             <FaFolderPlus onClick={folderOpner} style={{ fontSize: "6rem",cursor:"pointer" }} />
+            <div style={{textAlign:"center"}}>
+              <h6>Add New Folder</h6>
+            </div>
           </div>
-          <div>
+          <div style={{textAlign:"center"}}>
             <AiFillFileAdd onClick={fileOpner} style={{ fontSize: "6rem",cursor:"pointer" }} />
+            <div style={{textAlign:"center"}}>
+              <h6>Add New File</h6>
+            </div>
           </div>
         </div>
       </Modal>

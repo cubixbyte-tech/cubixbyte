@@ -3549,7 +3549,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         <div class="loader-overlay-calander">
           <div class="loader-calander"></div>
           <div class="content-behind-calander">
-            <h3>Moving to draft...</h3>
+            <h3>Creating Save Point</h3>
           </div>
         </div>
       )}
@@ -4840,10 +4840,10 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         onClickAnyWay={moveToLive}
       />
       <ConfirmModal
-        title={`Are you sure you want to move to the live rota?`}
+        title={`Are you sure you want to Cancel ALL Changes?`}
         btnText={"Yes"}
         loading={revertModalLoading}
-        modelTitle={"Move To Live Rota"}
+        modelTitle={"Cancel Changes"}
         modalVisible={revertModal}
         hideModal={() => setRevertModal(false)}
         onClickAnyWay={revertRota}
@@ -4881,6 +4881,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         url2={`${baseUrl}/mgmt/rota/${rotaId}/delete-all-draft-draft-shifts`}
       />
       <DeleteShift
+        title="Delete All Future Shifts"
+        msg="Are you sure you want to delete all Shifts?"
         HideModal={() => setDeleteShiftModal(false)}
         visible={deleteShiftModal}
         shifts={deleteShifts}
@@ -4898,8 +4900,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         HideModal={() => setPublishShiftModal(false)}
         visible={publishShiftModal}
         shifts={publishShiftArray}
-        msg={"Are you sure you want to publish this?"}
-        title="Publish"
+        msg={"Are you sure you want to publish all Draft shifts?"}
+        title="Publish All Draft Shifts"
         start_date={changer(newStartDate)}
         end_date={newEndDate}
         button="Publish"
