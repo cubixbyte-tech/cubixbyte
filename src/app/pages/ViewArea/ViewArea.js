@@ -20,6 +20,7 @@ import {
   EditOutlined,
   EyeOutlined,
   UserSwitchOutlined,
+  FileTextOutlined,
 } from "@ant-design/icons";
 import { useState } from "react";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
@@ -46,6 +47,8 @@ import { Link } from "react-router-dom";
 import AssignedModal2 from "../../components/UploadFileModal/AssignedModal2";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import toast from "react-hot-toast";
+import FileFolderType from "../../components/FileFolderType/FileFolderType";
+import FileIcon from "../../asserts/simpleFile.png";
 const { DirectoryTree } = Tree;
 
 const { TabPane } = Tabs;
@@ -58,6 +61,7 @@ const ViewArea = () => {
   const authtoken = localStorage.getItem("userToken");
 
   const [folderModel, setfolderModel] = useState(false);
+  const [typeModal, setTypeModal] = useState(false);
   const [isEdit, setIsEdit] = useState(false);
   const fileInputRef = useRef(null);
   const [folderList, setFolderList] = useState([]);
@@ -72,6 +76,7 @@ const ViewArea = () => {
   const [fileDeletetruer, setFileDeletetruer] = useState(false);
   const [assignedModal, setAssignedModal] = useState(false);
   const [assignedModal2, setAssignedModal2] = useState(false);
+  const [currentCategory, setCurrentCategory] = useState("");
   const [myDragList, setMyDraglist] = useState([]);
   useEffect(() => {
     getFolders();
@@ -95,14 +100,17 @@ const ViewArea = () => {
   };
 
   const getFolders = async () => {
-    console.log("iss ka issue hy")
+    console.log("iss ka issue hy");
     try {
-      const response = await fetch(`${baseUrl}/mgmt/staff-areas/${id}/folders`, {
+      const response = await fetch(
+        `${baseUrl}/mgmt/staff-areas/${id}/folders`,
+        {
           method: "GET",
           headers: {
-              Authorization: `Bearer ${authtoken}`,
+            Authorization: `Bearer ${authtoken}`,
           },
-      });
+        }
+      );
 
       const data = await response.json();
       const newArray = await addIsOpenProperty(data.payload);
@@ -111,31 +119,31 @@ const ViewArea = () => {
       let arr = [];
       console.log(newArray, "iss ka issue hy??");
       newArray.map((item) => {
-          item.id = item.id.toString();
-          arr.push(item);
+        item.id = item.id.toString();
+        arr.push(item);
       });
       console.log("dragableArray", arr);
       setMyDraglist(arr);
-  } catch (err) {
+    } catch (err) {
       console.log(err);
-  }
+    }
   };
 
   function addIsOpenProperty(arr) {
     return arr.map((obj, i) => {
       if (folderList.length > 0) {
-        if(folderList.length==arr.length){
+        if (folderList.length == arr.length) {
           const newObj = { ...obj };
-        newObj.isOpen = folderList[i].isOpen;
-        return newObj;
-        }else{
+          newObj.isOpen = folderList[i].isOpen;
+          return newObj;
+        } else {
           const newObj = { ...obj };
           newObj.isOpen = true;
           return newObj;
         }
       } else {
         const newObj = { ...obj };
-        newObj.isOpen = true; 
+        newObj.isOpen = true;
         return newObj;
       }
     });
@@ -234,7 +242,7 @@ const ViewArea = () => {
     console.log("item", props.item);
     console.log("index", props.index);
     const { item } = props;
-    const { title, files, id, isOpen } = item;
+    const { title, files, id, isOpen, category } = item;
     let arr = [];
     files.map((item) => {
       item.id = item.id.toString();
@@ -245,9 +253,14 @@ const ViewArea = () => {
     const [drageAbleFiles, setDragableFiles] = useState(arr);
 
     const handleClick = () => {
-      let arr = [...myDragList];
-      arr[props.index].isOpen = arr[props.index].isOpen ? false : true;
-      setMyDraglist(arr);
+      if (category?.value == "1") {
+        setselectedFile(item);
+        setActiveKey("2");
+      } else {
+        let arr = [...myDragList];
+        arr[props.index].isOpen = arr[props.index].isOpen ? false : true;
+        setMyDraglist(arr);
+      }
     };
 
     const handleClickTwo = () => {
@@ -255,14 +268,23 @@ const ViewArea = () => {
     };
 
     const onEditClick = (item) => {
-      setSelectedObject(item);
-      setIsEdit(true);
-      setfolderModel(true);
+      if(category?.value == "2"){
+        setSelectedObject(item);
+        setIsEdit(true);
+        setCurrentCategory("");
+        setfolderModel(true);
+      }else{
+        setCurrentCategory("file");
+        setSelectedObject(item);
+        setEditFileModel(true);
+      }
+     
     };
 
     const openUploadModel = (item) => {
       setSelectedObject(item);
       setUploadModel(true);
+      setCurrentCategory("");
     };
 
     const onDeleteClick = (item) => {
@@ -350,21 +372,44 @@ const ViewArea = () => {
                   className="mr-2"
                   style={{ WebkitWritingMode: "vertical-lr" }}
                 >
-                  {!isOpen ? <DownOutlined /> : <RightOutlined />}
+                  {category?.value == "2" ? (
+                    !isOpen ? (
+                      <DownOutlined />
+                    ) : (
+                      <RightOutlined />
+                    )
+                  ) : (
+                    <RightOutlined style={{ color: "white", opacity: -1 }} />
+                  )}
                 </div>
                 <div
                   className="mr-2"
                   style={{ WebkitWritingMode: "vertical-lr" }}
                 >
-                  {!isOpen ? <FolderOpenOutlined /> : <FolderOutlined />}
+                  {category?.value == "2" ? (
+                    !isOpen ? (
+                      <FolderOpenOutlined />
+                    ) : (
+                      <FolderOutlined />
+                    )
+                  ) : (
+                    <FileTextOutlined />
+                  )}
                 </div>
                 <div className="">{title}</div>
               </div>
               <div className="col-md-4 d-flex justify-content-end">
                 <div
                   onClick={() => {
-                    setSelectedObject2(item);
-                    setAssignedModal2(true);
+                    if(category?.value == "2"){
+                      setSelectedObject2(item);
+                      setAssignedModal2(true);
+                    }else{
+                     setCurrentCategory("file");
+                      setSelectedObject2(item);
+                      setAssignedModal2(true);
+                    }
+                   
                   }}
                   style={{ WebkitWritingMode: "vertical-lr" }}
                   className="icon ml-2"
@@ -400,13 +445,21 @@ const ViewArea = () => {
                 {PremissionChecker(user, "file.create") && (
                   <div
                     title={`Upload File in ${title}`}
-                    onClick={() => openUploadModel(item)}
+                    onClick={() => {
+                      if (category?.value == "2") {
+                        openUploadModel(item);
+                      } else {
+                      }
+                    }}
                     style={{ WebkitWritingMode: "vertical-lr" }}
                     className="icon ml-2"
                   >
                     <UploadOutlined
                       className="plusicon2"
-                      style={{ color: "orange" }}
+                      style={{
+                        color: "orange",
+                        opacity: category?.value == "2" ? 1 : -1,
+                      }}
                     />
                   </div>
                 )}
@@ -509,7 +562,7 @@ const ViewArea = () => {
         {selectedFile.type == "page_builder" || selectedFile.type == "link" ? (
           <>
             <h4 className="text-center">{selectedFile.title}</h4>
-            <div class="iframe-container" style={{overflowY:"scroll"}}>
+            <div class="iframe-container" style={{ overflowY: "scroll" }}>
               <div class="iframe-content">
                 {selectedFile.html_tags ? (
                   <div
@@ -635,7 +688,6 @@ const ViewArea = () => {
     setselectedFile("");
     getFolders();
   };
-  console.log(selectedFile, "thi is");
   const [itemsdd, setItemsdd] = useState(getItems(10));
 
   const onDragEnd = (result) => {
@@ -652,7 +704,6 @@ const ViewArea = () => {
     setMyDraglist(updatedItems);
   };
 
-  console.log(myDragList, "here is my");
   const dragEndsApi = (data, url) => {
     fetch(url, {
       method: "POST",
@@ -688,6 +739,17 @@ const ViewArea = () => {
         console.log(err);
       });
   };
+  const folderOpner = () => {
+    setCurrentCategory("folder");
+    setIsEdit(false);
+    setfolderModel(true);
+  };
+
+  const fileOpner = () => {
+    setCurrentCategory("file");
+    setUploadModel(true);
+  };
+console.log(currentCategory,"ya hy current cat")
   return (
     <>
       <Card>
@@ -708,11 +770,10 @@ const ViewArea = () => {
                 type="button"
                 className="btn btn-primary"
                 onClick={() => {
-                  setIsEdit(false);
-                  setfolderModel(true);
+                  setTypeModal(true);
                 }}
               >
-                Add New Folder
+                Add New
               </button>
             )}
           </CardHeaderToolbar>
@@ -791,13 +852,28 @@ const ViewArea = () => {
           </div>
         </CardBody>
       </Card>
-
+      <FileFolderType
+        folderOpner={folderOpner}
+        fileOpner={fileOpner}
+        open={typeModal}
+        onHide={() => {
+          setCurrentCategory("");
+          setTypeModal(false);
+        }}
+      />
       <AddFolderModel
         isEdit={isEdit}
         selectedObject={selectedObject}
         open={folderModel}
         title={selectedObject.title}
-        onHide={() => setfolderModel(false)}
+        hidePreviousModal={() => {
+          setCurrentCategory("");
+          setTypeModal(false);
+        }}
+        onHide={() => {
+          setCurrentCategory("");
+          setfolderModel(false);
+        }}
         areaId={id}
         reload={reloader}
       />
@@ -814,14 +890,25 @@ const ViewArea = () => {
         reload={reloader}
       />
       <UploadFileModel
+        currentCategory={currentCategory}
         isEdit={false}
-        closeModel={() => setUploadModel(false)}
+         hidePreviousModal={() => {
+          setCurrentCategory("");
+          setTypeModal(false);
+        }}
+        closeModel={() => {
+          setUploadModel(false);
+        }}
         visible={uploadModel}
         id={selectedObject.id}
         reload={getFolders}
+        areaId={id}
       />
       <EditFileModal
-        closeModel={() => setEditFileModel(false)}
+        currentCategory={currentCategory}
+        closeModel={() => {
+          setCurrentCategory("");
+          setEditFileModel(false)}}
         visible={editFileModel}
         item={selectedObject}
         reload={getFolders}
@@ -837,7 +924,10 @@ const ViewArea = () => {
       )}
       {assignedModal2 && (
         <AssignedModal2
-          closeModel={() => setAssignedModal2(false)}
+        currentCategory={currentCategory}
+          closeModel={() => {
+          setCurrentCategory("");
+            setAssignedModal2(false)}}
           visible={assignedModal2}
           users={usersList}
           reload={getFolders}

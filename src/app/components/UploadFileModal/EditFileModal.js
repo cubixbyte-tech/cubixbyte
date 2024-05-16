@@ -17,7 +17,7 @@ import file3 from '../../asserts/file3.png'
 import file4 from '../../asserts/file4.png'
 import file5 from '../../asserts/file5.png'
 
-const EditFileModal = ({ visible, closeModel, item, reload }) => {
+const EditFileModal = ({ visible, closeModel, item, reload,currentCategory }) => {
   console.log(item, "item");
   const [loading, setLoading] = useState(false);
   const authtoken = localStorage.getItem("userToken");
@@ -86,10 +86,13 @@ console.log(value)
     if (values.type == "link") {
       formData.append("link", values.link);
     }
-
+    if(currentCategory=='file'){
+      formData.append('category', 1)
+  }
     // mgmt/folders/1?_method=PUT
     let url = `${baseUrl}/mgmt/files/${item.id}?_method=PUT`;
-    fetch(url, {
+    let url2 = `${baseUrl}/mgmt/folders/${item.id}?_method=PUT`;
+    fetch(currentCategory=='file' ? url2 :url, {
       method: "POST",
       headers: {
         // 'Content-Type': 'multipart/form-data',
