@@ -2518,19 +2518,19 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              marginBottom:checingHideTimeFalse2(dateFormatChanger(date))  ? "0px" :"5px"
             }}
             className="row"
           >
             {checingHideTimeFalse2(dateFormatChanger(date)) ? (
               <div className="header-template-day m-1">
                 {checingHideTimeFalse(dateFormatChanger(date)) ? (
-                  <Switch
-                  color="primary"
-                  checked={false}  onChange={() => {
-                       setHasUnpublish(false);
-                    openPublishModel(date);
-                     }} />
+                     <AntdSwitch
+                     checked={false}  
+                     onChange={() => {
+                      setHasUnpublish(false);
+                   openPublishModel(date);
+                    }}
+                    checkedChildren="Show times" unCheckedChildren="Hide Times"/>
                   // <button
                   //   onClick={() => {
                   //     setHasUnpublish(false);
@@ -2544,12 +2544,16 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                   //   Publish Times
                   // </button>
                 ) : (
-                  <Switch 
-                  color="primary"
-                  checked={true}  onChange={() => {
-                        setHasUnpublish(true);
-                       openPublishModel(date);
-                      }} />
+                  <AntdSwitch
+                  size="lg"
+                  checked={true} 
+                   onChange={() => {
+                    setHasUnpublish(true);
+                   openPublishModel(date);
+                  
+                  }}
+                  checkedChildren="Show times" unCheckedChildren="Hide Times"/>
+         
                  
                     // <button
                     //   onClick={() => {
@@ -3525,7 +3529,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   };
   return (
     <div className="">
-      <div style={{ display: "flex", justifyContent: "center" }}>
+      {/* <div style={{ display: "flex", justifyContent: "center" }}>
         {rota?.is_draft ? (
           <div className="mt-7">
             <div>
@@ -3539,7 +3543,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             </div>
           </div>
         )}
-      </div>
+      </div> */}
       {movingDraftLoading && (
         <div class="loader-overlay-calander">
           <div class="loader-calander"></div>
@@ -3629,7 +3633,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                 }}
                 className="btn btn-primary mx-2 mt-7"
               >
-                Save Changes
+                Save
               </button>
             )}
                   {rotaPlannerDraft  && isChange &&  (
@@ -4771,11 +4775,11 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       />
       <ConfirmModal
         title={`Are you sure you want to ${
-          hasUnpublish ? "unpublish" : "publish"
-        } this?`}
-        btnText={hasUnpublish ? "Unpublish" : "Publish"}
+          hasUnpublish ? "unpublish times" : "publish times"
+        }?`}
+        btnText={hasUnpublish ? "Unpublish Times" : "Publish Times"}
         loading={singlePublishLoading}
-        modelTitle={hasUnpublish ? "Unpublish" : "Publish"}
+        modelTitle={hasUnpublish ? "Unpublish Times" : "Publish Times"}
         modalVisible={confirmPublishModal}
         hideModal={() => setConfirmPublishModal(false)}
         onClickAnyWay={publishDay}
@@ -4790,7 +4794,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         onClickAnyWay={publishDay}
       />
       <ConfirmModal
-        title={`Are you sure you want to delete this?`}
+        title={`Are you sure you want to delete All Shifts for the day?`}
         btnText={"Delete"}
         loading={singleDeleteLoading}
         mainLoading={movingDraftLoading}
@@ -4822,14 +4826,14 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         onClickAnyWay={moveAllShiftsToDraft}
       />
       <ConfirmModal
-        title={`Are you sure you want to move shifts to live?`}
+        title={`Are you sure you want to save changes?`}
         btnText={"Yes"}
         hasPublishDraft={checkerIsDraf}
         handleCheck={(value)=>{
           setIsPublishDraftShifts(value)
         }}
         loading={moveDraftToLiveModalLoading}
-        modelTitle={"Move Shifts To Live"}
+        modelTitle={"Save Changes?"}
         modalVisible={moveDraftToLiveModal}
         hideModal={() => setMoveDraftToLiveModal(false)}
         onClickAnyWay={moveToLive}

@@ -16,7 +16,7 @@ import { useParams } from "react-router-dom";
 import { PremissionChecker } from "../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
 import './tabs.css'
-const AssignedModal2 = ({ visible, closeModel, item, reload, users }) => {
+const AssignedModal2 = ({ visible, closeModel, item, reload, users,currentCategory }) => {
   const [usersList, setUsersList] = useState([]);
   const authtoken = localStorage.getItem("userToken");
   const params = useParams();
@@ -311,7 +311,7 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users }) => {
           <>
           <div className="folder-container">
           <div className="mb-2">
-              <h4>Folder</h4>
+              <h4>{currentCategory=="file" ? "File" : 'Folder'}</h4>
             </div>
             <Divider />
 
@@ -341,6 +341,10 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users }) => {
               ))}
             </div>
           </div>
+          {
+            currentCategory !="file" ? 
+            <>
+
             <Divider />
             <div className="mb-2">
               <h4>Files</h4>
@@ -394,6 +398,10 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users }) => {
                 </div>
               </TabPanel>
             ))}
+            </>
+            : ''
+          }
+         
           </>
         )}
       </Modal.Body>

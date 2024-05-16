@@ -23,7 +23,8 @@ const AddFolderModel = ({
     areaId,
     isEdit,
     selectedObject,
-    title
+    title,
+    hidePreviousModal
 }) => {
 
 
@@ -74,6 +75,7 @@ const AddFolderModel = ({
         let formdata = new FormData()
 
         formdata.append('title', values.title)
+        formdata.append('category',2)
         formdata.append('icon', values.icon ? values.icon : selectedFolder)
 
         fetch(url, {
@@ -90,6 +92,7 @@ const AddFolderModel = ({
             
                     setTimeout(() => {
                         resetForm()
+                        hidePreviousModal()
                     toast.success(data.metadata.message)
                     setSelectedFolder("")
                     setSelectedImage("")

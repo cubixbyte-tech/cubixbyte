@@ -22,7 +22,10 @@ const UploadFileModel = ({
     id,
     closeModel,
     isEdit,
-    reload
+    reload,
+    currentCategory,
+    areaId,
+    hidePreviousModal
 }) => {
 
 
@@ -177,9 +180,13 @@ const UploadFileModel = ({
         if (values.type == 'link') {
             formData.append('link', values.link)
         }
+        if(currentCategory=='file'){
+            formData.append('category', 1)
+        }
 
         let url = `${baseUrl}/mgmt/folder/${id}/files`
-        fetch(url, {
+        let url2 = `${baseUrl}/mgmt/staff-areas/${areaId}/folders`
+        fetch(currentCategory=='file' ? url2 : url, {
             method: 'POST',
             headers: {
                 // 'Content-Type': 'multipart/form-data',
@@ -197,6 +204,7 @@ const UploadFileModel = ({
                     setSelectedFolder("")
                     setSelectedImage("")
                     setKey(prevKey => prevKey + 1);
+                    hidePreviousModal()
                     // resetForm()
                 } else if (!data.metadata.success) {
                     if (toString.call(data.metadata.message) == "[object Array]") {
