@@ -65,6 +65,7 @@ import UserProfileDrawer from "./UserProfileDrawer";
 import { BsFillArrowLeftCircleFill } from "react-icons/bs";
 import { Link } from "react-router-dom";
 import { IoMove } from "react-icons/io5";
+import { FaRegEyeSlash } from "react-icons/fa";
 import { MdDeleteOutline } from "react-icons/md";
 import DeleteRecureModal from "../DeleteRecureModal/DeleteRecureModal";
 import { RiWifiOffLine } from "react-icons/ri";
@@ -77,7 +78,6 @@ import OverlapModal from "../OverlapModal/OverlapModal";
 import { IoIosUndo } from "react-icons/io";
 const { Option } = AntSelect;
 const { TextArea } = Input;
-
 const { RangePicker } = DatePicker;
 const { beforeToday } = RsuitePicker;
 
@@ -2531,7 +2531,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                       setHasUnpublish(false);
                    openPublishModel(date);
                     }}
-                    checkedChildren="Show times" unCheckedChildren="Hide Times"/>
+                    checkedChildren="Times Shown" unCheckedChildren="Show Times"/>
                   // <button
                   //   onClick={() => {
                   //     setHasUnpublish(false);
@@ -2553,7 +2553,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                    openPublishModel(date);
                   
                   }}
-                  checkedChildren="Show times" unCheckedChildren="Hide Times"/>
+                  checkedChildren="Times Shown" unCheckedChildren="Show Times"/>
          
                  
                     // <button
@@ -3247,7 +3247,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   const checkerIsDraf = () => {
     const result = eventList.filter((item) => {
       const itemDate = item.date;
-      if (itemDate >= changer(newStartDate) && itemDate <= newEndDate) {
+      // if (itemDate >= changer(newStartDate) && itemDate <= newEndDate) {
+      if (itemDate >= formetTime(new Date())) {
         if (item.draft == 1) {
           return item;
         }
@@ -3259,7 +3260,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   const checkerOfline = () => {
     const result = eventList.filter((item) => {
       const itemDate = item.date;
-      if (itemDate >= newStartDate && itemDate <= newEndDate) {
+      // if (itemDate >= newStartDate && itemDate <= newEndDate) {
+      if (itemDate >= formetTime(new Date())) {
         if (item.draft == "1") {
           return item;
         }
@@ -4091,7 +4093,16 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                     ) : (
                       ""
                     )}
-                    {!eventdata.original.hideTime ? ''
+                    {!eventdata.original.hideTime ? 
+
+                    <FaRegEyeSlash
+                    className={
+                      eventdata?.original.draft == "1"
+                        ? "colorITBlack"
+                        : "colorItWhite"
+                    }
+                    style={{ fontSize: "20px" }}
+                    />
                      : (
                       <>
                         <FiClock
