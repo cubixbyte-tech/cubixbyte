@@ -4929,7 +4929,25 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       <UpdateRecureModal
         singleUpdate={handleMove}
         updateOpen={reCureEditModal}
-        updateClose={() => setReCureEditModal(false)}
+        updateClose={() =>{
+          setEventList((prev) => {
+            const index = prev.findIndex(
+              (item) => item.sposedId === updateData.sposedId
+            );
+            const updatedArray = [...prev];
+            updateData["start"] = `${formetTime(updateData.date)}T${
+              updateData.start_time ? updateData.start_time : "00:00:00"
+            }`;
+            updateData["end"] = `${formetTime(updateData.date)}T${
+              updateData.end_time ? updateData.end_time : "00:00:00"
+            }`;
+            updateData["resource"] = updateData.user_id;
+            updatedArray[index] = {
+              ...updateData,
+            };
+            return updatedArray;
+          });
+          setReCureEditModal(false)}}
       />
       <DeleteRecureModal
         mainLoading={movingDraftLoading}
