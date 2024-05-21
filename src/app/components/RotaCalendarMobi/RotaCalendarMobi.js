@@ -805,6 +805,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     { label: "Every 2 Weeks", value: "every_two_week" },
     { label: "Every 3 Weeks", value: "every_three_week" },
     { label: "Every Month", value: "monthly" },
+    { label: "Every Other Month", value: "every_other_month" },
     { label: "Every Year", value: "yearly" },
     // { label: "Custom", value: "custom" },
   ];
