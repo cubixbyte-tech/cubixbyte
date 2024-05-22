@@ -1,227 +1,341 @@
-import React, { useState } from 'react'
-import { Modal } from 'react-bootstrap';
-import { useSelector } from 'react-redux';
-import './myDashboard.css'
-import {MailOutlined} from '@ant-design/icons'
-import { baseUrl } from '../../../services/config';
-import { useEffect } from 'react';
-import {UserSwitchOutlined} from '@ant-design/icons'
-import {Link} from 'react-router-dom'
-import CountUp from 'react-countup';
-import AllPendingLeaves from '../AllPendingLeaves/AllPendingLeaves';
+import React, { useState } from "react";
+import { Modal } from "react-bootstrap";
+import { useSelector } from "react-redux";
+import "./myDashboard.css";
+import { MailOutlined } from "@ant-design/icons";
+import { baseUrl } from "../../../services/config";
+import { useEffect } from "react";
+import { UserSwitchOutlined } from "@ant-design/icons";
+import { Link } from "react-router-dom";
+import CountUp from "react-countup";
+import AllPendingLeaves from "../AllPendingLeaves/AllPendingLeaves";
+import TodayShifts from "../../components/TodayShifts/TodayShifts";
+import { timeArray } from "../../components/RotaCalendarMobi/utilts";
 const MyDashboard = () => {
-  const [users,setUsers]=useState(0)
-  const [holidayGroups,setHolidayGroups]=useState(0)
-  const [groupList,setGroupList]=useState(0)
-  const [departmentList,setDepartmentList]=useState(0)
-  const [pendingList,setPendingList]=useState(0)
-    const Ruser = useSelector(state => state.user.user)
-   const [modal,setModal]=useState(true)
-    let user;
-    if (localStorage.getItem("userDetails")) {
-      user = JSON.parse(localStorage.getItem("userDetails"));
+  const [users, setUsers] = useState(0);
+  const [holidayGroups, setHolidayGroups] = useState(0);
+  const [groupList, setGroupList] = useState(0);
+  const [departmentList, setDepartmentList] = useState(0);
+  const [pendingList, setPendingList] = useState(0);
+  const [allTodayShifts,setAllTodayShifts]=useState([])
+  const [holidayShifts,setHolidayShifts]=useState([])
+  const [loading,setLoading]=useState(false)
+  const Ruser = useSelector((state) => state.user.user);
+  const [modal, setModal] = useState(true);
+  let user;
+  if (localStorage.getItem("userDetails")) {
+    user = JSON.parse(localStorage.getItem("userDetails"));
+  }
+  function openMailbox() {
+    window.open(`https://${Ruser.email}`, "_blank");
+  }
+  const authtoken = localStorage.getItem("userToken");
+
+  useEffect(() => {
+    getDashboardData();
+  }, []);
+
+  const getDashboardData = () => {
+    setLoading(true)
+    fetch(`${baseUrl}/mgmt/dashboard-analytics`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        converter(data?.payload?.today_shifts);
+        setUsers(data?.payload?.total_users);
+        setHolidayGroups(data?.payload?.total_holiday_groups);
+        setGroupList(data?.payload?.total_rota_groups);
+        setDepartmentList(data?.payload?.total_departments);
+        setPendingList(data?.payload?.total_pending_leaves);
+        setLoading(false)
+      })
+      .catch((err) => {
+        setLoading(false)
+        console.log(err);
+      });
+  };
+  function removeSeconds(timeStr) {
+    const response = timeArray.find((item) => item.value == timeStr);
+    if (response == undefined) {
+      return timeStr;
+    } else {
+      return response.label.toUpperCase();
     }
-    function openMailbox() {
-        window.open(`https://${Ruser.email}`, "_blank");
-      }
-      const authtoken = localStorage.getItem("userToken");
+    //  return timeStr.substring(0, 5);
+  }
+  const converter = (arr) => {
+    if (arr.length > 0) {
+      arr.sort((a, b) => b.hide_time - a.hide_time);
+      const responseGroups = [];
+      const groupMap = {};
+      arr.forEach((item) => {
+        const { shift_title, start_time, hide_time, holiday } = item;
+        const groupKey = holiday ? "Holiday" : `${shift_title}_${start_time}_${hide_time}`;
 
-useEffect(() => {
-  getDashboardData()
- 
-}, [])
+        if (!groupMap[groupKey]) {
+          const groupTitle = holiday ? "Holiday" : shift_title;
+          groupMap[groupKey] = {
+            isHoliday: holiday,
+            title: groupTitle,
+            time: removeSeconds(start_time),
+            hide_time: hide_time,
+            users: [],
+          };
+          responseGroups.push(groupMap[groupKey]);
+        }
+        groupMap[groupKey].users.push({...item,color:Math.floor(Math.random() * 16777215).toString(
+          16
+        )});
+      });
+      const allShifts = responseGroups.filter(
+        (item) => !item.isHoliday && item.users.length > 1
+      );
+      const allHolidayShifts = responseGroups.find((item) => item.isHoliday);
+      allHolidayShifts.users.sort((a, b) => a.hide_time - b.hide_time);
+      console.log(allShifts,"making dumps ===>>>>>>>>");
+      console.log(allHolidayShifts,"making dumps ===>>>>>>>>");
+      allShifts.sort((a, b) => {
+        if (a.title < b.title) return -1;
+        if (a.title > b.title) return 1;
+        return a.value - b.value;
+      });
+      setAllTodayShifts(allShifts)
+      setHolidayShifts(allHolidayShifts)
+    }
+  };
 
-
-      const getDashboardData = () => {
-        fetch(`${baseUrl}/mgmt/dashboard-analytics`, {
-          method: "GET",
-          headers: {
-            Accept: "application/json",
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${authtoken}`,
-          },
-        })
-          .then((res) => res.json())
-          .then((data) => {
-            setUsers(data?.payload?.total_users)
-            setHolidayGroups(data?.payload?.total_holiday_groups)
-            setGroupList(data?.payload?.total_rota_groups)
-            setDepartmentList(data?.payload?.total_departments)
-            setPendingList(data?.payload?.total_pending_leaves)
-
-          })
-          .catch((err) => {
-            console.log(err);
-          });
-      };
-
-      
- 
-
-
-    
   return (
     <>
-
-{
-  Ruser?.role[0].name !="admin" && !Ruser?.email_verified?
-    <>
-
-<div>
-<Modal
-        centered
-        animation={true}
-        show={modal}
-        onHide={()=>setModal(false)}
-        >
-        <Modal.Body className="overlay overlay-block cursor-default alertmodalEmail">
-            <div className='modalbackground'>
-
-            </div>
-            <div className='mainContainerofmail'>
-
-            <div className='mailicon'>
-            <MailOutlined  style={{fontSize:"5rem"}}/>
-            </div>
-            <div className='text-center'>
-                <h4 className='mainheadingMails'>Please Verify Your Email Address</h4>
-                <p>We noticed your email has not been verified. Verifying your email is an essential step to activate your account and enable various features.</p>
-            </div>
-            <div className='pt-2'>
-                <p>The <b>Email</b> of your account is <b>{Ruser.email}</b></p>
-            </div>
-            <div>
-                <button onClick={openMailbox} className='verfybutton'>VERIFY YOUR EMAIL ADDRESS</button>
-            </div>
-            </div>
-        </Modal.Body>
-      </Modal>
-</div>
-
-    </>
-    :
-    
-    <div>
-      <div id="">
-  <div class="pt-5">
-   <div className="row">
-      <div className="col-md-8">
-      <div class="row align-items-stretch">
-      <div class="c-dashboardInfo col-lg-3 col-md-6">
-      <Link to={Ruser?.role[0].name =="admin"? "/users" : "/dashboard"}>
-        <div class="wrapder">
-        {/* <div>
+      {Ruser?.role[0].name != "admin" && !Ruser?.email_verified ? (
+        <>
+          <div>
+            <Modal
+              centered
+              animation={true}
+              show={modal}
+              onHide={() => setModal(false)}
+            >
+              <Modal.Body className="overlay overlay-block cursor-default alertmodalEmail">
+                <div className="modalbackground"></div>
+                <div className="mainContainerofmail">
+                  <div className="mailicon">
+                    <MailOutlined style={{ fontSize: "5rem" }} />
+                  </div>
+                  <div className="text-center">
+                    <h4 className="mainheadingMails">
+                      Please Verify Your Email Address
+                    </h4>
+                    <p>
+                      We noticed your email has not been verified. Verifying
+                      your email is an essential step to activate your account
+                      and enable various features.
+                    </p>
+                  </div>
+                  <div className="pt-2">
+                    <p>
+                      The <b>Email</b> of your account is <b>{Ruser.email}</b>
+                    </p>
+                  </div>
+                  <div>
+                    <button onClick={openMailbox} className="verfybutton">
+                      VERIFY YOUR EMAIL ADDRESS
+                    </button>
+                  </div>
+                </div>
+              </Modal.Body>
+            </Modal>
+          </div>
+        </>
+      ) : (
+        <div>
+          <div id="">
+            <div class="pt-5">
+              <div className="row">
+                <div className="col-md-8">
+                <div className="pb-4">
+          <h1>Today's Rota</h1>
+          </div>
+     {!loading &&     <div className="row">
+            {
+              allTodayShifts.map((item)=>(
+                <TodayShifts item={item}/>
+              ))
+              }
+            <TodayShifts item={holidayShifts}/>
+          </div>}
+                </div>
+                <div className="col-md-4">
+                  <div class="row align-items-stretch">
+                    <div class="c-dashboardInfo col-lg-6 col-md-12">
+                      <Link
+                        to={
+                          Ruser?.role[0].name == "admin"
+                            ? "/users"
+                            : "/dashboard"
+                        }
+                      >
+                        <div class="wrapder">
+                          {/* <div>
            <UserSwitchOutlined/>
            </div> */}
-          <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">Total Users<svg
-              class="MuiSvgIcon-root-19" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="presentation">
-              <path fill="none" d="M0 0h24v24H0z"></path>
-              <path
-                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z">
-              </path>
-            </svg></h4>
-          
-            <span class="hind-font caption-12 c-dashboardInfo__count">
-              <CountUp
-              end={users}
-              duration={2}
-              />
-            </span>
-        </div>
-      </Link>
-      </div>
-     
-      <div class="c-dashboardInfo col-lg-3 col-md-6">
-      <Link to={Ruser?.role[0].name =="admin"? "/holidaygroups" : '/dashboard'}>
+                          <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">
+                            Total Users
+                            <svg
+                              class="MuiSvgIcon-root-19"
+                              focusable="false"
+                              viewBox="0 0 24 24"
+                              aria-hidden="true"
+                              role="presentation"
+                            >
+                              <path fill="none" d="M0 0h24v24H0z"></path>
+                              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"></path>
+                            </svg>
+                          </h4>
 
-        <div class="wrapder">
-          <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">Holiday Groups<svg
-              class="MuiSvgIcon-root-19" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="presentation">
-              <path fill="none" d="M0 0h24v24H0z"></path>
-              <path
-                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z">
-              </path>
-            </svg></h4><span class="hind-font caption-12 c-dashboardInfo__count">
-            <CountUp
-              end={holidayGroups}
-              duration={2}
-              />
-              </span>
-        </div>
-        </Link>
+                          <span class="hind-font caption-12 c-dashboardInfo__count">
+                            <CountUp end={users} duration={2} />
+                          </span>
+                        </div>
+                      </Link>
+                    </div>
 
-      </div>
-      <div class="c-dashboardInfo col-lg-3 col-md-6">
-      <Link to={Ruser?.role[0].name =="admin"? "/rota-groups" : "/dashboard"}>
-        <div class="wrapder">
-          <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">Rota Planners<svg
-              class="MuiSvgIcon-root-19" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="presentation">
-              <path fill="none" d="M0 0h24v24H0z"></path>
-              <path
-                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z">
-              </path>
-            </svg></h4><span class="hind-font caption-12 c-dashboardInfo__count">
-            <CountUp
-              end={groupList}
-              duration={2}
-              />
-              </span>
-        </div>
-        </Link>
+                    <div class="c-dashboardInfo col-lg-6 col-md-12">
+                      <Link
+                        to={
+                          Ruser?.role[0].name == "admin"
+                            ? "/holidaygroups"
+                            : "/dashboard"
+                        }
+                      >
+                        <div class="wrapder">
+                          <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">
+                            Holiday Groups
+                            <svg
+                              class="MuiSvgIcon-root-19"
+                              focusable="false"
+                              viewBox="0 0 24 24"
+                              aria-hidden="true"
+                              role="presentation"
+                            >
+                              <path fill="none" d="M0 0h24v24H0z"></path>
+                              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"></path>
+                            </svg>
+                          </h4>
+                          <span class="hind-font caption-12 c-dashboardInfo__count">
+                            <CountUp end={holidayGroups} duration={2} />
+                          </span>
+                        </div>
+                      </Link>
+                    </div>
+                    <div class="c-dashboardInfo col-lg-6 col-md-12">
+                      <Link
+                        to={
+                          Ruser?.role[0].name == "admin"
+                            ? "/rota-groups"
+                            : "/dashboard"
+                        }
+                      >
+                        <div class="wrapder">
+                          <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">
+                            Rota Planners
+                            <svg
+                              class="MuiSvgIcon-root-19"
+                              focusable="false"
+                              viewBox="0 0 24 24"
+                              aria-hidden="true"
+                              role="presentation"
+                            >
+                              <path fill="none" d="M0 0h24v24H0z"></path>
+                              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"></path>
+                            </svg>
+                          </h4>
+                          <span class="hind-font caption-12 c-dashboardInfo__count">
+                            <CountUp end={groupList} duration={2} />
+                          </span>
+                        </div>
+                      </Link>
+                    </div>
+                    <div class="c-dashboardInfo col-lg-6 col-md-12">
+                      <Link
+                        to={
+                          Ruser?.role[0].name == "admin"
+                            ? "/department"
+                            : "dashboard"
+                        }
+                      >
+                        <div class="wrapder">
+                          <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">
+                            Departments
+                            <svg
+                              class="MuiSvgIcon-root-19"
+                              focusable="false"
+                              viewBox="0 0 24 24"
+                              aria-hidden="true"
+                              role="presentation"
+                            >
+                              <path fill="none" d="M0 0h24v24H0z"></path>
+                              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"></path>
+                            </svg>
+                          </h4>
+                          <span class="hind-font caption-12 c-dashboardInfo__count">
+                            <CountUp end={departmentList} duration={2} />
+                          </span>
+                        </div>
+                      </Link>
+                    </div>
+                    <div class="c-dashboardInfo col-lg-6 col-md-12">
+                      <Link
+                        to={
+                          Ruser?.role[0].name == "admin"
+                            ? "/holidaygroups"
+                            : "/dashboard"
+                        }
+                      >
+                        <div class="wrapder">
+                          <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">
+                            Pending Leaves
+                            <svg
+                              class="MuiSvgIcon-root-19"
+                              focusable="false"
+                              viewBox="0 0 24 24"
+                              aria-hidden="true"
+                              role="presentation"
+                            >
+                              <path fill="none" d="M0 0h24v24H0z"></path>
+                              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"></path>
+                            </svg>
+                          </h4>
+                          <span class="hind-font caption-12 c-dashboardInfo__count">
+                            <CountUp end={pendingList} duration={2} />
+                          </span>
+                        </div>
+                      </Link>
+                    </div>
 
-      </div>
-      <div class="c-dashboardInfo col-lg-3 col-md-6">
-      <Link to={Ruser?.role[0].name =="admin"? "/department" : 'dashboard'}>
-        <div class="wrapder">
-          <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">Departments<svg
-              class="MuiSvgIcon-root-19" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="presentation">
-              <path fill="none" d="M0 0h24v24H0z"></path>
-              <path
-                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z">
-              </path>
-            </svg></h4><span class="hind-font caption-12 c-dashboardInfo__count">
-            <CountUp
-              end={departmentList}
-              duration={2}
-              />
-            </span>
+                  </div>
+                  <div className="">
+                  <AllPendingLeaves
+                    reloader={() => {
+                      console.log("nothing");
+                    }}
+                  />
+                </div>
+                </div>
+               
+              </div>
+            </div>
+          </div>
+  
         </div>
-        </Link>
-      </div>
-      <div class="c-dashboardInfo col-lg-3 col-md-6">
-      <Link to={Ruser?.role[0].name =="admin"? "/holidaygroups" : '/dashboard'}>
-        <div class="wrapder">
-          <h4 class="heading heading5 hind-font medium-font-weight c-dashboardInfo__title">Pending Leaves<svg
-              class="MuiSvgIcon-root-19" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="presentation">
-              <path fill="none" d="M0 0h24v24H0z"></path>
-              <path
-                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z">
-              </path>
-            </svg></h4><span class="hind-font caption-12 c-dashboardInfo__count">
-            <CountUp
-              end={pendingList}
-              duration={2}
-              />
-            </span>
-        </div>
-        </Link>
-      </div>
-    </div>
-      </div>
-      <div className="col-md-4">
-      <AllPendingLeaves reloader={()=>{
-        console.log('nothing')
-      }}/>
-
-      </div>
-   </div>
-  </div>
-</div>
-    </div>
-}
-
+      )}
     </>
-  )
-}
+  );
+};
 
-export default MyDashboard
+export default MyDashboard;
