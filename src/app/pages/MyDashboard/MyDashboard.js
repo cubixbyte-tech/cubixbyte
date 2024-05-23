@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { Modal } from "react-bootstrap";
 import { useSelector } from "react-redux";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 import "./myDashboard.css";
 import { MailOutlined } from "@ant-design/icons";
 import { baseUrl } from "../../../services/config";
@@ -11,14 +13,22 @@ import CountUp from "react-countup";
 import AllPendingLeaves from "../AllPendingLeaves/AllPendingLeaves";
 import TodayShifts from "../../components/TodayShifts/TodayShifts";
 import { timeArray } from "../../components/RotaCalendarMobi/utilts";
+import Slider from "react-slick";
+import { Paper } from "@material-ui/core";
+import { FaArrowRight } from "react-icons/fa";
+import { FaArrowLeft } from "react-icons/fa";
+import { Empty, Spin } from "antd";
 const MyDashboard = () => {
   const [users, setUsers] = useState(0);
   const [holidayGroups, setHolidayGroups] = useState(0);
   const [groupList, setGroupList] = useState(0);
+  const [allRotaGroups,setAllRotaGroups]=useState([])
   const [departmentList, setDepartmentList] = useState(0);
+  const [currentActive,setCurrentActive]=useState(0)
   const [pendingList, setPendingList] = useState(0);
   const [allTodayShifts,setAllTodayShifts]=useState([])
-  const [holidayShifts,setHolidayShifts]=useState([])
+  const [holidayShifts,setHolidayShifts]=useState(undefined)
+  const [loadingForShifts,setLoadingForShifts]=useState(false)
   const [loading,setLoading]=useState(false)
   const Ruser = useSelector((state) => state.user.user);
   const [modal, setModal] = useState(true);
@@ -33,7 +43,50 @@ const MyDashboard = () => {
 
   useEffect(() => {
     getDashboardData();
+    getRotaGroups()
   }, []);
+  const getRotaGroups = () => {
+    fetch(`${baseUrl}/mgmt/rotas`, {
+        method: "GET",
+        headers: {
+            Authorization: `Bearer ${authtoken}`,
+        }
+    }).then((res) => res.json().then((data) => {
+        console.log(data)
+        setAllRotaGroups(data.payload)
+        getRotaShifts(data.payload[0].id)
+    })).catch(err => {
+        console.log(err)
+    })
+
+
+}
+  const getRotaShifts = (id) => {
+    setLoadingForShifts(true)
+    fetch(`${baseUrl}/mgmt/today-rota/${id}/shifts`, {
+        method: "GET",
+        headers: {
+            Authorization: `Bearer ${authtoken}`,
+        }
+    }).then((res) => res.json().then((data) => {
+      console.log(data,"here is the shifters")
+      if(data.metadata){
+        if(data.metadata.success){
+          converter(data?.payload);
+          setLoadingForShifts(false)
+        }else{
+          setLoadingForShifts(false)
+        }
+      }
+      
+    })).catch(err => {
+      setLoadingForShifts(false)
+        console.log(err)
+    })
+
+
+}
+
 
   const getDashboardData = () => {
     setLoading(true)
@@ -47,7 +100,7 @@ const MyDashboard = () => {
     })
       .then((res) => res.json())
       .then((data) => {
-        converter(data?.payload?.today_shifts);
+        // converter(data?.payload?.today_shifts);
         setUsers(data?.payload?.total_users);
         setHolidayGroups(data?.payload?.total_holiday_groups);
         setGroupList(data?.payload?.total_rota_groups);
@@ -97,7 +150,9 @@ const MyDashboard = () => {
         (item) => !item.isHoliday && item.users.length > 1
       );
       const allHolidayShifts = responseGroups.find((item) => item.isHoliday);
-      allHolidayShifts.users.sort((a, b) => a.hide_time - b.hide_time);
+      if(allHolidayShifts){
+        allHolidayShifts.users.sort((a, b) => a.hide_time - b.hide_time);
+      }
       console.log(allShifts,"making dumps ===>>>>>>>>");
       console.log(allHolidayShifts,"making dumps ===>>>>>>>>");
       allShifts.sort((a, b) => {
@@ -110,6 +165,24 @@ const MyDashboard = () => {
     }
   };
 
+const handlePrevious=()=>{
+  if(currentActive===0 || loadingForShifts){
+    return
+  }
+  setAllTodayShifts([])
+  setHolidayShifts(undefined)
+  getRotaShifts(allRotaGroups[currentActive-1].id)
+  setCurrentActive(currentActive-1)
+}
+const handleNext=()=>{
+  if(currentActive===allRotaGroups.length-1 || loadingForShifts ){
+    return
+  }
+  setAllTodayShifts([])
+  setHolidayShifts(undefined)
+  getRotaShifts(allRotaGroups[currentActive+1].id)
+  setCurrentActive(currentActive+1)
+}
   return (
     <>
       {Ruser?.role[0].name != "admin" && !Ruser?.email_verified ? (
@@ -155,24 +228,8 @@ const MyDashboard = () => {
       ) : (
         <div>
           <div id="">
-            <div class="pt-5">
-              <div className="row">
-                <div className="col-md-8">
-                <div className="pb-4">
-          <h1>Today's Rota</h1>
-          </div>
-     {!loading &&     <div className="row">
-            {
-              allTodayShifts.map((item)=>(
-                <TodayShifts item={item}/>
-              ))
-              }
-            <TodayShifts item={holidayShifts}/>
-          </div>}
-                </div>
-                <div className="col-md-4">
-                  <div class="row align-items-stretch">
-                    <div class="c-dashboardInfo col-lg-6 col-md-12">
+          <div class="align-items-stretch d-flex justify-content-between counter-cardss">
+                    <div class="c-dashboardInfo">
                       <Link
                         to={
                           Ruser?.role[0].name == "admin"
@@ -205,7 +262,7 @@ const MyDashboard = () => {
                       </Link>
                     </div>
 
-                    <div class="c-dashboardInfo col-lg-6 col-md-12">
+                    <div class="c-dashboardInfo">
                       <Link
                         to={
                           Ruser?.role[0].name == "admin"
@@ -233,7 +290,7 @@ const MyDashboard = () => {
                         </div>
                       </Link>
                     </div>
-                    <div class="c-dashboardInfo col-lg-6 col-md-12">
+                    <div class="c-dashboardInfo">
                       <Link
                         to={
                           Ruser?.role[0].name == "admin"
@@ -261,7 +318,7 @@ const MyDashboard = () => {
                         </div>
                       </Link>
                     </div>
-                    <div class="c-dashboardInfo col-lg-6 col-md-12">
+                    <div class="c-dashboardInfo">
                       <Link
                         to={
                           Ruser?.role[0].name == "admin"
@@ -289,7 +346,7 @@ const MyDashboard = () => {
                         </div>
                       </Link>
                     </div>
-                    <div class="c-dashboardInfo col-lg-6 col-md-12">
+                    <div class="c-dashboardInfo">
                       <Link
                         to={
                           Ruser?.role[0].name == "admin"
@@ -319,13 +376,51 @@ const MyDashboard = () => {
                     </div>
 
                   </div>
-                  <div className="">
+            <div className="pt-5">
+              <div className="row">
+                <div className="col-md-8">
+                 {allRotaGroups.length>0 && <div className="c-dashboardInfo">
+                  <div class="wrapder-rota">
+                  <div className="rotas-slides">
+                    <div className="textSlides">
+                      <FaArrowLeft className={currentActive===0 ? 'slideDisable' : ''} onClick={handlePrevious}/>
+                      <p>{allRotaGroups[currentActive]?.name}</p>
+                      <FaArrowRight className={currentActive===allRotaGroups.length-1 ? 'slideDisable' : ''} onClick={handleNext}/>
+                    </div>
+             
+                  </div>
+                  {
+                loadingForShifts ? 
+                <div className="todays_loading">
+                   <Spin />
+                </div>:
+                allTodayShifts.length > 0 || holidayShifts !=undefined ?
+                <div className="row">
+                {
+                  allTodayShifts?.map((item)=>(
+                    <TodayShifts item={item}/>
+                  ))
+                  }
+               {holidayShifts !=undefined ? <TodayShifts item={holidayShifts}/> : ''}
+              </div>
+              :
+              <div className="todays_loading">
+                <Empty/>
+              </div>
+               }
+                  </div>
+                  </div>}
+           
+                 
+      
+                </div>
+                <div className="col-md-4">
                   <AllPendingLeaves
                     reloader={() => {
                       console.log("nothing");
                     }}
                   />
-                </div>
+               
                 </div>
                
               </div>
