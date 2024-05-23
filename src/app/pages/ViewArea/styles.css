@@ -95,3 +95,16 @@
     border: none;
     border-radius: 15px; /* Adjust the border radius to match the container's border radius */
   }
+  .viewAreaTable{
+    background-color: black;
+    color: white;
+  }
+  .viewAreaTable>tr>th{
+    font-size: 16px;
+  }
+  .whiteColorRow{
+    background-color: #F8F8F8;
+  }
+  .lightColorRow{
+    background-color: #F0EFEF;
+  }

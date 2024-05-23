@@ -362,22 +362,25 @@ const StaffArea = () => {
 
 
 
-  const getItemStyle = (isDragging, draggableStyle) => ({
+  const getItemStyle = (isDragging, draggableStyle,index) => ({
     display: "flex",
     minWidth: "max-content",
+    minHeight:"47px",
     justifyContent: "space-between",
     userSelect: "none",
-    padding: grid,
-    margin: `0 0 ${grid}px 0`,
-    background: isDragging ? "lightgreen" : "#ffffff",
+    // padding: grid,
+    // marginBottom:index==items.length-1 ? "5px" : '',
+    // margin: `0 0 ${grid}px 0`,
+    border:"1px solid #D8D8D8",
+    background: isDragging ? "lightgreen" : index%2==0 ? '#F8F8F8' : "#F0EFEF",
     ...draggableStyle
   });
 
   const getListStyle = isDraggingOver => ({
     background: isDraggingOver ? "lightblue" : "lightgrey",
-    padding: grid,
+    // padding: grid,
     overflowX: "scroll",
-    paddingBottom: 0,
+    padding: 0,
     // width:
   });
 
@@ -474,26 +477,22 @@ const StaffArea = () => {
                   style={getListStyle(snapshot.isDraggingOver)}
                 >
                   <div
-                    style={{ display: "flex", justifyContent: "space-between", padding: "8px" }}
+                    style={{ display: "flex", justifyContent: "space-between",backgroundColor:"black",color:"white"}}
                   >
-                    {/* <div className='changinmydiv'>
-                      <b>Sr. no</b>
-                    
-                    </div> */}
                     <div className='changinmydiv'>
-                      <b>Name</b>
+                      <b className='header-area-text'>Name</b>
                     </div>
                     <div className='changinmydiv'>
-                      <b>Created By</b>
+                      <b className='header-area-text'>Created By</b>
                     </div>
                     <div className='changinmydiv'>
-                      <b>Assigned Users</b>
+                      <b className='header-area-text'>Assigned Users</b>
                     </div>
                     <div className='changinmydiv'>
-                      <b>Date Created</b>
+                      <b className='header-area-text'>Date Created</b>
                     </div>
                     <div className='changinmydiv'>
-                      <b>Action</b>
+                      <b className='header-area-text'>Action</b>
                     </div>
                   </div>
                   {items?.map((item, index) => (
@@ -505,26 +504,27 @@ const StaffArea = () => {
                           {...provided.dragHandleProps}
                           style={getItemStyle(
                             snapshot.isDragging,
-                            provided.draggableProps.style
+                            provided.draggableProps.style,
+                            index
                           )}
 
                         >
                           {/* <div className='changinmydiv'>
                     {index+1}
                     </div> */}
-                          <div className='changinmydiv'>
+                          <div className='changinmydiv2'>
                             <Link to={`/view-area/${item.id}/${item.name}`}>{item.name}</Link>
                           </div>
-                          <div className='changinmydiv'>
+                          <div className='changinmydiv2'>
                             {item.created_by}
                           </div>
-                          <div className='changinmydiv'>
+                          <div className='changinmydiv2'>
                             <Space size="middle">
                               <AvatarGroup max={4}>
 
                                 {
                                   item?.users?.map((usr) => (
-                                    <Avatar style={{ backgroundColor: `#${usr.color}` }} alt={usr?.username?.toUpperCase()} src="#" />
+                                    <Avatar sizes='small' style={{ backgroundColor: `#${usr.color}` }} alt={usr?.username?.toUpperCase()} src="#" />
                                   ))
                                 }
                                 {/* <Avatar className={classes.orange} alt="Travis Howard" src="/static/images/avatar/2.jpg" /> */}
@@ -533,10 +533,10 @@ const StaffArea = () => {
                               </AvatarGroup>
                             </Space>
                           </div>
-                          <div className='changinmydiv'>
+                          <div className='changinmydiv2'>
                             {item.created_at}
                           </div>
-                          <div className='changinmydiv'>
+                          <div className='changinmydiv2'>
                             <Space size="middle">
 
                               {PremissionChecker(user, "staff_area.assigned_users") ? <div onClick={() => {

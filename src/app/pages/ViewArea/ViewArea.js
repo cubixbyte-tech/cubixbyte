@@ -6,7 +6,8 @@ import {
   CardHeader,
   CardHeaderToolbar,
 } from "../../../_metronic/_partials/controls";
-import { Tree, Tabs, Table } from "antd";
+import { Tree, Tabs } from "antd";
+import {Table} from 'react-bootstrap'
 import {
   PlusOutlined,
   FolderOpenOutlined,
@@ -542,8 +543,37 @@ const ViewArea = () => {
   const Statistics = () => {
     return (
       <div>
+         <Table responsive>
+                  <thead className="viewAreaTable">
+                    <tr id="tbl">
+                      <th>Name</th>
+                      <th>Email</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {!!usersList &&
+                      usersList.map((user, index) => (
+                        <tr id="tbl" className={index&2==0 ? 'whiteColorRow' : 'lightColorRow'}>
+                           <td
+                            style={{ color: "black" }}
+                            className="text_align_start"
+                          >
+                            {user?.username}
+                          </td>
+                           <td
+                            style={{ color: "black" }}
+                            className="text_align_start"
+                          >
+                            {user?.email}
+                          </td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </Table>
         {/* <h1>aaa</h1> */}
-        <Table columns={columns} dataSource={usersList} />
+        {/* <Table columns={columns} dataSource={usersList} /> */}
+
       </div>
     );
   };
