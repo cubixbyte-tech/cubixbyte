@@ -147,7 +147,7 @@ const MyDashboard = () => {
         )});
       });
       const allShifts = responseGroups.filter(
-        (item) => !item.isHoliday && item.users.length > 1
+        (item) => !item.isHoliday
       );
       const allHolidayShifts = responseGroups.find((item) => item.isHoliday);
       if(allHolidayShifts){
