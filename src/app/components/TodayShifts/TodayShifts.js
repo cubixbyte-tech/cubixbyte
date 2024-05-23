@@ -10,7 +10,7 @@ import { Avatar } from "@material-ui/core";
 const TodayShifts = ({ item }) => {
   return (
     <>
-      <div className="col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-4">
+      <div className="col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
         <Card>
           <>
             <CardHeader title={item.title}>
