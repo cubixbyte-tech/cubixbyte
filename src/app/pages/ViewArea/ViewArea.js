@@ -6,7 +6,8 @@ import {
   CardHeader,
   CardHeaderToolbar,
 } from "../../../_metronic/_partials/controls";
-import { Tree, Tabs, Table } from "antd";
+import { Tree, Tabs } from "antd";
+import {Table} from 'react-bootstrap'
 import {
   PlusOutlined,
   FolderOpenOutlined,
@@ -163,7 +164,7 @@ const ViewArea = () => {
     },
   ];
 
-  const File = ({ item, handleClick, drageAbleFilesLenght, index }) => {
+  const File = ({ item, handleClick, drageAbleFilesLenght, index,isDrag }) => {
     const fileDelete = () => {
       setFileDeletetruer(true);
       setSelectedObject(item);
@@ -178,15 +179,24 @@ const ViewArea = () => {
         style={{
           backgroundColor: selectedFile.id == item.id ? "#e0e0e0" : "white",
         }}
-        className="file"
+        className={`file ${isDrag && index==drageAbleFilesLenght-1 ? "givingDragableMargin" : ''}`}
       >
-        <div className="row">
-          <div className="col-md-7">
+        <div className="row" style={{marginTop:"3px"}}>
+          <div className="col-md-7 d-flex">
+            <div style={{fontSize:"15px"}}>{index+1}:</div>
+          <div
+                  className="mr-2"
+                  style={{ WebkitWritingMode: "vertical-lr" }}
+                >
+                    <FileTextOutlined  className="area_icons folder_fileIcons"/>
+                </div>
             <div
+            style={{fontSize:"15px"}}
               onClick={() => {
                 setselectedFile(item);
                 setActiveKey("2");
                 // handleClick()
+                
               }}
             >
               {item.title}
@@ -199,8 +209,8 @@ const ViewArea = () => {
                   setSelectedObject(item);
                   setAssignedModal(true);
                 }}
-                style={{ WebkitWritingMode: "vertical-lr" }}
-                className="icon"
+                style={{ WebkitWritingMode: "vertical-lr",fontSize:"1.3rem" }}
+                className="icon ml-5"
               >
                 <UserSwitchOutlined size={50} style={{ color: "orange" }} />
               </span>
@@ -213,7 +223,7 @@ const ViewArea = () => {
                 title="Edit File"
                 onClick={() => fileEdit(item)}
                 style={{ WebkitWritingMode: "vertical-lr" }}
-                className="icon ml-2"
+                className="icon ml-3"
               >
                 <EditOutlined className="plusicon" style={{ color: "blue" }} />
               </span>
@@ -224,7 +234,7 @@ const ViewArea = () => {
                 title="Delete File"
                 onClick={() => fileDelete(item)}
                 style={{ WebkitWritingMode: "vertical-lr" }}
-                className="icon ml-2"
+                className="icon ml-3"
               >
                 <DeleteOutlined
                   className="plusicon2"
@@ -251,6 +261,7 @@ const ViewArea = () => {
     console.log(arr, "checking file");
 
     const [drageAbleFiles, setDragableFiles] = useState(arr);
+    const [isFileDraging,setIsFileGraging]=useState(false)
 
     const handleClick = () => {
       if (category?.value == "1") {
@@ -331,7 +342,7 @@ const ViewArea = () => {
 
     const getListStyle = (isDraggingOver) => ({
       // background: isDraggingOver ? "lightblue" : "lightgrey",
-      paddingBottom: "15px",
+      paddingBottom:isFileDraging ? "65px" : "15px",
     });
 
     const onDragEnd = (result) => {
@@ -344,7 +355,7 @@ const ViewArea = () => {
         result.source.index,
         result.destination.index
       );
-
+      setIsFileGraging(false)
       setDragableFiles(updatedItems);
     };
 
@@ -360,7 +371,7 @@ const ViewArea = () => {
           <>
             <div
               className="folder"
-              style={{ background: props.isDrageable ? "#e0e0e0" : "" }}
+              style={{ background: !isOpen && "black", color:!isOpen && "white"}}
             >
               {/* <div style={{ WebkitWritingMode: 'vertical-lr' }}><RightOutlined /></div> */}
               <div
@@ -368,35 +379,22 @@ const ViewArea = () => {
                 className="col-md-8 d-flex"
                 style={{ paddingLeft: 0 }}
               >
+        
                 <div
                   className="mr-2"
                   style={{ WebkitWritingMode: "vertical-lr" }}
                 >
                   {category?.value == "2" ? (
                     !isOpen ? (
-                      <DownOutlined />
+                      <FolderOpenOutlined  className="area_icons folder_fileIcons"/>
                     ) : (
-                      <RightOutlined />
+                      <FolderOutlined  className="area_icons folder_fileIcons"/>
                     )
                   ) : (
-                    <RightOutlined style={{ color: "white", opacity: -1 }} />
+                    <FileTextOutlined  className="area_icons folder_fileIcons"/>
                   )}
                 </div>
-                <div
-                  className="mr-2"
-                  style={{ WebkitWritingMode: "vertical-lr" }}
-                >
-                  {category?.value == "2" ? (
-                    !isOpen ? (
-                      <FolderOpenOutlined />
-                    ) : (
-                      <FolderOutlined />
-                    )
-                  ) : (
-                    <FileTextOutlined />
-                  )}
-                </div>
-                <div className="">{title}</div>
+                <div style={{fontSize:"15px"}}>{title}</div>
               </div>
               <div className="col-md-4 d-flex justify-content-end">
                 <div
@@ -412,16 +410,16 @@ const ViewArea = () => {
                    
                   }}
                   style={{ WebkitWritingMode: "vertical-lr" }}
-                  className="icon ml-2"
+                  className={`icon ml-2 ${!isOpen && 'hideIt'}` }
                 >
-                  <UserSwitchOutlined size={50} style={{ color: "orange" }} />
+                  <UserSwitchOutlined size={50} style={{ color: "orange" }} className="area_icons"/>
                 </div>
                 {PremissionChecker(user, "folder.update") && (
                   <div
                     title="Edit Folder"
                     onClick={() => onEditClick(item)}
                     style={{ WebkitWritingMode: "vertical-lr" }}
-                    className="icon ml-2"
+                    className={`icon ml-2 ${!isOpen && 'hideIt'}` }
                   >
                     <EditOutlined
                       className="plusicon"
@@ -434,7 +432,7 @@ const ViewArea = () => {
                     title="Delete Folder"
                     onClick={() => onDeleteClick(item)}
                     style={{ WebkitWritingMode: "vertical-lr" }}
-                    className="icon ml-2"
+                    className={`icon ml-2 ${!isOpen && 'hideIt'}` }
                   >
                     <DeleteOutlined
                       className="plusicon2"
@@ -452,7 +450,7 @@ const ViewArea = () => {
                       }
                     }}
                     style={{ WebkitWritingMode: "vertical-lr" }}
-                    className="icon ml-2"
+                    className={`icon ml-2 ${!isOpen && 'hideIt'}` }
                   >
                     <UploadOutlined
                       className="plusicon2"
@@ -463,6 +461,21 @@ const ViewArea = () => {
                     />
                   </div>
                 )}
+                        <div
+                     onClick={handleClick}
+                  className="mr-2"
+                  style={{ WebkitWritingMode: "vertical-lr" }}
+                >
+                  {category?.value == "2" ? (
+                    !isOpen ? (
+                      <DownOutlined  className="area_icons"/>
+                    ) : (
+                      <RightOutlined  className="area_icons"/>
+                    )
+                  ) : (
+                    <RightOutlined className="area_icons" style={{ color: "white", opacity: -1 }} />
+                  )}
+                </div>
               </div>
             </div>
             {PremissionChecker(user, "file.list") && (
@@ -470,7 +483,9 @@ const ViewArea = () => {
                 {!isOpen && (
                   <CSSTransition classNames="folder-contents" timeout={300}>
                     <div className="folder-contents">
-                      <DragDropContext onDragEnd={onDragEnd}>
+                      <DragDropContext onDragStart={()=>{
+                        setIsFileGraging(true)
+                      }} onDragEnd={onDragEnd}>
                         <Droppable droppableId="droppable">
                           {(provided, snapshot) => (
                             <div
@@ -501,7 +516,9 @@ const ViewArea = () => {
                                           }
                                           handleClick={handleClickTwo}
                                           key={index}
+                                          index={index}
                                           item={file}
+                                          isDrag={snapshot.isDragging}
                                         />
                                       </div>
                                     )}
@@ -542,8 +559,44 @@ const ViewArea = () => {
   const Statistics = () => {
     return (
       <div>
+         <Table responsive>
+                  <thead className="viewAreaTable">
+                    <tr id="tbl">
+                      <th className="text-center">No #</th>
+                      <th>Name</th>
+                      <th>Email</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {!!usersList &&
+                      usersList.map((user, index) => (
+                        <tr id="tbl" className={index%2==0 ? 'whiteColorRow' : 'lightColorRow'}>
+                             <td
+                            style={{ color: "black" }}
+                            className="text-center"
+                          >
+                            {index+1}
+                          </td>
+                           <td
+                            style={{ color: "black" }}
+                            className="text_align_start"
+                          >
+                            {user?.username}
+                          </td>
+                           <td
+                            style={{ color: "black" }}
+                            className="text_align_start"
+                          >
+                            {user?.email}
+                          </td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </Table>
         {/* <h1>aaa</h1> */}
-        <Table columns={columns} dataSource={usersList} />
+        {/* <Table columns={columns} dataSource={usersList} /> */}
+
       </div>
     );
   };

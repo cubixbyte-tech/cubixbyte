@@ -27,6 +27,7 @@ const MyDashboard = () => {
   const [currentActive,setCurrentActive]=useState(0)
   const [pendingList, setPendingList] = useState(0);
   const [allTodayShifts,setAllTodayShifts]=useState([])
+  const [allHoliDays,setAllHoliDays]=useState([])
   const [holidayShifts,setHolidayShifts]=useState(undefined)
   const [loadingForShifts,setLoadingForShifts]=useState(false)
   const [loading,setLoading]=useState(false)
@@ -72,8 +73,19 @@ const MyDashboard = () => {
       console.log(data,"here is the shifters")
       if(data.metadata){
         if(data.metadata.success){
-          converter(data?.payload);
-          setLoadingForShifts(false)
+          if(data.payload.shifts_data.length>0){
+            converter(data?.payload?.shifts_data);
+            setLoadingForShifts(false)
+          }
+          if(data.payload.holiday_data.length>0){
+            data.payload.holiday_data.forEach((item)=>{
+              item['color']=Math.floor(Math.random() * 16777215).toString(
+                16
+              )
+            })
+            setAllHoliDays(data.payload.holiday_data)
+            setLoadingForShifts(false)
+          }
         }else{
           setLoadingForShifts(false)
         }
@@ -394,14 +406,14 @@ const handleNext=()=>{
                 <div className="todays_loading">
                    <Spin />
                 </div>:
-                allTodayShifts.length > 0 || holidayShifts !=undefined ?
+                allTodayShifts.length > 0 || holidayShifts !=undefined || allHoliDays.length > 0 ?
                 <div className="row">
                 {
                   allTodayShifts?.map((item)=>(
-                    <TodayShifts item={item}/>
+                    <TodayShifts item={item} signleHolidays={false} removeSeconds={removeSeconds}/>
                   ))
                   }
-               {holidayShifts !=undefined ? <TodayShifts item={holidayShifts}/> : ''}
+               {holidayShifts !=undefined || allHoliDays.length > 0 ? <TodayShifts item={holidayShifts} signleHolidays={true} allHoliDays={allHoliDays} removeSeconds={removeSeconds}/>  : ''}
               </div>
               :
               <div className="todays_loading">

@@ -2,3 +2,43 @@
     display: flex;
     justify-content: flex-end;
 }
+
+.userDatePicker{
+    background-color: #F1F1F1 !important;
+    box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px !important;
+}
+
+.userDatePicker>div>input{
+    height: 28px !important;
+}
+.userDatePicker>div>input::placeholder{
+    color: #C1C1C1 !important;
+}
+.add_user_input>input{
+    background-color: #F1F1F1 !important;
+    box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px !important;
+}
+.add_user_input>input::placeholder{
+    color: #C1C1C1 !important;
+}
+.addUserSlelct>div{
+    background-color: #F1F1F1 !important;
+    box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px !important;
+
+}
+.addUserSlelct>input::placeholder{
+    color: #C1C1C1 !important;
+
+}
+.dividerContainer{
+    margin-bottom: 45px;
+}
+.addUserDivider{
+    background-color: #CACACA;
+    width: 100%;
+    height: 1px;
+   margin-bottom: 20px;
+   position: absolute;
+   left: 0;
+
+}

@@ -2,6 +2,7 @@
 import React from "react";
 import { Modal, Spinner } from "react-bootstrap";
 import { Formik, Form, Field } from "formik";
+import './styles.css'
 import * as Yup from "yup";
 import {
   Input,
@@ -250,8 +251,26 @@ export default function AddUser({
               <Form onSubmit={handleSubmit} className="form form-label-right">
                 <div className="form-group row">
                   {/* First Name */}
+                  <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
+                    <label> User Name <span className="text-danger">*</span></label>
+                    <Field
+                      value={values.username}
+                      name="username"
+                      component={Input}
+                      placeholder="Enter User Name"
+                      maxLength={120}
+                      type={"text"}
+                    />
+                  </div>
 
-                  <div className="col-lg-6 col-md-6 col-sm-6">
+
+                </div>
+                <div className="dividerContainer">
+                <div className="addUserDivider"></div>
+                </div>
+                <div className="form-group row">
+                  {/* First Name */}
+                  <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
                     <label>First Name <span className="text-danger">*</span></label>
                     <Field
                       value={values.first_name}
@@ -266,7 +285,7 @@ export default function AddUser({
                       maxLength={120}
                     />
                   </div>
-                  <div className="col-lg-6 col-md-6 col-sm-6">
+                  <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
                     <label>Last Name <span className="text-danger">*</span></label>
                     <Field
                       value={values.last_name}
@@ -281,200 +300,21 @@ export default function AddUser({
                       maxLength={120}
                     />
                   </div>
+              
+            
                 </div>
-                <div className="form-group row">
-                  {/* First Name */}
 
-                  <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label> User Name <span className="text-danger">*</span></label>
-                    <Field
-                      value={values.username}
-                      name="username"
-                      component={Input}
-                      placeholder="Enter User Name"
-                      maxLength={120}
-                      type={"text"}
-                    />
-                  </div>
-                  <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label> Email Address <span className="text-danger">*</span></label>
-                    <Field
-                      value={values.email}
-                      name="email"
-                      component={Input}
-                      placeholder="Enter Email Address"
-                      maxLength={120}
-                    />
-                  </div>
-                </div>
+
 
                 <div className="form-group row">
-                  {/* First Name */}
-
-                  <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Contact number <span className="text-danger">*</span></label>
-                    <Field
-                      value={values.contact}
-                      name="contact"
-                      component={Input}
-                      type="text"
-                      placeholder="Enter Contact number"
-                    // maxLength={120}
-                    />
-                  </div>
-                  <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Street Address <span className="text-danger">*</span></label>
-                    <Field
-                      value={values.address}
-                      name="address"
-                      component={Input}
-                      placeholder="Enter Street Address"
-                    // maxLength={120}
-                    />
-                  </div>
-                </div>
-                {/* <div className="form-group row">
-               
-                </div> */}
-                <div className="form-group row">
-                  <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Town</label>
-                    <Field
-                      value={values.town}
-                      name="town"
-                      component={Input}
-                      placeholder="Enter Town"
-                    />
-                  </div>
-                  <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Postal Code</label>
-                    <Field
-                      value={values.postal_code}
-                      name="postal_code"
-                      component={Input}
-                      placeholder="Enter Postel Code"
-                    />
-                  </div>
-                </div>
-                <div className="form-group row">
-                  <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label> Emergency Contact Name <span className="text-danger">*</span></label>
-                    <Field
-                      value={values.emergency_contact_name}
-                      name="emergency_contact_name"
-                      component={Input}
-                      placeholder="Enter Emergency Contact Name"
-                    />
-                  </div>
-                  <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Emergency contact number <span className="text-danger">*</span></label>
-                    <Field
-                      value={values.emergency_contact}
-                      name="emergency_contact"
-                      component={Input}
-                      type="text"
-                      placeholder="Enter Emergency Contact number"
-                    // maxLength={120}
-                    />
-                  </div>
-                  {/* {
-                    !isEdit &&
-                    <div className="col-lg-6 col-md-6 col-sm-6">
-                      <label>Password</label>
-                      <Field
-                        value={values.password}
-                        readOnly
-                        name="password"
-                        component={Input}
-                  
-                        placeholder="Enter Password"
-                      />
-                    </div>
-
-                  } */}
-                </div>
-                {/* <div className="form-group row">
-
-                </div> */}
-                <div className="form-group row">
-                  {/* First Name */}
-
-                  <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Employment Start Date <span className="text-danger">*</span></label>
-                    <div>
-                      {/* <DatePickerField
-                        placeholderText="Select Start Date"
-                        name="employment_start_date"
-                        label="Date of Birth"
-                      /> */}
-                        <AntDatePicker
-                        placeholderText="Select Date Of Birth"
-                        name="employment_start_date"
-                        label="Employment start Date"
-                      />
-
-                    </div>
-                  </div>
-                  <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Role <span className="text-danger">*</span></label>
-                    {/* old select */}
-                    {/* <select
-                                            onChange={(e) => onChangeRole(e.target.value)}
-                                            className="form-control"
-                                            as="select"
-                                            name={'role_name'}
-                                        >
-                                            <option value={''}>{'Select Role'}</option>
-
-                                            {roles.map((rol) => (
-                                                <option key={rol.id} value={rol.name}>{rol.name}</option>
-                                            ))}
-                                        </select> */}
-
-                    <Select
-                      defaultValue={
-                        editItem
-                          ? {
-                            label: editItem.role[0]?.name,
-                            value: editItem.role[0]?.id,
-                          }
-                          : null
-                      }
-                      name="role_name"
-                      options={roles}
-                      className="react-select-container"
-                      classNamePrefix="react-select"
-                      styles={
-                        errors.role_name && touched.role_name
-                          ? colourStylesInvalid
-                          : colourStyles
-                      }
-                      onChange={(option) =>
-                        setFieldValue("role_name", option.value)
-                      } // <=== How to get setFieldValue?
-                      onBlur={handleBlur}
-                      values={values.role_name}
-                    />
-                    {errors.role_name && touched.role_name && (
-                      <span style={{ color: "red", marginTop: ".5rem" }}>
-                        {errors.role_name}
-                      </span>
-                    )}
-                    {/* {errors.role_name && (
-                      <div className="text-danger feedback">
-                        {errors.role_name}
-                      </div>
-                    ) } */}
-                  </div>
-                </div>
-                <div className="row">
-                  <div className="col-lg-6 col-md-6 col-sm-6">
+                <div className="col-lg-6 col-md-6 col-sm-6">
                     <label>Date of Birth <span className="text-danger">*</span></label>
                     <div>
                       <AntDatePicker
                         placeholderText="Select Date Of Birth"
                         name="date_of_birth"
                         label="Date of Birth"
+                        className="userDatePicker"
                       />
 
                       {/* 
@@ -508,6 +348,196 @@ export default function AddUser({
 
                     </div>
                   </div>
+                <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
+                    <label> Email Address <span className="text-danger">*</span></label>
+                    <Field
+                      value={values.email}
+                      name="email"
+                      component={Input}
+                      placeholder="Enter Email Address"
+                      maxLength={120}
+                    />
+                  </div>
+
+              
+                </div>
+
+                <div className="dividerContainer">
+                <div className="addUserDivider"></div>
+                </div>
+
+
+                <div className="form-group row">
+                <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
+                    <label>Street Address <span className="text-danger">*</span></label>
+                    <Field
+                      value={values.address}
+                      name="address"
+                      component={Input}
+                      placeholder="Enter Street Address"
+                    // maxLength={120}
+                    />
+                  </div>
+                <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
+                    <label>Postal Code</label>
+                    <Field
+                      value={values.postal_code}
+                      name="postal_code"
+                      component={Input}
+                      placeholder="Enter Postel Code"
+                    />
+                  </div>
+                </div>
+               <div className="dividerContainer">
+                <div className="addUserDivider"></div>
+                </div>
+                <div className="form-group row">
+                  <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
+                    <label>Town</label>
+                    <Field
+                      value={values.town}
+                      name="town"
+                      component={Input}
+                      placeholder="Enter Town"
+                    />
+                  </div>
+                  <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
+                    <label>Contact number <span className="text-danger">*</span></label>
+                    <Field
+                      value={values.contact}
+                      name="contact"
+                      component={Input}
+                      type="text"
+                      placeholder="Enter Contact number"
+                    // maxLength={120}
+                    />
+             
+                  </div>
+                
+                </div>
+                <div className="dividerContainer">
+                <div className="addUserDivider"></div>
+                </div>
+            
+                <div className="form-group row">
+                  <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
+                    <label> Emergency Contact Name <span className="text-danger">*</span></label>
+                    <Field
+                      value={values.emergency_contact_name}
+                      name="emergency_contact_name"
+                      component={Input}
+                      placeholder="Enter Emergency Contact Name"
+                    />
+                  </div>
+                  <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
+                    <label>Emergency Contact Number <span className="text-danger">*</span></label>
+                    <Field
+                    
+                      value={values.emergency_contact}
+                      name="emergency_contact"
+                      component={Input}
+                      type="text"
+                      placeholder="Enter Emergency Contact number"
+                    // maxLength={120}
+                    />
+                  </div>
+                  {/* {
+                    !isEdit &&
+                    <div className="col-lg-6 col-md-6 col-sm-6">
+                      <label>Password</label>
+                      <Field
+                        value={values.password}
+                        readOnly
+                        name="password"
+                        component={Input}
+                  
+                        placeholder="Enter Password"
+                      />
+                    </div>
+
+                  } */}
+                </div>
+                <div className="dividerContainer">
+                <div className="addUserDivider"></div>
+                </div>
+                {/* <div className="form-group row">
+
+                </div> */}
+                <div className="form-group row">
+                  {/* First Name */}
+
+                  <div className="col-lg-6 col-md-6 col-sm-6 ">
+                    <label>Employment Start Date <span className="text-danger">*</span></label>
+                    <div>
+                      {/* <DatePickerField
+                        placeholderText="Select Start Date"
+                        name="employment_start_date"
+                        label="Date of Birth"
+                      /> */}
+                        <AntDatePicker
+                        placeholderText="Select Date Of Birth"
+                        name="employment_start_date"
+                        label="Employment start Date"
+                        className="userDatePicker"
+
+                      />
+
+                    </div>
+                  </div>
+                  <div className="col-lg-6 col-md-6 col-sm-6">
+                    <label>Role <span className="text-danger">*</span></label>
+                    {/* old select */}
+                    {/* <select
+                                            onChange={(e) => onChangeRole(e.target.value)}
+                                            className="form-control"
+                                            as="select"
+                                            name={'role_name'}
+                                        >
+                                            <option value={''}>{'Select Role'}</option>
+
+                                            {roles.map((rol) => (
+                                                <option key={rol.id} value={rol.name}>{rol.name}</option>
+                                            ))}
+                                        </select> */}
+
+                    <Select
+                      defaultValue={
+                        editItem
+                          ? {
+                            label: editItem.role[0]?.name,
+                            value: editItem.role[0]?.id,
+                          }
+                          : null
+                      }
+                      name="role_name"
+                      options={roles}
+                      className="react-select-container addUserSlelct"
+                      classNamePrefix="react-select"
+                      styles={
+                        errors.role_name && touched.role_name
+                          ? colourStylesInvalid
+                          : colourStyles
+                      }
+                      onChange={(option) =>
+                        setFieldValue("role_name", option.value)
+                      } // <=== How to get setFieldValue?
+                      onBlur={handleBlur}
+                      values={values.role_name}
+                    />
+                    {errors.role_name && touched.role_name && (
+                      <span style={{ color: "red", marginTop: ".5rem" }}>
+                        {errors.role_name}
+                      </span>
+                    )}
+                    {/* {errors.role_name && (
+                      <div className="text-danger feedback">
+                        {errors.role_name}
+                      </div>
+                    ) } */}
+                  </div>
+                </div>
+                <div className="row">
+                  
 
 
                   {/* <div className="col-lg-3 col-md-3 col-sm-3">
@@ -518,11 +548,7 @@ export default function AddUser({
 
                       </div>
                     </div> */}
-                  {PremissionChecker(user, "work_pattern.list") ? (
-                    <div className="col-lg-3 col-md-3 col-sm-3 mt-7">
-                      <button type="button" className="btn btn-primary" onClick={pattrenOpner}>Add Work Pattern</button>
-                    </div>
-                  ) : null}
+                 
 
 
 
@@ -531,6 +557,11 @@ export default function AddUser({
               </Form>
             </Modal.Body>
             <Modal.Footer>
+            {PremissionChecker(user, "work_pattern.list") ? (
+                    <div className="col-lg-3 col-md-3 col-sm-3" style={{position:"absolute",left:"0px"}}>
+                      <button type="button" className="btn btn-primary" onClick={pattrenOpner}>Add Work Pattern</button>
+                    </div>
+                  ) : null}
               {actionsLoading ? (
                 <Spinner animation="border" />
               ) : (
