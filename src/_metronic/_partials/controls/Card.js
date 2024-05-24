@@ -141,7 +141,7 @@ export const Card = forwardRef(({ fluidHeight, className, ...props }, ref) => (
     {...props}
     ref={ref}
     className={clsx(
-      "card card-custom gutter-b p-3",
+      `card card-custom gutter-b ${props.noPadding ? '' :'p-3'}`,
       { "card-height-fluid": fluidHeight },
       className
     )}

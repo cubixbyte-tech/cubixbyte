@@ -25,7 +25,7 @@ import { useSelector } from "react-redux";
 
 
 
-export default function AllPendingLeaves({ reloader }) {
+export default function AllPendingLeaves({ reloader,isDashboard=false }) {
 
   const initialFilter = {
     pageNumber: 1,
@@ -375,7 +375,10 @@ export default function AllPendingLeaves({ reloader }) {
   return (
     <>
       {loading ? <LinearProgress /> : null}
-      <Card>
+      <Card
+      noPadding={true}
+      className={isDashboard ? 'pendingDashboard p-0' : ''}
+      >
 
         <>
 

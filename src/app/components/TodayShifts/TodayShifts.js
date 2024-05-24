@@ -11,16 +11,15 @@ const TodayShifts = ({ item,signleHolidays,allHoliDays,removeSeconds}) => {
   return (
     <>
       <div className="col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
-        <Card>
+        <div className="todays_rota_card">
           <>
-            <CardHeader title={signleHolidays ? 'Holiday' :item.title}>
-              <CardHeaderToolbar>
+              <div className="today_rota_card_header">
+                <p>{signleHolidays ? 'Holiday' :item.title}</p>
                 <p className="todayShiftTime">
                   {!item?.isHoliday && item?.hide_time == "1" ? item?.time : ""}
                 </p>
-              </CardHeaderToolbar>
-            </CardHeader>
-            <CardBody>
+              </div>
+            <div className="today_rota_cardBody">
               {item?.users?.map((user) => (
                 <div className="todaySubCard">
                   <div className="todayShiftUsers">
@@ -57,9 +56,9 @@ const TodayShifts = ({ item,signleHolidays,allHoliDays,removeSeconds}) => {
                   </div>
                 </div>
               ))}
-            </CardBody>
+            </div>
           </>
-        </Card>
+        </div>
       </div>
     </>
   );
