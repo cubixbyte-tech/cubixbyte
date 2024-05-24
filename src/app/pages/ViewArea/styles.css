@@ -7,10 +7,13 @@
     align-items: center;
     cursor: pointer;
     padding: 5px;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     border-radius: 3px;
     vertical-align:middle;
-    /* background-color: #f2f2f2; */
+    background-color: #F0EFEF;
+    height: 40px;
+    box-sizing: border-box;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
   }
   
   .folder:hover {
@@ -20,15 +23,25 @@
   .folder .icon {
     margin-right: 5px;
   }
-  
+  .area_icons{
+    font-size: 1.2rem;
+  }
   .file {
     /* display: flex; */
     /* align-items: center; */
     padding: 5px;
-    margin-left: 84px;
+    /* margin-left: 84px; */
     border-radius: 3px;
+    height: 40px;
+    box-sizing: border-box;
+    background-color: #F0EFEF !important;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    margin-top: 5px;
+
+
     /* background-color: #f2f2f2; */
   }
+ 
 
   
   .file:hover {
@@ -58,12 +71,23 @@
     transition: opacity 300ms, max-height 300ms;
   }
   
-
+  .plusicon{
+font-size: 1.3rem;
+  }
+  .plusicon2{
+font-size: 1.3rem;
+  }
+  .plusicon{
+font-size: 1.3rem;
+  }
   .plusicon:hover{
     color: blue;
   }
   .plusicon2:hover{
     color: red;
+  }
+  .hideIt{
+    visibility: hidden;
   }
 
 
@@ -107,4 +131,8 @@
   }
   .lightColorRow{
     background-color: #F0EFEF;
+  }
+  .folder_fileIcons{
+    margin-top: 2px;
+    font-size: 1.3rem !important;
   }

@@ -66,3 +66,14 @@
     align-items: center;
     height: 300px;
 }
+.today_shift_time{
+    font-size: 13px;
+    font-weight: bold;
+    margin: 0;
+}
+.today_shift_title{
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 0;
+    margin-left: 48px;
+}
