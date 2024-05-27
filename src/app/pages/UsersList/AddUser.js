@@ -558,10 +558,12 @@ export default function AddUser({
             </Modal.Body>
             <Modal.Footer>
             {PremissionChecker(user, "work_pattern.list") ? (
-                    <div className="col-lg-3 col-md-3 col-sm-3" style={{position:"absolute",left:"0px"}}>
+                    <div className="col-lg-8" style={{position:"absolute",left:"0px"}}>
                       <button type="button" className="btn btn-primary" onClick={pattrenOpner}>Add Work Pattern</button>
+                      <button type="button" className="btn btn-primary mx-2">Resend Verification Email</button>
                     </div>
                   ) : null}
+                  
               {actionsLoading ? (
                 <Spinner animation="border" />
               ) : (
