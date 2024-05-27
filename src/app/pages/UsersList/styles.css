@@ -68,3 +68,7 @@ font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 0.1rem;
 }
+.my_table_header_custom>tbody >tr>td{
+ border-right: 1px solid #D8D8D8;
+}
+

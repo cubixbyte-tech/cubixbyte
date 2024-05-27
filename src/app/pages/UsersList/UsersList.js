@@ -213,12 +213,12 @@ export default function UsersList() {
     //   sort: true,
 
     // },
-    {
-      dataField: "emergency_contact",
-      text: "Emergency contact info",
-      // sort: true,
-      // sortCaret: sortCaret,
-    },
+    // {
+    //   dataField: "emergency_contact",
+    //   text: "Emergency contact info",
+    //   // sort: true,
+    //   // sortCaret: sortCaret,
+    // },
     // {
     //   dataField: "employment_start_date",
     //   text: "Employment start date",
@@ -262,7 +262,7 @@ export default function UsersList() {
         // },
       },
       classes: "text-right pr-0",
-      headerClasses: "text-right pr-5",
+      headerClasses: "text-right pr-3",
       style: {
         minWidth: "257px",
       },
