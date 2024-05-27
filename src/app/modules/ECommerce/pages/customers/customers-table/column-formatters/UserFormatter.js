@@ -117,7 +117,7 @@ export function UserFormatter(
             </a>
             {PremissionChecker(user, "leave_application.apply_leave_application") ? (
             <a
-              className="btn btn-icon btn-light btn-hover-info btn-sm ml-3"
+              className="btn btn-icon btn-light btn-hover-info btn-sm ml-3 mr-2"
               onClick={() => goToApplyLeave(row)}
             >
               <span className="svg-icon svg-icon-md svg-icon-info">

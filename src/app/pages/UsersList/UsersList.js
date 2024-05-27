@@ -262,7 +262,7 @@ export default function UsersList() {
         // },
       },
       classes: "text-right pr-0",
-      headerClasses: "text-right pr-3",
+      headerClasses: "text-right pr-5",
       style: {
         minWidth: "257px",
       },
