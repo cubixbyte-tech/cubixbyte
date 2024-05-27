@@ -225,7 +225,7 @@ const ViewArea = () => {
                 style={{ WebkitWritingMode: "vertical-lr" }}
                 className="icon ml-3"
               >
-                <EditOutlined className="plusicon" style={{ color: "blue" }} />
+                <EditOutlined className="plusicon" style={{ color: "black" }} />
               </span>
             )}
 
@@ -423,7 +423,7 @@ const ViewArea = () => {
                   >
                     <EditOutlined
                       className="plusicon"
-                      style={{ color: "blue" }}
+                      style={{ color: "black" }}
                     />
                   </div>
                 )}
@@ -806,11 +806,14 @@ console.log(currentCategory,"ya hy current cat")
   return (
     <>
       <Card>
-        <CardHeader title={groupname}>
+        <CardHeader className="view_area_header" title={groupname}>
           <CardHeaderToolbar>
             <Link to={"/staff-area"}>
               <BsFillArrowLeftCircleFill
                 style={{
+                  top: "26px",
+                  left: "35px",
+                  position: "absolute",
                   fontSize: "2.5rem",
                   color: "black",
                   marginRight: "20px",
@@ -835,9 +838,10 @@ console.log(currentCategory,"ya hy current cat")
           <div className="row">
             <div
               style={{
+                paddingLeft:0,
                 borderRight: "1px solid black",
               }}
-              className="col-md-4"
+              className="col-md-5"
             >
               {PremissionChecker(user, "folder.list") && (
                 <div className="tree-view">
@@ -887,7 +891,7 @@ console.log(currentCategory,"ya hy current cat")
                 </div>
               )}
             </div>
-            <div className="col-md-8">
+            <div className="col-md-7">
               <Tabs
                 activeKey={activeKey}
                 itemRef={tabRef}

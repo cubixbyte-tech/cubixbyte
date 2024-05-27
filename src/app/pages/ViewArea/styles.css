@@ -81,7 +81,7 @@ font-size: 1.3rem;
 font-size: 1.3rem;
   }
   .plusicon:hover{
-    color: blue;
+    color: black;
   }
   .plusicon2:hover{
     color: red;
@@ -135,4 +135,7 @@ font-size: 1.3rem;
   .folder_fileIcons{
     margin-top: 2px;
     font-size: 1.3rem !important;
+  }
+  .view_area_header>h3{
+  margin-left: 40px !important;
   }
