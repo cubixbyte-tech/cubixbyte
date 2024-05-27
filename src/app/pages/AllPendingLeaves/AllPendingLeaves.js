@@ -372,6 +372,9 @@ export default function AllPendingLeaves({ reloader,isDashboard=false }) {
 
   console.log("brand", brands)
   console.log("selected object", selectedObj)
+  const rowClasses = (row, rowIndex) => {
+    return rowIndex % 2 === 0 ? 'light-row-pending' : '';
+  };
   return (
     <>
       {loading ? <LinearProgress /> : null}
@@ -455,12 +458,13 @@ export default function AllPendingLeaves({ reloader,isDashboard=false }) {
                       <BootstrapTable
                         wrapperClasses="table-responsive"
                         bordered={false}
-                        classes="table table-head-custom table-vertical-center overflow-hidden"
+                        classes={isDashboard ? "table my_pending_table_header_custom table-vertical-center overflow-hidden" :"table table-head-custom table-vertical-center overflow-hidden"}
                         bootstrap4
                         keyField="id"
                         data={dataSearch}
                         columns={columns}
                         defaultSorted={uiHelpers.defaultSorted}
+                        rowClasses={isDashboard && rowClasses}
                         {...paginationTableProps}
                         filter={filterFactory()}
                       ></BootstrapTable>

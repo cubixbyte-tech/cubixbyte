@@ -28,7 +28,7 @@ import ResetModel from "../../components/ResetModel/ResetModel";
 import { Checkbox, Divider } from "antd";
 import { values } from "lodash";
 import DeleteUser from "../../components/DeleteUser/DeleteUser";
-
+import './styles.css'
 export default function UsersList() {
   const initialFilter = {
     pageNumber: 1,
@@ -499,6 +499,9 @@ export default function UsersList() {
     page: queryParams.pageNumber,
   };
   console.log(list);
+  const rowClasses = (row, rowIndex) => {
+    return rowIndex % 2 === 0 ? 'light-row' : 'dark-row';
+  };
   return (
     <>
       {loading ? <LinearProgress /> : null}
@@ -523,13 +526,14 @@ export default function UsersList() {
           </CardHeader>
           <CardBody>
             <div className="form-group row">
-              <div className="col-lg-2">
-              <small className="form-text text-muted">
-                  Username
-                </small>
+              <div className="col-lg-3">
+              <div className="user_list_label_text">
+                  <p>Username</p>
+                </div>
                 <input
+                  
                   type="text"
-                  className="form-control"
+                  className="form-control shadow-light"
                   name="searchText"
                   placeholder="Search by username"
                   value={usernameSearch}
@@ -539,13 +543,13 @@ export default function UsersList() {
                 />
                
               </div>
-              <div className="col-lg-2">
-              <small className="form-text text-muted">
-                  Email
-                </small>
+              <div className="col-lg-3">
+              <div className="user_list_label_text">
+                  <p>Email</p>
+                </div>
                 <input
                   type="text"
-                  className="form-control"
+                  className="form-control shadow-light"
                   name="searchText"
                   placeholder="Search by email"
                   value={emailsearch}
@@ -555,12 +559,12 @@ export default function UsersList() {
                 />
               
               </div>
-              <div className="col-lg-2">
-              <small className="form-text text-muted">
-                 Type
-                </small>
+              <div className="col-lg-3">
+              <div className="user_list_label_text ">
+                 <p>Type</p>
+                </div>
                 <select
-                  className="form-control"
+                  className="form-control shadow-light"
                   placeholder="Filter by Role"
                   name="type"
                   onChange={(e) => {
@@ -595,9 +599,11 @@ export default function UsersList() {
                       <BootstrapTable
                         wrapperClasses="table-responsive"
                         bordered={false}
-                        classes="table table-head-custom table-vertical-center overflow-hidden"
+                        classes="table my_table_header_custom table-vertical-center overflow-hidden"
                         bootstrap4
                         keyField="id"
+                        rowClasses={rowClasses}
+                        headerClasses="black-header"
                         data={dataSearch}
                         columns={columns}
                         defaultSorted={uiHelpers.defaultSorted}

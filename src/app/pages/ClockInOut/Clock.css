@@ -8,7 +8,7 @@
 
 .title-price {
     font-weight: 600;
-    color: #B5B5C3 !important;
+    /* color: #B5B5C3; */
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 0.1rem;

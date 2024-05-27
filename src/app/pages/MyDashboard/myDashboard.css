@@ -149,11 +149,41 @@
   padding: 0px !important;
 }
 .pendingDashboard>div:nth-child(1){
+  min-height: 57px !important;
   background-color: black !important;
+}
+.pendingDashboard>div:nth-child(2){
+padding-left: 0 !important;
+padding-right: 0 !important;
 }
 .pendingDashboard>div:nth-child(2){
   background-color: #EDEDED!important;
 }
 .pendingDashboard>div:nth-child(1)>div>h3{
   color: white !important;
+}
+.light-row-pending{
+  background-color: #E1E1E1 !important;
+  }
+  .my_pending_table_header_custom>thead>tr{
+background-color:#F0EFEF ;
+  }
+  .my_pending_table_header_custom>thead >tr >th{
+    font-weight: 500;
+    color: black !important;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+}
+  .my_pending_table_header_custom>thead >tr >th:nth-child(1){
+    padding-left: 24px !important;
+}
+  .my_pending_table_header_custom>thead >tr >th:nth-child(3){
+    padding-right: 24px !important;
+}
+  .my_pending_table_header_custom>tbody >tr >td:nth-child(1){
+    padding-left: 24px !important;
+}
+  .my_pending_table_header_custom>tbody >tr >td:nth-child(3){
+    padding-right: 24px !important;
 }
