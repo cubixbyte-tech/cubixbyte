@@ -20,6 +20,7 @@ import {
   MuiPickersUtilsProvider,
 } from '@material-ui/pickers'
 import moment from 'moment'
+import toast from "react-hot-toast";
 
 //regx 
 
@@ -72,7 +73,7 @@ export default function AddUser({
   pattrenOpner
 }) {
   console.log(editItem);
-
+const [sendEmailLoading,setSendEmailLoading]=useState(false)
   const addinitialValues = {
     username: "",
     first_name: "",
@@ -215,6 +216,46 @@ export default function AddUser({
     return password;
   }
 
+
+  const sendEmai=()=>{
+    setSendEmailLoading(true)
+    fetch(`${baseUrl}/mgmt/resend-verification-email/${editItem.email}`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+    setSendEmailLoading(false)
+        if(data.metadata){
+          if(data.metadata.success){
+             toast.success(data.metadata.message)
+          }else {
+            if (toString.call(data.metadata.message) === "[object Object]") {
+              const errorMessageArray = Object.values(
+                data.metadata.message
+              ).flatMap((messages) => messages);
+              errorMessageArray.forEach((message) => toast.error(message));
+            } else if (
+              toString.call(data.metadata.message) === "[object Array]"
+            ) {
+              Object.values(data.metadata.message).map((msg) => {
+                toast.error(msg);
+              });
+            } else {
+              toast.error(data.metadata.message);
+            }
+          }
+        }else{
+          toast.error('Internal server error');
+        }
+      })
+      .catch((err) => {
+    setSendEmailLoading(false)
+        console.log(err);
+      });
+  }
 
 
   return (
@@ -560,7 +601,17 @@ export default function AddUser({
             {PremissionChecker(user, "work_pattern.list") ? (
                     <div className="col-lg-8" style={{position:"absolute",left:"0px"}}>
                       <button type="button" className="btn btn-primary" onClick={pattrenOpner}>Add Work Pattern</button>
-                      <button type="button" className="btn btn-primary mx-2">Resend Verification Email</button>
+                     {editItem != "" &&
+                     sendEmailLoading ? (
+                      <Spinner
+                        style={{ marginLeft: "40px" }}
+                        animation="border"
+                        color="green"
+                      />
+                    ) : (
+                     <button type="button" className="btn btn-primary mx-2" onClick={sendEmai}>Resend Verification Email</button>
+                    )
+                    }
                     </div>
                   ) : null}
                   
