@@ -601,7 +601,7 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
             {PremissionChecker(user, "work_pattern.list") ? (
                     <div className="col-lg-8" style={{position:"absolute",left:"0px"}}>
                       <button type="button" className="btn btn-primary" onClick={pattrenOpner}>Add Work Pattern</button>
-                     {editItem != "" &&
+                     {editItem != "" && !editItem.email_verified ?
                      sendEmailLoading ? (
                       <Spinner
                         style={{ marginLeft: "40px" }}
@@ -611,7 +611,7 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
                     ) : (
                      <button type="button" className="btn btn-primary mx-2" onClick={sendEmai}>Resend Verification Email</button>
                     )
-                    }
+                    :''}
                     </div>
                   ) : null}
                   
