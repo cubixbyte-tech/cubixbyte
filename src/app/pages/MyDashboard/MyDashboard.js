@@ -337,7 +337,7 @@ const MyDashboard = () => {
               <div class="c-dashboardInfo">
                 <Link
                   to={
-                    Ruser?.role[0].name == "admin" ? "/department" : "dashboard"
+                    Ruser?.role[0].name == "admin" ? "/staff-area" : "dashboard"
                   }
                 >
                   <div class="wrapder">
