@@ -15,6 +15,7 @@ import { PremissionChecker } from '../../../services/PremissionChecker';
 import { toast } from 'react-hot-toast';
 import { useSelector } from 'react-redux';
 import { FaAngleDown } from "react-icons/fa";
+import {UserSwitchOutlined} from '@ant-design/icons'
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -79,9 +80,10 @@ const GroupCard = ({
 
 
             </Dropdown> */}
-              <FaAngleDown
+             <UserSwitchOutlined onClick={() => setAssignModal(true)}  style={{ color: "orange" }}/>
+              {/* <FaAngleDown
             onClick={() => setAssignModal(true)}
-            />
+            /> */}
             {assignModal? <AssignUsers
                     permission={PremissionChecker(user, "rota.assign_user")}
                     getassignUrl={`${baseUrl}/mgmt/rotas/${item.id}/assigned-users`}

@@ -14,7 +14,7 @@ import { PremissionChecker } from '../../../services/PremissionChecker';
 import { toast } from 'react-hot-toast';
 import { useSelector } from 'react-redux';
 import { FaAngleDown } from "react-icons/fa";
-
+import {UserSwitchOutlined} from '@ant-design/icons'
 const useStyles = makeStyles((theme) => ({
     root: {
         display: 'flex',
@@ -55,9 +55,10 @@ const DepartmentCard = ({
 
         return (
             <>
-             <FaAngleDown
+                <UserSwitchOutlined onClick={() => setAssignModal(true)} style={{ color: "orange" }}/>
+             {/* <FaAngleDown
             onClick={() => setAssignModal(true)}
-            />
+            /> */}
                 {/* <Dropdown className="dropdown-inline" drop="down" alignRight>
                 <Dropdown.Toggle
                     className="btn btn-sm font-weight-bolder dropdown-toggle px-5"

@@ -15,6 +15,7 @@ import { PremissionChecker } from '../../../services/PremissionChecker';
 import { useSelector } from 'react-redux';
 import { toast } from 'react-hot-toast';
 import { FaAngleDown } from "react-icons/fa";
+import {UserSwitchOutlined} from '@ant-design/icons'
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -83,9 +84,10 @@ console.log(item,"this is")
           
 
             </Dropdown> */}
-            <FaAngleDown
+             <UserSwitchOutlined onClick={() => setAssignModal(true)}  style={{ color: "orange" }}/>
+            {/* <FaAngleDown
             onClick={() => setAssignModal(true)}
-            />
+            /> */}
             {assignModal ?  <AssignUsers
                     permission={PremissionChecker(user, "leave_group.assign_user")}
                     getassignUrl={`${baseUrl}/mgmt/leave-groups/${item.id}/assigned-users`}
