@@ -17,7 +17,7 @@ const MultipleSelect = props => {
                 isLoading={props.isLoading}
                 onChange={selected => {
                     props.multi &&
-                        selected.length &&
+                        selected?.length &&
                         selected.find(option => option.value === "all")
                         ? props.handleChange(options.slice(1))
                         : !props.multi
