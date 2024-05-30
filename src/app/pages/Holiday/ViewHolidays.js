@@ -320,6 +320,9 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
 
 
   const updateHolidays = () => {
+    if(apiRemaningLeaves=='' || apiRemaningLeaves==undefined || apiRemaningLeaves==null){
+      return toast.error('Please enter remaining leaves')
+    }
     fetch(`${baseUrl}/mgmt/update/${myUser.id}/adjustment-leaves/${apiRemaningLeaves}`, {
       method: 'GET',
       headers: {
@@ -360,7 +363,7 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
     // Convert RGB to HEX
     return "#" + (g | (b << 8) | (r << 16)).toString(16).padStart(6, '0');
 }
-
+console.log(remaingLeaves?.hard_coded_total,"is getting")
   const CustomerStatusCssClasses = ["info", "success", "danger", ""];
   return (
     <div>
@@ -515,6 +518,7 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
                                         reload={() => {
                                           getLeavesApplications()
                                           getLeaveDetails()
+                                          getTotalLeaves()
                                         }}
                                         item={item}
                                         index={index}
@@ -660,7 +664,7 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
                           </div>
                           <div className="d-flex font-size-h5 font-weight-bolder">
                             <div>
-                              {`${remaingLeaves?.hard_coded_total} + ${remaingLeaves?.adjustment_leaves} + ${remaingLeaves?.rollback_leaves} = ${remaingLeaves?.total_leaves}`}
+                              {`${remaingLeaves?.hard_coded_total || 0 } + ${remaingLeaves?.adjustment_leaves || 0} + ${remaingLeaves?.rollback_leaves || 0} = ${remaingLeaves?.total_leaves || 0}`}
                             </div>
                             <div
                               className='ml-3 mb-1'

@@ -103,11 +103,17 @@ const ApplyLeave = () => {
 
 
     const handleApplyLeave = () => {
+        if(leaveDuration.length==0){
+            return 
+        }
         if(leaveType==""){
             return toast.error('Please select the Leave Type')
         }
         if(startDate=="" && endDate==""){
             return toast.error('Please select the start and end date')
+        }
+        if(note==''){
+            return toast.error('Please enter note')
         }
         console.log(startDate)
         setLoading(true)
@@ -250,7 +256,7 @@ const disabledDate = (current) => {
                              <div style={{display:"flex",justifyContent:"center",width:"100px"}}>
                                 <Spinner variant='dark' animation='border'/>
                              </div>:
-                            <button onClick={() => handleApplyLeave()} className='btn btn-primary mx-2'>Submit</button>}
+                            <button disabled={leaveDuration.length==0 ?true :false} onClick={() => handleApplyLeave()} className='btn btn-primary mx-2'>Submit</button>}
                         </div>
                     </div>
                 </CardBody>
