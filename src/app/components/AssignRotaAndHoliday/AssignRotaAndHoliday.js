@@ -13,7 +13,7 @@ useEffect(() => {
 }, [defaultValues])
 console.log(selectedItems,"selectedItem")
     const saveData = () => {
-        if(selectedItems==null){
+        if(selectedItems==null || selectedItems.length==0){
           return  toast.error(`Please select  ${title}`)
         }
         const fdata = new FormData();
@@ -76,7 +76,10 @@ console.log(selectedItems,"selectedItem")
                 <MultipleSelect
                 defaultValue={defaultValues}
                     options={list}
-                    handleChange={setSelectedItems}
+                    handleChange={(e)=>{
+                      console.log(e,"errr")
+                      setSelectedItems(e)
+                    }}
                     value={selectedItems}
                     multi={true}
                 />
