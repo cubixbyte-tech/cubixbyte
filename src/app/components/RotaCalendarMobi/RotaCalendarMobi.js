@@ -3577,6 +3577,17 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         setRevertModal(false);
       });
   };
+  function isDateRangeWithin(startDate1, endDate1, startDate2, endDate2) {
+    const start1 = new Date(startDate1);
+    const end1 = new Date(endDate1);
+    const start2 = new Date(startDate2);
+    const end2 = new Date(endDate2);
+    console.log(start1)
+    console.log(start2)
+    console.log(end1)
+    console.log(end2)
+    return (start1 >= start2 && end1 <= end2);
+}
   function areDatesInSameMonth(startDate, endDate) {
     const start = new Date(startDate);
     const end = new Date(endDate);
@@ -3607,7 +3618,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       console.log(configerEndDate,"new end date==>")
       console.log(validateEndDate,"already set end date=>>")
       // if(areDatesInSameMonth(startDate,endDate)){
-        if (configerEndDate !== validateEndDate || configerStartDate !== validateStartDate) {
+        // if (configerEndDate !== validateEndDate || configerStartDate !== validateStartDate) {
+          if(!isDateRangeWithin(startDate,endDate,validateStartDate,validateEndDate)){
           setValidateStartDate(configerStartDate);
           setValidateEndDate(configerEndDate);
           getRotaCalendar(configerStartDate, configerEndDate);
