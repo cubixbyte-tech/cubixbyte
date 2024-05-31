@@ -303,12 +303,89 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     getTemplates();
     getNext7Years();
     getAllTitle();
-    const [startDate, endDate] = getStartEndDateCurrentMonth(new Date());
+    // const [startDate, endDate] = getStartEndDateCurrentMonth(new Date());
+      const startDate = new Date();
+      const dayOfWeek = startDate.getDay();
+      startDate.setDate(startDate.getDate() - dayOfWeek);
 
-    setValidateStartDate(startDate.toISOString().split("T")[0]);
-    setValidateEndDate(endDate.toISOString().split("T")[0]);
+      const endDate = new Date();
+      endDate.setDate(endDate.getDate() + (6 - dayOfWeek));
+
+      const currentDate = new Date();
+      currentDate.setDate(currentDate.getDate() + 1);
+
+      const formattedDay =
+        currentDate.getDate() < 10
+          ? `0${currentDate.getDate()}`
+          : currentDate.getDate();
+
+      const formattedMonth =
+        currentDate.getMonth() + 1 < 10
+          ? `0${currentDate.getMonth() + 1}`
+          : currentDate.getMonth() + 1;
+
+      const formattedYear = currentDate.getFullYear();
+
+      const formattedDate = `${formattedYear}-${formattedMonth}-${formattedDay}`;
+      const finalEndDate = `${new Date(
+        endDate
+      ).getFullYear()}-${formattedMonth}-${
+        new Date(endDate).getDate() < 10
+          ? `0${new Date(endDate).getDate()}`
+          : new Date(endDate).getDate()
+      }`;
+     let adjusmetDate=
+        adjustedEndDate(formattedDate, finalEndDate)
+          .toISOString()
+          .slice(0, 10)
+      ;
+    // let adjusmetDate='2024-05-31'
+      const today = new Date();
+      const providedDate = new Date(adjusmetDate);
+      let startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+      let endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+      if (providedDate.getMonth() > today.getMonth() || providedDate.getFullYear() > today.getFullYear()) {
+        endOfMonth = new Date(providedDate.getFullYear(), providedDate.getMonth() + 1, 0);
+      }
+    
+      startOfMonth.setDate(startOfMonth.getDate() + 1);
+      endOfMonth.setDate(endOfMonth.getDate() + 1);
+    setValidateStartDate(startOfMonth.toISOString().split("T")[0]);
+    setValidateEndDate(endOfMonth.toISOString().split("T")[0]);
     gettingCurrentViewDates();
   }, []);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   const gettingCurrentViewDates = () => {
     if (type == "week") {
@@ -353,14 +430,14 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   };
 
   function getStartEndDateCurrentMonth(today) {
-    let startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
-    let endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0);
-
-    startOfMonth.setDate(startOfMonth.getDate() + 1);
-
-    endOfMonth.setDate(endOfMonth.getDate() + 1);
-
-    return [startOfMonth, endOfMonth];
+      let startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+      let endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+  
+      startOfMonth.setDate(startOfMonth.getDate() + 1);
+  
+      endOfMonth.setDate(endOfMonth.getDate() + 1);
+  
+      return [startOfMonth, endOfMonth];
   }
 
   useEffect(() => {
@@ -536,6 +613,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     return convertedString;
   };
   const getRotaCalendar = (start_date, end_date) => {
+    console.log(start_date,"testing start date")
     if (start_date != undefined) {
       setValidatingLoading(true);
     }
@@ -3499,6 +3577,13 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         setRevertModal(false);
       });
   };
+  function areDatesInSameMonth(startDate, endDate) {
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+  
+    // Check if the year and month are the same
+    return start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth();
+  }
   const formatThen = (dateStr) => {
     const parts = dateStr?.split("/");
     const formattedDate = `${parts[2]}-${parts[1]}-${parts[0]}`;
@@ -3512,14 +3597,27 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       const [startDate2, endDate2] = getStartEndDateCurrentMonth(
         new Date(endDate)
       );
+     
 
       const configerStartDate = startDate1.toISOString().split("T")[0];
       const configerEndDate = endDate2.toISOString().split("T")[0];
-      if (configerEndDate !== validateEndDate) {
-        setValidateStartDate(configerStartDate);
-        setValidateEndDate(configerEndDate);
-        getRotaCalendar(configerStartDate, configerEndDate);
-      }
+      // console.log(configerStartDate,"next start date")
+      // console.log(validateStartDate,"next start date=>>>")
+       
+      console.log(configerEndDate,"new end date==>")
+      console.log(validateEndDate,"already set end date=>>")
+      // if(areDatesInSameMonth(startDate,endDate)){
+        if (configerEndDate !== validateEndDate || configerStartDate !== validateStartDate) {
+          setValidateStartDate(configerStartDate);
+          setValidateEndDate(configerEndDate);
+          getRotaCalendar(configerStartDate, configerEndDate);
+        }
+      // }else{
+      //   setValidateStartDate(configerStartDate);
+      //   setValidateEndDate(configerEndDate);
+      //   getRotaCalendar(configerStartDate, configerEndDate);
+      // }
+      
     } else {
       const start = new Date(startDate);
       const formattedStartDate = start.toLocaleDateString("en-GB", {
