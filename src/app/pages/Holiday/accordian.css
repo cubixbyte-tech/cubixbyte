@@ -12,6 +12,7 @@
 }
 .opingClosing{
     font-size: 2rem;
+    color: red;
 }
 .myCustomBtns{
     border: none;
@@ -22,14 +23,42 @@
     margin: 0 !important;
     border-bottom: 0 !important;
    padding:10px 15px !important;
-    background-color: white !important;
+    background-color:#f1f6fa !important;
 }
 .my-custom-card-body{
-    border-top:1px solid lightgray !important;
+    background-color: #f9fdff;
+    /* border-top:1px solid lightgray !important; */
     padding-top: 0px !important;
 }
 .removingPaddingTop{
    padding-bottom: 2rem  !important;
    /* padding-left: 15px;
    padding-right: 15px; */
+}
+.each-leave-card{
+    padding-left: 40px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f4f8fb;
+    align-items: center;
+}
+
+.leaves-detail-eact{
+    margin-left: 50px;
+}
+.leaves-detail-eact>h6{
+    color: #427cb0;
+    font-weight: bolder;
+}
+.leaves-detail-eact-icons{
+position: absolute  ;
+right: 3%;
+}
+.leaves-detail-eact-icons>svg{
+    font-size: 1.5rem;
+    color: #427cb0;
+    margin-left: 10px;
+}
+.status-leaves{
+    border-radius: 20px !important;
 }

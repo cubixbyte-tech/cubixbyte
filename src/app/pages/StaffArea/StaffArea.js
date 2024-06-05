@@ -24,6 +24,7 @@ import { Table as Tabler } from 'react-bootstrap'
 import './styles.css'
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import Departments from '../Departments/Departments'
+import AreaAssignUsers from './AreaAssignUsers'
 
 
 
@@ -708,7 +709,7 @@ const StaffArea = () => {
         </form>
       </Modal>
 
-      <AssignUsers
+      <AreaAssignUsers
         permission={PremissionChecker(user, "staff_area.assign_user")}
         getassignUrl={`${baseUrl}/mgmt/staff-areas/${selectedObject.id}/assigned-users`}
         postassignUrl={`${baseUrl}/mgmt/staff-areas/${selectedObject.id}/assign-users`}

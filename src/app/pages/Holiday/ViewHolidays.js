@@ -24,6 +24,9 @@ import { PremissionChecker } from '../../../services/PremissionChecker';
 import { FaRegEdit } from "react-icons/fa";
 import { MdKeyboardArrowDown } from "react-icons/md";
 import { MdKeyboardArrowUp } from "react-icons/md";
+import { HiOutlineSun } from "react-icons/hi2";
+import { GoPencil } from "react-icons/go";
+import { RiDeleteBinLine } from "react-icons/ri";
 import "./accordian.css";
 
 
@@ -44,7 +47,10 @@ const ViewHolidays = () => {
   const [leaveTypes, setLeaveTypes] = useState([])
   const [editModel, setEditModel] = useState(false)
   const [activeAccordion, setActiveAccordion] = useState(null);
-
+  const [carriedForward,setCarriedForward]=useState("")
+  const [basicEntitle,setBasicEntitle]=useState("")
+  const [adjustment,setAdjustment]=useState("")
+  const [workingHours,setWorkingHours]=useState('')
   useEffect(() => {
     getStatus()
   }, [])
@@ -289,6 +295,9 @@ arr3.forEach((item)=>{
             const currentYear = new Date().getFullYear();
 
 const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year === currentYear.toString());
+setCarriedForward(currentYearObject?.rollback_leaves || 0)
+setBasicEntitle(currentYearObject?.hard_coded_total || 0)
+setAdjustment(currentYearObject?.adjustment_leaves || 0)
             setRemainingLeaves(currentYearObject)
             setApiRemaningLeaves(currentYearObject?.adjustment_leaves)
             //  setRemainingLeaves()
@@ -363,8 +372,59 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
     // Convert RGB to HEX
     return "#" + (g | (b << 8) | (r << 16)).toString(16).padStart(6, '0');
 }
+
+function formatDateRange(startDate, endDate) {
+  // Helper function to get the day of the week abbreviation
+  function getDayAbbreviation(date) {
+      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      return days[date.getDay()];
+  }
+  
+  // Helper function to get the month abbreviation
+  function getMonthAbbreviation(date) {
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      return months[date.getMonth()];
+  }
+  
+  // Helper function to parse date in DD/MM/YY format
+  function parseDate(dateString) {
+      const parts = dateString.split('/');
+      const day = parseInt(parts[0], 10);
+      const month = parseInt(parts[1], 10) - 1; // Months are zero-based in JavaScript
+      const year = 2000 + parseInt(parts[2], 10); // Assuming 20XX for YY format
+      return new Date(year, month, day);
+  }
+  
+  const start = parseDate(startDate);
+  const end = parseDate(endDate);
+  
+  // Format the start and end dates
+  const startDay = getDayAbbreviation(start);
+  const startDateFormatted = `${startDay} ${start.getDate()} ${getMonthAbbreviation(start)}`;
+  
+  const endDay = getDayAbbreviation(end);
+  const endDateFormatted = `${endDay} ${end.getDate()} ${getMonthAbbreviation(end)} ${end.getFullYear()}`;
+  
+  return `${startDateFormatted} - ${endDateFormatted}`;
+}
 console.log(remaingLeaves?.hard_coded_total,"is getting")
   const CustomerStatusCssClasses = ["info", "success", "danger", ""];
+  function convertDateFormat(dateString) {
+    // Split the input date string into parts
+    const [day, month, year] = dateString.split('/');
+
+    // Create a new date object
+    const date = new Date(`20${year}-${month}-${day}`);
+
+    // Array of weekday and month names
+    const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    // Format the date
+    const formattedDate = `${weekdays[date.getUTCDay()]} ${String(date.getUTCDate()).padStart(2, '0')} ${months[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+
+    return formattedDate;
+}
   return (
     <div>
       <Toaster />
@@ -452,7 +512,7 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
               </div>
             </div>
             <div className="card-body row p-0">
-              <div className='col-md-8 mt-3'>
+              <div className='col-md-8' style={{background:"white",padding:"10px 25px",border:"1px solid lightgray"}}>
 
               {
                   dataSearch2 ? dataSearch2.map((main, index) =>(
@@ -462,7 +522,7 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
                       <div className="" style={{width:"100%"}}>
                         <Card className="mb-3">
                           <Card.Header className='custom-my-header'>
-                            <div className="d-flex justify-content-between">
+                            {/* <div className="d-flex justify-content-between">
                               <p className="projectNameAcc">
                                 {main.year}
                               </p>
@@ -486,13 +546,38 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
                                   <MdKeyboardArrowDown className="opingClosing" />
                                 )}
                               </Accordion.Toggle>
+                            </div> */}
+                            <div className='d-flex '>
+                            <Accordion.Toggle
+                                className="myCustomBtns"
+                                eventKey={index}
+                                onClick={() =>{
+                                  setActiveAccordion(
+                                    activeAccordion === index ? null : index
+                                  )}
+                                }
+                              >
+                                {activeAccordion === index ? (
+                                  <MdKeyboardArrowUp className="opingClosing" />
+                                ) : (
+                                  <MdKeyboardArrowDown className="opingClosing" />
+                                )}
+                              </Accordion.Toggle>
+                              <p className="projectNameAcc">
+                                Absence history ({main?.data?.length || 0})
+                              </p>
+                              <div style={{position:"absolute",right:"35px"}}>
+                              <p className="projectNameAcc">
+                              {main.year}
+                              </p>
+                        </div>
                             </div>
                           </Card.Header>
                           <Accordion.Collapse eventKey={index}>
                             <div>
                             {main.data &&  main.data.map((item)=>(
                             <Card.Body className='my-custom-card-body'>
-                    <div className="row mainqui mt-5">
+                    {/* <div className="row mainqui mt-5">
                       <div className="col-lg-12 col-xxl-12 ">
                         <div className='row'>
                           <div className=" bg-white card-rounded col-md-12 removingPaddingTop">
@@ -531,7 +616,7 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
                               <div className="col px-8 py-6 mr-8">
                                 <div className="font-size-sm text-muted font-weight-bold">Name:</div>
                                 <div className="font-size-h6 font-weight-bolder  ml-5" style={{color:item?.type?.color || "black"}}>
-                                  {/* {item?.type?.name} */}
+                                  
                                   <span className={`label label-xl label-inline`} style={{color:item?.type?.color || "black",backgroundColor:lightenColor(item?.type?.color || "black",120)}}>{item?.type?.name}</span>
                                 </div>
                               </div>
@@ -539,7 +624,7 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
                                 <div className="font-size-sm text-muted font-weight-bold">Status:</div>
                                 <div className="font-size-h6 font-weight-bolder  ml-5">
                                 <span className={`label label-xl label-inline label-light-${CustomerStatusCssClasses[item.status=="PENDING" ? 0  :item.status=="APPROVED" ? 1 : 2]}`}>{item.status}</span>
-                                  {/* {item.status} */}
+                                  
                                 </div>
                               </div>
                             </div>
@@ -604,9 +689,54 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
 
 
                       </div>
-                    </div>
+                    </div> */}
                  
-                       
+                           <div className='each-leave-card d-flex'>
+                             <HiOutlineSun style={{fontSize:"2rem"}}/>
+                              <div className='leaves-detail-eact'>
+                                <h6>{item?.type?.name}</h6>
+                                <h5>{formatDateRange(item.start_date,item.end_date)}</h5>
+                                <p style={{color:"##6b6c6e"}}>{item.note}</p>
+                                <div>
+                                <span className={`label status-leaves label-xl label-inline label-light-${CustomerStatusCssClasses[item.status=="PENDING" ? 0  :item.status=="APPROVED" ? 1 : 2]}`}>{item.status}</span>
+                                <span className='mx-3' style={{color:"#acadaf"}}>on {convertDateFormat(item?.applied_on)} by {myUser?.first_name} {myUser?.last_name}</span>
+                                </div>
+                              </div>
+                              <div className='leaves-detail-eact-icons'>
+                              {
+                              PremissionChecker(user, "leave_application.action")
+                                ?
+                                <div className="card-toolbar">
+                                  <Dropdown className="dropdown-inline" alignRight>
+                                    <Dropdown.Toggle
+                                      id="dropdown-toggle-top"
+                                      as={DropdownCustomToggler}
+                                    >
+
+
+<GoPencil style={{color:"#427cb0",fontSize:"1.5rem"}}/>
+                                    </Dropdown.Toggle>
+                                    <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
+                                      <StatusDropdown
+                                        statusList={getstatus}
+                                        userId={id}
+                                        leaveApps={userLeaveApplications}
+                                        updateStatus={(arr) => setUserLeaveApplications(arr)}
+                                        reload={() => {
+                                          getLeavesApplications()
+                                          getLeaveDetails()
+                                          getTotalLeaves()
+                                        }}
+                                        item={item}
+                                        index={index}
+                                      />
+                                    </Dropdown.Menu>
+                                  </Dropdown>
+                                </div> : ''}
+                                
+                                {/* <RiDeleteBinLine/> */}
+                              </div>
+                           </div>
                     
                             </Card.Body>
                                ))}
@@ -626,7 +756,111 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
               
               </div>
               <div style={{ marginTop: -66 }} className="col-lg-4 col-xxl-4 col-md-4">
-                <div className="row userCardquri">
+              <div className="row userCardquri">
+                  <div className="col">
+                    <div
+
+                      className="d-flex rounded-top"
+                      style={{ height: "65px", minHeight: "65px", background: "#1e1e2d" }}
+                    >
+                         <div style={{position:"absolute",top:"20px",right:"35px"}}>
+                         <div
+                              className=''
+                              onClick={() => openEditModal()}
+                              style={{
+                                cursor: 'pointer',
+                              }}>
+                              <FaRegEdit style={{color:"white",fontSize:"1.5rem"}}/>
+                            </div>
+                        </div>
+                      <div className="d-flex align-items-center">
+                      <div className="symbol symbol-60 symbol-xxl-100 mr-5 align-self-start align-self-xxl-center">
+                        </div>
+                       
+                        <div>
+                          <div
+                            className="font-weight-bolder font-size-h5 text-light"
+                          >
+                            Holiday Details
+                          </div>
+                        </div>
+                       
+                      </div>
+                   
+
+                    </div>
+
+                    <div className="card-spacer bg-white rounded-bottom flex-grow-2">
+                      <div className="m-0">
+                        <div className="col px-8 py-2 rolequie">
+                          <div className='row'>
+                            <div className='col-md-10 font-size-h5 font-weight-bold'>
+                              Carried Forward
+                            </div>
+                            <div className='col-md-2 font-size-h5 font-weight-bold text-right'>
+                             {remaingLeaves?.rollback_leaves || 0}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="col px-8 py-2 rolequie">
+                          <div className='row'>
+                            <div className='col-md-10 font-size-h5 font-weight-bold'>
+                              Basic Holiday Entitlement
+                            </div>
+                            <div className='col-md-2 font-size-h5 font-weight-bold text-right'>
+                            {remaingLeaves?.hard_coded_total || 0 }
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="col px-8 py-2 rolequie">
+                          <div className='row'>
+                            <div className='col-md-10 font-size-h5 font-weight-bold'>
+                            Manual Adjustment
+                            </div>
+                            <div className='col-md-2 font-size-h5 font-weight-bold text-right'>
+                            {remaingLeaves?.adjustment_leaves || 0}
+                            </div>
+                          </div>
+                        </div>
+                        <hr/>
+                        <div className="col px-8 py-2 rolequie">
+                          <div className='row'>
+                            <div className='col-md-10 font-size-h5 font-weight-bolder'>
+                            Total Holidays
+                            </div>
+                            <div className='col-md-2 font-size-h5 font-weight-bolder text-right'>
+                             {remaingLeaves?.total_leaves || 0}
+                            </div>
+                          </div>
+                        </div>
+                        <hr/>
+                        <div className="col px-8 py-2 rolequie">
+                          <div className='row'>
+                            <div className='col-md-10 font-size-h5 font-weight-bold'>
+                             Used Holidays
+                            </div>
+                            <div className='col-md-2 font-size-h5 font-weight-bold text-right'>
+                            {remaingLeaves?.used_leaves || 0}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="col px-8 py-2 rolequie">
+                          <div className='row'>
+                            <div className='col-md-10 font-size-h5 font-weight-bold'>
+                             Remaining Holidays
+                            </div>
+                            <div className='col-md-2 font-size-h5 font-weight-bold text-right'>
+                            {remaingLeaves?.remaining_leaves || 0}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="row userCardquri mt-5">
                   <div className="col">
                     <div
 
@@ -658,7 +892,7 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
                             {myUser?.username}
                           </div>
                         </div>
-                        <div className="col px-8 py-0 rolequie mt-2">
+                        {/* <div className="col px-8 py-0 rolequie mt-2">
                           <div className="font-size-sm text-muted font-weight-bold">
                             Total Leaves
                           </div>
@@ -695,7 +929,7 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
                           <div className="font-size-h5 font-weight-bolder">
                             {remaingLeaves?.remaining_leaves}
                           </div>
-                        </div>
+                        </div> */}
 
 
 
@@ -740,6 +974,7 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
                     </div>
                   </div>
                 </div>
+               
                 {/* <div className='uperr-status-card'>
                   <div className='status-card'>
                     <div className='headingstatus'>
@@ -787,11 +1022,36 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
           <Modal.Title>Edit Remaining Leaves</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <input
+          <div className='row'>
+            {/* <div className='col-md-12'>
+              <label><b>Remaining Leaves</b></label>
+            <input
 
-            defaultValue={apiRemaningLeaves}
-            onChange={(e) => setApiRemaningLeaves(e.target.value)}
-            className='form-control' placeholder='Enter remaining leaves' />
+defaultValue={apiRemaningLeaves}
+onChange={(e) => setApiRemaningLeaves(e.target.value)}
+className='form-control' placeholder='Enter remaining leaves' />
+            </div> */}
+            <div className='col-md-12 mt-3'>
+              <label><b>Full Time Staff Entitlement</b></label>
+            <input
+            
+className='form-control' placeholder='Enter full time staff entitlement' />
+            </div>
+            <div className='col-md-12 mt-3'>
+              <label><b>Weekly Hours</b></label>
+            <input
+            disabled
+            value={myUser?.work_pattern?.total_weekly_working_hours}
+className='form-control' placeholder='Enter weekly hours' />
+            </div>
+            <div className='col-md-12 mt-3'>
+              <label><b>Basic Holiday Entitlement</b></label>
+            <input
+defaultValue={basicEntitle}
+onChange={(e) => setBasicEntitle(e.target.value)}
+className='form-control' placeholder='Enter basic holiday entitlement' />
+            </div>
+          </div>
         </Modal.Body>
         <Modal.Footer>
           <button onClick={() => updateHolidays()} className='btn btn-primary'>Update</button>
