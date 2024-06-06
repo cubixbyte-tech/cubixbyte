@@ -24,6 +24,9 @@ import { PremissionChecker } from '../../../services/PremissionChecker';
 import { FaRegEdit } from "react-icons/fa";
 import { MdKeyboardArrowDown } from "react-icons/md";
 import { MdKeyboardArrowUp } from "react-icons/md";
+import { HiOutlineSun } from "react-icons/hi2";
+import { GoPencil } from "react-icons/go";
+import { RiDeleteBinLine } from "react-icons/ri";
 import "./accordian.css";
 
 
@@ -44,7 +47,15 @@ const ViewHolidays = () => {
   const [leaveTypes, setLeaveTypes] = useState([])
   const [editModel, setEditModel] = useState(false)
   const [activeAccordion, setActiveAccordion] = useState(null);
-
+  const [carriedForward,setCarriedForward]=useState("")
+  const [basicEntitle,setBasicEntitle]=useState("")
+  const [adjustment,setAdjustment]=useState("")
+  const [workingHours,setWorkingHours]=useState('')
+  const [postAdjustment,setPostAdjustment]=useState('')
+  const [postWeeklyHours,setPostWeeklyHours]=useState('')
+  const [postStaffEntitlement,setPostStaffEntitlement]=useState('')
+  const [getLeavesLoading,setGetLeavesLoading]=useState(false)
+  const [postLoading,setPostLoading]=useState(false)
   useEffect(() => {
     getStatus()
   }, [])
@@ -85,6 +96,7 @@ const ViewHolidays = () => {
     getLeavesTypes()
     getTotalLeaves()
     getLeavesApplications()
+    getLeaves()
   }, [])
 
 
@@ -127,12 +139,13 @@ arr3.forEach((item)=>{
     }
   })
 })
-  console.log(arr3,"gheheheasj")
+  console.log(arr3,"finnaly i don it=>>>>>>>")
 
 
 
-
-        setUserLeaveApplications(arr3)
+const finnal=convertPayload(arr3)
+console.log(finnal,"finnaly i don it=>>>>>>>>>>>>>>>>")
+        setUserLeaveApplications(finnal)
         setLoading(false)
       }).catch(err => {
         setLoading(false)
@@ -140,7 +153,38 @@ arr3.forEach((item)=>{
       })
   }
 
-
+  function convertPayload(payload) {
+    return payload.map((item) => {
+      const leaveCounts = {};
+      const data = item.data;
+  
+      // Count occurrences of each leave type
+      data.forEach((entry) => {
+        const leaveType = entry.type.name;
+        if(entry.status=="APPROVED"){
+          if (leaveCounts[leaveType]) {
+            leaveCounts[leaveType]++;
+          } else {
+            leaveCounts[leaveType] = 1;
+          }
+        }
+    
+      });
+  
+      // Format types array
+      const types = Object.keys(leaveCounts).map((key) => {
+        const obj = {};
+        obj[key] = leaveCounts[key];
+        return obj;
+      });
+  
+      // Return the formatted object
+      return {
+        types: types,
+        ...item
+      };
+    });
+  }
 
 
 
@@ -289,6 +333,9 @@ arr3.forEach((item)=>{
             const currentYear = new Date().getFullYear();
 
 const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year === currentYear.toString());
+setCarriedForward(currentYearObject?.rollback_leaves || 0)
+setBasicEntitle(currentYearObject?.hard_coded_total || 0)
+setAdjustment(currentYearObject?.adjustment_leaves || 0)
             setRemainingLeaves(currentYearObject)
             setApiRemaningLeaves(currentYearObject?.adjustment_leaves)
             //  setRemainingLeaves()
@@ -296,6 +343,30 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
         }
       })
       .catch((err) => {
+        console.log("vehicle", err);
+      });
+  };
+  const getLeaves = async () => {
+    setGetLeavesLoading(true)
+    await fetch(`${baseUrl}/mgmt/user/${myUser.id}/remaining-leaves`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+    setGetLeavesLoading(false)
+        if (data.metadata) {
+          if (data.metadata.success) {
+           setPostAdjustment(data?.payload?.adjustment_leaves)
+           setPostWeeklyHours(data?.payload?.full_time_working_hours)
+           setPostStaffEntitlement(data?.payload?.full_time_staff_entitlement)
+          }
+        }
+      })
+      .catch((err) => {
+    setGetLeavesLoading(false)
         console.log("vehicle", err);
       });
   };
@@ -320,25 +391,38 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
 
 
   const updateHolidays = () => {
-    if(apiRemaningLeaves=='' || apiRemaningLeaves==undefined || apiRemaningLeaves==null){
+    if(postAdjustment =='' || postWeeklyHours=='' || postStaffEntitlement==''){
       return toast.error('Please enter remaining leaves')
     }
-    fetch(`${baseUrl}/mgmt/update/${myUser.id}/adjustment-leaves/${apiRemaningLeaves}`, {
-      method: 'GET',
+    setPostLoading(true)
+    const data={
+      adjustment_leaves:postAdjustment,
+      full_time_staff_entitlement:postStaffEntitlement,
+      full_time_working_hours:postWeeklyHours,
+    }
+    // fetch(`${baseUrl}/mgmt/update/${myUser.id}/adjustment-leaves/${apiRemaningLeaves}`, {
+    fetch(`${baseUrl}/mgmt/update/${myUser.id}/adjustment-leaves`, {
+      method: "POST",
       headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
-      }
+      },
+      body: JSON.stringify(data),
     }).then(res => res.json())
       .then((data) => {
+    setPostLoading(false)
         if (data.metadata.success) {
           toast.success("Remaining Leaves updated successfully")
           getTotalLeaves()
           getLeavesApplications()
+          getLeaves()
           setEditModel(false)
         } else if (!data.metadata.success) {
           toast.error(data.metadata.message)
         }
       }).catch(err => {
+    setPostLoading(false)
         console.log(err)
       })
   }
@@ -363,8 +447,59 @@ const currentYearObject = data.payload.remaining_leaves.find(obj => obj.year ===
     // Convert RGB to HEX
     return "#" + (g | (b << 8) | (r << 16)).toString(16).padStart(6, '0');
 }
+
+function formatDateRange(startDate, endDate) {
+  // Helper function to get the day of the week abbreviation
+  function getDayAbbreviation(date) {
+      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      return days[date.getDay()];
+  }
+  
+  // Helper function to get the month abbreviation
+  function getMonthAbbreviation(date) {
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      return months[date.getMonth()];
+  }
+  
+  // Helper function to parse date in DD/MM/YY format
+  function parseDate(dateString) {
+      const parts = dateString.split('/');
+      const day = parseInt(parts[0], 10);
+      const month = parseInt(parts[1], 10) - 1; // Months are zero-based in JavaScript
+      const year = 2000 + parseInt(parts[2], 10); // Assuming 20XX for YY format
+      return new Date(year, month, day);
+  }
+  
+  const start = parseDate(startDate);
+  const end = parseDate(endDate);
+  
+  // Format the start and end dates
+  const startDay = getDayAbbreviation(start);
+  const startDateFormatted = `${startDay} ${start.getDate()} ${getMonthAbbreviation(start)}`;
+  
+  const endDay = getDayAbbreviation(end);
+  const endDateFormatted = `${endDay} ${end.getDate()} ${getMonthAbbreviation(end)} ${end.getFullYear()}`;
+  
+  return `${startDateFormatted} - ${endDateFormatted}`;
+}
 console.log(remaingLeaves?.hard_coded_total,"is getting")
   const CustomerStatusCssClasses = ["info", "success", "danger", ""];
+  function convertDateFormat(dateString) {
+    // Split the input date string into parts
+    const [day, month, year] = dateString.split('/');
+
+    // Create a new date object
+    const date = new Date(`20${year}-${month}-${day}`);
+
+    // Array of weekday and month names
+    const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    // Format the date
+    const formattedDate = `${weekdays[date.getUTCDay()]} ${String(date.getUTCDate()).padStart(2, '0')} ${months[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+
+    return formattedDate;
+}
   return (
     <div>
       <Toaster />
@@ -452,7 +587,7 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
               </div>
             </div>
             <div className="card-body row p-0">
-              <div className='col-md-8 mt-3'>
+              <div className='col-md-8' style={{background:"white",padding:"10px 25px",border:"1px solid lightgray"}}>
 
               {
                   dataSearch2 ? dataSearch2.map((main, index) =>(
@@ -462,7 +597,7 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
                       <div className="" style={{width:"100%"}}>
                         <Card className="mb-3">
                           <Card.Header className='custom-my-header'>
-                            <div className="d-flex justify-content-between">
+                            {/* <div className="d-flex justify-content-between">
                               <p className="projectNameAcc">
                                 {main.year}
                               </p>
@@ -486,13 +621,55 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
                                   <MdKeyboardArrowDown className="opingClosing" />
                                 )}
                               </Accordion.Toggle>
+                            </div> */}
+                            <div className='d-flex '>
+                            <Accordion.Toggle
+                                className="myCustomBtns"
+                                eventKey={index}
+                                onClick={() =>{
+                                  setActiveAccordion(
+                                    activeAccordion === index ? null : index
+                                  )}
+                                }
+                              >
+                                {activeAccordion === index ? (
+                                  <MdKeyboardArrowUp className="opingClosing" />
+                                ) : (
+                                  <MdKeyboardArrowDown className="opingClosing" />
+                                )}
+                              </Accordion.Toggle>
+                              <div className='d-flex'>
+                              <p className="projectNameAcc">
+                                Absence history ({main?.data?.length || 0})
+                              </p>
+                              
+      {main?.types?.map((item, index) => (
+          Object.keys(item).map((key) => (
+            <p className="projectNameAcc">{key} : {item[key]}</p>
+          ))
+      ))}
+    
+                       {/* {       main?.types?.forEach(item => {
+    for (const key in item) {
+        if (item.hasOwnProperty(key)) {
+          return  <p>{key} : {item[key]}</p>
+        }
+    }
+})} */}
+                              </div>
+                              
+                              <div style={{position:"absolute",right:"35px"}}>
+                              <p className="projectNameAcc">
+                              {main.year}
+                              </p>
+                        </div>
                             </div>
                           </Card.Header>
                           <Accordion.Collapse eventKey={index}>
                             <div>
                             {main.data &&  main.data.map((item)=>(
                             <Card.Body className='my-custom-card-body'>
-                    <div className="row mainqui mt-5">
+                    {/* <div className="row mainqui mt-5">
                       <div className="col-lg-12 col-xxl-12 ">
                         <div className='row'>
                           <div className=" bg-white card-rounded col-md-12 removingPaddingTop">
@@ -531,7 +708,7 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
                               <div className="col px-8 py-6 mr-8">
                                 <div className="font-size-sm text-muted font-weight-bold">Name:</div>
                                 <div className="font-size-h6 font-weight-bolder  ml-5" style={{color:item?.type?.color || "black"}}>
-                                  {/* {item?.type?.name} */}
+                                  
                                   <span className={`label label-xl label-inline`} style={{color:item?.type?.color || "black",backgroundColor:lightenColor(item?.type?.color || "black",120)}}>{item?.type?.name}</span>
                                 </div>
                               </div>
@@ -539,7 +716,7 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
                                 <div className="font-size-sm text-muted font-weight-bold">Status:</div>
                                 <div className="font-size-h6 font-weight-bolder  ml-5">
                                 <span className={`label label-xl label-inline label-light-${CustomerStatusCssClasses[item.status=="PENDING" ? 0  :item.status=="APPROVED" ? 1 : 2]}`}>{item.status}</span>
-                                  {/* {item.status} */}
+                                  
                                 </div>
                               </div>
                             </div>
@@ -604,9 +781,54 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
 
 
                       </div>
-                    </div>
+                    </div> */}
                  
-                       
+                           <div className='each-leave-card d-flex'>
+                             <HiOutlineSun style={{fontSize:"2rem"}}/>
+                              <div className='leaves-detail-eact'>
+                                <h6>{item?.type?.name}</h6>
+                                <h5>{formatDateRange(item.start_date,item.end_date)}</h5>
+                                <p style={{color:"##6b6c6e"}}>{item.note}</p>
+                                <div>
+                                <span className={`label status-leaves label-xl label-inline label-light-${CustomerStatusCssClasses[item.status=="PENDING" ? 0  :item.status=="APPROVED" ? 1 : 2]}`}>{item.status}</span>
+                                <span className='mx-3' style={{color:"#acadaf"}}>on {convertDateFormat(item?.applied_on)} by {myUser?.first_name} {myUser?.last_name}</span>
+                                </div>
+                              </div>
+                              <div className='leaves-detail-eact-icons'>
+                              {
+                              PremissionChecker(user, "leave_application.action")
+                                ?
+                                <div className="card-toolbar">
+                                  <Dropdown className="dropdown-inline" alignRight>
+                                    <Dropdown.Toggle
+                                      id="dropdown-toggle-top"
+                                      as={DropdownCustomToggler}
+                                    >
+
+
+<GoPencil style={{color:"#427cb0",fontSize:"1.5rem"}}/>
+                                    </Dropdown.Toggle>
+                                    <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
+                                      <StatusDropdown
+                                        statusList={getstatus}
+                                        userId={id}
+                                        leaveApps={userLeaveApplications}
+                                        updateStatus={(arr) => setUserLeaveApplications(arr)}
+                                        reload={() => {
+                                          getLeavesApplications()
+                                          getLeaveDetails()
+                                          getTotalLeaves()
+                                        }}
+                                        item={item}
+                                        index={index}
+                                      />
+                                    </Dropdown.Menu>
+                                  </Dropdown>
+                                </div> : ''}
+                                
+                                {/* <RiDeleteBinLine/> */}
+                              </div>
+                           </div>
                     
                             </Card.Body>
                                ))}
@@ -626,7 +848,111 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
               
               </div>
               <div style={{ marginTop: -66 }} className="col-lg-4 col-xxl-4 col-md-4">
-                <div className="row userCardquri">
+              <div className="row userCardquri">
+                  <div className="col">
+                    <div
+
+                      className="d-flex rounded-top"
+                      style={{ height: "65px", minHeight: "65px", background: "#1e1e2d" }}
+                    >
+                         <div style={{position:"absolute",top:"20px",right:"35px"}}>
+                         <div
+                              className=''
+                              onClick={() => openEditModal()}
+                              style={{
+                                cursor: 'pointer',
+                              }}>
+                              <FaRegEdit style={{color:"white",fontSize:"1.5rem"}}/>
+                            </div>
+                        </div>
+                      <div className="d-flex align-items-center">
+                      <div className="symbol symbol-60 symbol-xxl-100 mr-5 align-self-start align-self-xxl-center">
+                        </div>
+                       
+                        <div>
+                          <div
+                            className="font-weight-bolder font-size-h5 text-light"
+                          >
+                            Holiday Details
+                          </div>
+                        </div>
+                       
+                      </div>
+                   
+
+                    </div>
+
+                    <div className="card-spacer bg-white rounded-bottom flex-grow-2">
+                      <div className="m-0">
+                        <div className="col px-8 py-2 rolequie">
+                          <div className='row'>
+                            <div className='col-md-10 font-size-h5 font-weight-bold'>
+                              Carried Forward
+                            </div>
+                            <div className='col-md-2 font-size-h5 font-weight-bold text-right'>
+                             {remaingLeaves?.rollback_leaves || 0}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="col px-8 py-2 rolequie">
+                          <div className='row'>
+                            <div className='col-md-10 font-size-h5 font-weight-bold'>
+                              Basic Holiday Entitlement
+                            </div>
+                            <div className='col-md-2 font-size-h5 font-weight-bold text-right'>
+                            {remaingLeaves?.hard_coded_total || 0 }
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="col px-8 py-2 rolequie">
+                          <div className='row'>
+                            <div className='col-md-10 font-size-h5 font-weight-bold'>
+                            Manual Adjustment
+                            </div>
+                            <div className='col-md-2 font-size-h5 font-weight-bold text-right'>
+                            {remaingLeaves?.adjustment_leaves || 0}
+                            </div>
+                          </div>
+                        </div>
+                        <hr/>
+                        <div className="col px-8 py-2 rolequie">
+                          <div className='row'>
+                            <div className='col-md-10 font-size-h5 font-weight-bolder'>
+                            Total Holidays
+                            </div>
+                            <div className='col-md-2 font-size-h5 font-weight-bolder text-right'>
+                             {remaingLeaves?.total_leaves || 0}
+                            </div>
+                          </div>
+                        </div>
+                        <hr/>
+                        <div className="col px-8 py-2 rolequie">
+                          <div className='row'>
+                            <div className='col-md-10 font-size-h5 font-weight-bold'>
+                             Used Holidays
+                            </div>
+                            <div className='col-md-2 font-size-h5 font-weight-bold text-right'>
+                            {remaingLeaves?.used_leaves || 0}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="col px-8 py-2 rolequie">
+                          <div className='row'>
+                            <div className='col-md-10 font-size-h5 font-weight-bold'>
+                             Remaining Holidays
+                            </div>
+                            <div className='col-md-2 font-size-h5 font-weight-bold text-right'>
+                            {remaingLeaves?.remaining_leaves || 0}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="row userCardquri mt-5">
                   <div className="col">
                     <div
 
@@ -658,7 +984,7 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
                             {myUser?.username}
                           </div>
                         </div>
-                        <div className="col px-8 py-0 rolequie mt-2">
+                        {/* <div className="col px-8 py-0 rolequie mt-2">
                           <div className="font-size-sm text-muted font-weight-bold">
                             Total Leaves
                           </div>
@@ -695,7 +1021,7 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
                           <div className="font-size-h5 font-weight-bolder">
                             {remaingLeaves?.remaining_leaves}
                           </div>
-                        </div>
+                        </div> */}
 
 
 
@@ -740,6 +1066,7 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
                     </div>
                   </div>
                 </div>
+               
                 {/* <div className='uperr-status-card'>
                   <div className='status-card'>
                     <div className='headingstatus'>
@@ -785,16 +1112,52 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
       >
         <Modal.Header closeButton>
           <Modal.Title>Edit Remaining Leaves</Modal.Title>
+         {getLeavesLoading ? 
+           <div style={{position:"absolute",right:"20px"}}>
+           <Spinner animation="border" />
+         </div> :
+         <button onClick={getLeaves} style={{position:"absolute",right:"20px"}} className='btn btn-primary'>Reset</button>}
         </Modal.Header>
         <Modal.Body>
-          <input
+          <div className='row'>
+            {/* <div className='col-md-12'>
+              <label><b>Remaining Leaves</b></label>
+            <input
 
-            defaultValue={apiRemaningLeaves}
-            onChange={(e) => setApiRemaningLeaves(e.target.value)}
-            className='form-control' placeholder='Enter remaining leaves' />
+defaultValue={apiRemaningLeaves}
+onChange={(e) => setApiRemaningLeaves(e.target.value)}
+className='form-control' placeholder='Enter remaining leaves' />
+            </div> */}
+            <div className='col-md-12 mt-3'>
+              <label><b>Full Time Staff Entitlement</b></label>
+            <input
+                value={postStaffEntitlement}
+                onChange={(e) => setPostStaffEntitlement(e.target.value)}
+className='form-control' placeholder='Enter full time staff entitlement' />
+            </div>
+            <div className='col-md-12 mt-3'>
+              <label><b>Weekly Hours</b></label>
+            <input
+            value={postWeeklyHours}
+onChange={(e) => setPostWeeklyHours(e.target.value)}
+className='form-control' placeholder='Enter weekly hours' />
+            </div>
+            <div className='col-md-12 mt-3'>
+              <label><b>Manual Adjustment</b></label>
+            <input
+defaultValue={postAdjustment}
+onChange={(e) => setPostAdjustment(e.target.value)}
+className='form-control' placeholder='Enter manual adjustment' />
+            </div>
+          </div>
         </Modal.Body>
         <Modal.Footer>
-          <button onClick={() => updateHolidays()} className='btn btn-primary'>Update</button>
+          {
+            postLoading ? 
+            <div className="d-flex align-items-center justify-content-center mr-4">
+            <Spinner animation="border" />
+          </div>:
+            <button onClick={() => updateHolidays()} className='btn btn-primary'>Update</button>}
           <button onClick={() => setEditModel(false)} className='btn btn-danger'>Close</button>
         </Modal.Footer>
       </Modal>
