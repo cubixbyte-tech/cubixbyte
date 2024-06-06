@@ -36,8 +36,10 @@ export function HolidayTypes() {
   const [list, setList] = useState([])
   const [selectedId, setSelectedId] = useState("")
   const [leaves, setleaves] = useState('')
-
+const [entitlementModal,setEntitlementModal]=useState(false)
   const [leaveModal, setleaveModal] = useState(false)
+  const [workingHours,setWorkingHours]=useState('')
+  const [staffEntitlement,setStaffEntitlement]=useState('')
 
 
   ////for pagination
@@ -52,6 +54,7 @@ export function HolidayTypes() {
 
   useEffect(() => {
     getHoliDaysTypes();
+    getEntitlement()
   }, []);
   const param = useParams()
   const getHoliDaysTypes = () => {
@@ -85,6 +88,33 @@ export function HolidayTypes() {
       })
       .catch((err) => {
         setloading(false);
+        console.log(err);
+      });
+  };
+
+
+  const getEntitlement = () => {
+    fetch(`${baseUrl}/mgmt/leave-settings`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+
+      .then((data) => {
+
+        console.log("List", data.payload);
+        if (data.metadata.success) {
+          if (data.payload) {
+            setWorkingHours(data?.payload?.full_time_working_hours)
+            setStaffEntitlement(data?.payload?.full_time_staff_entitlement)
+          }
+        }
+
+      })
+      .catch((err) => {
+
         console.log(err);
       });
   };
@@ -203,6 +233,45 @@ export function HolidayTypes() {
       })
   }
 
+  const updateEntitlement=()=>{
+    if(workingHours ==''){
+     return toast.error('Please enter full time working hours')
+    }
+    if(staffEntitlement==''){
+     return toast.error('Please enter full time staff entitlement')
+    }
+    setloading(true)
+    const data = {
+      full_time_staff_entitlement: staffEntitlement,
+      full_time_working_hours:workingHours
+    }
+
+    fetch(`${baseUrl}/mgmt/leave-settings`, {
+      method: 'POST',
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+      body: JSON.stringify(data)
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.metadata.success) {
+          toast.success('Updated Successfully')
+          setEntitlementModal(false)
+          getEntitlement()
+          setloading(false)
+        }
+        // setsettingObj(data.payload)
+      })
+      .catch(err => {
+        console.log(err)
+        setloading(false)
+
+      })
+  }
+
 
   return (
     <>
@@ -210,6 +279,15 @@ export function HolidayTypes() {
       <Card>
         <CardHeader title="Holidays Settings">
           <CardHeaderToolbar>
+          <button
+                  type="button"
+                  className="btn btn-primary mx-2"
+                  onClick={() => {
+                   setEntitlementModal(true)
+                  }}
+                >
+                  Holiday Entitlement
+                </button>
             {
               PremissionChecker(user, "leave_type.create") ?
                 <button
@@ -225,6 +303,7 @@ export function HolidayTypes() {
                 :
                 null
             }
+              
             {/* <button
               type="button"
               className="btn btn-primary ml-2"
@@ -321,6 +400,69 @@ export function HolidayTypes() {
 
                 <button
                   onClick={() => updateSettings()}
+                  className='btn btn-primary'>
+                  Update
+                </button>
+
+              </>
+          }
+        </Modal.Footer>
+      </Modal>
+
+
+
+
+
+
+
+      <Modal
+        onHide={() => setEntitlementModal(false)}
+        show={entitlementModal}>
+        <Modal.Header>
+          <Modal.Title>Holiday Entitlement</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+        <div className="row">
+           <div className="col-md-12">
+            <label><b>Full Time Working Hours</b></label>
+            <input
+            type="number"
+            className='form-control'
+            placeholder={`Enter Full Time Working Hours`}
+            defaultValue={workingHours}
+
+            onChange={(e) => setWorkingHours(e.target.value)}
+          />
+           </div>
+           <div className="col-md-12 mt-5">
+            <label><b>Full Time Staff Entitlement</b></label>
+            <input
+            type="number"
+            className='form-control'
+            placeholder={`Enter Full Time Staff Entitlement`}
+            defaultValue={staffEntitlement}
+            onChange={(e) => setStaffEntitlement(e.target.value)}
+          />
+           </div>
+        </div>
+         
+
+
+        </Modal.Body>
+        <Modal.Footer>
+          {
+            loading ?
+              <Spinner color='green' animation='border' />
+              : <>
+
+                <button
+                  onClick={() => setEntitlementModal(false)}
+                  className='btn btn-danger'>
+                  Cancel
+                </button>
+
+                <button
+                  onClick={() => updateEntitlement()}
                   className='btn btn-primary'>
                   Update
                 </button>

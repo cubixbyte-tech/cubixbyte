@@ -51,6 +51,11 @@ const ViewHolidays = () => {
   const [basicEntitle,setBasicEntitle]=useState("")
   const [adjustment,setAdjustment]=useState("")
   const [workingHours,setWorkingHours]=useState('')
+  const [postAdjustment,setPostAdjustment]=useState('')
+  const [postWeeklyHours,setPostWeeklyHours]=useState('')
+  const [postStaffEntitlement,setPostStaffEntitlement]=useState('')
+  const [getLeavesLoading,setGetLeavesLoading]=useState(false)
+  const [postLoading,setPostLoading]=useState(false)
   useEffect(() => {
     getStatus()
   }, [])
@@ -91,6 +96,7 @@ const ViewHolidays = () => {
     getLeavesTypes()
     getTotalLeaves()
     getLeavesApplications()
+    getLeaves()
   }, [])
 
 
@@ -133,12 +139,13 @@ arr3.forEach((item)=>{
     }
   })
 })
-  console.log(arr3,"gheheheasj")
+  console.log(arr3,"finnaly i don it=>>>>>>>")
 
 
 
-
-        setUserLeaveApplications(arr3)
+const finnal=convertPayload(arr3)
+console.log(finnal,"finnaly i don it=>>>>>>>>>>>>>>>>")
+        setUserLeaveApplications(finnal)
         setLoading(false)
       }).catch(err => {
         setLoading(false)
@@ -146,7 +153,38 @@ arr3.forEach((item)=>{
       })
   }
 
-
+  function convertPayload(payload) {
+    return payload.map((item) => {
+      const leaveCounts = {};
+      const data = item.data;
+  
+      // Count occurrences of each leave type
+      data.forEach((entry) => {
+        const leaveType = entry.type.name;
+        if(entry.status=="APPROVED"){
+          if (leaveCounts[leaveType]) {
+            leaveCounts[leaveType]++;
+          } else {
+            leaveCounts[leaveType] = 1;
+          }
+        }
+    
+      });
+  
+      // Format types array
+      const types = Object.keys(leaveCounts).map((key) => {
+        const obj = {};
+        obj[key] = leaveCounts[key];
+        return obj;
+      });
+  
+      // Return the formatted object
+      return {
+        types: types,
+        ...item
+      };
+    });
+  }
 
 
 
@@ -308,6 +346,30 @@ setAdjustment(currentYearObject?.adjustment_leaves || 0)
         console.log("vehicle", err);
       });
   };
+  const getLeaves = async () => {
+    setGetLeavesLoading(true)
+    await fetch(`${baseUrl}/mgmt/user/${myUser.id}/remaining-leaves`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+    setGetLeavesLoading(false)
+        if (data.metadata) {
+          if (data.metadata.success) {
+           setPostAdjustment(data?.payload?.adjustment_leaves)
+           setPostWeeklyHours(data?.payload?.full_time_working_hours)
+           setPostStaffEntitlement(data?.payload?.full_time_staff_entitlement)
+          }
+        }
+      })
+      .catch((err) => {
+    setGetLeavesLoading(false)
+        console.log("vehicle", err);
+      });
+  };
   const dateFormatChanger = (inputDate) => {
     const parts = inputDate?.split("-");
     const formattedDate = `${parts[2]}/${parts[1]}/${parts[0]}`;
@@ -329,25 +391,38 @@ setAdjustment(currentYearObject?.adjustment_leaves || 0)
 
 
   const updateHolidays = () => {
-    if(apiRemaningLeaves=='' || apiRemaningLeaves==undefined || apiRemaningLeaves==null){
+    if(postAdjustment =='' || postWeeklyHours=='' || postStaffEntitlement==''){
       return toast.error('Please enter remaining leaves')
     }
-    fetch(`${baseUrl}/mgmt/update/${myUser.id}/adjustment-leaves/${apiRemaningLeaves}`, {
-      method: 'GET',
+    setPostLoading(true)
+    const data={
+      adjustment_leaves:postAdjustment,
+      full_time_staff_entitlement:postStaffEntitlement,
+      full_time_working_hours:postWeeklyHours,
+    }
+    // fetch(`${baseUrl}/mgmt/update/${myUser.id}/adjustment-leaves/${apiRemaningLeaves}`, {
+    fetch(`${baseUrl}/mgmt/update/${myUser.id}/adjustment-leaves`, {
+      method: "POST",
       headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
-      }
+      },
+      body: JSON.stringify(data),
     }).then(res => res.json())
       .then((data) => {
+    setPostLoading(false)
         if (data.metadata.success) {
           toast.success("Remaining Leaves updated successfully")
           getTotalLeaves()
           getLeavesApplications()
+          getLeaves()
           setEditModel(false)
         } else if (!data.metadata.success) {
           toast.error(data.metadata.message)
         }
       }).catch(err => {
+    setPostLoading(false)
         console.log(err)
       })
   }
@@ -563,9 +638,26 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
                                   <MdKeyboardArrowDown className="opingClosing" />
                                 )}
                               </Accordion.Toggle>
+                              <div className='d-flex'>
                               <p className="projectNameAcc">
                                 Absence history ({main?.data?.length || 0})
                               </p>
+                              
+      {main?.types?.map((item, index) => (
+          Object.keys(item).map((key) => (
+            <p className="projectNameAcc">{key} : {item[key]}</p>
+          ))
+      ))}
+    
+                       {/* {       main?.types?.forEach(item => {
+    for (const key in item) {
+        if (item.hasOwnProperty(key)) {
+          return  <p>{key} : {item[key]}</p>
+        }
+    }
+})} */}
+                              </div>
+                              
                               <div style={{position:"absolute",right:"35px"}}>
                               <p className="projectNameAcc">
                               {main.year}
@@ -1020,6 +1112,11 @@ console.log(remaingLeaves?.hard_coded_total,"is getting")
       >
         <Modal.Header closeButton>
           <Modal.Title>Edit Remaining Leaves</Modal.Title>
+         {getLeavesLoading ? 
+           <div style={{position:"absolute",right:"20px"}}>
+           <Spinner animation="border" />
+         </div> :
+         <button onClick={getLeaves} style={{position:"absolute",right:"20px"}} className='btn btn-primary'>Reset</button>}
         </Modal.Header>
         <Modal.Body>
           <div className='row'>
@@ -1034,27 +1131,33 @@ className='form-control' placeholder='Enter remaining leaves' />
             <div className='col-md-12 mt-3'>
               <label><b>Full Time Staff Entitlement</b></label>
             <input
-            
+                value={postStaffEntitlement}
+                onChange={(e) => setPostStaffEntitlement(e.target.value)}
 className='form-control' placeholder='Enter full time staff entitlement' />
             </div>
             <div className='col-md-12 mt-3'>
               <label><b>Weekly Hours</b></label>
             <input
-            disabled
-            value={myUser?.work_pattern?.total_weekly_working_hours}
+            value={postWeeklyHours}
+onChange={(e) => setPostWeeklyHours(e.target.value)}
 className='form-control' placeholder='Enter weekly hours' />
             </div>
             <div className='col-md-12 mt-3'>
-              <label><b>Basic Holiday Entitlement</b></label>
+              <label><b>Manual Adjustment</b></label>
             <input
-defaultValue={basicEntitle}
-onChange={(e) => setBasicEntitle(e.target.value)}
-className='form-control' placeholder='Enter basic holiday entitlement' />
+defaultValue={postAdjustment}
+onChange={(e) => setPostAdjustment(e.target.value)}
+className='form-control' placeholder='Enter manual adjustment' />
             </div>
           </div>
         </Modal.Body>
         <Modal.Footer>
-          <button onClick={() => updateHolidays()} className='btn btn-primary'>Update</button>
+          {
+            postLoading ? 
+            <div className="d-flex align-items-center justify-content-center mr-4">
+            <Spinner animation="border" />
+          </div>:
+            <button onClick={() => updateHolidays()} className='btn btn-primary'>Update</button>}
           <button onClick={() => setEditModel(false)} className='btn btn-danger'>Close</button>
         </Modal.Footer>
       </Modal>
