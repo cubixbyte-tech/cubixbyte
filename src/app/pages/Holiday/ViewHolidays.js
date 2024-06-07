@@ -86,7 +86,7 @@ const ViewHolidays = () => {
 
   const [remaingLeaves, setRemainingLeaves] = useState()
  const [apiRemaningLeaves,setApiRemaningLeaves]=useState("")
-
+const [postCarried,setPostCarried]=useState('')
 
   console.log(myUser, 'here we go')
 
@@ -359,9 +359,10 @@ setAdjustment(currentYearObject?.adjustment_leaves || 0)
     setGetLeavesLoading(false)
         if (data.metadata) {
           if (data.metadata.success) {
-           setPostAdjustment(data?.payload?.adjustment_leaves)
-           setPostWeeklyHours(data?.payload?.full_time_working_hours)
-           setPostStaffEntitlement(data?.payload?.full_time_staff_entitlement)
+           setPostAdjustment(data?.payload?.remaining_leave_calculator?.adjustment_leaves)
+           setPostWeeklyHours(data?.payload?.user_work_pattern_hours)
+           setPostStaffEntitlement(data?.payload?.remaining_leave_calculator?.full_time_staff_entitlement)
+           setPostCarried(data?.payload?.remaining_leave_calculator?.rollback_leaves)
           }
         }
       })
@@ -391,14 +392,19 @@ setAdjustment(currentYearObject?.adjustment_leaves || 0)
 
 
   const updateHolidays = () => {
+    console.log(postCarried,"hdhsfhsdhf")
     if(postAdjustment =='' || postWeeklyHours=='' || postStaffEntitlement==''){
-      return toast.error('Please enter remaining leaves')
+      return toast.error('Please enter all fields')
+    }
+    if(postCarried=="" && postCarried !=0){
+      return toast.error('Please enter carried forward')
     }
     setPostLoading(true)
     const data={
       adjustment_leaves:postAdjustment,
       full_time_staff_entitlement:postStaffEntitlement,
-      full_time_working_hours:postWeeklyHours,
+      user_work_pattern_hours:postWeeklyHours,
+      rollback_leaves:postCarried,
     }
     // fetch(`${baseUrl}/mgmt/update/${myUser.id}/adjustment-leaves/${apiRemaningLeaves}`, {
     fetch(`${baseUrl}/mgmt/update/${myUser.id}/adjustment-leaves`, {
@@ -418,8 +424,23 @@ setAdjustment(currentYearObject?.adjustment_leaves || 0)
           getLeavesApplications()
           getLeaves()
           setEditModel(false)
-        } else if (!data.metadata.success) {
-          toast.error(data.metadata.message)
+        }else if (!data.metadata.success) {
+          if (toString.call(data.metadata.message) == "[object Object]") {
+            const errorMessageArray = Object.values(
+              data.metadata.message
+            ).flatMap((messages) => messages);
+            errorMessageArray.forEach((message) => {
+              toast.error(message);
+            });
+          } else if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(data.metadata.message);
+          }
+        } else {
+          toast.error("Unknown error :(");
         }
       }).catch(err => {
     setPostLoading(false)
@@ -1145,9 +1166,16 @@ className='form-control' placeholder='Enter weekly hours' />
             <div className='col-md-12 mt-3'>
               <label><b>Manual Adjustment</b></label>
             <input
-defaultValue={postAdjustment}
+value={postAdjustment}
 onChange={(e) => setPostAdjustment(e.target.value)}
 className='form-control' placeholder='Enter manual adjustment' />
+            </div>
+            <div className='col-md-12 mt-3'>
+              <label><b>Carried Forward</b></label>
+            <input
+value={postCarried}
+onChange={(e) => setPostCarried(e.target.value)}
+className='form-control' placeholder='Enter carried forward' />
             </div>
           </div>
         </Modal.Body>
