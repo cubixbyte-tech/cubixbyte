@@ -396,6 +396,9 @@ setAdjustment(currentYearObject?.adjustment_leaves || 0)
     if(postAdjustment =='' || postWeeklyHours=='' || postStaffEntitlement==''){
       return toast.error('Please enter all fields')
     }
+    if(postCarried=="" && postCarried !=0){
+      return toast.error('Please enter carried forward')
+    }
     setPostLoading(true)
     const data={
       adjustment_leaves:postAdjustment,
