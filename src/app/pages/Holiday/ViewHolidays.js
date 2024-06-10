@@ -392,15 +392,14 @@ const ViewHolidays = () => {
   const updateHolidays = () => {
     console.log(postCarried, "hdhsfhsdhf");
     if (
-      postAdjustment == "" ||
-      postWeeklyHours == "" ||
-      postStaffEntitlement == ""
+      (postAdjustment === "" || postAdjustment === null || postAdjustment === undefined) ||
+      (postWeeklyHours === "" || postWeeklyHours === null || postWeeklyHours === undefined) ||
+      (postStaffEntitlement === "" || postStaffEntitlement === null || postStaffEntitlement === undefined) ||
+      (postCarried === "" || postCarried === null || postCarried === undefined)
     ) {
       return toast.error("Please enter all fields");
     }
-    if (postCarried == "" && postCarried != 0) {
-      return toast.error("Please enter carried forward");
-    }
+   
     setPostLoading(true);
     const data = {
       adjustment_leaves: postAdjustment,
