@@ -6,6 +6,7 @@ import { baseUrl } from '../../../services/config';
 import { Checkbox, Divider } from 'antd';
 import { useSelector } from 'react-redux';
 import AreaFileFolderAssign from './AreaFileFolderAssign';
+import { FormControlLabel, Switch } from '@material-ui/core';
 
 
 
@@ -22,7 +23,8 @@ const AreaAssignUsers = ({
     refresh,
     getassignUrl,
     postassignUrl,
-    permission
+    permission,
+    selectedObject
 }) => {
 
     console.log(rotaId, "id")
@@ -46,6 +48,7 @@ const AreaAssignUsers = ({
     const [checkedList, setCheckedList] = useState(defaultCheckedList);
     const [indeterminate, setIndeterminate] = useState(true);
     const [checkAll, setCheckAll] = useState(false);
+    const [allPermissions,setAllPermissions]=useState(false)
 
     const onChange = (list) => {
         setCheckedList(list);
@@ -95,6 +98,7 @@ const AreaAssignUsers = ({
 
     useEffect(() => {
         if (rotaId) {
+            setAllPermissions(selectedObject.all_permissions)
             getAllUsers()
         }
     }, [visible])
@@ -260,6 +264,7 @@ const AreaAssignUsers = ({
         for (let i = 0; i < uniqueArray.length; i++) {
             formData.append(`user_ids[${i}]`, uniqueArray[i]);
         }
+        formData.append(`all_permissions`, allPermissions ? 1 :0);
         setAssignLoading(true)
         if (childFunctionRef.current) {
             childFunctionRef.current();
@@ -499,16 +504,34 @@ const AreaAssignUsers = ({
                         </>
                 }
 <Divider/>
+<div className='d-flex justify-content-between'>
+<div>
 <h4>Assign All Files and Folders To Given Users</h4>
-<Divider/>
+</div>
+<div className='mb-3'>
+<FormControlLabel
+style={{position:"relative",bottom:"10px"}}
+                    value="start"
+                    checked={allPermissions}
+                    onChange={(check) => {
+                        setAllPermissions(check.target.checked);
+                      }}
+                    control={
+                      <Switch
+                        color="primary"
+                      />
+                    }
+                  />
+</div>
+</div>
 
-<AreaFileFolderAssign
+{/* <AreaFileFolderAssign
         getassignUrl={`${baseUrl}/mgmt/staff-areas/${rotaId}/all-permission-users`}
         postassignUrl={`${baseUrl}/mgmt/staff-areas/${rotaId}/give-all-permissions`}
         rotaId={rotaId}
         refresh={reload}
         triggerFunction={childFunctionRef}
-      />
+      /> */}
             </Modal.Body>
             <Modal.Footer>
                 {
