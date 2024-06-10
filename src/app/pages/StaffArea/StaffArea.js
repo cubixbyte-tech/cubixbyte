@@ -710,6 +710,7 @@ const StaffArea = () => {
       </Modal>
 
       <AreaAssignUsers
+      selectedObject={selectedObject}
         permission={PremissionChecker(user, "staff_area.assign_user")}
         getassignUrl={`${baseUrl}/mgmt/staff-areas/${selectedObject.id}/assigned-users`}
         postassignUrl={`${baseUrl}/mgmt/staff-areas/${selectedObject.id}/assign-users`}
