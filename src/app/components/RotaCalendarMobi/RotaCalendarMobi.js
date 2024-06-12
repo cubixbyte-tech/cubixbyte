@@ -3762,11 +3762,11 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
               <button
                 style={{ width: "150px" }}
                 onClick={() => {
-                  if (overLapShifts.length > 0) {
-                    setOverLapModal(true);
-                  } else {
+                  // if (overLapShifts.length > 0) {
+                  //   setOverLapModal(true);
+                  // } else {
                     setMoveDraftToLiveModal(true);
-                  }
+                  // }
                 }}
                 className="btn btn-primary mx-2 mt-7"
               >
