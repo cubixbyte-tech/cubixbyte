@@ -91,7 +91,7 @@ const ViewHolidays = () => {
     // getTotalLeaves()
     getLeavesApplications(myUser.id);
     getLeaves(new Date().getFullYear(), myUser.id);
-    setMyCurrentUser({ label: myUser.username, value: myUser.id, ...myUser });
+    setMyCurrentUser({ label: `${myUser.first_name} ${myUser.last_name}`, value: myUser.id, ...myUser });
   }, []);
 
   const getLeavesApplications = (id) => {
@@ -201,7 +201,7 @@ const ViewHolidays = () => {
       .then((data) => {
         let arr = [];
         data.payload.map((item) => {
-          arr.push({ label: item.username, value: item.id, ...item });
+          arr.push({ label: `${item.first_name} ${item.last_name}`, value: item.id, ...item });
         });
         setUserList(arr);
       })
@@ -816,7 +816,7 @@ const ViewHolidays = () => {
                                               <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
                                                 <StatusDropdown
                                                   statusList={getstatus}
-                                                  userId={id}
+                                                  userId={myCurrentUser.id}
                                                   leaveApps={
                                                     userLeaveApplications
                                                   }
@@ -1000,7 +1000,7 @@ const ViewHolidays = () => {
                           Name
                         </div>
                         <div className="font-size-h5 font-weight-bolder">
-                          {myCurrentUser?.username}
+                          {myCurrentUser?.first_name} {myCurrentUser?.last_name}
                         </div>
                       </div>
                       <div className="col px-8 py-2 rolequie">
