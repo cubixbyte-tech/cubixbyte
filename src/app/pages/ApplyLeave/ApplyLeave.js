@@ -139,14 +139,23 @@ const ApplyLeave = () => {
                     toast.success(data.metadata.message)
                     goBack()
                 } else if (!data.metadata.success) {
-                    // if (Array.isArray(data.metadata.message)) {
-                        Object.values(data.metadata.message).map(err => {
-                            toast.error(err)
-                        })
-                    // } else {
-                    //     toast.error(data.metadata.message)
-                    // }
-                }
+                    if (toString.call(data.metadata.message) == "[object Object]") {
+                      const errorMessageArray = Object.values(
+                        data.metadata.message
+                      ).flatMap((messages) => messages);
+                      errorMessageArray.forEach((message) => toast.error(message));
+                    } else if (toString.call(data.metadata.message) == "[object Array]") {
+                      Object.values(data.metadata.message).map((msg) => {
+                        toast.error(msg);
+                      });
+                    } else {
+                      if(data.metadata.message !=""){
+                        toast.error(data.metadata.message);
+                      }
+                    }
+                  } else {
+                    toast.error(`Something went wrong`);
+                  }
             }).catch(err => {
         setLoading(false)
                 toast.error('Something went wrong!')

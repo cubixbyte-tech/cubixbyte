@@ -272,7 +272,7 @@ const ViewHolidays = () => {
     .filter((item) => item !== undefined);
 
   const getLeaves = async (year, id) => {
-    setGetLeavesLoading(true);
+    // setGetLeavesLoading(true);
     await fetch(`${baseUrl}/mgmt/user/${id}/remaining-leaves/${year}`, {
       method: "GET",
       headers: {
@@ -281,7 +281,7 @@ const ViewHolidays = () => {
     })
       .then((res) => res.json())
       .then((data) => {
-        setGetLeavesLoading(false);
+        // setGetLeavesLoading(false);
         if (data.metadata) {
           if (data.metadata.success) {
             setRemainingLeaves(data?.payload?.remaining_leave_calculator);
@@ -300,7 +300,7 @@ const ViewHolidays = () => {
         }
       })
       .catch((err) => {
-        setGetLeavesLoading(false);
+        // setGetLeavesLoading(false);
         console.log("vehicle", err);
       });
   };
