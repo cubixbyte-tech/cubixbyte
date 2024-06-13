@@ -629,7 +629,7 @@ const ViewHolidays = () => {
               options={userList}
               onChange={(e) => {
                 getLeavesApplications(e.id);
-                getLeaves(new Date().getFullYear(), e.id);
+                getLeaves(yearFilter.value, e.id);
                 setMyCurrentUser(e);
               }}
             />
