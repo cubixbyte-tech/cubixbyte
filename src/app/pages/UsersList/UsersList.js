@@ -141,8 +141,6 @@ export default function UsersList() {
     fetch(`${baseUrl}/mgmt/users`, {
       method: "GET",
       headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
     })

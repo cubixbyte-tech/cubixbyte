@@ -44,8 +44,8 @@ const ViewHolidays = () => {
   const localizer = momentLocalizer(moment);
   const [filterMonth, setfilterMonth] = useState("");
   const [filterYear, setfilterYear] = useState("");
-  const [filterType, setFilterType] = useState({ label: "All", value: "" });
-  const [leaveTypes, setLeaveTypes] = useState([]);
+  const [selectedUser, setSelectedUser] = useState();
+  const [userList, setUserList] = useState([]);
   const [editModel, setEditModel] = useState(false);
   const [activeAccordion, setActiveAccordion] = useState(null);
   const [carriedForward, setCarriedForward] = useState("");
@@ -57,7 +57,7 @@ const ViewHolidays = () => {
   const [postStaffEntitlement, setPostStaffEntitlement] = useState("");
   const [getLeavesLoading, setGetLeavesLoading] = useState(false);
   const [postLoading, setPostLoading] = useState(false);
-  const [yearArray,setYearArray]=useState([])
+  const [yearArray, setYearArray] = useState([]);
   const [yearFilter, setYearFilter] = useState();
   useEffect(() => {
     getStatus();
@@ -76,7 +76,7 @@ const ViewHolidays = () => {
   const [loading, setLoading] = useState(false);
   const myUser = location.state;
 
-  const [chapi, setChapi] = useState(true);
+  const [myCurrentUser,setMyCurrentUser]=useState({})
 
   const [userLeaveApplications, setUserLeaveApplications] = useState([]);
 
@@ -87,14 +87,15 @@ const ViewHolidays = () => {
   console.log(myUser, "here we go");
 
   useEffect(() => {
-    getLeaveDetails();
-    getLeavesTypes();
+    getUsersList();
     // getTotalLeaves()
-    getLeavesApplications();
-    getLeaves(new Date().getFullYear());
+    getLeavesApplications(myUser.id);
+    getLeaves(new Date().getFullYear(),myUser.id);
+    setMyCurrentUser({label:myUser.username,value:myUser.id,...myUser})
   }, []);
 
-  const getLeavesApplications = () => {
+  const getLeavesApplications = (id) => {
+    setUserLeaveApplications([]);
     setLoading(true);
     fetch(`${baseUrl}/mgmt/user-leave-applications-details/${id}`, {
       method: "GET",
@@ -104,44 +105,53 @@ const ViewHolidays = () => {
     })
       .then((res) => res.json())
       .then((data) => {
-        console.log(data.payload);
-        const arr = data.payload.leave_applications;
-        const remain = data.payload.remaining_leaves;
-        const groupedByYear = arr.reduce((acc, obj) => {
-          const year = obj.start_date.substring(6, 8);
-          if (!acc[year]) {
-            acc[year] = {
-              data: [],
-              counts: { APPROVED: 0, REJECTED: 0, PENDING: 0 },
-            };
-          }
-          acc[year].data.push(obj);
-          acc[year].counts[obj.status]++;
-          return acc;
-        }, {});
-
-        const arr2 = Object.entries(groupedByYear).map(
-          ([year, { data, counts }]) => ({
-            year: "20" + year,
-            data,
-            counts,
-          })
-        );
-        const arr3 = arr2.sort((a, b) => b.year - a.year);
-        const arr4 = remain.sort((a, b) => b.year - a.year);
-        arr3.forEach((item) => {
-          arr4.map((subitem) => {
-            if (item.year == subitem.year) {
-              item["remaning"] = subitem;
+        if(data.metadata){
+          if(data.metadata.success){
+            if(data.payload.leave_applications.length>0){
+              console.log(data.payload);
+              const arr = data.payload.leave_applications;
+              const remain = data.payload.remaining_leaves;
+              const groupedByYear = arr.reduce((acc, obj) => {
+                const year = obj.start_date.substring(6, 8);
+                if (!acc[year]) {
+                  acc[year] = {
+                    data: [],
+                    counts: { APPROVED: 0, REJECTED: 0, PENDING: 0 },
+                  };
+                }
+                acc[year].data.push(obj);
+                acc[year].counts[obj.status]++;
+                return acc;
+              }, {});
+      
+              const arr2 = Object.entries(groupedByYear).map(
+                ([year, { data, counts }]) => ({
+                  year: "20" + year,
+                  data,
+                  counts,
+                })
+              );
+              const arr3 = arr2.sort((a, b) => b.year - a.year);
+              const arr4 = remain.sort((a, b) => b.year - a.year);
+              arr3.forEach((item) => {
+                arr4.map((subitem) => {
+                  if (item.year == subitem.year) {
+                    item["remaning"] = subitem;
+                  }
+                });
+              });
+              console.log(arr3, "finnaly i don it=>>>>>>>");
+      
+              const finnal = convertPayload(arr3);
+              console.log(finnal, "finnaly i don it=>>>>>>>>>>>>>>>>");
+              setUserLeaveApplications(finnal);
+              setLoading(false);
+            }else{
+              setUserLeaveApplications([]);
             }
-          });
-        });
-        console.log(arr3, "finnaly i don it=>>>>>>>");
-
-        const finnal = convertPayload(arr3);
-        console.log(finnal, "finnaly i don it=>>>>>>>>>>>>>>>>");
-        setUserLeaveApplications(finnal);
-        setLoading(false);
+          }
+        }
+      
       })
       .catch((err) => {
         setLoading(false);
@@ -181,9 +191,9 @@ const ViewHolidays = () => {
     });
   }
 
-  const getLeaveDetails = () => {
-    setLoading(true);
-    fetch(`${baseUrl}/mgmt/leave-applications/${id}`, {
+
+  const getUsersList = () => {
+    fetch(`${baseUrl}/mgmt/users`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -191,24 +201,11 @@ const ViewHolidays = () => {
     })
       .then((res) => res.json())
       .then((data) => {
-        setleaveDetail(data.payload);
-        setLoading(false);
-      })
-      .catch((err) => {
-        setLoading(false);
-        console.log(err);
-      });
-  };
-
-  const getLeavesTypes = () => {
-    fetch(`${baseUrl}/asset/leave-types`)
-      .then((res) => res.json())
-      .then((data) => {
-        let arr = [{ label: "All", value: "" }];
+        let arr = [];
         data.payload.map((item) => {
-          arr.push({ label: item.name, value: item.name });
+          arr.push({ label: item.username, value: item.id,...item });
         });
-        setLeaveTypes(arr);
+        setUserList(arr);
       })
       .catch((err) => {
         console.log(err);
@@ -231,119 +228,59 @@ const ViewHolidays = () => {
       });
   };
 
-  const handleChange = () => {
-    setbuttonLoading(true);
-    fetch(`${baseUrl}/mgmt/leave-applications/${params.id}?_method=PUT`, {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${authtoken}`,
-      },
-      body: JSON.stringify({ status }),
-    }).then((resp) => {
-      resp.json().then((res) => {
-        setbuttonLoading(false);
-        if (res.metadata) {
-          if (res.metadata.success == true) {
-            toast.success(res.metadata.message);
-            getLeaveDetails();
-            setbuttonLoading(false);
-          } else if (res.metadata.success == false) {
-            Object.values(res.metadata.message).map((msg) => {
-              toast.error(msg);
-              setbuttonLoading(false);
-            });
-          }
-        }
-      });
-    });
-  };
+ 
 
-  const onPickerChange = (value) => {
-    // setfilterMonth(0)
-
-    const startDate = value[0].$d;
-    // const endDate = value[1].$d
-
-    setfilterMonth(startDate.getMonth() + 1);
-    setfilterYear(startDate.getFullYear());
-  };
-
+  const dataCoverter=(arr)=>{
+    const grouped = arr.reduce((acc, item) => {
+      const typeName = item.type.name;
+      if (!acc[typeName]) {
+        acc[typeName] = {
+          name: typeName,
+          allApplications: [],
+        };
+      }
+      acc[typeName].allApplications.push(item);
+      return acc;
+    }, {});
+    
+    const arr2 = Object.values(grouped);
+    return arr2
+  }
   const dataSearch2 = userLeaveApplications
     .map((main) => {
       if (yearFilter.value !== "" && main.year == yearFilter.value) {
         const filteredData = main.data?.filter((item) => {
-          if (filterType.value !== "") {
-            return item.type.name === filterType.value;
-          } else {
+          // if (filterType.value !== "") {
+          //   return item.type.name === filterType.value;
+          // } else {
             return true;
-          }
+          // }
         });
-
-        return { ...main, data: filteredData };
+          const resultant=dataCoverter(filteredData)
+        return { ...main, data:resultant };
       } else if (yearFilter.value === "") {
         const filteredData = main.data?.filter((item) => {
-          if (filterType.value !== "") {
-            return item.type.name === filterType.value;
-          } else {
+          // if (filterType.value !== "") {
+          //   return item.type.name === filterType.value;
+          // } else {
             return true;
-          }
+          // }
         });
+        const resultant=dataCoverter(filteredData)
 
-        return { ...main, data: filteredData };
+        return { ...main, data:resultant};
       } else {
         return undefined;
       }
     })
     .filter((item) => item !== undefined);
 
-  const getDurationDays = (start_date, end_date) => {
-    return (
-      Math.round(
-        moment
-          .duration(
-            moment(end_date, "YYYY-MM-DD").diff(
-              moment(start_date, "YYYY-MM-DD")
-            )
-          )
-          .asDays()
-      ) || 1
-    );
-  };
 
-  const getTotalLeaves = async () => {
-    await fetch(`${baseUrl}/mgmt/users/${myUser.id}`, {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${authtoken}`,
-      },
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.metadata) {
-          if (data.metadata.success) {
-            const currentYear = new Date().getFullYear();
 
-            const currentYearObject = data.payload.remaining_leaves.find(
-              (obj) => obj.year === currentYear.toString()
-            );
-            setCarriedForward(currentYearObject?.rollback_leaves || 0);
-            setBasicEntitle(currentYearObject?.hard_coded_total || 0);
-            setAdjustment(currentYearObject?.adjustment_leaves || 0);
-            setRemainingLeaves(currentYearObject);
-            setApiRemaningLeaves(currentYearObject?.adjustment_leaves);
-            //  setRemainingLeaves()
-          }
-        }
-      })
-      .catch((err) => {
-        console.log("vehicle", err);
-      });
-  };
-  const getLeaves = async (year) => {
+ 
+  const getLeaves = async (year,id) => {
     setGetLeavesLoading(true);
-    await fetch(`${baseUrl}/mgmt/user/${myUser.id}/remaining-leaves/${year}`, {
+    await fetch(`${baseUrl}/mgmt/user/${id}/remaining-leaves/${year}`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -392,14 +329,20 @@ const ViewHolidays = () => {
   const updateHolidays = () => {
     console.log(postCarried, "hdhsfhsdhf");
     if (
-      (postAdjustment === "" || postAdjustment === null || postAdjustment === undefined) ||
-      (postWeeklyHours === "" || postWeeklyHours === null || postWeeklyHours === undefined) ||
-      (postStaffEntitlement === "" || postStaffEntitlement === null || postStaffEntitlement === undefined) ||
-      (postCarried === "" || postCarried === null || postCarried === undefined)
+      postAdjustment === "" ||
+      postAdjustment === null ||
+      postAdjustment === undefined ||
+      postWeeklyHours === "" ||
+        postWeeklyHours === null ||
+        postWeeklyHours === undefined ||
+      postStaffEntitlement === "" ||
+        postStaffEntitlement === null ||
+        postStaffEntitlement === undefined ||
+      postCarried === "" || postCarried === null || postCarried === undefined
     ) {
       return toast.error("Please enter all fields");
     }
-   
+
     setPostLoading(true);
     const data = {
       adjustment_leaves: postAdjustment,
@@ -408,25 +351,28 @@ const ViewHolidays = () => {
       rollback_leaves: postCarried,
     };
     // fetch(`${baseUrl}/mgmt/update/${myUser.id}/adjustment-leaves/${apiRemaningLeaves}`, {
-    fetch(`${baseUrl}/mgmt/update/${myUser.id}/adjustment-leaves/${yearFilter.value}`, {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${authtoken}`,
-      },
-      body: JSON.stringify(data),
-    })
+    fetch(
+      `${baseUrl}/mgmt/update/${myCurrentUser.id}/adjustment-leaves/${yearFilter.value}`,
+      {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authtoken}`,
+        },
+        body: JSON.stringify(data),
+      }
+    )
       .then((res) => res.json())
       .then((data) => {
         setPostLoading(false);
         if (data.metadata.success) {
           toast.success("Remaining Leaves updated successfully");
           // getTotalLeaves()
-          getLeavesApplications();
-          getLeaves(yearFilter.value);
+          getLeavesApplications(myCurrentUser.id);
+          getLeaves(yearFilter.value,myCurrentUser.id);
           setEditModel(false);
-        } else if (!data.metadata.success) {
+        } else if (!data.metadata.su,ccess) {
           if (toString.call(data.metadata.message) == "[object Object]") {
             const errorMessageArray = Object.values(
               data.metadata.message
@@ -579,30 +525,65 @@ const ViewHolidays = () => {
   //   },
   // ];
 
-useEffect(() => {
-  const currentYear = new Date().getFullYear();
-  const startYear = 2022;
-  const endYear = currentYear + 1;
-  
-  const yearArray = [];
-  
-  for (let year = startYear; year <= endYear; year++) {
-    yearArray.push({
-      label: `01 Jan ${year} - 31 Dec ${year}`,
-      value: `${year}`,
-    });
-  }
-  const resultant=yearArray.find((yy)=>yy.value==currentYear)
-  setYearFilter(resultant)
-  setYearArray(yearArray)
+  useEffect(() => {
+    const currentYear = new Date().getFullYear();
+    const startYear = 2022;
+    const endYear = currentYear + 1;
 
-}, [])
+    const yearArray = [];
 
+    for (let year = startYear; year <= endYear; year++) {
+      yearArray.push({
+        label: `01 Jan ${year} - 31 Dec ${year}`,
+        value: `${year}`,
+      });
+    }
+    const resultant = yearArray.find((yy) => yy.value == currentYear);
+    setYearFilter(resultant);
+    setYearArray(yearArray);
+  }, []);
 
-console.log(yearArray);
+  const getEntitlement = () => {
+    setGetLeavesLoading(true);
+    fetch(`${baseUrl}/mgmt/leave-settings`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+
+      .then((data) => {
+        setGetLeavesLoading(false);
+        console.log("List", data.payload);
+        if (data.metadata.success) {
+          if (data.payload) {
+            setPostWeeklyHours(data?.payload?.full_time_working_hours);
+            setPostStaffEntitlement(data?.payload?.full_time_staff_entitlement);
+          }
+        }
+      })
+      .catch((err) => {
+        setGetLeavesLoading(false);
+
+        console.log(err);
+      });
+  };
+  console.log(yearArray);
 
   console.log(dataSearch2, "here we go");
+
+const givingWorkingDays=(array)=>{
+ const response= array.filter((item)=>item.working_day==1)
+ if(response.length==0 || response.length==1){
+   return response.length + ' Day'
+ }else{
+  return response.length + ' Days'
+ }
+}
+
   return (
+
     <div>
       <Toaster />
       <div className="">
@@ -610,37 +591,23 @@ console.log(yearArray);
           className="row"
           style={{ paddingBottom: "20px", paddingTop: "10px" }}
         >
-          {/* <div className="col-lg-3">
-            <small className="form-text text-muted">
-              <b>Filter</b> by Start Date and End Date
-            </small>
-            <RangePicker
-              onChange={(value) => onPickerChange(value)}
+
+<div className="col-lg-3">
+            <label className="">
+              <b>Users</b>
+            </label>
+            <Select
+              value={myCurrentUser}
+              className="basic-single"
+              classNamePrefix="select"
+              options={userList}
+              onChange={(e) => {
+                getLeavesApplications(e.id);
+                getLeaves(new Date().getFullYear(),e.id);
+                setMyCurrentUser(e)}}
             />
-          </div> */}
-
-          {/* <div className='col-md-3'>
-
-            <MuiPickersUtilsProvider utils={DateFnsUtils}>
-              <DatePicker
-                views={["year", "month"]}
-                label="Year and Month"
-                value={value}
-                onChange={(dateee) => {
-                  setValue(dateee)
-                  setChapi(false)
-                  console.log("date===>", dateee);
-                  let year = new Date(dateee).getFullYear();
-                  let month = new Date(dateee).getMonth() + 1;
-                  setfilterMonth(month)
-                  setfilterYear(year)
-                }}
-                renderInput={(params) => (
-                  <TextField {...params} helperText={null} />
-                )}
-              />
-            </MuiPickersUtilsProvider>
-          </div> */}
+          </div>
+ 
           <div className="col-lg-3">
             <label className="">
               <b>Leave Year</b>
@@ -652,23 +619,12 @@ console.log(yearArray);
               options={yearArray}
               onChange={(e) => {
                 setYearFilter(e);
-                getLeaves(e.value);
+                getLeaves(e.value,myCurrentUser.id);
               }}
             />
           </div>
 
-          <div className="col-lg-3">
-            <label className="">
-              <b>Filter By Holiday Type</b>
-            </label>
-            <Select
-              value={filterType}
-              className="basic-single"
-              classNamePrefix="select"
-              options={leaveTypes}
-              onChange={(e) => setFilterType(e)}
-            />
-          </div>
+         
         </div>
       </div>
 
@@ -690,6 +646,18 @@ console.log(yearArray);
                 <div className="font-size-h5 font-weight-bolder text-light ">
                   Leave Applications
                 </div>
+                <div className="d-flex">
+                          
+                                  <p className="projectNameAcc2">
+                                    Approved : {dataSearch2[0]?.counts.APPROVED}
+                                  </p>
+                                  <p className="projectNameAcc2">
+                                    Pending : {dataSearch2[0]?.counts.PENDING}
+                                  </p>
+                                  <p className="projectNameAcc2">
+                                    Rejected : {dataSearch2[0]?.counts.REJECTED}
+                                  </p>
+            </div>
               </div>
             </div>
 
@@ -704,38 +672,14 @@ console.log(yearArray);
                 border: "1px solid lightgray",
               }}
             >
-              {dataSearch2.length > 0 ? (
-                dataSearch2.map((main, index) => (
+              {dataSearch2[0]?.data?.length > 0 ? (
+                dataSearch2[0]?.data.map((main, index) => (
                   <Accordion activeKey={activeAccordion}>
                     <div className="row">
                       <div className="" style={{ width: "100%" }}>
                         <Card className="mb-3">
                           <Card.Header className="custom-my-header">
-                            {/* <div className="d-flex justify-content-between">
-                              <p className="projectNameAcc">
-                                {main.year}
-                              </p>
-                              <p><b>Remaining Leaves: {main.remaning ? main.remaning.remaining_leaves : 0}</b></p>
-                              <p><b>Rollback Leaves: {main.remaning ? main.remaning.rollback_leaves : 0}</b></p>
-                              <p><b>Pending: {main.counts.PENDING}</b></p>
-                              <p><b>Approved: {main.counts.APPROVED}</b></p>
-                              <p><b>Reject: {main.counts.REJECTED}</b></p>
-                              <Accordion.Toggle
-                                className="myCustomBtns"
-                                eventKey={index}
-                                onClick={() =>{
-                                  setActiveAccordion(
-                                    activeAccordion === index ? null : index
-                                  )}
-                                }
-                              >
-                                {activeAccordion === index ? (
-                                  <MdKeyboardArrowUp className="opingClosing" />
-                                ) : (
-                                  <MdKeyboardArrowDown className="opingClosing" />
-                                )}
-                              </Accordion.Toggle>
-                            </div> */}
+                    
                             <div className="d-flex ">
                               <Accordion.Toggle
                                 className="myCustomBtns"
@@ -758,9 +702,9 @@ console.log(yearArray);
                               >
                                 <div className="d-flex">
                                   <p className="projectNameAcc">
-                                    Absence history ({main?.data?.length || 0})
+                                    {main.name} ({main?.allApplications?.length || 0})
                                   </p>
-                                  <p className="projectNameAcc">
+                                  {/* <p className="projectNameAcc">
                                     Approved : {main?.counts.APPROVED}
                                   </p>
                                   <p className="projectNameAcc">
@@ -768,151 +712,19 @@ console.log(yearArray);
                                   </p>
                                   <p className="projectNameAcc">
                                     Rejected : {main?.counts.REJECTED}
-                                  </p>
-                                  <div></div>
-                                  {/* {main?.types?.map((item, index) => (
-          Object.keys(item).map((key) => (
-            <p className="projectNameAcc">{key} : {item[key]}</p>
-          ))
-      ))} */}
-
-                                  {/* {       main?.types?.forEach(item => {
-    for (const key in item) {
-        if (item.hasOwnProperty(key)) {
-          return  <p>{key} : {item[key]}</p>
-        }
-    }
-})} */}
-                                </div>
-                                <div>
+                                  </p> */}
+            </div>
+                                {/* <div>
                                   <p className="projectNameAcc">{main.year}</p>
-                                </div>
+                                </div> */}
                               </div>
-
-                              {/* <div style={{position:"absolute",right:"35px"}}>
-                           
-                        </div> */}
                             </div>
                           </Card.Header>
                           <Accordion.Collapse eventKey={index}>
                             <div>
-                              {main.data &&
-                                main.data.map((item) => (
+                              {main.allApplications &&
+                                main.allApplications.map((item) => (
                                   <Card.Body className="my-custom-card-body">
-                                    {/* <div className="row mainqui mt-5">
-                      <div className="col-lg-12 col-xxl-12 ">
-                        <div className='row'>
-                          <div className=" bg-white card-rounded col-md-12 removingPaddingTop">
-                            {
-                              PremissionChecker(user, "leave_application.action")
-                                ?
-                                <div className="card-toolbar">
-                                  <Dropdown className="dropdown-inline" alignRight>
-                                    <Dropdown.Toggle
-                                      id="dropdown-toggle-top"
-                                      as={DropdownCustomToggler}
-                                    >
-
-
-                                      <i className="ki ki-bold-more-hor" />
-                                    </Dropdown.Toggle>
-                                    <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
-                                      <StatusDropdown
-                                        statusList={getstatus}
-                                        userId={id}
-                                        leaveApps={userLeaveApplications}
-                                        updateStatus={(arr) => setUserLeaveApplications(arr)}
-                                        reload={() => {
-                                          getLeavesApplications()
-                                          getLeaveDetails()
-                                          getTotalLeaves()
-                                        }}
-                                        item={item}
-                                        index={index}
-                                      />
-                                    </Dropdown.Menu>
-                                  </Dropdown>
-                                </div> : ''}
-
-                            <div className="row m-0">
-                              <div className="col px-8 py-6 mr-8">
-                                <div className="font-size-sm text-muted font-weight-bold">Name:</div>
-                                <div className="font-size-h6 font-weight-bolder  ml-5" style={{color:item?.type?.color || "black"}}>
-                                  
-                                  <span className={`label label-xl label-inline`} style={{color:item?.type?.color || "black",backgroundColor:lightenColor(item?.type?.color || "black",120)}}>{item?.type?.name}</span>
-                                </div>
-                              </div>
-                              <div className="col px-8 py-6 mr-8" style={{ marginLeft: "20px" }}>
-                                <div className="font-size-sm text-muted font-weight-bold">Status:</div>
-                                <div className="font-size-h6 font-weight-bolder  ml-5">
-                                <span className={`label label-xl label-inline label-light-${CustomerStatusCssClasses[item.status=="PENDING" ? 0  :item.status=="APPROVED" ? 1 : 2]}`}>{item.status}</span>
-                                  
-                                </div>
-                              </div>
-                            </div>
-                            <div className="row m-0">
-                              <div className="col px-8 py-6 mr-8">
-                                <div className="font-size-sm text-muted font-weight-bold">
-                                  Start Date:
-                                </div>
-                                <div className="font-size-p font-weight-bolder mt-3  ml-5">
-                                  {item.start_date}
-                                </div>
-                              </div>
-                              <div className="col px-8 py-6">
-                                <div className="font-size-sm text-muted font-weight-bold">
-                                  End Date:
-                                </div>
-                                <div className="font-size-p font-weight-bolder mt-3  ml-5">
-                                  {item.end_date}
-                                </div>
-                              </div>
-                            </div>
-                            <div className="row m-0">
-                              <div className="col px-8 py-6 mr-8">
-                                <div className="font-size-sm text-muted font-weight-bold">Note:</div>
-                                <div className="font-size-p font-weight-bolder mt-3 ml-5">
-                                  {item.note}
-                                </div>
-                              </div>
-                              <div className="col px-8 py-6 ">
-                                <div className="font-size-sm text-muted font-weight-bold">Total Leaves:</div>
-                                <div className="font-size-p font-weight-bolder mt-3 ml-5">
-                                  {gussTheCount(item.leaves)}
-                                </div>
-                              </div>
-                            </div>
-
-                            <div className=" m-0">
-                              <div className='col px-8 mr-8'>
-                                <div className="font-size-sm text-muted font-weight-bold">Duration:</div>
-                                <div className="font-size-p font-weight-bolder mt-3">
-                                  <div className='row ml-3'>
-                                    {
-                                      item.leaves && item?.leaves.map(leave => (
-                                        leave.working_day == "1" ?
-                                          <div className=' col-md-2'>
-                                            <p style={{ marginBottom: '0px' }}>{leave.duration}</p>
-
-                                            <b>{dateFormatChanger(leave.day)}</b>
-                                          </div> :
-                                          null
-                                      ))
-                                    }
-
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-
-                        </div>
-
-
-
-                      </div>
-                    </div> */}
-
                                     <div className="each-leave-card d-flex">
                                       <HiOutlineSun
                                         style={{ fontSize: "2rem" }}
@@ -923,7 +735,7 @@ console.log(yearArray);
                                           {formatDateRange(
                                             item.start_date,
                                             item.end_date
-                                          )}
+                                          )} ({givingWorkingDays(item?.leaves)})
                                         </h5>
                                         <p style={{ color: "##6b6c6e" }}>
                                           {item.note}
@@ -950,8 +762,8 @@ console.log(yearArray);
                                             {convertDateFormat(
                                               item?.applied_on
                                             )}{" "}
-                                            by {myUser?.first_name}{" "}
-                                            {myUser?.last_name}
+                                            by {myCurrentUser?.first_name}{" "}
+                                            {myCurrentUser?.last_name}
                                           </span>
                                         </div>
                                       </div>
@@ -989,8 +801,7 @@ console.log(yearArray);
                                                     )
                                                   }
                                                   reload={() => {
-                                                    getLeavesApplications();
-                                                    getLeaveDetails();
+                                                    getLeavesApplications(myCurrentUser.id);
                                                     // getTotalLeaves()
                                                   }}
                                                   item={item}
@@ -1119,12 +930,14 @@ console.log(yearArray);
                           </div>
                         </div>
                       </div>
+                      <hr />
+
                       <div className="col px-8 py-2 rolequie">
                         <div className="row">
-                          <div className="col-md-10 font-size-h5 font-weight-bold">
+                          <div className="col-md-10 font-size-h5 font-weight-bolder">
                             Remaining Holidays
                           </div>
-                          <div className="col-md-2 font-size-h5 font-weight-bold text-right">
+                          <div className="col-md-2 font-size-h5 font-weight-bolder text-right">
                             {remaingLeaves?.remaining_leaves || 0}
                           </div>
                         </div>
@@ -1160,120 +973,38 @@ console.log(yearArray);
                           Name
                         </div>
                         <div className="font-size-h5 font-weight-bolder">
-                          {myUser?.username}
+                          {myCurrentUser?.username}
                         </div>
                       </div>
-                      {/* <div className="col px-8 py-0 rolequie mt-2">
-                          <div className="font-size-sm text-muted font-weight-bold">
-                            Total Leaves
-                          </div>
-                          <div className="d-flex font-size-h5 font-weight-bolder">
-                            <div>
-                              {`${remaingLeaves?.hard_coded_total || 0 } + ${remaingLeaves?.adjustment_leaves || 0} + ${remaingLeaves?.rollback_leaves || 0} = ${remaingLeaves?.total_leaves || 0}`}
-                            </div>
-                            <div
-                              className='ml-3 mb-1'
-                              onClick={() => openEditModal()}
-                              style={{
-                                cursor: 'pointer',
-                              }}>
-                              <FaRegEdit />
-                            </div>
-                          </div>
-
-
-
-                        </div>
-                        <div className="col px-8 py-0 rolequie">
-                          <div className="font-size-sm text-muted font-weight-bold">
-                          Used Leaves
-                          </div>
-                          <div className="font-size-h5 font-weight-bolder">
-                            {remaingLeaves?.used_leaves}
-                          </div>
-                        </div>
-
-                        <div className="col px-8 py-0 rolequie">
-                          <div className="font-size-sm text-muted font-weight-bold">
-                          Remaining Leaves
-                          </div>
-                          <div className="font-size-h5 font-weight-bolder">
-                            {remaingLeaves?.remaining_leaves}
-                          </div>
-                        </div> */}
-
-                      <div className="col px-8 py-3 rolequie">
-                        <div className="font-size-sm text-muted font-weight-bold">
-                          Email
-                        </div>
-                        <div className="font-size-h5 font-weight-bolder">
-                          {myUser?.email}
-                        </div>
-                      </div>
-                      <div className="col px-8 py-2 rolequie">
-                        <div className="font-size-sm text-muted font-weight-bold">
-                          Contact
-                        </div>
-                        <div className="font-size-h5 font-weight-bolder">
-                          {myUser?.contact}
-                        </div>
-                      </div>
-
                       <div className="col px-8 py-2 rolequie">
                         <div className="font-size-sm text-muted font-weight-bold">
                           Joined At
                         </div>
                         <div className="font-size-h5 font-weight-bolder">
-                          {myUser?.employment_start_date}
+                          {myCurrentUser?.employment_start_date}
                         </div>
                       </div>
+                      <hr/>
+                      {dataSearch2[0]?.data?.length > 0 ? (
+                dataSearch2[0]?.data.map((main, index) => (
                       <div className="col px-8 py-2 rolequie">
-                        <div className="font-size-sm text-muted font-weight-bold">
-                          Address
-                        </div>
-                        <div className="font-size-h5 font-weight-bolder">
-                          {myUser?.address}
+                        <div className="row">
+                          <div className="col-md-10 font-size-h5 font-weight-bold">
+                           {main.name}
+                          </div>
+                          <div className="col-md-2 font-size-h5 font-weight-bold text-right">
+                            {main?.allApplications?.length}
+                          </div>
                         </div>
                       </div>
+                      ))
+                    ) : (
+                    ''
+                    )}
                     </div>
                   </div>
                 </div>
               </div>
-
-              {/* <div className='uperr-status-card'>
-                  <div className='status-card'>
-                    <div className='headingstatus'>
-                      <h4>Actions</h4>
-                    </div>
-                    <div className='updatestatusmain'>
-                      <select
-                        onChange={(e) => setStatus(e.target.value)}
-                        style={{ height: 38 }}
-                        className=""
-                        value={status}
-                        aria-label="Default select example"
-                      >
-                        <option value="">
-                          {'Select Status'}
-                        </option>
-                        {
-                          getstatus.map((item) => (
-                            <option key={item.value} value={item.value}>
-                              {item.name}
-                            </option>
-                          ))
-
-                        }
-
-                      </select>
-                      {
-                        buttonLoading ? <Spinner animation='border' /> :
-                          <button onClick={handleChange} className='updateStatusButton'>Update</button>
-                      }
-                    </div>
-                  </div>
-
-                </div> */}
             </div>
           </div>
         </>
@@ -1288,7 +1019,7 @@ console.log(yearArray);
             </div>
           ) : (
             <button
-              onClick={getLeaves}
+              onClick={getEntitlement}
               style={{ position: "absolute", right: "20px" }}
               className="btn btn-primary"
             >
@@ -1298,14 +1029,6 @@ console.log(yearArray);
         </Modal.Header>
         <Modal.Body>
           <div className="row">
-            {/* <div className='col-md-12'>
-              <label><b>Remaining Leaves</b></label>
-            <input
-
-defaultValue={apiRemaningLeaves}
-onChange={(e) => setApiRemaningLeaves(e.target.value)}
-className='form-control' placeholder='Enter remaining leaves' />
-            </div> */}
             <div className="col-md-12 mt-3">
               <label>
                 <b>Full Time Staff Entitlement</b>
@@ -1328,7 +1051,7 @@ className='form-control' placeholder='Enter remaining leaves' />
                 placeholder="Enter weekly hours"
               />
             </div>
-         
+
             <div className="col-md-12 mt-3">
               <label>
                 <b>Carried Forward</b>
