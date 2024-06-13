@@ -76,7 +76,7 @@ const ViewHolidays = () => {
   const [loading, setLoading] = useState(false);
   const myUser = location.state;
 
-  const [myCurrentUser,setMyCurrentUser]=useState({})
+  const [myCurrentUser, setMyCurrentUser] = useState({});
 
   const [userLeaveApplications, setUserLeaveApplications] = useState([]);
 
@@ -90,8 +90,8 @@ const ViewHolidays = () => {
     getUsersList();
     // getTotalLeaves()
     getLeavesApplications(myUser.id);
-    getLeaves(new Date().getFullYear(),myUser.id);
-    setMyCurrentUser({label:myUser.username,value:myUser.id,...myUser})
+    getLeaves(new Date().getFullYear(), myUser.id);
+    setMyCurrentUser({ label: myUser.username, value: myUser.id, ...myUser });
   }, []);
 
   const getLeavesApplications = (id) => {
@@ -105,9 +105,9 @@ const ViewHolidays = () => {
     })
       .then((res) => res.json())
       .then((data) => {
-        if(data.metadata){
-          if(data.metadata.success){
-            if(data.payload.leave_applications.length>0){
+        if (data.metadata) {
+          if (data.metadata.success) {
+            if (data.payload.leave_applications.length > 0) {
               console.log(data.payload);
               const arr = data.payload.leave_applications;
               const remain = data.payload.remaining_leaves;
@@ -123,7 +123,7 @@ const ViewHolidays = () => {
                 acc[year].counts[obj.status]++;
                 return acc;
               }, {});
-      
+
               const arr2 = Object.entries(groupedByYear).map(
                 ([year, { data, counts }]) => ({
                   year: "20" + year,
@@ -141,17 +141,16 @@ const ViewHolidays = () => {
                 });
               });
               console.log(arr3, "finnaly i don it=>>>>>>>");
-      
+
               const finnal = convertPayload(arr3);
               console.log(finnal, "finnaly i don it=>>>>>>>>>>>>>>>>");
               setUserLeaveApplications(finnal);
               setLoading(false);
-            }else{
+            } else {
               setUserLeaveApplications([]);
             }
           }
         }
-      
       })
       .catch((err) => {
         setLoading(false);
@@ -191,7 +190,6 @@ const ViewHolidays = () => {
     });
   }
 
-
   const getUsersList = () => {
     fetch(`${baseUrl}/mgmt/users`, {
       method: "GET",
@@ -203,7 +201,7 @@ const ViewHolidays = () => {
       .then((data) => {
         let arr = [];
         data.payload.map((item) => {
-          arr.push({ label: item.username, value: item.id,...item });
+          arr.push({ label: item.username, value: item.id, ...item });
         });
         setUserList(arr);
       })
@@ -228,9 +226,7 @@ const ViewHolidays = () => {
       });
   };
 
- 
-
-  const dataCoverter=(arr)=>{
+  const dataCoverter = (arr) => {
     const grouped = arr.reduce((acc, item) => {
       const typeName = item.type.name;
       if (!acc[typeName]) {
@@ -242,10 +238,10 @@ const ViewHolidays = () => {
       acc[typeName].allApplications.push(item);
       return acc;
     }, {});
-    
+
     const arr2 = Object.values(grouped);
-    return arr2
-  }
+    return arr2;
+  };
   const dataSearch2 = userLeaveApplications
     .map((main) => {
       if (yearFilter.value !== "" && main.year == yearFilter.value) {
@@ -253,33 +249,30 @@ const ViewHolidays = () => {
           // if (filterType.value !== "") {
           //   return item.type.name === filterType.value;
           // } else {
-            return true;
+          return true;
           // }
         });
-          const resultant=dataCoverter(filteredData)
-        return { ...main, data:resultant };
+        const resultant = dataCoverter(filteredData);
+        return { ...main, data: resultant };
       } else if (yearFilter.value === "") {
         const filteredData = main.data?.filter((item) => {
           // if (filterType.value !== "") {
           //   return item.type.name === filterType.value;
           // } else {
-            return true;
+          return true;
           // }
         });
-        const resultant=dataCoverter(filteredData)
+        const resultant = dataCoverter(filteredData);
 
-        return { ...main, data:resultant};
+        return { ...main, data: resultant };
       } else {
         return undefined;
       }
     })
     .filter((item) => item !== undefined);
 
-
-
- 
-  const getLeaves = async (year,id) => {
-    setGetLeavesLoading(true);
+  const getLeaves = async (year, id) => {
+    // setGetLeavesLoading(true);
     await fetch(`${baseUrl}/mgmt/user/${id}/remaining-leaves/${year}`, {
       method: "GET",
       headers: {
@@ -288,7 +281,7 @@ const ViewHolidays = () => {
     })
       .then((res) => res.json())
       .then((data) => {
-        setGetLeavesLoading(false);
+        // setGetLeavesLoading(false);
         if (data.metadata) {
           if (data.metadata.success) {
             setRemainingLeaves(data?.payload?.remaining_leave_calculator);
@@ -303,6 +296,39 @@ const ViewHolidays = () => {
             setPostCarried(
               data?.payload?.remaining_leave_calculator?.rollback_leaves
             );
+          }
+        }
+      })
+      .catch((err) => {
+        // setGetLeavesLoading(false);
+        console.log("vehicle", err);
+      });
+  };
+  const getLeaves2 = async (year, id) => {
+    setGetLeavesLoading(true);
+    await fetch(`${baseUrl}/mgmt/user/${id}/remaining-leaves/${year}`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.metadata) {
+          if (data.metadata.success) {
+            setRemainingLeaves(data?.payload?.remaining_leave_calculator);
+            setPostAdjustment(
+              data?.payload?.remaining_leave_calculator?.adjustment_leaves
+            );
+            setPostWeeklyHours(data?.payload?.user_work_pattern_hours);
+            // setPostStaffEntitlement(
+            //   data?.payload?.remaining_leave_calculator
+            //     ?.full_time_staff_entitlement
+            // );
+            setPostCarried(
+              data?.payload?.remaining_leave_calculator?.rollback_leaves
+            );
+            getEntitlement();
           }
         }
       })
@@ -333,12 +359,14 @@ const ViewHolidays = () => {
       postAdjustment === null ||
       postAdjustment === undefined ||
       postWeeklyHours === "" ||
-        postWeeklyHours === null ||
-        postWeeklyHours === undefined ||
+      postWeeklyHours === null ||
+      postWeeklyHours === undefined ||
       postStaffEntitlement === "" ||
-        postStaffEntitlement === null ||
-        postStaffEntitlement === undefined ||
-      postCarried === "" || postCarried === null || postCarried === undefined
+      postStaffEntitlement === null ||
+      postStaffEntitlement === undefined ||
+      postCarried === "" ||
+      postCarried === null ||
+      postCarried === undefined
     ) {
       return toast.error("Please enter all fields");
     }
@@ -370,7 +398,7 @@ const ViewHolidays = () => {
           toast.success("Remaining Leaves updated successfully");
           // getTotalLeaves()
           getLeavesApplications(myCurrentUser.id);
-          getLeaves(yearFilter.value,myCurrentUser.id);
+          getLeaves(yearFilter.value, myCurrentUser.id);
           setEditModel(false);
         } else if (!data.metadata.success) {
           if (toString.call(data.metadata.message) == "[object Object]") {
@@ -558,7 +586,7 @@ const ViewHolidays = () => {
         console.log("List", data.payload);
         if (data.metadata.success) {
           if (data.payload) {
-            setPostWeeklyHours(data?.payload?.full_time_working_hours);
+            // setPostWeeklyHours(data?.payload?.full_time_working_hours);
             setPostStaffEntitlement(data?.payload?.full_time_staff_entitlement);
           }
         }
@@ -573,17 +601,16 @@ const ViewHolidays = () => {
 
   console.log(dataSearch2, "here we go");
 
-const givingWorkingDays=(array)=>{
- const response= array.filter((item)=>item.working_day==1)
- if(response.length==0 || response.length==1){
-   return response.length + ' Day'
- }else{
-  return response.length + ' Days'
- }
-}
+  const givingWorkingDays = (array) => {
+    const response = array.filter((item) => item.working_day == 1);
+    if (response.length == 0 || response.length == 1) {
+      return response.length + " Day";
+    } else {
+      return response.length + " Days";
+    }
+  };
 
   return (
-
     <div>
       <Toaster />
       <div className="">
@@ -591,8 +618,7 @@ const givingWorkingDays=(array)=>{
           className="row"
           style={{ paddingBottom: "20px", paddingTop: "10px" }}
         >
-
-<div className="col-lg-3">
+          <div className="col-lg-3">
             <label className="">
               <b>Users</b>
             </label>
@@ -603,11 +629,12 @@ const givingWorkingDays=(array)=>{
               options={userList}
               onChange={(e) => {
                 getLeavesApplications(e.id);
-                getLeaves(new Date().getFullYear(),e.id);
-                setMyCurrentUser(e)}}
+                getLeaves(new Date().getFullYear(), e.id);
+                setMyCurrentUser(e);
+              }}
             />
           </div>
- 
+
           <div className="col-lg-3">
             <label className="">
               <b>Leave Year</b>
@@ -619,12 +646,10 @@ const givingWorkingDays=(array)=>{
               options={yearArray}
               onChange={(e) => {
                 setYearFilter(e);
-                getLeaves(e.value,myCurrentUser.id);
+                getLeaves(e.value, myCurrentUser.id);
               }}
             />
           </div>
-
-         
         </div>
       </div>
 
@@ -647,17 +672,16 @@ const givingWorkingDays=(array)=>{
                   Leave Applications
                 </div>
                 <div className="d-flex">
-                          
-                                  <p className="projectNameAcc2">
-                                    Approved : {dataSearch2[0]?.counts.APPROVED}
-                                  </p>
-                                  <p className="projectNameAcc2">
-                                    Pending : {dataSearch2[0]?.counts.PENDING}
-                                  </p>
-                                  <p className="projectNameAcc2">
-                                    Rejected : {dataSearch2[0]?.counts.REJECTED}
-                                  </p>
-            </div>
+                  <p className="projectNameAcc2">
+                    Approved : {dataSearch2[0]?.counts.APPROVED}
+                  </p>
+                  <p className="projectNameAcc2">
+                    Pending : {dataSearch2[0]?.counts.PENDING}
+                  </p>
+                  <p className="projectNameAcc2">
+                    Rejected : {dataSearch2[0]?.counts.REJECTED}
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -679,7 +703,6 @@ const givingWorkingDays=(array)=>{
                       <div className="" style={{ width: "100%" }}>
                         <Card className="mb-3">
                           <Card.Header className="custom-my-header">
-                    
                             <div className="d-flex ">
                               <Accordion.Toggle
                                 className="myCustomBtns"
@@ -702,7 +725,8 @@ const givingWorkingDays=(array)=>{
                               >
                                 <div className="d-flex">
                                   <p className="projectNameAcc">
-                                    {main.name} ({main?.allApplications?.length || 0})
+                                    {main.name} (
+                                    {main?.allApplications?.length || 0})
                                   </p>
                                   {/* <p className="projectNameAcc">
                                     Approved : {main?.counts.APPROVED}
@@ -713,7 +737,7 @@ const givingWorkingDays=(array)=>{
                                   <p className="projectNameAcc">
                                     Rejected : {main?.counts.REJECTED}
                                   </p> */}
-            </div>
+                                </div>
                                 {/* <div>
                                   <p className="projectNameAcc">{main.year}</p>
                                 </div> */}
@@ -735,7 +759,8 @@ const givingWorkingDays=(array)=>{
                                           {formatDateRange(
                                             item.start_date,
                                             item.end_date
-                                          )} ({givingWorkingDays(item?.leaves)})
+                                          )}{" "}
+                                          ({givingWorkingDays(item?.leaves)})
                                         </h5>
                                         <p style={{ color: "##6b6c6e" }}>
                                           {item.note}
@@ -801,7 +826,9 @@ const givingWorkingDays=(array)=>{
                                                     )
                                                   }
                                                   reload={() => {
-                                                    getLeavesApplications(myCurrentUser.id);
+                                                    getLeavesApplications(
+                                                      myCurrentUser.id
+                                                    );
                                                     // getTotalLeaves()
                                                   }}
                                                   item={item}
@@ -984,23 +1011,21 @@ const givingWorkingDays=(array)=>{
                           {myCurrentUser?.employment_start_date}
                         </div>
                       </div>
-                      <hr/>
-                      {dataSearch2[0]?.data?.length > 0 ? (
-                dataSearch2[0]?.data.map((main, index) => (
-                      <div className="col px-8 py-2 rolequie">
-                        <div className="row">
-                          <div className="col-md-10 font-size-h5 font-weight-bold">
-                           {main.name}
-                          </div>
-                          <div className="col-md-2 font-size-h5 font-weight-bold text-right">
-                            {main?.allApplications?.length}
-                          </div>
-                        </div>
-                      </div>
-                      ))
-                    ) : (
-                    ''
-                    )}
+                      <hr />
+                      {dataSearch2[0]?.data?.length > 0
+                        ? dataSearch2[0]?.data.map((main, index) => (
+                            <div className="col px-8 py-2 rolequie">
+                              <div className="row">
+                                <div className="col-md-10 font-size-h5 font-weight-bold">
+                                  {main.name}
+                                </div>
+                                <div className="col-md-2 font-size-h5 font-weight-bold text-right">
+                                  {main?.allApplications?.length}
+                                </div>
+                              </div>
+                            </div>
+                          ))
+                        : ""}
                     </div>
                   </div>
                 </div>
@@ -1010,7 +1035,13 @@ const givingWorkingDays=(array)=>{
         </>
       )}
 
-      <Modal show={editModel} onHide={() => setEditModel(false)}>
+      <Modal
+        show={editModel}
+        onHide={() => {
+          getLeaves(yearFilter.value, myCurrentUser.id);
+          setEditModel(false);
+        }}
+      >
         <Modal.Header closeButton>
           <Modal.Title>Edit Remaining Leaves</Modal.Title>
           {getLeavesLoading ? (
@@ -1019,7 +1050,9 @@ const givingWorkingDays=(array)=>{
             </div>
           ) : (
             <button
-              onClick={getEntitlement}
+              onClick={() => {
+                getLeaves2(yearFilter.value, myCurrentUser.id);
+              }}
               style={{ position: "absolute", right: "20px" }}
               className="btn btn-primary"
             >
@@ -1090,7 +1123,10 @@ const givingWorkingDays=(array)=>{
             </button>
           )}
           <button
-            onClick={() => setEditModel(false)}
+            onClick={() => {
+              getLeaves(yearFilter.value, myCurrentUser.id);
+              setEditModel(false);
+            }}
             className="btn btn-danger"
           >
             Close
