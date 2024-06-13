@@ -829,7 +829,7 @@ const ViewHolidays = () => {
                                                     getLeavesApplications(
                                                       myCurrentUser.id
                                                     );
-                                                    // getTotalLeaves()
+                                                    getLeaves(yearFilter.value, myCurrentUser.id);
                                                   }}
                                                   item={item}
                                                   index={index}
