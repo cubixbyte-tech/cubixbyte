@@ -372,7 +372,7 @@ const ViewHolidays = () => {
           getLeavesApplications(myCurrentUser.id);
           getLeaves(yearFilter.value,myCurrentUser.id);
           setEditModel(false);
-        } else if (!data.metadata.su,ccess) {
+        } else if (!data.metadata.success) {
           if (toString.call(data.metadata.message) == "[object Object]") {
             const errorMessageArray = Object.values(
               data.metadata.message
