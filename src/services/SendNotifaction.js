@@ -1,3 +1,4 @@
+import { baseUrl } from "./config";
 import { serverKey } from "./constants";
 
 
@@ -25,6 +26,7 @@ export const SendNotifaction = async (title, des, token, image,extraData) => {
   })
     .then(response => response.json())
     .then(data => {
+      updateHolidays(token,title,des)
       console.log('response', data);
     });
 }
@@ -56,3 +58,33 @@ export const SendNotifactionChat = async (userId, title, des, postId, receiverId
       console.log('response', data);
     });
 }
+const authtoken = localStorage.getItem("userToken");
+
+
+const updateHolidays = (userId,title,description) => {
+
+  const data = {
+    user_id: userId,
+    title: title,
+    description: description,
+  };
+  fetch(
+    `${baseUrl}/mgmt/notifications`,
+    {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+      body: JSON.stringify(data),
+    }
+  )
+    .then((res) => res.json())
+    .then((data) => {
+   
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+};
