@@ -610,6 +610,18 @@ const ViewHolidays = () => {
     }
   };
 
+  function ymdToDmy(ymdDate) {
+    const date = new Date(ymdDate);
+
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+
+    const dmyDate = `${day}-${month}-${year}`;
+
+    return dmyDate;
+}
+
   return (
     <div>
       <Toaster />
@@ -1008,7 +1020,7 @@ const ViewHolidays = () => {
                           Joined At
                         </div>
                         <div className="font-size-h5 font-weight-bolder">
-                          {myCurrentUser?.employment_start_date}
+                          {ymdToDmy(myCurrentUser?.employment_start_date)}
                         </div>
                       </div>
                       <hr />
