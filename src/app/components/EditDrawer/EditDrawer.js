@@ -515,17 +515,27 @@ const EditDrawer = ({
       });
   };
   const colorOptions = [
-    { value: "#FF0000", label: "Red" },
-    { value: "#00FF00", label: "Green" },
-    { value: "#0000FF", label: "Blue" },
-    { value: "#FF69B4", label: "HotPink" },
-    { value: "#FFA07A", label: "LightSalmon" },
-    { value: "#BDB76B", label: "DarkKhaki" },
-    { value: "#663399", label: "RebeccaPurple" },
-    { value: "#32CD32", label: "LimeGreen" },
-    { value: "#6B8E23", label: "OliveDrab" },
-    { value: "#48D1CC", label: "MediumTurquoise" },
-    { value: "#5F9EA0", label: "CadetBlue" },
+    // { value: "#FF0000", label: "Red" },
+    // { value: "#00FF00", label: "Green" },
+    // { value: "#0000FF", label: "Blue" },
+    // { value: "#FF69B4", label: "HotPink" },
+    // { value: "#FFA07A", label: "LightSalmon" },
+    // { value: "#BDB76B", label: "DarkKhaki" },
+    // { value: "#663399", label: "RebeccaPurple" },
+    // { value: "#32CD32", label: "LimeGreen" },
+    // { value: "#6B8E23", label: "OliveDrab" },
+    // { value: "#48D1CC", label: "MediumTurquoise" },
+    // { value: "#5F9EA0", label: "CadetBlue" },
+    { value: "#ADD8E6", label: "LightBlue" },
+    { value: "#E0FFFF", label: "LightCyan" },
+    { value: "#E6E6FA", label: "Lavender" },
+    { value: "#D8BFD8", label: "Thistle" },
+    { value: "#F0E68C", label: "Khaki" },
+    { value: "#F5DEB3", label: "Wheat" },
+    { value: "#FFFACD", label: "LemonChiffon" },
+    { value: "#FFEFD5", label: "PapayaWhip" },
+    { value: "#FFE4E1", label: "MistyRose" },
+    { value: "#F0FFF0", label: "Honeydew" },
   ];
   const CustomOption = ({ innerProps, label, data }) => (
     <div {...innerProps} style={{ display: "flex", alignItems: "center" }}>
