@@ -88,6 +88,7 @@
         "react-draggable": "4.4.2",
         "react-google-maps": "^9.4.5",
         "react-google-places-autocomplete": "^3.4.0",
+        "react-hierarchy-chart": "^0.0.3",
         "react-hot-toast": "^2.4.0",
         "react-icons": "^4.11.0",
         "react-inlinesvg": "1.2.0",

@@ -32,7 +32,7 @@ import Tabs from '@material-ui/core/Tabs';
 import Tab from '@material-ui/core/Tab';
 import { Box, Typography } from "@material-ui/core";
 import AssignRoleModal from "../../components/AssignRoleModal/AssignRoleModal";
-
+import {useHistory} from 'react-router-dom'
 const Roles = () => {
   const user = useSelector((state) => state.user.user);
 
@@ -155,6 +155,7 @@ const Roles = () => {
         }
       });
   };
+  const history=useHistory()
   const getAlreadyAssignedGroups = (id) => {
     setButtonOneLoading(true);
     fetch(`${baseUrl}/mgmt/role/${id}/assigned/leave-groups`, {
@@ -651,6 +652,15 @@ const assignRolesOpner=(data)=>{
       <Card>
         <CardHeader title="Roles list">
           <CardHeaderToolbar>
+          {/* <button
+                onClick={() => {
+                  history.push('/view-hierarchy')
+                }}
+                type="button"
+                className="btn btn-primary"
+              >
+                View Hierarchy
+              </button> */}
             {PremissionChecker(user, "role.create") ? (
               <button
                 onClick={() => {
@@ -658,11 +668,12 @@ const assignRolesOpner=(data)=>{
                   setaddModal(true);
                 }}
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-primary mx-2"
               >
                 New Role
               </button>
             ) : null}
+             
           </CardHeaderToolbar>
         </CardHeader>
         <CardBody>
