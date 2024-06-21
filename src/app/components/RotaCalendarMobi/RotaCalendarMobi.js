@@ -864,27 +864,27 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   const onEventCreateFailed = React.useCallback(() => {});
 
   const colorOptions = [
-    { value: "#FF0000", label: "Red" },
-    { value: "#00FF00", label: "Green" },
-    { value: "#0000FF", label: "Blue" },
-    { value: "#FF69B4", label: "HotPink" },
-    { value: "#FFA07A", label: "LightSalmon" },
-    { value: "#BDB76B", label: "DarkKhaki" },
-    { value: "#663399", label: "RebeccaPurple" },
-    { value: "#32CD32", label: "LimeGreen" },
-    { value: "#6B8E23", label: "OliveDrab" },
-    { value: "#48D1CC", label: "MediumTurquoise" },
-    { value: "#5F9EA0", label: "CadetBlue" },
-    // { value: "#ADD8E6", label: "LightBlue" },
-    // { value: "#E0FFFF", label: "LightCyan" },
-    // { value: "#E6E6FA", label: "Lavender" },
-    // { value: "#D8BFD8", label: "Thistle" },
-    // { value: "#F0E68C", label: "Khaki" },
-    // { value: "#F5DEB3", label: "Wheat" },
-    // { value: "#FFFACD", label: "LemonChiffon" },
-    // { value: "#FFEFD5", label: "PapayaWhip" },
-    // { value: "#FFE4E1", label: "MistyRose" },
-    // { value: "#F0FFF0", label: "Honeydew" },
+    // { value: "#FF0000", label: "Red" },
+    // { value: "#00FF00", label: "Green" },
+    // { value: "#0000FF", label: "Blue" },
+    // { value: "#FF69B4", label: "HotPink" },
+    // { value: "#FFA07A", label: "LightSalmon" },
+    // { value: "#BDB76B", label: "DarkKhaki" },
+    // { value: "#663399", label: "RebeccaPurple" },
+    // { value: "#32CD32", label: "LimeGreen" },
+    // { value: "#6B8E23", label: "OliveDrab" },
+    // { value: "#48D1CC", label: "MediumTurquoise" },
+    // { value: "#5F9EA0", label: "CadetBlue" },
+    { value: "#ADD8E6", label: "LightBlue" },
+    { value: "#E0FFFF", label: "LightCyan" },
+    { value: "#E6E6FA", label: "Lavender" },
+    { value: "#D8BFD8", label: "Thistle" },
+    { value: "#F0E68C", label: "Khaki" },
+    { value: "#F5DEB3", label: "Wheat" },
+    { value: "#FFFACD", label: "LemonChiffon" },
+    { value: "#FFEFD5", label: "PapayaWhip" },
+    { value: "#FFE4E1", label: "MistyRose" },
+    { value: "#F0FFF0", label: "Honeydew" },
   ];
   const repeatoptions = [
     { label: "Never", value: "never" },
@@ -1105,6 +1105,9 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   }
   
   const saveEvent = (isDraft) => {
+    if(color==""){
+      return toast.error("Please select the color")
+    }
     setConfirmModal(false);
     let users_idss = selectedUsers.map((item) => item.value);
     let formatedDate = moment(shiftDate).format("YYYY-MM-DD");
@@ -1302,6 +1305,9 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   }
 
   const saveTemplate = () => {
+    if(color==""){
+      return toast.error("Please select the color")
+    }
     setConfirmModal(false);
     setAddLoading(true);
 
@@ -4088,6 +4094,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             tep={2}
             renderScheduleEvent={(eventdata) => (
               <div
+              style={{color:"black"}}
                 className={
                   // eventdata?.original?.user_on_leave
                   eventdata?.original?.holiday
@@ -4146,7 +4153,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                           backgroundColor:
                             eventdata.color[0] != "#"
                               ? "black"
-                              : eventdata.color,
+                              : eventdata.color
                         }
                   }
                   className="event-card"
@@ -4155,7 +4162,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                     style={
                       eventdata?.original.draft == "1"
                         ? { color: "black", margin: 0 }
-                        : { color: "#fff", margin: 0 }
+                        : { color: "black", margin: 0 }
                     }
                   >
                     {" "}
@@ -4184,7 +4191,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                     style={
                       eventdata?.original.draft == "1"
                         ? { color: "black" }
-                        : { color: "#fff" }
+                        : { color: "black" }
                     }
                   >
                     {/* {eventdata.title.slice(0, 15)} */}
@@ -4216,7 +4223,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                         className={
                           eventdata?.original.draft == "1"
                             ? "colorITBlack"
-                            : "colorItWhite"
+                            : "colorITBlack"
                         }
                         onMouseDown={() => {
                           setIsUpdatePressed(false);
@@ -4233,7 +4240,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                     className={
                       eventdata?.original.draft == "1"
                         ? "colorITBlack"
-                        : "colorItWhite"
+                        : "colorITBlack"
                     }
                     style={{ fontSize: "20px" }}
                     />
@@ -4243,7 +4250,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                           className={
                             eventdata?.original.draft == "1"
                               ? "colorITBlack"
-                              : "colorItWhite"
+                              : "colorITBlack"
                           }
                           style={{ fontSize: "20px" }}
                         />
@@ -4255,7 +4262,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                         className={
                           eventdata?.original.draft == "1"
                             ? "colorITBlack"
-                            : "colorItWhite"
+                            : "colorITBlack"
                         }
                         onMouseDown={() => {
                           setIsCopyPressed(false);
