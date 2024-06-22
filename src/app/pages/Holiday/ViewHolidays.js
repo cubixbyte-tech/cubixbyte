@@ -1023,6 +1023,14 @@ const ViewHolidays = () => {
                           {myCurrentUser?.employment_end_date ? ymdToDmy(myCurrentUser?.employment_end_date) : ymdToDmy(myCurrentUser?.employment_start_date)}
                         </div>
                       </div>
+                      {myCurrentUser?.employment_end_date &&  <div className="col px-8 py-2 rolequie">
+                        <div className="font-size-sm text-muted font-weight-bold">
+                        Holiday Leaver Entitlement
+                        </div>
+                        <div className="font-size-h5 font-weight-bolder">
+                          {myCurrentUser?.holiday_leaver_entitlement}
+                        </div>
+                      </div>}
                     {myCurrentUser?.employment_end_date &&  <div className="col px-8 py-2 rolequie">
                         <div className="font-size-sm text-muted font-weight-bold">
                         Leaver Remaining Leaves
