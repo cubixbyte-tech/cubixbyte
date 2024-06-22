@@ -999,7 +999,7 @@ const ViewHolidays = () => {
                       <div className="symbol symbol-60 symbol-xxl-100 mr-5 align-self-start align-self-xxl-center"></div>
                       <div>
                         <div className="font-weight-bolder font-size-h5 text-light">
-                          User Detail
+                          {myCurrentUser?.employment_end_date ? 'Leaver Detail' : 'User Detail'}
                         </div>
                       </div>
                     </div>
@@ -1017,12 +1017,20 @@ const ViewHolidays = () => {
                       </div>
                       <div className="col px-8 py-2 rolequie">
                         <div className="font-size-sm text-muted font-weight-bold">
-                          Joined At
+                        {myCurrentUser?.employment_end_date ? 'Leaving Date' : 'Joined At'}
                         </div>
                         <div className="font-size-h5 font-weight-bolder">
-                          {ymdToDmy(myCurrentUser?.employment_start_date)}
+                          {myCurrentUser?.employment_end_date ? ymdToDmy(myCurrentUser?.employment_end_date) : ymdToDmy(myCurrentUser?.employment_start_date)}
                         </div>
                       </div>
+                    {myCurrentUser?.employment_end_date &&  <div className="col px-8 py-2 rolequie">
+                        <div className="font-size-sm text-muted font-weight-bold">
+                        Leaver Remaining Leaves
+                        </div>
+                        <div className="font-size-h5 font-weight-bolder">
+                          {myCurrentUser?.leaver_remaining_leaves}
+                        </div>
+                      </div>}
                       <hr />
                       {dataSearch2[0]?.data?.length > 0
                         ? dataSearch2[0]?.data.map((main, index) => (
