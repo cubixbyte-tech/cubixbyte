@@ -883,7 +883,7 @@ const ViewHolidays = () => {
                       background: "#1e1e2d",
                     }}
                   >
-                    <div
+                  {myCurrentUser?.employment_end_date  ? '' :       <div
                       style={{
                         position: "absolute",
                         top: "20px",
@@ -901,13 +901,13 @@ const ViewHolidays = () => {
                           style={{ color: "white", fontSize: "1.5rem" }}
                         />
                       </div>
-                    </div>
+                    </div>}
                     <div className="d-flex align-items-center">
                       <div className="symbol symbol-60 symbol-xxl-100 mr-5 align-self-start align-self-xxl-center"></div>
 
                       <div>
                         <div className="font-weight-bolder font-size-h5 text-light">
-                          Holiday Details
+                        {myCurrentUser?.employment_end_date ? 'Leaver Holiday Details' :  'Holiday Details'}
                         </div>
                       </div>
                     </div>
