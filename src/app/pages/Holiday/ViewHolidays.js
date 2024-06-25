@@ -1039,6 +1039,8 @@ const ViewHolidays = () => {
                           {myCurrentUser?.leaver_remaining_leaves}
                         </div>
                       </div>}
+                      {myCurrentUser?.employment_end_date ? '' :
+                      <>
                       <hr />
                       {dataSearch2[0]?.data?.length > 0
                         ? dataSearch2[0]?.data.map((main, index) => (
@@ -1054,6 +1056,8 @@ const ViewHolidays = () => {
                             </div>
                           ))
                         : ""}
+                        </>
+}
                     </div>
                   </div>
                 </div>
