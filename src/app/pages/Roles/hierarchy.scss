@@ -8,9 +8,12 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-height: 87px;
+    // min-height: 130px;
     // border: 6px solid;
     // border-image: linear-gradient(to right, #000 50%, #ccc 50%) 1;
+}
+.giving-min-hight{
+  height: 40px;
 }
 .hierarchy-title{
 //   background-color: rgb(123, 185, 30);
@@ -103,4 +106,11 @@
 }
 .level10{
   background-color: #673F69 !important;
+}
+.myLine{
+margin-top: 10px;
+margin-bottom: 5px;
+  width: 100%;
+  background-color: black;
+  height: 3px;
 }
