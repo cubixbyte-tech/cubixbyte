@@ -758,7 +758,7 @@ const ViewHierarchy = () => {
         <div className='hierarchy-viewer'>
           <div className='d-flex justify-content-between' style={{position:"relative"}}>
       <div>
-      <Link to={"/roles"}>
+      {/* <Link to={"/roles"}>
               <BsFillArrowLeftCircleFill
                 style={{
                   top: "2px",
@@ -770,7 +770,7 @@ const ViewHierarchy = () => {
                   textDecoration: "none",
                 }}
               />
-            </Link>
+            </Link> */}
       </div>
            <div>
            <h1>Roles Hierarchy</h1>

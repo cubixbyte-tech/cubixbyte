@@ -123,7 +123,7 @@ export function AsideMenuList({ layoutProps }) {
                           className={`menu-item ${getMenuItemActive("/view-hierarchy")}`}
                           aria-haspopup="true"
                         >
-                          <NavLink className="menu-link" to="/roles">
+                          <NavLink className="menu-link" to="/view-hierarchy">
                             <i className="menu-bullet menu-bullet-dot">
                               <span />
                             </i>
