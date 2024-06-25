@@ -12,7 +12,7 @@ useEffect(() => {
 }, [visible])
 
   const submit = () => {
-    const getindexArray = selectedItems.map((i) => i.value);
+    const getindexArray = selectedItems?.map((i) => i.value);
 // console.log(selectedItems)
 //   const datameker=   allRoles.filter((items)=>
 //   {
@@ -26,7 +26,7 @@ useEffect(() => {
 //      const res=datameker[i].children?.some((i)=>i.id==selectedItem.id)
 //      return res
 //     }
-    if (getindexArray.length > 0) {
+    // if (getindexArray.length > 0) {
         setLoading(true)
       fetch(
         `${baseUrl}/mgmt/define-parent-roles/${selectedItem.id}/assign-children`,
@@ -70,9 +70,9 @@ useEffect(() => {
         .catch((err) => {
         setLoading(false)
             console.log(err)});
-    } else {
-      toast.error("Please select at least one role");
-    }
+    // } else {
+    //   toast.error("Please select at least one role");
+    // }
   };
 
   return (

@@ -69,8 +69,9 @@ const Roles = () => {
   const [rolesWithoutIt,setRolesWithoutIt]=useState([])
   const [assingRoleModal,setAssignRoleModal]=useState(false)
   const [mySelectedRole,setMyselectedRole]=useState({})
+  const [hierarchyLoading,setHierarchyLoading]=useState(false)
   const [value, setValue] = React.useState(0);
-
+const [hierarchy,setHierarchy]=useState([])
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -83,6 +84,7 @@ const Roles = () => {
   }, [attachSubmit]);
   console.log(list);
   const getAllBrands = () => {
+    getHierarchy()
     setloading(true);
     fetch(`${baseUrl}/mgmt/roles`, {
       method: "GET",
@@ -131,6 +133,23 @@ const Roles = () => {
           });
 
           setAllHoliGroups(temparr);
+        }
+      });
+  };
+  const getHierarchy = () => {
+    setHierarchyLoading(true)
+    fetch(`${baseUrl}/mgmt/roles-hierarchy`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((resp) => {
+    setHierarchyLoading(false)
+        if (resp.metadata.success) {
+          console.log(resp.payload,"=>>>>>>>>>>>");
+          setHierarchy(resp.payload);
         }
       });
   };
@@ -652,15 +671,16 @@ const assignRolesOpner=(data)=>{
       <Card>
         <CardHeader title="Roles list">
           <CardHeaderToolbar>
-          {/* <button
+          <button
                 onClick={() => {
-                  history.push('/view-hierarchy')
+                  history.push('/view-hierarchy', { data: hierarchy });
                 }}
+                disabled={hierarchyLoading}
                 type="button"
                 className="btn btn-primary"
               >
-                View Hierarchy
-              </button> */}
+                Hierarchy
+              </button>
             {PremissionChecker(user, "role.create") ? (
               <button
                 onClick={() => {
