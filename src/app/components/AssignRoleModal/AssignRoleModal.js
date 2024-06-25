@@ -8,7 +8,7 @@ const AssignRoleModal = ({ HideModal, visible, selectedItem, data,reload }) => {
   const [loading, setLoading] = useState(false);
   const [selectedItems, setSelectedItems] = useState([]);
 useEffect(() => {
-    setSelectedItems(selectedItem.children)
+    setSelectedItems(selectedItem?.childs)
 }, [visible])
 
   const submit = () => {
@@ -94,7 +94,7 @@ useEffect(() => {
               </label>
               <Select
                 style={{ width: "100%" }}
-                defaultValue={selectedItem.children}
+                defaultValue={selectedItem?.childs}
                 options={data}
                 isMulti
                 onChange={(e) => setSelectedItems(e)}
