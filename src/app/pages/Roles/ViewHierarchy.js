@@ -4,8 +4,13 @@ import './hierarchy.scss'
 import {Divider, Space } from 'antd';
 import AvatarGroup from '@material-ui/lab/AvatarGroup';
 import Avatar from '@material-ui/core/Avatar';
-
+import { useLocation } from 'react-router-dom';
+import { BsFillArrowLeftCircleFill } from "react-icons/bs";
+import {Link} from 'react-router-dom'
 const ViewHierarchy = () => {
+  const location = useLocation();
+  
+  const hierarchyData = location.state.data;
     const nodes = [
         {
           name: 'Caleb Matthews',
@@ -106,23 +111,36 @@ const ViewHierarchy = () => {
   return (
     <>
         <div className='hierarchy-viewer'>
-          <div className='d-flex justify-content-center'>
+          <div className='d-flex justify-content-center' style={{position:"relative"}}>
+          <Link to={"/roles"}>
+              <BsFillArrowLeftCircleFill
+                style={{
+                  top: "2px",
+                  left: "35px",
+                  position: "absolute",
+                  fontSize: "2.5rem",
+                  color: "black",
+                  marginRight: "20px",
+                  textDecoration: "none",
+                }}
+              />
+            </Link>
              <h1>Roles Hierarchy</h1>
           </div>
           <Divider/>
 
-        <ReactHiererchyChart nodes={nodes} direction='vertical'
+        <ReactHiererchyChart nodes={hierarchyData} direction='vertical'
           randerNode={(node) => {
             return <div className="node-template">
             <div className='hierarchy-title'>
-            <strong >{node.position} </strong>
+            <strong >{node.name} </strong>
             </div>
             <div className=''>
             <Space size="middle">
                               <AvatarGroup max={4}>
                               {
-                                  users?.map((usr) => (
-                                    <Avatar sizes='small' style={{ backgroundColor: `${usr.color}` }} alt={usr?.username?.toUpperCase()} src="#" />
+                                  node.users?.map((usr) => (
+                                    <Avatar sizes='small' style={{ backgroundColor: `#${Math.floor(Math.random() * 16777215).toString(16)}` }} alt={usr?.username?.toUpperCase()} src="#" />
                                   ))
                                 }
 

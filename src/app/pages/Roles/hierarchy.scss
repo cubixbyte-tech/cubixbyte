@@ -3,11 +3,14 @@
     box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px; 
     border: none;
     padding: 10px;
-    background-color: white;
+    // background-color: white;
     border-radius: 10px !important;
     display: flex;
     flex-direction: column;
     align-items: center;
+    min-height: 87px;
+    // border: 6px solid;
+    // border-image: linear-gradient(to right, #000 50%, #ccc 50%) 1;
 }
 .hierarchy-title{
 //   background-color: rgb(123, 185, 30);
@@ -32,39 +35,72 @@
 
   .react-hierarchy-node-container .react-hierarchy-node .node-line-vertical{
     height: 5rem !important;
-    width: 0.3rem !important;
+    // width: 0.3rem !important;
   }
-  .react-hierarchy-node-container .react-hierarchy-node .node-line-vertical::before{
-    display: block;
-    content: "";
-    height: 10px !important;
-    width: 10px;
-    border: 1px solid black;
-    border-radius: 100% !important;
-    background-color: black;
-    margin-top: -5px;
-    margin-left: -4px;
-  }
-  .react-hierarchy-node-container .react-hierarchy-node .node-line-vertical::after{
-    top: 86%;
-    position: relative;
-    display: block;
-    content: "";
-    height: 10px !important;
-    width: 10px;
-    border: 1px solid black;
-    border-radius: 100% !important;
-    background-color: black;
-    /* margin-top: -5px; */
-    margin-left: -4px;
+  // .react-hierarchy-node-container .react-hierarchy-node .node-line-vertical::before{
+  //   display: block;
+  //   content: "";
+  //   height: 10px !important;
+  //   width: 10px;
+  //   border: 1px solid black;
+  //   border-radius: 100% !important;
+  //   background-color: black;
+  //   margin-top: -5px;
+  //   margin-left: -4px;
+  // }
+  // .react-hierarchy-node-container .react-hierarchy-node .node-line-vertical::after{
+  //   top: 86%;
+  //   position: relative;
+  //   display: block;
+  //   content: "";
+  //   height: 10px !important;
+  //   width: 10px;
+  //   border: 1px solid black;
+  //   border-radius: 100% !important;
+  //   background-color: black;
+  //   /* margin-top: -5px; */
+  //   margin-left: -4px;
 
-  }
+  // }
   .react-hierarchy-node-container .react-hierarchy-node .node-box{
     border-radius: 10px !important;
   }
-  .react-hierarchy-node-container .react-hierarchy-children .children-container .lines-container-vertical .lines{
-    height: 0.3rem !important;
-  }
+  // .react-hierarchy-node-container .react-hierarchy-children .children-container .lines-container-vertical .lines{
+  //   height: 0.3rem !important;
+  // }
   .react-hierarchy-container{
  overflow-x: scroll;
   }
+.level0{
+  background-color: #667BC6 !important;
+}
+.level1{
+  background-color: #FFB4C2 !important;
+}
+.level2{
+  background-color: #BBE9FF !important;
+}
+.level3{
+  background-color: #FF7F3E !important;
+}
+.level4{
+  background-color: #55AD9B !important;
+}
+.level5{
+  background-color: #D2649A !important;
+}
+.level6{
+  background-color: #FFC470 !important;
+}
+.level7{
+  background-color: #7BC9FF !important;
+}
+.level8{
+  background-color: #135D66 !important;
+}
+.level9{
+  background-color: #795458 !important;
+}
+.level10{
+  background-color: #673F69 !important;
+}
