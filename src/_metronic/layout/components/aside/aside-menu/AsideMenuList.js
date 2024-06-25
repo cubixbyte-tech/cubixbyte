@@ -120,7 +120,7 @@ export function AsideMenuList({ layoutProps }) {
                     {
                       PremissionChecker(Ruser, "role.list") ?
                         <li
-                          className={`menu-item ${getMenuItemActive("/roles")}`}
+                          className={`menu-item ${getMenuItemActive("/view-hierarchy")}`}
                           aria-haspopup="true"
                         >
                           <NavLink className="menu-link" to="/roles">
