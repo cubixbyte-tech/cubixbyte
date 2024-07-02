@@ -1,0 +1,12 @@
+.myCustonNode{
+    height: 200px;
+    width: 200px;
+    border: 1px solid black;
+  }  
+  .editRoleIcon{
+    position: absolute;
+    font-size: 1.5rem;
+    cursor: pointer;
+    top: 9px;
+    right: 11px;
+  }

@@ -7,10 +7,16 @@ import {productsSlice} from "../app/modules/ECommerce/_redux/products/productsSl
 import {remarksSlice} from "../app/modules/ECommerce/_redux/remarks/remarksSlice";
 import {specificationsSlice} from "../app/modules/ECommerce/_redux/specifications/specificationsSlice";
 import UserReducer from "./reducers/UserReducer";
+import RoleReducer from "./reducers/RoleReducer";
+import PermissionsReducer from "./reducers/PermissionsReducer";
+import ButtonReducer from "./reducers/ButtonReducer";
 
 export const rootReducer = combineReducers({
   auth: auth.reducer,
   user: UserReducer,
+  roles: RoleReducer,
+  permissions: PermissionsReducer,
+  showButton: ButtonReducer,
   customers: customersSlice.reducer,
   products: productsSlice.reducer,
   remarks: remarksSlice.reducer,

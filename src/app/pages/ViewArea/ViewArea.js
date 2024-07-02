@@ -6,7 +6,7 @@ import {
   CardHeader,
   CardHeaderToolbar,
 } from "../../../_metronic/_partials/controls";
-import { Tree, Tabs } from "antd";
+import { Tree, Tabs, Tooltip } from "antd";
 import {Table} from 'react-bootstrap'
 import {
   PlusOutlined,
@@ -191,6 +191,7 @@ const ViewArea = () => {
                     <FileTextOutlined  className="area_icons folder_fileIcons"/>
                 </div>
             <div
+             className="text-container-area"
             style={{fontSize:"15px"}}
               onClick={() => {
                 setselectedFile(item);
@@ -199,7 +200,9 @@ const ViewArea = () => {
                 
               }}
             >
+                  <Tooltip title={item.title} placement="top">
               {item.title}
+                  </Tooltip>
             </div>
           </div>
           <div className="col-md-5 d-flex">
@@ -394,7 +397,11 @@ const ViewArea = () => {
                     <FileTextOutlined  className="area_icons folder_fileIcons"/>
                   )}
                 </div>
-                <div style={{fontSize:"15px"}}>{title}</div>
+                <div className="text-container-area" style={{fontSize:"15px"}}>
+                  <Tooltip title={title} placement="top">
+                  {title}
+                  </Tooltip>
+                  </div>
               </div>
               <div className="col-md-4 d-flex justify-content-end">
                 <div

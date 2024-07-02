@@ -1016,12 +1016,31 @@ const ViewHolidays = () => {
                         </div>
                       </div>
                       <div className="col px-8 py-2 rolequie">
-                        <div className="font-size-sm text-muted font-weight-bold">
+                        <div className="row">
+                          {myCurrentUser?.employment_end_date && <div className="col-md-6">
+                          <div className="font-size-sm text-muted font-weight-bold">
+                        Joined At
+                        </div>
+                        <div className="font-size-h5 font-weight-bolder">
+                          {ymdToDmy(myCurrentUser?.employment_start_date)}
+                        </div>
+                          </div>}
+                          <div className="col-md-6">
+                          <div className="font-size-sm text-muted font-weight-bold">
                         {myCurrentUser?.employment_end_date ? 'Leaving Date' : 'Joined At'}
                         </div>
                         <div className="font-size-h5 font-weight-bolder">
                           {myCurrentUser?.employment_end_date ? ymdToDmy(myCurrentUser?.employment_end_date) : ymdToDmy(myCurrentUser?.employment_start_date)}
                         </div>
+                          </div>
+
+                        </div>
+                        {/* <div className="font-size-sm text-muted font-weight-bold">
+                        {myCurrentUser?.employment_end_date ? 'Leaving Date' : 'Joined At'}
+                        </div>
+                        <div className="font-size-h5 font-weight-bolder">
+                          {myCurrentUser?.employment_end_date ? ymdToDmy(myCurrentUser?.employment_end_date) : ymdToDmy(myCurrentUser?.employment_start_date)}
+                        </div> */}
                       </div>
                       {myCurrentUser?.employment_end_date &&  <div className="col px-8 py-2 rolequie">
                         <div className="font-size-sm text-muted font-weight-bold">

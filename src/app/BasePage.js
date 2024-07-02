@@ -42,6 +42,7 @@ import FeedView from "./pages/Feedview/View";
 import ViewDvla from "./pages/Dvla/ViewDvla.js";
 import ApplyLeave from "./pages/ApplyLeave/ApplyLeave.js";
 import ViewHierarchy from "./pages/Roles/ViewHierarchy";
+import FlowChart from "./pages/Roles/FlowChart.js";
 
 
 const GoogleMaterialPage = lazy(() =>
@@ -85,7 +86,7 @@ export default function BasePage() {
         <ContentRoute role={'admin'} path="/builder" component={BuilderPage} />
         <ContentRoute role={[PremissionChecker(user,'user.list') ? user.role[0].name : '']} path="/users" component={UsersList} />
         {/* <ContentRoute role={[PremissionChecker(user,'role.list') ? user.role[0].name : '']} path="/roles" component={Roles} /> */}
-        <ContentRoute role={[PremissionChecker(user,'role.list') ? user.role[0].name : '']} path="/view-hierarchy" component={ViewHierarchy} />
+        <ContentRoute role={[PremissionChecker(user,'role.list') ? user.role[0].name : '']} path="/view-hierarchy" component={FlowChart} />
         <ContentRoute role={'admin'} path="/permissions" component={Permissions} />
         <ContentRoute role={[PremissionChecker(user,"leave_application.list") ? user.role[0].name : '']} path="/leaveholidays" component={Holiday} />
         <ContentRoute role={[PremissionChecker(user,"leave_application.show") ? user.role[0].name : '']}  path="/view-holiday/:id" component={ViewHolidays} />

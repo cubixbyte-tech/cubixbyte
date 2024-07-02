@@ -139,3 +139,20 @@ font-size: 1.3rem;
   .view_area_header>h3{
   margin-left: 40px !important;
   }
+  .text-container-area{
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    font-size: 15px;
+    width: 100%;
+  }
+
+  @media(max-width:1400px){
+    .text-container-area{
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      font-size: 15px;
+      width: 50%;
+    }
+}
