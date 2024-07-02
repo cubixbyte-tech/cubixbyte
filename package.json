@@ -109,6 +109,7 @@
         "react-syntax-highlighter": "12.2.1",
         "react-transition-group": "^4.4.5",
         "react-window": "1.8.5",
+        "reactflow": "^11.11.4",
         "redux": "4.0.5",
         "redux-persist": "6.0.0",
         "redux-saga": "1.1.3",

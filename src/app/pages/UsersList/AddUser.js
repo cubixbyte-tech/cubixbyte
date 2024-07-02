@@ -95,7 +95,9 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
     fair_processing_declaration: "",
     dvla_consent_start_date: "",
     dvla_consent_end_date: "",
-    password: ''
+    password: '',
+    nin: '',
+
 
     // status: status ? 1 : 0
   };
@@ -120,6 +122,7 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
     fair_processing_declaration: editItem.fair_processing_declaration,
     dvla_consent_start_date: editItem.dvla_consent_start_date,
     dvla_consent_end_date: editItem.dvla_consent_end_date,
+    nin: editItem.nin,
     // status: status ? 1 : 0
   };
 
@@ -146,6 +149,7 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
       "Emergency Contact number is required"
     ),
     password: editItem ? Yup.string().notRequired('Password is required').nullable() : Yup.string().required('Password is required'),
+    nin: Yup.string().notRequired('Nin is required').nullable(),
     role_name: Yup.string().required("Role is required"),
     emergency_contact_name: Yup.string().required("Emergency Contact Name is required"),
 
@@ -580,7 +584,18 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
                 <div className="row">
                   
 
-
+                <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
+                    <label>Nin</label>
+                    <Field
+                    
+                      value={values.nin}
+                      name="nin"
+                      component={Input}
+                      type="text"
+                      placeholder="Enter Nin"
+                    // maxLength={120}
+                    />
+                  </div>
                   {/* <div className="col-lg-3 col-md-3 col-sm-3">
                       <label>Dvla Check</label>
                       <div className="mt-2">

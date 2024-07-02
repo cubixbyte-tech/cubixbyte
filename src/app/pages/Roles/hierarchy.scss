@@ -1,9 +1,9 @@
 .node-template {
-    width: 230px;
+    width: 240px;
     box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px; 
     border: none;
     padding: 10px;
-    // background-color: white;
+    background-color: white;
     border-radius: 10px !important;
     display: flex;
     flex-direction: column;
@@ -30,11 +30,18 @@
     // min-width: 100%;
     // width: fit-content;
     background: #eee;
-    display: block;
-    margin: 20px;
-    padding: 15px;
+    // display: block;
+    height: 100vh;
+    // margin: 20px;
+    padding-top: 15px;
+    // padding: 15px;
   }
-  
+  .react-flow{
+    height: 92vh !important;
+  }
+  .react-flow__attribution {
+    display: none;
+  }
 
   .react-hierarchy-node-container .react-hierarchy-node .node-line-vertical{
     height: 5rem !important;

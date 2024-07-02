@@ -380,6 +380,7 @@ export default function UsersList() {
       ttc_check: status ? 1 : 0,
       town: values.town,
       postal_code: values.postal_code,
+      nin: values.nin,
       // country: values.country,
       // driving_licence_number: values.driving_licence_number,
       // enquiring_companies: values.enquiring_companies,
