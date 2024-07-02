@@ -585,14 +585,14 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
                   
 
                 <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
-                    <label>Nin</label>
+                    <label>NIN</label>
                     <Field
                     
                       value={values.nin}
                       name="nin"
                       component={Input}
                       type="text"
-                      placeholder="Enter Nin"
+                      placeholder="Enter NIN"
                     // maxLength={120}
                     />
                   </div>
