@@ -25,6 +25,7 @@ import './styles.css'
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import Departments from '../Departments/Departments'
 import AreaAssignUsers from './AreaAssignUsers'
+import NoPermission from '../../components/NoPermission/NoPermission'
 
 
 
@@ -469,7 +470,9 @@ const StaffArea = () => {
           </CardHeaderToolbar>
         </CardHeader>
         <CardBody>
-          <DragDropContext onDragEnd={onDragEnd}>
+          {
+            PremissionChecker(user,'staff_area.list') ? 
+            <DragDropContext onDragEnd={onDragEnd}>
             <Droppable droppableId="droppable">
               {(provided, snapshot) => (
                 <div
@@ -572,6 +575,11 @@ const StaffArea = () => {
               )}
             </Droppable>
           </DragDropContext>
+            :
+
+            <NoPermission/>
+          }
+       
 
 
           {/* <Tabler>

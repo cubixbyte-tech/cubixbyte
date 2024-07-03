@@ -304,7 +304,6 @@ export function AsideMenuList({ layoutProps }) {
               : null}
             {/* @staff Announcement */}
 
-            {Ruser?.role[0].name == "admin" ?
               <li
                 className={`menu-item ${getMenuItemActive("/announcement")}`}
                 aria-haspopup="true"
@@ -316,7 +315,6 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">Staff Announcement </span>
                 </NavLink>
               </li>
-              : null}
 
 
             {/* @orders  */}
@@ -400,7 +398,7 @@ export function AsideMenuList({ layoutProps }) {
               </li>
               : null}
             {
-              PremissionChecker(Ruser, "staff_area.list") ?
+              PremissionChecker(Ruser, "staff_area.list") || PremissionChecker(Ruser,'department.list') ?
                 <li
                   className={`menu-item ${getMenuItemActive("/staff-area", false)}`}
                   aria-haspopup="true"
