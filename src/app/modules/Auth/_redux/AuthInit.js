@@ -36,6 +36,7 @@ function AuthInit(props) {
       }).then(res => res.json())
         .then((data) => {
           if (data.metadata.success) {
+            console.log("ya hy user",data.payload)
             dispatch({
               type: "ADD_USER",
               payload: {

@@ -28,7 +28,9 @@ import { toast } from "react-hot-toast";
 import EditAnnoucment from "./EditAnnoucment";
 import Departments from "../Departments/Departments";
 import Feed from "../Feed/Feed";
-
+import { useSelector } from "react-redux";
+import { PremissionChecker } from "../../../services/PremissionChecker";
+import NoPermission from "../../components/NoPermission/NoPermission";
 
 export function Announcement() {
   const useStyles = makeStyles({
@@ -39,6 +41,7 @@ export function Announcement() {
     },
   });
   const authtoken = localStorage.getItem("userToken");
+  const Ruser = useSelector(state => state.user.user)
 
 
   const [addModal, setaddModal] = useState(false);
@@ -130,6 +133,7 @@ const oppner=(type)=>{
         <>
           <CardHeader title="Announcements">
             <CardHeaderToolbar>
+                  {PremissionChecker(Ruser, "announcement.store")  ?
               <button
               // disabled={announce?.length<2?false:true}
                 type="button"
@@ -140,10 +144,12 @@ const oppner=(type)=>{
               >
                 New Announcement
               </button>
+               : null}
             </CardHeaderToolbar>
           </CardHeader>
           <CardBody>
             {
+              PremissionChecker(Ruser, "announcement.list")  ? 
               announce?
               <div className="row">
                 <div className="col-md-3">
@@ -178,6 +184,7 @@ const oppner=(type)=>{
 
                       </CardActionArea>
                       <CardActions style={{ justifyContent: "center" }}>
+                      {PremissionChecker(Ruser, "announcement.delete")  ?
                         <a
                           onClick={()=>oppner(2)}
                           className="btn btn-icon btn-light btn-hover-danger btn-sm"
@@ -186,6 +193,8 @@ const oppner=(type)=>{
                             <SVG title="Delete" src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
                           </span>
                         </a>
+                          : null}
+                        {PremissionChecker(Ruser, "announcement.update")  ?
                         <a
                           onClick={() => openEdit(announce?.static_announcement)}
                           className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
@@ -197,6 +206,7 @@ const oppner=(type)=>{
                             />
                           </span>
                         </a>
+                         : null}
 
                       </CardActions>
 
@@ -238,6 +248,7 @@ const oppner=(type)=>{
 
                       </CardActionArea>
                       <CardActions style={{ justifyContent: "center" }}>
+                      {PremissionChecker(Ruser, "announcement.delete")  ?
                         <a
                            onClick={()=>oppner(1)}
                           className="btn btn-icon btn-light btn-hover-danger btn-sm"
@@ -246,6 +257,8 @@ const oppner=(type)=>{
                             <SVG src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
                           </span>
                         </a>
+                        : null}
+                        {PremissionChecker(Ruser, "announcement.update")  ?
                         <a
                           onClick={() => openEdit(announce?.slider_announcement)}
                           className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
@@ -256,6 +269,7 @@ const oppner=(type)=>{
                             />
                           </span>
                         </a>
+                         : null}
 
                       </CardActions>
 
@@ -271,8 +285,11 @@ const oppner=(type)=>{
 </div>
 
             </div>:
-            ''
+            '' 
+            : 
+           <NoPermission/>
             }
+          
            
           </CardBody>
         </>

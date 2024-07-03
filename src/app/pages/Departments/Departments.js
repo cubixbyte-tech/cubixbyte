@@ -15,6 +15,7 @@ import { PremissionChecker } from '../../../services/PremissionChecker';
 import { useSelector } from 'react-redux';
 import DepartmentCard from '../../components/DepartmentCard/DepartmentCard';
 import UpdateDepartment from '../../components/UpdateDepartment/UpdateDepartment';
+import NoPermission from '../../components/NoPermission/NoPermission';
 
 
 
@@ -171,6 +172,7 @@ const Departments = () => {
                 <CardBody>
 
                     {
+                        PremissionChecker(user,'department.list') ?
                         fetchLoading ?
                             <div className='d-flex justify-content-center align-items-center'>
                                 <Spinner animation='border' />
@@ -202,6 +204,10 @@ const Departments = () => {
 
                                 </div>
                             </>
+
+                            :
+
+                            <NoPermission/>
                     }
                 </CardBody>
             </Card>
