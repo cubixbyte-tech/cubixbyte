@@ -24,6 +24,8 @@ import { toAbsoluteUrl } from "../../../_metronic/_helpers";
 import SVG from "react-inlinesvg";
 import { useHistory } from 'react-router-dom'
 import { SendNotifaction } from "../../../services/SendNotifaction";
+import { useSelector } from "react-redux";
+import { PremissionChecker } from "../../../services/PremissionChecker";
 
 
 export default function Dvla() {
@@ -34,7 +36,7 @@ export default function Dvla() {
   };
 
   const authtoken = localStorage.getItem("userToken");
-
+  const user = useSelector((state) => state.user.user);
   const [queryParams, setQueryParamsBase] = useState(initialFilter);
   const [addModal, setaddModal] = useState(false);
   const [buttonLoading, setButtonLoading] = useState(false);
@@ -174,6 +176,7 @@ export default function Dvla() {
       dataField: "licence_check",
       text: "Endorsements",
       formatter: (row, cell) => (
+        PremissionChecker(user,"dvla.endorsements")  ?
         <a
           className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
           onClick={() => history.push('/view-dvla', row)}
@@ -185,6 +188,7 @@ export default function Dvla() {
             />
           </span>
         </a>
+        : ''
       ),
     },
     // {
@@ -218,6 +222,7 @@ export default function Dvla() {
       text: "Approve",
       formatter: columnFormatters.toggleFormatter,
       formatExtraData: {
+        user: user,
         onStatusChange: (row) => {
           console.log(row)
           setSelectedId(row)

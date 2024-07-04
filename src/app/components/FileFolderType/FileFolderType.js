@@ -3,7 +3,11 @@ import { useState } from "react";
 import { Divider, Modal } from "antd";
 import { FaFolderPlus } from "react-icons/fa";
 import { AiFillFileAdd } from "react-icons/ai";
+import { PremissionChecker } from "../../../services/PremissionChecker";
+import { useSelector } from "react-redux";
 const FileFolderType = ({ onHide, open,folderOpner,fileOpner }) => {
+  const user = useSelector((state) => state.user.user);
+
   return (
     <>
       <Modal
@@ -18,17 +22,28 @@ const FileFolderType = ({ onHide, open,folderOpner,fileOpner }) => {
         }}
       >
         <div className="d-flex" style={{ justifyContent: "space-around" }}>
-          <div style={{textAlign:"center"}}>
-            <FaFolderPlus onClick={folderOpner} style={{ fontSize: "6rem",cursor:"pointer" }} />
+         
+         
+         <div style={{textAlign:"center"}}>
+          {PremissionChecker(user, "folder.create") && 
+          <>
+           <FaFolderPlus onClick={folderOpner} style={{ fontSize: "6rem",cursor:"pointer" }} />
             <div style={{textAlign:"center"}}>
               <h6>Add New Folder</h6>
             </div>
+          </>
+          }
+           
           </div>
           <div style={{textAlign:"center"}}>
-            <AiFillFileAdd onClick={fileOpner} style={{ fontSize: "6rem",cursor:"pointer" }} />
+            {PremissionChecker(user, "file.create") && 
+            <>
+             <AiFillFileAdd onClick={fileOpner} style={{ fontSize: "6rem",cursor:"pointer" }} />
             <div style={{textAlign:"center"}}>
               <h6>Add New File</h6>
             </div>
+            </>
+           }
           </div>
         </div>
       </Modal>

@@ -5,12 +5,13 @@ import React from "react";
 import SVG from "react-inlinesvg";
 import { toAbsoluteUrl } from "../../../../../../../_metronic/_helpers";
 import { OverlayTrigger, Spinner, Tooltip } from "react-bootstrap";
+import { PremissionChecker } from "../../../../../../../services/PremissionChecker";
 
 export function LeaveActionsColumnFormatter(
   cellContent,
   row,
   rowIndex,
-  { attachPermissions, openEditCustomerDialog, openRestore, openDelete,goToViewHoliday }
+  { attachPermissions, openEditCustomerDialog, openRestore, openDelete,goToViewHoliday,user }
 ) {
 
 
@@ -21,6 +22,7 @@ export function LeaveActionsColumnFormatter(
       {/* <OverlayTrigger
         overlay={<Tooltip id="products-edit-tooltip">Restore User</Tooltip>}
       > */}
+           {PremissionChecker(user, "leaver.restore") ? (
         <a
           className="btn btn-icon btn-light btn-hover-danger btn-sm"
           onClick={() => openRestore(row)}
@@ -30,10 +32,12 @@ export function LeaveActionsColumnFormatter(
             title="Restore User" src={toAbsoluteUrl("/media/svg/icons/Text/Redo.svg")} />
           </span>
         </a>
+         ): null} 
       {/* </OverlayTrigger> */}
       {/* <OverlayTrigger
         overlay={<Tooltip id="products-edit-tooltip">Delete Permanently</Tooltip>}
       > */}
+        {PremissionChecker(user, "leaver.delete") ? (
         <a
           className="btn btn-icon btn-light btn-hover-danger btn-sm ml-2"
           onClick={() => openDelete(row)}
@@ -43,11 +47,10 @@ export function LeaveActionsColumnFormatter(
             title="Delete Permanently" src={toAbsoluteUrl("/media/svg/icons/General/Trash.svg")} />
           </span>
         </a>
+         ): null} 
         <>
-        {/* {PremissionChecker(user, "leave_application.show") ? ( */}
-          {/* <OverlayTrigger
-            overlay={<Tooltip id="products-edit-tooltip">View Holidays</Tooltip>}
-          > */}
+        {PremissionChecker(user, "leave_application.list") ? (
+      
             <a
               className="btn btn-icon btn-light btn-hover-info btn-sm ml-3"
               onClick={() => goToViewHoliday(row)}
@@ -58,8 +61,7 @@ export function LeaveActionsColumnFormatter(
                 src={toAbsoluteUrl("/media/svg/icons/Devices/Display2.svg")} />
               </span>
             </a>
-          {/* </OverlayTrigger> */}
-        {/* ) : null} */}
+          ): null} 
       </>
       {/* </OverlayTrigger> */}
     </>

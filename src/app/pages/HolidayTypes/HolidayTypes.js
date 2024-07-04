@@ -279,7 +279,7 @@ const [entitlementModal,setEntitlementModal]=useState(false)
       <Card>
         <CardHeader title="Holidays Settings">
           <CardHeaderToolbar>
-          <button
+        {PremissionChecker(user, "leave_type.holiday_entitlement") ?   <button
                   type="button"
                   className="btn btn-primary mx-2"
                   onClick={() => {
@@ -287,7 +287,7 @@ const [entitlementModal,setEntitlementModal]=useState(false)
                   }}
                 >
                   Holiday Entitlement
-                </button>
+                </button>:null}
             {
               PremissionChecker(user, "leave_type.create") ?
                 <button

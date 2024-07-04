@@ -342,7 +342,7 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users,currentCatego
             </div>
           </div>
           {
-            currentCategory !="file" ? 
+            currentCategory !="file"  && PremissionChecker(user, "file.assign_user")  ? 
             <>
 
             <Divider />

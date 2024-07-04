@@ -27,7 +27,7 @@ export function UserFormatter(
 
   return (
     <>
-      {PremissionChecker(user, "password.reset") ? (
+      {PremissionChecker(user, "user.reset") ? (
         // <OverlayTrigger
         //   overlay={<Tooltip id="products-edit-tooltip">Reset Password</Tooltip>}
         // >
@@ -105,6 +105,7 @@ export function UserFormatter(
           {/* <OverlayTrigger
             overlay={<Tooltip id="products-edit-tooltip">View Holidays</Tooltip>}
           > */}
+          {PremissionChecker(user, "leave_application.list") ? (
             <a
               className="btn btn-icon btn-light btn-hover-info btn-sm ml-3"
               onClick={() => goToViewHoliday(row)}
@@ -115,6 +116,7 @@ export function UserFormatter(
                 src={toAbsoluteUrl("/media/svg/icons/Devices/Display2.svg")} />
               </span>
             </a>
+              ) : null}
             {PremissionChecker(user, "leave_application.apply_leave_application") ? (
             <a
               className="btn btn-icon btn-light btn-hover-info btn-sm ml-3 mr-2"

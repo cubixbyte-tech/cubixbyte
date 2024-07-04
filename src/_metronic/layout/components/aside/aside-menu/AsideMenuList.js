@@ -68,7 +68,7 @@ export function AsideMenuList({ layoutProps }) {
             {/* end:: section */}
 
             {/* Error Pages */}
-            {PremissionChecker(Ruser, "user.list") || PremissionChecker(Ruser, "role.list") ?
+            {PremissionChecker(Ruser, "user.list") || PremissionChecker(Ruser, "role.list") || PremissionChecker(Ruser, "leaver.list") ?
               <li
                 className={`menu-item menu-item-submenu ${getMenuItemActive(
                   "/error",
@@ -133,7 +133,7 @@ export function AsideMenuList({ layoutProps }) {
                         :
                         null
                     }
-                    {Ruser?.role[0].name == "admin" ?
+                    { PremissionChecker(Ruser, "leaver.list") ?
                       <li
                         className={`menu-item ${getMenuItemActive("/leave-users")}`}
                         aria-haspopup="true"
@@ -287,7 +287,8 @@ export function AsideMenuList({ layoutProps }) {
 
             {/* @DVLA Drivers section*/}
 
-            {Ruser?.role[0].name == "admin" ?
+            {
+              PremissionChecker(Ruser, "dvla.list") ?
 
               <li
                 className={`menu-item ${getMenuItemActive("/dvla")}`}
