@@ -3,8 +3,12 @@ import { Modal, Spinner } from 'react-bootstrap';
 import toast from 'react-hot-toast';
 import Select from "react-select";
 import MultipleSelect from '../common/MultipleSelect/MultipleSelect';
+import { PremissionChecker } from '../../../services/PremissionChecker';
+import { useSelector } from 'react-redux';
 
 const AssignRotaAndHoliday = ({open,title,role,handleClose,list,defaultValues,url,type}) => {
+  const user = useSelector((state) => state.user.user);
+
 const [isLoading,setisLoading]=useState(false)
 const [selectedItems,setSelectedItems]=useState(defaultValues)
 const authtoken = localStorage.getItem("userToken");
@@ -99,13 +103,16 @@ console.log(selectedItems,"selectedItem")
                 <Spinner animation='border' />
                 </div>
                 :
+                type=='holiday' &&  PremissionChecker(user,"role.leave_groups_attach") || 
+                type=='rota' &&  PremissionChecker(user,"role.rotas_attach")
+                ?
                 <button
                 //   disabled={uploadLoading}
                   onClick={saveData}
                   className="btn btn-primary"
                 >
                   Assign
-                </button>
+                </button> : ''
             }
     
           </Modal.Footer>

@@ -890,7 +890,10 @@ const ViewHolidays = () => {
                         right: "35px",
                       }}
                     >
-                      <div
+                 {PremissionChecker(
+                                          user,
+                                          "leave_application.edit_remaining_leaves"
+                                        ) &&      <div
                         className=""
                         onClick={() => openEditModal()}
                         style={{
@@ -900,7 +903,7 @@ const ViewHolidays = () => {
                         <FaRegEdit
                           style={{ color: "white", fontSize: "1.5rem" }}
                         />
-                      </div>
+                      </div>}
                     </div>}
                     <div className="d-flex align-items-center">
                       <div className="symbol symbol-60 symbol-xxl-100 mr-5 align-self-start align-self-xxl-center"></div>

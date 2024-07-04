@@ -22,6 +22,7 @@ import { Modal } from "react-bootstrap";
 import { toast } from "react-hot-toast";
 import DeleteModal from "../../components/DeleteModal/DeleteModal";
 import { useHistory } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 
 
@@ -33,6 +34,8 @@ export default function LeaveUsers() {
   };
 
   const authtoken = localStorage.getItem("userToken");
+  const user = useSelector((state) => state.user.user);
+
 
   const [queryParams, setQueryParamsBase] = useState(initialFilter);
   const [addModal, setaddModal] = useState(false);
@@ -200,6 +203,7 @@ export default function LeaveUsers() {
       text: "Actions",
       formatter: columnFormatters.LeaveActionsColumnFormatter,
       formatExtraData: {
+        user:user,
         openRestore: (item) => openRestoreModel(item),
         openDelete: (item) => openDeleteModel(item),
         goToViewHoliday: (item) => goToViewHolidayPage(item),

@@ -22,6 +22,7 @@ import toast from 'react-hot-toast';
 import { Modal } from 'react-bootstrap';
 import CustomEdge from './CustomEdge';
 import ConnectionLine from './ConnectionLine.js';
+import { PremissionChecker } from '../../../services/PremissionChecker.js';
 const nodeTypes = {
   selectorNode: ColorSelectorNode,
 };
@@ -35,6 +36,8 @@ const initialNodes = [
 ];
 const initialEdges = [{ id: 'e1-15', source: '15', target: '18' }];
 function FlowChart() {
+  const user = useSelector((state) => state.user.user);
+
   const authtoken = localStorage.getItem("userToken");
   const {edges:reduxEdges,roles} = useSelector(state => state.roles)
   const {show} = useSelector(state => state.showButton)
@@ -182,9 +185,63 @@ useEffect(() => {
   const dispatch = useDispatch();
 
 useEffect(() => {
-  getRoles()
   getPermissions()
+  getAllHolidayGropups()
+  getAllRotaGropups()
 }, [])
+
+const getAllHolidayGropups = () => {
+  fetch(`${baseUrl}/mgmt/leave-groups`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${authtoken}`,
+    },
+  })
+    .then((res) => res.json())
+    .then((resp) => {
+      if (resp.metadata.success) {
+        let temparr = [];
+        resp.payload.forEach((item) => {
+          temparr.push({
+            label: item.name,
+            value: item.id,
+          });
+        });
+
+        dispatch({
+          type: "HOLIDAY_GROUPS",
+          payload: {
+            holidayGroups:temparr,
+          },
+        });      }
+    });
+};
+const getAllRotaGropups = () => {
+  fetch(`${baseUrl}/mgmt/rotas`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${authtoken}`,
+    },
+  })
+    .then((res) => res.json())
+    .then((resp) => {
+      if (resp.metadata.success) {
+        let temparr = [];
+        resp.payload.forEach((item) => {
+          temparr.push({
+            label: item.name,
+            value: item.id,
+          });
+        });
+        dispatch({
+          type: "ROTA_GROUPS",
+          payload: {
+            rotaGroups:temparr
+          },
+        });
+      }
+    });
+};
  function getRandomLightColor() {
   // Generate random values for red, green, and blue in the range of 128-255
   const r = Math.floor(Math.random() * 128) + 128;
@@ -434,6 +491,8 @@ useEffect(() => {
             allPermissions: data.payload,
           },
         });
+  getRoles()
+
       })
       .catch((err) => {
       });
@@ -501,7 +560,7 @@ useEffect(() => {
               >
                 Save Changes
               </button>}
-              <button
+             {PremissionChecker(user,"role.create") &&  <button
                 onClick={() => {
                   seteditModal(false);
                   setaddModal(true);
@@ -510,7 +569,7 @@ useEffect(() => {
                 className="btn btn-primary mr-7"
               >
                 New Role
-              </button>
+              </button>}
            
             {/* // ) : null} */}
            </div>

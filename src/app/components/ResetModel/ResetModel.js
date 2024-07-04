@@ -6,6 +6,8 @@ import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import { baseUrl } from '../../../services/config';
 import { toast } from 'react-hot-toast';
+import { PremissionChecker } from '../../../services/PremissionChecker';
+import { useSelector } from 'react-redux';
 
 
 const ResetModel = ({
@@ -17,7 +19,8 @@ const ResetModel = ({
     const [isLoading, setisLoading] = React.useState(false);
     const [emailLoading,setEmailLoading]=useState(false)
     const authtoken = localStorage.getItem("userToken");
-    
+    const user = useSelector((state) => state.user.user);
+
     const validationSchema = Yup.object().shape({
         password: Yup.string()
             .required('Password is required')
@@ -135,7 +138,8 @@ const ResetModel = ({
                                            <Spinner animation='border' variant='dark'/>
                                          </div> :
                                         <div className='mt-2 mb-2'>
-                                            <a onClick={sendEmail} style={{textDecoration:"underline"}}>Send reset password link</a>
+                                                 {PremissionChecker(user, "user.password_reset_link") ? (
+                                            <a onClick={sendEmail} style={{textDecoration:"underline"}}>Send reset password link</a>) : null }
                                         </div>}
 
                                         <div className='text-right'>

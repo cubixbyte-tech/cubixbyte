@@ -3,12 +3,13 @@ import React from "react";
 import SVG from "react-inlinesvg";
 import { toAbsoluteUrl } from "../../../../../../../_metronic/_helpers";
 import { Switch } from "antd";
+import { PremissionChecker } from "../../../../../../../services/PremissionChecker";
 
 export function toggleFormatter(
   cellContent,
   row,
   rowIndex,
-  {onStatusChange }
+  {onStatusChange,user }
 ) {
   return (
     <>
@@ -23,7 +24,7 @@ export function toggleFormatter(
           />
         </span>
       </a> */}
-       <Switch checked={row.status==1 ? true :false} onClick={() => onStatusChange(row)} size="default" />
+           {PremissionChecker(user,"dvla.status") ? ( <Switch checked={row.status==1 ? true :false} onClick={() => onStatusChange(row)} size="default" /> ) : null}
       {/* <a
         title="Edit customer"
         className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"

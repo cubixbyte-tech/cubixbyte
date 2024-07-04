@@ -23,9 +23,12 @@ import { PremissionChecker } from "../../../services/PremissionChecker";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { useSelector } from "react-redux";
 import { FaList } from "react-icons/fa";
+import AssignRotaAndHoliday from '../../components/AssignRotaAndHoliday/AssignRotaAndHoliday';
 export default memo(({ data, isConnectable }) => {
   const user = useSelector((state) => state.user.user);
   const {allPermissions} = useSelector((state) => state.permissions);
+  const {holidayGroups} = useSelector((state) => state.holidayGroups);
+  const {rotaGroups} = useSelector((state) => state.rotaGroups);
   function a11yProps(index) {
     return {
       id: `simple-tab-${index}`,
@@ -64,6 +67,8 @@ export default memo(({ data, isConnectable }) => {
   const [recusiveLoading,setRecursiveLoading]=useState(false)
   const [attachModal, setattachModal] = useState(false);
   const [loading, setloading] = useState(false);
+  const [allHoliGroups, setAllHoliGroups] = useState([]);
+  const [allRotaGroups, setAllRotaGroups] = useState([]);
   const [myRoleIndexArray, setMyRoleIndexArray] = useState([]);
   const [list, setList] = useState([]);
   const [buttonOneLoading, setButtonOneLoading] = useState(false);
@@ -77,6 +82,12 @@ export default memo(({ data, isConnectable }) => {
 useEffect(() => {
 setList(allPermissions)
 }, [])
+
+useEffect(() => {
+  setAllHoliGroups(holidayGroups)
+  setAllRotaGroups(rotaGroups)
+  }, [holidayGroups,rotaGroups])
+  
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -727,6 +738,7 @@ setList(allPermissions)
                     <Spinner animation="border" />
                   </div>
                 ) : (
+                  PremissionChecker(user,"role.leave_group_list") &&
                   <button
                     onClick={() => {
                       getAlreadyAssignedGroups(selectedPermissionModal.id);
@@ -747,6 +759,7 @@ setList(allPermissions)
                     <Spinner animation="border" />
                   </div>
                 ) : (
+                  PremissionChecker(user,"role.rota_list") &&
                   <button
                     onClick={() => {
                       getAlreadyAssignedRotaGroups(selectedPermissionModal.id);
@@ -866,6 +879,27 @@ setList(allPermissions)
           ) : null}
         </Modal.Footer>
       </Modal>
+
+      <AssignRotaAndHoliday
+        url={`${baseUrl}/mgmt/role/${selectedPermissionModal.id}/assign/leave-groups`}
+        defaultValues={defHoliGroups}
+        title={"Holiday Groups"}
+        open={open}
+        role={selectedPermissionModal}
+        list={allHoliGroups}
+        handleClose={() => setOpen(false)}
+        type="holiday"
+      />
+      <AssignRotaAndHoliday
+        url={`${baseUrl}/mgmt/role/${selectedPermissionModal.id}/assign/rotas`}
+        title={"Rota Groups"}
+        defaultValues={defRotaGroups}
+        open={open2}
+        role={selectedPermissionModal}
+        list={allRotaGroups}
+        handleClose={() => setOpen2(false)}
+        type="rota"
+      />
     </>
   );
 });

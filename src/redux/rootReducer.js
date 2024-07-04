@@ -10,6 +10,8 @@ import UserReducer from "./reducers/UserReducer";
 import RoleReducer from "./reducers/RoleReducer";
 import PermissionsReducer from "./reducers/PermissionsReducer";
 import ButtonReducer from "./reducers/ButtonReducer";
+import RotaReducer from "./reducers/RotaReducer";
+import HolidayReducer from "./reducers/HolidayReducer";
 
 export const rootReducer = combineReducers({
   auth: auth.reducer,
@@ -17,6 +19,8 @@ export const rootReducer = combineReducers({
   roles: RoleReducer,
   permissions: PermissionsReducer,
   showButton: ButtonReducer,
+  holidayGroups: HolidayReducer,
+  rotaGroups: RotaReducer,
   customers: customersSlice.reducer,
   products: productsSlice.reducer,
   remarks: remarksSlice.reducer,
