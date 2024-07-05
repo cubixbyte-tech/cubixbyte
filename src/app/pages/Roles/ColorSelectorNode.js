@@ -81,7 +81,7 @@ export default memo(({ data, isConnectable }) => {
   const [firstTimeGetPermission,setFirstTimeGetPermission]=useState(false)
 useEffect(() => {
 setList(allPermissions)
-}, [])
+}, [allPermissions])
 
 useEffect(() => {
   setAllHoliGroups(holidayGroups)
@@ -658,7 +658,7 @@ useEffect(() => {
           {/* <IoSettingsOutline
         //   onClick={() => assignRolesOpner(node)}
            style={{fontSize:"1.5rem",cursor:"pointer"}}/> */}
-          {recusiveLoading || loading ? (
+          {recusiveLoading || loading  || list.length ==0 ? (
   <Spinner
     size="sm"
     animation="border"
