@@ -6,6 +6,7 @@ import SVG from "react-inlinesvg";
 import { toAbsoluteUrl } from "../../../../../../../_metronic/_helpers";
 import { Spinner } from "react-bootstrap";
 import { FcApprove } from 'react-icons/fc'
+import { PremissionChecker } from "../../../../../../../services/PremissionChecker";
 export function ActionsColumnFormattePendingLeaves(
     cellContent,
     row,
@@ -18,7 +19,9 @@ export function ActionsColumnFormattePendingLeaves(
 
     return (
         <>
-            <a
+          {
+          PremissionChecker(user, "leave_application.action") &&
+          <a
                 title="Approve"
                 className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
                 onClick={() => {
@@ -31,7 +34,7 @@ export function ActionsColumnFormattePendingLeaves(
                         src={toAbsoluteUrl("/media/svg/icons/Communication/Write.svg")}
                     /> */}
                 </span>
-            </a>
+            </a>}
 
         </>
     );

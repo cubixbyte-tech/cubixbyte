@@ -416,6 +416,31 @@ useEffect(() => {
           });
       };
 
+     const getFreshPermissions=()=>{
+      fetch(`${baseUrl}/mgmt/user-profile`, {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${authtoken}`
+        }
+      }).then(res => res.json())
+        .then((data) => {
+          if (data.metadata.success) {
+            console.log("ya hy user",data.payload)
+            dispatch({
+              type: "ADD_USER",
+              payload: {
+                isAuthenticated: true,
+                // authtoken: user.payload.token,
+                user: data.payload,
+              },
+            });
+
+          }
+        }).catch(err => {
+          console.log(err)
+        })
+     }
+
       const attachSubmit = () => {
         // const permissionsList = list
         //   .filter((item) => item.checked)
@@ -446,16 +471,33 @@ useEffect(() => {
         })
           .then((res) => res.json())
           .then((data) => {
+            getPermissions();
             if (data.metadata.success) {
+              if(user.role[0].id==SelectedId){
+                getFreshPermissions()
+              }
               setattachModal(false);
-              getPermissions();
-    
               toast.success(data.metadata.message);
             } else if (!data.metadata.success) {
-              Object.values(data.metadata.message).map((msg) => {
-                toast.error(msg);
-                setattachModal(false);
-              });
+              if (toString.call(data.metadata.message) == "[object Object]") {
+                const errorMessageArray = Object.values(
+                  data.metadata.message
+                ).flatMap((messages) => messages);
+                errorMessageArray.forEach((message) => toast.error(message));
+              } else if (toString.call(data.metadata.message) == "[object Array]") {
+                Object.values(data.metadata.message).map((msg) => {
+                  toast.error(msg);
+                });
+              } else {
+                if(data.metadata.message !=""){
+                  toast.error(data.metadata.message);
+                }
+              }
+              setattachModal(false);
+
+            } else {
+              toast.error(`Something went wrong`);
+              setattachModal(false);
             }
           })
           .catch((err) => {
