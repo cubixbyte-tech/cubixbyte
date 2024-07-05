@@ -221,7 +221,7 @@ export function AsideMenuList({ layoutProps }) {
                     : null} */}
 
             
-                  {!PremissionChecker(Ruser, "leave_calendar.show") && !PremissionChecker(Ruser, "leave_group.list") ? null :
+                  {/* {!PremissionChecker(Ruser, "leave_calendar.show") && !PremissionChecker(Ruser, "leave_group.list") ? null : */}
                     <li
                       className={`menu-item ${getMenuItemActive("/holidaygroups")}`}
                       aria-haspopup="true"
@@ -232,7 +232,9 @@ export function AsideMenuList({ layoutProps }) {
                         </i>
                         <span className="menu-text">Holiday Management</span>
                       </NavLink>
-                    </li>}
+                    </li>
+                    
+                    {/* } */}
                     <li
                     className={`menu-item ${getMenuItemActive("/holidaytypes")}`}
                     aria-haspopup="true"

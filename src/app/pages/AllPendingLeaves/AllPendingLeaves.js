@@ -22,6 +22,8 @@ import { baseUrl } from "../../../services/config";
 import { toast } from "react-hot-toast";
 import { SendNotifaction } from "../../../services/SendNotifaction";
 import { useSelector } from "react-redux";
+import NoPermission from "../../components/NoPermission/NoPermission";
+import { PremissionChecker } from "../../../services/PremissionChecker";
 
 
 
@@ -445,7 +447,7 @@ export default function AllPendingLeaves({ reloader,isDashboard=false }) {
             </div> */}
 
 
-            <PaginationProvider pagination={paginationFactory(options)}>
+          {PremissionChecker(Ruser, "leave_application.list") ?   <PaginationProvider pagination={paginationFactory(options)}>
               {({ paginationProps, paginationTableProps }) => {
                 return (
                   <>
@@ -473,7 +475,9 @@ export default function AllPendingLeaves({ reloader,isDashboard=false }) {
                   </>
                 );
               }}
-            </PaginationProvider>
+            </PaginationProvider> : 
+            <NoPermission/>
+            }
           </CardBody>
         </>
       </Card>

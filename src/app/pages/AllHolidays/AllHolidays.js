@@ -1130,7 +1130,13 @@ const AllHolidays = ({ groupsId, trigger }) => {
               <UsePagination links={links} onPaginate={onPaginate} />
             </Paper>
           ) : (
-            <Paper className="notPermission">
+            <Paper
+            style={{
+              marginTop: "10px",
+              marginBottom: "10px",
+              padding: "15px",
+            }}
+            className="notPermission">
               <Empty description="Do not have permission" />
             </Paper>
           )}
@@ -1304,7 +1310,9 @@ const AllHolidays = ({ groupsId, trigger }) => {
           >
             Cancel
           </button>
-          <button
+  {  PremissionChecker(user, "leave_application.action") &&
+  <>
+    <button
             disabled={actionsLoading}
             onClick={() => onStatusChange(2)}
             className="btn btn-primary"
@@ -1318,6 +1326,8 @@ const AllHolidays = ({ groupsId, trigger }) => {
           >
             Reject
           </button>
+  </>
+}
         </Modal.Footer>
       </Modal>
     </>

@@ -1,7 +1,8 @@
 import React from "react";
 import {toAbsoluteUrl} from "../../../_metronic/_helpers";
-
+import {useHistory} from 'react-router-dom'
 export function ErrorPage2() {
+  const history=useHistory()
   return (
     <div className="d-flex flex-column flex-root">
       <div
@@ -15,6 +16,9 @@ export function ErrorPage2() {
           <span className="display-4 font-weight-boldest mb-8">
             Do not have permission
           </span>
+          <div>
+            <button className="btn btn-primary" onClick={()=>history.push('/dashboard')}>Go To Dashboard</button>
+          </div>
         </div>
       </div>
     </div>
