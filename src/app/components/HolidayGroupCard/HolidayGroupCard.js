@@ -89,7 +89,7 @@ console.log(item,"this is")
             onClick={() => setAssignModal(true)}
             /> */}
             {assignModal ?  <AssignUsers
-                    permission={PremissionChecker(user, "leave_group.assign_user")}
+                    permission={PremissionChecker(user, "holiday_group.assign_user")}
                     getassignUrl={`${baseUrl}/mgmt/leave-groups/${item.id}/assigned-users`}
                     postassignUrl={`${baseUrl}/mgmt/leave-groups/${item.id}/assign-users`}
                     rotaId={item.id}
@@ -153,11 +153,11 @@ console.log(item,"this is")
 
             }
             actions={[
-                PremissionChecker(user,"leave_group.assigned_users")?
+                PremissionChecker(user,"holiday_group.assigned_users")?
                 groupDropDown():null,
-                PremissionChecker(user,"leave_group.update")?
+                PremissionChecker(user,"holiday_group.update")?
                 <EditOutlined className='text-primary' onClick={() => onEditClick(item)} key="edit" />:null,
-                PremissionChecker(user,"leave_group.delete")?<DeleteOutlined className='text-danger' onClick={() => onDeleteClick(item)} key="delete" />:null,
+                PremissionChecker(user,"holiday_group.delete")?<DeleteOutlined className='text-danger' onClick={() => onDeleteClick(item)} key="delete" />:null,
             ]}
             loading={loading}
         >

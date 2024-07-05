@@ -238,7 +238,7 @@ const HolidayGroup = () => {
                     </CardHeaderToolbar>
                 </CardHeader>
                 <CardBody>
-                    {PremissionChecker(user, "leave_group.list") ?
+                    {PremissionChecker(user, "holiday_group.list") ?
                         <div className='row d-flex justify-content-center'>
           {user.role[0]?.name=="admin"  &&                <Carder
           onClick={() => callBackFun(null)}
