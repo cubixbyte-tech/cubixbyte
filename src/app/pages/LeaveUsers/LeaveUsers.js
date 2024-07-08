@@ -88,7 +88,25 @@ export default function LeaveUsers() {
         console.log(err)
       })
   }
+  const dateConverter=(originalDateStr)=>{
+    const date = new Date(originalDateStr);
 
+const day = String(date.getDate()).padStart(2, '0');
+const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are zero-indexed
+const year = date.getFullYear();
+
+const formattedDate = `${day}-${month}-${year}`;
+
+return formattedDate
+  }
+
+  function parseDate(dateStr) {
+    let parts = dateStr.split("-");
+    let day = parseInt(parts[0], 10);
+    let month = parseInt(parts[1], 10) - 1; // Month is zero-based in Date object
+    let year = parseInt(parts[2], 10);
+    return new Date(year, month, day);
+}
   const getAllBrands = () => {
     setloading(true)
     fetch(`${baseUrl}/mgmt/deleted-users`, {
@@ -107,10 +125,16 @@ export default function LeaveUsers() {
 
 
         let tempArray = data.payload;
-        data.payload.map((item, index) => {
+        tempArray.sort((a, b) => {
+          return parseDate(b.employment_end_date) - parseDate(a.employment_end_date);
+      });
+      tempArray.map((item, index) => {
+          item['employment_start_date']=dateConverter(item.employment_start_date)
+          item['employment_end_date']=dateConverter(item.employment_end_date)
           item["sr_no"] = index + 1;
           tempArray[index] = item;
         });
+      
         setBrands(tempArray)
       })
       .catch((err) => {
