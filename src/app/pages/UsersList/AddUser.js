@@ -613,7 +613,7 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
               </Form>
             </Modal.Body>
             <Modal.Footer>
-            {PremissionChecker(user, "work_pattern.list") ? (
+            {/* {PremissionChecker(user, "work_pattern.list") ? ( */}
                     <div className="col-lg-8" style={{position:"absolute",left:"0px"}}>
                       <button type="button" className="btn btn-primary" onClick={pattrenOpner}>Add Work Pattern</button>
                      {editItem != "" && !editItem.email_verified ?
@@ -628,7 +628,7 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
                     )
                     :''}
                     </div>
-                  ) : null}
+                  {/* // ) : null} */}
                   
               {actionsLoading ? (
                 <Spinner animation="border" />
