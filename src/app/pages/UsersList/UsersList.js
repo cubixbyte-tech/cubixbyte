@@ -708,7 +708,7 @@ export default function UsersList() {
 
   {
     editModal ?
-    PremissionChecker(user, "work_pattern.update") ? (
+    // PremissionChecker(user, "work_pattern.update") ? (
       <button
         disabled={loading}
         onClick={() => {
@@ -721,9 +721,9 @@ export default function UsersList() {
         } className="btn btn-primary">
         {selectedIdForPattren ? "Submit" : "Save"}
       </button>
-    ) : null
+    // ) : null
     :
-    PremissionChecker(user, "work_pattern.create") ? (
+    // PremissionChecker(user, "work_pattern.create") ? (
       <button
         disabled={loading}
         onClick={() => {
@@ -736,7 +736,7 @@ export default function UsersList() {
         } className="btn btn-primary">
         {selectedIdForPattren ? "Submit" : "Save"}
       </button>
-    ) : null
+    // ) : null
   }
    
   
