@@ -45,7 +45,6 @@ export function StatusDropdown({ userId, statusList, item, reload, leaveApps, up
                             let found = statusList.find(item => item.value == status.value)
                             console.log(found);
                             const extraData = {
-
                                 type: 'update_leave_status',
                                 userId: item.id,
                                 // leave_id:
@@ -53,12 +52,23 @@ export function StatusDropdown({ userId, statusList, item, reload, leaveApps, up
                             SendNotifaction('Leave Status Updated', `Your Leave updated to ${found.name}`, item.id, '', extraData)
                         }
                         else if (!res.metadata.success) {
-                            Object.values(res.metadata.message).map(msg => {
+                            setbuttonLoading(false)
+                            if (toString.call(res.metadata.message) == "[object Object]") {
+                              const errorMessageArray = Object.values(
+                                res.metadata.message
+                              ).flatMap((messages) => messages);
+                              errorMessageArray.forEach((message) => toast.error(message));
+                            } else if (toString.call(res.metadata.message) == "[object Array]") {
+                              Object.values(res.metadata.message).map((msg) => {
                                 toast.error(msg);
-                                setbuttonLoading(false)
-
-                            })
-                        }
+                              });
+                            } else {
+                              toast.error(res.metadata.message);
+                            }
+                          } else {
+                            setbuttonLoading(false);
+                            toast.error(`Something went wrong`);
+                          }
                     }
                 });
             }).catch(err => {
