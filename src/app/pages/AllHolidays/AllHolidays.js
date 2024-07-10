@@ -746,6 +746,17 @@ const AllHolidays = ({ groupsId, trigger }) => {
     var date = year + "-" + month + "-" + day;
     return date;
 }
+function isCurrentDate(dateString) {
+  const today = new Date();
+  const inputDate = new Date(dateString);
+  if (today.getFullYear() === inputDate.getFullYear() &&
+      today.getMonth() === inputDate.getMonth() &&
+      today.getDate() === inputDate.getDate()) {
+      return true;
+  } else {
+      return false;
+  }
+}
   return (
     <>
       <div className="row">
@@ -1009,7 +1020,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
                   {getDays.map((dayo, i) => (
                     <div
                       onClick={() => onDayClick(dayo, i)}
-                      style={{ cursor: "pointer" }}
+                      style={{ cursor: "pointer", backgroundColor:isCurrentDate(dayo.fulldate) ? "black" : "",color:isCurrentDate(dayo.fulldate) ? "white" : "" }}
                       className={`box ${
                         dayo.fulldate == selectedId ? "boxOuter" : ""
                       }`}
