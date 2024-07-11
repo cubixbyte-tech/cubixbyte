@@ -10,6 +10,7 @@ import { toast } from 'react-hot-toast';
 import DeleteIcon from '@material-ui/icons/Delete';
 import { CloseCircleFilled, PlusCircleFilled, MinusCircleFilled } from '@ant-design/icons'
 import { Image } from 'antd';
+import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 
 const EditAnnoucment = ({
   onHide, reload, editItem
@@ -48,7 +49,7 @@ const EditAnnoucment = ({
 
     editItem.map((item)=>{
         array.push({
-          id:item.id,
+          id:item.id.toString(),
          title:item.title,
          description:item.description,
          link:item.link=="undefined"?"":item.link,
@@ -316,6 +317,112 @@ console.log(newObjects,'program to warr gaya')
     setBoxes(prevBoxes => prevBoxes.filter((box, i) => i !== index));
   };
   console.log(deletedArray)
+
+
+  const reorder = (list, startIndex, endIndex) => {
+    console.log(list, "my list ")
+    console.log(startIndex, "my list ")
+    console.log(endIndex, "my list ")
+
+    const result = Array.from(list);
+    const [removed] = result.splice(startIndex, 1);
+    result.splice(endIndex, 0, removed);
+    if (result.length > 0) {
+      let dummyArray = [];
+      result.map((item, i) => {
+        dummyArray.push({
+          id: item.id,
+          order: i + 1,
+        });
+      });
+      console.log(dummyArray, "myIdzzz");
+
+      const senddata = {
+        staff_areas: dummyArray,
+      };
+      // dragEndsApi(
+      //   senddata,
+      //   `${baseUrl}/mgmt/staff-area/indexing`
+      // );
+    }
+    return result;
+  };
+
+  const grid = 8;
+
+
+
+  const getItemStyle = (isDragging, draggableStyle,index) => ({
+    // display: "flex",
+    width:"100%",
+    minHeight:"47px",
+    justifyContent: "space-between",
+    userSelect: "none",
+    // padding: grid,
+    // marginBottom:index==items.length-1 ? "5px" : '',
+    // margin: `0 0 ${grid}px 0`,
+    // border:"1px solid #D8D8D8",
+    // background: isDragging ? "lightgreen" :  "",
+    ...draggableStyle
+  });
+
+  const getListStyle = isDraggingOver => ({
+    // background: isDraggingOver ? "lightblue" : "",
+    // padding: grid,
+    // overflowX: "scroll",
+    padding: 0,
+    // width:
+  });
+
+  const dragEndsApi = (data, url) => {
+    fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+      body: JSON.stringify(data),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.metadata.success) {
+          // toast.success(data.metadata.message);
+          // getFolders();
+        } else if (!data.metadata.success) {
+          if (toString.call(data.metadata.message) == "[object Object]") {
+            const errorMessageArray = Object.values(
+              data.metadata.message
+            ).flatMap((messages) => messages);
+            errorMessageArray.forEach((message) => toast.error(message));
+          } else if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(data.metadata.message);
+          }
+        } else {
+          toast.error(`Something went wrong`);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+
+
+  const onDragEnd = result => {
+    if (!result.destination) {
+      return;
+    }
+
+    const updatedItems = reorder(boxes, result.source.index, result.destination.index);
+    setBoxes(updatedItems);
+  };
+
+
+
   return (
     <div className='container'>
       <Formik
@@ -436,8 +543,29 @@ console.log(newObjects,'program to warr gaya')
                           <label><b>Enter Link</b></label>
                           </div>
                         </div>
+                        <DragDropContext onDragEnd={onDragEnd}>
+            <Droppable droppableId="droppable">
+              {(provided, snapshot) => (
+                <div
+                  {...provided.droppableProps}
+                  ref={provided.innerRef}
+                  style={getListStyle(snapshot.isDraggingOver)}
+                >
                         {boxes.map((box, index) => (
-                          <div key={index} className='row mt-3' style={{position:"relative"}}>
+                                 <Draggable key={box.id} draggableId={box.id} index={index}>
+                                 {(provided, snapshot) => (
+                                   <div
+                                     ref={provided.innerRef}
+                                     {...provided.draggableProps}
+                                     {...provided.dragHandleProps}
+                                     style={getItemStyle(
+                                       snapshot.isDragging,
+                                       provided.draggableProps.style,
+                                       index
+                                     )}
+           
+                                   >
+                          <div key={index} className='row mb-1 mt-1' style={{position:"relative"}}>
                             <div className='col-md-3'>
                               <input
                                 className='form-control'
@@ -489,9 +617,16 @@ console.log(newObjects,'program to warr gaya')
 
                             </div>
                           </div>
+                        </div>
+                      )}
+                          </Draggable>
                         ))}
 
-
+{provided.placeholder}
+                </div>
+              )}
+            </Droppable>
+          </DragDropContext>
                       </div>
                     </>
                   }
