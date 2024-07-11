@@ -39,17 +39,17 @@ export function StatusDropdown({ userId, statusList, item, reload, leaveApps, up
                             toast.success(res.metadata.message);
                             // getLeaveDetails()
                             // updateArray(status)
-                            SendNotifaction('Holiday', `Your holiday ${status.name}`, userId)
+                            // SendNotifaction('Holiday', `Your holiday ${status.name}`, userId)
                             reload()
                             setbuttonLoading(false)
                             let found = statusList.find(item => item.value == status.value)
                             console.log(found);
                             const extraData = {
                                 type: 'update_leave_status',
-                                userId: item.id,
+                                userId: userId,
                                 // leave_id:
                             }
-                            SendNotifaction('Leave Status Updated', `Your Leave updated to ${found.name}`, item.id, '', extraData)
+                            SendNotifaction('Leave Status Updated', `Your Leave updated to ${found.name}`, userId, '', extraData)
                         }
                         else if (!res.metadata.success) {
                             setbuttonLoading(false)
