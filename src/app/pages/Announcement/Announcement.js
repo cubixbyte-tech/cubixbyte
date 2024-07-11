@@ -316,7 +316,8 @@ const oppner=(type)=>{
         <EditAnnoucment
           editItem={editItem}
           reload={getAnnounce}
-          onHide={() => seteditModal(false)}
+          onHide={() => {
+            seteditModal(false)}}
         />
       </Modal>
     

@@ -49,6 +49,7 @@ const EditAnnoucment = ({
 
     editItem.map((item)=>{
         array.push({
+          draggableId:item.id.toString(),
           id:item.id.toString(),
          title:item.title,
          description:item.description,
@@ -241,13 +242,41 @@ console.log(newObjects,'program to warr gaya')
         if (data.metadata) {
           setloading(false)
           if (data.metadata.success) {
+            if (boxes.length > 0) {
+              let dummyArray = [];
+              boxes.map((item, i) => {
+                dummyArray.push({
+                  title: item.title,
+                  order: i + 1,
+                });
+              });
+              console.log(dummyArray, "myIdzzz");
+        
+              const senddata = {
+                announcements: dummyArray,
+              };
+              dragEndsApi(
+                senddata,
+                `${baseUrl}/mgmt/announcement/indexing`
+              );
+            }
             onHide()
             toast.success("Updated Successfully")
-            reload()
           } else if (!data.metadata.success) {
-            Object.values(data.metadata.message).map(msg => {
-              toast.error(msg)
-            })
+            if (toString.call(data.metadata.message) == "[object Object]") {
+              const errorMessageArray = Object.values(
+                data.metadata.message
+              ).flatMap((messages) => messages);
+              errorMessageArray.forEach((message) => toast.error(message));
+            } else if (toString.call(data.metadata.message) == "[object Array]") {
+              Object.values(data.metadata.message).map((msg) => {
+                toast.error(msg);
+              });
+            } else {
+              toast.error(data.metadata.message);
+            }
+          } else {
+            toast.error(`Something went wrong`);
           }
         }
         console.log(data);
@@ -284,7 +313,7 @@ console.log(newObjects,'program to warr gaya')
   //multipule images codes
 
   const addInputBox = () => {
-    setBoxes(prevBoxes => [...prevBoxes, { title: '', description: '', file: null }]);
+    setBoxes(prevBoxes => [...prevBoxes, { title: '', description: '', file: null,draggableId:Math.floor(10000 + Math.random() * 90000).toString() }]);
   };
 
   const hangleinputtitle = (index, value) => {
@@ -320,10 +349,6 @@ console.log(newObjects,'program to warr gaya')
 
 
   const reorder = (list, startIndex, endIndex) => {
-    console.log(list, "my list ")
-    console.log(startIndex, "my list ")
-    console.log(endIndex, "my list ")
-
     const result = Array.from(list);
     const [removed] = result.splice(startIndex, 1);
     result.splice(endIndex, 0, removed);
@@ -338,11 +363,11 @@ console.log(newObjects,'program to warr gaya')
       console.log(dummyArray, "myIdzzz");
 
       const senddata = {
-        staff_areas: dummyArray,
+        announcements: dummyArray,
       };
       // dragEndsApi(
       //   senddata,
-      //   `${baseUrl}/mgmt/staff-area/indexing`
+      //   `${baseUrl}/mgmt/announcement/indexing`
       // );
     }
     return result;
@@ -385,6 +410,7 @@ console.log(newObjects,'program to warr gaya')
     })
       .then((res) => res.json())
       .then((data) => {
+        reload()
         if (data.metadata.success) {
           // toast.success(data.metadata.message);
           // getFolders();
@@ -552,7 +578,7 @@ console.log(newObjects,'program to warr gaya')
                   style={getListStyle(snapshot.isDraggingOver)}
                 >
                         {boxes.map((box, index) => (
-                                 <Draggable key={box.id} draggableId={box.id} index={index}>
+                                 <Draggable key={box.id} draggableId={box.draggableId} index={index}>
                                  {(provided, snapshot) => (
                                    <div
                                      ref={provided.innerRef}
