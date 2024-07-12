@@ -633,7 +633,7 @@ useEffect(() => {
             <div className='hierarchy-title'>
             <strong >{data?.name}</strong>
             </div>
-            <div className='giving-min-hight'>
+            {/* <div className='giving-min-hight'>
             <Space size="middle">
                               <AvatarGroup max={4}>
                               {
@@ -645,7 +645,7 @@ useEffect(() => {
                               </AvatarGroup>
                             </Space>
         
-            </div>
+            </div> */}
             <div className='myLine'></div>
             <Space size="middle">
             {PremissionChecker(user,"role.update") ? (
@@ -676,7 +676,7 @@ useEffect(() => {
            onClick={() => opendeleteModal(data.id)} 
            style={{fontSize:"1.5rem",cursor:"pointer"}}/> ) :""}
          
-             <Popover placement="rightBottom" title={text} content={<>
+             {/* <Popover placement="rightBottom" title={text} content={<>
               <List
       bordered
       dataSource={data.users}
@@ -689,11 +689,22 @@ useEffect(() => {
               </>}>
              <FaList
     style={{fontSize:"1.5rem",cursor:"pointer"}}/>
-        </Popover>
+        </Popover> */}
             </Space>
+            <div className='myLine'></div>
         
 
               {/* <span>{node.name} </span> */}
+                <h6 className='my-2'>Assigned Users</h6>
+            <div className='myLine2'></div>
+              <div className='row' style={{width:"100%"}}>
+{data?.users?.length>0 && data?.users?.map((usr)=>(
+  <div className='col-md-12 d-flex' style={{marginBottom:"5px"}}>
+               <Avatar sizes='small' style={{ backgroundColor: `#${usr.color}` }} alt={usr?.first_name?.toUpperCase()} src="#" />
+               <h5 style={{marginTop:"10px",marginLeft:"5px"}}>{usr.first_name} {usr.last_name}</h5>
+               </div>
+))}         
+</div>
             </div>
       <Handle
         type="source"

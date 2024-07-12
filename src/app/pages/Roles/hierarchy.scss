@@ -1,5 +1,5 @@
 .node-template {
-    width: 240px;
+    width: 270px;
     box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px; 
     border: none;
     padding: 10px;
@@ -118,6 +118,12 @@
 margin-top: 10px;
 margin-bottom: 5px;
   width: 100%;
+  background-color: black;
+  height: 3px;
+}
+.myLine2{
+margin-bottom: 5px;
+  width: 15%;
   background-color: black;
   height: 3px;
 }
