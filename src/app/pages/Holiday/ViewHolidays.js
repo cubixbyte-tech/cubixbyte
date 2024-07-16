@@ -32,6 +32,7 @@ import { HiOutlineSun } from "react-icons/hi2";
 import { GoPencil } from "react-icons/go";
 import { RiDeleteBinLine } from "react-icons/ri";
 import "./accordian.css";
+// import sub from "date-fns/esm/sub/index";
 
 const ViewHolidays = () => {
   const [getstatus, setGetStatus] = useState([]);
@@ -83,7 +84,7 @@ const ViewHolidays = () => {
   const [remaingLeaves, setRemainingLeaves] = useState();
   const [apiRemaningLeaves, setApiRemaningLeaves] = useState("");
   const [postCarried, setPostCarried] = useState("");
-
+  const [approvedWorkingDays,setApprovedWorkingDays]=useState(0)
   console.log(myUser, "here we go");
 
   useEffect(() => {
@@ -145,6 +146,8 @@ const ViewHolidays = () => {
               const finnal = convertPayload(arr3);
               console.log(finnal, "finnaly i don it=>>>>>>>>>>>>>>>>");
               setUserLeaveApplications(finnal);
+
+          
               setLoading(false);
             } else {
               setUserLeaveApplications([]);
@@ -621,6 +624,33 @@ const ViewHolidays = () => {
 
     return dmyDate;
 }
+const getApprovedLeaves=(arr)=>{
+  
+if(arr?.length>0){
+  console.log(arr,"yummmyyy")
+
+  
+  let sum=0
+    arr.forEach(item => {
+        if (item.allApplications.length > 0) {
+            item?.allApplications?.forEach(subItem => {
+                if ( subItem.status =="APPROVED" && subItem.leaves.length > 0) {
+                    subItem?.leaves?.forEach(le => {
+                        if (le?.working_day == 1) {
+                            sum += 1;
+                        }
+                    });
+                }
+            });
+        }
+    });
+    console.log(sum,"here we go with sun")
+   return sum
+}else{
+  return 0
+
+}
+}
 
   return (
     <div>
@@ -1002,7 +1032,7 @@ const ViewHolidays = () => {
                       <div className="symbol symbol-60 symbol-xxl-100 mr-5 align-self-start align-self-xxl-center"></div>
                       <div>
                         <div className="font-weight-bolder font-size-h5 text-light">
-                          {myCurrentUser?.employment_end_date ? 'Leaver Detail' : 'User Detail'}
+                          {myCurrentUser?.employment_end_date ? 'Leaver Detail' : 'Summary'}
                         </div>
                       </div>
                     </div>
@@ -1064,7 +1094,7 @@ const ViewHolidays = () => {
                       {myCurrentUser?.employment_end_date ? '' :
                       <>
                       <hr />
-                      {dataSearch2[0]?.data?.length > 0
+                      {/* {dataSearch2[0]?.data?.length > 0
                         ? dataSearch2[0]?.data.map((main, index) => (
                             <div className="col px-8 py-2 rolequie">
                               <div className="row">
@@ -1077,7 +1107,17 @@ const ViewHolidays = () => {
                               </div>
                             </div>
                           ))
-                        : ""}
+                        : ""} */}
+                           <div className="col px-8 py-2 rolequie">
+                              <div className="row">
+                                <div className="col-md-10 font-size-h5 font-weight-bold">
+                                Approved 
+                                </div>
+                                <div className="col-md-2 font-size-h5 font-weight-bold text-right">
+                                  {getApprovedLeaves(dataSearch2[0]?.data)}
+                                </div>
+                              </div>
+                            </div>
                         </>
 }
                     </div>
