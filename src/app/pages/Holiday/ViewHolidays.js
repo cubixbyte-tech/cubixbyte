@@ -632,14 +632,17 @@ if(arr?.length>0){
   
   let sum=0
     arr.forEach(item => {
-        if (item.allApplications.length > 0) {
-            item?.allApplications?.forEach(subItem => {
-                if ( subItem.status =="APPROVED" && subItem.leaves.length > 0) {
-                    subItem?.leaves?.forEach(le => {
-                        if (le?.working_day == 1) {
-                            sum += 1;
-                        }
-                    });
+        if (item && item.allApplications.length > 0) {
+            item.allApplications.forEach(subItem => {
+                if ( subItem.status =="APPROVED" && subItem && subItem.leaves && subItem.leaves.length > 0) {
+                  if(subItem && subItem.leaves && subItem.leaves.length>0){
+                    subItem.leaves.forEach(le => {
+                      if (le.working_day == 1) {
+                          sum += 1;
+                      }
+                  });
+                  }
+                  
                 }
             });
         }
