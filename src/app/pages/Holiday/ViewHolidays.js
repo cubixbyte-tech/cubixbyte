@@ -1097,7 +1097,18 @@ if(arr?.length>0){
                       {myCurrentUser?.employment_end_date ? '' :
                       <>
                       <hr />
-                      {/* {dataSearch2[0]?.data?.length > 0
+                   
+                           <div className="col px-8 py-2 rolequie">
+                              <div className="row">
+                                <div className="col-md-10 font-size-h5 font-weight-bold">
+                                Approved 
+                                </div>
+                                <div className="col-md-2 font-size-h5 font-weight-bold text-right">
+                                  {getApprovedLeaves(dataSearch2[0]?.data)}
+                                </div>
+                              </div>
+                            </div>
+                               {dataSearch2[0]?.data?.length > 0
                         ? dataSearch2[0]?.data.map((main, index) => (
                             <div className="col px-8 py-2 rolequie">
                               <div className="row">
@@ -1110,17 +1121,7 @@ if(arr?.length>0){
                               </div>
                             </div>
                           ))
-                        : ""} */}
-                           <div className="col px-8 py-2 rolequie">
-                              <div className="row">
-                                <div className="col-md-10 font-size-h5 font-weight-bold">
-                                Approved 
-                                </div>
-                                <div className="col-md-2 font-size-h5 font-weight-bold text-right">
-                                  {getApprovedLeaves(dataSearch2[0]?.data)}
-                                </div>
-                              </div>
-                            </div>
+                        : ""}
                         </>
 }
                     </div>
