@@ -4,7 +4,16 @@ import { useState, useEffect } from 'react'
 import FolderIcon from '@material-ui/icons/Folder';
 import { makeStyles } from '@material-ui/core/styles';
 import { baseUrl } from '../../../services/config';
-
+import {
+  AppstoreOutlined,
+  ContainerOutlined,
+  DesktopOutlined,
+  MailOutlined,
+  MenuFoldOutlined,
+  MenuUnfoldOutlined,
+  PieChartOutlined,
+} from '@ant-design/icons';
+import { Button, Menu } from 'antd';
 
 
 const useStyles = makeStyles((theme) => ({
@@ -21,7 +30,63 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 
+const items = [
+  {
+    key: '1',
+    icon: <PieChartOutlined />,
+    label: 'User Managment',
+    children: [
+      {
+        key: '1-1',
+        label: 'Users',
+      },
+      {
+        key: '1-2',
+        label: 'Roles',
+      },
+      {
+        key: '1-3',
+        label: 'Leaver',
+      },
+    ],
+  },
+  {
+    key: '2',
+    icon: <DesktopOutlined />,
+    label: 'Holiday',
+    children: [
+      {
+        key: '2-1',
+        label: 'Holiday Management',
+      },
+      {
+        key: '2-2',
+        label: 'Holiday Settings',
+      },
+    ],
+  },
+  {
+    key: '3',
+    icon: <ContainerOutlined />,
+    label: 'Rota Planner',
+  },
+  {
+    key: '4',
+    icon: <ContainerOutlined />,
+    label: 'DVLA Drivers',
+  },
+  {
+    key: '5',
+    icon: <ContainerOutlined />,
+    label: 'Staff Announcement',
+  },
+  {
+    key: '6',
+    icon: <ContainerOutlined />,
+    label: 'Staff Area',
+  },
 
+];
 
 const Permissions = () => {
 
@@ -57,38 +122,37 @@ const Permissions = () => {
         console.log(err);
       });
   };
-
+  const [collapsed, setCollapsed] = useState(false);
+  const toggleCollapsed = () => {
+    setCollapsed(!collapsed);
+  };
 
 
   return (
     <div>
       <Paper className='p-5'>
-        <Grid item xs={12} md={6}>
-          <Typography variant="h6" className={classes.title}>
-            List of Permissions
-          </Typography>
-          <div className={classes.demo}>
-            <List>
-
-              {
-                list.map(per => (
-                  <ListItem>
-                    <ListItemIcon>
-                      <FolderIcon />
-                    </ListItemIcon>
-                    <ListItemText
-                      primary={per.name}
-                    // secondary={'Secondary text'}
-                    />
-                  </ListItem>
-                ))
-              }
-
-
-
-            </List>
-          </div>
-        </Grid>
+      <div
+      style={{
+        width: 256,
+      }}
+    >
+      <Button
+        type="primary"
+        onClick={toggleCollapsed}
+        style={{
+          marginBottom: 16,
+        }}
+      >
+        {collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+      </Button>
+      <Menu
+        onSelect={(e)=>console.log(e.key)}
+        mode="inline"
+        theme="dark"
+        inlineCollapsed={collapsed}
+        items={items}
+      />
+    </div>
       </Paper>
     </div>
   )
