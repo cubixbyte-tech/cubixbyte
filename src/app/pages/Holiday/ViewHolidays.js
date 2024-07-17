@@ -631,9 +631,9 @@ if(arr?.length>0){
 
   
   let sum=0
-    arr.forEach(item => {
-        if (item && item.allApplications.length > 0) {
-            item.allApplications.forEach(subItem => {
+    // arr.forEach(item => {
+        // if (item && item.allApplications.length > 0) {
+          arr.forEach(subItem => {
                 if ( subItem.status =="APPROVED" && subItem && subItem.leaves && subItem.leaves.length > 0) {
                   if(subItem && subItem.leaves && subItem.leaves.length>0){
                     subItem.leaves.forEach(le => {
@@ -645,8 +645,8 @@ if(arr?.length>0){
                   
                 }
             });
-        }
-    });
+        // }
+    // });
     console.log(sum,"here we go with sun")
    return sum
 }else{
@@ -1098,7 +1098,7 @@ if(arr?.length>0){
                       <>
                       <hr />
                    
-                           <div className="col px-8 py-2 rolequie">
+                           {/* <div className="col px-8 py-2 rolequie">
                               <div className="row">
                                 <div className="col-md-10 font-size-h5 font-weight-bold">
                                 Approved 
@@ -1107,7 +1107,7 @@ if(arr?.length>0){
                                   {getApprovedLeaves(dataSearch2[0]?.data)}
                                 </div>
                               </div>
-                            </div>
+                            </div> */}
                                {dataSearch2[0]?.data?.length > 0
                         ? dataSearch2[0]?.data.map((main, index) => (
                             <div className="col px-8 py-2 rolequie">
@@ -1116,7 +1116,7 @@ if(arr?.length>0){
                                   {main.name}
                                 </div>
                                 <div className="col-md-2 font-size-h5 font-weight-bold text-right">
-                                  {main?.allApplications?.length}
+                                  {getApprovedLeaves(main?.allApplications)}
                                 </div>
                               </div>
                             </div>
