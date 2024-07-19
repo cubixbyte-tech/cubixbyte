@@ -30,6 +30,7 @@ import AddFeed from "./AddFeed";
 import { PremissionChecker } from "../../../services/PremissionChecker";
 import { useSelector } from "react-redux";
 import Departments from "../Departments/Departments";
+import NoPermission from "../../components/NoPermission/NoPermission";
 // import EditAnnoucment from "./EditAnnoucment";
 
 export default function Feed() {
@@ -175,7 +176,7 @@ if(item.comments){
             </CardHeaderToolbar>
           </CardHeader>
           <CardBody>
-            <div className="row">
+           { PremissionChecker(Ruser, "feed.list") ? <div className="row">
               {/* <div className="col-l-4"> */}
               <>
                 {feeds?.map((item)=>(
@@ -260,7 +261,9 @@ if(item.comments){
            }
 
               </>
-            </div>
+            </div> :
+             <NoPermission/>
+            }
           </CardBody>
         </>
       </Card>

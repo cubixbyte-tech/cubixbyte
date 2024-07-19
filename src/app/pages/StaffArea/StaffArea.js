@@ -182,7 +182,7 @@ const StaffArea = () => {
       render: (_, record) => (
         <Space size="middle">
 
-          {PremissionChecker(user, "staff_area.assigned_users") ? <div onClick={() => {
+          {PremissionChecker(user, "staff_area.assign_user") ? <div onClick={() => {
             setSelectedObject(record)
             setAssignModal(true)
           }} style={{ cursor: 'pointer' }}>
@@ -543,7 +543,7 @@ const StaffArea = () => {
                           <div className='changinmydiv2'>
                             <Space size="middle">
 
-                              {PremissionChecker(user, "staff_area.assigned_users") ? <div onClick={() => {
+                              {PremissionChecker(user, "staff_area.assign_user") ? <div onClick={() => {
                                 setSelectedObject(item)
                                 setAssignModal(true)
                               }} style={{ cursor: 'pointer' }}>

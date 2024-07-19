@@ -3855,7 +3855,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             ""
           )}
 
-          {checkerOfline() && (
+          {checkerOfline() && PremissionChecker(user, "rota_shift.delete") ? (
             <button
               // disabled={draftButtonDisable}
               style={{ width: "150px" }}
@@ -3866,7 +3866,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
             >
               Delete All Draft
             </button>
-          )}
+          ) : ''}
 
           {PremissionChecker(user, "rota_shift.delete") ? (
             <button
@@ -4111,7 +4111,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                     alert('rthis')
                   }}
                   type="button" className="btn btn-info">Delete</button> */}
-                <MdDeleteOutline
+
+               {PremissionChecker(user, "rota_shift.delete") && <MdDeleteOutline
                   // disabled={Oflinemode}
                   color={
                     eventdata.color == "#FF0000" &&
@@ -4139,7 +4140,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                     fontSize: "2rem",
                     top: "10px",
                   }}
-                />
+                />}
                 <div
                   onClick={() => {
                     if (!Oflinemode) {
@@ -4693,13 +4694,13 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                 >
                   Save
                 </Button>
-                {PremissionChecker(user, "rota_shift_template.create") ? (
+                {/* {PremissionChecker(user, "rota_shift_template.create") ? ( */}
                   <Button onClick={() => saveTemplate()} type="dashed" success>
                     Save as Template
                   </Button>
-                ) : (
+                {/* ) : (
                   ""
-                )}
+                )} */}
 
                 <Button onClick={closeDrawer} type="link" danger>
                   Cancel
@@ -4711,7 +4712,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                 <b>
                   <h3>Templates</h3>
                 </b>
-                {PremissionChecker(user, "rota_shift_template.list") ? (
+                {/* {PremissionChecker(user, "rota_shift_template.list") ? ( */}
                   <div>
                     {templates?.map((shift) => (
                       <div
@@ -4744,10 +4745,10 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                                     backgroundColor: shift.color,
                                   }}
                                 ></div>
-                                {PremissionChecker(
+                                {/* {PremissionChecker(
                                   user,
                                   "rota_shift_template.delete"
-                                ) ? (
+                                ) ? ( */}
                                   <a
                                     onClick={() => {
                                       setTemplateId(shift.id);
@@ -4763,9 +4764,9 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                                       />
                                     </span>
                                   </a>
-                                ) : (
+                                {/* ) : (
                                   ""
-                                )}
+                                )} */}
                               </div>
                             </>
                           }
@@ -4882,9 +4883,9 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                       </div>
                     ))}
                   </div>
-                ) : (
-                  <h4>Do Not Have Permission</h4>
-                )}
+                {/* // ) : (
+                //   <h4>Do Not Have Permission</h4>
+                // )} */}
               </div>
             </MuiPickersUtilsProvider>
           </>

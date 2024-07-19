@@ -8,6 +8,7 @@ import { FaRegEdit } from "react-icons/fa";
 import { MdDeleteOutline } from "react-icons/md";
 import { FaUserCheck } from "react-icons/fa";
 import { IoSettingsOutline } from "react-icons/io5";
+import {useHistory } from "react-router-dom";
 import AvatarGroup from '@material-ui/lab/AvatarGroup';
 import Avatar from '@material-ui/core/Avatar';
 import { Modal, Spinner } from 'react-bootstrap';
@@ -56,6 +57,7 @@ export default memo(({ data, isConnectable }) => {
       </div>
     );
   }
+  const history = useHistory();
 
   const [editModal, seteditModal] = useState(false);
   const [addModal, setaddModal] = useState(false);
@@ -402,7 +404,7 @@ useEffect(() => {
     
               existingCategory.data.push(item);
             });
-    
+         console.log(outputArray,"here it is")
             setList(outputArray);
             setSelectedId(id);
             setRecursiveLoading(false)
@@ -665,9 +667,10 @@ useEffect(() => {
     color="primary"
   />
 ) : (
-  PremissionChecker(user,"role.permission_list") ? (
+  PremissionChecker(user,"role.permissions_attach") ? (
   <FaUserCheck
-    onClick={() => openAttachModal(data, data.id)}
+     onClick={()=>history.push(`/permissions/${data.id}`,data)}
+    // onClick={() => openAttachModal(data, data.id)}
     style={{ fontSize: "1.5rem", cursor: "pointer" }}
   />) : ''
 )}

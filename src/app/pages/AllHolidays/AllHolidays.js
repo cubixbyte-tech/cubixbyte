@@ -169,7 +169,13 @@ const AllHolidays = ({ groupsId, trigger }) => {
   }, [groupsId, trigger]);
 
   const getLeavesTypes = () => {
-    fetch(`${baseUrl}/asset/leave-types`)
+    fetch(`${baseUrl}/mgmt/leave-types`,{
+            method: "GET",
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${authtoken}`,
+            },
+    })
       .then((res) => res.json())
       .then((data) => {
         setLeaveTypes(data.payload);
