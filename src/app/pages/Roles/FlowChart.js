@@ -483,8 +483,8 @@ const getAllRotaGropups = () => {
           const nameB = b.name.split(".")[0];
           return nameA.localeCompare(nameB);
         });
-        console.log("i think so permission", data.payload);
         convertToIndexArray(data.payload);
+        console.log("i think so permission", data.payload);
         dispatch({
           type: "ALL_PERMISSIONS",
           payload: {

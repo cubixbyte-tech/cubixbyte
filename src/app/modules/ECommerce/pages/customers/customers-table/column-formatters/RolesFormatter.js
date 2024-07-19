@@ -25,7 +25,7 @@ export function RolesFormatter(
         >
          Assign Hierarchy
         </button>
-      {PremissionChecker(user,"role.permission_list") ? (
+      {PremissionChecker(user,"role.permissions_attach") ? (
         <button
           title="Attach Permissions"
           className="btn btn-primary"

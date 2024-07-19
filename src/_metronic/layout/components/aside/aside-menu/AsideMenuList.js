@@ -235,7 +235,7 @@ export function AsideMenuList({ layoutProps }) {
                     </li>
                     
                     {/* } */}
-                    <li
+                 {PremissionChecker(Ruser, "leave_type.list") ?   <li
                     className={`menu-item ${getMenuItemActive("/holidaytypes")}`}
                     aria-haspopup="true"
                   >
@@ -245,7 +245,7 @@ export function AsideMenuList({ layoutProps }) {
                       </i>
                       <span className="menu-text">Holiday Settings</span>
                     </NavLink>
-                  </li>
+                  </li> : ''}
                 </ul>
               </div>
             </li>
@@ -307,7 +307,9 @@ export function AsideMenuList({ layoutProps }) {
               : null}
             {/* @staff Announcement */}
 
-              <li
+             {
+              PremissionChecker(Ruser, "announcement.list") || PremissionChecker(Ruser, "feed.list") ?
+             <li
                 className={`menu-item ${getMenuItemActive("/announcement")}`}
                 aria-haspopup="true"
               >
@@ -318,7 +320,7 @@ export function AsideMenuList({ layoutProps }) {
                   <span className="menu-text">Staff Announcement </span>
                 </NavLink>
               </li>
-
+: ''}
 
             {/* @orders  */}
             {/* <li

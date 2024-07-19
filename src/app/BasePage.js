@@ -87,7 +87,7 @@ export default function BasePage() {
         <ContentRoute role={[PremissionChecker(user,'user.list') ? user.role[0].name : '']} path="/users" component={UsersList} />
         {/* <ContentRoute role={[PremissionChecker(user,'role.list') ? user.role[0].name : '']} path="/roles" component={Roles} /> */}
         <ContentRoute role={[PremissionChecker(user,'role.list') ? user.role[0].name : '']} path="/view-hierarchy" component={FlowChart} />
-        <ContentRoute role={'admin'} path="/permissions" component={Permissions} />
+        <ContentRoute role={[PremissionChecker(user,'role.permissions_attach') ? user.role[0].name : '']} path="/permissions/:id" component={Permissions} />
         <ContentRoute role={[PremissionChecker(user,"leave_application.list") ? user.role[0].name : '']} path="/leaveholidays" component={Holiday} />
         <ContentRoute role={[PremissionChecker(user,"leave_application.list") ? user.role[0].name : '']}  path="/view-holiday/:id" component={ViewHolidays} />
         <ContentRoute role={'admin'} path="/allHolidays" component={AllHolidays} />
@@ -105,7 +105,7 @@ export default function BasePage() {
         <ContentRoute role={[PremissionChecker(user,'rota.calendar') ? user.role[0].name : '']} path="/rota-calendar/:id" component={RotaCalendar} />
         <ContentRoute role={'admin'} path="/staff-matrix" component={StaffMatrix} />
         <ContentRoute role={'admin'} path="/view-matrix" component={ViewMatrix} />
-        <ContentRoute role={[user.role[0].name]} path="/announcement" component={Announcement} />
+        <ContentRoute role={[PremissionChecker(user,'announcement.list') || PremissionChecker(user,'feed.list')  ? user.role[0].name : '']} path="/announcement" component={Announcement} />
         <ContentRoute role={'admin'} path="/allpendingleaves" component={AllPendingLeaves} />
 
 
@@ -124,7 +124,7 @@ export default function BasePage() {
         <ContentRoute role={[PremissionChecker(user,'leaver.list') ? user.role[0].name : '']} path="/leave-users" component={LeaveUsers} />
         <Route path="/email-verify/:id/:hash" component={EmailVerify} />
         <Route path="/user-managment" component={UserManagment} />
-        <Route path="/holidaytypes" component={HolidayTypes} />
+        <ContentRoute role={[PremissionChecker(user,'leave_type.list') ? user.role[0].name : '']} path="/holidaytypes" component={HolidayTypes} />
         <Route path="/leave-settings" component={Settings} />
         <Route path="/google-material" component={GoogleMaterialPage} />
         <Route path="/react-bootstrap" component={ReactBootstrapPage} />

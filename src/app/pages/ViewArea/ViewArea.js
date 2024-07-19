@@ -206,7 +206,7 @@ const ViewArea = () => {
             </div>
           </div>
           <div className="col-md-5 d-flex">
-            {PremissionChecker(user, "file.assigned_users") ? (
+            {PremissionChecker(user, "file.assign_user") ? (
               <span
                 onClick={() => {
                   setSelectedObject(item);
@@ -423,9 +423,9 @@ const ViewArea = () => {
                   className={`icon ml-2 ${!isOpen && "hideIt"}`}
                 >
                    {(category?.value == "1" &&
-                                    PremissionChecker(user, "file.assigned_users")) ||
+                                    PremissionChecker(user, "file.assign_user")) ||
                                   (category?.value == "2" &&
-                                    PremissionChecker(user, "folder.assigned_users")) ? (
+                                    PremissionChecker(user, "folder.assign_user")) ? (
                   <UserSwitchOutlined
                     size={50}
                     style={{ color: "orange" }}

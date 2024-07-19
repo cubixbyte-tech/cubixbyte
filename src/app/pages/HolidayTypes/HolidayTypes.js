@@ -59,8 +59,11 @@ const [entitlementModal,setEntitlementModal]=useState(false)
   const param = useParams()
   const getHoliDaysTypes = () => {
     setloading(true);
-    fetch(`${baseUrl}/asset/leave-types`, {
+    fetch(`${baseUrl}/mgmt/leave-types`, {
       method: "GET",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
       // headers: {
       //   Accept: "application/json",
       //   "Content-Type": "application/json",

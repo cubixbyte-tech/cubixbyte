@@ -153,7 +153,7 @@ console.log(item,"this is")
 
             }
             actions={[
-                PremissionChecker(user,"holiday_group.assigned_users")?
+                PremissionChecker(user,"holiday_group.assign_user")?
                 groupDropDown():null,
                 PremissionChecker(user,"holiday_group.update")?
                 <EditOutlined className='text-primary' onClick={() => onEditClick(item)} key="edit" />:null,

@@ -137,7 +137,7 @@ const GroupCard = ({
 
             }
             actions={[
-                PremissionChecker(user,"rota.assigned_users")?  groupDropDown():null,
+                PremissionChecker(user,"rota.assign_user")?  groupDropDown():null,
                 
                 
                     PremissionChecker(user,"rota.update")?   <EditOutlined className='text-primary' onClick={() => onEditClick(item)} key="edit" />:null,
