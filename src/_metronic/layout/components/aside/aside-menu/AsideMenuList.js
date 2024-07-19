@@ -166,7 +166,7 @@ export function AsideMenuList({ layoutProps }) {
               </li> : null}
 
 
-            <li
+           {PremissionChecker(Ruser, "holiday_group.list") || PremissionChecker(Ruser, "leave_calendar.show") || PremissionChecker(Ruser, "leave_application.list") || PremissionChecker(Ruser, "leave_type.list") ? <li
               className={`menu-item menu-item-submenu ${getMenuItemActive(
                 "/error",
                 true)}`}
@@ -221,8 +221,8 @@ export function AsideMenuList({ layoutProps }) {
                     : null} */}
 
             
-                  {/* {!PremissionChecker(Ruser, "leave_calendar.show") && !PremissionChecker(Ruser, "leave_group.list") ? null : */}
-                    <li
+                
+                {PremissionChecker(Ruser, "holiday_group.list") || PremissionChecker(Ruser, "leave_calendar.show") || PremissionChecker(Ruser, "leave_application.list") ?    <li
                       className={`menu-item ${getMenuItemActive("/holidaygroups")}`}
                       aria-haspopup="true"
                     >
@@ -232,7 +232,7 @@ export function AsideMenuList({ layoutProps }) {
                         </i>
                         <span className="menu-text">Holiday Management</span>
                       </NavLink>
-                    </li>
+                    </li> : ''}
                     
                     {/* } */}
                  {PremissionChecker(Ruser, "leave_type.list") ?   <li
@@ -248,7 +248,7 @@ export function AsideMenuList({ layoutProps }) {
                   </li> : ''}
                 </ul>
               </div>
-            </li>
+            </li> : ''}
 
             {/* @@Rota Planner links */}
 
