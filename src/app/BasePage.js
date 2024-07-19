@@ -94,7 +94,7 @@ export default function BasePage() {
         <ContentRoute role={'admin'} path="/equipments" component={Equipments} />
         <ContentRoute role={'admin'} path="/manage-orders" component={Orders} />
         <ContentRoute role={[PremissionChecker(user,'rota.list') ? user.role[0].name : '']} path="/rota-groups" component={RotaGroup} />
-        <ContentRoute role={[user.role[0].name]}  path="/holidaygroups" component={HolidayGroup} />
+        <ContentRoute role={[PremissionChecker(user,'holiday_group.list') || PremissionChecker(user,'leave_calendar.show') || PremissionChecker(user,'leave_application.list') ? user.role[0].name : '']}  path="/holidaygroups" component={HolidayGroup} />
         <ContentRoute role={[PremissionChecker(user,'dvla.list') ? user.role[0].name : '']} path="/dvla" component={Dvla} />
         <ContentRoute role={[PremissionChecker(user,'dvla.endorsements') ? user.role[0].name : '']} path="/view-dvla" component={ViewDvla} />
         <ContentRoute role={[PremissionChecker(user,'leave_application.apply_leave_application') ? user.role[0].name : '']} path="/apply-user-leaves/:id" component={ApplyLeave} />
