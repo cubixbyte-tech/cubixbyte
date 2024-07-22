@@ -159,7 +159,7 @@ const DepartmentCard = ({
 
                 <div
                     // onClick={() => gotToCalendar(`/rota-calendar/${item.id}`)}
-                    className='d-flex align-items-center justify-content-between'>
+                    className='d-flex align-items-center justify-content-between' style={{minHeight:"40px"}}>
                     <div>
                         <h6>Assigned:</h6>
                     </div>
