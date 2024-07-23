@@ -206,7 +206,7 @@ function SettingModal({ open, onHide, reload, rotaId }) {
         // Define a custom formatter function to render the delete icon
         return (
           <>
-            {PremissionChecker(user, "shift_title.update") ? (
+            {PremissionChecker(user, "rota_setting.update") ? (
               <a
                 className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
                 onClick={() => openEdit(row)}
@@ -221,7 +221,7 @@ function SettingModal({ open, onHide, reload, rotaId }) {
                 </span>
               </a>
             ) : null}
-            {PremissionChecker(user, "shift_title.delete") ? (
+            {PremissionChecker(user, "rota_setting.delete") ? (
               <a
                 className="btn btn-icon btn-light btn-hover-danger btn-sm"
                 onClick={() => opendeleteModal(row.id)}
@@ -444,11 +444,12 @@ function SettingModal({ open, onHide, reload, rotaId }) {
   return (
     <div>
       <Modal
-        title={editModal ? "Edit Shift Title" : "Add New Shift Title"}
+        title={editModal ? "Edit Rota Setting" : "Add New Rota Setting"}
         isEdit={editModal ? true : false}
         centered
         open={open}
         okText={editModal ? "Update" : "Add "}
+        okButtonProps={{style:{display:!editModal && !PremissionChecker(user, "rota_setting.create") ? "none" : ""  }}}
         onOk={() => formik.handleSubmit()}
         confirmLoading={loading}
         onCancel={onHide}

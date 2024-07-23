@@ -3920,7 +3920,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
           >
             Setting
           </button> */}
-          <a
+
+        { PremissionChecker(user, "rota_setting.list") &&  <a
             style={{ marginTop: "25px" }}
             className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
             onClick={() => setSettingmodal(true)}
@@ -3931,7 +3932,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                 src={toAbsoluteUrl("/media/svg/icons/General/Settings-2.svg")}
               />
             </span>
-          </a>
+          </a>}
         </div>
       </div>
 

@@ -31,6 +31,7 @@ import Feed from "../Feed/Feed";
 import { useSelector } from "react-redux";
 import { PremissionChecker } from "../../../services/PremissionChecker";
 import NoPermission from "../../components/NoPermission/NoPermission";
+import AssignUsers from "../../components/AssignUsers/AssignUsers";
 
 export function Announcement() {
   const useStyles = makeStyles({
@@ -54,6 +55,9 @@ export function Announcement() {
   const [deleteLoading, setDeleteLoading] = useState(false);
   const [expanded, setExpanded] = React.useState(false);
   const [selectedType,setSelectedType]=useState("")
+  const [assignModal, setAssignModal] = useState(false)
+  const [selectedAnoucment, setSelectedAnoucment] = useState({})
+
   const handleExpandClick = () => {
     setExpanded(!expanded);
   };
@@ -184,6 +188,20 @@ const oppner=(type)=>{
 
                       </CardActionArea>
                       <CardActions style={{ justifyContent: "center" }}>
+                      {PremissionChecker(Ruser, "announcement.assign_user")  ?      <a
+            onClick={()=>{
+              setSelectedType(2)
+              setAssignModal(true)
+            }}
+            className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
+          >
+            <span className="svg-icon svg-icon-md svg-icon-primary">
+              <SVG
+               title="Reset Password"
+                src={toAbsoluteUrl("/media/svg/icons/General/User.svg")}
+              />
+            </span>
+          </a> : ''}
                       {PremissionChecker(Ruser, "announcement.delete")  ?
                         <a
                           onClick={()=>oppner(2)}
@@ -248,6 +266,20 @@ const oppner=(type)=>{
 
                       </CardActionArea>
                       <CardActions style={{ justifyContent: "center" }}>
+                {PremissionChecker(Ruser, "announcement.assign_user")  ?      <a
+            onClick={()=>{
+              setSelectedType(1)
+              setAssignModal(true)
+            }}
+            className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
+          >
+            <span className="svg-icon svg-icon-md svg-icon-primary">
+              <SVG
+               title="Reset Password"
+                src={toAbsoluteUrl("/media/svg/icons/General/User.svg")}
+              />
+            </span>
+          </a> : ''}
                       {PremissionChecker(Ruser, "announcement.delete")  ?
                         <a
                            onClick={()=>oppner(1)}
@@ -354,6 +386,16 @@ const oppner=(type)=>{
             }
         </Modal>
         <Feed/>
+        {assignModal ?  <AssignUsers
+                    permission={PremissionChecker(Ruser, "announcement.assign_user")}
+                    getassignUrl={`${baseUrl}/mgmt/announcement/${selectedType}/assigned-users`}
+                    postassignUrl={`${baseUrl}/mgmt/announcement/${selectedType}/assign-users`}
+                    rotaId={selectedType}
+                    visible={assignModal}
+                    setModalVisibility={(bol) => setAssignModal(bol)}
+                    refresh={()=>(console.log("abc"))}
+
+                />:''}
     </>
   );
 }

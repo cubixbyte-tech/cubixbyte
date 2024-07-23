@@ -168,6 +168,10 @@ useEffect(() => {
   setNodes(roles)
   setEdges(reduxEdges)
 }, [roles])
+useEffect(() => {
+  getRoles()
+}, [])
+
 
   const onEdgeUpdate = useCallback((oldEdge, newConnection) => {
     edgeUpdateSuccessful.current = true;
@@ -184,64 +188,8 @@ useEffect(() => {
 
   const dispatch = useDispatch();
 
-useEffect(() => {
-  getPermissions()
-  getAllHolidayGropups()
-  getAllRotaGropups()
-}, [])
 
-const getAllHolidayGropups = () => {
-  fetch(`${baseUrl}/mgmt/leave-groups`, {
-    method: "GET",
-    headers: {
-      Authorization: `Bearer ${authtoken}`,
-    },
-  })
-    .then((res) => res.json())
-    .then((resp) => {
-      if (resp.metadata.success) {
-        let temparr = [];
-        resp.payload.forEach((item) => {
-          temparr.push({
-            label: item.name,
-            value: item.id,
-          });
-        });
 
-        dispatch({
-          type: "HOLIDAY_GROUPS",
-          payload: {
-            holidayGroups:temparr,
-          },
-        });      }
-    });
-};
-const getAllRotaGropups = () => {
-  fetch(`${baseUrl}/mgmt/rotas`, {
-    method: "GET",
-    headers: {
-      Authorization: `Bearer ${authtoken}`,
-    },
-  })
-    .then((res) => res.json())
-    .then((resp) => {
-      if (resp.metadata.success) {
-        let temparr = [];
-        resp.payload.forEach((item) => {
-          temparr.push({
-            label: item.name,
-            value: item.id,
-          });
-        });
-        dispatch({
-          type: "ROTA_GROUPS",
-          payload: {
-            rotaGroups:temparr
-          },
-        });
-      }
-    });
-};
  function getRandomLightColor() {
   // Generate random values for red, green, and blue in the range of 128-255
   const r = Math.floor(Math.random() * 128) + 128;
