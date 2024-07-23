@@ -352,6 +352,7 @@ return formattedDate
                   value={usernameSearch}
                   onChange={(e) => {
                     setusernameSearch(e.target.value);
+    onPaginationSelectChange();
                   }}
                 />
                 <small className="form-text text-muted">
@@ -367,6 +368,8 @@ return formattedDate
                   value={emailsearch}
                   onChange={(e) => {
                     setemailsearch(e.target.value);
+    onPaginationSelectChange();
+
                   }}
                 />
                 <small className="form-text text-muted">
@@ -380,6 +383,8 @@ return formattedDate
                   name="type"
                   onChange={(e) => {
                     setrole_name(e.target.value);
+    onPaginationSelectChange();
+
                   }}
                   value={role_name}
                 >

@@ -28,7 +28,7 @@ import ResetModel from "../../components/ResetModel/ResetModel";
 import { Checkbox, Divider } from "antd";
 import { values } from "lodash";
 import DeleteUser from "../../components/DeleteUser/DeleteUser";
-import './styles.css'
+import "./styles.css";
 export default function UsersList() {
   const initialFilter = {
     pageNumber: 1,
@@ -37,7 +37,7 @@ export default function UsersList() {
 
   // temp
   const user = useSelector((state) => state.user.user);
-  console.log(user)
+  console.log(user);
   // end
   const authtoken = localStorage.getItem("userToken");
 
@@ -76,15 +76,12 @@ export default function UsersList() {
   const resetstate = () => {
     setWorkingHours("");
     setSelectedDays("");
-  }
+  };
 
-
-  const [weekDays, setWeekDays] = useState(daysOfWeek)
+  const [weekDays, setWeekDays] = useState(daysOfWeek);
   const [selectedDays, setSelectedDays] = useState([]);
   const [workPattern, setWorkPattern] = useState([]);
   const [dayValues, setDayValues] = useState({});
-
-
 
   const handleCheckboxChange = (dayName) => {
     console.log(dayName);
@@ -97,10 +94,8 @@ export default function UsersList() {
     }
   };
 
-
   useEffect(() => {
     getAllBrands();
-
   }, []);
 
   const [roles, setRoles] = useState([]);
@@ -109,7 +104,7 @@ export default function UsersList() {
     getRoles();
   }, []);
 
-  const attachSubmit = () => { };
+  const attachSubmit = () => {};
 
   const getRoles = () => {
     fetch(`${baseUrl}/mgmt/roles`, {
@@ -135,20 +130,19 @@ export default function UsersList() {
         console.log(err);
       });
   };
-  const dateConverter=(originalDateStr)=>{
-    if(originalDateStr){
+  const dateConverter = (originalDateStr) => {
+    if (originalDateStr) {
       const date = new Date(originalDateStr);
 
-      const day = String(date.getDate()).padStart(2, '0');
-      const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are zero-indexed
+      const day = String(date.getDate()).padStart(2, "0");
+      const month = String(date.getMonth() + 1).padStart(2, "0"); // Months are zero-indexed
       const year = date.getFullYear();
-      
+
       const formattedDate = `${day}-${month}-${year}`;
-      
-      return formattedDate
+
+      return formattedDate;
     }
-   
-  }
+  };
   const getAllBrands = () => {
     setloading(true);
     fetch(`${baseUrl}/mgmt/users`, {
@@ -163,17 +157,15 @@ export default function UsersList() {
         setloading(false);
         console.log("user List", data);
         const WorkPatterns = data.payload.map((user) => user.work_pattern);
-        console.log(WorkPatterns)
+        console.log(WorkPatterns);
         setWorkPattern(WorkPatterns);
-
 
         const tempArray = data.payload.map((item, index) => ({
           ...item,
           sr_no: index + 1,
           work_pattern: item.work_pattern,
-          employment_start_date:dateConverter(item.employment_start_date),
-          employment_end_date:dateConverter(item.employment_end_date)
-          
+          employment_start_date: dateConverter(item.employment_start_date),
+          employment_end_date: dateConverter(item.employment_end_date),
         }));
         setBrands(tempArray);
       })
@@ -182,7 +174,7 @@ export default function UsersList() {
         console.log(err);
       });
   };
-  console.log(workPattern)
+  console.log(workPattern);
   const columns = [
     {
       dataField: "sr_no",
@@ -312,11 +304,11 @@ export default function UsersList() {
 
       .then((data) => {
         setloading(false);
-        toast.success(data.metadata.message)
+        toast.success(data.metadata.message);
         setaddpermissionModal(false);
-        setSelectedIdForPattren('')
-        resetstate()
-        getAllBrands()
+        setSelectedIdForPattren("");
+        resetstate();
+        getAllBrands();
         console.log("data", data.payload);
       })
       .catch((err) => {
@@ -326,20 +318,22 @@ export default function UsersList() {
   };
 
   const openEdit = (item) => {
-    console.log("item user side", item)
+    console.log("item user side", item);
 
     setEditItem(item);
-    const weekdaysWithOneValue = weekDays.filter(weekday => item.work_pattern[weekday] == "1");
-    setSelectedDays(weekdaysWithOneValue)
-    setWorkingHours(item?.work_pattern?.total_weekly_working_hours)
+    const weekdaysWithOneValue = weekDays.filter(
+      (weekday) => item.work_pattern[weekday] == "1"
+    );
+    setSelectedDays(weekdaysWithOneValue);
+    setWorkingHours(item?.work_pattern?.total_weekly_working_hours);
     seteditModal(true);
     setaddModal(true);
   };
 
   const pattnerOpner = () => {
-   if(!editModal){
-    setWorkingHours('')
-   }
+    if (!editModal) {
+      setWorkingHours("");
+    }
     // setSelectedDays([])
     setaddpermissionModal(true);
   };
@@ -350,10 +344,10 @@ export default function UsersList() {
   };
 
   const goToViewHolidayPage = (item) => {
-    history.push(`/view-holiday/${item.id}`,item);
+    history.push(`/view-holiday/${item.id}`, item);
   };
   const goToApplyLeave = (item) => {
-    history.push(`/apply-user-leaves/${item.id}`,item);
+    history.push(`/apply-user-leaves/${item.id}`, item);
   };
 
   const saveRole = (values) => {
@@ -426,11 +420,11 @@ export default function UsersList() {
       .then((data) => {
         if (data.metadata.success) {
           setaddModal(false);
-          setSelectedDays([])
+          setSelectedDays([]);
           toast.success(data.metadata.message);
           setactionsLoading(false);
           getAllBrands();
-          resetstate()
+          resetstate();
         } else if (!data.metadata.success) {
           if (toString.call(data.metadata.message) == "[object Object]") {
             const errorMessageArray = Object.values(
@@ -452,7 +446,7 @@ export default function UsersList() {
         setactionsLoading(false);
       });
   };
-  console.log(editItem)
+  console.log(editItem);
   console.log(selectedDays);
 
   //updating query params for pagination
@@ -515,7 +509,7 @@ export default function UsersList() {
   };
   console.log(list);
   const rowClasses = (row, rowIndex) => {
-    return rowIndex % 2 === 0 ? 'light-row' : 'dark-row';
+    return rowIndex % 2 === 0 ? "light-row" : "dark-row";
   };
   return (
     <>
@@ -530,7 +524,7 @@ export default function UsersList() {
                   className="btn btn-primary"
                   onClick={() => {
                     seteditModal(false);
-                     resetstate()
+                    resetstate();
                     setaddModal(true);
                   }}
                 >
@@ -542,11 +536,10 @@ export default function UsersList() {
           <CardBody>
             <div className="form-group row">
               <div className="col-lg-3">
-              <div className="user_list_label_text">
+                <div className="user_list_label_text">
                   <p>Username</p>
                 </div>
                 <input
-                  
                   type="text"
                   className="form-control shadow-light"
                   name="searchText"
@@ -554,12 +547,12 @@ export default function UsersList() {
                   value={usernameSearch}
                   onChange={(e) => {
                     setusernameSearch(e.target.value);
+                    onPaginationSelectChange();
                   }}
                 />
-               
               </div>
               <div className="col-lg-3">
-              <div className="user_list_label_text">
+                <div className="user_list_label_text">
                   <p>Email</p>
                 </div>
                 <input
@@ -570,13 +563,13 @@ export default function UsersList() {
                   value={emailsearch}
                   onChange={(e) => {
                     setemailsearch(e.target.value);
+                    onPaginationSelectChange();
                   }}
                 />
-              
               </div>
               <div className="col-lg-3">
-              <div className="user_list_label_text ">
-                 <p>Type</p>
+                <div className="user_list_label_text ">
+                  <p>Type</p>
                 </div>
                 <select
                   className="form-control shadow-light"
@@ -584,6 +577,7 @@ export default function UsersList() {
                   name="type"
                   onChange={(e) => {
                     setrole_name(e.target.value);
+                    onPaginationSelectChange();
                   }}
                   value={role_name}
                 >
@@ -594,7 +588,6 @@ export default function UsersList() {
                     </option>
                   ))}
                 </select>
-               
               </div>
             </div>
 
@@ -683,7 +676,15 @@ export default function UsersList() {
             <>
               <span>
                 {weekDays.map((dayName, index) => (
-                  <label key={index} style={{ display: 'inline-block', width: '33%', boxSizing: 'border-box', padding: '5px' }}>
+                  <label
+                    key={index}
+                    style={{
+                      display: "inline-block",
+                      width: "33%",
+                      boxSizing: "border-box",
+                      padding: "5px",
+                    }}
+                  >
                     <Checkbox
                       style={{ paddingRight: "30px", paddingTop: "5px" }}
                       className="givingspace"
@@ -696,7 +697,6 @@ export default function UsersList() {
                   </label>
                 ))}
               </span>
-
             </>
           </div>
         </Modal.Body>
@@ -704,60 +704,61 @@ export default function UsersList() {
         <Modal.Footer>
           <button
             onClick={() => {
-             if(editModal){
-              const weekdaysWithOneValue = weekDays.filter(weekday => editItem.work_pattern[weekday] == "1");
-              setSelectedDays(weekdaysWithOneValue)
-              setWorkingHours(editItem?.work_pattern?.total_weekly_working_hours)
-
-             }else{
-              setSelectedDays([])
-              setWorkingHours('')
-             }
-              setSelectedIdForPattren('')
-              setaddpermissionModal(false)
-             
+              if (editModal) {
+                const weekdaysWithOneValue = weekDays.filter(
+                  (weekday) => editItem.work_pattern[weekday] == "1"
+                );
+                setSelectedDays(weekdaysWithOneValue);
+                setWorkingHours(
+                  editItem?.work_pattern?.total_weekly_working_hours
+                );
+              } else {
+                setSelectedDays([]);
+                setWorkingHours("");
+              }
+              setSelectedIdForPattren("");
+              setaddpermissionModal(false);
             }}
             className="btn btn-danger"
           >
             Cancel
           </button>
 
-  {
-    editModal ?
-    // PremissionChecker(user, "work_pattern.update") ? (
-      <button
-        disabled={loading}
-        onClick={() => {
-          if (selectedIdForPattren) {
-            getPermissions()
-          } else {
-            setaddpermissionModal(false)
+          {editModal ? (
+            // PremissionChecker(user, "work_pattern.update") ? (
+            <button
+              disabled={loading}
+              onClick={() => {
+                if (selectedIdForPattren) {
+                  getPermissions();
+                } else {
+                  setaddpermissionModal(false);
+                }
+              }}
+              className="btn btn-primary"
+            >
+              {selectedIdForPattren ? "Submit" : "Save"}
+            </button>
+          ) : (
+            // ) : null
+            // PremissionChecker(user, "work_pattern.create") ? (
+            <button
+              disabled={loading}
+              onClick={() => {
+                if (selectedIdForPattren) {
+                  getPermissions();
+                } else {
+                  setaddpermissionModal(false);
+                }
+              }}
+              className="btn btn-primary"
+            >
+              {selectedIdForPattren ? "Submit" : "Save"}
+            </button>
+          )
+          // ) : null
           }
-        }
-        } className="btn btn-primary">
-        {selectedIdForPattren ? "Submit" : "Save"}
-      </button>
-    // ) : null
-    :
-    // PremissionChecker(user, "work_pattern.create") ? (
-      <button
-        disabled={loading}
-        onClick={() => {
-          if (selectedIdForPattren) {
-            getPermissions()
-          } else {
-            setaddpermissionModal(false)
-          }
-        }
-        } className="btn btn-primary">
-        {selectedIdForPattren ? "Submit" : "Save"}
-      </button>
-    // ) : null
-  }
-   
-  
 
-   
           {/* {PremissionChecker(user, "work_pattern.create") ? (
             <button
               disabled={loading}
@@ -772,9 +773,6 @@ export default function UsersList() {
               {selectedIdForPattren ? "Submit" : "Save"}
             </button>
           ) : null} */}
-
-
-
         </Modal.Footer>
       </Modal>
     </>
