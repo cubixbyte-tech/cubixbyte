@@ -135,7 +135,20 @@ export default function UsersList() {
         console.log(err);
       });
   };
+  const dateConverter=(originalDateStr)=>{
+    if(originalDateStr){
+      const date = new Date(originalDateStr);
 
+      const day = String(date.getDate()).padStart(2, '0');
+      const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are zero-indexed
+      const year = date.getFullYear();
+      
+      const formattedDate = `${day}-${month}-${year}`;
+      
+      return formattedDate
+    }
+   
+  }
   const getAllBrands = () => {
     setloading(true);
     fetch(`${baseUrl}/mgmt/users`, {
@@ -158,6 +171,9 @@ export default function UsersList() {
           ...item,
           sr_no: index + 1,
           work_pattern: item.work_pattern,
+          employment_start_date:dateConverter(item.employment_start_date),
+          employment_end_date:dateConverter(item.employment_end_date)
+          
         }));
         setBrands(tempArray);
       })
