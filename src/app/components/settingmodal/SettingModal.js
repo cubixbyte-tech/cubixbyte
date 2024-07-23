@@ -333,12 +333,6 @@ function SettingModal({ open, onHide, reload, rotaId }) {
     onSubmit: (values, { setStatus, setSubmitting, resetForm }) => {
       console.log(endTime?.value,"is my full day")
       console.log(startTime.value,"ya hy issue seeting ka")
-      if (!editModal) {
-        if (!PremissionChecker(user, "shift_title.create")) {
-          toast.error("You Dont Have Premission To Create Shift Titile");
-          return;
-        }
-      }
       setLoading(true);
       setError(null);
 
