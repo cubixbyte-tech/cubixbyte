@@ -24,6 +24,7 @@ import { Link, useHistory, useLocation, useParams } from "react-router-dom";
 import { Spinner } from 'react-bootstrap';
 import { BsFillArrowLeftCircleFill } from "react-icons/bs";
 import toast from 'react-hot-toast';
+import { PremissionChecker } from '../../../services/PremissionChecker';
 
 
 const useStyles = makeStyles((theme) => ({
@@ -102,6 +103,7 @@ const Permissions = () => {
   let location = useLocation();
   let params = useParams();
   const myRole = location.state;
+  const user = useSelector((state) => state.user.user);
 
   const classes = useStyles();
   const [loading, setloading] = useState(false);
@@ -377,7 +379,7 @@ const getAlreadyAssignedRotaGroups = (id) => {
     const order = [
         'announcement', 'feed', 'holiday_group', 'leave_application', 
         'leave_calendar', 'leave_type', 'rota', 'rota_shift', 
-        'rota_setting', 'shift_title', 'staff_area', 'file', 
+        'rota_setting', 'staff_area', 'file', 
         'folder', 'department', 'user', 'role', 'leaver', 'dvla'
     ];
 
@@ -593,7 +595,7 @@ function titleCase(str) {
                   Check All
                 </Checkbox>
             </div>}
-              <div>
+         {PremissionChecker(user,"role.leave_groups_attach") &&     <div>
                 {buttonOneLoading ? (
                   <div
                     style={{
@@ -614,8 +616,8 @@ function titleCase(str) {
                     Assign Holiday Groups
                   </button>
                 )}
-                </div>
-                <div>
+                </div>}
+               {PremissionChecker(user,"role.rotas_attach") &&  <div>
                 {buttonTwoLoading ? (
                   <div
                     style={{
@@ -636,7 +638,7 @@ function titleCase(str) {
                     Assign Rota Groups
                   </button>
                 )}
-                </div>
+                </div>}
                 {attachLoading ? (
                   <div
                     style={{
@@ -705,7 +707,7 @@ function titleCase(str) {
           {list.length> 0 && list?.map((tab, index) => (
   (selectedTab === "1" && (tab.name === 'user' || tab.name === 'leaver' || tab.name === 'role')) ||
   (selectedTab === "2" && (tab.name === 'leave_calendar' || tab.name === 'holiday_group' || tab.name === 'leave_application' || tab.name === 'leave_type')) ||
-  (selectedTab === "3" && (tab.name === 'rota' || tab.name === 'rota_setting' || tab.name === 'rota_shift' || tab.name === 'shift_title')) ||
+  (selectedTab === "3" && (tab.name === 'rota' || tab.name === 'rota_setting' || tab.name === 'rota_shift')) ||
   (selectedTab === "4" && (tab.name === 'dvla')) ||
   (selectedTab === "5" && (tab.name === 'announcement' || tab.name === 'feed')) ||
   (selectedTab === "6" && (tab.name === 'staff_area' || tab.name === 'folder' || tab.name === 'file' || tab.name === 'department')) 

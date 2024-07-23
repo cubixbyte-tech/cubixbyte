@@ -188,8 +188,11 @@ const oppner=(type)=>{
 
                       </CardActionArea>
                       <CardActions style={{ justifyContent: "center" }}>
-                      <a
-            onClick={()=>setSelectedType(2)}
+                      {PremissionChecker(Ruser, "announcement.assign_user")  ?      <a
+            onClick={()=>{
+              setSelectedType(2)
+              setAssignModal(true)
+            }}
             className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
           >
             <span className="svg-icon svg-icon-md svg-icon-primary">
@@ -198,7 +201,7 @@ const oppner=(type)=>{
                 src={toAbsoluteUrl("/media/svg/icons/General/User.svg")}
               />
             </span>
-          </a>
+          </a> : ''}
                       {PremissionChecker(Ruser, "announcement.delete")  ?
                         <a
                           onClick={()=>oppner(2)}
@@ -263,8 +266,11 @@ const oppner=(type)=>{
 
                       </CardActionArea>
                       <CardActions style={{ justifyContent: "center" }}>
-                      <a
-            onClick={()=>setSelectedType(1)}
+                {PremissionChecker(Ruser, "announcement.assign_user")  ?      <a
+            onClick={()=>{
+              setSelectedType(1)
+              setAssignModal(true)
+            }}
             className="btn btn-icon btn-light btn-hover-primary btn-sm mx-3"
           >
             <span className="svg-icon svg-icon-md svg-icon-primary">
@@ -273,7 +279,7 @@ const oppner=(type)=>{
                 src={toAbsoluteUrl("/media/svg/icons/General/User.svg")}
               />
             </span>
-          </a>
+          </a> : ''}
                       {PremissionChecker(Ruser, "announcement.delete")  ?
                         <a
                            onClick={()=>oppner(1)}
@@ -381,9 +387,9 @@ const oppner=(type)=>{
         </Modal>
         <Feed/>
         {assignModal ?  <AssignUsers
-                    permission={PremissionChecker(Ruser, "holiday_group.assign_user")}
-                    getassignUrl={`${baseUrl}/mgmt/leave-groups/${selectedType}/assigned-users`}
-                    postassignUrl={`${baseUrl}/mgmt/leave-groups/${selectedType}/assign-users`}
+                    permission={PremissionChecker(Ruser, "announcement.assign_user")}
+                    getassignUrl={`${baseUrl}/mgmt/announcement/${selectedType}/assigned-users`}
+                    postassignUrl={`${baseUrl}/mgmt/announcement/${selectedType}/assign-users`}
                     rotaId={selectedType}
                     visible={assignModal}
                     setModalVisibility={(bol) => setAssignModal(bol)}
