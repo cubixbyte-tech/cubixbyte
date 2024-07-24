@@ -133,7 +133,7 @@ const oppner=(type)=>{
     <>
 
       {loading ? <LinearProgress /> : null}
-      <Card>
+     {PremissionChecker(Ruser, "announcement.list")  ?  <Card>
         <>
           <CardHeader title="Announcements">
             <CardHeaderToolbar>
@@ -325,7 +325,7 @@ const oppner=(type)=>{
            
           </CardBody>
         </>
-      </Card>
+      </Card> : ''}
       <Modal
         size="xl"
         animation={true}
@@ -385,7 +385,7 @@ const oppner=(type)=>{
                     </>
             }
         </Modal>
-        <Feed/>
+       {PremissionChecker(Ruser, "feed.list")  ?   <Feed/> : ''}
         {assignModal ?  <AssignUsers
                     permission={PremissionChecker(Ruser, "announcement.assign_user")}
                     getassignUrl={`${baseUrl}/mgmt/announcement/${selectedType}/assigned-users`}

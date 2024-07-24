@@ -436,8 +436,9 @@ const StaffArea = () => {
 
   return (
     <>
-    <Departments/>
-      <Card>
+    {PremissionChecker(user,'department.list') ? <Departments/> : ''}
+
+   {PremissionChecker(user,'staff_area.list') ?    <Card>
         <CardHeader title="Staff Area">
           <CardHeaderToolbar>
             {
@@ -678,7 +679,7 @@ const StaffArea = () => {
               </>
           } */}
         </CardBody>
-      </Card>
+      </Card> : ''}
       <Modal
         title={"Create New Area"}
         centered
