@@ -225,7 +225,7 @@ const HolidayGroup = () => {
             <Card>
                 <CardHeader title="Holiday Groups">
                     <CardHeaderToolbar>
-                        {user.role[0]?.name=="admin"  ?
+                        {PremissionChecker(user, "holiday_group.create") ?
                             <button
                                 type="button"
                                 className="btn btn-primary mx-2"
