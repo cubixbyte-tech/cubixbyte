@@ -1,0 +1,12 @@
+
+/* .ant-tree-indent, */
+.ant-tree-switcher-noop,
+.ant-tree-switcher_close,
+.ant-tree-switcher_open,
+.ant-tree-draggable-icon
+{
+    display: none !important;
+}
+/* .draggable-tree{
+    min-height: 100vh !important;
+} */

@@ -6,7 +6,7 @@ import {
   CardHeader,
   CardHeaderToolbar,
 } from "../../../_metronic/_partials/controls";
-import { Tree, Tabs, Tooltip } from "antd";
+import {Tabs, Tooltip } from "antd";
 import { Table } from "react-bootstrap";
 import {
   PlusOutlined,
@@ -50,7 +50,54 @@ import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import toast from "react-hot-toast";
 import FileFolderType from "../../components/FileFolderType/FileFolderType";
 import FileIcon from "../../asserts/simpleFile.png";
-const { DirectoryTree } = Tree;
+import './tree.css'
+// import { DndProvider } from "react-dnd";
+
+// import {
+//   Tree,
+//   MultiBackend,
+//   getBackendOptions
+// } from "@minoru/react-dnd-treeview";
+// import { CustomNode } from "./CustomNode.jsx";
+
+// // import { theme } from "./theme.js";
+// import { Placeholder } from "./Placeholder.jsx";
+// import styles from "./App.module.css";
+// import SampleData from "./sample_data.json";
+// import { CssBaseline, ThemeProvider } from '@material-ui/core';
+// import { CustomDragPreview } from "./CustomDragPreview.jsx";
+import { Tree } from 'antd';
+
+const x = 3;
+const y = 2;
+const z = 1;
+const defaultData = [];
+
+const generateData = (_level, _preKey, _tns) => {
+  const preKey = _preKey || '0';
+  const tns = _tns || defaultData;
+  const children = [];
+  for (let i = 0; i < x; i++) {
+    const key = `${preKey}-${i}`;
+    tns.push({
+      title: key,
+      key,
+    });
+    if (i < y) {
+      children.push(key);
+    }
+  }
+  if (_level < 0) {
+    return tns;
+  }
+  const level = _level - 1;
+  children.forEach((key, index) => {
+    tns[index].children = [];
+    return generateData(level, key, tns[index].children);
+  });
+};
+
+generateData(z);
 
 const { TabPane } = Tabs;
 const ViewArea = () => {
@@ -79,6 +126,529 @@ const ViewArea = () => {
   const [assignedModal2, setAssignedModal2] = useState(false);
   const [currentCategory, setCurrentCategory] = useState("");
   const [myDragList, setMyDraglist] = useState([]);
+  const [expandedKeys, setExpandedKeys] = useState([]);
+
+
+
+const arr = [
+  {
+      key:"39",
+      id: 39,
+      isFolder:true,
+      category_name: "FOLDER",
+      category_value: 2,
+      title: "Folder 1",
+      created_at: "2024-07-12T05:10:38.000000Z",
+      type: null,
+      link: null,
+      html_tags: null,
+      order: null,
+      icon_id: 444,
+      icon_name: "blob",
+      icon_type: "image/png",
+      icon_url: "https://api.shl.film/storage/550a141f12de6341fba65b0ad0433500/blob",
+      file: null,
+  },
+  {
+      key:"40",
+      id: 40,
+      isFolder:false,
+      category_name: "FILE",
+      category_value: 1,
+      title: "file 1",
+      created_at: "2024-07-12T05:11:10.000000Z",
+      type: "file",
+      link: null,
+      html_tags: null,
+      order: null,
+      icon_id: 446,
+      icon_name: "blob",
+      icon_type: "image/png",
+      icon_url: "https://api.shl.film/storage/1a5b1e4daae265b790965a275b53ae50/blob",
+      file_id: 445,
+      file_name: "dummy",
+      file_type: "application/pdf",
+      file_url: "https://api.shl.film/storage/67f7fb873eaf29526a11a9b7ac33bfac/dummy.pdf",
+  },
+  {
+      key:"41",
+      id: 41,
+      isFolder:false,
+      category_name: "FILE",
+      category_value: 1,
+      title: "file2",
+      created_at: "2024-07-12T05:11:25.000000Z",
+      type: "link",
+      link: "sdsadsad",
+      html_tags: null,
+      order: null,
+      icon_id: 447,
+      icon_name: "blob",
+      icon_type: "image/png",
+      icon_url: "https://api.shl.film/storage/9a96876e2f8f3dc4f3cf45f02c61c0c1/blob",
+      file: null,
+  },
+  {
+      key:"42",
+      id: 42,
+      isFolder:false,
+      category_name: "FILE",
+      category_value: 1,
+      title: "file3",
+      created_at: "2024-07-12T05:11:43.000000Z",
+      type: "page_builder",
+      link: null,
+      html_tags: "<p>sdsagfsdfsd</p>",
+      order: null,
+      icon_id: 448,
+      icon_name: "blob",
+      icon_type: "image/png",
+      icon_url: "https://api.shl.film/storage/9b70e8fe62e40c570a322f1b0b659098/blob",
+      file: null,
+  }
+];
+
+
+  // const [gData, setGData] = useState([
+  //   {
+  //     key:'1',
+  //     type:"folder",
+  //     title:"folder1",
+  //     children: [
+  //       {
+  //         key:'2',
+  //     type:"folder",
+  //     title:"folder2", 
+  //       },
+  //       {
+  //         key:'3',
+  //         type:"folder",
+  //         title:"folder3",
+  //       },
+  //       {
+  //         key:'4',
+  //         type:"folder",
+  //         title:"folder4", 
+  //       },
+  //       {
+  //         key:'5',
+  //         type:"folder",
+  //         title:"folder5", 
+  //       },
+  //     ]
+  //   }
+  // ]);
+  const [gData, setGData] = useState( [
+    {
+        key:"39",
+        id: 39,
+        isFolder:true,
+        category_name: "FOLDER",
+        category_value: 2,
+        title: "Folder 1",
+        created_at: "2024-07-12T05:10:38.000000Z",
+        type: null,
+        link: null,
+        html_tags: null,
+        order: null,
+        icon_id: 444,
+        icon_name: "blob",
+        icon_type: "image/png",
+        icon_url: "https://api.shl.film/storage/550a141f12de6341fba65b0ad0433500/blob",
+        file: null,
+        files:[
+          {
+              id: 22,
+              key:"22",
+              title: "dummy",
+              type: "file",
+              link: null,
+              html_tags: null,
+              order: null,
+              users: [],
+              file_id: 449,
+              file_name: "dummy",
+              file_type: "application/pdf",
+              file_url: "https://api.shl.film/storage/d61e4bbd6393c9111e6526ea173a7c8b/dummy.pdf",
+              icon_id: 450,
+              icon_name: "blob",
+              icon_type: "image/png",
+              icon_url: "https://api.shl.film/storage/f5f8590cd58a54e94377e6ae2eded4d9/blob"
+          }
+      ],
+      children:[
+        {
+            id: 22,
+            key: "22",
+            title: "dummy",
+            type: "file",
+            link: null,
+            html_tags: null,
+            order: null,
+            users: [],
+            file_id: 449,
+            file_name: "dummy",
+            file_type: "application/pdf",
+            file_url: "https://api.shl.film/storage/d61e4bbd6393c9111e6526ea173a7c8b/dummy.pdf",
+            icon_id: 450,
+            icon_name: "blob",
+            icon_type: "image/png",
+            icon_url: "https://api.shl.film/storage/f5f8590cd58a54e94377e6ae2eded4d9/blob"
+        }
+    ]
+    },
+    {
+        key:"40",
+        id: 40,
+        isFolder:false,
+        category_name: "FILE",
+        category_value: 1,
+        title: "file 1",
+        created_at: "2024-07-12T05:11:10.000000Z",
+        type: "file",
+        link: null,
+        html_tags: null,
+        order: null,
+        icon_id: 446,
+        icon_name: "blob",
+        icon_type: "image/png",
+        icon_url: "https://api.shl.film/storage/1a5b1e4daae265b790965a275b53ae50/blob",
+        file_id: 445,
+        file_name: "dummy",
+        file_type: "application/pdf",
+        file_url: "https://api.shl.film/storage/67f7fb873eaf29526a11a9b7ac33bfac/dummy.pdf",
+    },
+    {
+        key:"41",
+        id: 41,
+        isFolder:false,
+        category_name: "FILE",
+        category_value: 1,
+        title: "file2",
+        created_at: "2024-07-12T05:11:25.000000Z",
+        type: "link",
+        link: "sdsadsad",
+        html_tags: null,
+        order: null,
+        icon_id: 447,
+        icon_name: "blob",
+        icon_type: "image/png",
+        icon_url: "https://api.shl.film/storage/9a96876e2f8f3dc4f3cf45f02c61c0c1/blob",
+        file: null,
+    },
+    {
+        key:"42",
+        id: 42,
+        isFolder:false,
+        category_name: "FILE",
+        category_value: 1,
+        title: "file3",
+        created_at: "2024-07-12T05:11:43.000000Z",
+        type: "page_builder",
+        link: null,
+        html_tags: "<p>sdsagfsdfsd</p>",
+        order: null,
+        icon_id: 448,
+        icon_name: "blob",
+        icon_type: "image/png",
+        icon_url: "https://api.shl.film/storage/9b70e8fe62e40c570a322f1b0b659098/blob",
+        file: null,
+    }
+  ]);
+  // const [expandedKeys] = useState(['0-0', '0-0-0', '0-0-0-0']);
+
+  const onDragEnter = (info) => {
+  };
+  const onDrop = (info) => {
+    const dropKey = info.node.key;
+    const dragKey = info.dragNode.key;
+    const dropPos = info.node.pos.split('-');
+    const dropPosition = info.dropPosition - Number(dropPos[dropPos.length - 1]);
+    const loop = (data, key, callback) => {
+      for (let i = 0; i < data.length; i++) {
+        if (data[i].key === key) {
+          return callback(data[i], i, data);
+        }
+        if (data[i].children) {
+          loop(data[i].children, key, callback);
+        }
+      }
+    };
+    const data = [...gData];
+
+    let dragObj;
+    loop(data, dragKey, (item, index, arr) => {
+      arr.splice(index, 1);
+      dragObj = item;
+    });
+    let dropItem;
+    loop(data, dropKey, (item, index, arr) => {
+      // arr.splice(index, 1);
+      dropItem = item;
+    });
+    // let dropObj;
+    // loop(data, dropKey, (item, index, arr) => {
+    //   arr.splice(index, 1);
+    //   dropObj = item;
+    // });
+    if (!info.dropToGap) {
+      if(!dropItem.isFolder){
+        return
+      }
+      loop(data, dropKey, (item) => {
+        item.children = item.children || [];
+        item.children.unshift(dragObj);
+      });
+    } else {
+      let ar = [];
+      let i;
+      loop(data, dropKey, (_item, index, arr) => {
+        ar = arr;
+        i = index;
+      });
+      if (dropPosition === -1) {
+        ar.splice(i, 0, dragObj);
+      } else {
+        ar.splice(i + 1, 0, dragObj);
+      }
+    }
+    setGData(data);
+  };
+
+  const fileEdit = (item) => {
+    setSelectedObject(item);
+    setEditFileModel(true);
+  };
+  const renderTitle = (nodeData) => {
+  const isOpen=!expandedKeys.includes(nodeData.key)
+    return (
+      !nodeData.isFolder ?
+      <div
+      style={{
+        backgroundColor: "#e0e0e0" ,
+      }}
+      className={`file`}
+    >
+      <div className="row" style={{ marginTop: "3px" }}>
+        <div className="col-md-8 d-flex">
+          {/* <div style={{ fontSize: "15px" }}>{1}:</div> */}
+          <div className="mr-2" style={{ WebkitWritingMode: "vertical-lr" }}>
+            <FileTextOutlined className="area_icons folder_fileIcons" />
+          </div>
+          <div
+            className="text-container-area"
+            style={{ fontSize: "15px" }}
+            // onClick={() => {
+            //   setselectedFile(item);
+            //   setActiveKey("2");
+            // }}
+          >
+            <Tooltip title={nodeData.title} placement="top">
+              {nodeData.title}
+            </Tooltip>
+          </div>
+        </div>
+        <div className="col-md-4 d-flex">
+          {PremissionChecker(user, "file.assigned_users") ? (
+            <span
+              onClick={() => {
+                setSelectedObject(nodeData);
+                setAssignedModal(true);
+              }}
+              style={{ WebkitWritingMode: "vertical-lr", fontSize: "1.3rem",marginLeft:"8px" }}
+              className="icon"
+            >
+              <UserSwitchOutlined size={50} style={{ color: "orange" }} />
+            </span>
+           ) : (
+            ""
+          )}
+
+          {PremissionChecker(user, "file.update") && (
+            <span
+              title="Edit File"
+              onClick={() => fileEdit(nodeData)}
+              style={{ WebkitWritingMode: "vertical-lr" }}
+              className="icon ml-3"
+            >
+              <EditOutlined className="plusicon" style={{ color: "black" }} />
+            </span>
+          )}
+
+          {/* {PremissionChecker(user, "file.delete") && ( */}
+            <span
+              title="Delete File"
+              // onClick={() => fileDelete(item)}
+              style={{ WebkitWritingMode: "vertical-lr" }}
+              className="icon ml-3"
+            >
+              <DeleteOutlined
+                className="plusicon2"
+                style={{ color: "red" }}
+              />
+            </span>
+          {/* )} */}
+        </div>
+      </div>
+    </div>
+
+      : 
+
+      <div>
+      {
+        // files && files.length == 0 ?
+        //     <div className='folder'>
+        //         <span>Empty</span>
+        //     </div>
+        //     :
+
+        <>
+          <div
+            className="folder"
+            style={{
+              background: !isOpen && "black",
+              color: !isOpen && "white",
+            }}
+          >
+            {/* <div style={{ WebkitWritingMode: 'vertical-lr' }}><RightOutlined /></div> */}
+            <div
+              // onClick={handleClick}
+              className="col-md-8 d-flex"
+              style={{ paddingLeft: 0 }}
+            >
+              <div
+                className="mr-2"
+                style={{ WebkitWritingMode: "vertical-lr" }}
+              >
+                {/* {category?.value == "2" ? (
+                  !isOpen ? ( */}
+                    <FolderOpenOutlined className="area_icons folder_fileIcons" />
+                {/* //   ) : (
+                //     <FolderOutlined className="area_icons folder_fileIcons" />
+                //   )
+                // ) : (
+                //   <FileTextOutlined className="area_icons folder_fileIcons" />
+                // )} */}
+              </div>
+              <div
+                className="text-container-area"
+                style={{ fontSize: "15px" }}
+              >
+                <Tooltip title={nodeData.title} placement="top">
+                  {nodeData.title}
+                </Tooltip>
+              </div>
+            </div>
+            <div className="col-md-4 d-flex justify-content-end">
+              <div
+                // onClick={() => {
+                //   if (category?.value == "2") {
+                //     setSelectedObject2(item);
+                //     setAssignedModal2(true);
+                //   } else {
+                //     setCurrentCategory("file");
+                //     setSelectedObject2(item);
+                //     setAssignedModal2(true);
+                //   }
+                // }}
+                style={{ WebkitWritingMode: "vertical-lr" }}
+                className={`icon ml-2 ${!isOpen && "hideIt"}`}
+              >
+                 {/* {(category?.value == "1" &&
+                                  PremissionChecker(user, "file.assigned_users")) ||
+                                (category?.value == "2" &&
+                                  PremissionChecker(user, "folder.assigned_users")) ? ( */}
+                <UserSwitchOutlined
+                  size={50}
+                  style={{ color: "orange" }}
+                  className="area_icons"
+                />
+              {/* // ) : null} */}
+              </div>
+              {/* {(category?.value == "1" &&
+                                  PremissionChecker(user, "file.update")) ||
+                                (category?.value == "2" &&
+                                  PremissionChecker(user, "folder.update")) ? ( */}
+                <div
+                  title="Edit Folder"
+                  // onClick={() => onEditClick(item)}
+                  style={{ WebkitWritingMode: "vertical-lr" }}
+                  className={`icon ml-2 ${!isOpen && "hideIt"}`}
+                >
+                  <EditOutlined
+                    className="plusicon"
+                    style={{ color: "black" }}
+                  />
+                </div>
+               {/* ) : null} */}
+                {/* {(category?.value == "1" &&
+                                  PremissionChecker(user, "file.delete")) ||
+                                (category?.value == "2" &&
+                                  PremissionChecker(user, "folder.delete")) ? ( */}
+                <div
+                  title="Delete Folder"
+                  // onClick={() => onDeleteClick(item)}
+                  style={{ WebkitWritingMode: "vertical-lr" }}
+                  className={`icon ml-2 ${!isOpen && "hideIt"}`}
+                >
+                  <DeleteOutlined
+                    className="plusicon2"
+                    style={{ color: "red" }}
+                  />
+                </div>
+                {/* ) : null} */}
+              {/* {PremissionChecker(user, "file.create") && ( */}
+                <div
+                  title={`Upload File in ${nodeData.title}`}
+                  // onClick={() => {
+                  //   if (category?.value == "2") {
+                  //     openUploadModel(item);
+                  //   } else {
+                  //   }
+                  // }}
+                  style={{ WebkitWritingMode: "vertical-lr" }}
+                  className={`icon ml-2 ${!isOpen && "hideIt"}`}
+                >
+                  <UploadOutlined
+                    className="plusicon2"
+                    style={{
+                      color: "orange",
+                      // opacity: category?.value == "2" ? 1 : -1,
+                    }}
+                  />
+                </div>
+              {/* // )} */}
+              <div
+                onClick={() => handleExpand(nodeData.key)}
+                className="mr-2"
+                style={{ WebkitWritingMode: "vertical-lr" }}
+              >
+                {
+                  !isOpen ? (
+                    <DownOutlined className="area_icons" />
+                  ) : (
+                    <RightOutlined className="area_icons" />
+                  )
+                }
+              </div>
+            </div>
+          </div>
+        </>
+      }
+    </div>
+    );
+  };
+
+  const handleExpand = (key) => {
+    setExpandedKeys((prevExpandedKeys) => {
+      if (prevExpandedKeys.includes(key)) {
+        return prevExpandedKeys.filter((k) => k !== key);
+      } else {
+        return [...prevExpandedKeys, key];
+      }
+    });
+  };
+
   useEffect(() => {
     getFolders();
     getUsers();
@@ -206,7 +776,7 @@ const ViewArea = () => {
             </div>
           </div>
           <div className="col-md-5 d-flex">
-            {PremissionChecker(user, "file.assign_user") ? (
+            {PremissionChecker(user, "file.assigned_users") ? (
               <span
                 onClick={() => {
                   setSelectedObject(item);
@@ -423,9 +993,9 @@ const ViewArea = () => {
                   className={`icon ml-2 ${!isOpen && "hideIt"}`}
                 >
                    {(category?.value == "1" &&
-                                    PremissionChecker(user, "file.assign_user")) ||
+                                    PremissionChecker(user, "file.assigned_users")) ||
                                   (category?.value == "2" &&
-                                    PremissionChecker(user, "folder.assign_user")) ? (
+                                    PremissionChecker(user, "folder.assigned_users")) ? (
                   <UserSwitchOutlined
                     size={50}
                     style={{ color: "orange" }}
@@ -868,7 +1438,7 @@ const ViewArea = () => {
               }}
               className="col-md-5"
             >
-              {PremissionChecker(user, "folder.list") && (
+              {/* {PremissionChecker(user, "folder.list") && (
                 <div className="tree-view">
                   <DragDropContext onDragEnd={onDragEnd}>
                     <Droppable droppableId="droppable">
@@ -908,7 +1478,7 @@ const ViewArea = () => {
                                       item={item}
                                     />
                                   ) : null}
-                                  {/* {item.title} */}
+                               
                                 </div>
                               )}
                             </Draggable>
@@ -919,7 +1489,19 @@ const ViewArea = () => {
                     </Droppable>
                   </DragDropContext>
                 </div>
-              )}
+              )} */}
+                 <Tree
+      className="draggable-tree"
+      defaultExpandedKeys={expandedKeys}
+      draggable
+      blockNode
+      onDragEnter={onDragEnter}
+      onDrop={onDrop}
+      treeData={gData}
+      titleRender={renderTitle}
+      onExpand={(keys) => setExpandedKeys(keys)}
+      expandedKeys={expandedKeys}
+    />
             </div>
             <div className="col-md-7">
               <Tabs
