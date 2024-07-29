@@ -656,6 +656,19 @@ if(arr?.length>0){
 }
 }
 // console.log(myCurrentUser?.employment_end_date,"wejrhsajbhsa")
+const dateConverter = (originalDateStr) => {
+  if (originalDateStr) {
+    const date = new Date(originalDateStr);
+
+    const day = String(date.getDate()).padStart(2, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0"); // Months are zero-indexed
+    const year = date.getFullYear();
+
+    const formattedDate = `${day}-${month}-${year}`;
+
+    return formattedDate;
+  }
+};
   return (
     <div>
       <Toaster />
@@ -1067,7 +1080,7 @@ if(arr?.length>0){
                         {myCurrentUser?.employment_end_date ? 'Leaving Date' : 'Joined At'}
                         </div>
                         <div className="font-size-h5 font-weight-bolder">
-                          {myCurrentUser?.employment_end_date ? myCurrentUser?.employment_end_date : myCurrentUser?.employment_start_date}
+                          {myCurrentUser?.employment_end_date ? myCurrentUser?.employment_end_date : dateConverter(myCurrentUser?.employment_start_date)}
                         </div>
                           </div>
 

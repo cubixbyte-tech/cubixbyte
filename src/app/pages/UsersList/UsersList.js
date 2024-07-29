@@ -164,8 +164,8 @@ export default function UsersList() {
           ...item,
           sr_no: index + 1,
           work_pattern: item.work_pattern,
-          employment_start_date: dateConverter(item.employment_start_date),
-          employment_end_date: dateConverter(item.employment_end_date),
+          // employment_start_date: dateConverter(item.employment_start_date),
+          // employment_end_date: dateConverter(item.employment_end_date),
         }));
         setBrands(tempArray);
       })
@@ -316,17 +316,17 @@ export default function UsersList() {
         console.log(err);
       });
   };
-  function convertDate(dateString) {
-    // Split the input date string into an array [DD, MM, YYYY]
-    const dateParts = dateString.split('-');
+//   function convertDate(dateString) {
+//     // Split the input date string into an array [DD, MM, YYYY]
+//     const dateParts = dateString.split('-');
     
-    // Rearrange the array elements to [YYYY, MM, DD]
-    const formattedDate = `${dateParts[2]}-${dateParts[1]}-${dateParts[0]}`;
+//     // Rearrange the array elements to [YYYY, MM, DD]
+//     const formattedDate = `${dateParts[2]}-${dateParts[1]}-${dateParts[0]}`;
     
-    return formattedDate;
-}
+//     return formattedDate;
+// }
   const openEdit = (item) => {
-    item.employment_start_date=convertDate(item.employment_start_date)
+    // item.employment_start_date=convertDate(item.employment_start_date)
     console.log("item user side", item);
     setEditItem(item);
     const weekdaysWithOneValue = weekDays.filter(
