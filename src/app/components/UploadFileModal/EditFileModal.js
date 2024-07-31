@@ -90,8 +90,8 @@ console.log(value)
       formData.append('category', 1)
   }
     // mgmt/folders/1?_method=PUT
-    let url = `${baseUrl}/mgmt/files/${item.id}?_method=PUT`;
-    let url2 = `${baseUrl}/mgmt/folders/${item.id}?_method=PUT`;
+    let url = `${baseUrl}/mgmt/staff-area-items/${item.id}?_method=PUT`;
+    let url2 = `${baseUrl}/mgmt/staff-area-items/${item.id}?_method=PUT`;
     fetch(currentCategory=='file' ? url2 :url, {
       method: "POST",
       headers: {

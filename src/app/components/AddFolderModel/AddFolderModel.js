@@ -69,7 +69,7 @@ const AddFolderModel = ({
 
     const handleSubmit = (values, resetForm) => {
         setLoading(true)
-        let url = isEdit ? `${baseUrl}/mgmt/folders/${selectedObject.id}?_method=PUT` : `${baseUrl}/mgmt/staff-areas/${areaId}/folders`
+        let url = isEdit ? `${baseUrl}/mgmt/staff-area-items/${selectedObject.id}?_method=PUT` : `${baseUrl}/mgmt/staff-area/${areaId}/staff-area-items`
 
 
         let formdata = new FormData()

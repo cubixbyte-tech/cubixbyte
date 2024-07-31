@@ -184,8 +184,8 @@ const UploadFileModel = ({
             formData.append('category', 1)
         }
 
-        let url = `${baseUrl}/mgmt/folder/${id}/files`
-        let url2 = `${baseUrl}/mgmt/staff-areas/${areaId}/folders`
+        let url = `${baseUrl}/mgmt/store-staff-area-file/${id}`
+        let url2 = `${baseUrl}/mgmt/staff-area/${areaId}/staff-area-items`
         fetch(currentCategory=='file' ? url2 : url, {
             method: 'POST',
             headers: {
