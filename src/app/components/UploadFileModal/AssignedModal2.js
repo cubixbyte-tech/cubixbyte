@@ -359,7 +359,7 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users,currentCatego
               aria-label="simple tabs example"
               className="staff-area-tabs"
             >
-              {item.children.length &&
+              {item?.children?.length &&
                 item.children.map((tab, i) => <Tab label={tab.title} key={i} />)}
             </Tabs>
             {secondUserList.map((item, i) => (
