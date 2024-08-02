@@ -54,7 +54,7 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users,currentCatego
  
   const getAssignedUsers = (users, id) => {
     let array = [...users]; // Make a copy of the users array
-    fetch(`${baseUrl}/mgmt/folder/${id}/assigned-users`, {
+    fetch(`${baseUrl}/mgmt/staff-area-item/${id}/assigned-users`, {
         method: "GET",
         headers: {
           Authorization: `Bearer ${authtoken}`,
@@ -88,9 +88,9 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users,currentCatego
     let myAllusers = [...users.map(user => ({...user}))]; // Create a deep copy of the users array
     console.log(myAllusers, "myUsers");
   
-    if (item.files.length > 0) {
+    if (item.children.length > 0) {
       let arr = [];
-      item.files.forEach((fi) => {
+      item.children.forEach((fi) => {
         let dummy = [];
         fi.users.forEach((u) => dummy.push(u.id)); 
   
@@ -155,7 +155,7 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users,currentCatego
     let filterdUsers = usersList.filter((item) => item.checked == true);
     let ids = filterdUsers.map((item) => item.id);
     // if (ids.length == 0) {
-    //   if(item.files.length>0 ){
+    //   if(item.children.length>0 ){
     //     assignUsersToFiles()
     //   }else{
     //     setAssignedLoading(false);
@@ -174,7 +174,7 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users,currentCatego
     }
     
 
-    fetch(`${baseUrl}/mgmt/folder/${item.id}/assign-users`, {
+    fetch(`${baseUrl}/mgmt/staff-area-item/${item.id}/assign-users`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -184,7 +184,7 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users,currentCatego
       .then((res) => res.json())
       .then((data) => {
         if (data.metadata.success) {
-          if(item.files.length>0 ){
+          if(item.children.length>0 ){
           assignUsersToFiles()
           }else{
             toast.success("Users assigned successfully");
@@ -359,8 +359,8 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users,currentCatego
               aria-label="simple tabs example"
               className="staff-area-tabs"
             >
-              {item.files.length &&
-                item.files.map((tab, i) => <Tab label={tab.title} key={i} />)}
+              {item.children.length &&
+                item.children.map((tab, i) => <Tab label={tab.title} key={i} />)}
             </Tabs>
             {secondUserList.map((item, i) => (
               <TabPanel className="staff-area-tab-pannel" value={value} index={i}>

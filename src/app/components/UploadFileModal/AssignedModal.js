@@ -45,7 +45,7 @@ const getUsers = () => {
 
 const getAssignedUsers = (array, id) => {
   
-  fetch(`${baseUrl}/mgmt/file/${id}/assigned-users`, {
+  fetch(`${baseUrl}/mgmt/staff-area-item/${id}/assigned-users`, {
       method: "GET",
       headers: {
           // Accept: "application/json",
@@ -128,7 +128,7 @@ const assignUsersToGroup = () => {
       formData.append(`user_ids[${i}]`, ids[i]);
   }
 
-  fetch(`${baseUrl}/mgmt/file/${item.id}/assign-users`, {
+  fetch(`${baseUrl}/mgmt/staff-area-item/${item.id}/assign-users`, {
       method: 'POST',
       headers: {
 
