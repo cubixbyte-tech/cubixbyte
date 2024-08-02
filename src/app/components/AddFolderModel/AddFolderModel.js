@@ -33,7 +33,7 @@ const AddFolderModel = ({
     const [loading, setLoading] = useState(false);
 
     const authtoken = localStorage.getItem("userToken");
-    const [selectedFolder, setSelectedFolder] = useState(null);
+    const [selectedFolder, setSelectedFolder] = useState("");
     const [selectedImage,setSelectedImage]=useState()
     const [key, setKey] = useState(0);
 
@@ -68,9 +68,11 @@ const AddFolderModel = ({
     };
 
     const handleSubmit = (values, resetForm) => {
-        setLoading(true)
         let url = isEdit ? `${baseUrl}/mgmt/staff-area-items/${selectedObject.id}?_method=PUT` : `${baseUrl}/mgmt/staff-area/${areaId}/staff-area-items`
-
+        if(!isEdit && !values.icon && selectedFolder==""){
+            return toast.error("Icon is required")
+        }
+        setLoading(true)
 
         let formdata = new FormData()
 
