@@ -41,8 +41,13 @@ const AddFolderModel = ({
     //     dataURItoBlob(folder)
    
     // };
+    const addinitialValues = {
+        title: '',
+        icon: ''
+    }
     const CustomerEditSchema = Yup.object().shape({
-        title: Yup.string().required("Title is Required"),
+        title:Yup.string()
+        .required('File Name is Required'),
         icon: Yup.mixed().when('type', {
             is: 'file',
             then: Yup.mixed().required('Please select a icon'),
@@ -53,10 +58,7 @@ const AddFolderModel = ({
     const editinitialValues = {
         title: selectedObject.title
     }
-    const addinitialValues = {
-        title: '',
-        icon: ''
-    }
+ 
     const dataURItoBlob = async (dataURI) => {
         setSelectedImage(dataURI)
         const response = await fetch(dataURI);
@@ -69,9 +71,9 @@ const AddFolderModel = ({
 
     const handleSubmit = (values, resetForm) => {
         let url = isEdit ? `${baseUrl}/mgmt/staff-area-items/${selectedObject.id}?_method=PUT` : `${baseUrl}/mgmt/staff-area/${areaId}/staff-area-items`
-        if(!isEdit && !values.icon && selectedFolder==""){
-            return toast.error("Icon is required")
-        }
+        // if(!isEdit && !values.icon && selectedFolder==""){
+        //     return toast.error("Icon is required")
+        // }
         setLoading(true)
 
         let formdata = new FormData()
