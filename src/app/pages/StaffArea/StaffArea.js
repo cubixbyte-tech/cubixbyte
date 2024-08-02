@@ -277,20 +277,23 @@ const StaffArea = () => {
             setModal1Open(false)
             resetForm()
           } else if (!data.metadata.success) {
-            if (toString.call(data.metadata.message) == "[object Array]") {
-
-              Object.values(data.metadata.message).map(msg => {
-                toast.error(msg)
-              })
+          disableLoading()
+            if (toString.call(data.metadata.message) == "[object Object]") {
+              const errorMessageArray = Object.values(
+                data.metadata.message
+              ).flatMap((messages) => messages);
+              errorMessageArray.forEach((message) => toast.error(message));
+            } else if (toString.call(data.metadata.message) == "[object Array]") {
+              Object.values(data.metadata.message).map((msg) => {
+                toast.error(msg);
+              });
             } else {
-              toast.error(data.metadata.message)
+              toast.error(data.metadata.message);
             }
-            disableLoading()
-
           } else {
-            toast.error('unknown error!')
-            disableLoading()
+          disableLoading()
 
+            toast.error(`Something went wrong`);
           }
 
         }).catch(err => {
