@@ -387,7 +387,7 @@ const [orignalArray,setOrignalArray]=useState([])
           </div>
         </div>
         <div className="col-md-4 d-flex">
-          {PremissionChecker(user, "file.assigned_users") ? (
+          {PremissionChecker(user, "file.assign_user") ? (
             <span
               onClick={() => {
                 setSelectedObject(nodeData);
@@ -478,7 +478,7 @@ const [orignalArray,setOrignalArray]=useState([])
               </div>
             </div>
             <div className="col-md-4 d-flex justify-content-end">
-            { PremissionChecker(user, "folder.assigned_users") && <div
+            { PremissionChecker(user, "folder.assign_user") && <div
                 onClick={() => {    
                     setSelectedObject2(nodeData);
                     setAssignedModal2(true);
