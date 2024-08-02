@@ -128,6 +128,7 @@ const ViewArea = () => {
   const [myDragList, setMyDraglist] = useState([]);
   const [expandedKeys, setExpandedKeys] = useState([]);
   const [savePositionLoading,setSavePositionLoading]=useState(false)
+  const [onlyForFirstTime,setOnlyForFirstTime]=useState(true)
   const [showButton,setShowButton]=useState(false)
 const arr = [
   {
@@ -215,6 +216,62 @@ const arr = [
   const [gData, setGData] = useState([]);
 const [orignalArray,setOrignalArray]=useState([])
   // const [expandedKeys] = useState(['0-0', '0-0-0', '0-0-0-0']);
+  useEffect(() => {
+    getFolders();
+    getUsers();
+    setOnlyForFirstTime(false)
+  }, []);
+
+  const getUsers = () => {
+    fetch(`${baseUrl}/mgmt/staff-areas/${id}/assigned-users`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        setusersList(data.payload);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+  console.log(gData,"ended Response")
+
+  const getFolders = async () => {
+    if(!onlyForFirstTime){
+      updatePositions2()
+    }
+    setShowButton(false)
+    console.log("iss ka issue hy");
+    try {
+      const response = await fetch(
+        `${baseUrl}/mgmt/staff-area/${id}/staff-area-items-get-positions`,
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${authtoken}`,
+          },
+        }
+      );
+      const data = await response.json();
+     if(data.metadata){
+      if(data.metadata.success){
+        setGData(data.payload.result)
+        setOrignalArray(data.payload.result)
+      }
+     }
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+
+
+
+
+
 
   const onDragEnter = (info) => {
   };
@@ -359,6 +416,46 @@ const [orignalArray,setOrignalArray]=useState([])
       });
   };
 
+
+  const updatePositions2 = () => {
+    // setSavePositionLoading(true)
+    fetch(`${baseUrl}/mgmt/staff-area-items-set-positions`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+      body: JSON.stringify({positions_data:gData}),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+    // setSavePositionLoading(false)
+        if (data.metadata.success) {
+          // toast.success(data.metadata.message);
+          setShowButton(false)
+          // getFolders();
+        } else if (!data.metadata.success) {
+          if (toString.call(data.metadata.message) == "[object Object]") {
+            const errorMessageArray = Object.values(
+              data.metadata.message
+            ).flatMap((messages) => messages);
+            errorMessageArray.forEach((message) => toast.error(message));
+          } else if (toString.call(data.metadata.message) == "[object Array]") {
+            Object.values(data.metadata.message).map((msg) => {
+              toast.error(msg);
+            });
+          } else {
+            toast.error(data.metadata.message);
+          }
+        } else {
+          toast.error(`Something went wrong`);
+        }
+      })
+      .catch((err) => {
+    setSavePositionLoading(false)
+        console.log(err);
+      });
+  };
 
   const renderTitle = (nodeData) => {
   const isOpen=!expandedKeys.includes(nodeData.key)
@@ -566,58 +663,6 @@ const [orignalArray,setOrignalArray]=useState([])
       }
     });
   };
-
-  useEffect(() => {
-    getFolders();
-    getUsers();
-  }, []);
-
-  const getUsers = () => {
-    fetch(`${baseUrl}/mgmt/staff-areas/${id}/assigned-users`, {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${authtoken}`,
-      },
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        setusersList(data.payload);
-      })
-      .catch((err) => {
-        console.log(err);
-      });
-  };
-  console.log(gData,"ended Response")
-
-  const getFolders = async () => {
-    setShowButton(false)
-    console.log("iss ka issue hy");
-    try {
-      const response = await fetch(
-        `${baseUrl}/mgmt/staff-area/${id}/staff-area-items-get-positions`,
-        {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${authtoken}`,
-          },
-        }
-      );
-      const data = await response.json();
-     if(data.metadata){
-      if(data.metadata.success){
-        setGData(data.payload.result)
-        setOrignalArray(data.payload.result)
-      }
-     }
-    } catch (err) {
-      console.log(err);
-    }
-  };
-
-
-
-
-
 
 
 
