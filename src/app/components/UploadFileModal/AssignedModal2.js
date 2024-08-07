@@ -184,7 +184,7 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users,currentCatego
       .then((res) => res.json())
       .then((data) => {
         if (data.metadata.success) {
-          if(item.children.length>0 ){
+          if(item?.children?.length>0 ){
           assignUsersToFiles()
           }else{
             toast.success("Users assigned successfully");
@@ -347,7 +347,7 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users,currentCatego
 
             <Divider />
             <div className="mb-2">
-              <h4>Files</h4>
+              <h4>Childern (Folder / Files) </h4>
             </div>
             <Divider />
 
