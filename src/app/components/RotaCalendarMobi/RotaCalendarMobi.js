@@ -4292,7 +4292,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                   <Avatar
                     style={{ backgroundColor: `#${resource?.color}` }}
                     alt={resource?.name?.toUpperCase()}
-                    src="#"
+                    src={resource?.image !=null ? resource?.image?.url :   "#"}
                   />
                   <span className="mx-1 mt-3">{resource.name}</span>
                 </div>

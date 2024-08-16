@@ -38,7 +38,7 @@ const UserProfileDrawer = ({
 <Avatar
                   style={{ backgroundColor: `#${user?.color}` }}
                   alt={user?.name?.toUpperCase()}
-                  src="#"
+                  src={user?.image !=null ? user?.image?.url :   "#"}
                   className='profileDrawerIma'
                 />
                 <p>{user?.name}</p>

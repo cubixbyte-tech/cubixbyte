@@ -167,7 +167,7 @@ const GroupCard = ({
                         <AvatarGroup max={4}>
                             {
                                 item.users.map((usr) => (
-                                    <Avatar style={{ backgroundColor: `#${getColor()}` }} alt={usr?.username?.toUpperCase()} src="#" />
+                                    <Avatar style={{ backgroundColor: `#${getColor()}` }} alt={usr?.username?.toUpperCase()} src={usr?.image !=null ? usr?.image?.url :   "#"} />
                                 ))
                             }
                             {/* <Avatar className={classes.orange} alt="Travis Howard" src="/static/images/avatar/2.jpg" /> */}

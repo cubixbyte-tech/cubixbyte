@@ -102,11 +102,18 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users,currentCatego
           }
         });
   
-        arr.push({ fileId: fi.id, users: updatedUsers });
+        arr.push({ fileId: fi.id, users: updatedUsers,isFolder:fi.isFolder });
       });
-  
-      console.log(arr, "dd=>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+    if(!PremissionChecker(user, "file.assign_user")){
+     const result= arr.filter((item)=>item.isFolder)
+     setSecondUserList(result);
+     console.log(result, "dd=>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+
+
+    }else{
       setSecondUserList(arr);
+    }
+      console.log(arr, "dd=>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
     }
   };
   function TabPanel(props) {
@@ -342,7 +349,7 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users,currentCatego
             </div>
           </div>
           {
-            currentCategory !="file"  && PremissionChecker(user, "file.assign_user") && PremissionChecker(user, "staff_area.assign_user")  ? 
+            currentCategory !="file"  && PremissionChecker(user, "staff_area.assign_user")  ? 
             <>
 
             <Divider />
@@ -359,8 +366,8 @@ const AssignedModal2 = ({ visible, closeModel, item, reload, users,currentCatego
               aria-label="simple tabs example"
               className="staff-area-tabs"
             >
-              {item?.children?.length &&
-                item.children.map((tab, i) => <Tab label={tab.title} key={i} />)}
+         {item?.children?.length &&
+                item.children.map((tab, i) => !PremissionChecker(user, "file.assign_user") ?  (tab.isFolder ?  <Tab label={tab.title} key={i} /> : '') :  <Tab label={tab.title} key={i} /> )}
             </Tabs>
             {secondUserList.map((item, i) => (
               <TabPanel className="staff-area-tab-pannel" value={value} index={i}>
