@@ -1,8 +1,7 @@
-
 import React from "react";
 import { Modal, Spinner } from "react-bootstrap";
 import { Formik, Form, Field } from "formik";
-import './styles.css'
+import "./styles.css";
 import * as Yup from "yup";
 import {
   Input,
@@ -15,20 +14,15 @@ import { useSelector } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import Select from "react-select";
 import { PremissionChecker } from "../../../services/PremissionChecker";
-import DateFnsUtils from '@date-io/date-fns';
-import {
-  MuiPickersUtilsProvider,
-} from '@material-ui/pickers'
-import moment from 'moment'
+import DateFnsUtils from "@date-io/date-fns";
+import { MuiPickersUtilsProvider } from "@material-ui/pickers";
+import moment from "moment";
 import toast from "react-hot-toast";
+import { Image } from "antd";
 
-//regx 
+//regx
 
 const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
-
-
-
-
 
 const colourStyles = {
   control: (styles) => ({ ...styles, backgroundColor: "white" }),
@@ -41,7 +35,6 @@ const colourStyles = {
     };
   },
 };
-
 
 const colourStylesInvalid = {
   control: (styles) => ({
@@ -59,7 +52,6 @@ const colourStylesInvalid = {
   },
 };
 
-
 export default function AddUser({
   saveCustomer,
   customer,
@@ -70,10 +62,10 @@ export default function AddUser({
   setStatus,
   status,
   isEdit,
-  pattrenOpner
+  pattrenOpner,
 }) {
   console.log(editItem);
-const [sendEmailLoading,setSendEmailLoading]=useState(false)
+  const [sendEmailLoading, setSendEmailLoading] = useState(false);
   const addinitialValues = {
     username: "",
     first_name: "",
@@ -95,9 +87,8 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
     fair_processing_declaration: "",
     dvla_consent_start_date: "",
     dvla_consent_end_date: "",
-    password: '',
-    nin: '',
-
+    password: "",
+    nin: "",
 
     // status: status ? 1 : 0
   };
@@ -133,26 +124,35 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
   // Validation schema
   const CustomerEditSchema = Yup.object().shape({
     username: Yup.string().required("User Name is required"),
-    first_name: Yup.string().required("First Name is required").matches(/^[a-zA-Z]+$/, 'Only Alphabet Allow'),
-    last_name: Yup.string().required("Last Name is required").matches(/^[a-zA-Z]+$/, 'Only Alphabet Allow'),
+    first_name: Yup.string()
+      .required("First Name is required")
+      .matches(/^[a-zA-Z]+$/, "Only Alphabet Allow"),
+    last_name: Yup.string()
+      .required("Last Name is required")
+      .matches(/^[a-zA-Z]+$/, "Only Alphabet Allow"),
     email: Yup.string()
-      .matches(emailRegex, 'Must be correct Email')
+      .matches(emailRegex, "Must be correct Email")
       .email("Email Address must be correct")
       .required("Email is required"),
-    contact: Yup.string()
-      .required("Contact number is required")
-    ,
+    contact: Yup.string().required("Contact number is required"),
     address: Yup.string().required("Address is required"),
     employment_start_date: Yup.date().required("Start date is required"),
     date_of_birth: Yup.date().required("Date of birth is required"),
     emergency_contact: Yup.string().required(
       "Emergency Contact number is required"
     ),
-    password: editItem ? Yup.string().notRequired('Password is required').nullable() : Yup.string().required('Password is required'),
-    nin: Yup.string().notRequired('Nin is required').nullable(),
+    password: editItem
+      ? Yup.string()
+          .notRequired("Password is required")
+          .nullable()
+      : Yup.string().required("Password is required"),
+    nin: Yup.string()
+      .notRequired("Nin is required")
+      .nullable(),
     role_name: Yup.string().required("Role is required"),
-    emergency_contact_name: Yup.string().required("Emergency Contact Name is required"),
-
+    emergency_contact_name: Yup.string().required(
+      "Emergency Contact Name is required"
+    ),
   });
   useEffect(() => {
     getRoles();
@@ -183,34 +183,25 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
       });
   };
 
-
-
   function generateUsername(name) {
     // Remove any spaces and convert name to lowercase
-    const username = name.replace(/\s+/g, '').toLowerCase();
+    const username = name.replace(/\s+/g, "").toLowerCase();
     // Generate random number between 100 and 999 (for 3 digits)
     // or between 10 and 99 (for 2 digits)
-    const randomNumber = Math.floor(Math.random() * (900) + 100);
+    const randomNumber = Math.floor(Math.random() * 900 + 100);
     // Combine username and random number to form final username
     const finalUsername = username + randomNumber.toString();
     return finalUsername;
   }
 
-
-
-
-
   // let title =['title','title','title']
-  // let title =['sdess','title','title'] 
-
-
-
-
+  // let title =['sdess','title','title']
 
   function generateRandomPassword() {
     const length = 8; // Length of the password (excluding "shl")
-    const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-_=+[{]}\\|;:\'",<.>/?'; // Available characters
-    let password = 'shl'; // Start with "shl"
+    const chars =
+      "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-_=+[{]}\\|;:'\",<.>/?"; // Available characters
+    let password = "shl"; // Start with "shl"
 
     for (let i = 0; i < length; i++) {
       const randomIndex = Math.floor(Math.random() * chars.length);
@@ -220,9 +211,8 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
     return password;
   }
 
-
-  const sendEmai=()=>{
-    setSendEmailLoading(true)
+  const sendEmai = () => {
+    setSendEmailLoading(true);
     fetch(`${baseUrl}/mgmt/resend-verification-email/${editItem.email}`, {
       method: "GET",
       headers: {
@@ -231,11 +221,11 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
     })
       .then((res) => res.json())
       .then((data) => {
-    setSendEmailLoading(false)
-        if(data.metadata){
-          if(data.metadata.success){
-             toast.success(data.metadata.message)
-          }else {
+        setSendEmailLoading(false);
+        if (data.metadata) {
+          if (data.metadata.success) {
+            toast.success(data.metadata.message);
+          } else {
             if (toString.call(data.metadata.message) === "[object Object]") {
               const errorMessageArray = Object.values(
                 data.metadata.message
@@ -251,16 +241,15 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
               toast.error(data.metadata.message);
             }
           }
-        }else{
-          toast.error('Internal server error');
+        } else {
+          toast.error("Internal server error");
         }
       })
       .catch((err) => {
-    setSendEmailLoading(false)
+        setSendEmailLoading(false);
         console.log(err);
       });
-  }
-
+  };
 
   return (
     <>
@@ -284,7 +273,7 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
           setFieldError,
           setFieldTouched,
           handleChange,
-          setValues
+          setValues,
         }) => (
           <>
             <Modal.Body className="overlay overlay-block cursor-default">
@@ -297,7 +286,10 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
                 <div className="form-group row">
                   {/* First Name */}
                   <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
-                    <label> User Name <span className="text-danger">*</span></label>
+                    <label>
+                      {" "}
+                      User Name <span className="text-danger">*</span>
+                    </label>
                     <Field
                       value={values.username}
                       name="username"
@@ -307,16 +299,16 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
                       type={"text"}
                     />
                   </div>
-
-
                 </div>
                 <div className="dividerContainer">
-                <div className="addUserDivider"></div>
+                  <div className="addUserDivider"></div>
                 </div>
                 <div className="form-group row">
                   {/* First Name */}
                   <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
-                    <label>First Name <span className="text-danger">*</span></label>
+                    <label>
+                      First Name <span className="text-danger">*</span>
+                    </label>
                     <Field
                       value={values.first_name}
                       name="first_name"
@@ -331,29 +323,37 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
                     />
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
-                    <label>Last Name <span className="text-danger">*</span></label>
+                    <label>
+                      Last Name <span className="text-danger">*</span>
+                    </label>
                     <Field
                       value={values.last_name}
                       name="last_name"
                       component={Input}
                       onChange={(e) => {
-                        setFieldValue("last_name", e.target.value)
-                        setFieldValue("username", generateUsername(`${values.first_name} ${e.target.value}`))
-                        setFieldValue("password", `shl-${values.first_name.toLowerCase()}${e.target.value.toLowerCase()}`)
+                        setFieldValue("last_name", e.target.value);
+                        setFieldValue(
+                          "username",
+                          generateUsername(
+                            `${values.first_name} ${e.target.value}`
+                          )
+                        );
+                        setFieldValue(
+                          "password",
+                          `shl-${values.first_name.toLowerCase()}${e.target.value.toLowerCase()}`
+                        );
                       }}
                       placeholder="Enter Last Name"
                       maxLength={120}
                     />
                   </div>
-              
-            
                 </div>
 
-
-
                 <div className="form-group row">
-                <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Date of Birth <span className="text-danger">*</span></label>
+                  <div className="col-lg-6 col-md-6 col-sm-6">
+                    <label>
+                      Date of Birth <span className="text-danger">*</span>
+                    </label>
                     <div>
                       <AntDatePicker
                         placeholderText="Select Date Of Birth"
@@ -387,14 +387,13 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
                             {errors.date_of_birth}
                           </span>
                         )} */}
-
-
-
-
                     </div>
                   </div>
-                <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
-                    <label> Email Address <span className="text-danger">*</span></label>
+                  <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
+                    <label>
+                      {" "}
+                      Email Address <span className="text-danger">*</span>
+                    </label>
                     <Field
                       value={values.email}
                       name="email"
@@ -403,27 +402,26 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
                       maxLength={120}
                     />
                   </div>
-
-              
                 </div>
 
                 <div className="dividerContainer">
-                <div className="addUserDivider"></div>
+                  <div className="addUserDivider"></div>
                 </div>
 
-
                 <div className="form-group row">
-                <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
-                    <label>Street Address <span className="text-danger">*</span></label>
+                  <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
+                    <label>
+                      Street Address <span className="text-danger">*</span>
+                    </label>
                     <Field
                       value={values.address}
                       name="address"
                       component={Input}
                       placeholder="Enter Street Address"
-                    // maxLength={120}
+                      // maxLength={120}
                     />
                   </div>
-                <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
+                  <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
                     <label>Postal Code</label>
                     <Field
                       value={values.postal_code}
@@ -433,8 +431,8 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
                     />
                   </div>
                 </div>
-               <div className="dividerContainer">
-                <div className="addUserDivider"></div>
+                <div className="dividerContainer">
+                  <div className="addUserDivider"></div>
                 </div>
                 <div className="form-group row">
                   <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
@@ -447,26 +445,30 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
                     />
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
-                    <label>Contact number <span className="text-danger">*</span></label>
+                    <label>
+                      Contact number <span className="text-danger">*</span>
+                    </label>
                     <Field
                       value={values.contact}
                       name="contact"
                       component={Input}
                       type="text"
                       placeholder="Enter Contact number"
-                    // maxLength={120}
+                      // maxLength={120}
                     />
-             
                   </div>
-                
                 </div>
                 <div className="dividerContainer">
-                <div className="addUserDivider"></div>
+                  <div className="addUserDivider"></div>
                 </div>
-            
+
                 <div className="form-group row">
                   <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
-                    <label> Emergency Contact Name <span className="text-danger">*</span></label>
+                    <label>
+                      {" "}
+                      Emergency Contact Name{" "}
+                      <span className="text-danger">*</span>
+                    </label>
                     <Field
                       value={values.emergency_contact_name}
                       name="emergency_contact_name"
@@ -475,15 +477,17 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
                     />
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
-                    <label>Emergency Contact Number <span className="text-danger">*</span></label>
+                    <label>
+                      Emergency Contact Number{" "}
+                      <span className="text-danger">*</span>
+                    </label>
                     <Field
-                    
                       value={values.emergency_contact}
                       name="emergency_contact"
                       component={Input}
                       type="text"
                       placeholder="Enter Emergency Contact number"
-                    // maxLength={120}
+                      // maxLength={120}
                     />
                   </div>
                   {/* {
@@ -503,7 +507,7 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
                   } */}
                 </div>
                 <div className="dividerContainer">
-                <div className="addUserDivider"></div>
+                  <div className="addUserDivider"></div>
                 </div>
                 {/* <div className="form-group row">
 
@@ -512,25 +516,28 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
                   {/* First Name */}
 
                   <div className="col-lg-6 col-md-6 col-sm-6 ">
-                    <label>Employment Start Date <span className="text-danger">*</span></label>
+                    <label>
+                      Employment Start Date{" "}
+                      <span className="text-danger">*</span>
+                    </label>
                     <div>
                       {/* <DatePickerField
                         placeholderText="Select Start Date"
                         name="employment_start_date"
                         label="Date of Birth"
                       /> */}
-                        <AntDatePicker
+                      <AntDatePicker
                         placeholderText="Select Date Of Birth"
                         name="employment_start_date"
                         label="Employment start Date"
                         className="userDatePicker"
-
                       />
-
                     </div>
                   </div>
                   <div className="col-lg-6 col-md-6 col-sm-6">
-                    <label>Role <span className="text-danger">*</span></label>
+                    <label>
+                      Role <span className="text-danger">*</span>
+                    </label>
                     {/* old select */}
                     {/* <select
                                             onChange={(e) => onChangeRole(e.target.value)}
@@ -549,9 +556,9 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
                       defaultValue={
                         editItem
                           ? {
-                            label: editItem.role[0]?.name,
-                            value: editItem.role[0]?.id,
-                          }
+                              label: editItem.role[0]?.name,
+                              value: editItem.role[0]?.id,
+                            }
                           : null
                       }
                       name="role_name"
@@ -582,18 +589,15 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
                   </div>
                 </div>
                 <div className="row">
-                  
-
-                <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
+                  <div className="col-lg-6 col-md-6 col-sm-6 add_user_input">
                     <label>NIN</label>
                     <Field
-                    
                       value={values.nin}
                       name="nin"
                       component={Input}
                       type="text"
                       placeholder="Enter NIN"
-                    // maxLength={120}
+                      // maxLength={120}
                     />
                   </div>
                   {/* <div className="col-lg-3 col-md-3 col-sm-3">
@@ -604,32 +608,64 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
 
                       </div>
                     </div> */}
-                 
-
-
-
                 </div>
-
+                {editItem && editItem.image != null && (
+                  <>
+                    <div className="addUserDivider mt-7"></div>
+                    <div className="row">
+                      <div className="col-md-12" style={{ marginTop: "45px" }}>
+                        <div>
+                          <label>
+                            Profile Image
+                          </label>
+                        </div>
+                        <Image
+                          height={200}
+                          width={250}
+                          src={editItem?.image?.url}
+                          alt="img"
+                        />
+                      </div>
+                    </div>
+                  </>
+                )}
               </Form>
             </Modal.Body>
             <Modal.Footer>
-            {/* {PremissionChecker(user, "work_pattern.list") ? ( */}
-                    <div className="col-lg-8" style={{position:"absolute",left:"0px"}}>
-                      <button type="button" className="btn btn-primary" onClick={pattrenOpner}>Add Work Pattern</button>
-                     {editItem != "" && !editItem.email_verified ?
-                     sendEmailLoading ? (
-                      <Spinner
-                        style={{ marginLeft: "40px" }}
-                        animation="border"
-                        color="green"
-                      />
-                    ) : (
-                     <button type="button" className="btn btn-primary mx-2" onClick={sendEmai}>Resend Verification Email</button>
-                    )
-                    :''}
-                    </div>
-                  {/* // ) : null} */}
-                  
+              {/* {PremissionChecker(user, "work_pattern.list") ? ( */}
+              <div
+                className="col-lg-8"
+                style={{ position: "absolute", left: "0px" }}
+              >
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={pattrenOpner}
+                >
+                  Add Work Pattern
+                </button>
+                {editItem != "" && !editItem.email_verified ? (
+                  sendEmailLoading ? (
+                    <Spinner
+                      style={{ marginLeft: "40px" }}
+                      animation="border"
+                      color="green"
+                    />
+                  ) : (
+                    <button
+                      type="button"
+                      className="btn btn-primary mx-2"
+                      onClick={sendEmai}
+                    >
+                      Resend Verification Email
+                    </button>
+                  )
+                ) : (
+                  ""
+                )}
+              </div>
+              {/* // ) : null} */}
+
               {actionsLoading ? (
                 <Spinner animation="border" />
               ) : (
@@ -656,6 +692,5 @@ const [sendEmailLoading,setSendEmailLoading]=useState(false)
         )}
       </Formik>
     </>
-
   );
 }
