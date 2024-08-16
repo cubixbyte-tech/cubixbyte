@@ -620,8 +620,7 @@ export default function AddUser({
                           </label>
                         </div>
                         <Image
-                          height={200}
-                          width={250}
+                            width={200}
                           src={editItem?.image?.url}
                           alt="img"
                         />
