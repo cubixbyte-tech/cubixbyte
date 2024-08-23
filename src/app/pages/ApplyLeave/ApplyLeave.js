@@ -72,6 +72,7 @@ const ApplyLeave = () => {
 
 
     function calculateWorkingDays(startDateStr, endDateStr, workPattern) {
+        console.log(workPattern,"here goooooo")
         const startDate = moment(startDateStr);
         const endDate = moment(endDateStr);
         const workingDaysArray = [];
@@ -94,7 +95,8 @@ const ApplyLeave = () => {
         setEndDate(end);
 
         // Calculate leave duration based on working days
-        const leaveDuration = calculateWorkingDays(start, end, myUser.work_pattern);
+        const leaveDuration = calculateWorkingDays(start, end, myUser.leave_pattern);
+        console.log(leaveDuration,"hgdshfgsafgsajhf")
         console.log(leaveDuration,"this is the resultant")
       const filteredData=  leaveDuration.filter((lev)=>lev.working_day=="1")
       console.log(filteredData,"ffabsha")

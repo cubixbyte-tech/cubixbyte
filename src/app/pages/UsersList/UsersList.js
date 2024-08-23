@@ -76,12 +76,15 @@ export default function UsersList() {
   const resetstate = () => {
     setWorkingHours("");
     setSelectedDays("");
+    setSelectedDays2("");
   };
 
   const [weekDays, setWeekDays] = useState(daysOfWeek);
   const [selectedDays, setSelectedDays] = useState([]);
+  const [selectedDays2, setSelectedDays2] = useState([]);
   const [workPattern, setWorkPattern] = useState([]);
   const [dayValues, setDayValues] = useState({});
+  const [dayValues2, setDayValues2] = useState({});
 
   const handleCheckboxChange = (dayName) => {
     console.log(dayName);
@@ -90,6 +93,16 @@ export default function UsersList() {
       setDayValues({ ...dayValues, [dayName]: 0 });
     } else {
       setSelectedDays([...selectedDays, dayName]);
+      setDayValues({ ...dayValues, [dayName]: 1 });
+    }
+  };
+  const handleCheckboxChange2 = (dayName) => {
+    console.log(dayName);
+    if (selectedDays2.includes(dayName)) {
+      setSelectedDays2(selectedDays2.filter((day) => day !== dayName));
+      setDayValues({ ...dayValues, [dayName]: 0 });
+    } else {
+      setSelectedDays2([...selectedDays2, dayName]);
       setDayValues({ ...dayValues, [dayName]: 1 });
     }
   };
@@ -332,7 +345,11 @@ export default function UsersList() {
     const weekdaysWithOneValue = weekDays.filter(
       (weekday) => item.work_pattern[weekday] == "1"
     );
+    const weekdaysWithOneValue2 = weekDays.filter(
+      (weekday) => item.leave_pattern[weekday] == "1"
+    );
     setSelectedDays(weekdaysWithOneValue);
+    setSelectedDays2(weekdaysWithOneValue2);
     setWorkingHours(item?.work_pattern?.total_weekly_working_hours);
     seteditModal(true);
     setaddModal(true);
@@ -369,6 +386,13 @@ export default function UsersList() {
       friday: selectedDays.includes("friday") ? 1 : 0,
       saturday: selectedDays.includes("saturday") ? 1 : 0,
       sunday: selectedDays.includes("sunday") ? 1 : 0,
+      leave_pattern_monday: selectedDays2.includes("monday") ? 1 : 0,
+      leave_pattern_tuesday: selectedDays2.includes("tuesday") ? 1 : 0,
+      leave_pattern_wednesday: selectedDays2.includes("wednesday") ? 1 : 0,
+      leave_pattern_thursday: selectedDays2.includes("thursday") ? 1 : 0,
+      leave_pattern_friday: selectedDays2.includes("friday") ? 1 : 0,
+      leave_pattern_saturday: selectedDays2.includes("saturday") ? 1 : 0,
+      leave_pattern_sunday: selectedDays2.includes("sunday") ? 1 : 0,
     };
 
     console.log(values);
@@ -429,6 +453,7 @@ export default function UsersList() {
         if (data.metadata.success) {
           setaddModal(false);
           setSelectedDays([]);
+          setSelectedDays2([]);
           toast.success(data.metadata.message);
           setactionsLoading(false);
           getAllBrands();
@@ -668,7 +693,9 @@ export default function UsersList() {
         reload={getAllBrands}
       />
       <Modal size="md" show={addpermissionModal}>
-        <Modal.Header>{"Work pattern"}</Modal.Header>
+        <Modal.Header>
+        <Modal.Title>Work pattern</Modal.Title>
+          </Modal.Header>
         <Modal.Body>
           <label class="form-label">Weekly Working Hours</label>
           <input
@@ -707,6 +734,37 @@ export default function UsersList() {
               </span>
             </>
           </div>
+          <Divider/>
+          <h4>Availability Holidays</h4>
+          <Divider/>
+
+          <div>
+            <>
+              <span>
+                {weekDays.map((dayName, index) => (
+                  <label
+                    key={index}
+                    style={{
+                      display: "inline-block",
+                      width: "33%",
+                      boxSizing: "border-box",
+                      padding: "5px",
+                    }}
+                  >
+                    <Checkbox
+                      style={{ paddingRight: "30px", paddingTop: "5px" }}
+                      className="givingspace"
+                      name="checkbox"
+                      checked={selectedDays2.includes(dayName)}
+                      onChange={() => handleCheckboxChange2(dayName)}
+                    >
+                      {dayName.toLocaleUpperCase()}
+                    </Checkbox>
+                  </label>
+                ))}
+              </span>
+            </>
+          </div>
         </Modal.Body>
 
         <Modal.Footer>
@@ -716,12 +774,17 @@ export default function UsersList() {
                 const weekdaysWithOneValue = weekDays.filter(
                   (weekday) => editItem.work_pattern[weekday] == "1"
                 );
+                const weekdaysWithOneValue2 = weekDays.filter(
+                  (weekday) => editItem.leave_pattern[weekday] == "1"
+                );
                 setSelectedDays(weekdaysWithOneValue);
+                setSelectedDays2(weekdaysWithOneValue2);
                 setWorkingHours(
                   editItem?.work_pattern?.total_weekly_working_hours
                 );
               } else {
                 setSelectedDays([]);
+                setSelectedDays2([]);
                 setWorkingHours("");
               }
               setSelectedIdForPattren("");
