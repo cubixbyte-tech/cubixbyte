@@ -102,7 +102,7 @@ const ApplyLeave = () => {
       const filteredData=  leaveDuration.filter((lev)=>lev.working_day=="1")
       console.log(filteredData,"ffabsha")
       setCount(filteredData.length)
-        setLeaveDuration(leaveDuration);
+        setLeaveDuration(filteredData);
 
     };
 
@@ -177,7 +177,8 @@ const disabledDate = (current) => {
     // Can not select days before today and today
     return current && current < moment().subtract(1, 'days').endOf('day');
   };
-
+console.log(leaveDuration.length,"here is the length")
+console.log(leaveDuration,"here is the length")
     return (
         <>
             <Card>
@@ -271,7 +272,7 @@ const disabledDate = (current) => {
                              <div style={{display:"flex",justifyContent:"center",width:"100px"}}>
                                 <Spinner variant='dark' animation='border'/>
                              </div>:
-                            <button disabled={leaveDuration.length==0 ?true :false} onClick={() => handleApplyLeave()} className='btn btn-primary mx-2'>Submit</button>}
+                            <button disabled={leaveDuration.length==0 ? true :false} onClick={() => handleApplyLeave()} className='btn btn-primary mx-2'>Submit</button>}
                         </div>
                     </div>
                 </CardBody>
