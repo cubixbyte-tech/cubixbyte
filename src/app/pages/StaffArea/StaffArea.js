@@ -56,7 +56,7 @@ const StaffArea = () => {
   // const [items, setItems] = useState(getItems(10));
   const [items, setItems] = useState();
   const [assignModal, setAssignModal] = useState(false)
-
+  const [icon,setIcon]=useState()
   const user = useSelector(state => state.user.user)
 
   const getColor = () => {
@@ -260,14 +260,18 @@ const StaffArea = () => {
     initialValues,
     validationSchema: LoginSchema,
     onSubmit: (values, { setStatus, setSubmitting, resetForm }) => {
+      let formData = new FormData()
+      formData.append('name', values.name)
+      if(icon){
+      formData.append('icon',icon)
+      }
       enableLoading();
       fetch(`${baseUrl}/mgmt/staff-areas`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Authorization: `Bearer ${authtoken}`,
         },
-        body: JSON.stringify(values)
+        body: formData
       }).then(res => res.json())
         .then((data) => {
           if (data.metadata.success) {
@@ -717,6 +721,25 @@ const StaffArea = () => {
               </div>
             ) : null}
           </div>
+          <div className='col-md-12 col-sm-12 col-lg-12'>
+                                <div className="form-group">
+                                    <label htmlFor="link"><b>Icon</b></label>
+                                    <input
+                                        id="icon"
+                                        name="icon"
+                                        type="file"
+                                        accept="image/*"
+                                        className='form-control'
+                                        onChange={(event) => {
+                                          setIcon(event.target.files[0]);
+                                        }}
+                                    />
+                                </div>
+                            </div>
+                           {icon && <div className='col-md-12'>
+                                 {/* <p>Previous Icon</p> */}
+                                 <img src={URL.createObjectURL(icon)} alt='folderIcons' style={{height:"100px"}}/>
+                                </div>}
 
         </form>
       </Modal>
