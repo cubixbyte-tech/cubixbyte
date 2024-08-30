@@ -2,34 +2,62 @@ import { baseUrl } from "./config";
 import { serverKey } from "./constants";
 
 
+// export const SendNotifaction = async (title, des, token, image,extraData) => {
+//   const notification = {
+//     body: des,
+//     title: title,
+//     image: image
+//   };
+
+
+//   console.log(token,"test Tokenm")
+
+//   await fetch('https://fcm.googleapis.com/fcm/send', {
+//     headers: {
+//       'Content-Type': 'application/json',
+//       Authorization: serverKey
+//     },
+//     method: 'POST',
+//     body: JSON.stringify({
+//       notification: notification,
+//       to: `/topics/${token}`,
+//       data:extraData
+//     }),
+//   })
+//     .then(response => response.json())
+//     .then(data => {
+//       updateHolidays(token,title,des)
+//       console.log('response', data);
+//     });
+// }
+
 export const SendNotifaction = async (title, des, token, image,extraData) => {
-  const notification = {
-    body: des,
-    title: title,
-    image: image
-  };
-
-
-  console.log(token,"test Tokenm")
-
-  await fetch('https://fcm.googleapis.com/fcm/send', {
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: serverKey
-    },
-    method: 'POST',
-    body: JSON.stringify({
-      notification: notification,
-      to: `/topics/${token}`,
-      data:extraData
-    }),
-  })
-    .then(response => response.json())
-    .then(data => {
-      updateHolidays(token,title,des)
-      console.log('response', data);
-    });
-}
+    const notification = {
+      topic:token?.toString(),
+      body: des,
+      title: title,
+      extraData:{
+        type:extraData?.type,
+        userId:extraData?.userId?.toString()
+      }
+    };
+  
+  
+    console.log(token,"test Tokenm")
+  
+    await fetch('https://shl-push-notification-firebase-nodejs-2kal.vercel.app/notifications', {
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      method: 'POST',
+      body: JSON.stringify(notification),
+    })
+      .then(response => response.json())
+      .then(data => {
+        updateHolidays(token,title,des)
+        console.log('response', data);
+      });
+  }
 export const SendNotifactionChat = async (userId, title, des, postId, receiverId, clickAction, icon, token, image) => {
   const notification = {
     user: userId,
