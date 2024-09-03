@@ -4,7 +4,7 @@ import { Card, CardBody, CardHeader, CardHeaderToolbar } from '../../../_metroni
 import { PlusOutlined } from '@ant-design/icons'
 import { Spinner } from 'react-bootstrap'
 import AreaCard from '../../components/AreaCard/AreaCard'
-import { Space, Table, Tag, Tooltip } from 'antd';
+import { Image, Space, Table, Tag, Tooltip } from 'antd';
 import { Link, useHistory } from 'react-router-dom'
 import { useQuery } from "react-query";
 import { Modal } from 'antd';
@@ -56,7 +56,7 @@ const StaffArea = () => {
   // const [items, setItems] = useState(getItems(10));
   const [items, setItems] = useState();
   const [assignModal, setAssignModal] = useState(false)
-
+  const [icon,setIcon]=useState(null)
   const user = useSelector(state => state.user.user)
 
   const getColor = () => {
@@ -260,14 +260,18 @@ const StaffArea = () => {
     initialValues,
     validationSchema: LoginSchema,
     onSubmit: (values, { setStatus, setSubmitting, resetForm }) => {
+      let formData = new FormData()
+      formData.append('name', values.name)
+      if(icon){
+      formData.append('icon',icon)
+      }
       enableLoading();
       fetch(`${baseUrl}/mgmt/staff-areas`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Authorization: `Bearer ${authtoken}`,
         },
-        body: JSON.stringify(values)
+        body: formData
       }).then(res => res.json())
         .then((data) => {
           if (data.metadata.success) {
@@ -275,7 +279,9 @@ const StaffArea = () => {
             disableLoading()
             reloadGroup()
             setModal1Open(false)
+            document.getElementById('icon').value = ''
             resetForm()
+            setIcon(null);
           } else if (!data.metadata.success) {
           disableLoading()
             if (toString.call(data.metadata.message) == "[object Object]") {
@@ -487,6 +493,9 @@ const StaffArea = () => {
                   <div
                     style={{ display: "flex", justifyContent: "space-between",backgroundColor:"black",color:"white"}}
                   >
+                   <div className='changinmydivicon'>
+                      <b className='header-area-text'>Icon</b>
+                    </div>
                     <div className='changinmydiv'>
                       <b className='header-area-text'>Name</b>
                     </div>
@@ -520,6 +529,10 @@ const StaffArea = () => {
                           {/* <div className='changinmydiv'>
                     {index+1}
                     </div> */}
+                      <div className='changinmydiv3'>
+                      {item?.icon &&<Image src={item?.icon?.url || ''} alt='icon' height={40} width={40} style={{borderRadius:"100%"}} />}
+                      {/* {item?.icon && <img height={50} width={70} src={item?.icon?.url || ''}/>} */}
+                          </div>
                           <div className='changinmydiv2'>
                             <Link to={`/view-area/${item.id}/${item.name}`}>{item.name}</Link>
                           </div>
@@ -717,6 +730,25 @@ const StaffArea = () => {
               </div>
             ) : null}
           </div>
+          <div className='col-md-12 col-sm-12 col-lg-12'>
+                                <div className="form-group">
+                                    <label htmlFor="link"><b>Icon</b></label>
+                                    <input
+                                        id="icon"
+                                        name="icon"
+                                        type="file"
+                                        accept="image/*"
+                                        className='form-control'
+                                        onChange={(event) => {
+                                          setIcon(event.target.files[0]);
+                                        }}
+                                    />
+                                </div>
+                            </div>
+                           {icon && <div className='col-md-12'>
+                                 {/* <p>Previous Icon</p> */}
+                                 <img src={URL.createObjectURL(icon)} alt='folderIcons' style={{height:"100px"}}/>
+                                </div>}
 
         </form>
       </Modal>
