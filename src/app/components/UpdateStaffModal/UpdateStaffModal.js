@@ -76,6 +76,9 @@ const UpdateStaffModal = ({
                         reload();
                         onHide();
                         resetForm();
+                        setIcon(null);
+                        setIconPreview(null);
+                document.getElementById('icon').value = ''
                     } else if (!data.metadata.success) {
                         Object.values(data.metadata.message).map(msg => {
                             toast.error(msg);
@@ -115,6 +118,9 @@ const UpdateStaffModal = ({
             confirmLoading={loading}
             onCancel={() => {
                 onHide();
+                document.getElementById('icon').value = ''
+                setIcon(null);
+        setIconPreview(null);
             }}
         >
             <form

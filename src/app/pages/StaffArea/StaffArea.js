@@ -56,7 +56,7 @@ const StaffArea = () => {
   // const [items, setItems] = useState(getItems(10));
   const [items, setItems] = useState();
   const [assignModal, setAssignModal] = useState(false)
-  const [icon,setIcon]=useState()
+  const [icon,setIcon]=useState(null)
   const user = useSelector(state => state.user.user)
 
   const getColor = () => {
@@ -279,7 +279,9 @@ const StaffArea = () => {
             disableLoading()
             reloadGroup()
             setModal1Open(false)
+            document.getElementById('icon').value = ''
             resetForm()
+            setIcon(null);
           } else if (!data.metadata.success) {
           disableLoading()
             if (toString.call(data.metadata.message) == "[object Object]") {
