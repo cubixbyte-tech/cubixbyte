@@ -4,7 +4,7 @@ import { Card, CardBody, CardHeader, CardHeaderToolbar } from '../../../_metroni
 import { PlusOutlined } from '@ant-design/icons'
 import { Spinner } from 'react-bootstrap'
 import AreaCard from '../../components/AreaCard/AreaCard'
-import { Space, Table, Tag, Tooltip } from 'antd';
+import { Image, Space, Table, Tag, Tooltip } from 'antd';
 import { Link, useHistory } from 'react-router-dom'
 import { useQuery } from "react-query";
 import { Modal } from 'antd';
@@ -493,6 +493,9 @@ const StaffArea = () => {
                   <div
                     style={{ display: "flex", justifyContent: "space-between",backgroundColor:"black",color:"white"}}
                   >
+                   <div className='changinmydivicon'>
+                      <b className='header-area-text'>Icon</b>
+                    </div>
                     <div className='changinmydiv'>
                       <b className='header-area-text'>Name</b>
                     </div>
@@ -526,6 +529,10 @@ const StaffArea = () => {
                           {/* <div className='changinmydiv'>
                     {index+1}
                     </div> */}
+                      <div className='changinmydiv3'>
+                      {item?.icon &&<Image src={item?.icon?.url || ''} alt='icon' height={40} width={40} style={{borderRadius:"100%"}} />}
+                      {/* {item?.icon && <img height={50} width={70} src={item?.icon?.url || ''}/>} */}
+                          </div>
                           <div className='changinmydiv2'>
                             <Link to={`/view-area/${item.id}/${item.name}`}>{item.name}</Link>
                           </div>
