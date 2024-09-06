@@ -27,7 +27,7 @@ import { PremissionChecker } from "../../../services/PremissionChecker";
 
 
 
-export default function AllPendingLeaves({ reloader,isDashboard=false }) {
+export default function AllPendingLeaves({ reloader,isDashboard=false,modelApprove=false }) {
 
   const initialFilter = {
     pageNumber: 1,
@@ -53,7 +53,7 @@ export default function AllPendingLeaves({ reloader,isDashboard=false }) {
   const [confirmModel, setconfirmModel] = useState(false)
   useEffect(() => {
     getAllBrands()
-  }, [])
+  }, [modelApprove])
 
 
   const [roles, setRoles] = useState([])
