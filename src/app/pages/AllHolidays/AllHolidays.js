@@ -66,6 +66,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
   const [oldDate, setOldDate] = useState("");
   const [selectedObj, setSelectedObj] = useState(null);
   const [confirmModel, setconfirmModel] = useState(false);
+  const [modelApprove,setModalApprove]=useState(false)
   const [notiUser, setNotiUser] = useState();
   useEffect(() => {
     getAllBrands();
@@ -690,6 +691,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
 
           if (res.metadata) {
             if (res.metadata.success) {
+              setModalApprove(!modelApprove)
               toast.success(res.metadata.message);
               reloader();
               const extraData = {
@@ -1159,7 +1161,7 @@ function isCurrentDate(dateString) {
           )}
         </div>
         <div className="col-md-3">
-          <AllPendingLeaves reloader={reloader} />
+          <AllPendingLeaves reloader={reloader} modelApprove={modelApprove}/>
         </div>
       </div>
       <Drawer
