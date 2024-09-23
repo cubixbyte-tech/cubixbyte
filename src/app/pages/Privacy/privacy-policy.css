@@ -1,52 +1,157 @@
 .privacy-image-container {
-    width: 100%;
-    height: 350px;
+  width: 100%;
+  height: 350px;
+  display: flex;
+  justify-content: center; /* Center the image horizontally if needed */
+  align-items: center; /* Center the image vertically if needed */
+  overflow: hidden; /* Prevent overflow if the image exceeds privacy-image-container boundaries */
+  position: relative;
+}
+.privacy-image-container > h1 {
+  position: absolute;
+  color: white;
+}
+
+.privacy-image-container > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures the image covers the container without distortion */
+  border-bottom-right-radius: 30px;
+  border-bottom-left-radius: 30px;
+}
+.privacy-image-container2{
+    width: 500px;
+    height: 500px;
     display: flex;
     justify-content: center; /* Center the image horizontally if needed */
     align-items: center; /* Center the image vertically if needed */
     overflow: hidden; /* Prevent overflow if the image exceeds privacy-image-container boundaries */
     position: relative;
-  }
-  .privacy-image-container>h1{
-    position: absolute;
-    color: white;
-  }
-  
-  .privacy-image-container> img {
+}
+.privacy-image-container2 > img {
     width: 100%;
     height: 100%;
     object-fit: cover; /* Ensures the image covers the container without distortion */
   }
 
-  .privacy-image-container::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 350px;
-    background-color: rgba(0, 0, 0, 0.5); /* Adjust the opacity to control the darkness */
-    pointer-events: none; /* Allows clicks to pass through to the image */
-  }
-  .privacy-intro{
-    padding: 10px;
-  }
-  .privacy-intro>p{
-    font-size: 16px;
-  }
-  .privacy-intro>h3{
-    margin-top: 20px;
-  }
-  .privacy-intro>li{
-    font-size: 15px;
-    margin-bottom: 10px;
-  }
-  .privacy-footer{
-    width: 100%;
-    text-align: right;
-    margin-top: 50px;
-  }
-  .privacy-footer>p{
-    font-size: 20px;
-    font-weight: bold;
-  }
+.privacy-image-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 350px;
+  background-color: rgba(
+    0,
+    0,
+    0,
+    0.5
+  ); /* Adjust the opacity to control the darkness */
+  pointer-events: none; /* Allows clicks to pass through to the image */
+  border-bottom-right-radius: 30px;
+  border-bottom-left-radius: 30px;
+
+}
+.privacy-intro {
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+margin: 30px;
+  padding: 50px;
+  border-radius: 20px;
+
+}
+.privacy-intro > p {
+  font-size: 16px;
+  font-family: "Montserrat", sans-serif !important;
+
+}
+.privacy-intro > h3 {
+  margin-top: 20px;
+    font-family: "Montserrat", sans-serif !important;
+}
+.privacy-intro > li {
+  font-size: 15px;
+    font-family: "Montserrat", sans-serif !important;
+  margin-bottom: 10px;
+}
+.privacy-intro2 > p {
+  font-size: 16px;
+    font-family: "Montserrat", sans-serif !important;
+}
+.privacy-intro2 > p {
+  margin-top: 20px;
+  font-family: "Montserrat", sans-serif !important;
+}
+.privacy-intro2 > li {
+  font-size: 15px;
+  margin-bottom: 10px;
+  font-family: "Montserrat", sans-serif !important;
+}
+.privacy-footer {
+  width: 100%;
+  text-align: right;
+  margin-top: 50px;
+}
+.privacy-footer > p {
+  font-size: 20px;
+  font-weight: bold;
+  font-family: "Montserrat", sans-serif !important;
+
+}
+
+/* === BASE HEADING === */
+
+.seven>h3,
+.ten>h3 {
+  position: relative;
+  padding: 0;
+  margin: 0;
+  /* font-family: "Raleway", sans-serif; */
+  font-weight: 300;
+  color: #080808;
+  -webkit-transition: all 0.4s ease 0s;
+  -o-transition: all 0.4s ease 0s;
+  transition: all 0.4s ease 0s;
+}
+
+
+.seven > h3 {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 800;
+  color: #222;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: grid;
+  grid-template-columns: 1fr max-content 1fr;
+  grid-template-rows: 27px 0;
+  grid-gap: 20px;
+  align-items: center;
+    font-family: "Montserrat", sans-serif !important;
+}
+
+.seven > h3:after,
+.seven > h3:before {
+  content: " ";
+  display: block;
+  border-bottom: 2px solid black;
+  border-top: 2px solid black;
+  height: 5px;
+  background-color: #f8f8f8;
+}
+.ten > h3 {
+  font-weight: 700;
+  text-transform: uppercase;
+    font-family: "Montserrat", sans-serif !important;
+}
+.ten > h3::after {
+  background-color: black;
+  border-radius: 0.25rem;
+  content: "";
+  display: block;
+  height: 0.25rem;
+  width: 70px;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+.main-prvacy-container{
+}
