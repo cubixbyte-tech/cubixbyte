@@ -16,6 +16,7 @@ import { useDispatch, useSelector, connect, shallowEqual } from "react-redux";
 import { FormattedMessage, injectIntl } from "react-intl";
 import * as auth from "../app/modules/Auth/_redux/authRedux";
 import { baseUrl } from "../services/config";
+import PrivacyPolicy from "./pages/Privacy/PrivacyPolicy";
 
 
 function Routes() {
@@ -103,32 +104,62 @@ function Routes() {
 
 
   return (
-    <Switch>
-      {!localStorage.getItem("userToken") || authorized ? (
-        //Render auth page when user at `/auth` and not authorized.
-        <Route>
-          <AuthPage />
-        </Route>
-      ) : localStorage.getItem("userToken") || authorized ? (
-        <Redirect from="/auth" to="/dashboard" />
-      ) : null}
+    // <Switch>
+    //   {!localStorage.getItem("userToken") || authorized ? (
+    //     //Render auth page when user at `/auth` and not authorized.
+    //     <Route>
+    //       <AuthPage />
+    //     </Route>
+    //   ) : localStorage.getItem("userToken") || authorized ? (
+    //     <Redirect from="/auth" to="/dashboard" />
+    //   ) : null}
 
-      <Route path="/error" component={ErrorsPage} />
+    //   <Route path="/error" component={ErrorsPage} />
 
-      {localStorage.getItem("userToken") || authorized ? (
-        <Layout>
-          {
-            user && 
-              <BasePage />
+    //   {localStorage.getItem("userToken") || authorized ? (
+    //     <Layout>
+    //       {
+    //         user && 
+    //           <BasePage />
               
             
 
-          }
-        </Layout>
-      ) : (
-        <Redirect to="/auth/login" />
-      )}
-    </Switch>
+    //       }
+    //     </Layout>
+    //   ) : (
+    //     <Redirect to="/auth/login" />
+    //   )}
+    // </Switch>
+    <Switch>
+
+
+    <Route path="/privacy-policy">
+      <PrivacyPolicy />
+    </Route>
+    {!localStorage.getItem("userToken") || authorized ? (
+      <>
+        <Route>
+          <AuthPage />
+        </Route>
+      </>
+    ) : localStorage.getItem("userToken") || authorized ? (
+      <Redirect from="/auth" to="/dashboard" />
+    ) : null}
+
+    <Route path="/error" component={ErrorsPage} />
+
+    {localStorage.getItem("userToken") || authorized ? (
+      <Layout>
+            {
+         user && 
+          <BasePage />
+      }
+      </Layout>
+    ) : (
+      <Redirect to="/auth/login" />
+    )}
+
+  </Switch>
   );
 }
 export default injectIntl(connect(null, auth.actions)(Routes));
