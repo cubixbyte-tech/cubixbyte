@@ -1,0 +1,52 @@
+.privacy-image-container {
+    width: 100%;
+    height: 350px;
+    display: flex;
+    justify-content: center; /* Center the image horizontally if needed */
+    align-items: center; /* Center the image vertically if needed */
+    overflow: hidden; /* Prevent overflow if the image exceeds privacy-image-container boundaries */
+    position: relative;
+  }
+  .privacy-image-container>h1{
+    position: absolute;
+    color: white;
+  }
+  
+  .privacy-image-container> img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the container without distortion */
+  }
+
+  .privacy-image-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 350px;
+    background-color: rgba(0, 0, 0, 0.5); /* Adjust the opacity to control the darkness */
+    pointer-events: none; /* Allows clicks to pass through to the image */
+  }
+  .privacy-intro{
+    padding: 10px;
+  }
+  .privacy-intro>p{
+    font-size: 16px;
+  }
+  .privacy-intro>h3{
+    margin-top: 20px;
+  }
+  .privacy-intro>li{
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .privacy-footer{
+    width: 100%;
+    text-align: right;
+    margin-top: 50px;
+  }
+  .privacy-footer>p{
+    font-size: 20px;
+    font-weight: bold;
+  }
