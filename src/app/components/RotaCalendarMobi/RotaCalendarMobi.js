@@ -76,6 +76,8 @@ import { RiDraftFill } from "react-icons/ri";
 import { MdOutlineDrafts } from "react-icons/md";
 import OverlapModal from "../OverlapModal/OverlapModal";
 import { IoIosUndo } from "react-icons/io";
+import ConfirmForRecurring from "../ConfirmModal/ConfirmForRecurring";
+import EditDrawer2 from "../EditDrawer/EditDrawer2";
 const { Option } = AntSelect;
 const { TextArea } = Input;
 const { RangePicker } = DatePicker;
@@ -125,6 +127,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   const [view, setView] = React.useState("month");
   const [selectedObject, setSelectedObject] = useState({});
   const [editDrawerModal, setEditDrawerModal] = useState(false);
+  const [editDrawerModal2, setEditDrawerModal2] = useState(false);
+  const [checkingModal, setCheckingModal] = useState(false);
   const [search, setSearch] = useState("");
   const [copyUpdate, setCopyUpdate] = useState(false);
   const [catchStartEvent, setCatchStartEvent] = useState("");
@@ -927,7 +931,12 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       // setstartTime(event.start)
       // setendTime(event.end)
       // setTitle(event.title)
-      setEditDrawerModal(true);
+      console.log(event)
+      if(event.isRe){
+        setEditDrawerModal(true);
+      }else{
+        setCheckingModal(true)
+      }
     }
   };
 
@@ -4912,6 +4921,23 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         rotaId={rotaId}
         rotaPlannerDraft={rotaPlannerDraft}
       />
+      <EditDrawer2
+        mainLoading={movingDraftLoading}
+        moveAllShiftsToDraftOnly={moveAllShiftsToDraftOnly}
+        isDraft={rota?.is_draft}
+        allUsers={usersList}
+        defUser={defaultUser}
+        defColor={defaultColor}
+        drawerVisible={editDrawerModal2}
+        hideDrawer={() => {
+          setDefaultColor(null);
+          setEditDrawerModal2(false);
+        }}
+        object={selectedObject}
+        reload={getRotaCalendar}
+        rotaId={rotaId}
+        rotaPlannerDraft={rotaPlannerDraft}
+      />
       <UserProfileDrawer
         drawerVisible={profileDrawer}
         user={profileUser}
@@ -4927,6 +4953,21 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
         modalVisible={confirmModal}
         hideModal={() => setConfirmModal(false)}
         onClickAnyWay={saveEvent}
+      />
+      <ConfirmForRecurring
+        title={
+          "Do you want to repeat this shift"
+        }
+        btnText={"Yes"}
+        modelTitle={"Edit Shift"}
+        modalVisible={checkingModal}
+        hideModal={() => setCheckingModal(false)}
+        onClickAnyWay={()=>{
+          setCheckingModal(false)
+          setEditDrawerModal(true)}}
+        onClickAnyWay2={()=>{
+          setCheckingModal(false)
+          setEditDrawerModal2(true)}}
       />
       <ConfirmModal
         title={`Are you sure you want to ${
