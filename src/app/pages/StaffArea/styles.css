@@ -77,3 +77,11 @@
 .header-area-text{
 	font-size: 14px;
 }
+.new-btn{
+   background-color: transparent;
+   color: black;
+   border: 2px solid black;
+   height: 30px;
+   width: 100px;
+   border-radius: 5px;
+}
