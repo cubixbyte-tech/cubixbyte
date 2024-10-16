@@ -935,7 +935,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
       if(event.isRe){
         setEditDrawerModal(true);
       }else{
-        setCheckingModal(true)
+        setEditDrawerModal2(true)
       }
     }
   };
