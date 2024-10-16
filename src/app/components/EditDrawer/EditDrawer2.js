@@ -507,7 +507,8 @@ const EditDrawer2 = ({
     // let lastStartTime = startTime2.split(":").map((part, index) => index === 0 && part.length === 1 ? "0" + part : part).join(":");
     // let lastEndTime = endTime2.split(":").map((part, index) => index === 0 && part.length === 1 ? "0" + part : part).join(":");
     let arr=[]
-    selectedUsers.map((item)=>arr.push(item.value))
+    selectedUsers.map((item)=>arr.push(item.value || item))
+    console.log(arr,"abcc=>>>>>>>>>")
     const data = {
         user_ids: arr,
         start_date: formatStartDate || "",
@@ -1043,7 +1044,7 @@ const EditDrawer2 = ({
                     mode="multiple"
                     defaultValue={selectedUsers}
                   /> */}
-                  <AntSelect disabled onChange={(users) => setselectedUsers(users)}  {...selectProps} />
+                  <AntSelect onChange={(users) => setselectedUsers(users)}  {...selectProps} />
                 </div>
               </div>
 
