@@ -82,6 +82,7 @@ const ViewHolidays = () => {
   const [userLeaveApplications, setUserLeaveApplications] = useState([]);
 
   const [remaingLeaves, setRemainingLeaves] = useState();
+  const [remaingLeavesAll, setRemainingLeavesAll] = useState();
   const [apiRemaningLeaves, setApiRemaningLeaves] = useState("");
   const [postCarried, setPostCarried] = useState("");
   const [approvedWorkingDays,setApprovedWorkingDays]=useState(0)
@@ -288,6 +289,7 @@ const ViewHolidays = () => {
         if (data.metadata) {
           if (data.metadata.success) {
             setRemainingLeaves(data?.payload?.remaining_leave_calculator);
+            setRemainingLeavesAll(data?.payload);
             setPostAdjustment(
               data?.payload?.remaining_leave_calculator?.adjustment_leaves
             );
@@ -307,6 +309,18 @@ const ViewHolidays = () => {
         console.log("vehicle", err);
       });
   };
+  const updatingData=()=>{
+    console.log(remaingLeavesAll,"here wo go")
+    // setRemainingLeaves(data?.payload?.user_last_leave_settings);
+    setPostAdjustment(
+      remaingLeavesAll?.user_last_leave_settings?.adjustment_leaves
+    );
+    setPostWeeklyHours(remaingLeavesAll?.user_last_leave_settings?.user_work_pattern_hours);
+    setPostCarried(
+      remaingLeavesAll?.user_last_leave_settings?.rollback_leaves
+    );
+    setPostStaffEntitlement(remaingLeavesAll?.user_last_leave_settings.full_time_staff_entitlement);
+  }
   const getLeaves2 = async (year, id) => {
     setGetLeavesLoading(true);
     await fetch(`${baseUrl}/mgmt/user/${id}/remaining-leaves/${year}`, {
@@ -320,6 +334,7 @@ const ViewHolidays = () => {
         if (data.metadata) {
           if (data.metadata.success) {
             setRemainingLeaves(data?.payload?.remaining_leave_calculator);
+            setRemainingLeavesAll(data?.payload);
             setPostAdjustment(
               data?.payload?.remaining_leave_calculator?.adjustment_leaves
             );
@@ -1156,11 +1171,19 @@ const dateConverter = (originalDateStr) => {
       >
         <Modal.Header closeButton>
           <Modal.Title>Edit Remaining Leaves</Modal.Title>
+          <button
+              onClick={updatingData}
+              style={{ position: "absolute", right: "85px" }}
+              className="btn btn-primary"
+            >
+              Previous Data
+            </button>
           {getLeavesLoading ? (
             <div style={{ position: "absolute", right: "20px" }}>
               <Spinner animation="border" />
             </div>
           ) : (
+            <>
             <button
               onClick={() => {
                 getLeaves2(yearFilter.value, myCurrentUser.id);
@@ -1170,6 +1193,8 @@ const dateConverter = (originalDateStr) => {
             >
               Reset
             </button>
+            </>
+        
           )}
         </Modal.Header>
         <Modal.Body>
