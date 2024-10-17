@@ -534,6 +534,8 @@ const EditDrawer2 = ({
           : endRepeat
           ? formatDateEndRepeat(endRepeatDate)
           : next7ear,
+      rota_setting_id: rotaSettingId,
+
     };
 
     const data2 = {
@@ -561,6 +563,8 @@ const EditDrawer2 = ({
           : endRepeat
           ? formatDateEndRepeat(endRepeatDate)
           : next7ear,
+      rota_setting_id: rotaSettingId,
+
 
       // start_time: startTime ? formetTime(startTime) : object.start_time,
       // end_time: endTime ? formetTime(endTime) : object.end_time,
