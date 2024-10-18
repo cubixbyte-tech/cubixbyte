@@ -265,6 +265,11 @@ const EditDrawer2 = ({
         getAllTitle()
     }
 
+
+
+    getNext7Years();
+
+
   }, [
     object.date,
     object.start,
