@@ -899,6 +899,12 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     { label: "Every Month", value: "monthly" },
     { label: "Every Other Month", value: "every_other_month" },
     { label: "Every Year", value: "yearly" },
+    { label: "Every Week Gape", value: "weekly_gape" },
+    { label: "Every 2 Weeks Gape", value: "every_two_week_gape" },
+    { label: "Every 3 Weeks Gape", value: "every_three_week_gape" },
+    { label: "Every Month Gape", value: "monthly_gape" },
+    { label: "Every Other Month Gape", value: "every_other_month_gape" },
+    { label: "Every Year Gape", value: "yearly_gape" },
     // { label: "Custom", value: "custom" },
   ];
   const timing = [
