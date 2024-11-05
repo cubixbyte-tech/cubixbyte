@@ -727,8 +727,9 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
           let newArr = [];
           data.payload.users.map((item) => {
             if (
-              item.work_pattern.monday == 1 ||
-              item.work_pattern.tuesday == 1
+              // item.work_pattern.monday == 1 ||
+              // item.work_pattern.tuesday == 1
+              item.work_pattern
             ) {
               newArr.push({
                 recurring: {
