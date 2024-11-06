@@ -106,6 +106,24 @@ const EditDrawer2 = ({
     { label: "11:30 pm", value: "23:30:00" },
   ];
 
+  const repeatArray=[
+    { label: "Never", value: "never" },
+    { label: "Every Day", value: "everyday" },
+    { label: "Every Week", value: "weekly" },
+    { label: "Every 2 Weeks", value: "every_two_week" },
+    { label: "Every 3 Weeks", value: "every_three_week" },
+    { label: "Every Month", value: "monthly" },
+    { label: "Every Other Month", value: "every_other_month" },
+    { label: "Every Year", value: "yearly" },
+    { label: "Every Week Gap", value: "weekly_gape" },
+    { label: "Every 2 Weeks Gap", value: "every_two_week_gape" },
+    { label: "Every 3 Weeks Gap", value: "every_three_week_gape" },
+    { label: "Every Month Gap", value: "monthly_gape" },
+    { label: "Every Other Month Gap", value: "every_other_month_gape" },
+    { label: "Every Year Gap", value: "yearly_gape" },
+    // { label: "Custom", value: "custom" },
+  ]
+
 
   const user = useSelector((state) => state.user.user);
   const isInitialMount = useRef(true);
@@ -168,6 +186,8 @@ const EditDrawer2 = ({
   const [valueOfTitle, setValueOftitme] = useState({});
   const [showTextBox, setShowTextBox] = useState(false);
   const [rotaSettingId, setRotaSettingId] = useState(null);
+  const [repeatoptions,setrepeatoptions]=useState(repeatArray)
+
   const [endRepeatValue, setEndRepeatValue] = useState({
     label: "Never",
     value: "never",
@@ -292,24 +312,34 @@ const EditDrawer2 = ({
     }
     //  return timeStr.substring(0, 5);
   }
-  const repeatoptions = [
-    { label: "Never", value: "never" },
-    { label: "Every Day", value: "everyday" },
-    { label: "Every Week", value: "weekly" },
-    { label: "Every 2 Weeks", value: "every_two_week" },
-    { label: "Every 3 Weeks", value: "every_three_week" },
-    { label: "Every Month", value: "monthly" },
-    { label: "Every Other Month", value: "every_other_month" },
-    { label: "Every Year", value: "yearly" },
-    { label: "Every Week Gap", value: "weekly_gape" },
-    { label: "Every 2 Weeks Gap", value: "every_two_week_gape" },
-    { label: "Every 3 Weeks Gap", value: "every_three_week_gape" },
-    { label: "Every Month Gap", value: "monthly_gape" },
-    { label: "Every Other Month Gap", value: "every_other_month_gape" },
-    { label: "Every Year Gap", value: "yearly_gape" },
-    // { label: "Custom", value: "custom" },
-  ];
 
+
+  function disableOptionsByGap(startDate, endDate) {
+    const dayDifference = Math.floor((new Date(endDate) - new Date(startDate)) / (1000 * 60 * 60 * 24));
+  
+    const updatedOptions = repeatArray.map(option => {
+      switch (option.value) {
+        case "everyday":
+          return { ...option, isDisabled: dayDifference >= 1 };
+        case "weekly":
+          return { ...option, isDisabled: dayDifference >= 7 };
+        case "every_two_week":
+          return { ...option, isDisabled: dayDifference >= 14 };
+        case "every_three_week":
+          return { ...option, isDisabled: dayDifference >= 21 };
+        case "monthly":
+          return { ...option, isDisabled: dayDifference >= 30 };
+        case "every_other_month":
+          return { ...option, isDisabled: dayDifference >= 60 };
+        case "yearly":
+          return { ...option, isDisabled: dayDifference >= 365 };
+        default:
+          return option;
+      }
+    });
+  
+    return updatedOptions;
+  }
   ///for scroll in view of selected time
 
   const [selectedElement, setSelectedElement] = useState(null);
@@ -637,9 +667,12 @@ const EditDrawer2 = ({
     if (e == null) {
       setStartDate(null);
       setEndDate(null);
+      setrepeatoptions(repeatArray)
+
     } else {
       setEndDate(e[1]);
       setStartDate(e[0]);
+      setrepeatoptions(disableOptionsByGap(e[0],e[1]))
     }
   };
   const formetTime = (date) => {
