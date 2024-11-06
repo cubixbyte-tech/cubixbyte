@@ -970,6 +970,7 @@ const repeatArray=[
         setEditDrawerModal(true);
       }else{
         setTimeout(() => {
+      setrepeatoptions(repeatArray)
           setEditDrawerModal2(true)
         }, 0);
         // setCheckingModal(true)
@@ -1060,6 +1061,7 @@ const repeatArray=[
               setDraft(true);
               setHideShow(true);
               setIsDrawerOpen(true);
+      setrepeatoptions(repeatArray)
             } else {
               toast.error("Do not have permission to create rota shift.");
             }
@@ -5006,6 +5008,7 @@ const repeatArray=[
           setCheckingModal(false)
           setEditDrawerModal(true)}}
         onClickAnyWay2={()=>{
+      setrepeatoptions(repeatArray)
           setCheckingModal(false)
           setEditDrawerModal2(true)}}
       />
