@@ -234,7 +234,23 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     setCalView(calView);
   };
   //loading states
-
+const repeatArray=[
+  { label: "Never", value: "never" },
+  { label: "Every Day", value: "everyday" },
+  { label: "Every Week", value: "weekly" },
+  { label: "Every 2 Weeks", value: "every_two_week" },
+  { label: "Every 3 Weeks", value: "every_three_week" },
+  { label: "Every Month", value: "monthly" },
+  { label: "Every Other Month", value: "every_other_month" },
+  { label: "Every Year", value: "yearly" },
+  { label: "Every Week Gap", value: "weekly_gape" },
+  { label: "Every 2 Weeks Gap", value: "every_two_week_gape" },
+  { label: "Every 3 Weeks Gap", value: "every_three_week_gape" },
+  { label: "Every Month Gap", value: "monthly_gape" },
+  { label: "Every Other Month Gap", value: "every_other_month_gape" },
+  { label: "Every Year Gap", value: "yearly_gape" },
+  // { label: "Custom", value: "custom" },
+]
   const [isLoading, setIsLoading] = useState(false);
   const [addLoading, setAddLoading] = useState(false);
   const [isGeoFence, setIsGeoFence] = useState(false);
@@ -301,7 +317,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   const [allowCopyMove, setAllowCopyMove] = useState(true);
   const [hasUnpublish, setHasUnpublish] = useState(false);
   const [undoLoading, setUndoLoading] = useState(false);
-  
+  const [repeatoptions,setrepeatoptions]=useState(repeatArray)
   useEffect(() => {
     getAllUsers();
     getTemplates();
@@ -891,23 +907,34 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     { value: "#FFE4E1", label: "MistyRose" },
     { value: "#F0FFF0", label: "Honeydew" },
   ];
-  const repeatoptions = [
-    { label: "Never", value: "never" },
-    { label: "Every Day", value: "everyday" },
-    { label: "Every Week", value: "weekly" },
-    { label: "Every 2 Weeks", value: "every_two_week" },
-    { label: "Every 3 Weeks", value: "every_three_week" },
-    { label: "Every Month", value: "monthly" },
-    { label: "Every Other Month", value: "every_other_month" },
-    { label: "Every Year", value: "yearly" },
-    { label: "Every Week Gap", value: "weekly_gape" },
-    { label: "Every 2 Weeks Gap", value: "every_two_week_gape" },
-    { label: "Every 3 Weeks Gap", value: "every_three_week_gape" },
-    { label: "Every Month Gap", value: "monthly_gape" },
-    { label: "Every Other Month Gap", value: "every_other_month_gape" },
-    { label: "Every Year Gap", value: "yearly_gape" },
-    // { label: "Custom", value: "custom" },
-  ];
+  
+  function disableOptionsByGap(startDate, endDate) {
+    const dayDifference = Math.floor((new Date(endDate) - new Date(startDate)) / (1000 * 60 * 60 * 24));
+  
+    const updatedOptions = repeatArray.map(option => {
+      switch (option.value) {
+        case "everyday":
+          return { ...option, isDisabled: dayDifference >= 1 };
+        case "weekly":
+          return { ...option, isDisabled: dayDifference >= 7 };
+        case "every_two_week":
+          return { ...option, isDisabled: dayDifference >= 14 };
+        case "every_three_week":
+          return { ...option, isDisabled: dayDifference >= 21 };
+        case "monthly":
+          return { ...option, isDisabled: dayDifference >= 30 };
+        case "every_other_month":
+          return { ...option, isDisabled: dayDifference >= 60 };
+        case "yearly":
+          return { ...option, isDisabled: dayDifference >= 365 };
+        default:
+          return option;
+      }
+    });
+  
+    return updatedOptions;
+  }
+  
   const timing = [
     { label: "Morning", value: "Morning" },
     { label: "Evening", value: "Evening" },
@@ -2227,7 +2254,9 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
     if (e == null) {
       setStartDate(null);
       setEndDate(null);
+      setrepeatoptions(repeatArray)
     } else {
+      setrepeatoptions(disableOptionsByGap(e[0],e[1]))
       setEndDate(e[1]);
       setStartDate(e[0]);
     }
@@ -4564,6 +4593,7 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
                       onChange={handleRepeat}
                       options={repeatoptions}
                       value={repeatValue}
+                      defaultValue={repeatoptions[0]}
                     />
                   </div>
                 </div>
