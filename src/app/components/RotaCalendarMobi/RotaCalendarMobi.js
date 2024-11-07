@@ -1156,6 +1156,9 @@ const repeatArray=[
     if(color==""){
       return toast.error("Please select the color")
     }
+    if(!repeat){
+      return toast.error("Please select the Repeat")
+    }
     setConfirmModal(false);
     let users_idss = selectedUsers.map((item) => item.value);
     let formatedDate = moment(shiftDate).format("YYYY-MM-DD");
@@ -2261,6 +2264,8 @@ const repeatArray=[
       setrepeatoptions(disableOptionsByGap(e[0],e[1]))
       setEndDate(e[1]);
       setStartDate(e[0]);
+      setRepeatValue(null);
+      setRepeat("");
     }
   };
 
