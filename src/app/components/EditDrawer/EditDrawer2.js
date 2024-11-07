@@ -53,7 +53,7 @@ const EditDrawer2 = ({
   rotaPlannerDraft,
   isDraft,
   mainLoading = false,
-  moveAllShiftsToDraftOnly
+  moveAllShiftsToDraftOnly,
 }) => {
   const timeArray = [
     { label: "12:00 am", value: "00:00:00" },
@@ -106,7 +106,7 @@ const EditDrawer2 = ({
     { label: "11:30 pm", value: "23:30:00" },
   ];
 
-  const repeatArray=[
+  const repeatArray = [
     { label: "Never", value: "never" },
     { label: "Every Day", value: "everyday" },
     { label: "Every Week", value: "weekly" },
@@ -122,8 +122,7 @@ const EditDrawer2 = ({
     // { label: "Every Other Month Gap", value: "every_other_month_gape" },
     { label: "Every Year Gap", value: "yearly_gape" },
     // { label: "Custom", value: "custom" },
-  ]
-
+  ];
 
   const user = useSelector((state) => state.user.user);
   const isInitialMount = useRef(true);
@@ -152,7 +151,7 @@ const EditDrawer2 = ({
   const [color, setColor] = useState(object.color);
   const [startDate, setStartDate] = useState(new Date());
   const [endDate, setEndDate] = useState(new Date());
-//   const [title, setTitle] = useState(object?.rota_setting !=null ? object?.rota_setting?.title : object?.title);
+  //   const [title, setTitle] = useState(object?.rota_setting !=null ? object?.rota_setting?.title : object?.title);
   const [viewTitle, setviewTitle] = useState(object.title);
   const [shiftDate, setShiftdate] = useState(object.date);
   const [tempshiftDate, setTempshiftDate] = useState("");
@@ -161,7 +160,13 @@ const EditDrawer2 = ({
   // const [endTime, setendTime] = useState(object.end ? object.end : new Date(currentDate2))
   const [endTime, setendTime] = useState();
   const [isfullDay, setIsFullday] = useState(
-    object?.rota_setting !=null ? object?.rota_setting?.full_day=="1"  ? true : false : object?.full_day=="1"  ? true : false
+    object?.rota_setting != null
+      ? object?.rota_setting?.full_day == "1"
+        ? true
+        : false
+      : object?.full_day == "1"
+      ? true
+      : false
   );
   const [hideShow, setHideShow] = useState(object.hide == "1" ? true : false);
   const [title, setTitle] = useState("");
@@ -186,7 +191,7 @@ const EditDrawer2 = ({
   const [valueOfTitle, setValueOftitme] = useState({});
   const [showTextBox, setShowTextBox] = useState(false);
   const [rotaSettingId, setRotaSettingId] = useState(null);
-  const [repeatoptions,setrepeatoptions]=useState(repeatArray)
+  const [repeatoptions, setrepeatoptions] = useState(repeatArray);
 
   const [endRepeatValue, setEndRepeatValue] = useState({
     label: "Never",
@@ -241,15 +246,14 @@ const EditDrawer2 = ({
       handleTiming(getTitle);
     }
 
-
     setEndRepeat(false);
-      setEndRepeatDate("");
-      setEndRepeatValue({ label: "Never", value: "never" });
-      setRepeatValue({
-        label: "Never",
-        value: "never",
-      })
-      setRepeat('never')
+    setEndRepeatDate("");
+    setEndRepeatValue({ label: "Never", value: "never" });
+    setRepeatValue({
+      label: "Never",
+      value: "never",
+    });
+    setRepeat("never");
 
     setMydefUser(rescor);
     setSelectedDate(object.date);
@@ -262,7 +266,9 @@ const EditDrawer2 = ({
         : filterEndTime
     );
     // setIsFullday(object.isFullDay)
-    setTitle(object?.rota_setting !=null ? object?.rota_setting?.title : object?.title);
+    setTitle(
+      object?.rota_setting != null ? object?.rota_setting?.title : object?.title
+    );
     setviewTitle(object.title);
     setIsGeoFence(object.isGeoFense);
     if (defColor) {
@@ -272,7 +278,15 @@ const EditDrawer2 = ({
     }
     setAddress(object.address);
     setDraft(object.draft == "1" ? true : false);
-    setIsFullday(object?.rota_setting !=null ? object?.rota_setting?.full_day=="1"  ? true : false : object?.full_day=="1"  ? true : false);
+    setIsFullday(
+      object?.rota_setting != null
+        ? object?.rota_setting?.full_day == "1"
+          ? true
+          : false
+        : object?.full_day == "1"
+        ? true
+        : false
+    );
     setHideShow(object.hide == "1" ? true : false);
     setColor(object.color);
     setLatitude(object.latitude);
@@ -280,16 +294,12 @@ const EditDrawer2 = ({
     if (object.latitude && object.longitude) {
       getDefaultLocationName(object.latitude, object.longitude);
     }
-    if(drawerVisible){
-        getAllUsers();
-        getAllTitle()
+    if (drawerVisible) {
+      getAllUsers();
+      getAllTitle();
     }
 
-
-
     getNext7Years();
-
-
   }, [
     object.date,
     object.start,
@@ -301,7 +311,7 @@ const EditDrawer2 = ({
     object.latitude,
     object.longitude,
     defColor,
-    drawerVisible
+    drawerVisible,
   ]);
   function removeSeconds(timeStr) {
     const response = timeArray.find((item) => item.value == timeStr);
@@ -313,11 +323,12 @@ const EditDrawer2 = ({
     //  return timeStr.substring(0, 5);
   }
 
-
   function disableOptionsByGap(startDate, endDate) {
-    const dayDifference = Math.floor((new Date(endDate) - new Date(startDate)) / (1000 * 60 * 60 * 24));
-  
-    const updatedOptions = repeatArray.map(option => {
+    const dayDifference = Math.floor(
+      (new Date(endDate) - new Date(startDate)) / (1000 * 60 * 60 * 24)
+    );
+
+    const updatedOptions = repeatArray.map((option) => {
       switch (option.value) {
         case "everyday":
           return { ...option, isDisabled: dayDifference >= 1 };
@@ -337,7 +348,7 @@ const EditDrawer2 = ({
           return option;
       }
     });
-  
+
     return updatedOptions;
   }
   ///for scroll in view of selected time
@@ -377,7 +388,7 @@ const EditDrawer2 = ({
       "-" +
       (day < 10 ? "0" : "") +
       day;
-      setNext7Year(todayDateString);
+    setNext7Year(todayDateString);
   };
   const handleTiming = (selected) => {
     setValueOftitme(selected);
@@ -415,8 +426,10 @@ const EditDrawer2 = ({
       const filterRepeats = repeatoptions.find(
         (item) => item.value == selected.repeat
       );
-      setRepeatValue(filterRepeats);
-      setRepeat(selected.repeat);
+      if (!filterRepeats.isDisabled) {
+        setRepeatValue(filterRepeats);
+        setRepeat(selected.repeat);
+      }
       if (selected.repeat == "never") {
         setEndRepeat(false);
       }
@@ -473,33 +486,33 @@ const EditDrawer2 = ({
             value: item.id,
           });
         });
-        const lastdata = tempArray.filter((item) => item.value == object.user_id);
+        const lastdata = tempArray.filter(
+          (item) => item.value == object.user_id
+        );
         setrotaUsers(tempArray);
         setselectedUsers(lastdata);
       })
-      .catch((err) => {
-      });
+      .catch((err) => {});
   };
   const disabledDate = (current) => {
     // Can not select days before today and today
     return current && current < dayjs().startOf("day");
   };
   function formatDateEndRepeat(dateString) {
-    if(!dateString){
-      return
+    if (!dateString) {
+      return;
     }
     var parts = dateString.split(dateString.includes("-") ? "-" : "/");
     var day = parts[0];
     var month = parts[1];
     var year = parts[2];
-  
-    day = day.padStart(2, '0');
-    month = month.padStart(2, '0');
-  
+
+    day = day.padStart(2, "0");
+    month = month.padStart(2, "0");
+
     var formattedDate = year + "-" + month + "-" + day;
     return formattedDate;
   }
-
 
   // useEffect(async () => {
   //     const results = await geocodeByAddress(value.label);
@@ -510,14 +523,19 @@ const EditDrawer2 = ({
   const onChangeDate = (date, dateString) => {
     setShiftdate(dateString);
   };
-  const findingLiveShiftInDraft=(shifts)=>{
-    const result=shifts.find((item)=>{
-      if(item.date==object.date && item.end_time==object.end_time &&  item.start_time==object.start_time &&  item.user_id==object.user_id ){
-        return item
+  const findingLiveShiftInDraft = (shifts) => {
+    const result = shifts.find((item) => {
+      if (
+        item.date == object.date &&
+        item.end_time == object.end_time &&
+        item.start_time == object.start_time &&
+        item.user_id == object.user_id
+      ) {
+        return item;
       }
-     })
-     return result
-  }
+    });
+    return result;
+  };
   const onChangeStartTime = (time) => {
     let stime = `${new Date(time).getHours()}:${new Date(time).getMinutes()}`;
     setstartTime(time);
@@ -528,7 +546,7 @@ const EditDrawer2 = ({
     setendTime(time);
   };
 
-  const saveEvent = (future,id) => {
+  const saveEvent = (future, id) => {
     if (isGeoFence == 1) {
       if (latitude == null || latitude == null) {
         return toast.error("Please Select Location");
@@ -547,14 +565,14 @@ const EditDrawer2 = ({
 
     // let lastStartTime = startTime2.split(":").map((part, index) => index === 0 && part.length === 1 ? "0" + part : part).join(":");
     // let lastEndTime = endTime2.split(":").map((part, index) => index === 0 && part.length === 1 ? "0" + part : part).join(":");
-    let arr=[]
-    selectedUsers.map((item)=>arr.push(item.value || item))
-    console.log(arr,"abcc=>>>>>>>>>")
+    let arr = [];
+    selectedUsers.map((item) => arr.push(item.value || item));
+    console.log(arr, "abcc=>>>>>>>>>");
     const data = {
-        user_ids: arr,
-        start_date: formatStartDate || "",
-        end_date: formatEndDate || "",
-        title: selectedOption == "Other" ? title : selectedOption,
+      user_ids: arr,
+      start_date: formatStartDate || "",
+      end_date: formatEndDate || "",
+      title: selectedOption == "Other" ? title : selectedOption,
 
       full_day: 0,
       start_time: startTime.value,
@@ -576,14 +594,13 @@ const EditDrawer2 = ({
           ? formatDateEndRepeat(endRepeatDate)
           : next7ear,
       rota_setting_id: rotaSettingId,
-
     };
 
     const data2 = {
-        user_ids: arr,
-        start_date: formatStartDate || "",
-        end_date: formatEndDate || "",
-        title: selectedOption == "Other" ? title : selectedOption,
+      user_ids: arr,
+      start_date: formatStartDate || "",
+      end_date: formatEndDate || "",
+      title: selectedOption == "Other" ? title : selectedOption,
 
       full_day: 1,
       color: color,
@@ -606,7 +623,6 @@ const EditDrawer2 = ({
           : next7ear,
       rota_setting_id: rotaSettingId,
 
-
       // start_time: startTime ? formetTime(startTime) : object.start_time,
       // end_time: endTime ? formetTime(endTime) : object.end_time,
     };
@@ -624,7 +640,9 @@ const EditDrawer2 = ({
     // }
 
     // let url = `${baseUrl}/mgmt/rota-shifts/${object.id}?_method=PUT`
-    let draftUrl = `${baseUrl}/mgmt/draft-rota-shifts/${id !=undefined ? id : object.id}?_method=PUT`;
+    let draftUrl = `${baseUrl}/mgmt/draft-rota-shifts/${
+      id != undefined ? id : object.id
+    }?_method=PUT`;
 
     fetch(draftUrl, {
       method: "POST",
@@ -667,12 +685,15 @@ const EditDrawer2 = ({
     if (e == null) {
       setStartDate(null);
       setEndDate(null);
-      setrepeatoptions(repeatArray)
-
+      setrepeatoptions(repeatArray);
     } else {
       setEndDate(e[1]);
       setStartDate(e[0]);
-      setrepeatoptions(disableOptionsByGap(e[0],e[1]))
+      setrepeatoptions(disableOptionsByGap(e[0], e[1]));
+      if (repeatValue.value != "never") {
+        setRepeatValue(null);
+        setRepeat("");
+      }
     }
   };
   const formetTime = (date) => {
@@ -684,7 +705,6 @@ const EditDrawer2 = ({
     });
     return fd.format(dd);
   };
-
 
   const removeEvent = () => {
     setAddLoading(true);
@@ -736,9 +756,10 @@ const EditDrawer2 = ({
             toast.error(msg);
           });
         }
-      }).catch(()=>{
-        setAddLoading(false);
       })
+      .catch(() => {
+        setAddLoading(false);
+      });
   };
 
   const handleClose = () => {
@@ -766,8 +787,7 @@ const EditDrawer2 = ({
         setLatitude(lat());
         setLongitude(lng());
       })
-      .catch((error) => {
-      });
+      .catch((error) => {});
   };
   const colorOptions = [
     // { value: "#FF0000", label: "Red" },
@@ -844,7 +864,6 @@ const EditDrawer2 = ({
     </div>
   );
 
-
   const selectProps = {
     mode: "multiple",
     style: {
@@ -858,19 +877,19 @@ const EditDrawer2 = ({
     placeholder: "Select Users...",
     maxTagCount: "responsive",
   };
-//   const selectProps = {
-//     mode: "multiple",
-//     style: {
-//       width: "100%",
-//     },
-//     value:`${myDefUser?.first_name} ${myDefUser?.last_name}`,
-//     options: [],
-//     onChange: (newValue) => {
-//       setselectedUsers(newValue);
-//     },
-//     placeholder: "Select Users...",
-//     maxTagCount: "responsive",
-//   };
+  //   const selectProps = {
+  //     mode: "multiple",
+  //     style: {
+  //       width: "100%",
+  //     },
+  //     value:`${myDefUser?.first_name} ${myDefUser?.last_name}`,
+  //     options: [],
+  //     onChange: (newValue) => {
+  //       setselectedUsers(newValue);
+  //     },
+  //     placeholder: "Select Users...",
+  //     maxTagCount: "responsive",
+  //   };
   const getDefaultLocationName = async (defaultLatitude, defaultLongitude) => {
     try {
       const response = await fetch(
@@ -883,8 +902,7 @@ const EditDrawer2 = ({
         const locationName = data.results[0].formatted_address;
         setAddress(locationName);
       }
-    } catch (error) {
-    }
+    } catch (error) {}
   };
   const handleKeyDown = (event) => {
     event.preventDefault();
@@ -952,7 +970,7 @@ const EditDrawer2 = ({
             )}
             <MuiPickersUtilsProvider utils={DateFnsUtils}>
               <div className="row d-flex justify-content-around m-3">
-              <div className="d-flex align-items-center col-md-8">
+                <div className="d-flex align-items-center col-md-8">
                   <RsuitePicker
                     disabledDate={beforeToday()}
                     value={[startDate, endDate]}
@@ -1049,7 +1067,7 @@ const EditDrawer2 = ({
                   />
                 </div>
               </div> */}
-                <div className="row d-flex justify-content-around m-3 mt-5">
+              <div className="row d-flex justify-content-around m-3 mt-5">
                 <div className="col-md-12">
                   <label>
                     Title
@@ -1092,7 +1110,10 @@ const EditDrawer2 = ({
                     mode="multiple"
                     defaultValue={selectedUsers}
                   /> */}
-                  <AntSelect onChange={(users) => setselectedUsers(users)}  {...selectProps} />
+                  <AntSelect
+                    onChange={(users) => setselectedUsers(users)}
+                    {...selectProps}
+                  />
                 </div>
               </div>
 
@@ -1172,7 +1193,7 @@ const EditDrawer2 = ({
                     </div>
                   </div>
                 )}
-                   {endRepeat ? (
+                {endRepeat ? (
                   <div className="row d-flex justify-content-around m-3 mt-5">
                     <div className="col-md-12">
                       <label>End Repeat Date</label>
@@ -1184,12 +1205,11 @@ const EditDrawer2 = ({
                           onChange={(dd, fD) => setEndRepeatDate(fD)}
                           defaultValue={
                             endRepeatDate
-                              ? dayjs(endRepeatDate,"DD/MM/YYYY")
+                              ? dayjs(endRepeatDate, "DD/MM/YYYY")
                               : ""
                           }
                         />
                       </div>
-                     
                     </div>
                   </div>
                 ) : (
@@ -1293,8 +1313,10 @@ const EditDrawer2 = ({
                           moveAllShiftsToDraftOnly()
                             .then((success) => {
                               if (success) {
-                                const  result=  findingLiveShiftInDraft(success.shifts)
-                                saveEvent(0,result.id);
+                                const result = findingLiveShiftInDraft(
+                                  success.shifts
+                                );
+                                saveEvent(0, result.id);
                               } else {
                               }
                             })
@@ -1347,7 +1369,7 @@ const EditDrawer2 = ({
       <DeleteRecureModal
         muLoading={addLoading}
         mainLoading={mainLoading}
-        futureDelete={()=>{
+        futureDelete={() => {
           if (isDraft == false) {
             moveAllShiftsToDraftOnly()
               .then((success) => {
@@ -1360,8 +1382,8 @@ const EditDrawer2 = ({
           } else {
             removeFutureShift();
           }
-          }}
-        singleDelete={()=>{
+        }}
+        singleDelete={() => {
           if (isDraft == false) {
             moveAllShiftsToDraftOnly()
               .then((success) => {
@@ -1374,7 +1396,7 @@ const EditDrawer2 = ({
           } else {
             removeEvent();
           }
-          }}
+        }}
         open={reCureDeleteModal}
         close={handleClose}
       />
@@ -1382,7 +1404,7 @@ const EditDrawer2 = ({
       <DeleteShift
         muLoading={addLoading}
         mainLoading={mainLoading}
-        handleDelete={()=>{
+        handleDelete={() => {
           if (isDraft == false) {
             moveAllShiftsToDraftOnly()
               .then((success) => {
@@ -1395,10 +1417,10 @@ const EditDrawer2 = ({
           } else {
             removeEvent();
           }
-          }}
+        }}
         open={deleteConfirmation}
         close={() => setDeleteConfirmation(false)}
-        openOverlap={()=>{}}
+        openOverlap={() => {}}
       />
       <UpdateRecureModal
         addLoading={addLoading}
@@ -1408,8 +1430,8 @@ const EditDrawer2 = ({
             moveAllShiftsToDraftOnly()
               .then((success) => {
                 if (success) {
-                  const  result=  findingLiveShiftInDraft(success.shifts)
-                  saveEvent(future,result.id);
+                  const result = findingLiveShiftInDraft(success.shifts);
+                  saveEvent(future, result.id);
                 } else {
                 }
               })
