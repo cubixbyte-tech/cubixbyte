@@ -608,8 +608,10 @@ const repeatArray=[
       const filterRepeats = repeatoptions.find(
         (item) => item.value == selected.repeat
       );
-      setRepeatValue(filterRepeats);
-      setRepeat(selected.repeat);
+      if(!filterRepeats.isDisabled){
+        setRepeatValue(filterRepeats);
+        setRepeat(selected.repeat);
+      }
       if (selected.repeat == "never") {
         setEndRepeat(false);
       }
@@ -2264,8 +2266,10 @@ const repeatArray=[
       setrepeatoptions(disableOptionsByGap(e[0],e[1]))
       setEndDate(e[1]);
       setStartDate(e[0]);
-      setRepeatValue(null);
+      if(repeatValue?.value !="never"){
+        setRepeatValue(null);
       setRepeat("");
+      }
     }
   };
 
