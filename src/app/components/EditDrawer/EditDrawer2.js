@@ -690,7 +690,7 @@ const EditDrawer2 = ({
       setEndDate(e[1]);
       setStartDate(e[0]);
       setrepeatoptions(disableOptionsByGap(e[0], e[1]));
-      if (repeatValue.value != "never") {
+      if (repeatValue?.value != "never") {
         setRepeatValue(null);
         setRepeat("");
       }

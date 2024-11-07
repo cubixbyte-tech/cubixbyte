@@ -2266,7 +2266,7 @@ const repeatArray=[
       setrepeatoptions(disableOptionsByGap(e[0],e[1]))
       setEndDate(e[1]);
       setStartDate(e[0]);
-      if(repeatValue.value !="never"){
+      if(repeatValue?.value !="never"){
         setRepeatValue(null);
       setRepeat("");
       }
