@@ -119,7 +119,7 @@ const EditDrawer2 = ({
     { label: "Every 2 Weeks Gap", value: "every_two_week_gape" },
     { label: "Every 3 Weeks Gap", value: "every_three_week_gape" },
     { label: "Every Month Gap", value: "monthly_gape" },
-    { label: "Every Other Month Gap", value: "every_other_month_gape" },
+    // { label: "Every Other Month Gap", value: "every_other_month_gape" },
     { label: "Every Year Gap", value: "yearly_gape" },
     // { label: "Custom", value: "custom" },
   ]
