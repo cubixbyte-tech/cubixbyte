@@ -321,7 +321,6 @@ const repeatArray=[
   useEffect(() => {
     getAllUsers();
     getTemplates();
-    getNext7Years();
     getAllTitle();
     // const [startDate, endDate] = getStartEndDateCurrentMonth(new Date());
       const startDate = new Date();
@@ -1019,6 +1018,7 @@ const repeatArray=[
     } else {
       setStartDate(new Date(args.date));
       setEndDate(new Date(args.date));
+      getNext7Years(new Date(args.date))
       checkIfUseronLeave(args);
       setIsEdit(false);
       setSelectedResource(args.resource);
@@ -1492,9 +1492,10 @@ const repeatArray=[
       .catch((error) => {});
   };
 
-  const getNext7Years = () => {
-    var currentDate = new Date();
-    var year = currentDate.getFullYear() + 1; // Add 1 to the current year
+  const getNext7Years = (startDate) => {
+  
+    var currentDate =startDate ?  new Date(startDate) : new Date();
+    var year = currentDate.getFullYear() + 1; 
     var month = currentDate.getMonth() + 1;
     var day = currentDate.getDate();
     var todayDateString =
@@ -2266,6 +2267,7 @@ const repeatArray=[
       setrepeatoptions(disableOptionsByGap(e[0],e[1]))
       setEndDate(e[1]);
       setStartDate(e[0]);
+      getNext7Years(e[0])
       if(repeatValue?.value !="never"){
         setRepeatValue(null);
       setRepeat("");
@@ -4620,7 +4622,7 @@ const repeatArray=[
                         onChange={(e) => {
                           setEndRepeatValue(e);
                           if (e.value == "never") {
-                            getNext7Years();
+                            getNext7Years(startDate);
                             setEndRepeatDate("");
                             setEndRepeat(false);
                           } else {
