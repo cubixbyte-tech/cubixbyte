@@ -299,7 +299,7 @@ const EditDrawer2 = ({
       getAllTitle();
     }
 
-    getNext7Years();
+    getNext7Years(new Date(object.start));
   }, [
     object.date,
     object.start,
@@ -375,8 +375,8 @@ const EditDrawer2 = ({
     }
   }, [selectedElement]);
 
-  const getNext7Years = () => {
-    var currentDate = new Date();
+  const getNext7Years = (startDate) => {
+    var currentDate =startDate ?  new Date(startDate) : new Date();
     var year = currentDate.getFullYear() + 1; // Add 1 to the current year
     var month = currentDate.getMonth() + 1;
     var day = currentDate.getDate();
@@ -689,6 +689,7 @@ const EditDrawer2 = ({
     } else {
       setEndDate(e[1]);
       setStartDate(e[0]);
+      getNext7Years(e[0]);
       setrepeatoptions(disableOptionsByGap(e[0], e[1]));
       if (repeatValue?.value != "never") {
         setRepeatValue(null);
@@ -1178,7 +1179,7 @@ const EditDrawer2 = ({
                         onChange={(e) => {
                           setEndRepeatValue(e);
                           if (e.value == "never") {
-                            getNext7Years();
+                            getNext7Years(startDate);
                             setEndRepeatDate("");
                             setEndRepeat(false);
                           } else {
