@@ -318,6 +318,9 @@ const repeatArray=[
   const [hasUnpublish, setHasUnpublish] = useState(false);
   const [undoLoading, setUndoLoading] = useState(false);
   const [repeatoptions,setrepeatoptions]=useState(repeatArray)
+  const [reCureEditModal2,setReCureEditModal2]=useState(false)
+  const [updateForFuture,setUpdateForFuture]=useState(0)
+  const [resultId,setResultId]=useState(undefined)
   useEffect(() => {
     getAllUsers();
     getTemplates();
@@ -968,11 +971,13 @@ const repeatArray=[
       // setTitle(event.title)
       console.log(event)
       if(event.isRe){
-        setEditDrawerModal(true);
+        // setEditDrawerModal(true);
+        setReCureEditModal2(true)
       }else{
         setTimeout(() => {
       setrepeatoptions(repeatArray)
           setEditDrawerModal2(true)
+          
         }, 0);
         // setCheckingModal(true)
       }
@@ -1184,6 +1189,8 @@ const repeatArray=[
       // user_id: selectedResource,
       title: selectedOption == "Other" ? title : selectedOption,
       // date: formatedDate,
+      start_date_range:formatStartDate,
+      end_date_range:formatEndDate,
       start_date: formatStartDate || "",
       end_date: formatEndDate || "",
       full_day: 0,
@@ -1197,6 +1204,11 @@ const repeatArray=[
       draft: draft ? 1 : 0,
       user_ids: selectedUsers,
       repeat: repeat,
+      is_never: repeat == "never"
+      ? false
+      : endRepeat
+      ? false
+      : true,
       repeat_end_date:
         repeat == "never"
           ? ""
@@ -1218,7 +1230,8 @@ const repeatArray=[
     const data2 = {
       // user_id: selectedResource,
       title: selectedOption == "Other" ? title : selectedOption,
-      // date: formatedDate,
+      start_date_range:formatStartDate,
+      end_date_range:formatEndDate,
       start_date: formatStartDate || "",
       end_date: formatEndDate || "",
       full_day: 1,
@@ -1231,6 +1244,11 @@ const repeatArray=[
       start_time: startTime.value,
       user_ids: selectedUsers,
       repeat: repeat,
+      is_never: repeat == "never"
+      ? false
+      : endRepeat
+      ? false
+      : true,
       repeat_end_date:
         repeat == "never"
           ? ""
@@ -1385,6 +1403,11 @@ const repeatArray=[
       user_ids: selectedUsers,
       hide_time: hideShow == true ? 1 : 0,
       repeat: repeat,
+      is_never: repeat == "never"
+      ? false
+      : endRepeat
+      ? false
+      : true,
       repeat_end_date:
         repeat == "never"
           ? ""
@@ -1415,6 +1438,11 @@ const repeatArray=[
       user_ids: selectedUsers,
       hide_time: hideShow == true ? 1 : 0,
       repeat: repeat,
+      is_never: repeat == "never"
+      ? false
+      : endRepeat
+      ? false
+      : true,
       repeat_end_date:
         repeat == "never"
           ? ""
@@ -1596,6 +1624,7 @@ const repeatArray=[
       // user_id: some.resource,
       title: some.title,
       // date: formetTime(some.end),
+      start_date_range:formetTime(some.end),
       start_date: formetTime(some.end),
       end_date: formetTime(some.end),
       full_day: some.full_day,
@@ -1616,6 +1645,7 @@ const repeatArray=[
     const data2 = {
       // user_id: some.resource,
       title: some.title,
+      start_date_range:formetTime(some.end),
       // date: formetTime(some.end),
       start_date: formetTime(some.end),
       end_date: formetTime(some.end),
@@ -1711,14 +1741,38 @@ const repeatArray=[
         setAddLoading(false);
       });
   };
-
+  function addDaysInRange(date, startDate, endDate) {
+    // Ensure all inputs are valid Date objects
+    const initialDate = new Date(date);
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+  
+    if (isNaN(initialDate) || isNaN(start) || isNaN(end)) {
+      throw new Error("Invalid date provided");
+    }
+  
+    if (start > end) {
+      throw new Error("startDate cannot be after endDate");
+    }
+  
+    // Calculate the total number of days in the range (inclusive)
+    const daysInRange = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+  
+    // Add days to the initial date
+    initialDate.setDate(initialDate.getDate() + daysInRange);
+  
+    return initialDate;
+  }
   const handleMove = async (future) => {
     let userId = [];
     userId.push(updateData.resource);
     const data = {
-      user_id: updateData.resource,
+      user_ids: [updateData.resource],
       title: updateData.title,
-      date: formetTime(updateData.end),
+      // date: formetTime(updateData.end),
+      start_date:future==0 ? formetTime(updateData.end) : formetTime(updateData.end),
+      end_date:future==0 ? formetTime(updateData.end) :  formetTime(addDaysInRange(updateData.end,updateData.start_date_range,updateData.end_date_range)),
+      date:formetTime(updateData.end),
       full_day: updateData.full_day,
       start_time:
         updateData.start_time != null ? updateData.start_time : "00:00:00",
@@ -1732,14 +1786,21 @@ const repeatArray=[
       hide_time: updateData.hide,
       future_shifts_edit: future,
       offline: true,
+      repeat:updateData.repeat,
+      repeat_end_date:
+      updateData.repeat_end_date,
+      rota_setting_id: updateData.rota_setting_id,
 
       ///onlyforAddd
       // user_ids: userId
     };
     const data2 = {
-      user_id: updateData.resource,
+      user_ids: [updateData.resource],
       title: updateData.title,
-      date: formetTime(updateData.end),
+      // date: formetTime(updateData.end),
+      start_date:future==0 ? formetTime(updateData.end) : formetTime(updateData.end),
+      end_date:future==0 ? formetTime(updateData.end) :  formetTime(addDaysInRange(updateData.end,updateData.start_date_range,updateData.end_date_range)),
+      date:formetTime(updateData.end),
       full_day: updateData.full_day,
       start_time:
         updateData.start_time != null ? updateData.start_time : "00:00:00",
@@ -1753,6 +1814,10 @@ const repeatArray=[
       hide_time: updateData.hide,
       future_shifts_edit: future,
       offline: true,
+      repeat:updateData.repeat,
+      repeat_end_date:
+      updateData.repeat_end_date,
+      rota_setting_id: updateData.rota_setting_id,
 
       ///onlyforAddd
       // user_ids: userId
@@ -2156,15 +2221,17 @@ const repeatArray=[
         }
       });
   };
-  const removeFutureShift = (isDraft,id) => {
+  const removeFutureShift = (isDraft,id,userId) => {
     const url = `mgmt/delete-future-shifts/${id !=undefined ? id : liveRotaSelectedShift.id}`;
     const draftUrl = `mgmt/delete-future-draft-shifts/${id !=undefined ? id : liveRotaSelectedShift.id}`;
     setAddLoading(true);
     fetch(`${baseUrl}/${isDraft ? draftUrl : url}`, {
-      method: "DELETE",
+      method: "POST",
       headers: {
+        "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
+      body:JSON.stringify({user_ids:[id !=undefined ? [userId] :liveRotaSelectedShift.user_id]}),
     })
       .then((res) => res.json())
       .then((data) => {
@@ -4957,7 +5024,7 @@ const repeatArray=[
 
       {/* edit drawer majburi wala drawer */}
 
-      <EditDrawer
+      <EditDrawer2
         mainLoading={movingDraftLoading}
         moveAllShiftsToDraftOnly={moveAllShiftsToDraftOnly}
         isDraft={rota?.is_draft}
@@ -4965,9 +5032,13 @@ const repeatArray=[
         defUser={defaultUser}
         defColor={defaultColor}
         drawerVisible={editDrawerModal}
+        future={updateForFuture}
+        id={resultId}
         hideDrawer={() => {
           setDefaultColor(null);
           setEditDrawerModal(false);
+          setUpdateForFuture(0)
+          setResultId(undefined)
         }}
         object={selectedObject}
         reload={getRotaCalendar}
@@ -4979,6 +5050,8 @@ const repeatArray=[
         moveAllShiftsToDraftOnly={moveAllShiftsToDraftOnly}
         isDraft={rota?.is_draft}
         allUsers={usersList}
+        future={updateForFuture}
+        id={resultId}
         defUser={defaultUser}
         defColor={defaultColor}
         drawerVisible={editDrawerModal2}
@@ -5196,7 +5269,7 @@ const repeatArray=[
               .then((success) => {
                 if (success) {
                   const  result=  findingLiveShiftInDraft(success.shifts)
-                  removeFutureShift(true,result.id);
+                  removeFutureShift(true,result.id,result.user_id);
                 } else {
                 }
               })
@@ -5268,6 +5341,33 @@ const repeatArray=[
         reload={() => myReloader()}
         // onOk={() => formik.handleSubmit()}
         // reload={getRotaGroups}
+      />
+
+<UpdateRecureModal
+        singleUpdate={(future) => {
+          if (rota?.is_draft == false) {
+            moveAllShiftsToDraftOnly()
+              .then((success) => {
+                if (success) {
+                  const result = findingLiveShiftInDraft(success.shifts);
+                  // saveEvent(future, result.id);
+                  setResultId(result.id)
+                  setUpdateForFuture(future)
+                  setEditDrawerModal(true)
+                  setReCureEditModal2(false)
+                } else {
+                }
+              })
+              .catch((error) => {});
+          } else {
+            setUpdateForFuture(future)
+            setEditDrawerModal(true)
+            setReCureEditModal2(false)
+            // saveEvent(future);
+          }
+        }}
+        updateOpen={reCureEditModal2}
+        updateClose={() => setReCureEditModal2(false)}
       />
     </div>
   );
