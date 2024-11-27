@@ -36,7 +36,7 @@ import DeleteRecureModal from "../DeleteRecureModal/DeleteRecureModal";
 import DeleteShift from "../DeleteRecureModal/DeleteShift";
 import UpdateRecureModal from "../UpdateRecureModal/UpdateRecureModal";
 import { DateRangePicker as RsuitePicker } from "rsuite";
-
+import { DatePicker as RsuitePickerDate } from "rsuite";
 const { TextArea } = Input;
 const { RangePicker } = DatePicker;
 const { beforeToday } = RsuitePicker;
@@ -53,6 +53,8 @@ const EditDrawer2 = ({
   rotaPlannerDraft,
   isDraft,
   mainLoading = false,
+  future,
+  id,
   moveAllShiftsToDraftOnly,
 }) => {
   const timeArray = [
@@ -176,7 +178,7 @@ const EditDrawer2 = ({
   const [addLoading, setAddLoading] = useState(false);
   const [selectedUsers, setselectedUsers] = useState([]);
   const [rotaUsers, setrotaUsers] = useState([]);
-  const [selectedDate, setSelectedDate] = React.useState(object.date);
+  const [selectedDate, setSelectedDate] = React.useState(new Date(object.date));
   const [myDefUser, setMydefUser] = React.useState();
   const [defaultColor, setDefaultColor] = React.useState(defColor);
   const [reCureDeleteModal, setReCureDeleteModal] = useState(false);
@@ -191,8 +193,10 @@ const EditDrawer2 = ({
   const [valueOfTitle, setValueOftitme] = useState({});
   const [showTextBox, setShowTextBox] = useState(false);
   const [rotaSettingId, setRotaSettingId] = useState(null);
-  const [repeatoptions, setrepeatoptions] = useState(repeatArray);
-
+  const [repeatoptions, setrepeatoptions] = useState([...repeatArray]);
+  const [startRange, setStartRange] = useState(new Date());
+  const [endRange, setEndRange] = useState(new Date());
+  const [onChangeWorks, setOnChangeWorks] = useState(false);
   const [endRepeatValue, setEndRepeatValue] = useState({
     label: "Never",
     value: "never",
@@ -202,6 +206,21 @@ const EditDrawer2 = ({
     label: "Never",
     value: "never",
   });
+  function formatDateEndRepeat2(dateString) {
+    if (!dateString) {
+      return;
+    }
+    var parts = dateString.split(dateString.includes("-") ? "-" : "/");
+    var day = parts[2];
+    var month = parts[1];
+    var year = parts[0];
+
+    day = day.padStart(2, "0");
+    month = month.padStart(2, "0");
+
+    var formattedDate = day + "/" + month + "/" + year;
+    return formattedDate;
+  }
   useEffect(() => {
     // This code will only run once on the initial mount of the component
     if (isInitialMount.current) {
@@ -214,6 +233,7 @@ const EditDrawer2 = ({
   }, []);
 
   useEffect(() => {
+    setOnChangeWorks(false);
     const rescor = allUsers?.find((item) => item.id == object.user_id);
 
     const filterStartTime = timeArray.find((time) => {
@@ -246,19 +266,37 @@ const EditDrawer2 = ({
       handleTiming(getTitle);
     }
 
-    setEndRepeat(false);
-    setEndRepeatDate("");
-    setEndRepeatValue({ label: "Never", value: "never" });
-    setRepeatValue({
-      label: "Never",
-      value: "never",
-    });
-    setRepeat("never");
-
+    const myrepeat = repeatArray.find(
+      (item) => item.value == object.repeat_type
+    );
+    setEndRepeat(object.repeat_end_date ? true : false);
+    setEndRepeatDate(
+      object.repeat_end_date ? formatDateEndRepeat2(object.repeat_end_date) : ""
+    );
+    setEndRepeatValue(
+      myrepeat
+        ? { label: "Select Date", value: "date" }
+        : { label: "Never", value: "never" }
+    );
+    setRepeatValue(
+      myrepeat
+        ? myrepeat
+        : {
+            label: "Never",
+            value: "never",
+          }
+    );
+    setrepeatoptions(repeatArray)
+    // setRepeat(myrepeat ? myrepeat.value : "never");
+    setRepeat(myrepeat ? myrepeat.value : "never");
+    //  setStartRange(new Date(object.start_date_range))
+    //  setEndRange(new Date(object.repeat_end_date))
+    setEndRange(object.end_date_range);
     setMydefUser(rescor);
-    setSelectedDate(object.date);
-    setStartDate(new Date(object.date));
-    setEndDate(new Date(object.date));
+    setSelectedDate(new Date(object.date));
+    console.log(object.start_date_range, "jfkfhsdkfjsd");
+    setStartDate(new Date(object.start_date_range));
+    setEndDate(new Date(object.repeat_end_date));
     setstartTime(filterStartTime);
     setendTime(
       filterEndTime == undefined
@@ -301,6 +339,8 @@ const EditDrawer2 = ({
 
     getNext7Years(new Date(object.start));
   }, [
+    object.start_date_range,
+    object.repeat_end_date,
     object.date,
     object.start,
     object.end,
@@ -376,7 +416,7 @@ const EditDrawer2 = ({
   }, [selectedElement]);
 
   const getNext7Years = (startDate) => {
-    var currentDate =startDate ?  new Date(startDate) : new Date();
+    var currentDate = startDate ? new Date(startDate) : new Date();
     var year = currentDate.getFullYear() + 5;
     var month = currentDate.getMonth() + 1;
     var day = currentDate.getDate();
@@ -487,7 +527,7 @@ const EditDrawer2 = ({
           });
         });
         const lastdata = tempArray.filter(
-          (item) => item.value == object.user_id
+          (item) => object.user_ids.includes(item.value) 
         );
         setrotaUsers(tempArray);
         setselectedUsers(lastdata);
@@ -546,7 +586,7 @@ const EditDrawer2 = ({
     setendTime(time);
   };
 
-  const saveEvent = (future, id) => {
+  const saveEvent = () => {
     if (isGeoFence == 1) {
       if (latitude == null || latitude == null) {
         return toast.error("Please Select Location");
@@ -559,7 +599,7 @@ const EditDrawer2 = ({
 
     let formatStartDate = moment(startDate).format("YYYY-MM-DD");
     let formatEndDate = moment(endDate).format("YYYY-MM-DD");
-
+    let formatedSelectedDate= moment(selectedDate).format("YYYY-MM-DD")
     // let startTime2 = stime.replace(/0(?=:|$)/g, "00")
     // let endTime2 = etime.replace(/0(?=:|$)/g, "00")
 
@@ -570,10 +610,10 @@ const EditDrawer2 = ({
     console.log(arr, "abcc=>>>>>>>>>");
     const data = {
       user_ids: arr,
-      start_date: formatStartDate || "",
-      end_date: formatEndDate || "",
+      start_date:future==0 ? formatedSelectedDate : formatStartDate,
+      end_date:future==0 ? formatedSelectedDate : onChangeWorks ? formatEndDate : endRange,
+      date:future==0 ? formatedSelectedDate : formatStartDate,
       title: selectedOption == "Other" ? title : selectedOption,
-
       full_day: 0,
       start_time: startTime.value,
       end_time: !isfullDay && endTime.value,
@@ -598,10 +638,10 @@ const EditDrawer2 = ({
 
     const data2 = {
       user_ids: arr,
-      start_date: formatStartDate || "",
-      end_date: formatEndDate || "",
+      start_date:future==0 ? formatedSelectedDate : formatStartDate,
+      end_date:future==0 ? formatedSelectedDate : onChangeWorks ? formatEndDate : endRange,
+      date:future==0 ? formatedSelectedDate : formatStartDate,
       title: selectedOption == "Other" ? title : selectedOption,
-
       full_day: 1,
       color: color,
       geo_fence: isGeoFence ? 1 : 0,
@@ -658,6 +698,7 @@ const EditDrawer2 = ({
           setDefaultColor("");
           setReCureEditModal(false);
           setAddLoading(false);
+          setOnChangeWorks(false);
           hideDrawer();
           reload();
           toast.success(data.metadata.message);
@@ -682,11 +723,13 @@ const EditDrawer2 = ({
       });
   };
   const handlePickerChange = (e) => {
+    setOnChangeWorks(true);
     if (e == null) {
       setStartDate(null);
       setEndDate(null);
       setrepeatoptions(repeatArray);
     } else {
+      console.log(e[1], "here we go ");
       setEndDate(e[1]);
       setStartDate(e[0]);
       getNext7Years(e[0]);
@@ -713,11 +756,14 @@ const EditDrawer2 = ({
     const draftUrl = `mgmt/draft-rota-shifts/${object.id}`;
 
     fetch(`${baseUrl}/${draftUrl}`, {
-      method: "DELETE",
+      method: "POST",
       headers: {
+        "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
+      body:JSON.stringify({user_ids:[object.user_id]}),
     })
+  
       .then((res) => res.json())
       .then((data) => {
         setAddLoading(false);
@@ -737,9 +783,11 @@ const EditDrawer2 = ({
   const removeFutureShift = () => {
     setAddLoading(true);
     // let url = `mgmt/delete-future-shifts/${object.id}`;
+    // const user_ids=[object.user_id]
+
     let draftUrl = `mgmt/delete-future-draft-shifts/${object.id}`;
     fetch(`${baseUrl}/${draftUrl}`, {
-      method: "DELETE",
+      method: "POST",
       headers: {
         Authorization: `Bearer ${authtoken}`,
       },
@@ -908,7 +956,7 @@ const EditDrawer2 = ({
   const handleKeyDown = (event) => {
     event.preventDefault();
   };
-
+  console.log(startDate, endDate, "this is");
   return (
     <>
       <Drawer
@@ -972,13 +1020,25 @@ const EditDrawer2 = ({
             <MuiPickersUtilsProvider utils={DateFnsUtils}>
               <div className="row d-flex justify-content-around m-3">
                 <div className="d-flex align-items-center col-md-8">
-                  <RsuitePicker
-                    disabledDate={beforeToday()}
-                    value={[startDate, endDate]}
-                    onChange={handlePickerChange}
-                    defaultValue={[startDate, endDate]}
-                    format="dd/MM/yyyy"
-                  />
+                  {startDate != "Invalid Date" && future == 1 && (
+                    <RsuitePicker
+                      disabledDate={beforeToday()}
+                      value={[startDate, endDate]}
+                      onChange={handlePickerChange}
+                      defaultValue={[startDate, endDate]}
+                      format="dd/MM/yyyy"
+                    />
+                  )}
+
+                  {selectedDate != "Invalid Date" && future == 0 && (
+                    <RsuitePickerDate
+                      style={{ width: "100%" }}
+                      value={selectedDate}
+                      disabledDate={beforeToday()}
+                      onChange={(e) => setSelectedDate(e)}
+                      format="dd/MM/yyyy"
+                    />
+                  )}
                 </div>
                 <div className="d-flex align-items-center col-md-4">
                   <span>No End</span>
@@ -1306,27 +1366,28 @@ const EditDrawer2 = ({
               <div className="row d-flex justify-content-around m-3 mt-5">
                 {PremissionChecker(user, "rota_shift.update") ? (
                   <Button
-                    onClick={() => {
-                      if (object.isRe) {
-                        setReCureEditModal(true);
-                      } else {
-                        if (isDraft == false) {
-                          moveAllShiftsToDraftOnly()
-                            .then((success) => {
-                              if (success) {
-                                const result = findingLiveShiftInDraft(
-                                  success.shifts
-                                );
-                                saveEvent(0, result.id);
-                              } else {
-                              }
-                            })
-                            .catch((error) => {});
-                        } else {
-                          saveEvent(0);
-                        }
-                      }
-                    }}
+                    // onClick={() => {
+                    //   if (object.isRe) {
+                    //     setReCureEditModal(true);
+                    //   } else {
+                    //     if (isDraft == false) {
+                    //       moveAllShiftsToDraftOnly()
+                    //         .then((success) => {
+                    //           if (success) {
+                    //             const result = findingLiveShiftInDraft(
+                    //               success.shifts
+                    //             );
+                    //             saveEvent(0, result.id);
+                    //           } else {
+                    //           }
+                    //         })
+                    //         .catch((error) => {});
+                    //     } else {
+                    //       saveEvent(0);
+                    //     }
+                    //   }
+                    // }}
+                    onClick={saveEvent}
                     type="primary"
                     success
                   >
