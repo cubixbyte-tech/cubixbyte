@@ -1769,10 +1769,13 @@ const repeatArray=[
     const data = {
       user_ids: [updateData.resource],
       title: updateData.title,
-      // date: formetTime(updateData.end),
-      start_date:future==0 ? formetTime(updateData.end) : formetTime(updateData.end),
-      end_date:future==0 ? formetTime(updateData.end) :  formetTime(addDaysInRange(updateData.end,updateData.start_date_range,updateData.end_date_range)),
-      date:formetTime(updateData.end),
+      date: formetTime(updateData.end),
+      move_shift:1,
+      start_date:formetTime(updateData.end),
+      end_date:formetTime(updateData.end),
+      // start_date:future==0 ? formetTime(updateData.end) : formetTime(updateData.end),
+      // end_date:future==0 ? formetTime(updateData.end) :  formetTime(addDaysInRange(updateData.end,updateData.start_date_range,updateData.end_date_range)),
+      // date:formetTime(updateData.end),
       full_day: updateData.full_day,
       start_time:
         updateData.start_time != null ? updateData.start_time : "00:00:00",
@@ -1797,10 +1800,12 @@ const repeatArray=[
     const data2 = {
       user_ids: [updateData.resource],
       title: updateData.title,
-      // date: formetTime(updateData.end),
-      start_date:future==0 ? formetTime(updateData.end) : formetTime(updateData.end),
-      end_date:future==0 ? formetTime(updateData.end) :  formetTime(addDaysInRange(updateData.end,updateData.start_date_range,updateData.end_date_range)),
-      date:formetTime(updateData.end),
+      date: formetTime(updateData.end),
+      move_shift:1,
+
+      // start_date:future==0 ? formetTime(updateData.end) : formetTime(updateData.end),
+      // end_date:future==0 ? formetTime(updateData.end) :  formetTime(addDaysInRange(updateData.end,updateData.start_date_range,updateData.end_date_range)),
+      // date:formetTime(updateData.end),
       full_day: updateData.full_day,
       start_time:
         updateData.start_time != null ? updateData.start_time : "00:00:00",
