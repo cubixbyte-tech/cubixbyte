@@ -85,3 +85,10 @@
    width: 100px;
    border-radius: 5px;
 }
+
+
+.rs-calendar-table-cell.highlighted-date .rs-calendar-table-cell-content {
+   background-color: #FFD700 !important; /* Gold color */
+   color: #000 !important; /* Black text */
+   border-radius: 50% !important;
+ }

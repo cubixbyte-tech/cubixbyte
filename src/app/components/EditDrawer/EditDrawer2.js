@@ -36,6 +36,7 @@ import DeleteRecureModal from "../DeleteRecureModal/DeleteRecureModal";
 import DeleteShift from "../DeleteRecureModal/DeleteShift";
 import UpdateRecureModal from "../UpdateRecureModal/UpdateRecureModal";
 import { DateRangePicker as RsuitePicker } from "rsuite";
+import { addDays, isSameDay } from 'date-fns';
 import { DatePicker as RsuitePickerDate } from "rsuite";
 const { TextArea } = Input;
 const { RangePicker } = DatePicker;
@@ -286,7 +287,7 @@ const EditDrawer2 = ({
             value: "never",
           }
     );
-    setrepeatoptions(repeatArray)
+    setrepeatoptions(repeatArray);
     // setRepeat(myrepeat ? myrepeat.value : "never");
     setRepeat(myrepeat ? myrepeat.value : "never");
     //  setStartRange(new Date(object.start_date_range))
@@ -297,6 +298,8 @@ const EditDrawer2 = ({
     console.log(object.start_date_range, "jfkfhsdkfjsd");
     setStartDate(new Date(object.start_date_range));
     setEndDate(new Date(object.repeat_end_date));
+    // setStartDate(new Date(object.start));
+    // setEndDate(new Date(object.end));
     setstartTime(filterStartTime);
     setendTime(
       filterEndTime == undefined
@@ -338,6 +341,14 @@ const EditDrawer2 = ({
     }
 
     getNext7Years(new Date(object.start));
+
+    if(future==0){
+      setEndRepeat(false);
+      setRepeat("never");
+      setRepeatValue({ label: "Never", value: "never" });
+      setEndRepeatValue({ label: "Never", value: "never" });
+      setEndRepeatDate("");
+    }
   }, [
     object.start_date_range,
     object.repeat_end_date,
@@ -526,8 +537,8 @@ const EditDrawer2 = ({
             value: item.id,
           });
         });
-        const lastdata = tempArray.filter(
-          (item) => object.user_ids.includes(item.value) 
+        const lastdata = tempArray.filter((item) =>
+          object.user_ids.includes(item.value)
         );
         setrotaUsers(tempArray);
         setselectedUsers(lastdata);
@@ -592,6 +603,7 @@ const EditDrawer2 = ({
         return toast.error("Please Select Location");
       }
     }
+    console.log(repeat,"here is the repeat")
     setAddLoading(true);
     // let stime = `${new Date(startTime).getHours()}:${new Date(startTime).getMinutes()}:${new Date(startTime).getSeconds()}`
 
@@ -599,7 +611,7 @@ const EditDrawer2 = ({
 
     let formatStartDate = moment(startDate).format("YYYY-MM-DD");
     let formatEndDate = moment(endDate).format("YYYY-MM-DD");
-    let formatedSelectedDate= moment(selectedDate).format("YYYY-MM-DD")
+    let formatedSelectedDate = moment(selectedDate).format("YYYY-MM-DD");
     // let startTime2 = stime.replace(/0(?=:|$)/g, "00")
     // let endTime2 = etime.replace(/0(?=:|$)/g, "00")
 
@@ -607,79 +619,150 @@ const EditDrawer2 = ({
     // let lastEndTime = endTime2.split(":").map((part, index) => index === 0 && part.length === 1 ? "0" + part : part).join(":");
     let arr = [];
     selectedUsers.map((item) => arr.push(item.value || item));
-    console.log(arr, "abcc=>>>>>>>>>");
-    const data = {
-      user_ids: arr,
-      start_date:future==0 ? formatedSelectedDate : formatStartDate,
-      end_date:future==0 ? formatedSelectedDate : onChangeWorks ? formatEndDate : endRange,
-      date:future==0 ? formatedSelectedDate : formatStartDate,
-      title: selectedOption == "Other" ? title : selectedOption,
-      full_day: 0,
-      start_time: startTime.value,
-      end_time: !isfullDay && endTime.value,
-      geo_fence: isGeoFence ? 1 : 0,
-      color: color,
-      latitude: isGeoFence ? latitude : null,
-      longitude: isGeoFence ? longitude : null,
-      address: isGeoFence ? address : null,
-      draft: draft ? 1 : 0,
-      hide_time: hideShow == true ? 1 : 0,
-      future_shifts_edit: future,
-      offline: object.offline,
-      repeat: repeat,
-      repeat_end_date:
-        repeat == "never"
-          ? ""
-          : endRepeat
-          ? formatDateEndRepeat(endRepeatDate)
-          : next7ear,
-      rota_setting_id: rotaSettingId,
-    };
+    // const data = {
+    //   user_ids: arr,
+    //   start_date:future==0 ? formatedSelectedDate : formatStartDate,
+    //   end_date:future==0 ? formatedSelectedDate : future==2 ? formattedEndDateRange :   onChangeWorks ? formatEndDate : endRange,
+    //   date:future==0 ? formatedSelectedDate : formatStartDate,
+    //   title: selectedOption == "Other" ? title : selectedOption,
+    //   full_day: 0,
+    //   start_time: startTime.value,
+    //   end_time: !isfullDay && endTime.value,
+    //   geo_fence: isGeoFence ? 1 : 0,
+    //   color: color,
+    //   latitude: isGeoFence ? latitude : null,
+    //   longitude: isGeoFence ? longitude : null,
+    //   address: isGeoFence ? address : null,
+    //   draft: draft ? 1 : 0,
+    //   hide_time: hideShow == true ? 1 : 0,
+    //   future_shifts_edit: future > 0 ? 1 : 0,
+    //   offline: object.offline,
+    //   repeat: repeat,
+    //   repeat_end_date:
+    //     repeat == "never"
+    //       ? ""
+    //       : endRepeat
+    //       ? formatDateEndRepeat(endRepeatDate)
+    //       : next7ear,
+    //   rota_setting_id: rotaSettingId,
+    // };
+    const formData = new FormData();
 
-    const data2 = {
-      user_ids: arr,
-      start_date:future==0 ? formatedSelectedDate : formatStartDate,
-      end_date:future==0 ? formatedSelectedDate : onChangeWorks ? formatEndDate : endRange,
-      date:future==0 ? formatedSelectedDate : formatStartDate,
-      title: selectedOption == "Other" ? title : selectedOption,
-      full_day: 1,
-      color: color,
-      geo_fence: isGeoFence ? 1 : 0,
-      latitude: isGeoFence ? latitude : null,
-      longitude: isGeoFence ? longitude : null,
-      address: isGeoFence ? address : null,
-      draft: draft ? 1 : 0,
-      hide_time: hideShow == true ? 1 : 0,
-      future_shifts_edit: future,
-      // start_time:"00:00:00",
-      start_time: startTime.value,
-      offline: object.offline,
-      repeat: repeat,
-      repeat_end_date:
-        repeat == "never"
-          ? ""
-          : endRepeat
-          ? formatDateEndRepeat(endRepeatDate)
-          : next7ear,
-      rota_setting_id: rotaSettingId,
+    formData.append("user_ids[]", arr);
+    formData.append(
+      "start_date",
+      future == 0 || future == 1 ? formatedSelectedDate : object.start_date_range
+    );
+    formData.append(
+      "end_date",
+      future == 0 || future == 1 ? formatedSelectedDate : object.end_date_range
+    );
+    formData.append(
+      "date",
+      future == 0  || future == 1 ? formatedSelectedDate : object.start_date_range
+    );
+    formData.append(
+      "title",
+      selectedOption == "Other" ? title : selectedOption
+    );
+    formData.append("full_day", 0);
+    formData.append("start_time", startTime.value);
+    formData.append("new_start_date", formatStartDate);
+    if (!isfullDay) formData.append("end_time", endTime.value);
+    formData.append("geo_fence", isGeoFence ? 1 : 0);
+    formData.append("color", color);
+    formData.append("latitude", isGeoFence ? latitude : "");
+    formData.append("longitude", isGeoFence ? longitude : "");
+    formData.append("address", isGeoFence ? address : null);
+    formData.append("draft", draft ? 1 : 0);
+    formData.append("hide_time", hideShow == true ? 1 : 0);
+    formData.append("future_shifts_edit", future);
+    formData.append("offline", 1);
+    formData.append("repeat", repeat);
+    formData.append("start_date_range", object.start_date_range);
+    formData.append("end_date_range", object.end_date_range);
+    formData.append("repeat_end_date", repeat == "never"
+      ? ""
+      : endRepeat
+      ? formatDateEndRepeat(endRepeatDate)
+      : next7ear);
 
-      // start_time: startTime ? formetTime(startTime) : object.start_time,
-      // end_time: endTime ? formetTime(endTime) : object.end_time,
-    };
-
-    // let s = `${new Date(startTime).getHours()}:${new Date(startTime).getMinutes()}:${new Date(startTime).getSeconds()}`
-    // let e = `${new Date(endTime).getHours()}:${new Date(endTime).getMinutes()}:${new Date(endTime).getSeconds()}`
+    if (rotaSettingId) {
+      formData.append("rota_setting_id", rotaSettingId);
+    }
 
     // const data2 = {
-    //     user_id: selectedId,
-    //     title: title,
-    //     date: shiftDate,
-    //     full_day: isfullDay ? 1 : 0,
-    //     start_time: startTime,
-    //     end_time: endTime
-    // }
+    //   user_ids: arr,
+    //   start_date:future==0 ? formatedSelectedDate : formatStartDate,
+    //   end_date:future==0 ? formatedSelectedDate : future==2 ? formatEndDate :   onChangeWorks ? formatEndDate : endRange,
+    //   date:future==0 ? formatedSelectedDate : formatStartDate,
+    //   title: selectedOption == "Other" ? title : selectedOption,
+    //   full_day: 1,
+    //   color: color,
+    //   geo_fence: isGeoFence ? 1 : 0,
+    //   latitude: isGeoFence ? latitude : null,
+    //   longitude: isGeoFence ? longitude : null,
+    //   address: isGeoFence ? address : null,
+    //   draft: draft ? 1 : 0,
+    //   hide_time: hideShow == true ? 1 : 0,
+    //   future_shifts_edit: future > 0 ? 1 : 0,
+    //   // start_time:"00:00:00",
+    //   start_time: startTime.value,
+    //   offline: object.offline,
+    //   repeat: repeat,
+    //   repeat_end_date:
+    //     repeat == "never"
+    //       ? ""
+    //       : endRepeat
+    //       ? formatDateEndRepeat(endRepeatDate)
+    //       : next7ear,
+    //   rota_setting_id: rotaSettingId,
+    // };
 
-    // let url = `${baseUrl}/mgmt/rota-shifts/${object.id}?_method=PUT`
+    const formData2 = new FormData();
+
+    formData2.append("user_ids[]", arr);
+    formData2.append(
+      "start_date",
+      future == 0 || future == 1 ? formatedSelectedDate : formatStartDate
+    );
+    formData2.append(
+      "end_date",
+      future == 0 || future == 1 ? formatedSelectedDate : formatEndDate
+    );
+    formData2.append(
+      "date",
+      future == 0  || future == 1 ? formatedSelectedDate : formatStartDate
+    );
+    formData2.append(
+      "title",
+      selectedOption == "Other" ? title : selectedOption
+    );
+    formData2.append("full_day", 1);
+    formData2.append("new_start_date", formatStartDate);
+    formData2.append("color", color);
+    formData2.append("geo_fence", isGeoFence ? 1 : 0);
+    formData2.append("latitude", isGeoFence ? latitude : "");
+    formData2.append("longitude", isGeoFence ? longitude : "");
+    formData2.append("address", isGeoFence ? address : null);
+    formData2.append("draft", draft ? 1 : 0);
+    formData2.append("hide_time", hideShow == true ? 1 : 0);
+    formData2.append("future_shifts_edit", future);
+    formData2.append("start_time", startTime.value); // Uncommented, using `startTime.value`
+    formData2.append("offline", 1);
+    formData2.append("repeat", repeat);
+    formData2.append(
+      "repeat_end_date",
+      repeat == "never"
+        ? ""
+        : endRepeat
+        ? formatDateEndRepeat(endRepeatDate)
+        : next7ear
+    );
+    if (rotaSettingId) {
+      formData2.append("rota_setting_id", rotaSettingId);
+    }
+
     let draftUrl = `${baseUrl}/mgmt/draft-rota-shifts/${
       id != undefined ? id : object.id
     }?_method=PUT`;
@@ -687,10 +770,10 @@ const EditDrawer2 = ({
     fetch(draftUrl, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
+        // "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
-      body: isfullDay ? JSON.stringify(data2) : JSON.stringify(data),
+      body: isfullDay ? formData2 : formData,
     })
       .then((res) => res.json())
       .then((data) => {
@@ -733,11 +816,12 @@ const EditDrawer2 = ({
       setEndDate(e[1]);
       setStartDate(e[0]);
       getNext7Years(e[0]);
-      setrepeatoptions(disableOptionsByGap(e[0], e[1]));
-      if (repeatValue?.value != "never") {
-        setRepeatValue(null);
-        setRepeat("");
-      }
+      setEndRepeatDate(dayjs(e[1]).format("DD/MM/YYYY"))
+      // setrepeatoptions(disableOptionsByGap(e[0], e[1]));
+      // if (repeatValue?.value != "never") {
+      //   setRepeatValue(null);
+      //   setRepeat("");
+      // }
     }
   };
   const formetTime = (date) => {
@@ -761,9 +845,8 @@ const EditDrawer2 = ({
         "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
-      body:JSON.stringify({user_ids:[object.user_id]}),
+      body: JSON.stringify({ user_ids: [object.user_id] }),
     })
-  
       .then((res) => res.json())
       .then((data) => {
         setAddLoading(false);
@@ -956,7 +1039,6 @@ const EditDrawer2 = ({
   const handleKeyDown = (event) => {
     event.preventDefault();
   };
-  console.log(startDate, endDate, "this is");
   return (
     <>
       <Drawer
@@ -1020,7 +1102,7 @@ const EditDrawer2 = ({
             <MuiPickersUtilsProvider utils={DateFnsUtils}>
               <div className="row d-flex justify-content-around m-3">
                 <div className="d-flex align-items-center col-md-8">
-                  {startDate != "Invalid Date" && future == 1 && (
+                  {startDate != "Invalid Date" && future == 2 && (
                     <RsuitePicker
                       disabledDate={beforeToday()}
                       value={[startDate, endDate]}
@@ -1030,15 +1112,16 @@ const EditDrawer2 = ({
                     />
                   )}
 
-                  {selectedDate != "Invalid Date" && future == 0 && (
-                    <RsuitePickerDate
-                      style={{ width: "100%" }}
-                      value={selectedDate}
-                      disabledDate={beforeToday()}
-                      onChange={(e) => setSelectedDate(e)}
-                      format="dd/MM/yyyy"
-                    />
-                  )}
+                  {selectedDate != "Invalid Date" &&
+                    (future == 0 || future == 1) && (
+                      <RsuitePickerDate
+                        style={{ width: "100%" }}
+                        value={selectedDate}
+                        disabledDate={beforeToday()}
+                        onChange={(e) => setSelectedDate(e)}
+                        format="dd/MM/yyyy"
+                      />
+                    )}
                 </div>
                 <div className="d-flex align-items-center col-md-4">
                   <span>No End</span>
@@ -1263,12 +1346,15 @@ const EditDrawer2 = ({
                           format={"DD/MM/YYYY"}
                           disabledDate={disabledDate}
                           style={{ width: "100%" }}
-                          onChange={(dd, fD) => setEndRepeatDate(fD)}
+                          onChange={(dd, fD) => {
+                            setEndDate(new Date(fD))
+                            setEndRepeatDate(fD)}}
                           defaultValue={
                             endRepeatDate
                               ? dayjs(endRepeatDate, "DD/MM/YYYY")
                               : ""
                           }
+                          value={endRepeatDate ? dayjs(endRepeatDate, "DD/MM/YYYY") : null}
                         />
                       </div>
                     </div>
@@ -1485,6 +1571,7 @@ const EditDrawer2 = ({
         openOverlap={() => {}}
       />
       <UpdateRecureModal
+        entireButton={true}
         addLoading={addLoading}
         mainLoading={mainLoading}
         singleUpdate={(future) => {
