@@ -297,7 +297,8 @@ const EditDrawer2 = ({
     setSelectedDate(new Date(object.date));
     console.log(object.start_date_range, "jfkfhsdkfjsd");
     setStartDate(new Date(object.start_date_range));
-    setEndDate(new Date(object.repeat_end_date));
+    setEndDate(new Date(object.end_date_range));
+    setrepeatoptions(disableOptionsByGap(object.start_date_range, object.end_date_range));
     // setStartDate(new Date(object.start));
     // setEndDate(new Date(object.end));
     setstartTime(filterStartTime);
@@ -654,15 +655,15 @@ const EditDrawer2 = ({
   });
     formData.append(
       "start_date",
-      future == 0 || future == 1 ? formatedSelectedDate : object.start_date_range
+      future == 0 || future == 1 ? formatedSelectedDate : object.date
     );
     formData.append(
       "end_date",
-      future == 0 || future == 1 ? formatedSelectedDate : object.end_date_range
+      future == 0 || future == 1 ? formatedSelectedDate : object.date
     );
     formData.append(
       "date",
-      future == 0  || future == 1 ? formatedSelectedDate : object.start_date_range
+      future == 0  || future == 1 ? formatedSelectedDate : object.date
     );
     formData.append(
       "title",
@@ -670,7 +671,7 @@ const EditDrawer2 = ({
     );
     formData.append("full_day", 0);
     formData.append("start_time", startTime.value);
-    formData.append("new_start_date", formatStartDate);
+    // formData.append("new_start_date", formatStartDate);
     if (!isfullDay) formData.append("end_time", endTime.value);
     formData.append("geo_fence", isGeoFence ? 1 : 0);
     formData.append("color", color);
@@ -682,8 +683,8 @@ const EditDrawer2 = ({
     formData.append("future_shifts_edit", future);
     formData.append("offline", 1);
     formData.append("repeat", repeat);
-    formData.append("start_date_range", object.start_date_range);
-    formData.append("end_date_range", object.end_date_range);
+    formData.append("start_date_range", formatStartDate);
+    formData.append("end_date_range", formatEndDate);
     formData.append("repeat_end_date", repeat == "never"
       ? ""
       : endRepeat
@@ -729,22 +730,22 @@ const EditDrawer2 = ({
   });
     formData2.append(
       "start_date",
-      future == 0 || future == 1 ? formatedSelectedDate : formatStartDate
+      future == 0 || future == 1 ? formatedSelectedDate : object.date
     );
     formData2.append(
       "end_date",
-      future == 0 || future == 1 ? formatedSelectedDate : formatEndDate
+      future == 0 || future == 1 ? formatedSelectedDate : object.date
     );
     formData2.append(
       "date",
-      future == 0  || future == 1 ? formatedSelectedDate : formatStartDate
+      future == 0  || future == 1 ? formatedSelectedDate : object.date
     );
     formData2.append(
       "title",
       selectedOption == "Other" ? title : selectedOption
     );
     formData2.append("full_day", 1);
-    formData2.append("new_start_date", formatStartDate);
+    // formData2.append("new_start_date", formatStartDate);
     formData2.append("color", color);
     formData2.append("geo_fence", isGeoFence ? 1 : 0);
     formData2.append("latitude", isGeoFence ? latitude : "");
@@ -755,6 +756,8 @@ const EditDrawer2 = ({
     formData2.append("future_shifts_edit", future);
     formData2.append("start_time", startTime.value); // Uncommented, using `startTime.value`
     formData2.append("offline", 1);
+    formData.append("start_date_range", formatStartDate);
+    formData.append("end_date_range", formatEndDate);
     formData2.append("repeat", repeat);
     formData2.append(
       "repeat_end_date",
@@ -821,12 +824,12 @@ const EditDrawer2 = ({
       setEndDate(e[1]);
       setStartDate(e[0]);
       getNext7Years(e[0]);
-      setEndRepeatDate(dayjs(e[1]).format("DD/MM/YYYY"))
-      // setrepeatoptions(disableOptionsByGap(e[0], e[1]));
-      // if (repeatValue?.value != "never") {
-      //   setRepeatValue(null);
-      //   setRepeat("");
-      // }
+      // setEndRepeatDate(dayjs(e[1]).format("DD/MM/YYYY"))
+      setrepeatoptions(disableOptionsByGap(e[0], e[1]));
+      if (repeatValue?.value != "never") {
+        setRepeatValue(null);
+        setRepeat("");
+      }
     }
   };
   const formetTime = (date) => {
@@ -1109,7 +1112,7 @@ const EditDrawer2 = ({
                 <div className="d-flex align-items-center col-md-8">
                   {startDate != "Invalid Date" && future == 2 && (
                     <RsuitePicker
-                      disabledDate={beforeToday()}
+                      // disabledDate={beforeToday()}
                       value={[startDate, endDate]}
                       onChange={handlePickerChange}
                       defaultValue={[startDate, endDate]}
@@ -1354,9 +1357,9 @@ const EditDrawer2 = ({
                           onChange={(dd, fD) => {
                             
                   
-                            console.log(moment(fD, "DD/MM/YYYY").toDate(),"here wedfsjdhsakdsad")
+                            // console.log(moment(fD, "DD/MM/YYYY").toDate(),"here wedfsjdhsakdsad")
                             
-                            setEndDate(moment(fD, "DD/MM/YYYY").toDate())
+                            // setEndDate(moment(fD, "DD/MM/YYYY").toDate())
                             setEndRepeatDate(fD)}}
                           defaultValue={
                             endRepeatDate
