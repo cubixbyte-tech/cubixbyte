@@ -3,7 +3,7 @@ import { makeStyles } from '@material-ui/core/styles';
 import Modal from '@material-ui/core/Modal';
 import Backdrop from '@material-ui/core/Backdrop';
 import Fade from '@material-ui/core/Fade';
-const UpdateRecureModal = ({updateClose,updateOpen,singleUpdate,mainLoading =false,addLoading=false}) => {
+const UpdateRecureModal = ({updateClose,updateOpen,singleUpdate,mainLoading =false,addLoading=false,entireButton=false}) => {
 
 
 const useStyles = makeStyles((theme) => ({
@@ -57,6 +57,7 @@ const classes = useStyles();
            </div>
            <div>
            <button onClick={()=>singleUpdate(1)} className='deleteRecureButton text-primary'>Save For Future Shifts</button>
+        {entireButton &&   <button onClick={()=>singleUpdate(2)} className='deleteRecureButton text-primary'>Save For Entire Shifts</button>}
            </div>
           </>  
           }

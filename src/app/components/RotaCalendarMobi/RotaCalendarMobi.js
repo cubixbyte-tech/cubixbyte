@@ -970,6 +970,7 @@ const repeatArray=[
       // setendTime(event.end)
       // setTitle(event.title)
       console.log(event)
+      setLiveRotaSelectedShift(event)
       if(event.isRe){
         // setEditDrawerModal(true);
         setReCureEditModal2(true)
@@ -1763,16 +1764,22 @@ const repeatArray=[
   
     return initialDate;
   }
+
+  console.log(eventList,"here we go with convert shifts=>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>")
+
   const handleMove = async (future) => {
     let userId = [];
     userId.push(updateData.resource);
     const data = {
       user_ids: [updateData.resource],
       title: updateData.title,
-      // date: formetTime(updateData.end),
-      start_date:future==0 ? formetTime(updateData.end) : formetTime(updateData.end),
-      end_date:future==0 ? formetTime(updateData.end) :  formetTime(addDaysInRange(updateData.end,updateData.start_date_range,updateData.end_date_range)),
-      date:formetTime(updateData.end),
+      date: formetTime(updateData.end),
+      move_shift:1,
+      start_date:formetTime(updateData.end),
+      end_date:formetTime(updateData.end),
+      // start_date:future==0 ? formetTime(updateData.end) : formetTime(updateData.end),
+      // end_date:future==0 ? formetTime(updateData.end) :  formetTime(addDaysInRange(updateData.end,updateData.start_date_range,updateData.end_date_range)),
+      // date:formetTime(updateData.end),
       full_day: updateData.full_day,
       start_time:
         updateData.start_time != null ? updateData.start_time : "00:00:00",
@@ -1787,20 +1794,47 @@ const repeatArray=[
       future_shifts_edit: future,
       offline: true,
       repeat:updateData.repeat,
-      repeat_end_date:
-      updateData.repeat_end_date,
+      // repeat_end_date:
+      // updateData.repeat_end_date,
       rota_setting_id: updateData.rota_setting_id,
 
       ///onlyforAddd
       // user_ids: userId
     };
+    const formData = new FormData();
+
+    formData.append("user_ids[]", updateData.resource); // Assuming `resource` is a single value
+    formData.append("title", updateData.title);
+    formData.append("date", formetTime(updateData.end));
+    formData.append("move_shift", "1");
+    formData.append("start_date", formetTime(updateData.end));
+    formData.append("end_date", formetTime(updateData.end));
+    formData.append("full_day", updateData.full_day);
+    formData.append("start_time", updateData.start_time != null ? updateData.start_time : "00:00:00");
+    formData.append("end_time", updateData.end_time != null ? updateData.end_time : "00:00:00");
+    formData.append("color", updateData.color != null ? updateData.color : "");
+    formData.append("geo_fence", updateData.geo_fence);
+    formData.append("latitude", updateData.latitude != null ? updateData.latitude : "");
+    formData.append("longitude", updateData.longitude != null ? updateData.longitude : "");
+    formData.append("address", updateData.address != null ? updateData.address : "");
+    formData.append("draft", updateData.draft);
+    formData.append("hide_time", updateData.hide);
+    formData.append("future_shifts_edit", future > 0 ? 1 : 0);
+    formData.append("offline", 1);
+    formData.append("repeat", updateData.repeat);
+    
+    if(updateData.rota_setting_id){
+      formData.append("rota_setting_id", updateData.rota_setting_id);
+   }
     const data2 = {
       user_ids: [updateData.resource],
       title: updateData.title,
-      // date: formetTime(updateData.end),
-      start_date:future==0 ? formetTime(updateData.end) : formetTime(updateData.end),
-      end_date:future==0 ? formetTime(updateData.end) :  formetTime(addDaysInRange(updateData.end,updateData.start_date_range,updateData.end_date_range)),
-      date:formetTime(updateData.end),
+      date: formetTime(updateData.end),
+      move_shift:1,
+
+      // start_date:future==0 ? formetTime(updateData.end) : formetTime(updateData.end),
+      // end_date:future==0 ? formetTime(updateData.end) :  formetTime(addDaysInRange(updateData.end,updateData.start_date_range,updateData.end_date_range)),
+      // date:formetTime(updateData.end),
       full_day: updateData.full_day,
       start_time:
         updateData.start_time != null ? updateData.start_time : "00:00:00",
@@ -1815,23 +1849,44 @@ const repeatArray=[
       future_shifts_edit: future,
       offline: true,
       repeat:updateData.repeat,
-      repeat_end_date:
-      updateData.repeat_end_date,
+      // repeat_end_date:
+      // updateData.repeat_end_date,
       rota_setting_id: updateData.rota_setting_id,
 
       ///onlyforAddd
       // user_ids: userId
     };
+    const formData2 = new FormData();
 
+    formData2.append("user_ids[]", updateData.resource); // Assuming `resource` is a single value
+    formData2.append("title", updateData.title);
+    formData2.append("date", formetTime(updateData.end));
+    formData2.append("move_shift", "1");
+    formData2.append("full_day", updateData.full_day);
+    formData2.append("start_time", updateData.start_time != null ? updateData.start_time : "00:00:00");
+    formData2.append("color", updateData.color != null ? updateData.color : "");
+    formData2.append("geo_fence", updateData.geo_fence);
+    formData2.append("latitude", updateData.latitude != null ? updateData.latitude : "");
+    formData2.append("longitude", updateData.longitude != null ? updateData.longitude : "");
+    formData2.append("address", updateData.address != null ? updateData.address : "");
+    formData2.append("draft", updateData.draft);
+    formData2.append("hide_time", updateData.hide);
+    formData2.append("future_shifts_edit", future > 0 ? 1 : 0);
+    formData2.append("offline", 1);
+    formData2.append("repeat", updateData.repeat);
+    if(updateData.rota_setting_id){
+      formData2.append("rota_setting_id", updateData.rota_setting_id);
+
+    }
     //update
     let draftUrl = `${baseUrl}/mgmt/draft-rota-shifts/${updateData.id}?_method=PUT`;
     fetch(draftUrl, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
+        // "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
-      body: JSON.stringify(updateData.full_day == "1" ? data2 : data),
+      body:updateData.full_day == "1" ? formData2 : formData,
     })
       .then((resp) => {
         resp.json().then(async (data) => {
@@ -1847,10 +1902,17 @@ const repeatArray=[
               const filterAlreadyExitItems = eventList.filter(
                 (shift) => !indexAyyyaOfIdz.includes(shift.id)
               );
-              const convertshifts = await dataConverterForClander(data.payload);
+              let convertshifts = await dataConverterForClander(data.payload);
               const updatedData=filterAlreadyExitItems.concat(convertshifts)
               const overLap = updatedData.filter((item) => item.is_overlapped);
               setOverLapShifts(overLap);
+              console.log(convertshifts,"here we go with convert shifts")
+              console.log(filterAlreadyExitItems.concat(convertshifts),"here we go with convert shifts=>>>>>>>>")
+              convertshifts = convertshifts.map((item) => ({
+                ...item,
+                start: new Date(item.date),
+                end: new Date(item.date),
+              }));
               setEventList(filterAlreadyExitItems.concat(convertshifts));
           setIsChange(true)
 
@@ -3267,6 +3329,8 @@ const repeatArray=[
     getRotaCalendar();
   };
   const findingLiveShiftInDraft=(shifts)=>{
+    console.log(shifts,"sajhdafs banjsaf=>>>>>>>>>>>>>>")
+    console.log(liveRotaSelectedShift,"sajhdafs banjsaf=>>>>>>>>>>>>>>")
     const result=shifts.find((item)=>{
       if(item.date==liveRotaSelectedShift.date && item.end_time==liveRotaSelectedShift.end_time &&  item.start_time==liveRotaSelectedShift.start_time &&  item.user_id==liveRotaSelectedShift.user_id ){
         return item
@@ -5238,6 +5302,7 @@ const repeatArray=[
       />
       <CustomModal open={custom} close={() => setCustom(false)} />
       <UpdateRecureModal
+      entireButton={false}
         singleUpdate={handleMove}
         updateOpen={reCureEditModal}
         updateClose={() =>{
@@ -5344,6 +5409,7 @@ const repeatArray=[
       />
 
 <UpdateRecureModal
+entireButton={true}
         singleUpdate={(future) => {
           if (rota?.is_draft == false) {
             moveAllShiftsToDraftOnly()
@@ -5351,7 +5417,7 @@ const repeatArray=[
                 if (success) {
                   const result = findingLiveShiftInDraft(success.shifts);
                   // saveEvent(future, result.id);
-                  setResultId(result.id)
+                  setResultId(result?.id)
                   setUpdateForFuture(future)
                   setEditDrawerModal(true)
                   setReCureEditModal2(false)
