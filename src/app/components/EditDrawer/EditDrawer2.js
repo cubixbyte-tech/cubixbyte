@@ -1352,7 +1352,11 @@ const EditDrawer2 = ({
                           disabledDate={disabledDate}
                           style={{ width: "100%" }}
                           onChange={(dd, fD) => {
-                            setEndDate(new Date(fD))
+                            
+                  
+                            console.log(moment(fD, "DD/MM/YYYY").toDate(),"here wedfsjdhsakdsad")
+                            
+                            setEndDate(moment(fD, "DD/MM/YYYY").toDate())
                             setEndRepeatDate(fD)}}
                           defaultValue={
                             endRepeatDate
