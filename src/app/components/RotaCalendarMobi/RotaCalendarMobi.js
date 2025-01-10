@@ -1768,6 +1768,7 @@ const repeatArray=[
   console.log(eventList,"here we go with convert shifts=>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>")
 
   const handleMove = async (future) => {
+    console.log(updateData,"what happining with repeat")
     let userId = [];
     userId.push(updateData.resource);
     const data = {
@@ -1821,7 +1822,7 @@ const repeatArray=[
     formData.append("hide_time", updateData.hide);
     formData.append("future_shifts_edit", future > 0 ? 1 : 0);
     formData.append("offline", 1);
-    formData.append("repeat", updateData.repeat);
+    formData.append("repeat", updateData.repeat_type);
     
     if(updateData.rota_setting_id){
       formData.append("rota_setting_id", updateData.rota_setting_id);
@@ -1873,7 +1874,7 @@ const repeatArray=[
     formData2.append("hide_time", updateData.hide);
     formData2.append("future_shifts_edit", future > 0 ? 1 : 0);
     formData2.append("offline", 1);
-    formData2.append("repeat", updateData.repeat);
+    formData2.append("repeat", updateData.repeat_type);
     if(updateData.rota_setting_id){
       formData2.append("rota_setting_id", updateData.rota_setting_id);
 
