@@ -546,9 +546,10 @@ const EditDrawer2 = ({
       .catch((err) => {});
   };
   const disabledDate = (current) => {
-    // Can not select days before today and today
-    return current && current < dayjs().startOf("day");
+    return current && current < (startDate && startDate > dayjs().startOf("day") ? startDate : dayjs().startOf("day"));
   };
+  
+  
   function formatDateEndRepeat(dateString) {
     if (!dateString) {
       return;
@@ -648,7 +649,9 @@ const EditDrawer2 = ({
     // };
     const formData = new FormData();
 
-    formData.append("user_ids[]", arr);
+    arr.forEach(userId => {
+      formData.append("user_ids[]", userId);
+  });
     formData.append(
       "start_date",
       future == 0 || future == 1 ? formatedSelectedDate : object.start_date_range
@@ -721,7 +724,9 @@ const EditDrawer2 = ({
 
     const formData2 = new FormData();
 
-    formData2.append("user_ids[]", arr);
+    formData2.forEach(userId => {
+      formData.append("user_ids[]", userId);
+  });
     formData2.append(
       "start_date",
       future == 0 || future == 1 ? formatedSelectedDate : formatStartDate
