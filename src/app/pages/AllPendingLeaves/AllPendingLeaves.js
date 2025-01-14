@@ -24,6 +24,7 @@ import { SendNotifaction } from "../../../services/SendNotifaction";
 import { useSelector } from "react-redux";
 import NoPermission from "../../components/NoPermission/NoPermission";
 import { PremissionChecker } from "../../../services/PremissionChecker";
+import moment from "moment";
 
 
 
@@ -377,6 +378,36 @@ export default function AllPendingLeaves({ reloader,isDashboard=false,modelAppro
   const rowClasses = (row, rowIndex) => {
     return rowIndex % 2 === 0 ? 'light-row-pending' : '';
   };
+
+  
+      function calculateWorkingDays(startDateStr, endDateStr, workPattern,leavePattern) {
+     
+          const startDate = moment(startDateStr);
+          const endDate = moment(endDateStr);
+          const workingDaysArray = [];
+      
+          let currentDate = startDate.clone();
+          while (currentDate.isSameOrBefore(endDate, 'day')) {
+            console.log("is this working??")
+              const dayName = currentDate.format('dddd').toLowerCase();
+              const workingDayValue = workPattern[dayName] && leavePattern[dayName] ? 1 : 0;
+              workingDaysArray.push({ day: currentDate.format('YYYY-MM-DD'), duration: "3", working_day: workingDayValue });
+              currentDate.add(1, 'day');
+          }
+         console.log(workingDaysArray,"what happening")
+          return workingDaysArray;
+      }
+
+      const getRequestedTimeOFf=(start,end,work_pattern,leave_pattern)=>{
+        if(!work_pattern || !leave_pattern){
+          return
+        }
+        const leaveDuration = calculateWorkingDays(start, end, work_pattern,leave_pattern);
+        console.log(leaveDuration,"this is the resultant")
+      const filteredData=  leaveDuration.filter((lev)=>lev.working_day=="1")
+      console.log(filteredData,"ffabsha")
+      return filteredData.length
+      }
   return (
     <>
       {loading ? <LinearProgress /> : null}
@@ -505,7 +536,7 @@ export default function AllPendingLeaves({ reloader,isDashboard=false,modelAppro
               <b>Paid</b>
             </div>
             <div className="col-md-6">
-              {selectedObj.paid ? 'Yes' : 'No'}
+              {selectedObj?.type?.paid ? 'Yes' : 'No'}
             </div>
             <div className="col-md-6">
               <b>Start Date</b>
@@ -518,6 +549,12 @@ export default function AllPendingLeaves({ reloader,isDashboard=false,modelAppro
             </div>
             <div className="col-md-6">
               {selectedObj?.end_date}
+            </div>
+            <div className="col-md-6">
+              <b>Requested Time Off</b>
+            </div>
+            <div className="col-md-6">
+              {selectedObj && getRequestedTimeOFf(moment(selectedObj?.start_date, 'DD/MM/YYYY').format('YYYY-MM-DD'),moment(selectedObj?.end_date, 'DD/MM/YYYY').format('YYYY-MM-DD'),selectedObj?.user?.work_pattern,selectedObj?.user?.leave_pattern)}
             </div>
           </div>
         </Modal.Body>

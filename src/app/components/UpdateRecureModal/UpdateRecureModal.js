@@ -53,11 +53,11 @@ const classes = useStyles();
           :
           <>
                <div>
-           <button onClick={()=>singleUpdate(0)} className='deleteRecureButton text-primary'>Save For This Shift Only</button>
+           <button onClick={()=>singleUpdate(0)} className='deleteRecureButton text-primary'>Update For This Shift Only</button>
            </div>
            <div>
-           <button onClick={()=>singleUpdate(1)} className='deleteRecureButton text-primary'>Save For Future Shifts</button>
-        {entireButton &&   <button onClick={()=>singleUpdate(2)} className='deleteRecureButton text-primary'>Save For Entire Shifts</button>}
+           <button onClick={()=>singleUpdate(1)} className='deleteRecureButton text-primary'>Update For Future Shifts</button>
+        {entireButton &&   <button onClick={()=>singleUpdate(2)} className='deleteRecureButton text-primary'>Update For Entire Shifts</button>}
            </div>
           </>  
           }

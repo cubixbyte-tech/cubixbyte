@@ -1,4 +1,11 @@
-import { Card, CardContent, Paper, TextField } from "@material-ui/core";
+import {
+  Card,
+  CardContent,
+  MenuItem,
+  Paper,
+  Select,
+  TextField,
+} from "@material-ui/core";
 import React, { useEffect, useState } from "react";
 import moment from "moment";
 import "./allholidays.css";
@@ -66,7 +73,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
   const [oldDate, setOldDate] = useState("");
   const [selectedObj, setSelectedObj] = useState(null);
   const [confirmModel, setconfirmModel] = useState(false);
-  const [modelApprove,setModalApprove]=useState(false)
+  const [modelApprove, setModalApprove] = useState(false);
   const [notiUser, setNotiUser] = useState();
   useEffect(() => {
     getAllBrands();
@@ -170,12 +177,12 @@ const AllHolidays = ({ groupsId, trigger }) => {
   }, [groupsId, trigger]);
 
   const getLeavesTypes = () => {
-    fetch(`${baseUrl}/mgmt/leave-types`,{
-            method: "GET",
-            method: "GET",
-            headers: {
-              Authorization: `Bearer ${authtoken}`,
-            },
+    fetch(`${baseUrl}/mgmt/leave-types`, {
+      method: "GET",
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${authtoken}`,
+      },
     })
       .then((res) => res.json())
       .then((data) => {
@@ -691,7 +698,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
 
           if (res.metadata) {
             if (res.metadata.success) {
-              setModalApprove(!modelApprove)
+              setModalApprove(!modelApprove);
               toast.success(res.metadata.message);
               reloader();
               const extraData = {
@@ -747,24 +754,94 @@ const AllHolidays = ({ groupsId, trigger }) => {
   }
   function extractDate(dateTimeString) {
     var dateTime = new Date(dateTimeString);
-    
+
     var year = dateTime.getFullYear();
-    var month = ("0" + (dateTime.getMonth() + 1)).slice(-2); 
+    var month = ("0" + (dateTime.getMonth() + 1)).slice(-2);
     var day = ("0" + dateTime.getDate()).slice(-2);
     var date = year + "-" + month + "-" + day;
     return date;
-}
-function isCurrentDate(dateString) {
-  const today = new Date();
-  const inputDate = new Date(dateString);
-  if (today.getFullYear() === inputDate.getFullYear() &&
-      today.getMonth() === inputDate.getMonth() &&
-      today.getDate() === inputDate.getDate()) {
-      return true;
-  } else {
-      return false;
   }
-}
+  function isCurrentDate(dateString) {
+    const today = new Date();
+    const inputDate = new Date(dateString);
+    if (
+      today.getFullYear() === inputDate.getFullYear() &&
+      today.getMonth() === inputDate.getMonth() &&
+      today.getDate() === inputDate.getDate()
+    ) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+  const getMonthName = (monthIndex) => {
+    const monthNames = [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December",
+    ];
+    return monthNames[monthIndex];
+  };
+  const getMonthName2 = (monthName) => {
+    const monthNames = [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December",
+    ];
+    return monthNames.findIndex(
+      (name) => name.toLowerCase() === monthName.toLowerCase()
+    );
+  };
+
+
+   
+        function calculateWorkingDays(startDateStr, endDateStr, workPattern,leavePattern) {
+       
+            const startDate = moment(startDateStr);
+            const endDate = moment(endDateStr);
+            const workingDaysArray = [];
+        
+            let currentDate = startDate.clone();
+            while (currentDate.isSameOrBefore(endDate, 'day')) {
+              console.log("is this working??")
+                const dayName = currentDate.format('dddd').toLowerCase();
+                const workingDayValue = workPattern[dayName] && leavePattern[dayName] ? 1 : 0;
+                workingDaysArray.push({ day: currentDate.format('YYYY-MM-DD'), duration: "3", working_day: workingDayValue });
+                currentDate.add(1, 'day');
+            }
+           console.log(workingDaysArray,"what happening")
+            return workingDaysArray;
+        }
+  
+        const getRequestedTimeOFf=(start,end,work_pattern,leave_pattern)=>{
+          if(!work_pattern || !leave_pattern){
+            return
+          }
+          const leaveDuration = calculateWorkingDays(start, end, work_pattern,leave_pattern);
+          console.log(leaveDuration,"this is the resultant")
+        const filteredData=  leaveDuration.filter((lev)=>lev.working_day=="1")
+        console.log(filteredData,"ffabsha")
+        return filteredData.length
+        }
+
   return (
     <>
       <div className="row">
@@ -793,7 +870,6 @@ function isCurrentDate(dateString) {
                             console.log("date===>", dateee);
                             let year = new Date(dateee).getFullYear();
                             let month = new Date(dateee).getMonth();
-
                             const date = new Date(year, month, 1);
                             // get Data from api
 
@@ -843,7 +919,7 @@ function isCurrentDate(dateString) {
                         />
                       </div>
                       <div className="col-md-6">
-                        <DatePicker
+                        {/* <DatePicker
                           views={["month"]}
                           label="Month"
                           // minDate={new Date("2012-03-01")}
@@ -901,7 +977,102 @@ function isCurrentDate(dateString) {
                           renderInput={(params) => (
                             <TextField {...params} helperText={null} />
                           )}
-                        />
+                        /> */}
+                        <div>
+                          <label
+                            style={{
+                              fontSize: "10px",
+                              color: "gray",
+                              position: "absolute",
+                            }}
+                          >
+                            Month
+                          </label>
+                        </div>
+                        {value && (
+                          <Select
+                            value={getMonthName(value.getMonth())}
+                            onChange={(event) => {
+                              const selectedMonth = event.target.value;
+                              let monthIndex=getMonthName2(selectedMonth)
+                              console.log(monthIndex,"getting month index??")
+                              const makingDate = new Date(value.getFullYear(), monthIndex, 1);
+                              let dateee =makingDate;
+                              setValue(dateee);
+                              console.log("date===>", dateee);
+                              let year = new Date(dateee).getFullYear();
+                              let month = new Date(dateee).getMonth();
+
+                              const date = new Date(year, month, 1);
+                              // get Data from api
+
+                              let d = new Date(dateee);
+                              var curr_moth = ("0" + (d.getMonth() + 1)).slice(
+                                -2
+                              );
+                              var curr_date = ("0" + d.getDate()).slice(-2);
+                              let ddd = `${new Date(
+                                d
+                              ).getFullYear()}-${curr_moth}-${curr_date}`;
+
+                              // let url = `${baseUrl}/mgmt/leave-calendar`;
+
+                              let url2 = `${baseUrl}/mgmt/leave-calendar`;
+                              let url = `${baseUrl}/mgmt/leave-group/${groupsId}/leave-calendar`;
+                              if (groupsId == "") {
+                              } else if (groupsId == null) {
+                                setOldLink(url2);
+                                getHolidaysCalendar(ddd, url2);
+                              } else {
+                                setOldLink(url);
+                                getHolidaysCalendar(ddd, url);
+                              }
+                              // setOldLink(url);
+                              setOldDate(ddd);
+                              // getHolidaysCalendar(ddd, url);
+
+                              const dates = [];
+
+                              while (date.getMonth() === month) {
+                                dates.push({
+                                  date: new Date(date).getDate(),
+                                  day: moment(date).format("dd"),
+                                  leave: 0,
+                                  fulldate: moment(date).format("YYYY-MM-DD"),
+                                });
+                                date.setDate(date.getDate() + 1);
+                              }
+
+                              console.log("arrayyyy ===>", dates);
+                              setGetDays(dates);
+                            }}
+                            // onChange={handleMonthChange}
+                            displayEmpty
+                            style={{ width: 200, marginTop: "16px" }}
+                          >
+                            <MenuItem value="" disabled>
+                              Select Month
+                            </MenuItem>
+                            {[
+                              "January",
+                              "February",
+                              "March",
+                              "April",
+                              "May",
+                              "June",
+                              "July",
+                              "August",
+                              "September",
+                              "October",
+                              "November",
+                              "December",
+                            ].map((month, index) => (
+                              <MenuItem key={index} value={month}>
+                                {month}
+                              </MenuItem>
+                            ))}
+                          </Select>
+                        )}
                       </div>
                     </div>
                   </MuiPickersUtilsProvider>
@@ -1028,7 +1199,13 @@ function isCurrentDate(dateString) {
                   {getDays.map((dayo, i) => (
                     <div
                       onClick={() => onDayClick(dayo, i)}
-                      style={{ cursor: "pointer", backgroundColor:isCurrentDate(dayo.fulldate) ? "black" : "",color:isCurrentDate(dayo.fulldate) ? "white" : "" }}
+                      style={{
+                        cursor: "pointer",
+                        backgroundColor: isCurrentDate(dayo.fulldate)
+                          ? "black"
+                          : "",
+                        color: isCurrentDate(dayo.fulldate) ? "white" : "",
+                      }}
                       className={`box ${
                         dayo.fulldate == selectedId ? "boxOuter" : ""
                       }`}
@@ -1150,18 +1327,19 @@ function isCurrentDate(dateString) {
             </Paper>
           ) : (
             <Paper
-            style={{
-              marginTop: "10px",
-              marginBottom: "10px",
-              padding: "15px",
-            }}
-            className="notPermission">
+              style={{
+                marginTop: "10px",
+                marginBottom: "10px",
+                padding: "15px",
+              }}
+              className="notPermission"
+            >
               <Empty description="Do not have permission" />
             </Paper>
           )}
         </div>
         <div className="col-md-3">
-          <AllPendingLeaves reloader={reloader} modelApprove={modelApprove}/>
+          <AllPendingLeaves reloader={reloader} modelApprove={modelApprove} />
         </div>
       </div>
       <Drawer
@@ -1287,7 +1465,7 @@ function isCurrentDate(dateString) {
         </div>
       </Drawer>
       <Modal show={confirmModel} centered animation>
-        {console.log(selectedObj,"fghjfgsdjfh")}
+        {console.log(selectedObj, "fghjfgsdjfh")}
         <Modal.Header>
           <Modal.Title>
             Are you sure you want to approve this leave?
@@ -1304,22 +1482,31 @@ function isCurrentDate(dateString) {
               <b>Date</b>
             </div>
             <div className="col-md-6">{selectedObj?.day}</div>
-           {isDurationGreaterThanOneDay(extractDate(selectedObj?.leave_application?.start_date),extractDate(selectedObj?.leave_application?.end_date)) && 
-           <>
-            <div className="col-md-6">
-              <b>Starting Date</b>
-            </div>
-            <div className="col-md-6">
-              {extractDate(selectedObj?.leave_application?.start_date)}
-            </div>
-            <div className="col-md-6">
-              <b>End Date</b>
-            </div>
-            <div className="col-md-6">
-              {extractDate(selectedObj?.leave_application?.end_date)}
-            </div>
-           </>
-          }
+            {isDurationGreaterThanOneDay(
+              extractDate(selectedObj?.leave_application?.start_date),
+              extractDate(selectedObj?.leave_application?.end_date)
+            ) && (
+              <>
+                <div className="col-md-6">
+                  <b>Starting Date</b>
+                </div>
+                <div className="col-md-6">
+                  {extractDate(selectedObj?.leave_application?.start_date)}
+                </div>
+                <div className="col-md-6">
+                  <b>End Date</b>
+                </div>
+                <div className="col-md-6">
+                  {extractDate(selectedObj?.leave_application?.end_date)}
+                </div>
+                  <div className="col-md-6">
+                              <b>Requested Time Off</b>
+                            </div>
+                            <div className="col-md-6">
+                              {selectedObj && getRequestedTimeOFf(selectedObj?.leave_application?.start_date,selectedObj?.leave_application?.end_date,notiUser?.work_pattern,notiUser?.leave_pattern)}
+                            </div>
+              </>
+            )}
           </div>
         </Modal.Body>
         <Modal.Footer>
@@ -1329,24 +1516,24 @@ function isCurrentDate(dateString) {
           >
             Cancel
           </button>
-  {  PremissionChecker(user, "leave_application.action") &&
-  <>
-    <button
-            disabled={actionsLoading}
-            onClick={() => onStatusChange(2)}
-            className="btn btn-primary"
-          >
-            Approve
-          </button>
-          <button
-            disabled={actionsLoading}
-            onClick={() => onStatusChange(3)}
-            className="btn btn-danger"
-          >
-            Reject
-          </button>
-  </>
-}
+          {PremissionChecker(user, "leave_application.action") && (
+            <>
+              <button
+                disabled={actionsLoading}
+                onClick={() => onStatusChange(2)}
+                className="btn btn-primary"
+              >
+                Approve
+              </button>
+              <button
+                disabled={actionsLoading}
+                onClick={() => onStatusChange(3)}
+                className="btn btn-danger"
+              >
+                Reject
+              </button>
+            </>
+          )}
         </Modal.Footer>
       </Modal>
     </>
