@@ -1500,7 +1500,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
                   {extractDate(selectedObj?.leave_application?.end_date)}
                 </div>
                   <div className="col-md-6">
-                              <b>Requested Time Off</b>
+                              <b>Days requested</b>
                             </div>
                             <div className="col-md-6">
                               {selectedObj && getRequestedTimeOFf(selectedObj?.leave_application?.start_date,selectedObj?.leave_application?.end_date,notiUser?.work_pattern,notiUser?.leave_pattern)}

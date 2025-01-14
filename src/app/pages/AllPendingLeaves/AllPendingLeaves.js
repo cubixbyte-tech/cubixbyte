@@ -551,7 +551,7 @@ export default function AllPendingLeaves({ reloader,isDashboard=false,modelAppro
               {selectedObj?.end_date}
             </div>
             <div className="col-md-6">
-              <b>Requested Time Off</b>
+            <b>Days requested</b>
             </div>
             <div className="col-md-6">
               {selectedObj && getRequestedTimeOFf(moment(selectedObj?.start_date, 'DD/MM/YYYY').format('YYYY-MM-DD'),moment(selectedObj?.end_date, 'DD/MM/YYYY').format('YYYY-MM-DD'),selectedObj?.user?.work_pattern,selectedObj?.user?.leave_pattern)}
