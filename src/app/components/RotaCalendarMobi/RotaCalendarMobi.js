@@ -1187,9 +1187,7 @@ const repeatArray=[
     setAddLoading(true);
 
     const data = {
-      // user_id: selectedResource,
       title: selectedOption == "Other" ? title : selectedOption,
-      // date: formatedDate,
       start_date_range:formatStartDate,
       end_date_range:formatEndDate,
       start_date: formatStartDate || "",
@@ -1221,6 +1219,45 @@ const repeatArray=[
       rota_setting_id: rotaSettingId,
     };
 
+    const formData = new FormData();
+
+formData.append('title', selectedOption == "Other" ? title : selectedOption);
+formData.append('start_date_range', formatStartDate);
+formData.append('end_date_range', formatEndDate);
+formData.append('start_date', formatStartDate || "");
+formData.append('end_date', formatEndDate || "");
+formData.append('full_day', 0);
+formData.append('start_time', startTime.value);
+formData.append('end_time', !isfullDay && endTime?.value ? endTime.value : "");
+formData.append('color', color);
+formData.append('geo_fence', isGeoFence ? 1 : 0);
+formData.append('latitude', isGeoFence ? latitude : '');
+formData.append('longitude', isGeoFence ? longitude : '');
+formData.append('address', isGeoFence ? address : '');
+formData.append('draft', draft ? 1 : 0);
+selectedUsers.map((item,i)=>{
+  formData.append(`user_ids[${[i]}]`, item);
+})
+formData.append('repeat', repeat);
+formData.append(
+  'is_never',
+  repeat == "never" ? false : endRepeat ? false : true
+);
+formData.append(
+  'repeat_end_date',
+  repeat == "never"
+    ? ""
+    : endRepeat
+    ? formatDateEndRepeat(endRepeatDate)
+    : next7ear
+);
+formData.append('hide_time', 0);
+formData.append('offline', 0);
+if(rotaSettingId){
+  formData.append('rota_setting_id', rotaSettingId);
+}
+
+
     let s = `${new Date(startTime).getHours()}:${new Date(
       startTime
     ).getMinutes()}:${new Date(startTime).getSeconds()}`;
@@ -1228,40 +1265,77 @@ const repeatArray=[
       endTime
     ).getMinutes()}:${new Date(endTime).getSeconds()}`;
 
-    const data2 = {
-      // user_id: selectedResource,
-      title: selectedOption == "Other" ? title : selectedOption,
-      start_date_range:formatStartDate,
-      end_date_range:formatEndDate,
-      start_date: formatStartDate || "",
-      end_date: formatEndDate || "",
-      full_day: 1,
-      color: color,
-      geo_fence: isGeoFence ? 1 : 0,
-      latitude: isGeoFence ? latitude : null,
-      longitude: isGeoFence ? longitude : null,
-      address: isGeoFence ? address : null,
-      draft: draft ? 1 : 0,
-      start_time: startTime.value,
-      user_ids: selectedUsers,
-      repeat: repeat,
-      is_never: repeat == "never"
-      ? false
-      : endRepeat
-      ? false
-      : true,
-      repeat_end_date:
-        repeat == "never"
-          ? ""
-          : endRepeat
-          ? formatDateEndRepeat(endRepeatDate)
-          : next7ear,
-      hide_time: 0,
-      offline: false,
-      rota_setting_id: rotaSettingId,
+    // const data2 = {
+    //   title: selectedOption == "Other" ? title : selectedOption,
+    //   start_date_range:formatStartDate,
+    //   end_date_range:formatEndDate,
+    //   start_date: formatStartDate || "",
+    //   end_date: formatEndDate || "",
+    //   full_day: 1,
+    //   color: color,
+    //   geo_fence: isGeoFence ? 1 : 0,
+    //   latitude: isGeoFence ? latitude : null,
+    //   longitude: isGeoFence ? longitude : null,
+    //   address: isGeoFence ? address : null,
+    //   draft: draft ? 1 : 0,
+    //   start_time: startTime.value,
+    //   user_ids: selectedUsers,
+    //   repeat: repeat,
+    //   is_never: repeat == "never"
+    //   ? false
+    //   : endRepeat
+    //   ? false
+    //   : true,
+    //   repeat_end_date:
+    //     repeat == "never"
+    //       ? ""
+    //       : endRepeat
+    //       ? formatDateEndRepeat(endRepeatDate)
+    //       : next7ear,
+    //   hide_time: 0,
+    //   offline: false,
+    //   rota_setting_id: rotaSettingId,
+    // };
 
-      // end_time: !isfullDay && endTime
-    };
+
+    const formData2 = new FormData();
+
+formData2.append('title', selectedOption == "Other" ? title : selectedOption);
+formData2.append('start_date_range', formatStartDate);
+formData2.append('end_date_range', formatEndDate);
+formData2.append('start_date', formatStartDate || "");
+formData2.append('end_date', formatEndDate || "");
+formData2.append('full_day', 1);
+formData2.append('color', color);
+formData2.append('geo_fence', isGeoFence ? 1 : 0);
+formData2.append('latitude', isGeoFence ? latitude : '');
+formData2.append('longitude', isGeoFence ? longitude : '');
+formData2.append('address', isGeoFence ? address : '');
+formData2.append('draft', draft ? 1 : 0);
+formData2.append('start_time', startTime.value);
+selectedUsers.map((item,i)=>{
+  formData2.append(`user_ids[${[i]}]`, item);
+})
+formData2.append('repeat', repeat);
+formData2.append(
+  'is_never',
+  repeat == "never" ? false : endRepeat ? false : true
+);
+formData2.append(
+  'repeat_end_date',
+  repeat == "never"
+    ? ""
+    : endRepeat
+    ? formatDateEndRepeat(endRepeatDate)
+    : next7ear
+);
+formData2.append('hide_time', 0);
+formData2.append('offline', 0);
+if(rotaSettingId){
+  formData2.append('rota_setting_id', rotaSettingId);
+}
+
+
 
     let url = `${baseUrl}/mgmt/rotas/${rotaId}/rota-shifts`;
     let draftUrl = `${baseUrl}/mgmt/rotas/${rotaId}/draft-rota-shifts`;
@@ -1269,10 +1343,11 @@ const repeatArray=[
     fetch(isDraft ? draftUrl : url, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
+        // "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
-      body: isfullDay ? JSON.stringify(data2) : JSON.stringify(data),
+      // body: isfullDay ? JSON.stringify(data2) : JSON.stringify(data),
+      body: isfullDay ? formData2 : formData,
     })
       .then((res) => res.json())
       .then((data) => {
