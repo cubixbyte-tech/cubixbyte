@@ -877,11 +877,16 @@ const EditDrawer2 = ({
     // const user_ids=[object.user_id]
 
     let draftUrl = `mgmt/delete-future-draft-shifts/${object.id}`;
+   const formData=new FormData()
+    formData.append('user_ids[0]',object.user_id)
     fetch(`${baseUrl}/${draftUrl}`, {
       method: "POST",
       headers: {
+        // "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
+      // body:JSON.stringify({user_ids:[id !=undefined ? [userId] :liveRotaSelectedShift.user_id]}),
+      body:formData,
     })
       .then((res) => res.json())
       .then((data) => {
