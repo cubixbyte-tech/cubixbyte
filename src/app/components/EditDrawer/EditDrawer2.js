@@ -848,12 +848,11 @@ const EditDrawer2 = ({
     const draftUrl = `mgmt/draft-rota-shifts/${object.id}`;
 
     fetch(`${baseUrl}/${draftUrl}`, {
-      method: "POST",
+      method: "DELETE",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
-      body: JSON.stringify({ user_ids: [object.user_id] }),
     })
       .then((res) => res.json())
       .then((data) => {
