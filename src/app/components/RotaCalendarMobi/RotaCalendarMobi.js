@@ -1803,8 +1803,9 @@ const repeatArray=[
       // user_ids: userId
     };
     const formData = new FormData();
-
-    formData.append("user_ids[]", updateData.resource); // Assuming `resource` is a single value
+    formData.append(`user_ids[0]`, updateData.resource);
+    
+    // formData.append("user_ids[]", updateData.resource); // Assuming `resource` is a single value
     formData.append("title", updateData.title);
     formData.append("date", formetTime(updateData.end));
     formData.append("move_shift", "1");
@@ -1822,7 +1823,7 @@ const repeatArray=[
     formData.append("hide_time", updateData.hide);
     formData.append("future_shifts_edit", future > 0 ? 1 : 0);
     formData.append("offline", 1);
-    formData.append("repeat", updateData.repeat_type);
+    formData.append("repeat", future==0 ? 'never' : updateData.repeat_type);
     
     if(updateData.rota_setting_id){
       formData.append("rota_setting_id", updateData.rota_setting_id);
@@ -1858,8 +1859,8 @@ const repeatArray=[
       // user_ids: userId
     };
     const formData2 = new FormData();
-
-    formData2.append("user_ids[]", updateData.resource); // Assuming `resource` is a single value
+    formData2.append(`user_ids[0]`, updateData.resource);
+    // formData2.append("user_ids[]", updateData.resource); 
     formData2.append("title", updateData.title);
     formData2.append("date", formetTime(updateData.end));
     formData2.append("move_shift", "1");
@@ -1874,7 +1875,7 @@ const repeatArray=[
     formData2.append("hide_time", updateData.hide);
     formData2.append("future_shifts_edit", future > 0 ? 1 : 0);
     formData2.append("offline", 1);
-    formData2.append("repeat", updateData.repeat_type);
+    formData2.append("repeat",future==0 ? 'never' : updateData.repeat_type);
     if(updateData.rota_setting_id){
       formData2.append("rota_setting_id", updateData.rota_setting_id);
 
