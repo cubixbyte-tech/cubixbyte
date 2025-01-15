@@ -2289,13 +2289,16 @@ const repeatArray=[
     const url = `mgmt/delete-future-shifts/${id !=undefined ? id : liveRotaSelectedShift.id}`;
     const draftUrl = `mgmt/delete-future-draft-shifts/${id !=undefined ? id : liveRotaSelectedShift.id}`;
     setAddLoading(true);
+    const formData=new FormData()
+    formData.append('user_ids[0]',id !=undefined ? [userId] :liveRotaSelectedShift.user_id)
     fetch(`${baseUrl}/${isDraft ? draftUrl : url}`, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
+        // "Content-Type": "application/json",
         Authorization: `Bearer ${authtoken}`,
       },
-      body:JSON.stringify({user_ids:[id !=undefined ? [userId] :liveRotaSelectedShift.user_id]}),
+      // body:JSON.stringify({user_ids:[id !=undefined ? [userId] :liveRotaSelectedShift.user_id]}),
+      body:formData,
     })
       .then((res) => res.json())
       .then((data) => {
