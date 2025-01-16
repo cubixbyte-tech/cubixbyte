@@ -649,9 +649,9 @@ const EditDrawer2 = ({
     //   rota_setting_id: rotaSettingId,
     // };
     const formData = new FormData();
-
-    arr.forEach(userId => {
-      formData.append("user_ids[]", userId);
+console.log(arr,"what happened")
+    arr.map((userId,index) => {
+      formData.append(`user_ids[${index}]`, userId);
   });
     formData.append(
       "start_date",
@@ -725,8 +725,8 @@ const EditDrawer2 = ({
 
     const formData2 = new FormData();
 
-    formData2.forEach(userId => {
-      formData.append("user_ids[]", userId);
+    arr.map((userId,index) => {
+      formData2.append(`user_ids[${index}]`, userId);
   });
     formData2.append(
       "start_date",
