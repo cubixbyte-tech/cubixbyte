@@ -535,9 +535,10 @@ const EditDrawer2 = ({
         data.payload.forEach((item, index) => {
           tempArray.push({
             label: `${item.first_name} ${item.last_name}`,
-            value: item.id,
+            value: item.id.toString(),
           });
         });
+        console.log(object.user_ids,"hello bunny bunny")
         const lastdata = tempArray.filter((item) =>
           object.user_ids.includes(item.value)
         );
