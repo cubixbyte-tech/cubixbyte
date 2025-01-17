@@ -4417,6 +4417,10 @@ if(rotaSettingId){
                 <div
                   onClick={() => {
                     if (!Oflinemode) {
+                      // if (isDateBeforeToday(new Date(eventdata.original.date))) {
+                      //   toast.error("You Cannot Edit Past Days Shift");
+                      //   return;
+                      // }
                       onEventClick(eventdata.original);
                     }
                   }}
@@ -4454,8 +4458,8 @@ if(rotaSettingId){
                       ? `${removeSeconds(
                           eventdata?.original?.start_time
                         )}-No End`
-                      : `${removeSeconds(eventdata?.start)}-${removeSeconds(
-                          eventdata.end
+                      : `${removeSeconds(eventdata?.original.start_time)}-${removeSeconds(
+                          eventdata?.original?.end_time
                         )}`}
                     {/* {eventdata?.original?.user_on_leave ? "(On Holiday)" : ""} */}
                   </p>
