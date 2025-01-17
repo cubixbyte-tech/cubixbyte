@@ -2055,6 +2055,7 @@ if(rotaSettingId){
       draft: some.draft,
       hide_time: some.hide,
       move_shift:1,
+      future_shifts_edit: 0,
       offline: true,
 
       ///onlyforAddd
