@@ -1937,6 +1937,8 @@ if(rotaSettingId){
     formData2.append(`user_ids[0]`, updateData.resource);
     // formData2.append("user_ids[]", updateData.resource); 
     formData2.append("title", updateData.title);
+    formData2.append("start_date", formetTime(updateData.end));
+     formData2.append("end_date", formetTime(updateData.end));
     formData2.append("date", formetTime(updateData.end));
     formData2.append("move_shift", "1");
     formData2.append("full_day", updateData.full_day);
