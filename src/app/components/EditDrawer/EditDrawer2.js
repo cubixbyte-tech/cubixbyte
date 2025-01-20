@@ -757,8 +757,8 @@ console.log(arr,"what happened")
     formData2.append("future_shifts_edit", future);
     formData2.append("start_time", startTime.value); // Uncommented, using `startTime.value`
     formData2.append("offline", 1);
-    formData.append("start_date_range", formatStartDate);
-    formData.append("end_date_range", formatEndDate);
+    formData2.append("start_date_range", formatStartDate);
+    formData2.append("end_date_range", formatEndDate);
     formData2.append("repeat", repeat);
     formData2.append(
       "repeat_end_date",
