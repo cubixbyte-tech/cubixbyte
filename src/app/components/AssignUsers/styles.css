@@ -1,0 +1,4 @@
+.rota-tabs-container > .active{
+    background-color: black !important;
+    color: white !important;
+}
