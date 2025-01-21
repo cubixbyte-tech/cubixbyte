@@ -16,6 +16,7 @@ import { toast } from 'react-hot-toast';
 import { useSelector } from 'react-redux';
 import { FaAngleDown } from "react-icons/fa";
 import {UserSwitchOutlined} from '@ant-design/icons'
+import AssignRotaUsers from '../AssignUsers/AssignRotaUsers';
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -84,10 +85,8 @@ const GroupCard = ({
               {/* <FaAngleDown
             onClick={() => setAssignModal(true)}
             /> */}
-            {assignModal? <AssignUsers
+            {assignModal? <AssignRotaUsers
                     permission={PremissionChecker(user, "rota.assign_user")}
-                    getassignUrl={`${baseUrl}/mgmt/rotas/${item.id}/assigned-users`}
-                    postassignUrl={`${baseUrl}/mgmt/rotas/${item.id}/assign-users`}
                     rotaId={item.id}
                     visible={assignModal}
                     setModalVisibility={(bol) => setAssignModal(bol)}
