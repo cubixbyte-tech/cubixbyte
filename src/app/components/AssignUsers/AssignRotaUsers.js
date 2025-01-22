@@ -519,7 +519,7 @@ const AssignRotaUsers = ({
                             <button onClick={() => setModalVisibility(false)} className='btn btn-danger'>Cancel</button>
                             {
                                 permission ?
-                                    <button disabled={loading} onClick={assignUsersToGroup} className='btn btn-primary'>Assign</button>
+                                    <button disabled={loading} onClick={assignUsersToGroup} className='btn btn-primary'>{currentState=='Assign Users' ? 'Assign' : 'Submit'}</button>
                                     :
                                     null
                             }

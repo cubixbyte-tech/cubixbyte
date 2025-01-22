@@ -78,6 +78,8 @@ import OverlapModal from "../OverlapModal/OverlapModal";
 import { IoIosUndo } from "react-icons/io";
 import ConfirmForRecurring from "../ConfirmModal/ConfirmForRecurring";
 import EditDrawer2 from "../EditDrawer/EditDrawer2";
+import AssignRotaUsers from "../AssignUsers/AssignRotaUsers";
+import {UserSwitchOutlined} from '@ant-design/icons'
 const { Option } = AntSelect;
 const { TextArea } = Input;
 const { RangePicker } = DatePicker;
@@ -171,6 +173,8 @@ function RotaCalendarMobi({ rotaId, rota, refectchRota }) {
   const [moveDraftModal, setMoveDraftModal] = useState(false);
   const [moveDraftModalLoading, setMoveDraftModalLoading] = useState(false);
   const [moveDraftToLiveModal, setMoveDraftToLiveModal] = useState(false);
+      const [assignModal, setAssignModal] = useState(false)
+  
   const [
     moveDraftToLiveModalLoading,
     setMoveDraftToLiveModalLoading,
@@ -4210,6 +4214,17 @@ if(rotaSettingId){
               />
             </span>
           </a>}
+        { PremissionChecker(user, "rota.assign_user") &&  <a
+            style={{ marginTop: "25px" }}
+            className="btn btn-icon btn-light btn-hover-warning text-warning btn-sm mx-3"
+            onClick={() => setAssignModal(true)} 
+          >
+            <span className="svg-icon svg-icon-md svg-icon-warning">
+            <UserSwitchOutlined/>
+            </span>
+          </a>}
+
+
         </div>
       </div>
 
@@ -5524,6 +5539,14 @@ entireButton={true}
         updateOpen={reCureEditModal2}
         updateClose={() => setReCureEditModal2(false)}
       />
+           {assignModal? <AssignRotaUsers
+                    permission={PremissionChecker(user, "rota.assign_user")}
+                    rotaId={rotaId}
+                    visible={assignModal}
+                    setModalVisibility={(bol) => setAssignModal(bol)}
+                    refresh={() => getRotaCalendar()}
+
+                />:''}
     </div>
   );
 }
