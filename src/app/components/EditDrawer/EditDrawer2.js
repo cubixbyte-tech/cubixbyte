@@ -606,6 +606,9 @@ const EditDrawer2 = ({
         return toast.error("Please Select Location");
       }
     }
+    if(!repeat){
+      return toast.error("Please Select Repeat");
+    }
     console.log(repeat,"here is the repeat")
     setAddLoading(true);
     // let stime = `${new Date(startTime).getHours()}:${new Date(startTime).getMinutes()}:${new Date(startTime).getSeconds()}`
@@ -1117,7 +1120,7 @@ console.log(arr,"what happened")
                 <div className="d-flex align-items-center col-md-8">
                   {startDate != "Invalid Date" && future == 2 && (
                     <RsuitePicker
-                      // disabledDate={beforeToday()}
+                      disabledDate={beforeToday()}
                       value={[startDate, endDate]}
                       onChange={handlePickerChange}
                       defaultValue={[startDate, endDate]}
