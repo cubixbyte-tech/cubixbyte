@@ -656,15 +656,15 @@ console.log(arr,"what happened")
   });
     formData.append(
       "start_date",
-      future == 0 || future == 1 ? formatedSelectedDate : object.date
+      future == 0 || future == 1 ? formatedSelectedDate : formatStartDate
     );
     formData.append(
       "end_date",
-      future == 0 || future == 1 ? formatedSelectedDate : object.date
+      future == 0 || future == 1 ? formatedSelectedDate : formatEndDate
     );
     formData.append(
       "date",
-      future == 0  || future == 1 ? formatedSelectedDate : object.date
+      future == 0  || future == 1 ? formatedSelectedDate : formatStartDate
     );
     formData.append(
       "title",
@@ -731,15 +731,15 @@ console.log(arr,"what happened")
   });
     formData2.append(
       "start_date",
-      future == 0 || future == 1 ? formatedSelectedDate : object.date
+      future == 0 || future == 1 ? formatedSelectedDate : formatStartDate
     );
     formData2.append(
       "end_date",
-      future == 0 || future == 1 ? formatedSelectedDate : object.date
+      future == 0 || future == 1 ? formatedSelectedDate : formatEndDate
     );
     formData2.append(
       "date",
-      future == 0  || future == 1 ? formatedSelectedDate : object.date
+      future == 0  || future == 1 ? formatedSelectedDate : formatStartDate
     );
     formData2.append(
       "title",
