@@ -878,10 +878,13 @@ console.log(arr,"what happened")
     setAddLoading(true);
     // let url = `mgmt/delete-future-shifts/${object.id}`;
     // const user_ids=[object.user_id]
-
+    let arr = [];
+    selectedUsers.map((item) => arr.push(item.value || item));
     let draftUrl = `mgmt/delete-future-draft-shifts/${object.id}`;
    const formData=new FormData()
-    formData.append('user_ids[0]',object.user_id)
+   arr.map((userId,index) => {
+    formData.append(`user_ids[${index}]`, userId);
+});
     fetch(`${baseUrl}/${draftUrl}`, {
       method: "POST",
       headers: {
@@ -1556,13 +1559,15 @@ console.log(arr,"what happened")
             moveAllShiftsToDraftOnly()
               .then((success) => {
                 if (success) {
-                  removeEvent();
+                  removeFutureShift()
+                  // removeEvent();
                 } else {
                 }
               })
               .catch((error) => {});
           } else {
-            removeEvent();
+            removeFutureShift()
+            // removeEvent();
           }
         }}
         open={reCureDeleteModal}

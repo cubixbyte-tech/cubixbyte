@@ -2062,6 +2062,7 @@ if(rotaSettingId){
       hide_time: some.hide,
       move_shift:1,
       future_shifts_edit: 0,
+      repeat:'never',
       offline: true,
 
       ///onlyforAddd
@@ -2084,6 +2085,7 @@ if(rotaSettingId){
       move_shift:1,
       future_shifts_edit: 0,
       offline: true,
+      repeat:'never'
       ///onlyforAddd
       // user_ids: userId
     };
