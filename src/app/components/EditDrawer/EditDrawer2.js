@@ -913,6 +913,49 @@ console.log(arr,"what happened")
       });
   };
 
+
+
+
+  const removeSingleShiftOfUsers = () => {
+    setAddLoading(true);
+    // let url = `mgmt/delete-future-shifts/${object.id}`;
+    // const user_ids=[object.user_id]
+    let arr = [];
+    selectedUsers.map((item) => arr.push(item.value || item));
+    let draftUrl = `mgmt/delete-single-draft-shifts/${object.id}`;
+   const formData=new FormData()
+   arr.map((userId,index) => {
+    formData.append(`user_ids[${index}]`, userId);
+});
+    fetch(`${baseUrl}/${draftUrl}`, {
+      method: "POST",
+      headers: {
+        // "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+      // body:JSON.stringify({user_ids:[id !=undefined ? [userId] :liveRotaSelectedShift.user_id]}),
+      body:formData,
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        setAddLoading(false);
+        if (data.metadata.success) {
+          toast.success(data.metadata.message);
+          setReCureDeleteModal(false);
+          hideDrawer();
+          reload();
+        } else if (!data.metadata.success) {
+          Object.values(data.metadata.message).map((msg) => {
+            toast.error(msg);
+          });
+        }
+      })
+      .catch(() => {
+        setAddLoading(false);
+      });
+  };
+
+
   const handleClose = () => {
     setReCureDeleteModal(false);
   };
@@ -1559,14 +1602,14 @@ console.log(arr,"what happened")
             moveAllShiftsToDraftOnly()
               .then((success) => {
                 if (success) {
-                  removeFutureShift()
+                  removeSingleShiftOfUsers()
                   // removeEvent();
                 } else {
                 }
               })
               .catch((error) => {});
           } else {
-            removeFutureShift()
+            removeSingleShiftOfUsers()
             // removeEvent();
           }
         }}
