@@ -36,7 +36,7 @@ import DeleteRecureModal from "../DeleteRecureModal/DeleteRecureModal";
 import DeleteShift from "../DeleteRecureModal/DeleteShift";
 import UpdateRecureModal from "../UpdateRecureModal/UpdateRecureModal";
 import { DateRangePicker as RsuitePicker } from "rsuite";
-import { addDays, isSameDay } from 'date-fns';
+import { addDays, isSameDay } from "date-fns";
 import { DatePicker as RsuitePickerDate } from "rsuite";
 const { TextArea } = Input;
 const { RangePicker } = DatePicker;
@@ -298,7 +298,9 @@ const EditDrawer2 = ({
     console.log(object.start_date_range, "jfkfhsdkfjsd");
     setStartDate(new Date(object.start_date_range));
     setEndDate(new Date(object.end_date_range));
-    setrepeatoptions(disableOptionsByGap(object.start_date_range, object.end_date_range));
+    setrepeatoptions(
+      disableOptionsByGap(object.start_date_range, object.end_date_range)
+    );
     // setStartDate(new Date(object.start));
     // setEndDate(new Date(object.end));
     setstartTime(filterStartTime);
@@ -343,7 +345,7 @@ const EditDrawer2 = ({
 
     getNext7Years(new Date(object.start));
 
-    if(future==0){
+    if (future == 0) {
       setEndRepeat(false);
       setRepeat("never");
       setRepeatValue({ label: "Never", value: "never" });
@@ -519,6 +521,14 @@ const EditDrawer2 = ({
       });
   };
   // On changes events
+  function convertNumbersToStrings(numbers) {
+    console.log(numbers, numbers.map(String), "what happening ");
+    if (typeof numbers[0] === "string") {
+      return numbers;
+    } else {
+      return numbers.map(String);
+    }
+  }
   const getAllUsers = () => {
     fetch(`${baseUrl}/mgmt/rotas/${rotaId}/assigned-users`, {
       method: "GET",
@@ -538,20 +548,30 @@ const EditDrawer2 = ({
             value: item.id.toString(),
           });
         });
-        console.log(object.user_ids,"hello bunny bunny")
-        const lastdata = tempArray.filter((item) =>
-          object.user_ids.includes(item.value)
-        );
+        console.log(object.user_ids, "hello bunny bunny");
+        // const lastdata = tempArray.filter((item) =>
+        //   object.user_ids.includes(item.value)
+        // );
+        if (Array.isArray(object.user_ids) && typeof object.user_ids[0] === 'number') {
+          object.user_ids = object.user_ids.map(String); // Convert all numbers to strings
+      }
+      
+      const lastdata = tempArray.filter((item) => object.user_ids.includes(String(item.value)));
         setrotaUsers(tempArray);
         setselectedUsers(lastdata);
       })
       .catch((err) => {});
   };
   const disabledDate = (current) => {
-    return current && current < (startDate && startDate > dayjs().startOf("day") ? startDate : dayjs().startOf("day"));
+    return (
+      current &&
+      current <
+        (startDate && startDate > dayjs().startOf("day")
+          ? startDate
+          : dayjs().startOf("day"))
+    );
   };
-  
-  
+
   function formatDateEndRepeat(dateString) {
     if (!dateString) {
       return;
@@ -606,10 +626,10 @@ const EditDrawer2 = ({
         return toast.error("Please Select Location");
       }
     }
-    if(!repeat){
+    if (!repeat) {
       return toast.error("Please Select Repeat");
     }
-    console.log(repeat,"here is the repeat")
+    console.log(repeat, "here is the repeat");
     setAddLoading(true);
     // let stime = `${new Date(startTime).getHours()}:${new Date(startTime).getMinutes()}:${new Date(startTime).getSeconds()}`
 
@@ -653,10 +673,10 @@ const EditDrawer2 = ({
     //   rota_setting_id: rotaSettingId,
     // };
     const formData = new FormData();
-console.log(arr,"what happened")
-    arr.map((userId,index) => {
+    console.log(arr, "what happened");
+    arr.map((userId, index) => {
       formData.append(`user_ids[${index}]`, userId);
-  });
+    });
     formData.append(
       "start_date",
       future == 0 || future == 1 ? formatedSelectedDate : formatStartDate
@@ -667,7 +687,7 @@ console.log(arr,"what happened")
     );
     formData.append(
       "date",
-      future == 0  || future == 1 ? formatedSelectedDate : formatStartDate
+      future == 0 || future == 1 ? formatedSelectedDate : formatStartDate
     );
     formData.append(
       "title",
@@ -689,11 +709,14 @@ console.log(arr,"what happened")
     formData.append("repeat", repeat);
     formData.append("start_date_range", formatStartDate);
     formData.append("end_date_range", formatEndDate);
-    formData.append("repeat_end_date", repeat == "never"
-      ? ""
-      : endRepeat
-      ? formatDateEndRepeat(endRepeatDate)
-      : next7ear);
+    formData.append(
+      "repeat_end_date",
+      repeat == "never"
+        ? ""
+        : endRepeat
+        ? formatDateEndRepeat(endRepeatDate)
+        : next7ear
+    );
 
     if (rotaSettingId) {
       formData.append("rota_setting_id", rotaSettingId);
@@ -729,9 +752,9 @@ console.log(arr,"what happened")
 
     const formData2 = new FormData();
 
-    arr.map((userId,index) => {
+    arr.map((userId, index) => {
       formData2.append(`user_ids[${index}]`, userId);
-  });
+    });
     formData2.append(
       "start_date",
       future == 0 || future == 1 ? formatedSelectedDate : formatStartDate
@@ -742,7 +765,7 @@ console.log(arr,"what happened")
     );
     formData2.append(
       "date",
-      future == 0  || future == 1 ? formatedSelectedDate : formatStartDate
+      future == 0 || future == 1 ? formatedSelectedDate : formatStartDate
     );
     formData2.append(
       "title",
@@ -881,10 +904,10 @@ console.log(arr,"what happened")
     let arr = [];
     selectedUsers.map((item) => arr.push(item.value || item));
     let draftUrl = `mgmt/delete-future-draft-shifts/${object.id}`;
-   const formData=new FormData()
-   arr.map((userId,index) => {
-    formData.append(`user_ids[${index}]`, userId);
-});
+    const formData = new FormData();
+    arr.map((userId, index) => {
+      formData.append(`user_ids[${index}]`, userId);
+    });
     fetch(`${baseUrl}/${draftUrl}`, {
       method: "POST",
       headers: {
@@ -892,7 +915,7 @@ console.log(arr,"what happened")
         Authorization: `Bearer ${authtoken}`,
       },
       // body:JSON.stringify({user_ids:[id !=undefined ? [userId] :liveRotaSelectedShift.user_id]}),
-      body:formData,
+      body: formData,
     })
       .then((res) => res.json())
       .then((data) => {
@@ -912,9 +935,6 @@ console.log(arr,"what happened")
         setAddLoading(false);
       });
   };
-
-
-
 
   const removeSingleShiftOfUsers = () => {
     setAddLoading(true);
@@ -923,10 +943,10 @@ console.log(arr,"what happened")
     let arr = [];
     selectedUsers.map((item) => arr.push(item.value || item));
     let draftUrl = `mgmt/delete-single-draft-shifts/${object.id}`;
-   const formData=new FormData()
-   arr.map((userId,index) => {
-    formData.append(`user_ids[${index}]`, userId);
-});
+    const formData = new FormData();
+    arr.map((userId, index) => {
+      formData.append(`user_ids[${index}]`, userId);
+    });
     fetch(`${baseUrl}/${draftUrl}`, {
       method: "POST",
       headers: {
@@ -934,7 +954,7 @@ console.log(arr,"what happened")
         Authorization: `Bearer ${authtoken}`,
       },
       // body:JSON.stringify({user_ids:[id !=undefined ? [userId] :liveRotaSelectedShift.user_id]}),
-      body:formData,
+      body: formData,
     })
       .then((res) => res.json())
       .then((data) => {
@@ -954,7 +974,6 @@ console.log(arr,"what happened")
         setAddLoading(false);
       });
   };
-
 
   const handleClose = () => {
     setReCureDeleteModal(false);
@@ -1409,18 +1428,21 @@ console.log(arr,"what happened")
                           disabledDate={disabledDate}
                           style={{ width: "100%" }}
                           onChange={(dd, fD) => {
-                            
-                  
                             // console.log(moment(fD, "DD/MM/YYYY").toDate(),"here wedfsjdhsakdsad")
-                            
+
                             // setEndDate(moment(fD, "DD/MM/YYYY").toDate())
-                            setEndRepeatDate(fD)}}
+                            setEndRepeatDate(fD);
+                          }}
                           defaultValue={
                             endRepeatDate
                               ? dayjs(endRepeatDate, "DD/MM/YYYY")
                               : ""
                           }
-                          value={endRepeatDate ? dayjs(endRepeatDate, "DD/MM/YYYY") : null}
+                          value={
+                            endRepeatDate
+                              ? dayjs(endRepeatDate, "DD/MM/YYYY")
+                              : null
+                          }
                         />
                       </div>
                     </div>
@@ -1602,14 +1624,14 @@ console.log(arr,"what happened")
             moveAllShiftsToDraftOnly()
               .then((success) => {
                 if (success) {
-                  removeSingleShiftOfUsers()
+                  removeSingleShiftOfUsers();
                   // removeEvent();
                 } else {
                 }
               })
               .catch((error) => {});
           } else {
-            removeSingleShiftOfUsers()
+            removeSingleShiftOfUsers();
             // removeEvent();
           }
         }}
