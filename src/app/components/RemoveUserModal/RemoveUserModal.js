@@ -22,7 +22,7 @@ const RemoveUserModal = ({
                 centered
                 show={visible}>
                 <Modal.Header>
-                    <Modal.Title>{title ? title : 'Remove Users'}</Modal.Title>
+                    <Modal.Title>{title ? title : 'User Removal Confirmation'}</Modal.Title>
                 </Modal.Header>
                 {
                     loading ?
@@ -33,7 +33,7 @@ const RemoveUserModal = ({
                         <>
                             <Modal.Body>
                                 {
-                                    msg ? msg : 'Are you want to remove users?'
+                                    msg ? msg : 'Do you want to remove users?'
                                 }
 
                             </Modal.Body>
