@@ -717,7 +717,7 @@ const EditDrawer2 = ({
     formData.append("repeat", repeat);
     formData.append("start_date_range", formatStartDate);
     formData.append("end_date_range", formatEndDate);
-    formData.append("is_removed ", isRemoved);
+    formData.append("is_removed", isRemoved);
     formData.append(
       "repeat_end_date",
       repeat == "never"
@@ -794,7 +794,7 @@ const EditDrawer2 = ({
     formData2.append("offline", 1);
     formData2.append("start_date_range", formatStartDate);
     formData2.append("end_date_range", formatEndDate);
-    formData2.append("is_removed ", isRemoved);
+    formData2.append("is_removed", isRemoved);
     formData2.append("repeat", repeat);
     formData2.append(
       "repeat_end_date",
