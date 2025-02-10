@@ -22,7 +22,7 @@ const RemoveUserModal = ({
                 centered
                 show={visible}>
                 <Modal.Header>
-                    <Modal.Title>{title ? title : 'Delete'}</Modal.Title>
+                    <Modal.Title>{title ? title : 'Remove Users'}</Modal.Title>
                 </Modal.Header>
                 {
                     loading ?
