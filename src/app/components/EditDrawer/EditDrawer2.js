@@ -38,6 +38,7 @@ import UpdateRecureModal from "../UpdateRecureModal/UpdateRecureModal";
 import { DateRangePicker as RsuitePicker } from "rsuite";
 import { addDays, isSameDay } from "date-fns";
 import { DatePicker as RsuitePickerDate } from "rsuite";
+import RemoveUserModal from "../RemoveUserModal/RemoveUserModal.js";
 const { TextArea } = Input;
 const { RangePicker } = DatePicker;
 const { beforeToday } = RsuitePicker;
@@ -158,6 +159,7 @@ const EditDrawer2 = ({
   const [viewTitle, setviewTitle] = useState(object.title);
   const [shiftDate, setShiftdate] = useState(object.date);
   const [tempshiftDate, setTempshiftDate] = useState("");
+  const [removeUserOpen, setRemoveUserOpen] = useState(false);
   // const [startTime, setstartTime] = useState(object.start ? object.start : new Date(currentDate1))
   const [startTime, setstartTime] = useState();
   // const [endTime, setendTime] = useState(object.end ? object.end : new Date(currentDate2))
@@ -548,15 +550,19 @@ const EditDrawer2 = ({
             value: item.id.toString(),
           });
         });
-        console.log(object.user_ids, "hello bunny bunny");
         // const lastdata = tempArray.filter((item) =>
         //   object.user_ids.includes(item.value)
         // );
-        if (Array.isArray(object.user_ids) && typeof object.user_ids[0] === 'number') {
+        if (
+          Array.isArray(object.user_ids) &&
+          typeof object.user_ids[0] === "number"
+        ) {
           object.user_ids = object.user_ids.map(String); // Convert all numbers to strings
-      }
-      
-      const lastdata = tempArray.filter((item) => object.user_ids.includes(String(item.value)));
+        }
+
+        const lastdata = tempArray.filter((item) =>
+          object.user_ids.includes(String(item.value))
+        );
         setrotaUsers(tempArray);
         setselectedUsers(lastdata);
       })
@@ -593,7 +599,9 @@ const EditDrawer2 = ({
   //     const latLng = await getLatLng(results[0]);
   //     setAddress2(value);
   // }, [])
-
+  function isDifferent(arr1, arr2) {
+    return !arr1.every((item) => arr2.includes(item));
+  }
   const onChangeDate = (date, dateString) => {
     setShiftdate(dateString);
   };
@@ -620,7 +628,7 @@ const EditDrawer2 = ({
     setendTime(time);
   };
 
-  const saveEvent = () => {
+  const saveEvent = (isRemoved) => {
     if (isGeoFence == 1) {
       if (latitude == null || latitude == null) {
         return toast.error("Please Select Location");
@@ -709,6 +717,7 @@ const EditDrawer2 = ({
     formData.append("repeat", repeat);
     formData.append("start_date_range", formatStartDate);
     formData.append("end_date_range", formatEndDate);
+    formData.append("is_removed ", isRemoved);
     formData.append(
       "repeat_end_date",
       repeat == "never"
@@ -785,6 +794,7 @@ const EditDrawer2 = ({
     formData2.append("offline", 1);
     formData2.append("start_date_range", formatStartDate);
     formData2.append("end_date_range", formatEndDate);
+    formData2.append("is_removed ", isRemoved);
     formData2.append("repeat", repeat);
     formData2.append(
       "repeat_end_date",
@@ -819,6 +829,7 @@ const EditDrawer2 = ({
           setOnChangeWorks(false);
           hideDrawer();
           reload();
+          setRemoveUserOpen(false);
           toast.success(data.metadata.message);
         } else if (!data.metadata.success) {
           setAddLoading(false);
@@ -1561,7 +1572,28 @@ const EditDrawer2 = ({
                     //     }
                     //   }
                     // }}
-                    onClick={saveEvent}
+                    // onClick={saveEvent}
+                    onClick={() => {
+                    
+                      let arr = selectedUsers.map((item) => item.value || item);
+                      let arr2 = JSON.parse(object.user_ids);
+                      if(!Array.isArray(arr2)){
+                       return saveEvent(0);
+                      }
+                      
+                      if (typeof arr2[0] === "number") {
+                      console.log(arr2, "=>>>>>>>>>>>>>>>>>>>dfsdfdfsdf344343434");
+                        arr2 = arr2.map(String);
+                      }
+                      
+                      console.log(arr2, "=>>>>>>>>>>>>>>>>>>>dfsdfdfsdf");
+                      
+                      if (isDifferent(arr2, arr)) {
+                        setRemoveUserOpen(true);
+                      } else {
+                        saveEvent(0);
+                      }
+                    }}
                     type="primary"
                     success
                   >
@@ -1659,6 +1691,12 @@ const EditDrawer2 = ({
         open={deleteConfirmation}
         close={() => setDeleteConfirmation(false)}
         openOverlap={() => {}}
+      />
+      <RemoveUserModal
+        loading={addLoading}
+        onButtonClick={saveEvent}
+        visible={removeUserOpen}
+        HideModal={() => setRemoveUserOpen(false)}
       />
       <UpdateRecureModal
         entireButton={true}
