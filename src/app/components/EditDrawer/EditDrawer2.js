@@ -1574,9 +1574,9 @@ const EditDrawer2 = ({
                     // }}
                     // onClick={saveEvent}
                     onClick={() => {
-                    
+                      console.log(object.user_ids,"here we go userids")
                       let arr = selectedUsers.map((item) => item.value || item);
-                      let arr2 = JSON.parse(object.user_ids);
+                      let arr2 = Array.isArray(object.user_ids) ? object.user_ids : JSON.parse(object.user_ids);
                       if(!Array.isArray(arr2)){
                        return saveEvent(0);
                       }

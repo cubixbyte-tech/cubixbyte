@@ -963,29 +963,43 @@ const repeatArray=[
         },
       });
     } else {
-      setSelectedId(event.id);
-      setSelectedObject(event);
-      const resultant = colorOptions.find((item) => item.value == event.color);
-      //  const resultant2= rotaUsers.find((item)=>item.value==event.user_id)
-      setDefaultColor(resultant);
-      //  setDefaultUser(resultant2)
-      // setShiftdate(event.date)
-      // setstartTime(event.start)
-      // setendTime(event.end)
-      // setTitle(event.title)
-      console.log(event)
-      setLiveRotaSelectedShift(event)
-      if(event.isRe){
-        // setEditDrawerModal(true);
-        setReCureEditModal2(true)
+      console.log(event, rota?.is_draft,"fashgwqgw737bvcsd")
+      if(!event.isRe && !rota?.is_draft){
+      await  moveAllShiftsToDraftOnly()
+              .then((success) => {
+                const result = findingLiveShiftInDraft(success.shifts);
+                // saveEvent(future, result.id);
+                console.log(result,"is getting result")
+                setResultId(result?.id)
+              })
+              .catch((error) => {});
       }else{
-        setTimeout(() => {
-      setrepeatoptions(repeatArray)
-          setEditDrawerModal2(true)
-          
-        }, 0);
-        // setCheckingModal(true)
+        setSelectedId(event.id);
+        setSelectedObject(event);
+        const resultant = colorOptions.find((item) => item.value == event.color);
+        //  const resultant2= rotaUsers.find((item)=>item.value==event.user_id)
+        setDefaultColor(resultant);
+        //  setDefaultUser(resultant2)
+        // setShiftdate(event.date)
+        // setstartTime(event.start)
+        // setendTime(event.end)
+        // setTitle(event.title)
+        console.log(event)
+        setLiveRotaSelectedShift(event)
+        if(event.isRe){
+          // setEditDrawerModal(true);
+          setReCureEditModal2(true)
+        }else{
+          setTimeout(() => {
+        setrepeatoptions(repeatArray)
+            setEditDrawerModal2(true)
+            
+          }, 0);
+          // setCheckingModal(true)
+        }
+
       }
+   
     }
   };
 
@@ -3953,6 +3967,7 @@ if(rotaSettingId){
       //  }
     }
   };
+  console.log(resultId,"asdjhsadgsajhdgsajhdsgajh")
   return (
     <div className="">
       {/* <div style={{ display: "flex", justifyContent: "center" }}>
@@ -4443,6 +4458,7 @@ if(rotaSettingId){
                       //   toast.error("You Cannot Edit Past Days Shift");
                       //   return;
                       // }
+                      setLiveRotaSelectedShift(eventdata?.original)
                       onEventClick(eventdata.original);
                     }
                   }}
