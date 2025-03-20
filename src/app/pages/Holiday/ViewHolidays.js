@@ -74,9 +74,7 @@ const ViewHolidays = () => {
   const user = useSelector((state) => state.user.user);
 
   const [leaveDetail, setleaveDetail] = useState({});
-  const [loading, setLoading] = useState(false);
-  const myUser = location.state;
-
+  const [loading, setLoading] = useState(true);
   const [myCurrentUser, setMyCurrentUser] = useState({});
 
   const [userLeaveApplications, setUserLeaveApplications] = useState([]);
@@ -86,14 +84,11 @@ const ViewHolidays = () => {
   const [apiRemaningLeaves, setApiRemaningLeaves] = useState("");
   const [postCarried, setPostCarried] = useState("");
   const [approvedWorkingDays,setApprovedWorkingDays]=useState(0)
-  console.log(myUser, "here we go");
 
   useEffect(() => {
     getUsersList();
     // getTotalLeaves()
-    getLeavesApplications(myUser.id);
-    getLeaves(new Date().getFullYear(), myUser.id);
-    setMyCurrentUser({ label: `${myUser.first_name} ${myUser.last_name}`, value: myUser.id, ...myUser });
+
   }, []);
 
   const getLeavesApplications = (id) => {
@@ -204,6 +199,11 @@ const ViewHolidays = () => {
       .then((res) => res.json())
       .then((data) => {
         let arr = [];
+        const myUser=data.payload.find((item)=>item.id==id)
+        console.log(myUser,id,"what happening")
+        getLeavesApplications(myUser.id);
+        getLeaves(new Date().getFullYear(), myUser.id);
+        setMyCurrentUser({ label: `${myUser.first_name} ${myUser.last_name}`, value: myUser.id, ...myUser });
         data.payload.map((item) => {
           arr.push({ label: `${item.first_name} ${item.last_name}`, value: item.id, ...item });
         });

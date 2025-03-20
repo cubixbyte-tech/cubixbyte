@@ -63,7 +63,6 @@ function AuthInit(props) {
           dispatch(props.fulfillUser(user));
         }
       } catch (error) {
-        console.error(error);
         if (!didRequest.current) {
           dispatch(props.logout());
         }

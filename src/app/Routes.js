@@ -6,7 +6,7 @@
 //  */
 
 import React, { useEffect, useState } from "react";
-import { Redirect, Switch, Route } from "react-router-dom";
+import { Redirect, Switch, Route,useLocation } from "react-router-dom";
 // import { shallowEqual, useSelector } from "react-redux";
 import { Layout } from "../_metronic/layout";
 import BasePage from "./BasePage";
@@ -21,6 +21,7 @@ import PrivacyPolicy from "./pages/Privacy/PrivacyPolicy";
 
 function Routes() {
 
+  const location = useLocation();  // Get current route
 
   const dispatch = useDispatch();
   const [authorized, setauthorized] = useState()
@@ -33,7 +34,11 @@ function Routes() {
 
   const authToken = localStorage.getItem("userToken")
 
-
+  useEffect(() => {
+    if (!authToken && location.pathname !== "/auth/login") {
+      localStorage.setItem("lastAttemptedRoute", location.pathname);
+    }
+  }, [location.pathname, authToken]);
   // useEffect(() => {
   //   console.log(isAuthenticated, "isAuthorized=>")
   //   setauthorized(isAuthenticated)
@@ -53,7 +58,9 @@ function Routes() {
   // }, []);
 
 
-
+  const getRedirectPath = () => {
+    return localStorage.getItem("lastAttemptedRoute") || "/dashboard";
+  };
   useEffect(() => {
     dispatch({
       type: 'NETWORK_CHECK',
@@ -143,7 +150,7 @@ function Routes() {
         </Route>
       </>
     ) : localStorage.getItem("userToken") || authorized ? (
-      <Redirect from="/auth" to="/dashboard" />
+      <Redirect from="/auth" to={getRedirectPath()}/>
     ) : null}
 
     <Route path="/error" component={ErrorsPage} />
