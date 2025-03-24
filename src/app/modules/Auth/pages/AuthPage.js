@@ -46,7 +46,7 @@ export function AuthPage() {
               {/* start:: Aside content */}
               <div className="flex-column-fluid d-flex flex-column justify-content-center">
                 <h3 className="font-size-h1 mb-5 text-white">
-                  Welcome to SHL London!
+                  Welcome to Staff Admin panel
                 </h3>
                 <p className="font-weight-lighter text-white opacity-80">
                   SHL's solutions and platform provide your organization with the power and scale for your business to thrive because your people thrive
