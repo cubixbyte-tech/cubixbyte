@@ -49,7 +49,7 @@ export function AuthPage() {
                   Welcome to Staff Admin panel
                 </h3>
                 <p className="font-weight-lighter text-white opacity-80">
-                  SHL's solutions and platform provide your organization with the power and scale for your business to thrive because your people thrive
+                  Welcome to the Future of Lighting
                 </p>
               </div>
               {/* end:: Aside content */}
