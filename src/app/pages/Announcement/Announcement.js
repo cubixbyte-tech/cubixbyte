@@ -197,7 +197,7 @@ const oppner=(type)=>{
           >
             <span className="svg-icon svg-icon-md svg-icon-primary">
               <SVG
-               title="Reset Password"
+               title="Assign Users"
                 src={toAbsoluteUrl("/media/svg/icons/General/User.svg")}
               />
             </span>
@@ -275,7 +275,7 @@ const oppner=(type)=>{
           >
             <span className="svg-icon svg-icon-md svg-icon-primary">
               <SVG
-               title="Reset Password"
+               title="Assign Users"
                 src={toAbsoluteUrl("/media/svg/icons/General/User.svg")}
               />
             </span>
