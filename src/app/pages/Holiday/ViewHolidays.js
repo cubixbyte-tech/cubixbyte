@@ -190,7 +190,7 @@ const ViewHolidays = () => {
   }
 
   const getUsersList = () => {
-    fetch(`${baseUrl}/mgmt/users`, {
+    fetch(`${baseUrl}/mgmt/all-leave-users`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${authtoken}`,
