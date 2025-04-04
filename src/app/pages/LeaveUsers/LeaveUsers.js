@@ -249,7 +249,7 @@ return formattedDate
   }
 
   const goToViewHolidayPage = (item) => {
-    history.push(`/view-holiday/${item.id}`,item);
+    history.push(`/view-holiday/${item.id}?isLeavers=true`,item);
   };
 
   const openDeleteModel = (item) => {

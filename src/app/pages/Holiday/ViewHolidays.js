@@ -39,6 +39,8 @@ const ViewHolidays = () => {
   const [status, setStatus] = useState();
   const [buttonLoading, setbuttonLoading] = useState(false);
   let location = useLocation();
+  const searchParams = new URLSearchParams(window.location.search);
+  const currentState = searchParams.get('isLeavers');
   let params = useParams();
   const authtoken = localStorage.getItem("userToken");
   // console.log(location?.state?.state?.Obj)
@@ -190,7 +192,7 @@ const ViewHolidays = () => {
   }
 
   const getUsersList = () => {
-    fetch(`${baseUrl}/mgmt/all-leave-users`, {
+    fetch(`${baseUrl}/mgmt/${currentState ?'all-leave-users' : 'users'}`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${authtoken}`,
