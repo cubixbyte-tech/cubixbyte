@@ -216,7 +216,9 @@ console.log(leaveDuration,"here is the length")
                                         <b>Select Start and End Date</b>
                                     </label>
                                 </div>
-                                <RangePicker disabledDate={disabledDate} onChange={(e, value) => {
+                                <RangePicker 
+                                // disabledDate={disabledDate}
+                                 onChange={(e, value) => {
                                     console.log("ffff", value); //  ['2024-02-16', '2024-02-19']
                                     handleDateChange(value)
                                 }} style={{ width: "100%", height: "40px" }} />
