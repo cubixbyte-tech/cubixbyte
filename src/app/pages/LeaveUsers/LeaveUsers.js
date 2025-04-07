@@ -252,6 +252,8 @@ return formattedDate
     history.push(`/view-holiday/${item.id}?isLeavers=true`,item);
   };
 
+
+  
   const openDeleteModel = (item) => {
     setSelectedObj(item)
     setdeleteModal(true)
