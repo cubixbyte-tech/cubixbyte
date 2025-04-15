@@ -881,7 +881,7 @@ const ViewHolidays = () => {
                                               ${item?.applied_by?.last_name}`
                                                : `${myCurrentUser?.first_name}${" "}
                                               ${myCurrentUser?.last_name}`}
-                                            </span>
+                                            </span> 
                                           </div>
                                        <div>
                                        <span
