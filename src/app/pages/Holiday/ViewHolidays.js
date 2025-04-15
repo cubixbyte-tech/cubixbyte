@@ -888,9 +888,9 @@ const ViewHolidays = () => {
                                               className="mx-3"
                                               style={{ color: "#acadaf" }}
                                             >
-                                              Status changed to{" "}
+                                              
                                               {item.status_change_by &&
-                                                `${item.status} by ${
+                                                `Status changed to ${" "} ${item.status} by ${
                                                   item.status_change_by
                                                     .first_name
                                                 }${" "}${
