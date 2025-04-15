@@ -40,7 +40,7 @@ const ViewHolidays = () => {
   const [buttonLoading, setbuttonLoading] = useState(false);
   let location = useLocation();
   const searchParams = new URLSearchParams(window.location.search);
-  const currentState = searchParams.get('isLeavers');
+  const currentState = searchParams.get("isLeavers");
   let params = useParams();
   const authtoken = localStorage.getItem("userToken");
   // console.log(location?.state?.state?.Obj)
@@ -85,12 +85,11 @@ const ViewHolidays = () => {
   const [remaingLeavesAll, setRemainingLeavesAll] = useState();
   const [apiRemaningLeaves, setApiRemaningLeaves] = useState("");
   const [postCarried, setPostCarried] = useState("");
-  const [approvedWorkingDays,setApprovedWorkingDays]=useState(0)
+  const [approvedWorkingDays, setApprovedWorkingDays] = useState(0);
 
   useEffect(() => {
     getUsersList();
     // getTotalLeaves()
-
   }, []);
 
   const getLeavesApplications = (id) => {
@@ -145,7 +144,6 @@ const ViewHolidays = () => {
               console.log(finnal, "finnaly i don it=>>>>>>>>>>>>>>>>");
               setUserLeaveApplications(finnal);
 
-          
               setLoading(false);
             } else {
               setUserLeaveApplications([]);
@@ -192,7 +190,7 @@ const ViewHolidays = () => {
   }
 
   const getUsersList = () => {
-    fetch(`${baseUrl}/mgmt/${currentState ?'all-leave-users' : 'users'}`, {
+    fetch(`${baseUrl}/mgmt/${currentState ? "all-leave-users" : "users"}`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${authtoken}`,
@@ -201,13 +199,21 @@ const ViewHolidays = () => {
       .then((res) => res.json())
       .then((data) => {
         let arr = [];
-        const myUser=data.payload.find((item)=>item.id==id)
-        console.log(myUser,id,"what happening")
+        const myUser = data.payload.find((item) => item.id == id);
+        console.log(myUser, id, "what happening");
         getLeavesApplications(myUser.id);
         getLeaves(new Date().getFullYear(), myUser.id);
-        setMyCurrentUser({ label: `${myUser.first_name} ${myUser.last_name}`, value: myUser.id, ...myUser });
+        setMyCurrentUser({
+          label: `${myUser.first_name} ${myUser.last_name}`,
+          value: myUser.id,
+          ...myUser,
+        });
         data.payload.map((item) => {
-          arr.push({ label: `${item.first_name} ${item.last_name}`, value: item.id, ...item });
+          arr.push({
+            label: `${item.first_name} ${item.last_name}`,
+            value: item.id,
+            ...item,
+          });
         });
         setUserList(arr);
       })
@@ -311,18 +317,20 @@ const ViewHolidays = () => {
         console.log("vehicle", err);
       });
   };
-  const updatingData=()=>{
-    console.log(remaingLeavesAll,"here wo go")
+  const updatingData = () => {
+    console.log(remaingLeavesAll, "here wo go");
     // setRemainingLeaves(data?.payload?.user_last_leave_settings);
     setPostAdjustment(
       remaingLeavesAll?.user_last_leave_settings?.adjustment_leaves
     );
-    setPostWeeklyHours(remaingLeavesAll?.user_last_leave_settings?.user_work_pattern_hours);
-    setPostCarried(
-      remaingLeavesAll?.user_last_leave_settings?.rollback_leaves
+    setPostWeeklyHours(
+      remaingLeavesAll?.user_last_leave_settings?.user_work_pattern_hours
     );
-    setPostStaffEntitlement(remaingLeavesAll?.user_last_leave_settings.full_time_staff_entitlement);
-  }
+    setPostCarried(remaingLeavesAll?.user_last_leave_settings?.rollback_leaves);
+    setPostStaffEntitlement(
+      remaingLeavesAll?.user_last_leave_settings.full_time_staff_entitlement
+    );
+  };
   const getLeaves2 = async (year, id) => {
     setGetLeavesLoading(true);
     await fetch(`${baseUrl}/mgmt/user/${id}/remaining-leaves/${year}`, {
@@ -634,58 +642,59 @@ const ViewHolidays = () => {
   //   if(myDate){
   //     const date=new Date(myDate)
   //       const day = String(date.getDate()).padStart(2, '0');
-  //       const month = String(date.getMonth() + 1).padStart(2, '0'); 
+  //       const month = String(date.getMonth() + 1).padStart(2, '0');
   //       const year = date.getFullYear();
-      
+
   //       const dmyDate = `${day}-${month}-${year}`;
   //       return dmyDate;
   //   }
   // }
-  
-const getApprovedLeaves=(arr)=>{
-  
-if(arr?.length>0){
-  console.log(arr,"yummmyyy")
 
-  
-  let sum=0
-    // arr.forEach(item => {
-        // if (item && item.allApplications.length > 0) {
-          arr.forEach(subItem => {
-                if ( subItem.status =="APPROVED" && subItem && subItem.leaves && subItem.leaves.length > 0) {
-                  if(subItem && subItem.leaves && subItem.leaves.length>0){
-                    subItem.leaves.forEach(le => {
-                      if (le.working_day == 1) {
-                          sum += 1;
-                      }
-                  });
-                  }
-                  
-                }
+  const getApprovedLeaves = (arr) => {
+    if (arr?.length > 0) {
+      console.log(arr, "yummmyyy");
+
+      let sum = 0;
+      // arr.forEach(item => {
+      // if (item && item.allApplications.length > 0) {
+      arr.forEach((subItem) => {
+        if (
+          subItem.status == "APPROVED" &&
+          subItem &&
+          subItem.leaves &&
+          subItem.leaves.length > 0
+        ) {
+          if (subItem && subItem.leaves && subItem.leaves.length > 0) {
+            subItem.leaves.forEach((le) => {
+              if (le.working_day == 1) {
+                sum += 1;
+              }
             });
-        // }
-    // });
-    console.log(sum,"here we go with sun")
-   return sum
-}else{
-  return 0
+          }
+        }
+      });
+      // }
+      // });
+      console.log(sum, "here we go with sun");
+      return sum;
+    } else {
+      return 0;
+    }
+  };
+  // console.log(myCurrentUser?.employment_end_date,"wejrhsajbhsa")
+  const dateConverter = (originalDateStr) => {
+    if (originalDateStr) {
+      const date = new Date(originalDateStr);
 
-}
-}
-// console.log(myCurrentUser?.employment_end_date,"wejrhsajbhsa")
-const dateConverter = (originalDateStr) => {
-  if (originalDateStr) {
-    const date = new Date(originalDateStr);
+      const day = String(date.getDate()).padStart(2, "0");
+      const month = String(date.getMonth() + 1).padStart(2, "0"); // Months are zero-indexed
+      const year = date.getFullYear();
 
-    const day = String(date.getDate()).padStart(2, "0");
-    const month = String(date.getMonth() + 1).padStart(2, "0"); // Months are zero-indexed
-    const year = date.getFullYear();
+      const formattedDate = `${day}-${month}-${year}`;
 
-    const formattedDate = `${day}-${month}-${year}`;
-
-    return formattedDate;
-  }
-};
+      return formattedDate;
+    }
+  };
   return (
     <div>
       <Toaster />
@@ -841,38 +850,68 @@ const dateConverter = (originalDateStr) => {
                                         <p style={{ color: "##6b6c6e" }}>
                                           {item.note}
                                         </p>
-                                        <div>
+                                        <div className="d-flex gap-2">
+                                          <div>
+                                            <span
+                                              className={`label status-leaves label-xl label-inline label-light-${
+                                                CustomerStatusCssClasses[
+                                                  item.status == "PENDING"
+                                                    ? 0
+                                                    : item.status == "APPROVED"
+                                                    ? 1
+                                                    : 2
+                                                ]
+                                              }`}
+                                            >
+                                              {item.status}
+                                            </span>
+                                          </div>
+                                          <div style={{marginTop:"2px"}}>
+                                          <div>
                                           <span
-                                            className={`label status-leaves label-xl label-inline label-light-${
-                                              CustomerStatusCssClasses[
-                                                item.status == "PENDING"
-                                                  ? 0
-                                                  : item.status == "APPROVED"
-                                                  ? 1
-                                                  : 2
-                                              ]
-                                            }`}
-                                          >
-                                            {item.status}
-                                          </span>
-                                          <span
-                                            className="mx-3"
-                                            style={{ color: "#acadaf" }}
-                                          >
-                                            on{" "}
-                                            {convertDateFormat(
-                                              item?.applied_on
-                                            )}{" "}
-                                            by {myCurrentUser?.first_name}{" "}
-                                            {myCurrentUser?.last_name}
-                                          </span>
+                                              className="mx-3"
+                                              style={{ color: "#acadaf" }}
+                                            >
+                                              Applied on{" "}
+                                              {convertDateFormat(
+                                                item?.applied_on
+                                              )}{" "}
+                                              by {item?.applied_by ?
+                                              `${item?.applied_by?.first_name}${" "}
+                                              ${item?.applied_by?.last_name}`
+                                               : `${myCurrentUser?.first_name}${" "}
+                                              ${myCurrentUser?.last_name}`}
+                                            </span>
+                                          </div>
+                                       <div>
+                                       <span
+                                              className="mx-3"
+                                              style={{ color: "#acadaf" }}
+                                            >
+                                              Status changed to{" "}
+                                              {item.status_change_by &&
+                                                `${item.status} by ${
+                                                  item.status_change_by
+                                                    .first_name
+                                                }${" "}${
+                                                  item.status_change_by
+                                                    .last_name
+                                                } on ${moment(
+                                                  item.status_change_at
+                                                ).format(
+                                                  "DD MMM YYYY hh:mm A"
+                                                )}`}
+                                            </span>
+                                       </div>
+                                          </div>
                                         </div>
                                       </div>
                                       <div className="leaves-detail-eact-icons">
                                         {PremissionChecker(
                                           user,
                                           "leave_application.action"
-                                        ) && !myCurrentUser?.employment_end_date ? (
+                                        ) &&
+                                        !myCurrentUser?.employment_end_date ? (
                                           <div className="card-toolbar">
                                             <Dropdown
                                               className="dropdown-inline"
@@ -905,7 +944,10 @@ const dateConverter = (originalDateStr) => {
                                                     getLeavesApplications(
                                                       myCurrentUser.id
                                                     );
-                                                    getLeaves(yearFilter.value, myCurrentUser.id);
+                                                    getLeaves(
+                                                      yearFilter.value,
+                                                      myCurrentUser.id
+                                                    );
                                                   }}
                                                   item={item}
                                                   index={index}
@@ -947,34 +989,42 @@ const dateConverter = (originalDateStr) => {
                       background: "#1e1e2d",
                     }}
                   >
-                  {myCurrentUser?.employment_end_date  ? '' :       <div
-                      style={{
-                        position: "absolute",
-                        top: "20px",
-                        right: "35px",
-                      }}
-                    >
-                 {PremissionChecker(
-                                          user,
-                                          "leave_application.edit_remaining_leaves"
-                                        ) &&      <div
-                        className=""
-                        onClick={() => openEditModal()}
+                    {myCurrentUser?.employment_end_date ? (
+                      ""
+                    ) : (
+                      <div
                         style={{
-                          cursor: "pointer",
+                          position: "absolute",
+                          top: "20px",
+                          right: "35px",
                         }}
                       >
-                        <FaRegEdit
-                          style={{ color: "white", fontSize: "1.5rem" }}
-                        />
-                      </div>}
-                    </div>}
+                        {PremissionChecker(
+                          user,
+                          "leave_application.edit_remaining_leaves"
+                        ) && (
+                          <div
+                            className=""
+                            onClick={() => openEditModal()}
+                            style={{
+                              cursor: "pointer",
+                            }}
+                          >
+                            <FaRegEdit
+                              style={{ color: "white", fontSize: "1.5rem" }}
+                            />
+                          </div>
+                        )}
+                      </div>
+                    )}
                     <div className="d-flex align-items-center">
                       <div className="symbol symbol-60 symbol-xxl-100 mr-5 align-self-start align-self-xxl-center"></div>
 
                       <div>
                         <div className="font-weight-bolder font-size-h5 text-light">
-                        {myCurrentUser?.employment_end_date ? 'Leaver Holiday Details' :  'Holiday Details'}
+                          {myCurrentUser?.employment_end_date
+                            ? "Leaver Holiday Details"
+                            : "Holiday Details"}
                         </div>
                       </div>
                     </div>
@@ -1066,7 +1116,9 @@ const dateConverter = (originalDateStr) => {
                       <div className="symbol symbol-60 symbol-xxl-100 mr-5 align-self-start align-self-xxl-center"></div>
                       <div>
                         <div className="font-weight-bolder font-size-h5 text-light">
-                          {myCurrentUser?.employment_end_date ? 'Leaver Detail' : 'Summary'}
+                          {myCurrentUser?.employment_end_date
+                            ? "Leaver Detail"
+                            : "Summary"}
                         </div>
                       </div>
                     </div>
@@ -1084,23 +1136,30 @@ const dateConverter = (originalDateStr) => {
                       </div>
                       <div className="col px-8 py-2 rolequie">
                         <div className="row">
-                          {myCurrentUser?.employment_end_date && <div className="col-md-6">
-                          <div className="font-size-sm text-muted font-weight-bold">
-                        Joined At
-                        </div>
-                        <div className="font-size-h5 font-weight-bolder">
-                          {myCurrentUser?.employment_start_date}
-                        </div>
-                          </div>}
+                          {myCurrentUser?.employment_end_date && (
+                            <div className="col-md-6">
+                              <div className="font-size-sm text-muted font-weight-bold">
+                                Joined At
+                              </div>
+                              <div className="font-size-h5 font-weight-bolder">
+                                {myCurrentUser?.employment_start_date}
+                              </div>
+                            </div>
+                          )}
                           <div className="col-md-6">
-                          <div className="font-size-sm text-muted font-weight-bold">
-                        {myCurrentUser?.employment_end_date ? 'Leaving Date' : 'Joined At'}
-                        </div>
-                        <div className="font-size-h5 font-weight-bolder">
-                          {myCurrentUser?.employment_end_date ? myCurrentUser?.employment_end_date : dateConverter(myCurrentUser?.employment_start_date)}
-                        </div>
+                            <div className="font-size-sm text-muted font-weight-bold">
+                              {myCurrentUser?.employment_end_date
+                                ? "Leaving Date"
+                                : "Joined At"}
+                            </div>
+                            <div className="font-size-h5 font-weight-bolder">
+                              {myCurrentUser?.employment_end_date
+                                ? myCurrentUser?.employment_end_date
+                                : dateConverter(
+                                    myCurrentUser?.employment_start_date
+                                  )}
+                            </div>
                           </div>
-
                         </div>
                         {/* <div className="font-size-sm text-muted font-weight-bold">
                         {myCurrentUser?.employment_end_date ? 'Leaving Date' : 'Joined At'}
@@ -1109,27 +1168,33 @@ const dateConverter = (originalDateStr) => {
                           {myCurrentUser?.employment_end_date ? ymdToDmy(myCurrentUser?.employment_end_date) : ymdToDmy(myCurrentUser?.employment_start_date)}
                         </div> */}
                       </div>
-                      {myCurrentUser?.employment_end_date &&  <div className="col px-8 py-2 rolequie">
-                        <div className="font-size-sm text-muted font-weight-bold">
-                        Holiday Leaver Entitlement
+                      {myCurrentUser?.employment_end_date && (
+                        <div className="col px-8 py-2 rolequie">
+                          <div className="font-size-sm text-muted font-weight-bold">
+                            Holiday Leaver Entitlement
+                          </div>
+                          <div className="font-size-h5 font-weight-bolder">
+                            {myCurrentUser?.holiday_leaver_entitlement}
+                          </div>
                         </div>
-                        <div className="font-size-h5 font-weight-bolder">
-                          {myCurrentUser?.holiday_leaver_entitlement}
+                      )}
+                      {myCurrentUser?.employment_end_date && (
+                        <div className="col px-8 py-2 rolequie">
+                          <div className="font-size-sm text-muted font-weight-bold">
+                            Leaver Remaining Leaves
+                          </div>
+                          <div className="font-size-h5 font-weight-bolder">
+                            {myCurrentUser?.leaver_remaining_leaves}
+                          </div>
                         </div>
-                      </div>}
-                    {myCurrentUser?.employment_end_date &&  <div className="col px-8 py-2 rolequie">
-                        <div className="font-size-sm text-muted font-weight-bold">
-                        Leaver Remaining Leaves
-                        </div>
-                        <div className="font-size-h5 font-weight-bolder">
-                          {myCurrentUser?.leaver_remaining_leaves}
-                        </div>
-                      </div>}
-                      {myCurrentUser?.employment_end_date ? '' :
-                      <>
-                      <hr />
-                   
-                           {/* <div className="col px-8 py-2 rolequie">
+                      )}
+                      {myCurrentUser?.employment_end_date ? (
+                        ""
+                      ) : (
+                        <>
+                          <hr />
+
+                          {/* <div className="col px-8 py-2 rolequie">
                               <div className="row">
                                 <div className="col-md-10 font-size-h5 font-weight-bold">
                                 Approved 
@@ -1139,22 +1204,22 @@ const dateConverter = (originalDateStr) => {
                                 </div>
                               </div>
                             </div> */}
-                               {dataSearch2[0]?.data?.length > 0
-                        ? dataSearch2[0]?.data.map((main, index) => (
-                            <div className="col px-8 py-2 rolequie">
-                              <div className="row">
-                                <div className="col-md-10 font-size-h5 font-weight-bold">
-                                  {main.name}
+                          {dataSearch2[0]?.data?.length > 0
+                            ? dataSearch2[0]?.data.map((main, index) => (
+                                <div className="col px-8 py-2 rolequie">
+                                  <div className="row">
+                                    <div className="col-md-10 font-size-h5 font-weight-bold">
+                                      {main.name}
+                                    </div>
+                                    <div className="col-md-2 font-size-h5 font-weight-bold text-right">
+                                      {getApprovedLeaves(main?.allApplications)}
+                                    </div>
+                                  </div>
                                 </div>
-                                <div className="col-md-2 font-size-h5 font-weight-bold text-right">
-                                  {getApprovedLeaves(main?.allApplications)}
-                                </div>
-                              </div>
-                            </div>
-                          ))
-                        : ""}
+                              ))
+                            : ""}
                         </>
-}
+                      )}
                     </div>
                   </div>
                 </div>
@@ -1174,29 +1239,28 @@ const dateConverter = (originalDateStr) => {
         <Modal.Header closeButton>
           <Modal.Title>Edit Remaining Leaves</Modal.Title>
           <button
-              onClick={updatingData}
-              style={{ position: "absolute", right: "85px" }}
-              className="btn btn-primary"
-            >
-              Previous Data
-            </button>
+            onClick={updatingData}
+            style={{ position: "absolute", right: "85px" }}
+            className="btn btn-primary"
+          >
+            Previous Data
+          </button>
           {getLeavesLoading ? (
             <div style={{ position: "absolute", right: "20px" }}>
               <Spinner animation="border" />
             </div>
           ) : (
             <>
-            <button
-              onClick={() => {
-                getLeaves2(yearFilter.value, myCurrentUser.id);
-              }}
-              style={{ position: "absolute", right: "20px" }}
-              className="btn btn-primary"
-            >
-              Reset
-            </button>
+              <button
+                onClick={() => {
+                  getLeaves2(yearFilter.value, myCurrentUser.id);
+                }}
+                style={{ position: "absolute", right: "20px" }}
+                className="btn btn-primary"
+              >
+                Reset
+              </button>
             </>
-        
           )}
         </Modal.Header>
         <Modal.Body>
