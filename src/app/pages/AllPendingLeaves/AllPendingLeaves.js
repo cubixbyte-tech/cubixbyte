@@ -287,7 +287,7 @@ export default function AllPendingLeaves({ reloader,isDashboard=false,modelAppro
                 type: 'accpet_leave',
                 userId: selectedObj.user_id
               }
-              SendNotifaction("Leave Status Updated", `Your ${selectedObj.type.name} updated to Approved. Your ${selectedObj.type.name} starts from ${selectedObj.start_date} and ended on ${selectedObj.end_date}`, selectedObj.user_id, '', extraData)
+              // SendNotifaction("Leave Status Updated", `Your ${selectedObj.type.name} updated to Approved. Your ${selectedObj.type.name} starts from ${selectedObj.start_date} and ended on ${selectedObj.end_date}`, selectedObj.user_id, '', extraData)
               setconfirmModel(false)
               // getLeaveDetails()
               // updateArray(status)

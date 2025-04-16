@@ -705,19 +705,19 @@ const AllHolidays = ({ groupsId, trigger }) => {
                 type: "accpet_leave",
                 userId: notiUser.id,
               };
-              SendNotifaction(
-                "Leave Status Updated",
-                `Your ${selectedObj.type.name} updated to Approved. Your ${
-                  selectedObj.type.name
-                } starts from ${convertToSimpleDate(
-                  selectedObj.leave_application.start_date
-                )} and ended on ${convertToSimpleDate(
-                  selectedObj.leave_application.end_date
-                )}`,
-                notiUser.id,
-                "",
-                extraData
-              );
+              // SendNotifaction(
+              //   "Leave Status Updated",
+              //   `Your ${selectedObj.type.name} updated to Approved. Your ${
+              //     selectedObj.type.name
+              //   } starts from ${convertToSimpleDate(
+              //     selectedObj.leave_application.start_date
+              //   )} and ended on ${convertToSimpleDate(
+              //     selectedObj.leave_application.end_date
+              //   )}`,
+              //   notiUser.id,
+              //   "",
+              //   extraData
+              // );
               setconfirmModel(false);
               // getLeaveDetails()
               // updateArray(status)

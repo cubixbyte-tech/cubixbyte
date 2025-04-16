@@ -49,7 +49,7 @@ export function StatusDropdown({ userId, statusList, item, reload, leaveApps, up
                                 userId: userId,
                                 // leave_id:
                             }
-                            SendNotifaction('Leave Status Updated', `Your Leave updated to ${found.name}`, userId, '', extraData)
+                            // SendNotifaction('Leave Status Updated', `Your Leave updated to ${found.name}`, userId, '', extraData)
                         }
                         else if (!res.metadata.success) {
                             setbuttonLoading(false)
