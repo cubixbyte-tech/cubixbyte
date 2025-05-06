@@ -842,6 +842,15 @@ const AllHolidays = ({ groupsId, trigger }) => {
         return filteredData.length
         }
 
+        const givingWorkingDays = (array) => {
+          const response = array.filter((item) => item.working_day == 1);
+          if (response.length == 0 || response.length == 1) {
+            return response.length + " Day";
+          } else {
+            return response.length + " Days";
+          }
+        };
+
   return (
     <>
       <div className="row">
@@ -1401,16 +1410,19 @@ const AllHolidays = ({ groupsId, trigger }) => {
                             <p>
                               {/* Duration: */}
                               <b>
-                                {getNumberofdays(
+                                {givingWorkingDays(leav.leaves)}
+                                {/* {getNumberofdays(
                                   leav.start_date,
                                   leav.end_date
                                 )}{" "}
                                 {getNumberofdays(
+                                  leav)} */}
+                                {/* {getNumberofdays(
                                   leav.start_date,
                                   leav.end_date
                                 ) == 1
                                   ? "day"
-                                  : "days"}
+                                  : "days"} */}
                               </b>
                               {/* &nbsp; {leav.start_date} to {leav.end_date} */}
                               <p>
