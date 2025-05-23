@@ -64,7 +64,7 @@ const ViewHolidays = () => {
   const [yearFilter, setYearFilter] = useState();
   useEffect(() => {
     getStatus();
-  }, []);
+  }, [getStatus]);
 
   const { RangePicker } = antDatePicker;
 
@@ -90,7 +90,7 @@ const ViewHolidays = () => {
   useEffect(() => {
     getUsersList();
     // getTotalLeaves()
-  }, []);
+  }, [getUsersList]);
 
   const getLeavesApplications = (id) => {
     setUserLeaveApplications([]);
@@ -1142,7 +1142,7 @@ const ViewHolidays = () => {
                                 Joined At
                               </div>
                               <div className="font-size-h5 font-weight-bolder">
-                                {myCurrentUser?.employment_start_date}
+                                {dateConverter(myCurrentUser?.employment_start_date)}
                               </div>
                             </div>
                           )}
@@ -1154,7 +1154,7 @@ const ViewHolidays = () => {
                             </div>
                             <div className="font-size-h5 font-weight-bolder">
                               {myCurrentUser?.employment_end_date
-                                ? myCurrentUser?.employment_end_date
+                                ? dateConverter(myCurrentUser?.employment_end_date)
                                 : dateConverter(
                                     myCurrentUser?.employment_start_date
                                   )}
