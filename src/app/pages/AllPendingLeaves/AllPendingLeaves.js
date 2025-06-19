@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import BootstrapTable from "react-bootstrap-table-next";
 import paginationFactory, {
   PaginationProvider,
@@ -54,14 +54,14 @@ export default function AllPendingLeaves({ reloader,isDashboard=false,modelAppro
   const [confirmModel, setconfirmModel] = useState(false)
   useEffect(() => {
     getAllBrands()
-  }, [modelApprove])
+  }, [getAllBrands, modelApprove])
 
 
   const [roles, setRoles] = useState([])
 
   useEffect(() => {
     getRoles()
-  }, [])
+  }, [getRoles])
 
   const Ruser = useSelector(state => state.user.user)
 
@@ -88,7 +88,7 @@ export default function AllPendingLeaves({ reloader,isDashboard=false,modelAppro
       })
   }
 
-  const getAllBrands = () => {
+  const getAllBrands = useCallback(() => {
     setloading(true)
     fetch(`${baseUrl}/mgmt/pending-leave-applications`, {
       method: "GET",
@@ -124,7 +124,7 @@ export default function AllPendingLeaves({ reloader,isDashboard=false,modelAppro
         setloading(false)
         console.log(err);
       });
-  };
+  });
 
   const columns = [
     // {
@@ -560,8 +560,12 @@ export default function AllPendingLeaves({ reloader,isDashboard=false,modelAppro
         </Modal.Body>
         <Modal.Footer>
           <button onClick={() => setconfirmModel(false)} className="btn btn-light">Cancel</button>
-          <button disabled={actionsLoading} onClick={() => onStatusChange(2)} className="btn btn-primary">Approve</button>
+        {selectedObj?.allow_status_change && 
+        <>
+            <button disabled={actionsLoading} onClick={() => onStatusChange(2)} className="btn btn-primary">Approve</button>
           <button disabled={actionsLoading} onClick={() => onStatusChange(3)} className="btn btn-danger">Reject</button>
+        </>
+    }
         </Modal.Footer>
       </Modal>
     </>

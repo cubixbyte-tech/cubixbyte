@@ -44,7 +44,7 @@ const ApplyLeave = () => {
 
     useEffect(() => {
         getHoliDaysTypes()
-    }, [])
+    }, [getHoliDaysTypes])
 
     const getHoliDaysTypes = () => {
         fetch(`${baseUrl}/mgmt/leave-types`, {
@@ -216,12 +216,22 @@ console.log(leaveDuration,"here is the length")
                                         <b>Select Start and End Date</b>
                                     </label>
                                 </div>
-                                <RangePicker 
+                                {/* <RangePicker 
                                 // disabledDate={disabledDate}
                                  onChange={(e, value) => {
                                     console.log("ffff", value); //  ['2024-02-16', '2024-02-19']
                                     handleDateChange(value)
-                                }} style={{ width: "100%", height: "40px" }} />
+                                }} style={{ width: "100%", height: "40px" }} /> */}
+                                <RangePicker 
+  format="DD/MM/YYYY"
+  onChange={(dates, dateStrings) => {
+    // Convert the date objects to yyyy-mm-dd format
+    const formattedDates = dates ? dates.map(date => date.format('YYYY-MM-DD')) : [];
+    console.log("ffff", formattedDates); // Will show ['2025-06-19', '2025-06-21']
+    handleDateChange(formattedDates)
+  }} 
+  style={{ width: "100%", height: "40px" }} 
+/>
                             </div>
                             <div className='col-md-3'>
                                 <div className='btn btn-primary mt-9' style={{ width: "100%" }}>Total Working Day Leaves {count} </div>
@@ -242,7 +252,7 @@ console.log(leaveDuration,"here is the length")
                                     <div className='leaves-cards'>
                                        <div>
                                         <b>Leave Date</b>
-                                        <p className='mt-2'>{lev.day}</p>
+                                        <p className='mt-2'>{moment(lev.day, 'YYYY-MM-DD').format('DD/MM/YYYY')}</p>
                                        </div>
                                        <div>
                                         <b>Single Day Options</b>

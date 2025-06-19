@@ -1528,7 +1528,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
           >
             Cancel
           </button>
-          {PremissionChecker(user, "leave_application.action") && (
+          {PremissionChecker(user, "leave_application.action") && selectedObj?.leave_application?.allow_status_change ==1 && (
             <>
               <button
                 disabled={actionsLoading}

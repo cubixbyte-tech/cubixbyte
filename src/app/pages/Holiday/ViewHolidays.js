@@ -910,7 +910,7 @@ const ViewHolidays = () => {
                                         {PremissionChecker(
                                           user,
                                           "leave_application.action"
-                                        ) &&
+                                        ) && item.allow_status_change &&
                                         !myCurrentUser?.employment_end_date ? (
                                           <div className="card-toolbar">
                                             <Dropdown
