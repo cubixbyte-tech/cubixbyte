@@ -695,6 +695,7 @@ const ViewHolidays = () => {
       return formattedDate;
     }
   };
+  console.log(dataSearch2[0]?.data,"sadsafdgashddff")
   return (
     <div>
       <Toaster />
@@ -845,7 +846,8 @@ const ViewHolidays = () => {
                                             item.start_date,
                                             item.end_date
                                           )}{" "}
-                                          ({givingWorkingDays(item?.leaves)})
+                                          {/* ({givingWorkingDays(item?.leaves)}) */}
+                                          ({item.leave_count} Days)
                                         </h5>
                                         <p style={{ color: "##6b6c6e" }}>
                                           {item.note}
