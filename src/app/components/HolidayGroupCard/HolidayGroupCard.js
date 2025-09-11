@@ -148,7 +148,7 @@ console.log(item,"this is")
                     // onClick={() => gotToCalendar(`/group/${item.id}/${item.name}`)}
                     onClick={() => gotToCalendar(item.id)}
                     alt="example"
-                    src="https://app.connecteam.com/images/categories/shift-scheduler/calendar-icon@2x.svg"
+                    src="/rota-planner-group.png"
                 />
 
             }

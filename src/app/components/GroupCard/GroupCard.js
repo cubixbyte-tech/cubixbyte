@@ -131,7 +131,8 @@ const GroupCard = ({
                 <img
                     onClick={() => gotToCalendar(`/rota-calendar/${item.id}`,item)}
                     alt="example"
-                    src="https://app.connecteam.com/images/categories/shift-scheduler/calendar-icon@2x.svg"
+                    // src="https://app.connecteam.com/images/categories/shift-scheduler/calendar-icon@2x.svg"
+                    src="/rota-planner-group.png"
                 />
 
             }

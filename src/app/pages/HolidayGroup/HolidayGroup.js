@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Card, CardBody, CardHeader, CardHeaderToolbar } from '../../../_metronic/_partials/controls'
 import { Card as Carder, Skeleton, Tooltip } from 'antd';
 import HolidayGroupCard from '../../components/HolidayGroupCard/HolidayGroupCard'
@@ -93,10 +93,10 @@ const HolidayGroup = () => {
     useEffect(() => {
       
         getLeaveGroups()
-    }, [])
+    }, [getLeaveGroups])
     
 
-  const getLeaveGroups=()=>{
+  const getLeaveGroups=useCallback(()=>{
     fetch(`${baseUrl}/mgmt/leave-groups`, {
         method: 'GET',
         headers: {
@@ -128,7 +128,7 @@ const HolidayGroup = () => {
     setIsLoading(false)
             
         ))
-  }
+  })
 
     const { Meta } = Carder;
 
@@ -253,7 +253,7 @@ const HolidayGroup = () => {
                     // onClick={() => gotToCalendar(`/group/${item.id}/${item.name}`)}
                     onClick={() => callBackFun(null)}
                     alt="example"
-                    src="https://app.connecteam.com/images/categories/shift-scheduler/calendar-icon@2x.svg"
+                    src="/rota-planner-group.png"
                 />
 
             }
