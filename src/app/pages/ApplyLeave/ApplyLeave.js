@@ -8,12 +8,14 @@ import {
 import "./applyleave.css";
 import { baseUrl } from "../../../services/config";
 import { DatePicker, Divider, Space } from "antd";
+import Drawer from "@material-ui/core/Drawer";
 import { useLocation } from "react-router-dom";
 import moment from "moment";
 import toast from "react-hot-toast";
 import dayjs from "dayjs";
 import { Spinner } from "react-bootstrap";
 import { useHistory } from "react-router-dom";
+import { CardContent } from "@material-ui/core";
 const { RangePicker } = DatePicker;
 
 const ApplyLeave = () => {
@@ -38,6 +40,9 @@ const ApplyLeave = () => {
   const [count, setCount] = useState(0);
   const queryParams = new URLSearchParams(location.search);
   const isEdit = queryParams.get("isEdit") === "true";
+  const [currentUserLeaves, setCurrentUserLeaves] = useState([]);
+  const [drawerModal, setdrawerModal] = useState(false);
+  const [selectedUser, setSelectedUser] = useState({});
 
   console.log("myUser", myUser);
   const history = useHistory();
@@ -45,15 +50,18 @@ const ApplyLeave = () => {
   const goBack = () => {
     history.goBack();
   };
+useEffect(() => {
+ getLeaveDetails(myUser);
+}, [])
 
   useEffect(() => {
     getHoliDaysTypes();
-  }, []);
+  }, [getHoliDaysTypes]);
   useEffect(() => {
         if (isEdit && myUser?.leaveObj && list.length > 0) {
             populateEditFields();
         }
-    }, [isEdit, myUser?.leaveObj, list])
+    }, [isEdit, list, myUser.leaveObj, populateEditFields])
 
     const populateEditFields = () => {
         const leaveObj = myUser.leaveObj;
@@ -108,6 +116,26 @@ const ApplyLeave = () => {
       .catch((err) => {
         console.log(err);
       });
+  };
+    const getLeaveDetails = (user) => {
+    setSelectedUser(user);
+      // const found = usersList.find(item => item.first_name == user.first_name && item.last_name == user.last_name)
+      fetch(`${baseUrl}/mgmt/users/${user.id}/leave-applications`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${authtoken}`,
+        },
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          console.log(data);
+          if (data.metadata.success) {
+            setCurrentUserLeaves(data.payload);
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+        });
   };
 
   function calculateWorkingDays(
@@ -235,6 +263,14 @@ const ApplyLeave = () => {
   };
   console.log(leaveDuration.length, "here is the length");
   console.log(leaveDuration, "here is the length");
+    const givingWorkingDays = (array) => {
+    const response = array.filter((item) => item.working_day == 1);
+    if (response.length == 0 || response.length == 1) {
+      return response.length + " Day";
+    } else {
+      return response.length + " Days";
+    }
+  };
   return (
     <>
       <Card>
@@ -247,7 +283,16 @@ const ApplyLeave = () => {
               <div className="row mb-4">
                 <div className="col-md-12">
                   <Card>
-                    <CardHeader title="Employee Details"></CardHeader>
+                    <CardHeader title="Employee Details">
+                      <CardHeaderToolbar>
+                        <button
+                        onClick={() => setdrawerModal(true)}
+                        className="btn btn-primary"
+                      >
+                        All Leave Details
+                      </button>
+                      </CardHeaderToolbar>
+                    </CardHeader>
                     <CardBody>
                       <div className="row">
                         <div className="col-md-2">
@@ -262,7 +307,7 @@ const ApplyLeave = () => {
                             }}
                           />
                         </div>
-                        <div className="col-md-10">
+                        <div className="col-md-10" style={{marginTop: "10px"}}>
                           <div className="row">
                             <div className="col-md-3">
                               <strong>Name:</strong>
@@ -279,40 +324,15 @@ const ApplyLeave = () => {
                               <strong>Email:</strong>
                               <p>{myUser?.email}</p>
                             </div>
-                            <div className="col-md-3">
-                              <strong>Contact:</strong>
-                              <p>{myUser?.contact}</p>
-                            </div>
-                          </div>
-                          <div className="row mt-2">
-                            <div className="col-md-3">
+                                 <div className="col-md-3">
                               <strong>Role:</strong>
                               <p>
                                 {myUser?.is_manager ? "Manager" : "Employee"}
                               </p>
                             </div>
-                            <div className="col-md-3">
-                              <strong>Employment Start:</strong>
-                              <p>
-                                {moment(myUser?.employment_start_date).format(
-                                  "DD/MM/YYYY"
-                                )}
-                              </p>
-                            </div>
-                            {/* <div className="col-md-3">
-                              <strong>Remaining Leaves:</strong>
-                              <p>{myUser?.leaver_remaining_leaves} days</p>
-                            </div> */}
                           </div>
-                          <div className="row mt-2">
-                            <div className="col-md-12">
-                              <strong>Address:</strong>
-                              <p>
-                                {myUser?.address}, {myUser?.town},{" "}
-                                {myUser?.postal_code}
-                              </p>
-                            </div>
-                          </div>
+                       
+                 
                         </div>
                       </div>
                     </CardBody>
@@ -457,6 +477,131 @@ const ApplyLeave = () => {
             </div>
           </div>
         </CardBody>
+         <Drawer
+                anchor={"right"}
+                open={drawerModal}
+                onClose={() => setdrawerModal(false)}
+              >
+                <div style={{ width: "400px" }}>
+                  <button
+                    onClick={() =>
+                      history.push(`/view-holiday/${selectedUser.id}`, selectedUser)
+                    }
+                    className="btn btn-primary"
+                  >
+                    See More
+                  </button>
+                  <div
+                    className="row"
+                    style={{ justifyContent: "flex-end", margin: 10 }}
+                  >
+                    {/* NOw we will check if item is already exits in array then show box otherwise show date */}
+                    <div
+                      onClick={() => setdrawerModal(false)}
+                      className="offcanvas-close mt-n1 pr-5"
+                    >
+                      <a
+                        href="#"
+                        className="btn btn-xs btn-icon btn-light btn-hover-primary"
+                        id="kt_quick_panel_close"
+                      >
+                        <i className="ki ki-close icon-xs text-muted"></i>
+                      </a>
+                    </div>
+                  </div>
+        
+                  <div className="mt-5 text-center">
+                    <span className="font-weight-bolder">Leave Details</span>
+                  </div>
+                  {currentUserLeaves &&
+                    currentUserLeaves.map((leav) => (
+                      <>
+                        <div
+                          className="mt-2"
+                          style={{ display: "flex", justifyContent: "center" }}
+                        >
+                          <Card className="allholiCard" variant="outlined">
+                            <CardContent
+                              style={{
+                                paddingTop: "0px",
+                                paddingLeft: "15px",
+                                paddingBottom: "5px",
+                                paddingRight: "0px",
+                              }}
+                              className="text-center"
+                            >
+                              <div className="">
+                                <div className="row">
+                                  <div className="col-md-8 text-left pt-2">
+                                    <p>
+                                      {/* Duration: */}
+                                      <b>
+                                        {givingWorkingDays(leav.leaves)}
+                                        {/* {getNumberofdays(
+                                          leav.start_date,
+                                          leav.end_date
+                                        )}{" "}
+                                        {getNumberofdays(
+                                          leav)} */}
+                                        {/* {getNumberofdays(
+                                          leav.start_date,
+                                          leav.end_date
+                                        ) == 1
+                                          ? "day"
+                                          : "days"} */}
+                                      </b>
+                                      {/* &nbsp; {leav.start_date} to {leav.end_date} */}
+                                      <p>
+                                        {leav.start_date} to {leav.end_date}
+                                      </p>
+                                    </p>
+                                    <p style={{ marginBottom: "0" }}>
+                                      {leav?.type?.name}
+                                    </p>
+                                  </div>
+        
+                                  <div className="col-md-4 text-center">
+                                    <p
+                                      className={
+                                        leav?.status == "PENDING"
+                                          ? "bg-warning"
+                                          : leav?.status == "REJECTED"
+                                          ? "bg-danger"
+                                          : "bg-primary"
+                                      }
+                                      style={{ marginBottom: "0", color: "white" }}
+                                    >
+                                      {leav?.status}
+                                    </p>
+                                  </div>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                        {/* <div className="row p-4">
+                          <div className="col-md-6">
+                            <label><strong>Name: {' '}</strong></label>
+        
+                          </div>
+                          <div className="col-md-6">
+                            <span>{leav?.type?.name}</span>
+                          </div>
+                        </div> */}
+                        {/* <div className="row p-4">
+                          <div className="col-md-6">
+                            <label><strong>Status: {' '}</strong></label>
+        
+                          </div>
+                          <div className="col-md-6">
+                            <span>{leav?.status}</span>
+                          </div>
+                        </div> */}
+                        {/* <hr /> */}
+                      </>
+                    ))}
+                </div>
+              </Drawer>
       </Card>
     </>
   );

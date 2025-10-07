@@ -1679,6 +1679,25 @@ const AllHolidays = ({ groupsId, trigger }) => {
                                 {leave.status}
                               </span>
                             </div>
+
+                              <div
+                              className="text-muted"
+                              style={{
+                                fontSize: "12px",
+                                lineHeight: "1.2",
+                                marginTop: "5px",
+                              }}
+                            >
+                              {leave.start_date === leave.end_date
+                                ? new Date(leave.start_date).toLocaleDateString(
+                                    "en-GB"
+                                  )
+                                : `${new Date(
+                                    leave.start_date
+                                  ).toLocaleDateString("en-GB")} - ${new Date(
+                                    leave.end_date
+                                  ).toLocaleDateString("en-GB")}`}
+                            </div>
               
                           </div>
                         ))}

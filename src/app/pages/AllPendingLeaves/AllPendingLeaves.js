@@ -678,7 +678,7 @@ export default function AllPendingLeaves({
                             key={leave.leave_application_id}
                             className="mb-1"
                           >
-                            <div>
+                            <div className="d-flex align-items-center justify-content-end">
                               <span
                                 className={`label status-leaves label-xl label-inline label-light-${
                                   CustomerStatusCssClasses[
@@ -692,6 +692,24 @@ export default function AllPendingLeaves({
                               >
                                 {leave.status}
                               </span>
+                            </div>
+                            <div
+                              className="text-muted"
+                              style={{
+                                fontSize: "12px",
+                                lineHeight: "1.2",
+                                marginTop: "5px",
+                              }}
+                            >
+                              {leave.start_date === leave.end_date
+                                ? new Date(leave.start_date).toLocaleDateString(
+                                    "en-GB"
+                                  )
+                                : `${new Date(
+                                    leave.start_date
+                                  ).toLocaleDateString("en-GB")} - ${new Date(
+                                    leave.end_date
+                                  ).toLocaleDateString("en-GB")}`}
                             </div>
                           </div>
                         ))}

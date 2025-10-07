@@ -7,6 +7,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { Accordion, Card, Modal, Spinner } from "react-bootstrap";
 import { DateRangePicker } from "react-date-range";
 import DateFnsUtils from "@date-io/date-fns";
+import { FaLongArrowAltLeft, FaRegTrashAlt } from "react-icons/fa";
 import {
   MuiPickersUtilsProvider,
   KeyboardTimePicker,
@@ -33,6 +34,7 @@ import { GoPencil } from "react-icons/go";
 import { GrUpdate } from "react-icons/gr";
 import { RiDeleteBinLine } from "react-icons/ri";
 import "./accordian.css";
+import DeleteModal from "../../components/DeleteModal/DeleteModal";
 // import sub from "date-fns/esm/sub/index";
 
 const ViewHolidays = () => {
@@ -63,6 +65,8 @@ const ViewHolidays = () => {
   const [postLoading, setPostLoading] = useState(false);
   const [yearArray, setYearArray] = useState([]);
   const [yearFilter, setYearFilter] = useState();
+  const [deleteModal, setdeleteModal] = useState(false);
+  const [selectedId, setSelectedId] = useState(null);
   useEffect(() => {
     getStatus();
   }, [getStatus]);
@@ -738,6 +742,11 @@ const ViewHolidays = () => {
               }}
             />
           </div>
+          <div style={{display:"flex",justifyContent:"end",alignItems:"end"}} className="col-lg-6">
+            <button className="btn btn-primary mt-9" onClick={() => history.goBack()}>
+              Go Back
+            </button>
+          </div>
         </div>
       </div>
 
@@ -935,9 +944,35 @@ const ViewHolidays = () => {
                                               <Dropdown
                                                 onClick={(e) => {
                                                   e.preventDefault();
+                                                  setSelectedId(item.id);
+                                                  setdeleteModal(true);
+                                                }}
+                                                className="dropdown-inline"
+                                                alignRight
+                                              >
+                                                <Dropdown.Toggle
+                                                  id="dropdown-toggle-top"
+                                                  as={DropdownCustomToggler}
+                                                >
+                                                  <FaRegTrashAlt
+                                                    style={{
+                                                      fontSize: "1.5rem",
+                                                      color: "red",
+                                                    }}
+                                                  />
+                                                </Dropdown.Toggle>
+                                              </Dropdown>
+                                            </div>
+                                            <div className="card-toolbar">
+                                              <Dropdown
+                                                onClick={(e) => {
+                                                  e.preventDefault();
                                                   history.push(
                                                     `/apply-user-leaves/${myCurrentUser.id}?isEdit=true`,
-                                                    { ...myCurrentUser, leaveObj: item }
+                                                    {
+                                                      ...myCurrentUser,
+                                                      leaveObj: item,
+                                                    }
                                                   );
                                                 }}
                                                 className="dropdown-inline"
@@ -956,23 +991,18 @@ const ViewHolidays = () => {
                                                 </Dropdown.Toggle>
                                               </Dropdown>
                                             </div>
-                                         
                                           </>
                                         ) : (
                                           ""
                                         )}
 
-
-
-
-                                          {PremissionChecker(
+                                        {PremissionChecker(
                                           user,
                                           "leave_application.action"
                                         ) &&
                                         item.allow_status_change &&
                                         !myCurrentUser?.employment_end_date ? (
                                           <>
-                         
                                             <div className="card-toolbar">
                                               <Dropdown
                                                 className="dropdown-inline"
@@ -1020,7 +1050,6 @@ const ViewHolidays = () => {
                                         ) : (
                                           ""
                                         )}
-
 
                                         {/* <RiDeleteBinLine/> */}
                                       </div>
@@ -1403,6 +1432,17 @@ const ViewHolidays = () => {
           </button>
         </Modal.Footer>
       </Modal>
+      <DeleteModal
+        HideModal={() => {
+          setdeleteModal(false);
+        }}
+        visible={deleteModal}
+        method="DELETE"
+        reload={()=>{
+        getLeavesApplications(myCurrentUser.id);
+        }}
+        url={`${baseUrl}/mgmt/leave-applications/${selectedId}/delete`}
+      />
     </div>
   );
 };
