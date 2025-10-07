@@ -74,7 +74,10 @@ const AllHolidays = ({ groupsId, trigger }) => {
   const [selectedObj, setSelectedObj] = useState(null);
   const [confirmModel, setconfirmModel] = useState(false);
   const [modelApprove, setModalApprove] = useState(false);
+  const [avalibleUserOnSameDay, setAvalibleUserOnSameDay] = useState([]);
   const [notiUser, setNotiUser] = useState();
+    const [avalibleLoading, setAvalibleLoading] = useState(false);
+
   useEffect(() => {
     getAllBrands();
     getAllRoles();
@@ -103,6 +106,28 @@ const AllHolidays = ({ groupsId, trigger }) => {
       })
       .catch((err) => {
         console.log(err);
+      });
+  };
+  const getUserWithLeaves = (date) => {
+    setAvalibleLoading(true);
+    fetch(`${baseUrl}/mgmt/users-on-leave-by-date/${date}`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authtoken}`,
+      },
+    })
+      .then((res) => res.json())
+
+      .then((data) => {
+        console.log("users data List", data.payload);
+        setAvalibleUserOnSameDay(data.payload);
+        setAvalibleLoading(false);
+      })
+      .catch((err) => {
+        console.log(err);
+        setAvalibleLoading(false);
       });
   };
 
@@ -639,6 +664,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
       ) || 1
     );
   };
+  const CustomerStatusCssClasses = ["info", "success", "danger", ""];
 
   const getNumberofdays = (st, ed) => {
     const oneDay = 24 * 60 * 60 * 1000;
@@ -666,6 +692,10 @@ const AllHolidays = ({ groupsId, trigger }) => {
     console.log("user select", user);
     setNotiUser(user);
     setSelectedObj(found);
+    let dateTime = found?.leave_application?.start_date;
+    const dateOnly = dateTime.split("T")[0];
+    setAvalibleUserOnSameDay([]);
+    getUserWithLeaves(dateOnly);
     setconfirmModel(true);
   };
   function convertToSimpleDate(timestamp) {
@@ -811,45 +841,57 @@ const AllHolidays = ({ groupsId, trigger }) => {
     );
   };
 
+  function calculateWorkingDays(
+    startDateStr,
+    endDateStr,
+    workPattern,
+    leavePattern
+  ) {
+    const startDate = moment(startDateStr);
+    const endDate = moment(endDateStr);
+    const workingDaysArray = [];
 
-   
-        function calculateWorkingDays(startDateStr, endDateStr, workPattern,leavePattern) {
-       
-            const startDate = moment(startDateStr);
-            const endDate = moment(endDateStr);
-            const workingDaysArray = [];
-        
-            let currentDate = startDate.clone();
-            while (currentDate.isSameOrBefore(endDate, 'day')) {
-              console.log("is this working??")
-                const dayName = currentDate.format('dddd').toLowerCase();
-                const workingDayValue = workPattern[dayName] && leavePattern[dayName] ? 1 : 0;
-                workingDaysArray.push({ day: currentDate.format('YYYY-MM-DD'), duration: "3", working_day: workingDayValue });
-                currentDate.add(1, 'day');
-            }
-           console.log(workingDaysArray,"what happening")
-            return workingDaysArray;
-        }
-  
-        const getRequestedTimeOFf=(start,end,work_pattern,leave_pattern)=>{
-          if(!work_pattern || !leave_pattern){
-            return
-          }
-          const leaveDuration = calculateWorkingDays(start, end, work_pattern,leave_pattern);
-          console.log(leaveDuration,"this is the resultant")
-        const filteredData=  leaveDuration.filter((lev)=>lev.working_day=="1")
-        console.log(filteredData,"ffabsha")
-        return filteredData.length
-        }
+    let currentDate = startDate.clone();
+    while (currentDate.isSameOrBefore(endDate, "day")) {
+      console.log("is this working??");
+      const dayName = currentDate.format("dddd").toLowerCase();
+      const workingDayValue =
+        workPattern[dayName] && leavePattern[dayName] ? 1 : 0;
+      workingDaysArray.push({
+        day: currentDate.format("YYYY-MM-DD"),
+        duration: "3",
+        working_day: workingDayValue,
+      });
+      currentDate.add(1, "day");
+    }
+    console.log(workingDaysArray, "what happening");
+    return workingDaysArray;
+  }
 
-        const givingWorkingDays = (array) => {
-          const response = array.filter((item) => item.working_day == 1);
-          if (response.length == 0 || response.length == 1) {
-            return response.length + " Day";
-          } else {
-            return response.length + " Days";
-          }
-        };
+  const getRequestedTimeOFf = (start, end, work_pattern, leave_pattern) => {
+    if (!work_pattern || !leave_pattern) {
+      return;
+    }
+    const leaveDuration = calculateWorkingDays(
+      start,
+      end,
+      work_pattern,
+      leave_pattern
+    );
+    console.log(leaveDuration, "this is the resultant");
+    const filteredData = leaveDuration.filter((lev) => lev.working_day == "1");
+    console.log(filteredData, "ffabsha");
+    return filteredData.length;
+  };
+
+  const givingWorkingDays = (array) => {
+    const response = array.filter((item) => item.working_day == 1);
+    if (response.length == 0 || response.length == 1) {
+      return response.length + " Day";
+    } else {
+      return response.length + " Days";
+    }
+  };
 
   return (
     <>
@@ -1003,10 +1045,14 @@ const AllHolidays = ({ groupsId, trigger }) => {
                             value={getMonthName(value.getMonth())}
                             onChange={(event) => {
                               const selectedMonth = event.target.value;
-                              let monthIndex=getMonthName2(selectedMonth)
-                              console.log(monthIndex,"getting month index??")
-                              const makingDate = new Date(value.getFullYear(), monthIndex, 1);
-                              let dateee =makingDate;
+                              let monthIndex = getMonthName2(selectedMonth);
+                              console.log(monthIndex, "getting month index??");
+                              const makingDate = new Date(
+                                value.getFullYear(),
+                                monthIndex,
+                                1
+                              );
+                              let dateee = makingDate;
                               setValue(dateee);
                               console.log("date===>", dateee);
                               let year = new Date(dateee).getFullYear();
@@ -1476,8 +1522,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
             ))}
         </div>
       </Drawer>
-      <Modal show={confirmModel} centered animation>
-        {console.log(selectedObj, "fghjfgsdjfh")}
+      <Modal show={confirmModel} centered animation size="md">
         <Modal.Header>
           <Modal.Title>
             Are you sure you want to approve this leave?
@@ -1511,15 +1556,163 @@ const AllHolidays = ({ groupsId, trigger }) => {
                 <div className="col-md-6">
                   {extractDate(selectedObj?.leave_application?.end_date)}
                 </div>
-                  <div className="col-md-6">
-                              <b>Days requested</b>
-                            </div>
-                            <div className="col-md-6">
-                              {selectedObj && getRequestedTimeOFf(selectedObj?.leave_application?.start_date,selectedObj?.leave_application?.end_date,notiUser?.work_pattern,notiUser?.leave_pattern)}
-                            </div>
+                <div className="col-md-6">
+                  <b>Days requested</b>
+                </div>
+                <div className="col-md-6">
+                  {selectedObj &&
+                    getRequestedTimeOFf(
+                      selectedObj?.leave_application?.start_date,
+                      selectedObj?.leave_application?.end_date,
+                      notiUser?.work_pattern,
+                      notiUser?.leave_pattern
+                    )}
+                </div>
               </>
             )}
           </div>
+          {avalibleLoading && (
+            <div className="text-center my-7">
+              <Spinner animation="border" variant="dark" />
+            </div>
+          )}
+          {avalibleUserOnSameDay && avalibleUserOnSameDay.length > 0 && (
+            <div className="mt-4">
+              <div className="d-flex align-items-center mb-3">
+                <h6 className="text-dark mb-0 me-2">
+                  Other employees with leave on same dates
+                </h6>
+                <span className="badge bg-light text-dark">
+                  {avalibleUserOnSameDay.length}
+                </span>
+              </div>
+
+              <div
+                className="border rounded p-2"
+                style={{
+                  maxHeight: "240px",
+                  overflowY: "auto",
+                  backgroundColor: "#f8f9fa",
+                }}
+              >
+                {avalibleUserOnSameDay.map((user, index) => (
+                  <div
+                    key={user.id}
+                    className={`${index !== 0 ? "border-top" : ""} py-2 px-2`}
+                  >
+                    <div className="d-flex justify-content-between align-items-start">
+                      {/* User Info */}
+                      <div className="d-flex align-items-center flex-grow-1">
+                        <div className="me-3">
+                          {user.avatar ? (
+                            <img
+                              src={user.avatar}
+                              alt={user.full_name}
+                              className="rounded-circle"
+                              style={{
+                                width: "36px",
+                                height: "36px",
+                                objectFit: "cover",
+                              }}
+                            />
+                          ) : (
+                            <div
+                              className="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
+                              style={{
+                                width: "36px",
+                                height: "36px",
+                                fontSize: "14px",
+                                background: `linear-gradient(135deg, #${Math.floor(
+                                  Math.random() * 16777215
+                                )
+                                  .toString(16)
+                                  .padStart(6, "0")}, #${Math.floor(
+                                  Math.random() * 16777215
+                                )
+                                  .toString(16)
+                                  .padStart(6, "0")})`,
+                              }}
+                            >
+                              {user.first_name?.charAt(0)}
+                              {user.last_name?.charAt(0)}
+                            </div>
+                          )}
+                        </div>
+                        <div
+                          className="flex-grow-1"
+                          style={{ marginLeft: "10px" }}
+                        >
+                          <div
+                            className="fw-semibold text-dark mb-1"
+                            style={{ fontSize: "14px" }}
+                          >
+                            {user.full_name}
+                          </div>
+                          <div
+                            className="text-muted"
+                            style={{ fontSize: "12px" }}
+                          >
+                            {user.email}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Leave Status & Details */}
+                      <div className="text-end ms-3">
+                        {user.leaves.map((leave) => (
+                          <div
+                            key={leave.leave_application_id}
+                            className="mb-1"
+                          >
+                            <div>
+                              <span
+                                className={`label status-leaves label-xl label-inline label-light-${
+                                  CustomerStatusCssClasses[
+                                    leave.status == "PENDING"
+                                      ? 0
+                                      : leave.status == "APPROVED"
+                                      ? 1
+                                      : 2
+                                  ]
+                                }`}
+                              >
+                                {leave.status}
+                              </span>
+                            </div>
+              
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Summary footer */}
+              <div className="mt-2 text-center">
+                <strong className="text-muted">
+                  {
+                    avalibleUserOnSameDay.filter((u) =>
+                      u.leaves.some((l) => l.status === "APPROVED")
+                    ).length
+                  }{" "}
+                  Approved, {"   "}
+                  {
+                    avalibleUserOnSameDay.filter((u) =>
+                      u.leaves.some((l) => l.status === "PENDING")
+                    ).length
+                  }{" "}
+                  Pending, {"   "}
+                  {
+                    avalibleUserOnSameDay.filter((u) =>
+                      u.leaves.some((l) => l.status === "REJECTED")
+                    ).length
+                  }{" "}
+                  Rejected
+                </strong>
+              </div>
+            </div>
+          )}
         </Modal.Body>
         <Modal.Footer>
           <button
@@ -1528,24 +1721,25 @@ const AllHolidays = ({ groupsId, trigger }) => {
           >
             Cancel
           </button>
-          {PremissionChecker(user, "leave_application.action") && selectedObj?.leave_application?.allow_status_change ==1 && (
-            <>
-              <button
-                disabled={actionsLoading}
-                onClick={() => onStatusChange(2)}
-                className="btn btn-primary"
-              >
-                Approve
-              </button>
-              <button
-                disabled={actionsLoading}
-                onClick={() => onStatusChange(3)}
-                className="btn btn-danger"
-              >
-                Reject
-              </button>
-            </>
-          )}
+          {PremissionChecker(user, "leave_application.action") &&
+            selectedObj?.leave_application?.allow_status_change == 1 && (
+              <>
+                <button
+                  disabled={actionsLoading}
+                  onClick={() => onStatusChange(2)}
+                  className="btn btn-primary"
+                >
+                  Approve
+                </button>
+                <button
+                  disabled={actionsLoading}
+                  onClick={() => onStatusChange(3)}
+                  className="btn btn-danger"
+                >
+                  Reject
+                </button>
+              </>
+            )}
         </Modal.Footer>
       </Modal>
     </>

@@ -30,6 +30,7 @@ import { MdKeyboardArrowDown } from "react-icons/md";
 import { MdKeyboardArrowUp } from "react-icons/md";
 import { HiOutlineSun } from "react-icons/hi2";
 import { GoPencil } from "react-icons/go";
+import { GrUpdate } from "react-icons/gr";
 import { RiDeleteBinLine } from "react-icons/ri";
 import "./accordian.css";
 // import sub from "date-fns/esm/sub/index";
@@ -86,7 +87,7 @@ const ViewHolidays = () => {
   const [apiRemaningLeaves, setApiRemaningLeaves] = useState("");
   const [postCarried, setPostCarried] = useState("");
   const [approvedWorkingDays, setApprovedWorkingDays] = useState(0);
-
+  const history = useHistory();
   useEffect(() => {
     getUsersList();
     // getTotalLeaves()
@@ -695,7 +696,8 @@ const ViewHolidays = () => {
       return formattedDate;
     }
   };
-  console.log(dataSearch2[0]?.data,"sadsafdgashddff")
+
+  console.log(dataSearch2[0]?.data, "sadsafdgashddff");
   return (
     <div>
       <Toaster />
@@ -868,98 +870,157 @@ const ViewHolidays = () => {
                                               {item.status}
                                             </span>
                                           </div>
-                                          <div style={{marginTop:"2px"}}>
-                                          <div>
-                                          <span
-                                              className="mx-3"
-                                              style={{ color: "#acadaf" }}
-                                            >
-                                              Applied on{" "}
-                                              {convertDateFormat(
-                                                item?.applied_on
-                                              )}{" "}
-                                              by {item?.applied_by ?
-                                              `${item?.applied_by?.first_name}${" "}
+                                          <div style={{ marginTop: "2px" }}>
+                                            <div>
+                                              <span
+                                                className="mx-3"
+                                                style={{ color: "#acadaf" }}
+                                              >
+                                                Applied on{" "}
+                                                {convertDateFormat(
+                                                  item?.applied_on
+                                                )}{" "}
+                                                by{" "}
+                                                {item?.applied_by
+                                                  ? `${
+                                                      item?.applied_by
+                                                        ?.first_name
+                                                    }${" "}
                                               ${item?.applied_by?.last_name}`
-                                               : `${myCurrentUser?.first_name}${" "}
+                                                  : `${
+                                                      myCurrentUser?.first_name
+                                                    }${" "}
                                               ${myCurrentUser?.last_name}`}
-                                            </span> 
-                                          </div>
-                                       <div>
-                                       <span
-                                              className="mx-3"
-                                              style={{ color: "#acadaf" }}
-                                            >
-                                              
-                                              {item.status_change_by &&
-                                                `Status changed to ${" "} ${item.status} by ${
-                                                  item.status_change_by
-                                                    .first_name
-                                                }${" "}${
-                                                  item.status_change_by
-                                                    .last_name
-                                                } on ${moment(
-                                                  item.status_change_at
-                                                ).format(
-                                                  "DD MMM YYYY hh:mm A"
-                                                )}`}
-                                            </span>
-                                       </div>
+                                              </span>
+                                            </div>
+                                            <div>
+                                              <span
+                                                className="mx-3"
+                                                style={{ color: "#acadaf" }}
+                                              >
+                                                {item.status_change_by &&
+                                                  `Status changed to ${" "} ${
+                                                    item.status
+                                                  } by ${
+                                                    item.status_change_by
+                                                      .first_name
+                                                  }${" "}${
+                                                    item.status_change_by
+                                                      .last_name
+                                                  } on ${moment(
+                                                    item.status_change_at
+                                                  ).format(
+                                                    "DD MMM YYYY hh:mm A"
+                                                  )}`}
+                                              </span>
+                                            </div>
                                           </div>
                                         </div>
                                       </div>
-                                      <div className="leaves-detail-eact-icons">
+                                      <div
+                                        className="leaves-detail-eact-icons"
+                                        style={{
+                                          display: "flex",
+                                          alignItems: "center",
+                                          gap: "10px",
+                                        }}
+                                      >
                                         {PremissionChecker(
                                           user,
                                           "leave_application.action"
-                                        ) && item.allow_status_change &&
+                                        ) &&
                                         !myCurrentUser?.employment_end_date ? (
-                                          <div className="card-toolbar">
-                                            <Dropdown
-                                              className="dropdown-inline"
-                                              alignRight
-                                            >
-                                              <Dropdown.Toggle
-                                                id="dropdown-toggle-top"
-                                                as={DropdownCustomToggler}
+                                          <>
+                                            <div className="card-toolbar">
+                                              <Dropdown
+                                                onClick={(e) => {
+                                                  e.preventDefault();
+                                                  history.push(
+                                                    `/apply-user-leaves/${myCurrentUser.id}?isEdit=true`,
+                                                    { ...myCurrentUser, leaveObj: item }
+                                                  );
+                                                }}
+                                                className="dropdown-inline"
+                                                alignRight
                                               >
-                                                <GoPencil
-                                                  style={{
-                                                    color: "#427cb0",
-                                                    fontSize: "1.5rem",
-                                                  }}
-                                                />
-                                              </Dropdown.Toggle>
-                                              <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
-                                                <StatusDropdown
-                                                  statusList={getstatus}
-                                                  userId={myCurrentUser.id}
-                                                  leaveApps={
-                                                    userLeaveApplications
-                                                  }
-                                                  updateStatus={(arr) =>
-                                                    setUserLeaveApplications(
-                                                      arr
-                                                    )
-                                                  }
-                                                  reload={() => {
-                                                    getLeavesApplications(
-                                                      myCurrentUser.id
-                                                    );
-                                                    getLeaves(
-                                                      yearFilter.value,
-                                                      myCurrentUser.id
-                                                    );
-                                                  }}
-                                                  item={item}
-                                                  index={index}
-                                                />
-                                              </Dropdown.Menu>
-                                            </Dropdown>
-                                          </div>
+                                                <Dropdown.Toggle
+                                                  id="dropdown-toggle-top"
+                                                  as={DropdownCustomToggler}
+                                                >
+                                                  <GoPencil
+                                                    style={{
+                                                      fontSize: "1.5rem",
+                                                      color: "#427cb0",
+                                                    }}
+                                                  />
+                                                </Dropdown.Toggle>
+                                              </Dropdown>
+                                            </div>
+                                         
+                                          </>
                                         ) : (
                                           ""
                                         )}
+
+
+
+
+                                          {PremissionChecker(
+                                          user,
+                                          "leave_application.action"
+                                        ) &&
+                                        item.allow_status_change &&
+                                        !myCurrentUser?.employment_end_date ? (
+                                          <>
+                         
+                                            <div className="card-toolbar">
+                                              <Dropdown
+                                                className="dropdown-inline"
+                                                alignRight
+                                              >
+                                                <Dropdown.Toggle
+                                                  id="dropdown-toggle-top"
+                                                  as={DropdownCustomToggler}
+                                                >
+                                                  <GrUpdate
+                                                    style={{
+                                                      color: "#427cb0",
+                                                      fontSize: "1.5rem",
+                                                    }}
+                                                  />
+                                                </Dropdown.Toggle>
+                                                <Dropdown.Menu className="dropdown-menu dropdown-menu-sm dropdown-menu-right">
+                                                  <StatusDropdown
+                                                    statusList={getstatus}
+                                                    userId={myCurrentUser.id}
+                                                    leaveApps={
+                                                      userLeaveApplications
+                                                    }
+                                                    updateStatus={(arr) =>
+                                                      setUserLeaveApplications(
+                                                        arr
+                                                      )
+                                                    }
+                                                    reload={() => {
+                                                      getLeavesApplications(
+                                                        myCurrentUser.id
+                                                      );
+                                                      getLeaves(
+                                                        yearFilter.value,
+                                                        myCurrentUser.id
+                                                      );
+                                                    }}
+                                                    item={item}
+                                                    index={index}
+                                                  />
+                                                </Dropdown.Menu>
+                                              </Dropdown>
+                                            </div>
+                                          </>
+                                        ) : (
+                                          ""
+                                        )}
+
 
                                         {/* <RiDeleteBinLine/> */}
                                       </div>
@@ -1144,7 +1205,9 @@ const ViewHolidays = () => {
                                 Joined At
                               </div>
                               <div className="font-size-h5 font-weight-bolder">
-                                {dateConverter(myCurrentUser?.employment_start_date)}
+                                {dateConverter(
+                                  myCurrentUser?.employment_start_date
+                                )}
                               </div>
                             </div>
                           )}
@@ -1156,7 +1219,9 @@ const ViewHolidays = () => {
                             </div>
                             <div className="font-size-h5 font-weight-bolder">
                               {myCurrentUser?.employment_end_date
-                                ? dateConverter(myCurrentUser?.employment_end_date)
+                                ? dateConverter(
+                                    myCurrentUser?.employment_end_date
+                                  )
                                 : dateConverter(
                                     myCurrentUser?.employment_start_date
                                   )}
