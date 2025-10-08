@@ -76,7 +76,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
   const [modelApprove, setModalApprove] = useState(false);
   const [avalibleUserOnSameDay, setAvalibleUserOnSameDay] = useState([]);
   const [notiUser, setNotiUser] = useState();
-    const [avalibleLoading, setAvalibleLoading] = useState(false);
+  const [avalibleLoading, setAvalibleLoading] = useState(false);
 
   useEffect(() => {
     getAllBrands();
@@ -1522,6 +1522,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
             ))}
         </div>
       </Drawer>
+      {console.log(selectedObj, "selectedObj")}
       <Modal show={confirmModel} centered animation size="md">
         <Modal.Header>
           <Modal.Title>
@@ -1595,116 +1596,122 @@ const AllHolidays = ({ groupsId, trigger }) => {
                   backgroundColor: "#f8f9fa",
                 }}
               >
-                {avalibleUserOnSameDay.map((user, index) => (
-                  <div
-                    key={user.id}
-                    className={`${index !== 0 ? "border-top" : ""} py-2 px-2`}
-                  >
-                    <div className="d-flex justify-content-between align-items-start">
-                      {/* User Info */}
-                      <div className="d-flex align-items-center flex-grow-1">
-                        <div className="me-3">
-                          {user.avatar ? (
-                            <img
-                              src={user.avatar}
-                              alt={user.full_name}
-                              className="rounded-circle"
-                              style={{
-                                width: "36px",
-                                height: "36px",
-                                objectFit: "cover",
-                              }}
-                            />
-                          ) : (
+                {avalibleUserOnSameDay.map(
+                  (user, index) =>
+                    user.id !== selectedObj?.leave_application?.user_id && (
+                      <div
+                        key={user.id}
+                        className={`${
+                          index !== 0 ? "border-top" : ""
+                        } py-2 px-2`}
+                      >
+                        <div className="d-flex justify-content-between align-items-start">
+                          {/* User Info */}
+                          <div className="d-flex align-items-center flex-grow-1">
+                            <div className="me-3">
+                              {user.avatar ? (
+                                <img
+                                  src={user.avatar}
+                                  alt={user.full_name}
+                                  className="rounded-circle"
+                                  style={{
+                                    width: "36px",
+                                    height: "36px",
+                                    objectFit: "cover",
+                                  }}
+                                />
+                              ) : (
+                                <div
+                                  className="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
+                                  style={{
+                                    width: "36px",
+                                    height: "36px",
+                                    fontSize: "14px",
+                                    background: `linear-gradient(135deg, #${Math.floor(
+                                      Math.random() * 16777215
+                                    )
+                                      .toString(16)
+                                      .padStart(6, "0")}, #${Math.floor(
+                                      Math.random() * 16777215
+                                    )
+                                      .toString(16)
+                                      .padStart(6, "0")})`,
+                                  }}
+                                >
+                                  {user.first_name?.charAt(0)}
+                                  {user.last_name?.charAt(0)}
+                                </div>
+                              )}
+                            </div>
                             <div
-                              className="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
-                              style={{
-                                width: "36px",
-                                height: "36px",
-                                fontSize: "14px",
-                                background: `linear-gradient(135deg, #${Math.floor(
-                                  Math.random() * 16777215
-                                )
-                                  .toString(16)
-                                  .padStart(6, "0")}, #${Math.floor(
-                                  Math.random() * 16777215
-                                )
-                                  .toString(16)
-                                  .padStart(6, "0")})`,
-                              }}
+                              className="flex-grow-1"
+                              style={{ marginLeft: "10px" }}
                             >
-                              {user.first_name?.charAt(0)}
-                              {user.last_name?.charAt(0)}
-                            </div>
-                          )}
-                        </div>
-                        <div
-                          className="flex-grow-1"
-                          style={{ marginLeft: "10px" }}
-                        >
-                          <div
-                            className="fw-semibold text-dark mb-1"
-                            style={{ fontSize: "14px" }}
-                          >
-                            {user.full_name}
-                          </div>
-                          <div
-                            className="text-muted"
-                            style={{ fontSize: "12px" }}
-                          >
-                            {user.email}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Leave Status & Details */}
-                      <div className="text-end ms-3">
-                        {user.leaves.map((leave) => (
-                          <div
-                            key={leave.leave_application_id}
-                            className="mb-1"
-                          >
-                            <div>
-                              <span
-                                className={`label status-leaves label-xl label-inline label-light-${
-                                  CustomerStatusCssClasses[
-                                    leave.status == "PENDING"
-                                      ? 0
-                                      : leave.status == "APPROVED"
-                                      ? 1
-                                      : 2
-                                  ]
-                                }`}
-                              >
-                                {leave.status}
-                              </span>
-                            </div>
-
                               <div
-                              className="text-muted"
-                              style={{
-                                fontSize: "12px",
-                                lineHeight: "1.2",
-                                marginTop: "5px",
-                              }}
-                            >
-                              {leave.start_date === leave.end_date
-                                ? new Date(leave.start_date).toLocaleDateString(
-                                    "en-GB"
-                                  )
-                                : `${new Date(
-                                    leave.start_date
-                                  ).toLocaleDateString("en-GB")} - ${new Date(
-                                    leave.end_date
-                                  ).toLocaleDateString("en-GB")}`}
+                                className="fw-semibold text-dark mb-1"
+                                style={{ fontSize: "14px" }}
+                              >
+                                {user.full_name}
+                              </div>
+                              <div
+                                className="text-muted"
+                                style={{ fontSize: "12px" }}
+                              >
+                                {user.email}
+                              </div>
                             </div>
-              
                           </div>
-                        ))}
+
+                          {/* Leave Status & Details */}
+                          <div className="text-end ms-3">
+                            {user.leaves.map((leave) => (
+                              <div
+                                key={leave.leave_application_id}
+                                className="mb-1"
+                              >
+                                <div>
+                                  <span
+                                    className={`label status-leaves label-xl label-inline label-light-${
+                                      CustomerStatusCssClasses[
+                                        leave.status == "PENDING"
+                                          ? 0
+                                          : leave.status == "APPROVED"
+                                          ? 1
+                                          : 2
+                                      ]
+                                    }`}
+                                  >
+                                    {leave.status}
+                                  </span>
+                                </div>
+
+                                <div
+                                  className="text-muted"
+                                  style={{
+                                    fontSize: "12px",
+                                    lineHeight: "1.2",
+                                    marginTop: "5px",
+                                  }}
+                                >
+                                  {leave.start_date === leave.end_date
+                                    ? new Date(
+                                        leave.start_date
+                                      ).toLocaleDateString("en-GB")
+                                    : `${new Date(
+                                        leave.start_date
+                                      ).toLocaleDateString(
+                                        "en-GB"
+                                      )} - ${new Date(
+                                        leave.end_date
+                                      ).toLocaleDateString("en-GB")}`}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                ))}
+                    )
+                )}
               </div>
 
               {/* Summary footer */}

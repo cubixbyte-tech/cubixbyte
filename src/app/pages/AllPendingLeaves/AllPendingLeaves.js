@@ -609,7 +609,9 @@ export default function AllPendingLeaves({
                   backgroundColor: "#f8f9fa",
                 }}
               >
+                {console.log(selectedObj,avalibleUserOnSameDay, "avalibleUserOnSameDay")}
                 {avalibleUserOnSameDay.map((user, index) => (
+                  user.id !== selectedObj.user_id && 
                   <div
                     key={user.id}
                     className={`${index !== 0 ? "border-top" : ""} py-2 px-2`}

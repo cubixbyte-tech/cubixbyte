@@ -701,7 +701,6 @@ const ViewHolidays = () => {
     }
   };
 
-  console.log(dataSearch2[0]?.data, "sadsafdgashddff");
   return (
     <div>
       <Toaster />
