@@ -1522,7 +1522,6 @@ const AllHolidays = ({ groupsId, trigger }) => {
             ))}
         </div>
       </Drawer>
-      {console.log(selectedObj, "selectedObj")}
       <Modal show={confirmModel} centered animation size="md">
         <Modal.Header>
           <Modal.Title>
@@ -1531,6 +1530,12 @@ const AllHolidays = ({ groupsId, trigger }) => {
         </Modal.Header>
         <Modal.Body>
           <div className="row">
+            <div className="col-md-6 text-dark">
+              <b>User Name</b>
+            </div>
+            <div className="col-md-6">
+              {notiUser?.first_name} {notiUser?.last_name}
+            </div>
             <div className="col-md-6 text-dark">
               <b>Leave Type</b>
             </div>
@@ -1577,28 +1582,34 @@ const AllHolidays = ({ groupsId, trigger }) => {
               <Spinner animation="border" variant="dark" />
             </div>
           )}
-          {avalibleUserOnSameDay && avalibleUserOnSameDay.length > 0 && (
-            <div className="mt-4">
-              <div className="d-flex align-items-center mb-3">
-                <h6 className="text-dark mb-0 me-2">
-                  Other employees with leave on same dates
-                </h6>
-                <span className="badge bg-light text-dark">
-                  {avalibleUserOnSameDay.length}
-                </span>
-              </div>
+          {avalibleUserOnSameDay &&
+            avalibleUserOnSameDay.filter(
+              (user) => user.id !== selectedObj?.leave_application?.user_id
+            ).length > 0 && (
+              <div className="mt-4">
+                <div className="d-flex align-items-center mb-3">
+                  <h6 className="text-dark mb-0 me-2">
+                    Other employees with leave on same dates
+                  </h6>
+                  <span className="badge bg-light text-dark">
+                    {avalibleUserOnSameDay.length}
+                  </span>
+                </div>
 
-              <div
-                className="border rounded p-2"
-                style={{
-                  maxHeight: "240px",
-                  overflowY: "auto",
-                  backgroundColor: "#f8f9fa",
-                }}
-              >
-                {avalibleUserOnSameDay.map(
-                  (user, index) =>
-                    user.id !== selectedObj?.leave_application?.user_id && (
+                <div
+                  className="border rounded p-2"
+                  style={{
+                    maxHeight: "240px",
+                    overflowY: "auto",
+                    backgroundColor: "#f8f9fa",
+                  }}
+                >
+                  {avalibleUserOnSameDay
+                    .filter(
+                      (user) =>
+                        user.id !== selectedObj?.leave_application?.user_id
+                    )
+                    .map((user, index) => (
                       <div
                         key={user.id}
                         className={`${
@@ -1710,35 +1721,34 @@ const AllHolidays = ({ groupsId, trigger }) => {
                           </div>
                         </div>
                       </div>
-                    )
-                )}
-              </div>
+                    ))}
+                </div>
 
-              {/* Summary footer */}
-              <div className="mt-2 text-center">
-                <strong className="text-muted">
-                  {
-                    avalibleUserOnSameDay.filter((u) =>
-                      u.leaves.some((l) => l.status === "APPROVED")
-                    ).length
-                  }{" "}
-                  Approved, {"   "}
-                  {
-                    avalibleUserOnSameDay.filter((u) =>
-                      u.leaves.some((l) => l.status === "PENDING")
-                    ).length
-                  }{" "}
-                  Pending, {"   "}
-                  {
-                    avalibleUserOnSameDay.filter((u) =>
-                      u.leaves.some((l) => l.status === "REJECTED")
-                    ).length
-                  }{" "}
-                  Rejected
-                </strong>
+                {/* Summary footer */}
+                <div className="mt-2 text-center">
+                  <strong className="text-muted">
+                    {
+                      avalibleUserOnSameDay.filter((u) =>
+                        u.leaves.some((l) => l.status === "APPROVED")
+                      ).length
+                    }{" "}
+                    Approved, {"   "}
+                    {
+                      avalibleUserOnSameDay.filter((u) =>
+                        u.leaves.some((l) => l.status === "PENDING")
+                      ).length
+                    }{" "}
+                    Pending, {"   "}
+                    {
+                      avalibleUserOnSameDay.filter((u) =>
+                        u.leaves.some((l) => l.status === "REJECTED")
+                      ).length
+                    }{" "}
+                    Rejected
+                  </strong>
+                </div>
               </div>
-            </div>
-          )}
+            )}
         </Modal.Body>
         <Modal.Footer>
           <button

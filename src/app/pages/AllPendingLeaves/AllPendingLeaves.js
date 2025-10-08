@@ -550,6 +550,10 @@ export default function AllPendingLeaves({
         <Modal.Body>
           <div className="row">
             <div className="col-md-6 text-dark">
+              <b>User Name</b>
+            </div>
+            <div className="col-md-6">{selectedObj?.user?.username}</div>
+            <div className="col-md-6 text-dark">
               <b>Leave Type</b>
             </div>
             <div className="col-md-6">{selectedObj?.type?.name}</div>
@@ -590,162 +594,169 @@ export default function AllPendingLeaves({
               <Spinner animation="border" variant="dark" />
             </div>
           )}
-          {avalibleUserOnSameDay && avalibleUserOnSameDay.length > 0 && (
-            <div className="mt-4">
-              <div className="d-flex align-items-center mb-3">
-                <h6 className="text-dark mb-0 me-2">
-                  Other employees with leave on same dates
-                </h6>
-                <span className="badge bg-light text-dark">
-                  {avalibleUserOnSameDay.length}
-                </span>
-              </div>
+          {avalibleUserOnSameDay &&
+            avalibleUserOnSameDay.filter(
+              (user) => user.id !== selectedObj.user_id
+            ).length > 0 && (
+              <div className="mt-4">
+                <div className="d-flex align-items-center mb-3">
+                  <h6 className="text-dark mb-0 me-2">
+                    Other employees with leave on same dates
+                  </h6>
+                  <span className="badge bg-light text-dark">
+                    {avalibleUserOnSameDay.length}
+                  </span>
+                </div>
 
-              <div
-                className="border rounded p-2"
-                style={{
-                  maxHeight: "240px",
-                  overflowY: "auto",
-                  backgroundColor: "#f8f9fa",
-                }}
-              >
-                {console.log(selectedObj,avalibleUserOnSameDay, "avalibleUserOnSameDay")}
-                {avalibleUserOnSameDay.map((user, index) => (
-                  user.id !== selectedObj.user_id && 
-                  <div
-                    key={user.id}
-                    className={`${index !== 0 ? "border-top" : ""} py-2 px-2`}
-                  >
-                    <div className="d-flex justify-content-between align-items-start">
-                      {/* User Info */}
-                      <div className="d-flex align-items-center flex-grow-1">
-                        <div className="me-3">
-                          {user.avatar ? (
-                            <img
-                              src={user.avatar}
-                              alt={user.full_name}
-                              className="rounded-circle"
-                              style={{
-                                width: "36px",
-                                height: "36px",
-                                objectFit: "cover",
-                              }}
-                            />
-                          ) : (
-                            <div
-                              className="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
-                              style={{
-                                width: "36px",
-                                height: "36px",
-                                fontSize: "14px",
-                                background: `linear-gradient(135deg, #${Math.floor(
-                                  Math.random() * 16777215
-                                )
-                                  .toString(16)
-                                  .padStart(6, "0")}, #${Math.floor(
-                                  Math.random() * 16777215
-                                )
-                                  .toString(16)
-                                  .padStart(6, "0")})`,
-                              }}
-                            >
-                              {user.first_name?.charAt(0)}
-                              {user.last_name?.charAt(0)}
+                <div
+                  className="border rounded p-2"
+                  style={{
+                    maxHeight: "240px",
+                    overflowY: "auto",
+                    backgroundColor: "#f8f9fa",
+                  }}
+                >
+                  {avalibleUserOnSameDay
+                    .filter((user) => user.id !== selectedObj.user_id)
+                    .map((user, index) => (
+                      <div
+                        key={user.id}
+                        className={`${
+                          index !== 0 ? "border-top" : ""
+                        } py-2 px-2`}
+                      >
+                        <div className="d-flex justify-content-between align-items-start">
+                          {/* User Info */}
+                          <div className="d-flex align-items-center flex-grow-1">
+                            <div className="me-3">
+                              {user.avatar ? (
+                                <img
+                                  src={user.avatar}
+                                  alt={user.full_name}
+                                  className="rounded-circle"
+                                  style={{
+                                    width: "36px",
+                                    height: "36px",
+                                    objectFit: "cover",
+                                  }}
+                                />
+                              ) : (
+                                <div
+                                  className="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
+                                  style={{
+                                    width: "36px",
+                                    height: "36px",
+                                    fontSize: "14px",
+                                    background: `linear-gradient(135deg, #${Math.floor(
+                                      Math.random() * 16777215
+                                    )
+                                      .toString(16)
+                                      .padStart(6, "0")}, #${Math.floor(
+                                      Math.random() * 16777215
+                                    )
+                                      .toString(16)
+                                      .padStart(6, "0")})`,
+                                  }}
+                                >
+                                  {user.first_name?.charAt(0)}
+                                  {user.last_name?.charAt(0)}
+                                </div>
+                              )}
                             </div>
-                          )}
-                        </div>
-                        <div
-                          className="flex-grow-1"
-                          style={{ marginLeft: "10px" }}
-                        >
-                          <div
-                            className="fw-semibold text-dark mb-1"
-                            style={{ fontSize: "14px" }}
-                          >
-                            {user.full_name}
-                          </div>
-                          <div
-                            className="text-muted"
-                            style={{ fontSize: "12px" }}
-                          >
-                            {user.email}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Leave Status & Details */}
-                      <div className="text-end ms-3">
-                        {user.leaves.map((leave) => (
-                          <div
-                            key={leave.leave_application_id}
-                            className="mb-1"
-                          >
-                            <div className="d-flex align-items-center justify-content-end">
-                              <span
-                                className={`label status-leaves label-xl label-inline label-light-${
-                                  CustomerStatusCssClasses[
-                                    leave.status == "PENDING"
-                                      ? 0
-                                      : leave.status == "APPROVED"
-                                      ? 1
-                                      : 2
-                                  ]
-                                }`}
+                            <div
+                              className="flex-grow-1"
+                              style={{ marginLeft: "10px" }}
+                            >
+                              <div
+                                className="fw-semibold text-dark mb-1"
+                                style={{ fontSize: "14px" }}
                               >
-                                {leave.status}
-                              </span>
-                            </div>
-                            <div
-                              className="text-muted"
-                              style={{
-                                fontSize: "12px",
-                                lineHeight: "1.2",
-                                marginTop: "5px",
-                              }}
-                            >
-                              {leave.start_date === leave.end_date
-                                ? new Date(leave.start_date).toLocaleDateString(
-                                    "en-GB"
-                                  )
-                                : `${new Date(
-                                    leave.start_date
-                                  ).toLocaleDateString("en-GB")} - ${new Date(
-                                    leave.end_date
-                                  ).toLocaleDateString("en-GB")}`}
+                                {user.full_name}
+                              </div>
+                              <div
+                                className="text-muted"
+                                style={{ fontSize: "12px" }}
+                              >
+                                {user.email}
+                              </div>
                             </div>
                           </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
 
-              {/* Summary footer */}
-              <div className="mt-2 text-center">
-                <strong className="text-muted">
-                  {
-                    avalibleUserOnSameDay.filter((u) =>
-                      u.leaves.some((l) => l.status === "APPROVED")
-                    ).length
-                  }{" "}
-                  Approved, {"   "}
-                  {
-                    avalibleUserOnSameDay.filter((u) =>
-                      u.leaves.some((l) => l.status === "PENDING")
-                    ).length
-                  }{" "}
-                  Pending, {"   "}
-                  {
-                    avalibleUserOnSameDay.filter((u) =>
-                      u.leaves.some((l) => l.status === "REJECTED")
-                    ).length
-                  }{" "}
-                  Rejected
-                </strong>
+                          {/* Leave Status & Details */}
+                          <div className="text-end ms-3">
+                            {user.leaves.map((leave) => (
+                              <div
+                                key={leave.leave_application_id}
+                                className="mb-1"
+                              >
+                                <div className="d-flex align-items-center justify-content-end">
+                                  <span
+                                    className={`label status-leaves label-xl label-inline label-light-${
+                                      CustomerStatusCssClasses[
+                                        leave.status == "PENDING"
+                                          ? 0
+                                          : leave.status == "APPROVED"
+                                          ? 1
+                                          : 2
+                                      ]
+                                    }`}
+                                  >
+                                    {leave.status}
+                                  </span>
+                                </div>
+                                <div
+                                  className="text-muted"
+                                  style={{
+                                    fontSize: "12px",
+                                    lineHeight: "1.2",
+                                    marginTop: "5px",
+                                  }}
+                                >
+                                  {leave.start_date === leave.end_date
+                                    ? new Date(
+                                        leave.start_date
+                                      ).toLocaleDateString("en-GB")
+                                    : `${new Date(
+                                        leave.start_date
+                                      ).toLocaleDateString(
+                                        "en-GB"
+                                      )} - ${new Date(
+                                        leave.end_date
+                                      ).toLocaleDateString("en-GB")}`}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                </div>
+
+                {/* Summary footer */}
+                <div className="mt-2 text-center">
+                  <strong className="text-muted">
+                    {
+                      avalibleUserOnSameDay.filter((u) =>
+                        u.leaves.some((l) => l.status === "APPROVED")
+                      ).length
+                    }{" "}
+                    Approved, {"   "}
+                    {
+                      avalibleUserOnSameDay.filter((u) =>
+                        u.leaves.some((l) => l.status === "PENDING")
+                      ).length
+                    }{" "}
+                    Pending, {"   "}
+                    {
+                      avalibleUserOnSameDay.filter((u) =>
+                        u.leaves.some((l) => l.status === "REJECTED")
+                      ).length
+                    }{" "}
+                    Rejected
+                  </strong>
+                </div>
               </div>
-            </div>
-          )}
+            )}
         </Modal.Body>
         <Modal.Footer>
           <button
