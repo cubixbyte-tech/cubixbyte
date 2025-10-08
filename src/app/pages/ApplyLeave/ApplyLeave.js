@@ -61,11 +61,12 @@ useEffect(() => {
         if (isEdit && myUser?.leaveObj && list.length > 0) {
             populateEditFields();
         }
-    }, [isEdit, list, myUser.leaveObj, populateEditFields])
+    }, [isEdit, list, myUser?.leaveObj, populateEditFields])
 
     const populateEditFields = () => {
-        const leaveObj = myUser.leaveObj;
-        
+        const leaveObj = myUser?.leaveObj;
+        if (!leaveObj) return;
+
         // Set leave type
         setLeaveType(leaveObj.type.id.toString());
         
@@ -501,7 +502,6 @@ useEffect(() => {
                       className="offcanvas-close mt-n1 pr-5"
                     >
                       <a
-                        href="#"
                         className="btn btn-xs btn-icon btn-light btn-hover-primary"
                         id="kt_quick_panel_close"
                       >
