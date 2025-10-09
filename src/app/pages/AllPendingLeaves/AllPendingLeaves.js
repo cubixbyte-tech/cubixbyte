@@ -765,7 +765,7 @@ export default function AllPendingLeaves({
           >
             Cancel
           </button>
-          {selectedObj?.allow_status_change && (
+          {/* {selectedObj?.allow_status_change && ( */}
             <>
               <button
                 disabled={actionsLoading}
@@ -782,7 +782,7 @@ export default function AllPendingLeaves({
                 Reject
               </button>
             </>
-          )}
+          {/* )} */}
         </Modal.Footer>
       </Modal>
     </>
