@@ -742,8 +742,8 @@ const ViewHolidays = () => {
             />
           </div>
           <div style={{display:"flex",justifyContent:"end",alignItems:"end"}} className="col-lg-6">
-            <button className="btn btn-primary mt-9" onClick={() => history.goBack()}>
-              Go Back
+            <button className="btn btn-primary mt-9" onClick={() =>   history.push(`/apply-user-leaves/${myCurrentUser.id}`, {...myCurrentUser,navigationRoute:`/view-holiday/${myCurrentUser.id}`})}>
+              Apply Leave
             </button>
           </div>
         </div>
@@ -971,6 +971,8 @@ const ViewHolidays = () => {
                                                     {
                                                       ...myCurrentUser,
                                                       leaveObj: item,
+                                                      navigationRoute:`/view-holiday/${myCurrentUser.id}`
+                                                      
                                                     }
                                                   );
                                                 }}

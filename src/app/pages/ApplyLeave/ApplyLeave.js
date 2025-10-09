@@ -48,7 +48,7 @@ const ApplyLeave = () => {
   const history = useHistory();
 
   const goBack = () => {
-    history.goBack();
+    history.push(myUser?.navigationRoute || '/users');
   };
 useEffect(() => {
  getLeaveDetails(myUser);

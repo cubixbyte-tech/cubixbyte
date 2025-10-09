@@ -372,7 +372,7 @@ export default function UsersList() {
     history.push(`/view-holiday/${item.id}`, item);
   };
   const goToApplyLeave = (item) => {
-    history.push(`/apply-user-leaves/${item.id}`, item);
+    history.push(`/apply-user-leaves/${item.id}`, {...item,navigationRoute:'/users'});
   };
 
   const saveRole = (values) => {
