@@ -490,10 +490,10 @@ const AllHolidays = ({ groupsId, trigger }) => {
 
   const onDayClick = (item) => {
     const holidaysCollection = collect(holidaysList);
-    const sortedHolidays = holidaysCollection.sortBy(
-      (user, key) => !user.thisLeaves.includes(item.fulldate)
-    );
-    setHolidaysList(sortedHolidays);
+    // const sortedHolidays = holidaysCollection.sortBy(
+    //   (user, key) => !user.thisLeaves.includes(item.fulldate)
+    // );
+    setHolidaysList(holidaysCollection);
     setSelectedId(item.fulldate);
   };
 
