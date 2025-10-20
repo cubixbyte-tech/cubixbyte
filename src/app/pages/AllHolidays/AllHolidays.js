@@ -82,7 +82,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
     getAllBrands();
     getAllRoles();
     getAllBrands2();
-  }, [getAllBrands, getAllBrands2, getAllRoles]);
+  }, []);
 
   const getAllBrands2 = () => {
     fetch(`${baseUrl}/mgmt/leave-applications`, {
@@ -199,7 +199,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
     setOldDate(enddate);
 
     getLeavesTypes();
-  }, [getHolidaysCalendar, getLeavesTypes, groupsId, trigger]);
+  }, [groupsId, trigger]);
 
   const getLeavesTypes = () => {
     fetch(`${baseUrl}/mgmt/leave-types`, {
