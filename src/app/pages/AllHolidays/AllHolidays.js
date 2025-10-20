@@ -6,7 +6,7 @@ import {
   Select,
   TextField,
 } from "@material-ui/core";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import moment from "moment";
 import "./allholidays.css";
 import DateFnsUtils from "@date-io/date-fns";
@@ -82,7 +82,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
     getAllBrands();
     getAllRoles();
     getAllBrands2();
-  }, []);
+  }, [getAllBrands, getAllBrands2, getAllRoles]);
 
   const getAllBrands2 = () => {
     fetch(`${baseUrl}/mgmt/leave-applications`, {
@@ -199,7 +199,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
     setOldDate(enddate);
 
     getLeavesTypes();
-  }, [groupsId, trigger]);
+  }, [getHolidaysCalendar, getLeavesTypes, groupsId, trigger]);
 
   const getLeavesTypes = () => {
     fetch(`${baseUrl}/mgmt/leave-types`, {
@@ -218,7 +218,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
       });
   };
 
-  const getHolidaysCalendar = (apidate, url) => {
+  const getHolidaysCalendar = useCallback((apidate, url) => {
     console.log("ye call huya?", apidate);
     console.log("ye call huya?");
 
@@ -315,7 +315,7 @@ const AllHolidays = ({ groupsId, trigger }) => {
         console.log(err);
         setLoading(false);
       });
-  };
+  });
 
   // const getStatus
 
@@ -1337,7 +1337,9 @@ const AllHolidays = ({ groupsId, trigger }) => {
                                         getLeaveDetails(user);
                                       }
                                     }}
-                                    className="box cursor-pointer"
+                                    className={`box cursor-pointer ${
+                                      date.fulldate === selectedId ? "boxOuter" : ""
+                                    }`}
                                   >
                                     {getTypeForLeave(user.leaves, date.fulldate)
                                       ?.leave_application_status?.status ==
@@ -1367,7 +1369,9 @@ const AllHolidays = ({ groupsId, trigger }) => {
                                 </OverlayTrigger>
                               );
                             } else {
-                              return <div className="box"></div>;
+                              return <div className={`box ${
+                                date.fulldate === selectedId ? "boxOuter" : ""
+                              }`}></div>;
                             }
                           }
                         })}
