@@ -328,7 +328,7 @@ useEffect(() => {
                                  <div className="col-md-3">
                               <strong>Role:</strong>
                               <p>
-                                {myUser?.is_manager ? "Manager" : "Employee"}
+                                {myUser?.role[0]?.name}
                               </p>
                             </div>
                           </div>
