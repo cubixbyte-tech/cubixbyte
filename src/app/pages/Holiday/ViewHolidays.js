@@ -1441,6 +1441,10 @@ const ViewHolidays = () => {
         method="DELETE"
         reload={()=>{
         getLeavesApplications(myCurrentUser.id);
+         getLeaves(
+         yearFilter.value,
+         myCurrentUser.id
+         );
         }}
         url={`${baseUrl}/mgmt/leave-applications/${selectedId}/delete`}
       />
