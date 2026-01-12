@@ -246,8 +246,20 @@ export default function UsersList() {
 
     // },
     {
-      dataField: "role[0].name",
+      dataField: "role",
       text: "Role",
+      formatter: (cell, row) => {
+        if (cell && Array.isArray(cell) && cell.length > 0) {
+          return cell.map(role => {
+            if (!role.name) return "";
+            return role.name
+              .split(" ")
+              .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+              .join(" ");
+          }).join(", ");
+        }
+        return "";
+      },
       // sort: true,
       // sortCaret: sortCaret,
     },
@@ -524,7 +536,7 @@ export default function UsersList() {
       : true;
     let text3 = role_name.toLowerCase();
     const sectionSearchData = text3
-      ? user?.role[0]?.name?.toLowerCase().includes(text3)
+      ? user?.role?.some(role => role?.name?.toLowerCase().includes(text3))
       : true;
     // let text4 = citationtext.toLowerCase()
     // const citationSearchData = text4 ? user?.citations_ref?.toLowerCase().includes(text4) : true;
