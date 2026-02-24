@@ -442,3 +442,107 @@ z-index: 11111 !important;
   /* margin: 25px; */
   font-size: 2.5rem;
 }
+
+/* ─── react-calendar-timeline overrides ─── */
+
+/* Outer container */
+.react-calendar-timeline {
+  border: 1px solid #dde1e7;
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Header rows (primary + secondary) */
+.react-calendar-timeline .rct-header-root {
+  background: #1e1e2d !important;
+  border-bottom: 2px solid #3a3a52;
+}
+
+.react-calendar-timeline .rct-dateHeader-primary,
+.react-calendar-timeline .rct-dateHeader {
+  background: #1e1e2d !important;
+  color: #e0e0f0 !important;
+  border-left: 1px solid #3a3a52 !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.react-calendar-timeline .rct-dateHeader-primary {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff !important;
+  background: #14142b !important;
+}
+
+/* Today column highlight */
+.react-calendar-timeline .rct-dateHeader.today,
+.react-calendar-timeline .rct-col-header.today {
+  background: #3d3d6b !important;
+  color: #ffd700 !important;
+}
+
+/* Sidebar (users column) */
+.react-calendar-timeline .rct-sidebar {
+  background: #fff;
+  border-right: 2px solid #dde1e7;
+}
+
+.react-calendar-timeline .rct-sidebar-header {
+  background: #1e1e2d !important;
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* Row alternating colors */
+.react-calendar-timeline .rct-horizontal-lines .rct-hl-even {
+  background: #fafafa !important;
+  border-bottom: 1px solid #ebebeb;
+}
+
+.react-calendar-timeline .rct-horizontal-lines .rct-hl-odd {
+  background: #f4f4f8 !important;
+  border-bottom: 1px solid #ebebeb;
+}
+
+/* Canvas grid lines */
+.react-calendar-timeline .rct-vertical-lines .rct-vl {
+  border-left: 1px solid #e8e8ee !important;
+}
+
+.react-calendar-timeline .rct-vertical-lines .rct-vl.rct-vl-first {
+  border-left: 2px solid #c8c8d8 !important;
+}
+
+/* Today marker line */
+.react-calendar-timeline .rct-vertical-lines .rct-vl.rct-day-0,
+.react-calendar-timeline .rct-vertical-lines .rct-vl.rct-day-6 {
+  background: rgba(100,100,200,0.04) !important;
+}
+
+/* Items (shifts) base */
+.react-calendar-timeline .rct-item {
+  border-radius: 6px !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15) !important;
+  overflow: hidden !important;
+}
+
+/* Remove default blue selected ring */
+.react-calendar-timeline .rct-item.selected {
+  box-shadow: 0 0 0 2px #5c6bc0 !important;
+}
+
+/* Scrollbar styling */
+.react-calendar-timeline ::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.react-calendar-timeline ::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+.react-calendar-timeline ::-webkit-scrollbar-thumb {
+  background: #b0b0c8;
+  border-radius: 3px;
+}
