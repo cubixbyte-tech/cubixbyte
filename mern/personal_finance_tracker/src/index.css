@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@import "react-quill-new/dist/quill.snow.css";
+
+/* -------------------- */
+/* THEME TOKENS */
+/* -------------------- */
+@theme {
+  /* Brand Colors */
+  --color-brand-primary: #6366F1;
+  --color-brand-secondary: #FFFFFF66;
+  --color-brand-text: #1E293B;
+  --color-brand-border: #E2E8F0;
+
+  /* Typography Colors */
+  --color-text-primary: #212B36;
+  --color-text-secondary: #808080;
+  --color-text-body: #1C252E;
+  --color-text-caption: #8D90A4;
+  --color-table-header: #4D4D4D;
+  --color-table-row: #4D4D4D;
+  --color-pagination: #64748b;
+  --color-text-muted-figma: #ABADAE;
+
+  /* Fonts */
+  --font-inter: "Inter", sans-serif;
+  --font-manrope: "Manrope", sans-serif;
+
+  /* Shadows */
+  --shadow-glass: 0px 4px 24px -4px rgba(0, 0, 0, 0.1),
+    0px 1px 3px 0px rgba(0, 0, 0, 0.05);
+}
+
+/* -------------------- */
+/* BASE */
+/* -------------------- */
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  body {
+    font-family: var(--font-inter);
+    color: var(--color-text-primary);
+    background: radial-gradient(112.4% 220.21% at 0% 0%, #F3E2EE 0%, #DFE9FF 100%);
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  /* Global Table Styles */
+  table thead th {
+    font-family: var(--font-inter);
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--color-table-header);
+  }
+
+  table tbody td {
+    font-family: var(--font-manrope);
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--color-table-row);
+  }
+}
+
+/* -------------------- */
+/* UTILITIES */
+/* -------------------- */
+@layer utilities {
+
+  /* FONT FAMILY */
+  .font-inter {
+    font-family: var(--font-inter);
+  }
+
+  .font-manrope {
+    font-family: var(--font-manrope);
+  }
+
+  /* FONT SIZE */
+  .text-10 { font-size: 10px; }
+  .text-11 { font-size: 11px; }
+  .text-12 {font-size: 12px}
+  .text-13 { font-size: 13px; }
+  .text-14 { font-size: 14px; }
+  .text-15 { font-size: 15px; }
+  .text-16 { font-size: 16px; }
+  .text-18 { font-size: 18px; }
+  .text-20 { font-size: 20px; }
+  .text-24 { font-size: 24px; }
+
+  /* FONT WEIGHT */
+  .fw-300 {
+    font-weight: 300;
+  }
+
+  .fw-400 {
+    font-weight: 400;
+  }
+
+  .fw-500 {
+    font-weight: 500;
+  }
+
+  .fw-700 {
+    font-weight: 700;
+  }
+
+  .fw-800 {
+    font-weight: 800;
+  }
+
+  /* LINE HEIGHT */
+  .lh-100 { line-height: 100%; }
+  .lh-22 { line-height: 22px; }
+
+  /* TEXT COLORS */
+  .text-primary { color: var(--color-text-primary); }
+  .text-secondary { color: var(--color-text-secondary); }
+  .text-body { color: var(--color-text-body); }
+  .text-caption { color: var(--color-text-caption); }
+  .text-table-header { color: var(--color-table-header); }
+  .text-table-row { color: var(--color-table-row); }
+  .text-table-cell { color: var(--color-table-row); }
+  .text-pagination { color: var(--color-pagination); }
+  .text-muted-figma { color: var(--color-text-muted-figma); }
+
+  /* GLASS CARD */
+  .glass-card {
+    background: #FFFFFF4D;
+    box-shadow: var(--shadow-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  /* SCROLLBARS */
+  /* SCROLLBARS */
+  .thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  .thin-scrollbar:hover {
+    scrollbar-color: #cbd5e1 transparent;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  .thin-scrollbar:hover::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #94a3b8;
+  }
+
+  /* SCROLLBAR HIDING */
+  .no-scrollbar,
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none !important;
+  }
+
+  .no-scrollbar::-webkit-scrollbar,
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  /* COLOR FILTERS */
+  .filter-primary {
+    filter: invert(40%) sepia(99%) saturate(4051%) hue-rotate(227deg) brightness(101%) contrast(92%);
+  }
+}
