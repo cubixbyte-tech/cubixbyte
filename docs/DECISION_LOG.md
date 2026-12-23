@@ -32,9 +32,9 @@ Sources: [Next.js installation](https://nextjs.org/docs/app/getting-started/inst
 
 ## Pending approval
 
-- Owner review of the Phase 02 token implementation and contrast usage restrictions.
-- Separate authorization for Phase 03.
-- Sitemap, navigation and individual content briefs before later implementation.
+- Owner review of Phase 03 UI and shell implementation.
+- Production logo asset, actual page content, company/contact data and policies remain gated.
+- Separate authorization for Phase 04 or later page implementation.
 
 ## Owner approval — Phase 01
 
@@ -71,3 +71,50 @@ The content container is exposed as `max-w-content` (`--container-content`), whi
 ## Phase 02 owner approval
 
 Owner approved Phase 02 and authorized its local checkpoint before beginning Phase 03. Checkpoint message: feat: implement Phase 02 design foundations. Phase 03 is separately authorized in ordered milestones 03A through 03E.
+
+## 03A — UI primitives
+
+Implemented shadcn-derived native primitives, Radix interaction primitives, Lucide, CVA and the single cn re-export. Central component aliases consume existing dimensions; palette unchanged. Sheet reuses Dialog behavior; overlay portals explicitly carry section theme. Mineral contrast restriction is enforced by foreground links and surfaced status/field components. Added registry and development-only UI fixture. Strict typecheck passed before showcase; integrated browser verification follows shell assembly. State: implemented, pending integrated review.
+
+## 03B — Central route planning and availability
+
+Implemented one typed route inventory: seven core contracts and thirteen service details derived from the single service metadata inventory, five stable category anchors, plus explicitly gated collection/optional/policy patterns. All marketing destinations remain planned; Home is draft/technical scaffold, not published marketing content. Header, mobile, footer and future breadcrumb helpers resolve IDs from this source. Public eligibility requires published plus approved-content. Preview-only links inspect the canonical destination inside /dev/shell; no destination stubs are created. Exact wording is preserved. Verification: static inventory count/labels checked against supplied table; strict typecheck follows. State: implemented, pending integrated review.
+
+## 03C — Desktop header and Services disclosure
+
+Implemented token-based sticky header and editorial Services panel using Radix non-modal Popover: ordinary navigation links, explicit click baseline, outside/Escape dismissal and focus return. A single ResizeObserver measures the actual header content against its container and the existing lg breakpoint; it falls back rather than clipping enlarged text. Header inverse theme is explicit; portals use the same theme context. Brand is plain text only in the technical preview; no logo invented. Shared NavLink consumes route entries and exact labels. Strict typecheck is run below; browser keyboard/responsive verification follows complete shell. State: implemented, pending integrated review.
+
+## 03D — Mobile navigation
+
+Implemented a reusable Sheet using the same navigation result as desktop. Nested Radix accordions expose Services then the five categories; CTA occupies its own non-overlapping footer region while link content scrolls. Modal behavior, focus trapping/restoration and scroll locking are inherited from the shared Dialog implementation, not reimplemented. Responsive presentation changes close the effective modal and release its lock. All links resolve through the same shared entry mapper. State: implemented, pending integrated browser review.
+
+## 03E — Footer, shell and preview isolation
+
+Implemented server SiteShell/Footer, shared Container/NavLink and a single MainContent/SkipLink contract. The root document retains HTML/body/fonts; a route-group layout delegates the public landmark to SiteShell, while isolated token/UI previews reuse MainContent without shell duplication. The full shell preview owns one SiteShell. This URL-neutral layout choice supports the requested isolated previews without nested main landmarks. Public mode currently has no approved published marketing route and therefore emits only skip link/main plus the existing technical scaffold; no empty nav regions or fake links. Full planned shell and destination inspection are development-only. Footer uses shared category anchors, exact labels, current-year ownership, and no unsupported contact/legal/social information. State: implemented, pending integrated checks and owner review.
+
+## Phase 03 integration decisions and checkpoint record
+
+Phase 02 approved checkpoint: `9f77b90` — `feat: implement Phase 02 design foundations`. It was missing and created before Phase 03 using only the known Phase 02 diff; the working tree was clean immediately afterward. Phase 03 remains uncommitted as requested.
+
+- shadcn/ui new-york registry source was installed for six basic components, then adapted to existing semantic roles. Other primitives use the same Radix composition pattern; the source is owned locally, not a second visual system. Runtime additions: radix-ui 1.9.1, cn 0.5.2, class-variance-authority 0.7.1 and lucide-react 1.96.0; npm lockfile pins the installed tree. No advanced motion dependency.
+- Buttons use existing primary roles and clear outlined danger semantics on an explicit surface. Link text uses foreground plus underline rather than the prohibited jade/mineral pairing. Semantic status badges supply a surface. No palette alias revision is needed.
+- Proposed header baselines and control sizes are adopted for this review using derived aliases. At enlarged text, header height may grow to preserve content. Actual content-fit measurement, not a duplicated breakpoint table, controls desktop/mobile. Mega panel uses measured semantic padding/offset and available-height scrolling. No desktop scroll lock or hide-on-scroll behavior.
+- Approved sitemap labels and paths are implemented as metadata only. No inferred industry list, project evidence, policy text, contact information or social destinations. The local inspector identifies the true planned canonical URL and status. Home is draft/technical, so even its planned brand link is omitted publicly until actual content is approved.
+- Footer adopts the proposed forest treatment with a shared brand fallback, category anchors and explore/contact groups. Legal links are omitted until real policy routes become published. No separate promotional CTA/footer content was invented.
+- Existing document layout delegates shell/landmark rendering through route-group layouts to satisfy explicit internal preview isolation while retaining one main landmark. This changes organization, not URLs, content scope or the token system.
+- The full shell exposes an explicit inverse header fixture via its development query only. No public theme switch is introduced. Theme context crosses portal boundaries for select, popover, tooltip, dialog/sheet and toast.
+- Browser tests found an enlarged-text tab-label overflow and an error description included in its field label. The shared wrapping rule and fixture label/description association were corrected. Keyboard tests now wait for asynchronous Radix state and exercise actual key down/up and Tab focus events rather than checking before a focus update settles.
+
+State: implementation complete; integrated verification and owner review are recorded in PROJECT_STATUS.md. No Phase 03 commit/push/deployment or later phase is authorized by passing checks.
+
+## Phase 03 final verification and review gate
+
+Final result: Ready for review. All ordered sub-milestones are implemented. `npm run lint`, `npm run typecheck`, `npm run format:check` and `npm run build` passed. Full `npm run qa:phase03` passed with filter `all`: 16 cases, six shell widths, 200% enlargement, keyboard/focus/scroll lifecycle, themed portals, production gating and 40 displayed contrast samples (minimum 5.1606:1). Foundation regression `npm run qa:design-system` passed, retaining only the two known prohibited palette pairings, avoided by the new components. Screenshots and JSON evidence are in the respective QA folders.
+
+Final production HTTP recheck: scaffold 200 with one main and no marketing navigation; all eleven preview/planned route requests 404, including a preview query, service detail and policy paths. Git whitespace check passed. Initial test-harness unused-variable warning was removed; final lint has zero warnings. No source change was required after the final application build.
+
+Phase 03 owner approval and any future checkpoint remain pending. No Phase 03 commit, push, deployment or Phase 04 work. Remaining content/assets/policies are intentional future gates, not fabricated implementation details.
+
+## Phase 03 checkpoint and refinement approval
+
+Owner authorized Phase 03 checkpoint after the three-column menu refinement. Added a pure reusable contiguous balancing helper; no approved content/navigation configuration changed. Lint, typecheck, optimized build and full browser suite passed, including desktop three-column structure, enlarged text and menu behavior. Phase 04 is separately authorized by this request; no homepage or marketing content is authorized.

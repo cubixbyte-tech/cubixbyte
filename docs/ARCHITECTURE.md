@@ -1,6 +1,6 @@
-# CubixByte — Development Architecture (Phases 01–02)
+# CubixByte — Development Architecture (Phases 01–03)
 
-Status: Phase 01 approved and checkpointed. Phase 02 design foundation implementation is authorized; see the master design system and implementation guide. Production components, shell, graphics, motion, service routes and final copy remain outside the authorized scope.
+Status: Phases 01 and 02 approved and checkpointed. Phase 03 reusable UI, typed information architecture and application shell are authorized. Homepage sections, advanced motion, service page content and later phases remain gated.
 
 ## 1. Stack and setup
 - Next.js App Router + React + TypeScript (strict), with src/ directory and @/* alias pointing at src/.
@@ -105,3 +105,18 @@ Implementation contract and usage restrictions: `docs/DESIGN_SYSTEM_IMPLEMENTATI
 - `scripts/verify-design-system.mjs`: development browser QA and screenshot capture. Results under `docs/qa/phase-02/` record coverage and limitations.
 
 No production shared primitives, navigation, homepage sections or motion are introduced by Phase 02. Promote components only when their later approved contracts exist.
+
+
+## 7. Phase 03 shell and UI ownership
+
+- `components/ui/`: shadcn-derived native foundations and Radix interaction primitives. UI modules import only foundations/helpers and sibling primitives, never shell/config/features. Dialog owns modal lifecycle; Sheet aliases it rather than duplicating behavior. ThemeScope propagates explicit section theme through portals.
+- `components/shared/Container.tsx`: the sole content container; uses existing layout dimensions and includes padding in its maximum width.
+- `components/shell/`: server SiteShell/Footer/MainContent/SkipLink and client Header/DesktopNavigation/MobileNavigation. Shell consumes typed navigation and UI/shared, never feature fixtures. BrandLink is the shared approved plain-text fallback until the real asset exists.
+- `content/services.ts`: the single service/category label, ID, slug and readiness inventory. `config/routes.ts` derives service routes and owns core/pattern contracts. `config/navigation.ts` owns order, shell wording, filtering, destination mapping and future breadcrumb entries. No route arrays or copy are duplicated in presentations.
+- Publication requires BOTH published status and approved-content readiness. The technical homepage remains draft. Current public shell has no marketing links; planned route contracts do not create pages. Optional/policy/collection contracts remain gated metadata.
+- The root layout remains the single HTML/body/font document. Its URL-neutral `(site)` child layout delegates the public shell and primary landmark to SiteShell. Isolated development token/UI previews delegate to the same MainContent contract without shell. `/dev/shell` composes exactly one SiteShell for the full fixture. This implements the root's landmark responsibility by delegation; no page duplicates a main landmark.
+- Development route guards precede rendering or search-parameter inspection. Planned links resolve only inside the shell inspector; production guards cannot be enabled by a public flag.
+- SiteHeader has the only responsive-fit observer; both navigation presentations consume that result. Non-modal Popover handles desktop dismissal; shared Dialog/Sheet handles mobile modal lifecycle. Navigation links close through the same NavLink callback contract. Header is keyed by active route to clean up open state on browser history navigation.
+- Component dimensions in `styles/component-tokens.css` are derived aliases of existing approved values. Palette/typography/spacing definitions are not changed. No motion engine, animate package, CMS or form endpoint is added.
+
+The public root URL remains `/`; no service/contact/policy/collection stub route is created. See `COMPONENT_REGISTRY.md`, the approved sitemap/shell specification and actual QA results for contracts and coverage.

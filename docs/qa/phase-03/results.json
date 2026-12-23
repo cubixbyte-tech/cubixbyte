@@ -1,0 +1,344 @@
+{
+  "filter": "all",
+  "browser": "159.0.4402.78",
+  "checks": [
+    {
+      "name": "production preview isolation and unpublished navigation",
+      "pass": true
+    },
+    {
+      "name": "20 canonical routes, five categories, stable IDs and publication gates",
+      "pass": true
+    },
+    {
+      "name": "responsive shell and menu at six specified widths",
+      "pass": true
+    },
+    {
+      "name": "200% text enlargement at 320, 390, 768 and 1440",
+      "pass": true
+    },
+    {
+      "name": "skip link focuses the single main",
+      "pass": true
+    },
+    {
+      "name": "desktop keyboard, outside click, Escape, navigation close and active descendant",
+      "pass": true
+    },
+    {
+      "name": "mobile focus trap, nested services, scroll lock and restoration",
+      "pass": true
+    },
+    {
+      "name": "mobile navigation closes after a planned destination",
+      "pass": true
+    },
+    {
+      "name": "responsive drawer cleanup when desktop fits",
+      "pass": true
+    },
+    {
+      "name": "UI layouts and text enlargement",
+      "pass": true
+    },
+    {
+      "name": "primitive selection, tabs, disclosure and native field semantics",
+      "pass": true
+    },
+    {
+      "name": "Select keyboard and section-aware portal",
+      "pass": true
+    },
+    {
+      "name": "Dialog and Sheet theme, focus containment, Escape and restoration",
+      "pass": true
+    },
+    {
+      "name": "Tooltip and Toast keyboard feedback",
+      "pass": true
+    },
+    {
+      "name": "rendered semantic contrast, including button hover and pressed states",
+      "pass": true
+    },
+    {
+      "name": "reduced motion and runtime errors",
+      "pass": true
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "presentation": "mobile"
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "presentation": "mobile"
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "presentation": "mobile"
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "presentation": "desktop"
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "presentation": "desktop"
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "presentation": "desktop"
+    }
+  ],
+  "contrast": [
+    {
+      "name": "light/primary/default",
+      "ratio": 5.372602639356635,
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(0, 122, 83)"
+    },
+    {
+      "name": "light/primary/hover",
+      "ratio": 7.130867574315827,
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(0, 101, 68)"
+    },
+    {
+      "name": "light/primary/pressed",
+      "ratio": 9.031348054344312,
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(0, 84, 56)"
+    },
+    {
+      "name": "light/secondary/default",
+      "ratio": 11.760638425682997,
+      "color": "rgb(18, 43, 36)",
+      "background": "rgb(221, 230, 220)"
+    },
+    {
+      "name": "light/secondary/hover",
+      "ratio": 11.760638425682997,
+      "color": "rgb(18, 43, 36)",
+      "background": "rgb(221, 230, 220)"
+    },
+    {
+      "name": "light/secondary/pressed",
+      "ratio": 11.760638425682997,
+      "color": "rgb(18, 43, 36)",
+      "background": "rgb(221, 230, 220)"
+    },
+    {
+      "name": "light/outline/default",
+      "ratio": 15.034952023191217,
+      "color": "rgb(18, 43, 36)",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "light/outline/hover",
+      "ratio": 11.760638425682997,
+      "color": "rgb(18, 43, 36)",
+      "background": "rgb(221, 230, 220)"
+    },
+    {
+      "name": "light/outline/pressed",
+      "ratio": 11.760638425682997,
+      "color": "rgb(18, 43, 36)",
+      "background": "rgb(221, 230, 220)"
+    },
+    {
+      "name": "light/ghost/default",
+      "ratio": 13.956048528416622,
+      "color": "rgb(18, 43, 36)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "name": "light/ghost/hover",
+      "ratio": 11.760638425682997,
+      "color": "rgb(18, 43, 36)",
+      "background": "rgb(221, 230, 220)"
+    },
+    {
+      "name": "light/ghost/pressed",
+      "ratio": 11.760638425682997,
+      "color": "rgb(18, 43, 36)",
+      "background": "rgb(221, 230, 220)"
+    },
+    {
+      "name": "light/danger/default",
+      "ratio": 6.57428861557707,
+      "color": "rgb(180, 35, 24)",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "light/danger/hover",
+      "ratio": 6.57428861557707,
+      "color": "rgb(180, 35, 24)",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "light/danger/pressed",
+      "ratio": 6.57428861557707,
+      "color": "rgb(180, 35, 24)",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "light/badge/neutral",
+      "ratio": 15.034952023191217,
+      "color": "rgb(18, 43, 36)",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "light/badge/success",
+      "ratio": 5.372602639356635,
+      "color": "rgb(0, 122, 83)",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "light/badge/warning",
+      "ratio": 6.8511000196797465,
+      "color": "rgb(133, 77, 14)",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "light/badge/danger",
+      "ratio": 6.57428861557707,
+      "color": "rgb(180, 35, 24)",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "light/badge/info",
+      "ratio": 5.986453723270191,
+      "color": "rgb(23, 92, 211)",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "dark/primary/default",
+      "ratio": 6.519734277138193,
+      "color": "rgb(12, 33, 26)",
+      "background": "rgb(0, 184, 122)"
+    },
+    {
+      "name": "dark/primary/hover",
+      "ratio": 9.754745305105777,
+      "color": "rgb(12, 33, 26)",
+      "background": "rgb(98, 218, 176)"
+    },
+    {
+      "name": "dark/primary/pressed",
+      "ratio": 6.519734277138193,
+      "color": "rgb(12, 33, 26)",
+      "background": "rgb(0, 184, 122)"
+    },
+    {
+      "name": "dark/secondary/default",
+      "ratio": 13.318203133214968,
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(22, 53, 42)"
+    },
+    {
+      "name": "dark/secondary/hover",
+      "ratio": 13.318203133214968,
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(22, 53, 42)"
+    },
+    {
+      "name": "dark/secondary/pressed",
+      "ratio": 13.318203133214968,
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(22, 53, 42)"
+    },
+    {
+      "name": "dark/outline/default",
+      "ratio": 13.318203133214968,
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(22, 53, 42)"
+    },
+    {
+      "name": "dark/outline/hover",
+      "ratio": 13.318203133214968,
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(22, 53, 42)"
+    },
+    {
+      "name": "dark/outline/pressed",
+      "ratio": 13.318203133214968,
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(22, 53, 42)"
+    },
+    {
+      "name": "dark/ghost/default",
+      "ratio": 16.825691297427603,
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "name": "dark/ghost/hover",
+      "ratio": 13.318203133214968,
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(22, 53, 42)"
+    },
+    {
+      "name": "dark/ghost/pressed",
+      "ratio": 13.318203133214968,
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(22, 53, 42)"
+    },
+    {
+      "name": "dark/danger/default",
+      "ratio": 9.205562061449758,
+      "color": "rgb(254, 202, 202)",
+      "background": "rgb(22, 53, 42)"
+    },
+    {
+      "name": "dark/danger/hover",
+      "ratio": 9.205562061449758,
+      "color": "rgb(254, 202, 202)",
+      "background": "rgb(22, 53, 42)"
+    },
+    {
+      "name": "dark/danger/pressed",
+      "ratio": 9.205562061449758,
+      "color": "rgb(254, 202, 202)",
+      "background": "rgb(22, 53, 42)"
+    },
+    {
+      "name": "dark/badge/neutral",
+      "ratio": 13.318203133214968,
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(22, 53, 42)"
+    },
+    {
+      "name": "dark/badge/success",
+      "ratio": 5.160628704199874,
+      "color": "rgb(0, 184, 122)",
+      "background": "rgb(22, 53, 42)"
+    },
+    {
+      "name": "dark/badge/warning",
+      "ratio": 10.694041911542651,
+      "color": "rgb(253, 230, 138)",
+      "background": "rgb(22, 53, 42)"
+    },
+    {
+      "name": "dark/badge/danger",
+      "ratio": 9.205562061449758,
+      "color": "rgb(254, 202, 202)",
+      "background": "rgb(22, 53, 42)"
+    },
+    {
+      "name": "dark/badge/info",
+      "ratio": 9.37286414791138,
+      "color": "rgb(191, 219, 254)",
+      "background": "rgb(22, 53, 42)"
+    }
+  ]
+}

@@ -1,117 +1,99 @@
 # CubixByte — Project Status
 
-**Current phase:** 02 — Design System Implementation
-**Current state:** Approved
-**Last milestone:** Phase 01 approved and checkpointed; Phase 02 foundations implemented and verified on 2026-12-23.
-**Owner approval:** Phase 01 implementation and its Git checkpoint approved. Phase 02 implementation authorized; its result and visual values await owner review. Later phases and production content remain unapproved.
+**Current phase:** 03 — Reusable UI System and Application Shell
+**Current state:** Ready for review
+**Last milestone:** 03A–03E implemented in order; complete browser verification passed.
+**Owner approval:** Phases 01 and 02 approved. Phase 03 implementation and the submitted sitemap/shell labels authorized; Phase 03 result awaits owner review.
 
-## Roadmap
+## Roadmap and checkpoints
 
-| Phase | Scope                                                         | State            | Exit gate                                                                    |
-| ----- | ------------------------------------------------------------- | ---------------- | ---------------------------------------------------------------------------- |
-| 01    | Repository and tooling foundation                             | Approved         | Owner approval received; checkpoint created                                  |
-| 02    | Design tokens, theme and typography                           | Ready for review | Owner review of tokens, screenshots and contrast restrictions                |
-| 03    | Reusable primitives and global shell                          | Pending          | Separate authorization; approved sitemap, component states and accessibility |
-| 04    | Motion foundation                                             | Pending          | Approved shared presets and fallbacks                                        |
-| 05    | Homepage                                                      | Pending          | Approved section briefs and implementations                                  |
-| 06    | Service overview and reusable detail templates                | Pending          | Approved sitemap, content and working detail routes                          |
-| 07    | Work, industry, company, contact and remaining approved pages | Pending          | Complete routes, content and shared component audit                          |
-| 08    | Final QA and launch readiness                                 | Pending          | Actual QA, owner sign-off and separate deployment approval                   |
+| Phase | Scope                                             | State                                              |
+| ----- | ------------------------------------------------- | -------------------------------------------------- |
+| 01    | Repository/tooling foundation                     | Approved; local checkpoint `0b5f455`               |
+| 02    | Design foundations                                | Approved; local checkpoint `9f77b90`               |
+| 03    | UI primitives, information architecture and shell | Ready for review                                   |
+| 04    | Motion foundation                                 | Pending separate authorization                     |
+| 05    | Homepage                                          | Pending approved section briefs and authorization  |
+| 06    | Service pages/templates                           | Pending approved content and authorization         |
+| 07    | Remaining pages                                   | Pending approved records/content and authorization |
+| 08    | Final QA and launch                               | Pending actual full QA and deployment approval     |
 
-No later phase begins until specifically authorized. No production UI components, navigation, homepage sections, motion graphics or marketing content were implemented in Phase 02.
+Phase 02 checkpoint was absent. It was created locally before Phase 03 with only the known Phase 02 implementation and approval record: `9f77b90` — `feat: implement Phase 02 design foundations`. No unrelated changes existed; the tree was clean immediately afterward. Git repository: `D:/company/cubixbyte`. No remote, push or deployment.
 
-## Phase 01 tracking and checkpoint
+## Ordered Phase 03 delivery
 
-- [x] Inspected empty workspace, runtime and package manager; no prior user application or Git changes.
-- [x] Created App Router, strict TypeScript, src directory, import alias, Tailwind/ESLint baseline, npm lockfile and scripts.
-- [x] Added minimal technical route, setup docs, decision log and Git initialization.
-- [x] Lint, typecheck, formatting, build and production HTTP smoke test passed.
-- [x] Owner explicitly approved the implementation report.
-- [x] Created authorized checkpoint `0b5f455` with exact message `chore: initialize Phase 01 foundation`.
+| Milestone | Implemented scope                                                                                                                                                | Actual milestone checks / tracking                                                                      | Review state           |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------- |
+| 03A       | Required shadcn/Radix primitive inventory, Lucide, cn, CVA, semantic states, component registry and UI preview                                                   | Strict typecheck passed; status and decision entry appended before 03B                                  | Ready for owner review |
+| 03B       | Twenty typed concrete route contracts, thirteen service records, five category anchors, gated collection/policy patterns and shared navigation/breadcrumb source | Strict typecheck passed; count/IDs/publication tests passed; entry appended before 03C                  | Ready for owner review |
+| 03C       | Sticky branded text fallback, desktop Services mega disclosure, shared NavLink/Container, explicit inverse theme and measured fit                                | Typecheck passed; browser keyboard/outside/Escape/route/history tests passed; entry appended before 03D | Ready for owner review |
+| 03D       | Reusable mobile Sheet, progressive service/category disclosure, focus trap/restore, scroll lock/restore, CTA and resize cleanup                                  | Typecheck passed; actual mobile lifecycle and navigation tests passed; entry appended before 03E        | Ready for owner review |
+| 03E       | Server footer/SiteShell, shared brand, skip link, one main landmark and isolated development previews                                                            | Complete browser suite passed; final build checks recorded below                                        | Ready for owner review |
 
-Before checkpointing, restored supplied project AGENTS instructions from the session alongside framework-generated instructions after discovering create-next-app had replaced them. No unrelated changes existed. No remote, push or deployment.
+Implementation does not constitute owner approval. Phase 03 remains uncommitted, as requested.
 
-## Phase 02 tracking
+## Changes and ownership
 
-- [x] Read project rules, architecture, status and supplied master design specification.
-- [x] Preserved the master specification in docs; scoped implementation to the requested foundations.
-- [x] Centralized primitive/semantic colors and explicit section-scoped light/dark mappings.
-- [x] Implemented Manrope, Inter and IBM Plex Mono through self-hosted Next font output; preserved upstream OFL notices.
-- [x] Implemented fluid typography, responsive spacing/layout/breakpoints, measures, radii, borders, focus, shadows and layers.
-- [x] Integrated Tailwind v4 aliases without parallel values; reset unrelated default visual scales.
-- [x] Added global CSS foundations and a temporary feature-owned preview guarded from production.
-- [x] Validated typography, responsiveness, contrast, keyboard focus, theme inheritance and production gating.
-- [x] Captured desktop/mobile screenshots and machine-readable results.
-- [x] Updated architecture, README, implementation guide and decision log.
-- [ ] Owner review and approval of Phase 02.
-- [ ] Separate authorization for a Phase 02 Git checkpoint and any Phase 03 work.
+- `components.json`: shadcn new-york/RSC configuration, Lucide and central aliases. Registry-generated source was adapted to the approved token system; its default palette/animation classes were not adopted.
+- `src/components/ui/`: Button, TextLink, Icon, Input, Textarea, Select, Checkbox, RadioGroup, Badge, Accordion, Tabs, Dialog, Sheet, Tooltip, Separator, Skeleton, Toast and explicit ThemeScope. `ui.module.css` owns shared primitive states; Sheet reuses Dialog behavior.
+- `src/styles/component-tokens.css`: control/header/overlay dimension aliases derived from existing approved values. Existing palette, typography and spacing definitions remain unchanged.
+- `src/lib/utils.ts`, `css.ts`: single cn export and shared CSS-length resolver.
+- `src/content/services.ts`, `src/config/routes.ts`, `navigation.ts`: stable service/category/route IDs, exact approved labels/canonical paths, publication/readiness gates, shared ordering, destination mapping and future breadcrumbs.
+- `src/components/shared/Container.tsx`: one responsive content container.
+- `src/components/shell/`: shared brand fallback, NavLink, sticky header/desktop menu/mobile drawer, server footer/SiteShell and MainContent/SkipLink. Only interaction islands are client components.
+- `src/app/(site)/`: existing technical homepage and public SiteShell layout. The root document delegates the primary landmark through layouts; URLs remain unchanged.
+- `src/app/dev/(isolated)/`: existing design-system route moved without changing its URL, plus UI preview; both use one isolated MainContent.
+- `src/app/dev/shell/`, `src/features/{ui-preview,shell-preview}/`: development-only technical fixtures and canonical-destination inspection, without marketing page stubs.
+- `scripts/verify-phase03.mjs`: repeatable browser cases and screenshot capture. Added npm `qa:phase03` script; retained foundation regression script.
+- `docs/COMPONENT_REGISTRY.md`, architecture, README, status and decision log: updated contracts and actual results. Supplied sitemap/shell document copied unchanged into docs.
 
-## Changes and file ownership
+Runtime dependency additions (locked): radix-ui 1.9.1, cn 0.5.2, class-variance-authority 0.7.1, lucide-react 1.96.0. Existing Next/React/Tailwind/TypeScript and Playwright versions are unchanged. npm installation audit reported zero vulnerabilities; existing transitive ESLint peer-range warnings remain documented.
 
-- `src/styles/tokens.css`: canonical primitive values and foundation scales.
-- `src/styles/themes.css`: semantic roles, compatibility aliases, responsive layout bindings and Tailwind aliases.
-- `src/styles/fonts.ts`, `globals.css`, `src/app/layout.tsx`: fonts, typography and document/focus foundations; root layout retains the single main landmark.
-- `src/app/dev/design-system/page.tsx`: environment-guarded composition route; production returns 404 without preview content.
-- `src/features/design-system-preview/`: technical specimens, CSS-only composition, typed specimen names and a small computed-token readout client boundary. No production UI components.
-- `scripts/verify-design-system.mjs`, `package.json`, `package-lock.json`: repeatable browser QA using Playwright 1.66.1 as a development dependency. No new runtime dependency.
-- `next.config.ts`: hides the idle development indicator for preview screenshots.
-- `public/licenses/`: upstream copyright/OFL files for all three fonts.
-- `docs/CUBIXBYTE_MASTER_DESIGN_SYSTEM_V1.0.md`: byte-preserved supplied visual baseline.
-- `docs/DESIGN_SYSTEM_IMPLEMENTATION.md`, `ARCHITECTURE.md`, `DECISION_LOG.md`, `README.md`: ownership, usage, restrictions, QA and decisions. `.prettierignore` preserves supplied specs.
+## Publication safety
 
-## Actual Phase 02 verification
+No route is currently eligible for published marketing navigation. Home is draft/technical; all other concrete routes are planned with metadata-only readiness. Eligibility requires published status AND approved-content readiness, followed by an actual working-route check before activation.
 
-Environment: Node 24.18.0, npm 11.19.1, Next.js 16.5.3, React 19.3.1, Tailwind 4.3.3, TypeScript 5.9.3. Existing dependency choices remain as recorded in the decision log.
+Production `/` uses SiteShell but displays only skip link/main and the existing technical heading. Header/footer omit empty/unpublished groups entirely. No fake contact action, legal link, policy text, social profile, company detail, statistic or client logo appears. All full-shell planned links navigate locally to `/dev/shell` and display the true canonical destination/status. Optional careers/policies and collection patterns remain gated planning metadata, not pages.
 
-| Command / check                  | Actual result                                                                                                                 |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `npm run lint`                   | Passed, exit 0; zero ESLint warnings                                                                                          |
-| `npm run typecheck`              | Passed, exit 0; Next route generation and strict TypeScript                                                                   |
-| `npm run build`                  | Passed, exit 0; optimized static scaffold and guarded preview route                                                           |
-| `npm run format:check`           | Passed, exit 0; all matched files use Prettier code style                                                                     |
-| `npm run qa:design-system`       | Passed, exit 0; screenshots and JSON results captured                                                                         |
-| Development `/dev/design-system` | HTTP 200; one h1 and one main                                                                                                 |
-| Production `/` and preview       | HTTP 200 for scaffold; 404 for preview with no preview content                                                                |
-| Browser layout                   | Edge 159.0.4402.78: no horizontal overflow or offscreen elements at 320, 390, 480, 767, 768, 1023, 1024, 1280, 1440, 1920px   |
-| Typography                       | All ten type roles match fluid sizes, weights and leading; actual custom glyph rendering verified for all three font families |
-| Text enlargement                 | 200% text size at 320px and 640px; body enlarges and page reflows without horizontal overflow                                 |
-| Color contrast                   | 66 pairs measured: 64 meet applicable thresholds; 2 prohibited combinations documented below                                  |
-| Theme inheritance                | Light default under dark OS preference; dark section and nested light compatibility aliases verified                          |
-| Keyboard / motion                | Working specimen link, visible separated focus ring; zero animations with reduced motion                                      |
-| Font requests / runtime          | No browser Google font requests; no page errors                                                                               |
-| Token ownership                  | Source check confirms no raw HEX colors outside tokens.css                                                                    |
-| Installation audit               | Zero vulnerabilities reported; pre-existing transitive ESLint peer-range warnings remain                                      |
+## Actual verification
 
-The browser verifier writes [results.json](qa/phase-02/results.json). Screenshots: [desktop themes](qa/phase-02/desktop-themes.png), [desktop typography](qa/phase-02/desktop-typography.png), [mobile preview](qa/phase-02/mobile-preview.png), [mobile dark theme](qa/phase-02/mobile-dark.png), [full desktop](qa/phase-02/desktop-full.png) and [full mobile](qa/phase-02/mobile-full.png). Desktop themes, mobile preview/dark theme and typography captures were visually inspected.
+Environment: Node 24.18.0, npm 11.19.1, Next.js 16.5.3, React 19.3.1, Tailwind 4.3.3, TypeScript 5.9.3. Browser: Microsoft Edge 159.0.4402.78 on Windows.
 
-During implementation, an early build exposed unsupported font weight range strings; the loaders were corrected to their supported variable option. An expanded 200%/320px test exposed spacing-specimen overflow; the preview now wraps correctly. A compiled-utility check also caught a Tailwind container/spacing name collision and an unregistered layer namespace; distinct container naming and registered layer tokens corrected both. Final results supersede these intermediate failures.
+| Command / check            | Actual outcome                                                                                                                                                                                                                           |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`             | Passed, exit 0; zero warnings                                                                                                                                                                                                            |
+| `npm run typecheck`        | Passed, exit 0; strict TypeScript and Next route generation                                                                                                                                                                              |
+| `npm run format:check`     | Passed, exit 0; all matched files formatted                                                                                                                                                                                              |
+| `npm run build`            | Passed, exit 0; optimized production build                                                                                                                                                                                               |
+| `npm run qa:phase03`       | Passed, exit 0; complete filter `all`, 16 cases, 6 widths and 40 contrast samples                                                                                                                                                        |
+| `npm run qa:design-system` | Passed, exit 0; 10 widths, all type roles, three actual custom fonts, semantic nesting and 66 color-pair measurements                                                                                                                    |
+| Shell responsiveness       | 320, 390, 768, 1024, 1440, 1920px; no horizontal overflow; desktop panel bounded, mobile presentation when content cannot fit                                                                                                            |
+| 200% text size             | Shell/drawer at 320, 390, 768, 1440px; UI at 320px; no horizontal overflow. Header may grow to preserve enlarged labels. Foundation checks also cover 320/640px enlargement.                                                             |
+| Desktop interactions       | Enter/Tab, Escape restore, outside dismissal, link navigation dismissal, active-descendant state and browser-history cleanup; no modal page lock                                                                                         |
+| Mobile interactions        | Nested category disclosure, focus containment, Escape restoration, scroll lock and original scroll position, CTA navigation dismissal and resize cleanup                                                                                 |
+| Primitive behavior         | Checkbox/Radio keyboard selection, disabled/loading/invalid field semantics, accordion, tabs, Select keyboard/focus, themed portals, modal trap/restore, tooltip and toast dismissal                                                     |
+| Contrast                   | All 40 displayed Button default/hover/pressed and status Badge text pairs meet 4.5:1; minimum measured 5.1606:1. Foundation report retains 64/66 passing pairs plus the two prohibited combinations below.                               |
+| Focus / semantics          | Working Skip to content focuses main; one primary main in shell, isolated foundation and production scaffold; Radix modal titles/descriptions and accessible control names exercised                                                     |
+| Reduced motion / runtime   | Zero animations under reduced motion; no browser page errors during the complete suite                                                                                                                                                   |
+| Production isolation       | Preview routes return 404, public root 200 without marketing nav, unfinished Services/Contact/Work return 404. Final-build HTTP recheck passed: 11 preview/planned requests returned 404; root returned 200, one main, no marketing nav. |
+| Primitive ownership        | Foundation source scan confirms raw HEX colors exist only in tokens.css                                                                                                                                                                  |
 
-## Contrast restriction and remaining risks
+Browser evidence: [results.json](qa/phase-03/results.json), [desktop shell](qa/phase-03/desktop-shell.png), [mega menu](qa/phase-03/desktop-mega-menu.png), [inverse header](qa/phase-03/desktop-inverse.png), [mobile shell/footer](qa/phase-03/mobile-shell.png), [expanded mobile drawer](qa/phase-03/mobile-menu.png), [desktop UI](qa/phase-03/desktop-ui.png), [mobile UI](qa/phase-03/mobile-ui.png). Desktop mega menu, expanded mobile drawer and full UI captures were visually inspected. Foundation regression artifacts remain under `docs/qa/phase-02/`.
 
-- Light `link` and `success` on `surface-muted` measure **4.203:1**, below the normal-text 4.5:1 threshold. These combinations are prohibited for normal text and are not used for text in the preview. The supplied palette remains unchanged; use these roles on background or white surface and use foreground on mineral. Any later contextual alias or baseline revision requires review.
-- Bright jade and decorative borders retain the specification's use restrictions. Overlay text cannot be approved independently of its real backing surface/media.
-- Preview primary-state specimens are static color samples, not production buttons. Disabled states, real controls, navigation, production content and media are outside Phase 02.
-- Browser coverage is Chromium/Edge on Windows. No Safari, Firefox, physical device, screen-reader, browser-toolbar zoom or full WCAG audit is claimed. Text enlargement/reflow is verified separately as stated above.
-- Fonts are locally served to the browser; an uncached build requires upstream Google font access. OFL notices are included. Logo/artwork licensing remains a later asset decision.
-- Owner must review the desktop/mobile prototype before freezing visual values. No hero design, production performance budget, field Web Vitals or complete SEO audit is claimed.
-- No implementation blocker. Upstream npm ESLint peer-range warnings remain documented; lint passes.
+The enlarged-text tab overflow and error-text/label association found during development were fixed. Final keyboard tests wait for Radix focus/selection effects and stable scroll position; intermediate timing assertions are superseded by the complete passing run. No blanket accessibility claim is made from this coverage.
 
-## Work log
+## Contrast and remaining decisions
 
-| Milestone            | Change                                                      | Actual verification                                            | State / owner decision                 |
-| -------------------- | ----------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------- |
-| Initial planning     | Foundation documents prepared                               | No code checks then                                            | Superseded by implemented foundation   |
-| Phase 01, 2026-12-23 | Minimal repository and tooling                              | Lint, typecheck, format, build, HTTP smoke passed              | Approved; checkpoint 0b5f455           |
-| Phase 02, 2026-12-23 | Centralized design foundations and development-only preview | Build checks, browser token/contrast/reflow tests, screenshots | Ready for review; owner review pending |
-
-## Content review register
-
-No production sections or public copy are approved here. Existing content-first rules remain in force; sitemap/navigation and section briefs are required in the relevant later phase.
+- The approved palette is unchanged. Light jade `link`/`success` on mineral `surface-muted` remains prohibited for normal text at 4.203:1. Shared links use foreground with an underline/other non-color cue; status badges/fields use a surface. Footer jade hover is confined to its explicit dark theme.
+- No implementation blocker or missing material shell decision. Owner must review UI states, desktop composition, inverse variant, mobile drawer and adopted header/footer proposals before approving Phase 03.
+- Production logo asset/recolor, real portfolio/industry/editorial content, company/contact data, policies, careers and production origin remain future content/asset gates. The approved text fallback is used only in technical preview; no logo was invented.
+- Browser coverage is Chromium/Edge, not Safari/Firefox, physical devices or screen-reader testing. Root text enlargement/reflow is verified; browser-toolbar zoom is not claimed. No production performance/SEO or full WCAG certification is claimed.
+- No forms/endpoints, marketing pages, homepage sections, advanced motion, Three.js, animation framework or Phase 04 work.
 
 ## Next authorized action
 
-Review Phase 02 only: token ownership, font rendering, desktop/mobile screenshots and the mineral-surface contrast restriction. Suggested future checkpoint after approval: `feat: implement Phase 02 design foundations`. No Phase 02 commit, push or deployment has been made. Stop at Ready for review; Phase 03 requires a separate request.
+Phase 03 is verified and Ready for review. Owner review of Phase 03 is required. Do not automatically commit Phase 03, push, deploy or begin Phase 04. The only new commit authorized and created during this request is the prior Phase 02 checkpoint.
 
-## Phase 02 approval
+## Phase 03 refinement and owner checkpoint authorization
 
-Owner approved Phase 02 and authorized its missing Git checkpoint before Phase 03. All current changes match the Phase 02 implementation; no unrelated changes were found.
+Owner requested three balanced desktop service columns and explicitly authorized the Phase 03 checkpoint. Presentation uses a stable contiguous partition of the existing group data, weighted by service rows and heading space; no route, category, label or link data changed. The resulting columns contain Engineering; Intelligence + Design; Growth + Delivery. Full 16-case browser suite including three-column assertions, lint, strict typecheck and build passed. Phase 03 is checkpointed before Phase 04 begins.

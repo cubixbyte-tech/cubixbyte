@@ -14,9 +14,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       className={`${manrope.variable} ${inter.variable} ${ibmPlexMono.variable}`}
     >
-      <body>
-        <main>{children}</main>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

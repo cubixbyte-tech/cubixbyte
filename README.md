@@ -1,43 +1,54 @@
 # CubixByte
 
-Phase 01 is approved and checkpointed as `0b5f455`. Phase 02 design foundations are implemented and Ready for review. No production UI or marketing content is implemented.
+Phases 01 and 02 are approved, checkpointed locally as `0b5f455` and `9f77b90`. Phase 03 implements reusable UI and a guarded application-shell preview; owner review is pending. No production marketing pages are published.
 
-## Local development
+## Development and checks
 
 Use Node.js 24.18.0 (`.nvmrc`) and npm 11.19.1:
 
 ```sh
 npm ci
-npm run dev
+npm run dev -- --hostname 127.0.0.1 --port 3102
 ```
 
-The homepage displays a technical scaffold heading. Open `/dev/design-system` on the development server to inspect tokens. The preview returns 404 in production.
+Development-only fixtures:
+
+- `/dev/design-system`: canonical token and typography specimens.
+- `/dev/ui`: reusable primitive states in light and dark themes.
+- `/dev/shell`: full planned header, mega menu, drawer, footer and destination inspector.
+- `/dev/shell?theme=dark`: explicit inverse-header fixture.
+
+All fixtures return 404 in production. Planned navigation opens the local inspector, which identifies the real canonical path and publication state. It never pretends a marketing page exists. Production `/` remains the technical scaffold inside the availability-filtered SiteShell; unavailable navigation is omitted entirely.
 
 ```sh
 npm run lint
 npm run typecheck
 npm run format:check
 npm run build
-npm start
+npm start -- --hostname 127.0.0.1 --port 3100
 ```
 
-`typecheck` generates Next route types before TypeScript, so it works on a clean checkout. `npm start` requires a build. `npm run format` applies the sole formatter, Prettier. ESLint runs framework and TypeScript rules separately.
+With both servers running, use another terminal:
 
-## Design foundations
+```sh
+npm run qa:phase03
+npm run qa:design-system
+```
 
-`src/styles/tokens.css` owns primitive values and scales; `themes.css` owns semantic roles and Tailwind aliases. `fonts.ts` centralizes Manrope, Inter and IBM Plex Mono. `globals.css` supplies document typography, section inheritance, underlined links and visible focus. The default canvas is light; section-scoped themes are explicit.
+QA uses installed Microsoft Edge on Windows. Elsewhere run `npx playwright install chromium`; `QA_BROWSER`, `QA_BASE_URL` and `QA_PRODUCTION_URL` override defaults. Results/screenshots are in `docs/qa/phase-03/` and the foundation regression folder `docs/qa/phase-02/`. Playwright is development-only.
 
-Read [the implementation guide](docs/DESIGN_SYSTEM_IMPLEMENTATION.md) for token usage, contrast restrictions, font hosting and browser QA. The preview is a temporary feature, not a production component library.
+`typecheck` generates Next route types before TypeScript. Prettier is the sole formatter (`npm run format` writes changes); ESLint runs separately. Use the lockfile with `npm ci`.
 
-Run `npm run qa:design-system` against the development and production servers described in the guide. Playwright is a dev-only dependency; on Windows it uses installed Edge. QA writes screenshots and results under `docs/qa/phase-02/`.
+## Ownership and reuse
 
-## Architecture and status
+- `styles/tokens.css`, `themes.css`, `fonts.ts`, `globals.css`: canonical foundations. `component-tokens.css` derives component dimensions from approved values; it does not redefine the palette.
+- `components/ui`: shadcn-derived/Radix primitives and their semantic styles. `lib/utils.ts` owns the cn export. Sheet shares Dialog lifecycle; explicit theme context crosses portals.
+- `content/services.ts`, `config/routes.ts`, `config/navigation.ts`: the single service/category, route, ordering and availability sources. Public eligibility requires published plus approved-content readiness.
+- `components/shared/Container.tsx`, `components/shell`: reusable layout and shell. Server composition surrounds narrow client interactions. One MainContent/SkipLink contract is delegated through URL-neutral route layouts.
+- `features/*-preview`: temporary technical specimens, never imported by production UI.
 
-- Root layout owns the document and single main landmark; routes compose owned features.
-- TypeScript strict mode is enabled; `@/*` resolves to `src/*`.
-- Keep Server Components as the default and content separate from rendering.
-- Reusable components use named exports; shared layers never import features.
-- Create future `components/{ui,shared,shell,layouts,motion,graphics}`, feature modules and supporting directories only when approved contracts need them.
-- Follow [AGENTS.md](AGENTS.md), [architecture](docs/ARCHITECTURE.md), [master design system](docs/CUBIXBYTE_MASTER_DESIGN_SYSTEM_V1.0.md), [decision log](docs/DECISION_LOG.md) and [project status](docs/PROJECT_STATUS.md).
+Read [AGENTS.md](AGENTS.md), [architecture](docs/ARCHITECTURE.md), [component registry](docs/COMPONENT_REGISTRY.md), [design-system guide](docs/DESIGN_SYSTEM_IMPLEMENTATION.md), [sitemap/shell specification](docs/CUBIXBYTE_MASTER_SITEMAP_AND_SHELL_V1.0.md), [decision log](docs/DECISION_LOG.md), and [project status](docs/PROJECT_STATUS.md).
 
-Phase 03 requires separate authorization. No production components, navigation, homepage sections, motion, remote or deployment were added in Phase 02.
+Primitive values must remain centralized. The prohibited light mineral/jade text pairing is avoided by foreground links and surfaced status components. Exact copy, route IDs and paths come from the typed planning sources. Do not activate a route until its real content and implementation are approved and verified.
+
+Phase 04, homepage sections, advanced motion, graphics, production content, contact endpoints, policies, logo assets and deployment remain separate approvals. Phase 03 changes are intentionally uncommitted for review.
