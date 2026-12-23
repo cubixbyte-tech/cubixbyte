@@ -30,3 +30,45 @@ Headline, supporting text and actions remain static and immediately available. O
 Development route: /dev/home; production must return 404 there and retain the existing technical root. Home remains draft and its content record preview-only. Optional previewPath in the single typed route source lets shared Home/brand links reach this real preview without publishing the canonical route. All other destinations keep the existing inspector mapping and publication filtering.
 
 Acceptance: exact copy, one h1/main, no canvas/3D/GSAP startup, responsive 320–1920px, keyboard/focus, contrast, 200% text size, reduced/no-JS and throttled-device checks; lint, strict typecheck, formatting and build; desktop/mobile evidence. Owner art-direction/copy review remains pending before publication.
+
+## home-expertise / Phase 05B
+
+Status: exact section copy authorized by the owner's Phase 05B request for development implementation. Phase 05A working composition is approved; its placeholder is not final artwork. Production publication remains gated. Canonical typed record: `servicesPreviewContent` in `src/content/home.ts`.
+
+Section brief: help a business decision-maker understand the five connected disciplines, scan specific capabilities and choose a relevant service. The business goal is informed capability discovery after the hero. The only headline is **Connected expertise. From product to growth.** It connects the hero's outcomes to the service taxonomy without adding a new claim or proof point.
+
+| Stable ID              | Exact approved description                                                            | Rationale                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| expertise.engineering  | Build, modernize and scale the digital systems your business depends on.              | Explains the engineering/platform category in outcome terms.                     |
+| expertise.intelligence | Simplify operations through intelligent automation and informed technology decisions. | Connects automation and consulting without splitting the approved taxonomy.      |
+| expertise.design       | Create distinctive brands and digital experiences built around people.                | Links brand and UX capabilities under the existing category.                     |
+| expertise.growth       | Reach the right audiences, strengthen visibility and generate demand.                 | Explains discovery/growth intent without invented results or guarantees.         |
+| expertise.delivery     | Extend your team's capabilities with the technical expertise your project needs.      | Explains staff augmentation without introducing a separate dedicated-team offer. |
+
+All category names and thirteen service labels are rendered from `navigation(mode).groups`, which derives them from `content/services.ts` and `config/routes.ts`. This registry intentionally does not create another label/URL inventory. Each exact canonical destination is retained on the entry; the guarded inspector is the clickable preview destination until publication. **Explore all services** uses the central services route ID and existing inspector; its purpose is broader capability discovery.
+
+The hero's unchanged **Explore our expertise** wording now targets the stable local `expertise` section ID. This explicitly supersedes its Phase 05A inspector destination. Native fragment navigation moves focus and records browser history; section scroll margin avoids sticky-header occlusion. No successful enquiry state or form is introduced.
+
+Visual contract: a dark forest editorial directory with large headings, clear description/service hierarchy, asymmetric columns, negative space and thin semantic dividers. Every name and description is visible without activation. Optional future decorative visual content has a replaceable slot; no new artwork is supplied. Mobile stacks in content order. Existing finite reveal utilities enhance the static server markup and are suppressed for reduced motion; native scrolling is retained.
+
+Acceptance: preserve hero copy/art composition, all thirteen central service names/canonicals, exact descriptions and CTA, single main/h1, 320–1920px reflow, tablet/resizing, 200% text, keyboard anchor/service focus, contrast, reduced/no-JS layouts, production guards, existing regressions and lint/typecheck/format/build. No subsequent homepage sections or production activation.
+
+## Phase 05B creative refinement — approved spatial reference
+
+This supersedes the initial plain-directory presentation for JavaScript-enabled browsing. The owner explicitly approved the supplied UI concept and actual jade/porcelain PNG. The concept is a reference only; no screenshot background or extra section logo is shipped.
+
+Existing section headline, five descriptions, CTA and all thirteen service labels/canonical destinations remain unchanged. Exact new contextual headlines in servicesPreviewContent.contextualHeadlines:
+
+| Category ID  | Exact approved headline        | Rationale                                   |
+| ------------ | ------------------------------ | ------------------------------------------- |
+| engineering  | Build what comes next.         | Introduces platform/product capability.     |
+| intelligence | Make complexity work for you.  | Frames automation and technology decisions. |
+| design       | Make every interaction matter. | Connects branding and digital experience.   |
+| growth       | Be found. Be chosen.           | Frames visibility and demand.               |
+| delivery     | Extend what's possible.        | Frames additional engineering capability.   |
+
+Engineering is selected by default. The five vertical tabs update contextual heading, approved description and relevant links. Category labels and all thirteen service entries remain derived from the single navigation/sitemap source. Without JavaScript, all server-rendered panels remain readable. This intentionally replaces the earlier no-interaction presentation as requested.
+
+Artwork provenance: owner-supplied C:/Users/youna/Downloads/Jade and porcelain interlocking sculpture.png, preserved byte-for-byte at assets/originals/signature-jade.png. Four transparent WebP derivatives are resized/encoded only. No regeneration, tracing, background compositing or sculpture modification. The generated manifest supplies typed responsive dimensions; future artwork may be overridden by capability ID. Current artwork remains static across selections.
+
+Desktop follows the reference with large heading, left selectors, dominant central artwork and lower-right contextual content. A forest text surface preserves contrast. Tablet puts selectors beside artwork and content below; mobile stacks navigation, artwork and content. No extra copy, claims, numbers, graphics or later section.

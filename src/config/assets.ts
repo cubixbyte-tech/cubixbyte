@@ -1,3 +1,16 @@
+import expertiseManifest from "../../public/images/expertise/manifest.json";
+import type { ServiceCategoryId } from "@/content/services";
+export type ResponsiveArtworkAsset = {
+  id: string;
+  width: number;
+  height: number;
+  variants: readonly { src: string; width: number }[];
+  decorative: true;
+};
+export type CapabilityArtworkConfig = {
+  default: ResponsiveArtworkAsset;
+  byCapability?: Partial<Record<ServiceCategoryId, ResponsiveArtworkAsset>>;
+};
 export type HeroArtworkAsset =
   | {
       id: string;
@@ -26,4 +39,16 @@ export const siteAssets = {
     height: 800,
     decorative: true,
   },
-} as const satisfies { homeHero: HeroArtworkAsset };
+  expertise: {
+    default: {
+      id: "signature-jade",
+      width: expertiseManifest.width,
+      height: expertiseManifest.height,
+      decorative: true,
+      variants: expertiseManifest.variants,
+    },
+  },
+} as const satisfies {
+  homeHero: HeroArtworkAsset;
+  expertise: CapabilityArtworkConfig;
+};

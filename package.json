@@ -12,7 +12,9 @@
     "format:check": "prettier --check .",
     "qa:design-system": "node scripts/verify-design-system.mjs",
     "qa:phase03": "node scripts/verify-phase03.mjs",
-    "qa:phase05a": "node scripts/verify-phase05a.mjs"
+    "qa:phase05a": "node scripts/verify-phase05a.mjs",
+    "qa:phase05b": "node --experimental-strip-types scripts/verify-phase05b.mjs",
+    "assets:expertise": "node scripts/optimize-expertise-artwork.mjs"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",
@@ -34,7 +36,8 @@
     "playwright": "1.66.1",
     "prettier": "3.10.3",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "sharp": "0.35.6"
   },
   "engines": {
     "node": ">=24 <25"

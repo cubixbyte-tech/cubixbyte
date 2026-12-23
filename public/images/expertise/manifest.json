@@ -1,0 +1,31 @@
+{
+  "source": "assets/originals/signature-jade.png",
+  "width": 1312,
+  "height": 1199,
+  "variants": [
+    {
+      "src": "/images/expertise/signature-jade-480.webp",
+      "width": 480,
+      "height": 439,
+      "bytes": 22460
+    },
+    {
+      "src": "/images/expertise/signature-jade-768.webp",
+      "width": 768,
+      "height": 702,
+      "bytes": 41528
+    },
+    {
+      "src": "/images/expertise/signature-jade-1024.webp",
+      "width": 1024,
+      "height": 936,
+      "bytes": 63330
+    },
+    {
+      "src": "/images/expertise/signature-jade-1312.webp",
+      "width": 1312,
+      "height": 1199,
+      "bytes": 88350
+    }
+  ]
+}

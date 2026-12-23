@@ -1,0 +1,12 @@
+{
+  "checks": [
+    {
+      "name": "actual selector/service hover and keyboard focus colors",
+      "pass": true
+    }
+  ],
+  "layouts": [],
+  "assets": [],
+  "contrast": [],
+  "performance": {}
+}

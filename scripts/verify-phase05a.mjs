@@ -4,7 +4,7 @@ import { chromium } from "playwright";
 import { expect } from "playwright/test";
 const base = process.env.QA_BASE_URL ?? "http://127.0.0.1:3102",
   production = process.env.QA_PRODUCTION_URL ?? "http://127.0.0.1:3100",
-  output = "docs/qa/phase-05a";
+  output = process.env.QA_OUTPUT ?? "docs/qa/phase-05b/hero-regression";
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({
   channel:
@@ -39,7 +39,7 @@ const supporting =
   "We bring software engineering, AI, design and digital growth together to turn business challenges into opportunities.";
 try {
   await check(
-    "exact owner copy, one section/main/h1, safe preview destinations",
+    "exact owner hero copy, one main/h1, safe preview destinations",
     async () => {
       await load();
       assert.equal(await page.locator("main").count(), 1);
@@ -59,7 +59,7 @@ try {
         await hero
           .getByRole("link", { name: "Explore our expertise", exact: true })
           .getAttribute("href"),
-        "/dev/shell?route=services",
+        "#expertise",
       );
       assert.equal(await hero.locator("canvas,video,form,input").count(), 0);
     },
@@ -172,8 +172,8 @@ try {
         "2px",
       );
       await page.keyboard.press("Enter");
-      await page.waitForURL(/route=services/);
-      await expect(page.getByTestId("canonical")).toHaveText("/services");
+      await page.waitForURL(/#expertise$/);
+      await expect(page.getByTestId("services-preview")).toBeFocused();
       await load();
       await primary.click();
       await page.waitForURL(/route=contact/);

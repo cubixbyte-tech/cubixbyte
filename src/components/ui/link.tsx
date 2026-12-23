@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import type { VariantProps } from "class-variance-authority";
 import { buttonVariants } from "./button";
 import styles from "./ui.module.css";
+export { InPageLink } from "./in-page-link";
 export function TextLink({
   className,
   variant = "inline",

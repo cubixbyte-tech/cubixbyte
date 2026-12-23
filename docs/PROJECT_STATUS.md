@@ -1,6 +1,84 @@
 # CubixByte — Project Status
 
-**Current phase:** 05A — Homepage Hero Composition
+**Current phase:** 05B � Creative Refinement
+**Current state:** Ready for review
+**Authorization:** Approved spatial UI reference and actual supplied sculpture; refinement only. No commit, push, deploy or later section.
+
+## Spatial refinement delivery
+
+ServicesPreview retains its server publication boundary and composition-only homepage route. It now composes shared vertical Radix Tabs/Button selectors, original static artwork and contextual server content. Engineering is selected by default; five exact new headlines and the existing descriptions update with category selection. All thirteen service names/canonical destinations still come from the shared navigation/sitemap.
+
+Desktop follows the approved composition: large headline, left selectors, central jade/porcelain sculpture and right context/service links. Headline and selectors avoid artwork overlap; forest behind contextual copy preserves contrast. Tablet places selectors beside artwork with content beneath; mobile deliberately stacks these regions. No section logo, concept-screenshot background, new artwork, video, WebGL or dependency.
+
+The actual PNG is preserved at assets/originals/signature-jade.png, verified byte-identical by SHA-256. Existing sharp tooling generates transparent WebP widths 480/768/1024/1312 (22,460 / 41,528 / 63,330 / 88,350 bytes). A generated manifest is the single source for typed responsive image metadata and future per-capability overrides. Artwork remains static across selections.
+
+The interactive boundary reuses shared Tab keyboard behavior and finite Reveal. Server/no-JS output keeps all content readable; enhancement hides inactive panels accessibly. Touch selection, roving Up/Down, Home/End, panel/link Tab stops, reduced motion and static artwork are covered. The shared in-page link was corrected to synchronize router history while focusing the fragment target; an actual Back-navigation reproduction now passes. This supersedes its earlier native-only implementation.
+
+## Refinement verification
+
+- Tooling: final lint, strict typecheck and optimized build passed, exit 0; formatting passed after final documentation. No lint warnings.
+- Section browser suite passed all eleven cases, plus a focused twelfth hover/focus state check: source hash and transparent variant dimensions; default/all five states and thirteen destinations; anchor/keyboard/focus/Back; 320�1920px plus resize-back; 200% text at four widths; contrast/reduced motion; complete no-JS content; touch; throttled image loading; three screenshots/artwork absence; production isolation.
+- Regression checks passed: hero 10 cases, shell/UI 16, design system 10 widths/66 pair inspection/3 actual fonts, CPU motion 3 and legacy motion browser 10. The two known prohibited mineral text pairings remain restricted and unused here.
+- Measured semantic contrast: heading/link text 16.83:1, descriptions 13.16:1, selected selector/primary CTA 6.52:1. Forest context surface keeps artwork out of the text contrast calculation. Shared UI regression covers focus/hover/pressed states.
+- Throttled development sample: 6x CPU, 150ms latency, 1.6Mbps download; 390px viewport selected the 480px artwork, 22,760 transferred bytes including headers. Final observed artwork request 3.211s, CLS 0, no canvas/WebGL. This is an emulated development observation, not a production CWV or physical-device claim.
+- Final rebuilt production recheck passed: root 200 with one main and no homepage sections; all 21 preview/unfinished routes 404, all four WebP variants 200. Evidence: docs/qa/phase-05b-refinement/production.json.
+
+Evidence: docs/qa/phase-05b-refinement, including desktop/tablet/mobile captures and JSON. All three layouts visually inspected. Initial native-anchor history issue was corrected in the shared helper; no test expectation was relaxed. Original prior-phase work remains preserved and uncommitted. Latest checkpoint remains e199623 (Phase 05A).
+
+Remaining review: owner visual/interaction review. Hero artwork remains its previously approved working placeholder. Service/contact publication, further homepage content, final artwork variants and deployment remain gated. No commit, push or deployment.
+
+---
+
+# Historical Phase 05B initial directory handoff
+
+**Current phase:** 05B — Homepage Expertise Section
+**Current state:** Ready for review
+**Owner authorization:** Phase 05A working composition approved, final artwork pending. Phase 05B section copy and implementation approved for development preview. No subsequent sections, push or deployment.
+
+## Checkpoints
+
+Phases 01–03 verified: `0b5f455`, `9f77b90`, `b07d175`. Fresh Phase 05A lint, strict typecheck, formatting, optimized build and all ten browser cases passed before local checkpoint `e199623` — `feat: implement Phase 05A homepage hero composition` in `D:/company/cubixbyte`. Latest throttled development recheck recorded LCP 1.480s and CLS 0.014. This is a development observation, not production certification.
+
+The checkpoint includes the hero and its required shared Motion foundation. The package/lockfile index was limited to Motion and the hero QA command; existing GSAP/Three/prototype scripts, 3D source, assets and Phase 04 capture evidence were left uncommitted in the working tree. Existing Phase 04 work is preserved, not implicitly approved.
+
+## Phase 05B implementation
+
+- Server-owned ServicesPreview follows the preserved hero in development-only HomePreview; route remains composition-only and production stays the technical scaffold.
+- All five category labels and thirteen names/canonical destinations come from the existing centralized navigation/sitemap. New typed content contains only the approved headline, descriptions, CTA and stable section ID.
+- Forest ThemeScope, shared Container/TextLink, semantic typography/color/spacing tokens and finite Reveal primitives. Large editorial headline, asymmetric category/service columns, thin dividers and visible descriptions/links; no cards, badges, numbering or disclosures.
+- An optional decorative ReactNode visual slot reserves desktop composition space without creating artwork or requiring an asset. Empty mobile slot collapses. No new graphics, dependencies, videos or WebGL.
+- Hero wording and layout are preserved. Its secondary CTA now uses the shared native InPageLink to `#expertise`, providing browser focus, history and scrolling below the sticky header. No custom scrolling logic.
+- Service/CTA destinations retain development inspectors until published pages exist. No unfinished route is enabled and no consultation action is simulated.
+
+## Phase 05B actual verification
+
+| Check                 | Actual result                                                                                                                                                                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run qa:phase05b` | Passed all 8 cases in Edge 159.0.4402.78; exact approved text, 13 service entries/canonicals, 5 categories, one main/h1 and no extra section.                                                                                                                 |
+| Responsive/resizing   | 320, 360, 390, 480, 640, 768, 1023, 1024, 1280, 1440, 1920px plus resize-back checks; no horizontal overflow, all service names visible, all link targets at least 44px tall.                                                                                 |
+| Keyboard              | Native hero anchor moves focus to section below sticky header; Tab follows all 13 service links then CTA. Inspector destinations and browser return passed. Visible 2px focus outline retained.                                                               |
+| Text enlargement      | 200% at 320, 390, 768 and 1440px; no overflow or lost names/actions.                                                                                                                                                                                          |
+| Contrast              | Directory heading/link text 16.83:1; descriptions 13.16:1; primary CTA 6.52:1; focus ring on forest 9.75:1. Existing shared hover/focus and primary states covered by UI regression. No restricted palette pairing used.                                      |
+| Reduced/static        | Reduced and live preference changes, no-JavaScript layout/anchor, no new canvas/video/graphics all passed.                                                                                                                                                    |
+| Hero regression       | Updated `npm run qa:phase05a` passed all 10 cases with the intended new anchor. Original hero copy and art composition retained. Evidence goes to phase-05b/hero-regression, preserving original Phase 05A captures.                                          |
+| Existing regressions  | `qa:phase03` passed all 16; `qa:design-system` passed its 10 widths, 66 pair inspection and 3 actual fonts (two known prohibited mineral pairings remain restricted); `test:motion` passed all 3; `qa:phase04` passed all 10 browser cases on isolated rerun. |
+| Tooling               | `npm run lint`, `npm run typecheck`, `npm run format:check` and optimized `npm run build` passed, exit 0; lint has zero warnings.                                                                                                                             |
+
+Final rebuilt production HTTP recheck passed: root 200, one main, no hero/expertise/public navigation; all 21 guarded preview and unfinished index/contact/service requests return 404. Evidence: [production results](qa/phase-05b/production.json). Git whitespace check passed.
+
+The first legacy Phase 04 run timed out waiting 5s for opt-in canvas creation during concurrent browser testing. An isolated rerun passed the full suite without source changes. The QA script's typed-data import emits Node's informational module-type detection warning; application lint/typecheck have no warnings/errors. No project-wide module-mode change was introduced just for the test harness.
+
+Development throttling in the updated hero suite (6x CPU, 1.6Mbps, 150ms latency) recorded FCP/LCP 2.528s and CLS 0.014, zero WebGL/canvas. This was a concurrent development test run, not a production benchmark or comparative performance claim. Physical-device, Safari/Firefox and full assistive-technology certification remain outside this browser sample.
+
+Evidence: [results](qa/phase-05b/results.json), [hero-to-expertise composition](qa/phase-05b/desktop-composition.png), [desktop directory](qa/phase-05b/desktop-expertise.png), [tablet](qa/phase-05b/tablet-expertise.png), [complete mobile directory](qa/phase-05b/mobile-expertise.png), [hero regression](qa/phase-05b/hero-regression/results.json). Desktop and complete mobile screenshots visually inspected.
+
+Phase 05B remains uncommitted. Review is for expertise art direction/layout and content presentation; no subsequent section, push or deployment. Hero artwork remains a working placeholder.
+
+---
+
+# Historical Phase 05A handoff
+
+**Recorded phase:** 05A — Homepage Hero Composition
 **Current state:** Ready for review
 **Owner authorization:** Phase 05A development composition only. No publication, commit, push or deployment.
 
@@ -189,3 +267,16 @@ Phase 03 is verified and Ready for review. Owner review of Phase 03 is required.
 ## Phase 03 refinement and owner checkpoint authorization
 
 Owner requested three balanced desktop service columns and explicitly authorized the Phase 03 checkpoint. Presentation uses a stable contiguous partition of the existing group data, weighted by service rows and heading space; no route, category, label or link data changed. The resulting columns contain Engineering; Intelligence + Design; Growth + Delivery. Full 16-case browser suite including three-column assertions, lint, strict typecheck and build passed. Phase 03 is checkpointed before Phase 04 begins.
+
+## Layout padding adjustment (owner request — Ready for review)
+
+- Updated global side-padding tokens in `src/styles/tokens.css`:
+  - `--layout-padding-mobile`: `1.25rem` (`20px`) -> `var(--spacing-4)` (`1rem` / `16px`)
+  - `--layout-padding-tablet`: `var(--spacing-8)` (`32px`) -> `var(--spacing-6)` (`1.5rem` / `24px`)
+  - `--layout-padding-desktop`: `var(--spacing-16)` (`64px`) -> `var(--spacing-8)` (`2rem` / `32px`)
+- `--layout-max` remains `var(--breakpoint-2xl)` (`90rem` / `1440px`).
+- Applies globally via shared `Container`, `SiteHeader`, `SiteFooter`, hero artwork offsets, mega menu inset/width, and skip link.
+- Checks run: `npm run lint` (passed, 0 warnings), `npm run typecheck` (passed), `npx prettier --check src/styles/tokens.css` (passed), and Playwright computed-style/overflow check on `/dev/home` at 320, 390, 768, 1024, 1440, 1920px (passed, no horizontal overflow; observed `--layout-padding` and hero/services container padding `16px` / `24px` / `32px`).
+- Skipped checks: full `npm run build`, `npm run format:check`, `qa:design-system`, `qa:phase03`, `qa:phase05a`/`05b` (not re-run to avoid overwriting existing QA artifacts and because `verify-phase05a.mjs` expects 1 section on `/dev/home`). Status: Ready for review; uncommitted.
+
+Workspace preservation note: shared layout-padding tokens changed during this session independently of the refinement edits. Those current values were preserved. Their file timestamp precedes the final optimized build; final section screenshots and responsive checks use the current token values. No local token rollback or new duplicated spacing scale was introduced.

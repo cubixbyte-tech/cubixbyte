@@ -67,3 +67,7 @@ npm run assets:signature
 The last commands record the focused demonstration and regenerate original posters from guarded `/dev/visual-capture`. Video recording uses Playwright's FFmpeg helper (`npx playwright install ffmpeg`). Both new routes must return 404 in production. See [motion API and ownership](docs/MOTION_DESIGN_SYSTEM.md) and [review evidence](docs/qa/phase-04/README.md). No production homepage is implemented.
 
 Phase 05A hero review: run `npm run dev` and open `/dev/home`. The exact-copy hero and replaceable static artwork are development-only; production remains the technical scaffold. `npm run qa:phase05a` expects development on port 3102 and production on port 3100 (override QA_BASE_URL / QA_PRODUCTION_URL as needed).
+
+Phase 05B: the same development preview now composes the expertise directory after the hero. `#expertise` is the native in-page target; `npm run qa:phase05b` verifies the exact section copy, existing thirteen service destinations and accessible responsive behavior. Production publication remains disabled.
+
+Phase 05B creative refinement uses the supplied static sculpture with accessible capability tabs. `npm run assets:expertise` regenerates transparent WebP sizes from the preserved original PNG. The generated manifest feeds typed asset configuration. `npm run qa:phase05b` captures refinement evidence under docs/qa/phase-05b-refinement; QA_FILTER / QA_OUTPUT support focused checks without overwriting full-suite evidence.

@@ -151,3 +151,33 @@ Client navigation testing found an existing Reveal teardown error: animation con
 All ten browser cases passed: eleven widths 320–1920px; 200% text enlargement at four widths; actual font rendering; keyboard/focus; contrast minimum 5.37:1 for primary text and 5.83:1 across decorative headline surfaces; absent artwork; reduced motion; no-JS; production isolation. A cold-cache 6x CPU/1.6Mbps development observation recorded FCP/LCP 1.112s, CLS 0.014 and zero WebGL. This is not production performance certification. Evidence is under `docs/qa/phase-05a/`.
 
 Phase 05A is Ready for review, not approved. No subsequent sections, checkpoint, push or deployment. Existing Phase 04 changes remain uncommitted and preserved.
+
+## Phase 05B — Expertise directory and Phase 05A checkpoint
+
+Owner approved Phase 05A as a working composition, not final artwork, and authorized its local checkpoint. Prior commits 0b5f455/9f77b90/b07d175 verified; fresh Phase 05A lint, strict typecheck, formatting, build and ten browser cases passed. Created e199623 locally, including required shared Motion dependencies. The index package/lockfile excludes the existing prototype-only GSAP/Three/development additions; uncommitted Phase 04 graphics, capture assets, scripts and route work are preserved. No new Phase 04 approval is inferred.
+
+The approved five descriptions, headline and CTA are centralized in typed home content keyed by existing ServiceCategoryId. ServicesPreview consumes navigation(mode).groups, the same resolver used by header/mobile/footer, retaining all thirteen exact names and canonical destinations. No new service inventory, URL construction or destination activation. The existing inspector remains the safe development link destination.
+
+The new section uses the existing dark ThemeScope and semantic foreground/muted/border/primary tokens, Container and TextLink. Asymmetric editorial rows keep category descriptions and service lists visible, with no cards or mandatory interaction. The optional decorative visual slot reserves desktop space while collapsing empty mobile space; no artwork is created. Existing finite Reveal owns transform/opacity only; static and reduced-motion content remains complete.
+
+Hero copy, typography and artwork composition remain unchanged. Its secondary action now targets the centralized expertise anchor as explicitly requested. Testing showed NextLink scrolled but did not focus the fragment target, so a native InPageLink was added to the existing link primitive module. It reuses the same link styles and browser focus/history/native scrolling; no duplicated scrolling logic or client effect. The focusable section has token-driven sticky-header scroll margin.
+
+Phase 05B verification results are recorded in PROJECT_STATUS.md and docs/qa/phase-05b. Phase 05B is not committed; no subsequent sections, push or deployment.
+
+Phase 05B final verification: Ready for review. Lint, strict typecheck, formatting and optimized build passed. Eight section cases, ten hero cases, sixteen shell/UI cases, foundation regression, three CPU motion cases and ten legacy motion browser cases passed. Legacy WebGL startup timed out during the first concurrent run; a full isolated rerun passed without code changes. Rebuilt production root remains technical (200, one main); all 21 guarded/unpublished requests return 404. Contrast and responsive/accessibility details and screenshots are recorded in PROJECT_STATUS.md. No Phase 05B commit, push, deployment or subsequent section.
+
+## Phase 05B creative refinement
+
+Owner approved the attached concept and actual jade/porcelain PNG. Replace the plain directory with the requested spatial interface, preserving ServicesPreview's guard, the hero and composition-only route. Do not ship the concept screenshot or reproduce its logo inside the section.
+
+Selectors reuse shared Radix Tabs and Button, retaining one keyboard/touch state source. Contextual headlines are exact owner copy; descriptions, category titles, service names and URLs remain in their existing typed sources. The client experience receives server-rendered content nodes. No-JS content remains fully visible; hydration reveals only the selected panel. Existing Reveal owns finite opacity/transform; artwork is static.
+
+Preserve original PNG byte-for-byte under assets/originals. Existing sharp tooling resizes/encodes transparent WebP at 480/768/1024/1312px without generation, tracing or recreation. The manifest feeds typed configuration once; optional capability overrides support future approved assets. Native responsive img/srcset intentionally serves already optimized files with exact width descriptors; one documented lint exemption avoids a second optimizer. No new dependencies, videos or WebGL.
+
+Reference composition is adopted with selectors left, sculpture center and contextual content right. Forest behind text prevents illustration colors reducing contrast. Tablet/mobile reorganize the regions rather than shrinking the desktop overlay. No additional section/content.
+
+Actual keyboard/back testing exposed a native-fragment/router-history mismatch: the homepage URL could return with inspector content. The existing InPageLink now uses NextLink navigation with onNavigate target focus, retaining normal browser scrolling and no-JS anchor behavior. The same keyboard/back case passes after this shared correction; no custom scroll driver.
+
+Actual verification and review evidence follow in PROJECT_STATUS.md and docs/qa/phase-05b-refinement. No commit, push or deployment.
+
+Refinement final result: Ready for review. All eleven section browser cases and an additional actual hover/focus state check passed; hero (10), shell/UI (16), foundation regression, CPU motion (3) and legacy motion browser (10) passed. Lint, strict typecheck, formatting and optimized build passed. Actual original/derivative metadata, contrast, responsive, reduced/no-JS, touch and throttling evidence is in docs/qa/phase-05b-refinement. Final production retains one technical main and returns 404 for all 21 preview/unfinished requests; four optimized images load 200. No new dependencies or later sections; no commit/push/deployment.

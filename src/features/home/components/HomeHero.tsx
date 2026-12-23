@@ -1,5 +1,5 @@
 import { Container } from "@/components/shared/Container";
-import { TextLink } from "@/components/ui/link";
+import { TextLink, InPageLink } from "@/components/ui/link";
 import { Icon } from "@/components/ui/icon";
 import { ArrowUpRight } from "lucide-react";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -20,8 +20,7 @@ export function HomeHero({
 }) {
   const preview = mode === "preview" && process.env.NODE_ENV === "development";
   if (content.status !== "approved" && !preview) return null;
-  const primary = navEntry(content.primary.routeId, mode),
-    secondary = navEntry(content.secondary.routeId, mode);
+  const primary = navEntry(content.primary.routeId, mode);
   return (
     <section
       className={styles.hero}
@@ -51,15 +50,12 @@ export function HomeHero({
                 <Icon icon={ArrowUpRight} size="sm" />
               </TextLink>
             )}
-            {secondary && (
-              <TextLink
-                href={secondary.href}
-                prefetch={false}
-                className={styles.secondaryAction}
-              >
-                {content.secondary.label}
-              </TextLink>
-            )}
+            <InPageLink
+              href={`#${content.secondary.anchor}`}
+              className={styles.secondaryAction}
+            >
+              {content.secondary.label}
+            </InPageLink>
           </div>
         </div>
         <div

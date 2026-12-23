@@ -136,3 +136,16 @@ Motion owns DOM opacity/translation/clipping. GSAP owns model progression and na
 Route metadata may supply a typed previewPath; the shared navigation resolver uses it only in development preview mode. Unavailable destinations continue to use the existing status inspector. Canonical URLs and publication/readiness requirements are unchanged. Content preview status is additionally enforced by HomeHero itself. No final artwork or production content is implied by a successful build.
 
 Only decorative artwork enters the existing small motion client boundary; text/actions are server-rendered. The hero does not import graphics, GSAP, Three or initialize canvas. See CONTENT_REGISTRY.md and COMPONENT_REGISTRY.md for exact content and APIs.
+
+## 10. Phase 05B directory ownership
+
+ServicesPreview is a server section in `features/home/components/`, consuming typed home descriptions and shared navigation groups. It owns only its editorial composition CSS and optional decorative visual slot; it does not own copies of service names, category labels or URLs. ThemeScope supplies existing forest semantics to shared primitives. HomePreview composes Hero followed by ServicesPreview; the guarded route remains unchanged.
+
+The hero and expertise section share HOME_EXPERTISE_ID in typed content. Native InPageLink in the existing UI link module reuses link styling while preserving browser anchor focus/history and scrolling. The target supplies token-based scroll margin and a programmatically focusable section. No custom scroll observer/handler, new dependency or graphics import is introduced. Production content/readiness gates remain unchanged.
+
+
+## 11. Phase 05B spatial refinement ownership
+
+ServicesPreview keeps server publication/navigation resolution. CapabilityExperience owns only controlled tab state, receiving server-rendered CapabilityContent nodes and shared groups. CapabilityNavigation composes existing Tabs and Button. CapabilityArtwork renders one dimensioned static responsive image using the generated manifest through config/assets.ts. No service inventory or URL logic is duplicated.
+
+Original artwork lives in assets/originals; scripts/optimize-expertise-artwork.mjs encodes public/images/expertise variants and one manifest. No artwork rendering engine is imported. No-JS SSR exposes all panels; enhancement hides inactive content accessibly. InPageLink is a small client helper for router-synchronized fragment focus, normal scrolling and server anchor fallback. Homepage route and hero remain composition-only and unchanged respectively.
