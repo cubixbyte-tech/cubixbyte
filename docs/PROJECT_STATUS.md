@@ -1,5 +1,41 @@
 # CubixByte — Project Status
 
+**Current phase:** Phase 05C - Business Objectives Explorer
+**Current state:** Owner approved; local checkpoint and GitHub push authorized
+**Authorization:** Hero refinement approved; local checkpoint created before Phase 05C. Phase 05C checkpoint and push to the specified GitHub repository are now authorized. No SelectedWork or deployment.
+
+## Checkpoint and deferred work
+
+Hero refinement checkpoint: cc1a8a0 - feat: refine approved homepage hero scene, created locally in D:/company/cubixbyte before section edits. Prior checkpoint 1255055 contains approved expertise. Hero assets/copy and expertise layout are preserved. A concurrent hero.module.css edit appeared independently during verification; it was left intact and uncommitted, was present before the final optimized build, and was included in the final functional hero recheck without performance measurement.
+
+Observed development LCP 4.50s is explicitly DEFERRED PERFORMANCE OPTIMIZATION. No new performance investigation or throttled run was performed in Phase 05C. Hero regression's cold-cache timing case was skipped with a recorded reason; expertise timing case was excluded using its functional filter. Previous measurements remain historical evidence only.
+
+## Phase 05C implementation
+
+- Dedicated server BusinessObjectives section immediately after ServicesPreview; HomePreview remains composition-only with exactly three approved section roots. Public root remains the technical scaffold.
+- Central src/content/business-objectives.ts contains all exact approved copy, stable typed IDs and ordered ServiceId relationships. Existing navigation resolver supplies names, canonicals and readiness; no service URL/name inventory duplicated.
+- Ivory heading/intro, distinctive mineral workspace silhouette, clustered radio choices on the left, original connected modular SVG in the center, recommendation and service links on the right. Responsive tablet and mobile compositions use shared layout/token foundations.
+- Shared Radix RadioGroup and Button own interaction. Default Launch a digital product; checked state, visible check/focus, arrows, wrapping, Home/Space, touch and named recommendation focus are supported. All five recommendations stay readable in no-JavaScript SSR.
+- SVG uses only existing icons and small geometry; selected paths use finite token transitions. Existing Reveal and reduced-motion policy handle content. No new image asset, library, video, WebGL or continuous animation.
+- Shared Button/TextLink contrast treatment centralizes forest actions using foreground/background semantics. Required selector boundaries use control-border; service text uses foreground, avoiding prohibited jade text on mineral. RadioGroupItem supports custom asChild children while retaining default circle behavior.
+- Shared useProgressiveSelection owns the already-existing state/enhancement pattern for both capability and objective explorers. Existing expertise styling/copy remain unchanged. This milestone does not edit hero components/content; the concurrent hero CSS change is preserved separately as noted above.
+- Discuss this objective resolves the guarded contact inspector and carries the selected data-objective-id for future integration. It submits/stores nothing and displays no fake success. All unfinished destinations remain unpublished.
+
+## Actual functional verification
+
+- npm run qa:phase05c passed all 9 cases in Edge 159.0.4402.78: exact five states/relationships, ordering after expertise/no later section, canonical/contact guards, keyboard/focus, resizing, 200% text, contrast, reduced/static/no-JS, touch and screenshots/production isolation. No unhandled browser page errors.
+- Eleven widths from 320 to 1920px, all five objective states at each width plus resize-back checks; no horizontal overflow. Targets at least 44px high. Text enlargement 200% passed at 320, 390, 768 and 1440px.
+- Measured text contrast: selected choice/CTA 13.96:1; foreground headings/links on mineral 11.76:1; description 4.93:1. Required control and focus boundaries passed the 3:1 checks. No prohibited pairing used.
+- Existing functional hero regression passed 9 cases with its single performance case explicitly skipped. Expertise passed 11 functional cases with its single timing case excluded. Shell/UI passed 16 functional cases; foundation regression passed 10 viewports, 66 color-pair inspections and 3 rendered font families (two existing prohibited palette pairings remain restricted and unused). CPU motion tests passed all 3. Lint, strict typecheck, formatting and optimized build passed, exit 0; zero lint warnings. Final rebuilt production recheck passed: root 200 with one main and no homepage marketing/navigation; all 21 guarded preview and unfinished route requests 404.
+
+Evidence: docs/qa/phase-05c contains desktop/tablet/mobile screenshots and JSON, including separate functional hero/expertise regression reports. Desktop/mobile captures visually inspected. No additional performance metrics were collected.
+
+Phase 05C remains uncommitted for owner review. Existing unrelated Phase 04 work is preserved. No SelectedWork, subsequent homepage section, push or deployment.
+
+---
+
+# Historical hero refinement handoff
+
 **Current phase:** Phase 05A - Hero Creative Refinement
 **Current state:** Ready for review
 **Authorization:** Phase 05B approved; checkpoint created before hero changes. Supplied architectural scene approved for the hero refinement. No later sections, push or deployment.
@@ -314,6 +350,26 @@ Owner requested three balanced desktop service columns and explicitly authorized
 - Checks run: `npm run lint` (passed, 0 warnings), `npm run typecheck` (passed), `npx prettier --check src/styles/tokens.css` (passed), and Playwright computed-style/overflow check on `/dev/home` at 320, 390, 768, 1024, 1440, 1920px (passed, no horizontal overflow; observed `--layout-padding` and hero/services container padding `16px` / `24px` / `32px`).
 - Skipped checks: full `npm run build`, `npm run format:check`, `qa:design-system`, `qa:phase03`, `qa:phase05a`/`05b` (not re-run to avoid overwriting existing QA artifacts and because `verify-phase05a.mjs` expects 1 section on `/dev/home`). Status: Ready for review; uncommitted.
 
+## Hero above-the-fold framing fix (owner request — Ready for review)
+
+- Root cause in `src/features/home/components/hero.module.css`: `padding-block-start: 44vw` on `.composition` scaled with viewport width instead of height, pushing the headline, CTAs, and supporting text below the fold on desktop/laptop viewports (`1280×720`, `1366×768`, `1440×810`, `1440×900`, `1536×864`, `1920×1080`).
+- Updated `src/features/home/components/hero.module.css`:
+  - `.artwork` at `md+`: `inset: 0; block-size: 100%;` so artwork stays bounded to the hero.
+  - `.artwork::after` at `md+`: subtle bottom fade (`transparent 42%` -> `35% --background` at `62%` -> `70% --background` at `78%` -> `var(--background) 96%`) balancing clear artwork with legible headline copy.
+  - `.composition` at `md`: replaced `padding-block-start: 44vw` with `padding-block-start: var(--spacing-8)`, `padding-block-end: var(--spacing-10)`, `gap: var(--spacing-6) var(--layout-gutter)`, and `min-block-size: calc(100svh - var(--header-mobile))`.
+  - `.composition` at `lg`: `gap: var(--spacing-6) var(--layout-gutter)`, `padding-block-end: var(--spacing-10)`, and `min-block-size: calc(100svh - var(--header-desktop))`.
+- No copy, typography token, or component JSX changes.
+- Checks run:
+  - Playwright geometry & screenshots on `/dev/home` at `390×844`, `768×1024`, `1024×768`, `1280×720`, `1366×768`, `1440×900`, `1536×864`, `1920×1080`: all `md+` viewports fit the full headline, CTAs, supporting copy, and hero within `100svh` (`heroBottom` within `1px` of viewport height); visually inspected captures at `390×844`, `768×1024`, `1024×768`, `1280×720`, `1440×900`, and `1920×1080`.
+  - Responsive overflow check (`320–1920px`) and `200%` text enlargement (`320`, `768`, `1440px`): passed, zero overflow, zero page errors.
+  - `npm run lint` (passed, 0 warnings), `npm run typecheck` (passed), `npx prettier --check src/features/home/components/hero.module.css` (passed).
+- Skipped checks: full `npm run build`, `qa:phase03`/`04`/`05a`/`05b`, and screen-reader/physical-device verification.
+- Note: on `390×844` mobile, headline/CTAs/copy all fit comfortably (`heroBottom = 846px`, `2px` past viewport). On `1280×720`, the upper edge of `Build better products.` overlaps the softened lower glass edge of the cube. Status: Ready for review; uncommitted.
+
 Workspace preservation note: shared layout-padding tokens changed during this session independently of the refinement edits. Those current values were preserved. Their file timestamp precedes the final optimized build; final section screenshots and responsive checks use the current token values. No local token rollback or new duplicated spacing scale was introduced.
 
 Hero refinement approved by owner for the next milestone. Development LCP 4.50s is deferred performance optimization; no additional performance investigation is authorized in Phase 05C.
+
+## Phase 05C checkpoint publication authorization
+
+Owner authorized committing Phase 05C and pushing master with all completed ancestor checkpoints to https://github.com/cubixbyte-tech/cubixbyte.git, without force. The checkpoint is scoped to approved objective/UI/shared-hook implementation, documentation and Phase 05C evidence. Concurrent hero CSS edits, unrelated Phase 04 prototype work/dependencies and regenerated earlier-phase captures remain uncommitted. No next development phase or deployment.

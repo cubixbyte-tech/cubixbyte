@@ -1,0 +1,473 @@
+{
+  "browser": "159.0.4402.78",
+  "checks": [
+    {
+      "name": "approved copy, five stable IDs and section follows expertise without later sections",
+      "pass": true
+    },
+    {
+      "name": "all five recommendations reuse canonical services and retain contact context safely",
+      "pass": true
+    },
+    {
+      "name": "radio keyboard selection, wrapping, visible focus and recommendation tab stop",
+      "pass": true
+    },
+    {
+      "name": "responsive mobile tablet desktop and resize-back across all objective states",
+      "pass": true
+    },
+    {
+      "name": "200% text enlargement preserves all goals, recommendations and action targets",
+      "pass": true
+    },
+    {
+      "name": "mineral foreground/control contrast plus actual focus and hover states",
+      "pass": true
+    },
+    {
+      "name": "reduced-motion live changes and complete static no-JavaScript recommendations",
+      "pass": true
+    },
+    {
+      "name": "touch selection works without mandatory hover",
+      "pass": true
+    },
+    {
+      "name": "desktop tablet mobile screenshots and production publication isolation",
+      "pass": true
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "controls": [
+        {
+          "left": 40,
+          "right": 280,
+          "height": 81
+        },
+        {
+          "left": 40,
+          "right": 280,
+          "height": 81
+        },
+        {
+          "left": 40,
+          "right": 280,
+          "height": 81
+        },
+        {
+          "left": 40,
+          "right": 280,
+          "height": 81
+        },
+        {
+          "left": 40,
+          "right": 280,
+          "height": 81
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "scroll": 360,
+      "controls": [
+        {
+          "left": 40,
+          "right": 320,
+          "height": 80
+        },
+        {
+          "left": 40,
+          "right": 320,
+          "height": 81
+        },
+        {
+          "left": 40,
+          "right": 320,
+          "height": 81
+        },
+        {
+          "left": 40,
+          "right": 320,
+          "height": 81
+        },
+        {
+          "left": 40,
+          "right": 320,
+          "height": 81
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "controls": [
+        {
+          "left": 40,
+          "right": 350,
+          "height": 80
+        },
+        {
+          "left": 40,
+          "right": 350,
+          "height": 81
+        },
+        {
+          "left": 40,
+          "right": 350,
+          "height": 81
+        },
+        {
+          "left": 40,
+          "right": 350,
+          "height": 80
+        },
+        {
+          "left": 40,
+          "right": 350,
+          "height": 81
+        }
+      ]
+    },
+    {
+      "width": 480,
+      "scroll": 480,
+      "controls": [
+        {
+          "left": 40,
+          "right": 440,
+          "height": 80
+        },
+        {
+          "left": 40,
+          "right": 440,
+          "height": 80
+        },
+        {
+          "left": 40,
+          "right": 440,
+          "height": 80
+        },
+        {
+          "left": 40,
+          "right": 440,
+          "height": 80
+        },
+        {
+          "left": 40,
+          "right": 440,
+          "height": 80
+        }
+      ]
+    },
+    {
+      "width": 640,
+      "scroll": 640,
+      "controls": [
+        {
+          "left": 40,
+          "right": 600,
+          "height": 80
+        },
+        {
+          "left": 40,
+          "right": 600,
+          "height": 80
+        },
+        {
+          "left": 40,
+          "right": 600,
+          "height": 80
+        },
+        {
+          "left": 40,
+          "right": 600,
+          "height": 80
+        },
+        {
+          "left": 40,
+          "right": 600,
+          "height": 80
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "controls": [
+        {
+          "left": 48,
+          "right": 280,
+          "height": 84.59375
+        },
+        {
+          "left": 296,
+          "right": 528,
+          "height": 84.59375
+        },
+        {
+          "left": 48,
+          "right": 280,
+          "height": 108.890625
+        },
+        {
+          "left": 296,
+          "right": 528,
+          "height": 108.890625
+        },
+        {
+          "left": 48,
+          "right": 528,
+          "height": 80
+        }
+      ]
+    },
+    {
+      "width": 1023,
+      "scroll": 1023,
+      "controls": [
+        {
+          "left": 48,
+          "right": 375.625,
+          "height": 87
+        },
+        {
+          "left": 391.625,
+          "right": 719.25,
+          "height": 87
+        },
+        {
+          "left": 48,
+          "right": 375.625,
+          "height": 87
+        },
+        {
+          "left": 391.625,
+          "right": 719.25,
+          "height": 87
+        },
+        {
+          "left": 48,
+          "right": 719.25,
+          "height": 80
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "controls": [
+        {
+          "left": 64,
+          "right": 232.65625,
+          "height": 112.546875
+        },
+        {
+          "left": 248.65625,
+          "right": 417.328125,
+          "height": 112.546875
+        },
+        {
+          "left": 64,
+          "right": 232.65625,
+          "height": 138.0625
+        },
+        {
+          "left": 248.65625,
+          "right": 417.328125,
+          "height": 138.0625
+        },
+        {
+          "left": 64,
+          "right": 417.328125,
+          "height": 96
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "scroll": 1280,
+      "controls": [
+        {
+          "left": 64,
+          "right": 286,
+          "height": 116.203125
+        },
+        {
+          "left": 302,
+          "right": 524,
+          "height": 116.203125
+        },
+        {
+          "left": 64,
+          "right": 286,
+          "height": 116.203125
+        },
+        {
+          "left": 302,
+          "right": 524,
+          "height": 116.203125
+        },
+        {
+          "left": 64,
+          "right": 524,
+          "height": 96
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "controls": [
+        {
+          "left": 64,
+          "right": 319.328125,
+          "height": 96
+        },
+        {
+          "left": 335.328125,
+          "right": 590.65625,
+          "height": 96
+        },
+        {
+          "left": 64,
+          "right": 319.328125,
+          "height": 118.5
+        },
+        {
+          "left": 335.328125,
+          "right": 590.65625,
+          "height": 118.5
+        },
+        {
+          "left": 64,
+          "right": 590.65625,
+          "height": 96
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "controls": [
+        {
+          "left": 304,
+          "right": 559.328125,
+          "height": 96
+        },
+        {
+          "left": 575.328125,
+          "right": 830.65625,
+          "height": 96
+        },
+        {
+          "left": 304,
+          "right": 559.328125,
+          "height": 118.5
+        },
+        {
+          "left": 575.328125,
+          "right": 830.65625,
+          "height": 118.5
+        },
+        {
+          "left": 304,
+          "right": 830.65625,
+          "height": 96
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "controls": [
+        {
+          "left": 40,
+          "right": 350,
+          "height": 80
+        },
+        {
+          "left": 40,
+          "right": 350,
+          "height": 81
+        },
+        {
+          "left": 40,
+          "right": 350,
+          "height": 81
+        },
+        {
+          "left": 40,
+          "right": 350,
+          "height": 80
+        },
+        {
+          "left": 40,
+          "right": 350,
+          "height": 81
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "controls": [
+        {
+          "left": 64,
+          "right": 319.328125,
+          "height": 96
+        },
+        {
+          "left": 335.328125,
+          "right": 590.65625,
+          "height": 96
+        },
+        {
+          "left": 64,
+          "right": 319.328125,
+          "height": 118.5
+        },
+        {
+          "left": 335.328125,
+          "right": 590.65625,
+          "height": 118.5
+        },
+        {
+          "left": 64,
+          "right": 590.65625,
+          "height": 96
+        }
+      ]
+    }
+  ],
+  "contrast": [
+    {
+      "text": "Launch a digital product",
+      "ratio": 13.956048528416622
+    },
+    {
+      "text": "Modernize existing systems",
+      "ratio": 11.760638425682997
+    },
+    {
+      "text": "From idea to digital product.",
+      "ratio": 11.760638425682997
+    },
+    {
+      "text": "Shape your concept, validate the experience and build the technology behind it.",
+      "ratio": 4.928918161616392
+    },
+    {
+      "text": "UI/UX Design",
+      "ratio": 11.760638425682997
+    },
+    {
+      "text": "Discuss this objective",
+      "ratio": 13.956048528416622
+    }
+  ],
+  "performance": "Deferred by owner; no performance investigation run"
+}

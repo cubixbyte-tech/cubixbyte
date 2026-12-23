@@ -1,0 +1,234 @@
+@reference "../../../../styles/globals.css";
+.section {
+  background: var(--background);
+  color: var(--foreground);
+  padding-block: var(--layout-section);
+}
+.header {
+  display: grid;
+  gap: var(--spacing-8);
+  margin-block-end: var(--spacing-12);
+  align-items: center;
+}
+.header h2 {
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  font-weight: var(--text-h1--font-weight);
+  letter-spacing: var(--tracking-display);
+}
+.header h2 span {
+  display: block;
+}
+.header > p {
+  font-size: var(--text-h4);
+  line-height: var(--text-h4--line-height);
+  padding-inline-start: var(--spacing-6);
+  border-inline-start: var(--border-emphasis) solid var(--border);
+}
+.workspace {
+  position: relative;
+  isolation: isolate;
+  padding: var(--spacing-8) var(--spacing-6);
+  background: var(--surface-muted);
+  border-radius: var(--radius-2xl);
+}
+.silhouette {
+  display: none;
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: var(--surface-muted);
+  z-index: var(--z-base);
+  pointer-events: none;
+}
+.explorer {
+  position: relative;
+  z-index: var(--z-scene);
+  display: grid;
+  gap: var(--spacing-8);
+  align-items: center;
+}
+.choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-4);
+  min-inline-size: 0;
+}
+.choices .choice {
+  display: flex;
+  justify-content: space-between;
+  text-align: start;
+  gap: var(--spacing-2);
+  inline-size: 100%;
+  block-size: auto;
+  min-block-size: var(--spacing-20);
+  padding: var(--spacing-4);
+  border: var(--border-emphasis) solid var(--control-border);
+  border-radius: var(--radius-2xl);
+  font-size: var(--text-h5);
+  line-height: var(--text-h5--line-height);
+  font-weight: var(--font-weight-semibold);
+}
+.choices .choice[data-state="checked"] {
+  border-color: var(--foreground);
+}
+.selectedMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  inline-size: var(--spacing-6);
+  block-size: var(--spacing-6);
+  border-radius: var(--radius-full);
+  background: var(--background);
+  color: var(--foreground);
+  visibility: hidden;
+}
+.choice[data-state="checked"] .selectedMark {
+  visibility: visible;
+}
+.recommendations {
+  min-inline-size: 0;
+}
+.recommendation[hidden] {
+  display: none;
+}
+.recommendation h3 {
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  font-weight: var(--text-h2--font-weight);
+}
+.description {
+  margin-block-start: var(--spacing-6);
+  color: var(--muted-foreground);
+  font-size: var(--text-body-lg);
+  line-height: var(--text-body-lg--line-height);
+}
+.services {
+  list-style: none;
+  padding: 0;
+  margin: var(--spacing-6) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2) var(--spacing-6);
+}
+.services a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--control-md);
+}
+.action {
+  margin-block-start: var(--spacing-8);
+}
+.action a {
+  justify-content: space-between;
+  gap: var(--spacing-6);
+}
+.workspace[data-enhanced="false"] .recommendation {
+  padding-block: var(--spacing-8);
+  border-block-start: var(--border-hairline) solid var(--control-border);
+}
+.pathway {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: var(--spacing-40);
+  block-size: auto;
+  justify-self: center;
+}
+.connection {
+  fill: none;
+  stroke: var(--control-border);
+  stroke-width: var(--border-emphasis);
+}
+.highlight {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: var(--border-emphasis);
+  opacity: 0;
+  transition: opacity var(--motion-micro) var(--ease-standard);
+}
+.highlight[data-active="true"] {
+  opacity: 1;
+}
+.side {
+  fill: var(--border);
+}
+.edge {
+  fill: var(--surface-muted);
+  stroke: var(--border);
+  stroke-width: var(--border-hairline);
+}
+.face {
+  fill: var(--background);
+  transition: fill var(--motion-micro) var(--ease-standard);
+}
+.pathIcon {
+  color: var(--foreground);
+}
+[data-node-active="true"] .face {
+  fill: var(--primary);
+}
+[data-node-active="true"] .side {
+  fill: var(--foreground);
+}
+[data-node-active="true"] .edge {
+  fill: var(--primary-pressed);
+}
+[data-node-active="true"] .pathIcon {
+  color: var(--primary-foreground);
+}
+.pathway[data-reduced="true"] .highlight,
+.pathway[data-reduced="true"] .face {
+  transition: none;
+}
+@variant md {
+  .choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .choice:last-child {
+    grid-column: 1 / -1;
+  }
+  .explorer {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  }
+  .recommendations {
+    grid-column: 1 / -1;
+  }
+  .pathway {
+    max-inline-size: calc(var(--spacing-40) * 2);
+  }
+}
+@variant lg {
+  .header {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+    gap: var(--spacing-16);
+    margin-block-end: var(--spacing-12);
+  }
+  .workspace {
+    background: transparent;
+    padding: var(--spacing-20) var(--spacing-8) var(--spacing-16);
+    border-radius: 0;
+  }
+  .silhouette {
+    display: block;
+  }
+  .explorer {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 5fr);
+    gap: var(--spacing-6);
+    min-block-size: calc(var(--spacing-40) * 3);
+  }
+  .recommendations {
+    grid-column: auto;
+  }
+  .choices .choice {
+    min-block-size: var(--spacing-24);
+  }
+}
+
+.action a {
+  font-size: var(--text-body-lg);
+  min-block-size: var(--spacing-16);
+  inline-size: min(100%, calc(var(--spacing-40) * 2.5));
+  padding-inline: var(--spacing-8);
+}

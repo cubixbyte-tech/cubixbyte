@@ -9,17 +9,19 @@ export function TextLink({
   className,
   variant = "inline",
   size = "md",
+  tone = "primary",
   ...props
 }: ComponentProps<typeof NextLink> & {
   variant?: "inline" | "action";
   size?: VariantProps<typeof buttonVariants>["size"];
+  tone?: "primary" | "contrast";
 }) {
   return (
     <NextLink
       {...props}
       className={cn(
         variant === "action"
-          ? buttonVariants({ variant: "primary", size })
+          ? buttonVariants({ variant: tone, size })
           : styles.link,
         className,
       )}

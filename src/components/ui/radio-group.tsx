@@ -6,14 +6,19 @@ import styles from "./ui.module.css";
 export const RadioGroup = Primitive.Root;
 export function RadioGroupItem({
   className,
+  children,
   ...props
 }: ComponentProps<typeof Primitive.Item>) {
   return (
     <Primitive.Item
       {...props}
-      className={cn(styles.check, styles.radio, className)}
+      className={cn(
+        !props.asChild && styles.check,
+        !props.asChild && styles.radio,
+        className,
+      )}
     >
-      <Primitive.Indicator className={styles.radioIndicator} />
+      {children ?? <Primitive.Indicator className={styles.radioIndicator} />}
     </Primitive.Item>
   );
 }

@@ -84,3 +84,25 @@ Asset source: C:/Users/youna/Downloads/Emerald Core Cubical Network.png. Preserv
 The primary scene is server-discoverable via picture/srcset and matched media preloads, eager loading and high fetch priority. It does not enter a reveal wrapper. A restrained existing Reveal affects only supporting copy; headline, actions and scene stay static and complete without JavaScript. Existing reduced-motion behavior is preserved.
 
 CTA destinations are unchanged: consultation opens the guarded contact inspector, and expertise uses the existing accessible local anchor. Publication/readiness remain unchanged; the actual homepage composition stays development-only. The asset and composition are authorized for this review, not an instruction to publish unfinished pages.
+
+## business-objectives / Phase 05C
+
+Status: exact section copy, five goals and service relationships approved by the owner's Phase 05C request for development implementation. Canonical record: src/content/business-objectives.ts. The attached concept controls composition, not a license for extra visible labels. No extra marketing copy is introduced.
+
+Section brief: help a business decision-maker start from an intended outcome and discover relevant existing capabilities, then follow a clear consultation path. Business goal: informed, contextual enquiry intent without a fake submission or premature service-page publication.
+
+Headline: What are you looking to achieve? Supporting: Start with your business goal. We'll connect it with the right expertise. The headline is stored as two intentional visual lines while keeping one accessible sentence. Every recommendation uses the approved descriptions exactly from the canonical typed record. No result claims, proof metrics or customer evidence are added.
+
+| Stable objective ID | Approved selector            | Approved contextual headline            | Purpose                                                                   |
+| ------------------- | ---------------------------- | --------------------------------------- | ------------------------------------------------------------------------- |
+| launch-product      | Launch a digital product     | From idea to digital product.           | Connect concept/experience validation with product engineering.           |
+| modernize-systems   | Modernize existing systems   | Make your technology work better.       | Connect existing software improvement with infrastructure and consulting. |
+| automate-operations | Automate business operations | Less manual work. More meaningful work. | Connect workflow simplification with practical intelligent automation.    |
+| grow-presence       | Grow my digital presence     | Reach the right people.                 | Connect brand, visibility, acquisition and the web experience.            |
+| extend-team         | Extend my engineering team   | The expertise your team needs.          | Connect additional technical capability with delivery priorities.         |
+
+Descriptions and objective-to-service ID arrays are authored once in the typed configuration. Existing navEntry resolves labels, canonical URLs, readiness and preview destinations from the sitemap; there is no second service inventory. Approved relationships retain their requested order. The common CTA is Discuss this objective. It points to the existing contact route inspector, carries data-objective-id for future integration and neither submits nor persists an enquiry. Actual form integration remains deferred.
+
+The mineral workspace follows the approved silhouette and clustered selector / modular pathway / recommendation composition. Radio-group semantics fit exclusive goal choice; Launch a digital product defaults selected. Shared keyboard interaction, visible check and forest fill distinguish selection. Forest text and semantic control-border replace the reference's prohibited jade/mineral text and faint required boundaries. The Relevant expertise label visible only in the concept is omitted because the requested content already makes the service list clear.
+
+The connected pathway is lightweight original inline SVG with existing Code2/Layers3/Rocket icons; no external asset or 3D renderer. Active path opacity/fill changes and existing finite content reveal are suppressed for reduced motion. Tablet and mobile reorganize the workspace; no mandatory hover. All recommendations remain readable without JavaScript. Acceptance covers five states, exact relationships, safe navigation, keyboard/touch, reflow/enlargement, contrast, reduced/static layout and publication isolation. No SelectedWork or later section.

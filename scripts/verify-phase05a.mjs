@@ -20,8 +20,19 @@ const report = {
   layouts: [],
   contrast: [],
   performance: {},
+  skipped: [],
 };
 async function check(name, callback) {
+  if (
+    process.env.QA_SKIP_PERFORMANCE === "1" &&
+    /cold-cache|throttled/i.test(name)
+  ) {
+    report.skipped.push({
+      name,
+      reason: "Owner deferred performance optimization for Phase 05C",
+    });
+    return;
+  }
   await callback();
   report.checks.push({ name, pass: true });
   console.log("PASS", name);

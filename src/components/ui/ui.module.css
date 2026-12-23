@@ -396,3 +396,16 @@
   color: var(--muted-foreground);
   cursor: not-allowed;
 }
+
+/* High-contrast action on either section theme; values remain semantic. */
+.contrast {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground);
+}
+.contrast:hover:not(:disabled),
+.contrast:active:not(:disabled) {
+  background: var(--foreground);
+  color: var(--background);
+  text-decoration: underline;
+}

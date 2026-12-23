@@ -1,5 +1,6 @@
 "use client";
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { useProgressiveSelection } from "@/hooks/use-progressive-selection";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { Reveal } from "@/components/motion/Reveal";
@@ -8,7 +9,6 @@ import type { CapabilityArtworkConfig } from "@/config/assets";
 import { CapabilityNavigation } from "./CapabilityNavigation";
 import { CapabilityArtwork } from "./CapabilityArtwork";
 import styles from "./services-preview.module.css";
-const subscribe = () => () => {};
 /** Hydration progressively collapses the SSR directory into an accessible tabbed scene. */
 export function CapabilityExperience({
   id,
@@ -21,11 +21,8 @@ export function CapabilityExperience({
   panels: ReactNode[];
   artwork: CapabilityArtworkConfig;
 }) {
-  const [selected, setSelected] = useState(groups[0]?.id ?? "engineering");
-  const enhanced = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
+  const { selected, setSelected, enhanced } = useProgressiveSelection(
+    groups[0]?.id ?? "engineering",
   );
   const asset = artwork.byCapability?.[selected] ?? artwork.default;
   return (

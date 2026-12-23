@@ -6,6 +6,7 @@ export const buttonVariants = cva(styles.control, {
   variants: {
     variant: {
       primary: styles.primary,
+      contrast: styles.contrast,
       secondary: styles.secondary,
       outline: styles.outline,
       ghost: styles.ghost,

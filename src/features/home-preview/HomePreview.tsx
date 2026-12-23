@@ -1,3 +1,5 @@
+import { BusinessObjectives } from "@/features/home/components/business-objectives/BusinessObjectives";
+import { businessObjectivesContent } from "@/content/business-objectives";
 import { SiteShell } from "@/components/shell/SiteShell";
 import { HomeHero } from "@/features/home/components/HomeHero";
 import { homeHeroContent, servicesPreviewContent } from "@/content/home";
@@ -12,6 +14,7 @@ export function HomePreview() {
         mode="preview"
       />
       <ServicesPreview content={servicesPreviewContent} mode="preview" />
+      <BusinessObjectives content={businessObjectivesContent} mode="preview" />
     </SiteShell>
   );
 }

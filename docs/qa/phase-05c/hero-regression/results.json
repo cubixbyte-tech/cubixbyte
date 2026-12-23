@@ -1,0 +1,300 @@
+{
+  "browser": "159.0.4402.78",
+  "checks": [
+    {
+      "name": "exact owner hero copy, one main/h1, safe preview destinations",
+      "pass": true
+    },
+    {
+      "name": "responsive composition from 320 to 1920px",
+      "pass": true
+    },
+    {
+      "name": "200% text enlargement preserves content and actions",
+      "pass": true
+    },
+    {
+      "name": "actual Manrope and Inter glyph rendering",
+      "pass": true
+    },
+    {
+      "name": "keyboard skip, CTA order/focus, destination inspection and Home preview",
+      "pass": true
+    },
+    {
+      "name": "contrast across actual text and all decorative palette surfaces",
+      "pass": true
+    },
+    {
+      "name": "decorative artwork can be absent without changing text layout",
+      "pass": true
+    },
+    {
+      "name": "reduced-motion and no-JavaScript complete layout",
+      "pass": true
+    },
+    {
+      "name": "production isolation and unpublished destinations",
+      "pass": true
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "heroHeight": 764.75,
+      "titleSize": "48px",
+      "controls": [
+        {
+          "name": "Request a consultation",
+          "x": 16,
+          "right": 242.734375,
+          "height": 52
+        },
+        {
+          "name": "Explore our expertise",
+          "x": 16,
+          "right": 176.765625,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "scroll": 360,
+      "heroHeight": 790.75,
+      "titleSize": "48px",
+      "controls": [
+        {
+          "name": "Request a consultation",
+          "x": 16,
+          "right": 242.734375,
+          "height": 52
+        },
+        {
+          "name": "Explore our expertise",
+          "x": 16,
+          "right": 176.765625,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "heroHeight": 781.453125,
+      "titleSize": "48px",
+      "controls": [
+        {
+          "name": "Request a consultation",
+          "x": 16,
+          "right": 242.734375,
+          "height": 52
+        },
+        {
+          "name": "Explore our expertise",
+          "x": 16,
+          "right": 176.765625,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 480,
+      "scroll": 480,
+      "heroHeight": 798,
+      "titleSize": "52.1142px",
+      "controls": [
+        {
+          "name": "Request a consultation",
+          "x": 16,
+          "right": 242.734375,
+          "height": 52
+        },
+        {
+          "name": "Explore our expertise",
+          "x": 274.734375,
+          "right": 435.5,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 640,
+      "scroll": 640,
+      "heroHeight": 842.265625,
+      "titleSize": "59.4285px",
+      "controls": [
+        {
+          "name": "Request a consultation",
+          "x": 16,
+          "right": 242.734375,
+          "height": 52
+        },
+        {
+          "name": "Explore our expertise",
+          "x": 274.734375,
+          "right": 435.5,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "heroHeight": 936,
+      "titleSize": "65.2799px",
+      "controls": [
+        {
+          "name": "Request a consultation",
+          "x": 24,
+          "right": 250.734375,
+          "height": 52
+        },
+        {
+          "name": "Explore our expertise",
+          "x": 24,
+          "right": 184.765625,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1023,
+      "scroll": 1023,
+      "heroHeight": 936,
+      "titleSize": "76.9371px",
+      "controls": [
+        {
+          "name": "Request a consultation",
+          "x": 24,
+          "right": 250.734375,
+          "height": 52
+        },
+        {
+          "name": "Explore our expertise",
+          "x": 282.734375,
+          "right": 443.5,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "heroHeight": 920,
+      "titleSize": "76.9828px",
+      "controls": [
+        {
+          "name": "Request a consultation",
+          "x": 32,
+          "right": 258.734375,
+          "height": 52
+        },
+        {
+          "name": "Explore our expertise",
+          "x": 290.734375,
+          "right": 451.5,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "scroll": 1280,
+      "heroHeight": 920,
+      "titleSize": "88.6857px",
+      "controls": [
+        {
+          "name": "Request a consultation",
+          "x": 32,
+          "right": 258.734375,
+          "height": 52
+        },
+        {
+          "name": "Explore our expertise",
+          "x": 290.734375,
+          "right": 451.5,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "heroHeight": 920,
+      "titleSize": "96px",
+      "controls": [
+        {
+          "name": "Request a consultation",
+          "x": 32,
+          "right": 258.734375,
+          "height": 52
+        },
+        {
+          "name": "Explore our expertise",
+          "x": 290.734375,
+          "right": 451.5,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "heroHeight": 920,
+      "titleSize": "96px",
+      "controls": [
+        {
+          "name": "Request a consultation",
+          "x": 272,
+          "right": 498.734375,
+          "height": 52
+        },
+        {
+          "name": "Explore our expertise",
+          "x": 530.734375,
+          "right": 691.5,
+          "height": 44
+        }
+      ]
+    }
+  ],
+  "contrast": [
+    {
+      "pair": "headline/foreground on background",
+      "ratio": 13.956048528416622
+    },
+    {
+      "pair": "headline/foreground on surface",
+      "ratio": 15.034952023191217
+    },
+    {
+      "pair": "headline/foreground on surface-muted",
+      "ratio": 11.760638425682997
+    },
+    {
+      "pair": "headline/foreground on brand-accent",
+      "ratio": 5.825846339859711
+    },
+    {
+      "pair": "primary text",
+      "ratio": 5.372602639356635
+    },
+    {
+      "pair": "supporting text",
+      "ratio": 13.956048528416622
+    },
+    {
+      "pair": "secondary text",
+      "ratio": 13.956048528416622
+    }
+  ],
+  "performance": {},
+  "skipped": [
+    {
+      "name": "cold-cache 6x CPU / throttled network: readable SSR and zero WebGL",
+      "reason": "Owner deferred performance optimization for Phase 05C"
+    }
+  ]
+}

@@ -156,3 +156,12 @@ Original artwork lives in assets/originals; scripts/optimize-expertise-artwork.m
 HomeHero remains a server section composed by unchanged HomePreview. HeroArtwork owns static responsive picture/preload markup only. config/assets.ts consumes the generated hero manifest for typed desktop/mobile metadata. scripts/optimize-hero-artwork.mjs reads the preserved source PNG and performs deterministic resize/crop/encoding to public/images/hero. There is no scene engine, placeholder geometry or new package.
 
 Primary art, headline and CTA DOM stay outside animation wrappers. Only the supporting paragraph uses the existing isolated motion boundary. Asset dimensions reserve layout; mobile crop and desktop composition are separate responsive decisions in the feature style/asset configuration. Existing publication guards, navigation resolver and approved expertise source remain unchanged.
+
+
+## 13. Phase 05C objectives ownership
+
+src/content/business-objectives.ts owns exact objective copy, stable BusinessObjectiveId values and ordered ServiceId relationships. BusinessObjectives is the server boundary resolving all service/contact navigation via the existing sitemap resolver, then composing an ivory header and ObjectiveExplorer with server-rendered ObjectiveRecommendation nodes. No route, service label, canonical URL or form endpoint is duplicated.
+
+ObjectiveExplorer owns only radio selection/enhancement, using shared RadioGroup/Button behavior and useProgressiveSelection. ObjectiveNavigation owns the clustered choice presentation; ObjectivePathway owns decorative SVG coordinates and reduced-motion highlighting; feature CSS owns the mineral workspace silhouette. The shared hook is also consumed by CapabilityExperience with unchanged layout/copy. UI contrast roles are centralized in the shared variant source.
+
+HomePreview composes Hero, ServicesPreview, BusinessObjectives in that order. The route and public technical root remain unchanged. Contact CTA data reserves an objective ID without submission/persistence. Complete static SSR panels are progressively enhanced into one recommendation. No new asset, animation library, rendering engine or later section. Development performance optimization remains explicitly deferred.
