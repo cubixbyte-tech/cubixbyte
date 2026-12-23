@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "name": "throttled cold loading: high request priority stable layout and zero WebGL",
+      "pass": true
+    }
+  ],
+  "assets": [],
+  "contrast": [],
+  "performance": {
+    "cls": 0,
+    "lcp": 4496,
+    "webgl": 0,
+    "fcp": 4496,
+    "art": "http://127.0.0.1:3102/images/hero/signature-hero-mobile-480.webp",
+    "resources": [
+      {
+        "url": "http://127.0.0.1:3102/images/hero/signature-hero-mobile-480.webp",
+        "duration": 590.5999999977648,
+        "bytes": 19874
+      }
+    ],
+    "canvases": 0,
+    "priorities": [
+      {
+        "url": "http://127.0.0.1:3102/images/hero/signature-hero-mobile-480.webp",
+        "priority": "High"
+      }
+    ]
+  }
+}

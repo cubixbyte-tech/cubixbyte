@@ -1,0 +1,507 @@
+{
+  "checks": [
+    {
+      "name": "supplied original preserved; transparent responsive assets are valid",
+      "pass": true
+    },
+    {
+      "name": "default engineering and five contextual capabilities retain all thirteen canonical services",
+      "pass": true
+    },
+    {
+      "name": "native anchor, roving ArrowUp/Down, Home/End, Tab panel focus and safe navigation",
+      "pass": true
+    },
+    {
+      "name": "320–1920 responsive layout and resizing retain every selector and selected service",
+      "pass": true
+    },
+    {
+      "name": "200% text enlargement preserves all category states and focus",
+      "pass": true
+    },
+    {
+      "name": "dark semantic contrast, selected/hover/focus and static reduced motion",
+      "pass": true
+    },
+    {
+      "name": "actual selector/service hover and keyboard focus colors",
+      "pass": true
+    },
+    {
+      "name": "no-JavaScript complete content and native anchor",
+      "pass": true
+    },
+    {
+      "name": "touch capability selection",
+      "pass": true
+    },
+    {
+      "name": "cold-cache throttled asset loading and zero WebGL",
+      "pass": true
+    },
+    {
+      "name": "desktop tablet mobile screenshots and absent-artwork content fallback",
+      "pass": true
+    },
+    {
+      "name": "production isolation and canonical publication safeguards",
+      "pass": true
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "height": 1283.40625,
+      "controls": [
+        {
+          "left": 16,
+          "right": 304,
+          "height": 55.5
+        },
+        {
+          "left": 16,
+          "right": 304,
+          "height": 55.5
+        },
+        {
+          "left": 16,
+          "right": 304,
+          "height": 55.5
+        },
+        {
+          "left": 16,
+          "right": 304,
+          "height": 55.5
+        },
+        {
+          "left": 16,
+          "right": 304,
+          "height": 54.5
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "scroll": 360,
+      "height": 1287.796875,
+      "controls": [
+        {
+          "left": 16,
+          "right": 344,
+          "height": 55.5
+        },
+        {
+          "left": 16,
+          "right": 344,
+          "height": 55.5
+        },
+        {
+          "left": 16,
+          "right": 344,
+          "height": 55.5
+        },
+        {
+          "left": 16,
+          "right": 344,
+          "height": 55.5
+        },
+        {
+          "left": 16,
+          "right": 344,
+          "height": 54.5
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "height": 1243.25,
+      "controls": [
+        {
+          "left": 16,
+          "right": 374,
+          "height": 55.5
+        },
+        {
+          "left": 16,
+          "right": 374,
+          "height": 55.5
+        },
+        {
+          "left": 16,
+          "right": 374,
+          "height": 55.5
+        },
+        {
+          "left": 16,
+          "right": 374,
+          "height": 55.5
+        },
+        {
+          "left": 16,
+          "right": 374,
+          "height": 54.5
+        }
+      ]
+    },
+    {
+      "width": 480,
+      "scroll": 480,
+      "height": 1338.296875,
+      "controls": [
+        {
+          "left": 16,
+          "right": 464,
+          "height": 55.921875
+        },
+        {
+          "left": 16,
+          "right": 464,
+          "height": 55.921875
+        },
+        {
+          "left": 16,
+          "right": 464,
+          "height": 55.921875
+        },
+        {
+          "left": 16,
+          "right": 464,
+          "height": 55.921875
+        },
+        {
+          "left": 16,
+          "right": 464,
+          "height": 54.921875
+        }
+      ]
+    },
+    {
+      "width": 640,
+      "scroll": 640,
+      "height": 1455.609375,
+      "controls": [
+        {
+          "left": 16,
+          "right": 624,
+          "height": 56.6875
+        },
+        {
+          "left": 16,
+          "right": 624,
+          "height": 56.6875
+        },
+        {
+          "left": 16,
+          "right": 624,
+          "height": 56.6875
+        },
+        {
+          "left": 16,
+          "right": 624,
+          "height": 56.6875
+        },
+        {
+          "left": 16,
+          "right": 624,
+          "height": 55.6875
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "height": 929.71875,
+      "controls": [
+        {
+          "left": 24,
+          "right": 322.65625,
+          "height": 57.296875
+        },
+        {
+          "left": 24,
+          "right": 322.65625,
+          "height": 57.296875
+        },
+        {
+          "left": 24,
+          "right": 322.65625,
+          "height": 57.296875
+        },
+        {
+          "left": 24,
+          "right": 322.65625,
+          "height": 57.296875
+        },
+        {
+          "left": 24,
+          "right": 322.65625,
+          "height": 56.296875
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "height": 1073.21875,
+      "controls": [
+        {
+          "left": 32,
+          "right": 437.328125,
+          "height": 58.515625
+        },
+        {
+          "left": 32,
+          "right": 437.328125,
+          "height": 58.515625
+        },
+        {
+          "left": 32,
+          "right": 437.328125,
+          "height": 58.515625
+        },
+        {
+          "left": 32,
+          "right": 437.328125,
+          "height": 58.515625
+        },
+        {
+          "left": 32,
+          "right": 437.328125,
+          "height": 57.515625
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "scroll": 1280,
+      "height": 832.96875,
+      "controls": [
+        {
+          "left": 32,
+          "right": 320,
+          "height": 59.734375
+        },
+        {
+          "left": 32,
+          "right": 320,
+          "height": 59.734375
+        },
+        {
+          "left": 32,
+          "right": 320,
+          "height": 59.734375
+        },
+        {
+          "left": 32,
+          "right": 320,
+          "height": 59.734375
+        },
+        {
+          "left": 32,
+          "right": 320,
+          "height": 58.734375
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "height": 843.5,
+      "controls": [
+        {
+          "left": 32,
+          "right": 360,
+          "height": 60.5
+        },
+        {
+          "left": 32,
+          "right": 360,
+          "height": 60.5
+        },
+        {
+          "left": 32,
+          "right": 360,
+          "height": 60.5
+        },
+        {
+          "left": 32,
+          "right": 360,
+          "height": 60.5
+        },
+        {
+          "left": 32,
+          "right": 360,
+          "height": 59.5
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "height": 843.5,
+      "controls": [
+        {
+          "left": 272,
+          "right": 600,
+          "height": 60.5
+        },
+        {
+          "left": 272,
+          "right": 600,
+          "height": 60.5
+        },
+        {
+          "left": 272,
+          "right": 600,
+          "height": 60.5
+        },
+        {
+          "left": 272,
+          "right": 600,
+          "height": 60.5
+        },
+        {
+          "left": 272,
+          "right": 600,
+          "height": 59.5
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "height": 1243.25,
+      "controls": [
+        {
+          "left": 16,
+          "right": 374,
+          "height": 55.5
+        },
+        {
+          "left": 16,
+          "right": 374,
+          "height": 55.5
+        },
+        {
+          "left": 16,
+          "right": 374,
+          "height": 55.5
+        },
+        {
+          "left": 16,
+          "right": 374,
+          "height": 55.5
+        },
+        {
+          "left": 16,
+          "right": 374,
+          "height": 54.5
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "height": 843.5,
+      "controls": [
+        {
+          "left": 32,
+          "right": 360,
+          "height": 60.5
+        },
+        {
+          "left": 32,
+          "right": 360,
+          "height": 60.5
+        },
+        {
+          "left": 32,
+          "right": 360,
+          "height": 60.5
+        },
+        {
+          "left": 32,
+          "right": 360,
+          "height": 60.5
+        },
+        {
+          "left": 32,
+          "right": 360,
+          "height": 59.5
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "width": 480,
+      "height": 439,
+      "bytes": 22460,
+      "alpha": true
+    },
+    {
+      "width": 768,
+      "height": 702,
+      "bytes": 41528,
+      "alpha": true
+    },
+    {
+      "width": 1024,
+      "height": 936,
+      "bytes": 63330,
+      "alpha": true
+    },
+    {
+      "width": 1312,
+      "height": 1199,
+      "bytes": 88350,
+      "alpha": true
+    }
+  ],
+  "contrast": [
+    {
+      "text": "Connected expertise. From product to growth.",
+      "ratio": 16.825691297427603
+    },
+    {
+      "text": "Engineering & Platforms",
+      "ratio": 6.519734277138193
+    },
+    {
+      "text": "Intelligence & Strategy",
+      "ratio": 16.825691297427603
+    },
+    {
+      "text": "Build what comes next.",
+      "ratio": 16.825691297427603
+    },
+    {
+      "text": "Build, modernize and scale the digital systems your business depends on.",
+      "ratio": 13.161390292830893
+    },
+    {
+      "text": "Custom Software Development",
+      "ratio": 16.825691297427603
+    },
+    {
+      "text": "Explore all services",
+      "ratio": 6.519734277138193
+    }
+  ],
+  "performance": {
+    "cls": 0,
+    "webgl": 0,
+    "asset": "http://127.0.0.1:3102/images/expertise/signature-jade-480.webp",
+    "resources": [
+      {
+        "url": "http://127.0.0.1:3102/images/expertise/signature-jade-480.webp",
+        "bytes": 22760,
+        "duration": 3133.800000000745
+      }
+    ],
+    "canvases": 0
+  }
+}

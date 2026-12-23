@@ -266,8 +266,8 @@ try {
       const before = await hero.locator("h1").boundingBox();
       await page
         .getByTestId("hero-artwork")
-        .locator("svg")
-        .evaluate((svg) => svg.remove());
+        .locator("img")
+        .evaluate((img) => img.remove());
       assert.deepEqual(await hero.locator("h1").boundingBox(), before);
       await expect(
         hero.getByRole("link", { name: "Request a consultation", exact: true }),

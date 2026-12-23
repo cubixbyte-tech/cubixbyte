@@ -1,22 +1,43 @@
 @reference "../../../styles/globals.css";
-/* Composition aliases consume foundations; geometry coordinates live only in the static artwork. */
 .hero {
+  position: relative;
+  isolation: isolate;
   background: var(--background);
   color: var(--foreground);
   overflow: clip;
 }
+.artwork {
+  position: relative;
+  z-index: var(--z-base);
+  pointer-events: none;
+  inline-size: 100%;
+  block-size: 65vw;
+  overflow: hidden;
+}
+.picture,
+.artworkImage {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.artworkImage {
+  object-fit: cover;
+  object-position: center top;
+}
+.artwork::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 75%, var(--background));
+}
 .composition {
   position: relative;
-  isolation: isolate;
+  z-index: var(--z-scene);
   display: grid;
-  align-content: start;
-  gap: var(--gap-block);
-  padding-block: var(--layout-section);
-  min-block-size: calc(100svh - var(--header-mobile));
+  gap: var(--spacing-6);
+  padding-block: var(--spacing-8) var(--spacing-12);
 }
 .headline {
-  position: relative;
-  z-index: var(--z-scene);
   font-family: var(--font-heading);
   font-size: var(--text-display);
   font-weight: var(--text-display--font-weight);
@@ -27,19 +48,16 @@
   display: block;
 }
 .details {
-  position: relative;
-  z-index: var(--z-scene);
-  display: grid;
-  justify-items: start;
-  gap: var(--spacing-8);
-  max-inline-size: var(--measure-narrative);
+  display: contents;
+}
+.supportSlot {
   min-inline-size: 0;
+  max-inline-size: var(--measure-narrative);
 }
 .supporting {
   font-family: var(--font-body);
   font-size: var(--text-body-lg);
   line-height: var(--text-body-lg--line-height);
-  max-inline-size: var(--measure-narrative);
 }
 .actions {
   display: flex;
@@ -47,64 +65,49 @@
   align-items: center;
   gap: var(--spacing-4) var(--spacing-8);
 }
-.artwork {
-  position: relative;
-  z-index: var(--z-base);
-  inline-size: calc(100% + var(--layout-padding) * 2);
-  margin-inline: calc(-1 * var(--layout-padding));
-  pointer-events: none;
-}
-.placeholder,
-.artworkImage {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-}
-.artShadow {
-  fill: var(--foreground);
-  opacity: var(--opacity-shadow-raised);
-}
-.artMineral {
-  fill: var(--surface-muted);
-}
-.artJade {
-  fill: var(--brand-accent);
-}
-.artIvory {
-  fill: var(--background);
-  stroke: var(--border);
-  stroke-width: var(--border-hairline);
-}
-.artSurface {
-  fill: var(--surface);
-}
-.artEdge {
-  fill: var(--surface-muted);
-}
-.artLine {
-  stroke: var(--border);
-  stroke-width: var(--border-hairline);
-}
-@variant lg {
-  .composition {
-    min-block-size: calc(100svh - var(--header-desktop));
-    gap: var(--spacing-12);
-    padding-block: var(--spacing-24);
-  }
-  .details {
-    max-inline-size: calc(var(--spacing-40) * 3);
-  }
-  .artwork {
-    position: absolute;
-    inset-inline-end: calc(-1 * var(--layout-padding));
-    inset-block-end: 0;
-    inline-size: calc(100% / var(--columns-desktop) * 9);
-    margin: 0;
-  }
-}
-
 .secondaryAction {
   display: inline-flex;
   align-items: center;
   min-block-size: var(--control-md);
+}
+@variant md {
+  .artwork {
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: auto;
+  }
+  .composition {
+    grid-template-columns: repeat(var(--columns-tablet), minmax(0, 1fr));
+    column-gap: var(--layout-gutter);
+    padding-block-start: 44vw;
+    padding-block-end: var(--spacing-16);
+    min-block-size: calc(100svh - var(--header-desktop));
+    align-content: end;
+  }
+  .headline {
+    grid-column: 1 / -1;
+  }
+  .supportSlot {
+    grid-column: 5 / -1;
+    grid-row: 2;
+    align-self: end;
+  }
+  .actions {
+    grid-column: 1 / 5;
+    grid-row: 2;
+    align-content: start;
+    align-self: start;
+  }
+}
+@variant lg {
+  .composition {
+    grid-template-columns: repeat(var(--columns-desktop), minmax(0, 1fr));
+    gap: var(--spacing-8) var(--layout-gutter);
+  }
+  .supportSlot {
+    grid-column: 9 / -1;
+  }
+  .actions {
+    grid-column: 1 / 9;
+  }
 }

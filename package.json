@@ -14,7 +14,9 @@
     "qa:phase03": "node scripts/verify-phase03.mjs",
     "qa:phase05a": "node scripts/verify-phase05a.mjs",
     "qa:phase05b": "node --experimental-strip-types scripts/verify-phase05b.mjs",
-    "assets:expertise": "node scripts/optimize-expertise-artwork.mjs"
+    "assets:expertise": "node scripts/optimize-expertise-artwork.mjs",
+    "qa:hero-refinement": "node scripts/verify-hero-refinement.mjs",
+    "assets:hero": "node scripts/optimize-hero-artwork.mjs"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",

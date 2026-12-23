@@ -1,0 +1,118 @@
+{
+  "root": 200,
+  "main": 1,
+  "marketing": false,
+  "routes": [
+    {
+      "path": "/dev/home",
+      "status": 404
+    },
+    {
+      "path": "/dev/shell",
+      "status": 404
+    },
+    {
+      "path": "/dev/ui",
+      "status": 404
+    },
+    {
+      "path": "/dev/design-system",
+      "status": 404
+    },
+    {
+      "path": "/dev/motion",
+      "status": 404
+    },
+    {
+      "path": "/dev/visual-capture",
+      "status": 404
+    },
+    {
+      "path": "/services",
+      "status": 404
+    },
+    {
+      "path": "/contact",
+      "status": 404
+    },
+    {
+      "path": "/services/custom-software-development",
+      "status": 404
+    },
+    {
+      "path": "/services/web-development",
+      "status": 404
+    },
+    {
+      "path": "/services/mobile-app-development",
+      "status": 404
+    },
+    {
+      "path": "/services/saas-development",
+      "status": 404
+    },
+    {
+      "path": "/services/ecommerce-development",
+      "status": 404
+    },
+    {
+      "path": "/services/cloud-devops",
+      "status": 404
+    },
+    {
+      "path": "/services/ai-automation",
+      "status": 404
+    },
+    {
+      "path": "/services/it-consulting",
+      "status": 404
+    },
+    {
+      "path": "/services/ui-ux-design",
+      "status": 404
+    },
+    {
+      "path": "/services/branding-graphic-design",
+      "status": 404
+    },
+    {
+      "path": "/services/seo",
+      "status": 404
+    },
+    {
+      "path": "/services/digital-marketing",
+      "status": 404
+    },
+    {
+      "path": "/services/staff-augmentation",
+      "status": 404
+    }
+  ],
+  "assets": [
+    {
+      "path": "/images/hero/signature-hero-768.webp",
+      "status": 200
+    },
+    {
+      "path": "/images/hero/signature-hero-1280.webp",
+      "status": 200
+    },
+    {
+      "path": "/images/hero/signature-hero-1672.webp",
+      "status": 200
+    },
+    {
+      "path": "/images/hero/signature-hero-mobile-480.webp",
+      "status": 200
+    },
+    {
+      "path": "/images/hero/signature-hero-mobile-768.webp",
+      "status": 200
+    },
+    {
+      "path": "/images/hero/signature-hero-mobile-1050.webp",
+      "status": 200
+    }
+  ],
+  "originalPublicPath": 404
+}

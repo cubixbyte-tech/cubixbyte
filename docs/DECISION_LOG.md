@@ -181,3 +181,21 @@ Actual keyboard/back testing exposed a native-fragment/router-history mismatch: 
 Actual verification and review evidence follow in PROJECT_STATUS.md and docs/qa/phase-05b-refinement. No commit, push or deployment.
 
 Refinement final result: Ready for review. All eleven section browser cases and an additional actual hover/focus state check passed; hero (10), shell/UI (16), foundation regression, CPU motion (3) and legacy motion browser (10) passed. Lint, strict typecheck, formatting and optimized build passed. Actual original/derivative metadata, contrast, responsive, reduced/no-JS, touch and throttling evidence is in docs/qa/phase-05b-refinement. Final production retains one technical main and returns 404 for all 21 preview/unfinished requests; four optimized images load 200. No new dependencies or later sections; no commit/push/deployment.
+
+## Phase 05B approval/checkpoint and hero creative refinement
+
+Owner approved Phase 05B based on desktop preview and verification. Rechecked twelve expertise browser cases, lint, strict typecheck, formatting and optimized build before modifying HomeHero. Created local checkpoint 1255055 (feat: implement Phase 05B spatial expertise section) in D:/company/cubixbyte. It includes approved expertise assets/components, shared anchor fix and central padding values used by the approved preview. Required sharp tooling is declared directly. Unrelated unapproved Phase 04 graphics/GSAP/Three/prototype work remains uncommitted; no push/deploy.
+
+Use the supplied Emerald Core Cubical Network PNG as the actual hero artwork. Preserve its original bytes under assets/originals/signature-hero.png. Generate six optimized responsive WebP variants from that source, including a central-frame-preserving mobile crop. Manifest dimensions/crop metadata are canonical. No image generation, traced SVG, procedural geometry, WebGL, video or additional dependency.
+
+Refine existing HomeHero rather than creating a second hero. The full-width scene dominates the upper field; oversized approved headline occupies the lower-left floor, actions below, supporting copy lower-right on wide screens. Mobile stacks an intentionally cropped scene and static readable content. Existing semantic ivory/forest colors and a floor blend maintain text contrast. Typography/navigation/buttons remain actual HTML. No additional copy and no redesign of the approved expertise section.
+
+Primary art is eager/high-priority with responsive media preloads; browser checks require one matching request, avoiding duplicate desktop/mobile downloads. It is excluded from reveal animation to protect LCP. Only supporting copy reuses the existing finite reveal, with reduced/static alternatives. Publication gates and CTA destinations are unchanged.
+
+Verification, actual development performance limitations and review evidence are recorded in PROJECT_STATUS.md and docs/qa/phase-05a-refinement. Stop after this refinement; no new hero checkpoint, later section, push or deployment.
+
+Hero refinement final verification: Ready for review. Eight scene-specific cases, ten existing hero cases, twelve approved expertise cases, sixteen shell/UI cases, foundation regression, three CPU motion cases and ten legacy motion browser cases passed. Lint, strict typecheck, formatting and optimized build passed. Rendered scene-backed text minimum 11.45:1; primary image single High-priority matched request; cold-cache isolated development LCP 4.496s, image request 0.591s, CLS 0. These are development observations, not production CWV certification. Final production root remains technical; 21 preview/unfinished routes return 404, six new optimized assets 200, original source PNG not public. ServicesPreview source/styles remain identical to 1255055. No hero refinement commit, push, deployment or later section.
+
+## Hero refinement approval and deferred performance
+
+Owner approved the hero refinement for Phase 05C. The observed 4.496s (reported as 4.50s) development LCP is recorded as deferred performance optimization. Phase 05C must not run further performance investigations; it is limited to functional/quality checks for the business objectives explorer. Existing hero/asset measurements are retained as historical evidence, not rerun.

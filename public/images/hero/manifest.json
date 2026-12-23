@@ -1,0 +1,55 @@
+{
+  "source": "assets/originals/signature-hero.png",
+  "width": 1672,
+  "height": 941,
+  "variants": [
+    {
+      "src": "/images/hero/signature-hero-768.webp",
+      "width": 768,
+      "height": 432,
+      "bytes": 26594
+    },
+    {
+      "src": "/images/hero/signature-hero-1280.webp",
+      "width": 1280,
+      "height": 720,
+      "bytes": 55998
+    },
+    {
+      "src": "/images/hero/signature-hero-1672.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 81884
+    }
+  ],
+  "mobile": {
+    "width": 1050,
+    "height": 941,
+    "crop": {
+      "left": 480,
+      "top": 0,
+      "width": 1050,
+      "height": 941
+    },
+    "variants": [
+      {
+        "src": "/images/hero/signature-hero-mobile-480.webp",
+        "width": 480,
+        "height": 430,
+        "bytes": 19574
+      },
+      {
+        "src": "/images/hero/signature-hero-mobile-768.webp",
+        "width": 768,
+        "height": 688,
+        "bytes": 40090
+      },
+      {
+        "src": "/images/hero/signature-hero-mobile-1050.webp",
+        "width": 1050,
+        "height": 941,
+        "bytes": 61132
+      }
+    ]
+  }
+}

@@ -149,3 +149,10 @@ The hero and expertise section share HOME_EXPERTISE_ID in typed content. Native 
 ServicesPreview keeps server publication/navigation resolution. CapabilityExperience owns only controlled tab state, receiving server-rendered CapabilityContent nodes and shared groups. CapabilityNavigation composes existing Tabs and Button. CapabilityArtwork renders one dimensioned static responsive image using the generated manifest through config/assets.ts. No service inventory or URL logic is duplicated.
 
 Original artwork lives in assets/originals; scripts/optimize-expertise-artwork.mjs encodes public/images/expertise variants and one manifest. No artwork rendering engine is imported. No-JS SSR exposes all panels; enhancement hides inactive content accessibly. InPageLink is a small client helper for router-synchronized fragment focus, normal scrolling and server anchor fallback. Homepage route and hero remain composition-only and unchanged respectively.
+
+
+## 12. Hero scene ownership
+
+HomeHero remains a server section composed by unchanged HomePreview. HeroArtwork owns static responsive picture/preload markup only. config/assets.ts consumes the generated hero manifest for typed desktop/mobile metadata. scripts/optimize-hero-artwork.mjs reads the preserved source PNG and performs deterministic resize/crop/encoding to public/images/hero. There is no scene engine, placeholder geometry or new package.
+
+Primary art, headline and CTA DOM stay outside animation wrappers. Only the supporting paragraph uses the existing isolated motion boundary. Asset dimensions reserve layout; mobile crop and desktop composition are separate responsive decisions in the feature style/asset configuration. Existing publication guards, navigation resolver and approved expertise source remain unchanged.

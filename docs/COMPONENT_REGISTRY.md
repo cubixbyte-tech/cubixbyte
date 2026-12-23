@@ -112,3 +112,11 @@ These supersede the initial directory/ReactNode visual-slot API. ServicesPreview
 | InPageLink / ui             | typed fragment href, NextLink props                   | Router-aware fragment with target focus, browser scrolling and no-JS anchor fallback; replaces native-only helper to keep Back history synchronized.                                                |
 
 CapabilityArtworkConfig supplies a default plus optional overrides keyed by existing ServiceCategoryId. The generated manifest is the single variant/dimension source. Original PNG stays outside the public bundle. Panels reuse MotionProvider/Reveal with unchanged canonical values and reduced-motion policy. No new dependency.
+
+## Phase 05A hero scene refinement contract
+
+HomeHero keeps its server section boundary, typed content/artwork/navigation props and original words. Its full-width scene and lower text composition replace the old placeholder layout. SiteShell, Container, TextLink/InPageLink, icon, typography and semantic colors remain shared. ServicesPreview and capability components are unchanged from approved checkpoint 1255055.
+
+HeroArtwork now consumes HeroArtworkAsset (approved scene with desktop and mobile ResponsiveArtworkAsset variants) and renders an actual picture with dimensioned sources. It emits matched media preloads, eager/high-priority image fetching and async decode. It has no animation, placeholder geometry or runtime renderer. Desktop/mobile dimensions come from one generated manifest. Artwork absence does not collapse reserved layout or remove content.
+
+The primary art, h1 and actions remain statically visible. Only supporting copy uses the existing small MotionProvider/Reveal boundary and canonical duration/distance/reduced-motion policy. No new animation dependency or hero-wide client component. Source asset is preserved byte-identically; offline script npm run assets:hero performs resize/crop/encoding only.

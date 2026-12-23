@@ -1,6 +1,41 @@
 # CubixByte — Project Status
 
-**Current phase:** 05B � Creative Refinement
+**Current phase:** Phase 05A - Hero Creative Refinement
+**Current state:** Ready for review
+**Authorization:** Phase 05B approved; checkpoint created before hero changes. Supplied architectural scene approved for the hero refinement. No later sections, push or deployment.
+
+## Checkpoint and preservation
+
+Local Phase 05B checkpoint: 1255055, feat: implement Phase 05B spatial expertise section, in D:/company/cubixbyte. Twelve expertise browser cases, lint, strict typecheck, formatting and optimized build rechecked before modifying the hero. Approved source artwork, shared anchor fix and preview padding values included. Unrelated Phase 04 prototype source/assets/scripts/dependencies remain uncommitted. Previous checkpoints: e199623 (05A), b07d175 (03), 9f77b90 (02), 0b5f455 (01).
+
+ServicesPreview and its capability components/styles have no source diff from 1255055. The homepage route, shared shell, service/navigation data, hero copy and CTA destinations are unchanged.
+
+## Hero implementation
+
+- Existing server HomeHero now presents a full-width ivory architectural scene, monumental supplied artwork, lower-left display headline, actions below and supporting copy lower-right on wide screens. Dark expertise follows directly.
+- Owner PNG preserved byte-identically as assets/originals/signature-hero.png. Six responsive WebP variants use the supplied pixels, not generated geometry: desktop 768/1280/1672 (26,594 / 55,998 / 81,884 bytes); core-preserving mobile crop 480/768/1050 (19,574 / 40,090 / 61,132 bytes). Dimensions/crop metadata maintained once in the generated manifest and typed asset configuration.
+- Mobile artwork region preserves the full central network frame; readable headline, paragraph and both actual link actions follow without overlays or horizontal overflow. At 390px, the primary action is inside the initial 844px viewport and the secondary is also visible. Smaller screens retain native scrolling and complete content.
+- Picture/srcset, matched responsive preloads, eager and High-priority fetch. Exactly one matching desktop/mobile request observed. Art, headline and CTAs stay outside reveal wrappers; only supporting copy uses the existing finite motion utility. No new library, WebGL, video, render loop or scroll interception.
+- Layout height is reserved by original aspect ratio and the mobile scene region. Removing the image leaves the text/action layout stable. Exact copy remains centralized; no new marketing words.
+
+## Actual verification
+
+- New hero suite passed 8 cases: original hash/six encoded dimensions; matched preload/eager priority/single fetch; spatial layout/crop; rendered backdrop contrast; complete no-JS; throttled loading/CLS; combined screenshots; production/asset HTTP guards.
+- Actual rendered-background pixel sampling across h1 and paragraph regions at 390/768/1024/1440/1920px passed. Minimum scene-backed foreground contrast 11.45:1; shared primary CTA remains 5.37:1. Text is kept away from the sculpture and on its quiet floor/baseline.
+- Existing hero regression passed all 10: exact copy, widths 320-1920, four-width 200% text enlargement, actual fonts, keyboard/focus/anchor/CTA history, asset absence, reduced/static/no-JS and publication isolation.
+- Expertise regression passed all 12 with no source redesign: all five states/thirteen canonical services, keyboard/touch, resizing, enlarged text, contrast and reduced/static experience.
+- Shell/UI regression passed 16; foundation regression passed 10 widths, 66 color pair inspections and 3 actual font families. Its two pre-existing prohibited mineral text pairings remain restricted and unused. CPU motion cases passed all 3.
+- Final lint, strict typecheck, formatting and optimized build passed, exit 0. Lint has zero warnings. Legacy motion browser regression passed all 10 cases. Final rebuilt production HTTP recheck: technical root 200 with one main and no marketing/navigation; 21 guarded or unfinished routes 404; all six optimized hero assets 200; original PNG is retained outside public serving.
+
+Combined desktop/mobile/tablet captures and JSON evidence: docs/qa/phase-05a-refinement. Original PNG SHA-256: 33f02ada9d28eb1ebdcff5457fa246119e49e5ac44b6b7b92c8edcf0e28dc08e. Development throttling is an emulated sample, not production CWV or physical-device certification. Initial concurrent run recorded FCP 6.312s / LCP 6.396s, artwork request 1.076s. Isolated repeat recorded FCP/LCP 4.496s, artwork request 0.591s. Both used 6x CPU, 150ms latency and 1.6Mbps down / 0.75Mbps up with cold browser cache, one High-priority 19,874-byte mobile image transfer (including headers), CLS 0 and zero WebGL/canvas. These timings are not claimed as production performance or a passed CWV budget. Both reports are retained.
+
+Hero refinement remains uncommitted. The approved expertise composition is preserved. Future sections, actual enquiry/public destination activation, push and deployment remain outside scope.
+
+---
+
+# Historical Phase 05B creative refinement handoff
+
+**Current phase:** 05B - Creative Refinement
 **Current state:** Ready for review
 **Authorization:** Approved spatial UI reference and actual supplied sculpture; refinement only. No commit, push, deploy or later section.
 
@@ -17,7 +52,7 @@ The interactive boundary reuses shared Tab keyboard behavior and finite Reveal. 
 ## Refinement verification
 
 - Tooling: final lint, strict typecheck and optimized build passed, exit 0; formatting passed after final documentation. No lint warnings.
-- Section browser suite passed all eleven cases, plus a focused twelfth hover/focus state check: source hash and transparent variant dimensions; default/all five states and thirteen destinations; anchor/keyboard/focus/Back; 320�1920px plus resize-back; 200% text at four widths; contrast/reduced motion; complete no-JS content; touch; throttled image loading; three screenshots/artwork absence; production isolation.
+- Section browser suite passed all eleven cases, plus a focused twelfth hover/focus state check: source hash and transparent variant dimensions; default/all five states and thirteen destinations; anchor/keyboard/focus/Back; 320-1920px plus resize-back; 200% text at four widths; contrast/reduced motion; complete no-JS content; touch; throttled image loading; three screenshots/artwork absence; production isolation.
 - Regression checks passed: hero 10 cases, shell/UI 16, design system 10 widths/66 pair inspection/3 actual fonts, CPU motion 3 and legacy motion browser 10. The two known prohibited mineral text pairings remain restricted and unused here.
 - Measured semantic contrast: heading/link text 16.83:1, descriptions 13.16:1, selected selector/primary CTA 6.52:1. Forest context surface keeps artwork out of the text contrast calculation. Shared UI regression covers focus/hover/pressed states.
 - Throttled development sample: 6x CPU, 150ms latency, 1.6Mbps download; 390px viewport selected the 480px artwork, 22,760 transferred bytes including headers. Final observed artwork request 3.211s, CLS 0, no canvas/WebGL. This is an emulated development observation, not a production CWV or physical-device claim.
@@ -280,3 +315,5 @@ Owner requested three balanced desktop service columns and explicitly authorized
 - Skipped checks: full `npm run build`, `npm run format:check`, `qa:design-system`, `qa:phase03`, `qa:phase05a`/`05b` (not re-run to avoid overwriting existing QA artifacts and because `verify-phase05a.mjs` expects 1 section on `/dev/home`). Status: Ready for review; uncommitted.
 
 Workspace preservation note: shared layout-padding tokens changed during this session independently of the refinement edits. Those current values were preserved. Their file timestamp precedes the final optimized build; final section screenshots and responsive checks use the current token values. No local token rollback or new duplicated spacing scale was introduced.
+
+Hero refinement approved by owner for the next milestone. Development LCP 4.50s is deferred performance optimization; no additional performance investigation is authorized in Phase 05C.

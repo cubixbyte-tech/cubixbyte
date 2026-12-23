@@ -27,6 +27,14 @@ export function HomeHero({
       aria-labelledby={`${content.id}-title`}
       data-testid="home-hero"
     >
+      <div
+        className={styles.artwork}
+        style={{ aspectRatio: `${artwork.width} / ${artwork.height}` }}
+        aria-hidden="true"
+        data-testid="hero-artwork"
+      >
+        <HeroArtwork asset={artwork} />
+      </div>
       <Container className={styles.composition}>
         <h1 id={`${content.id}-title`} className={styles.headline}>
           {content.headline.map((line, index) => (
@@ -37,7 +45,13 @@ export function HomeHero({
           ))}
         </h1>
         <div className={styles.details}>
-          <p className={styles.supporting}>{content.supporting}</p>
+          <div className={styles.supportSlot}>
+            <MotionProvider>
+              <Reveal>
+                <p className={styles.supporting}>{content.supporting}</p>
+              </Reveal>
+            </MotionProvider>
+          </div>
           <div className={styles.actions}>
             {primary && (
               <TextLink
@@ -57,18 +71,6 @@ export function HomeHero({
               {content.secondary.label}
             </InPageLink>
           </div>
-        </div>
-        <div
-          className={styles.artwork}
-          style={{ aspectRatio: `${artwork.width} / ${artwork.height}` }}
-          aria-hidden="true"
-          data-testid="hero-artwork"
-        >
-          <MotionProvider>
-            <Reveal>
-              <HeroArtwork asset={artwork} />
-            </Reveal>
-          </MotionProvider>
         </div>
       </Container>
     </section>

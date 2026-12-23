@@ -72,3 +72,15 @@ Engineering is selected by default. The five vertical tabs update contextual hea
 Artwork provenance: owner-supplied C:/Users/youna/Downloads/Jade and porcelain interlocking sculpture.png, preserved byte-for-byte at assets/originals/signature-jade.png. Four transparent WebP derivatives are resized/encoded only. No regeneration, tracing, background compositing or sculpture modification. The generated manifest supplies typed responsive dimensions; future artwork may be overridden by capability ID. Current artwork remains static across selections.
 
 Desktop follows the reference with large heading, left selectors, dominant central artwork and lower-right contextual content. A forest text surface preserves contrast. Tablet puts selectors beside artwork and content below; mobile stacks navigation, artwork and content. No extra copy, claims, numbers, graphics or later section.
+
+## Phase 05A hero creative refinement
+
+Authorization: owner approved Phase 05B and its checkpoint, then approved use of the supplied Emerald Core Cubical Network PNG as the actual hero scene. The exact existing headline, supporting paragraph and CTA labels remain in homeHeroContent without rewriting. No new visible copy, labels, claims or statistics.
+
+This supersedes the Phase 05A planar placeholder/art composition. HomeHero presents a full-width ivory architectural scene with the artwork as central focus; the large Manrope headline sits on the quiet lower-left floor, with CTAs beneath it and Inter supporting copy lower-right on wide screens. Mobile uses a core-preserving crop above readable static copy/actions. The approved dark expertise section immediately follows without redesign.
+
+Asset source: C:/Users/youna/Downloads/Emerald Core Cubical Network.png. Preserved original: assets/originals/signature-hero.png. The owner-supplied scene is resized/encoded to desktop WebP widths 768/1280/1672; a deterministic mobile crop retains the entire central frame and is encoded at 480/768/1050. No regeneration, SVG tracing, procedural geometry, video or WebGL. public/images/hero/manifest.json owns all variant dimensions and crop metadata, consumed by typed configuration.
+
+The primary scene is server-discoverable via picture/srcset and matched media preloads, eager loading and high fetch priority. It does not enter a reveal wrapper. A restrained existing Reveal affects only supporting copy; headline, actions and scene stay static and complete without JavaScript. Existing reduced-motion behavior is preserved.
+
+CTA destinations are unchanged: consultation opens the guarded contact inspector, and expertise uses the existing accessible local anchor. Publication/readiness remain unchanged; the actual homepage composition stays development-only. The asset and composition are authorized for this review, not an instruction to publish unfinished pages.

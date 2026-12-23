@@ -1,3 +1,4 @@
+import heroManifest from "../../public/images/hero/manifest.json";
 import expertiseManifest from "../../public/images/expertise/manifest.json";
 import type { ServiceCategoryId } from "@/content/services";
 export type ResponsiveArtworkAsset = {
@@ -11,33 +12,28 @@ export type CapabilityArtworkConfig = {
   default: ResponsiveArtworkAsset;
   byCapability?: Partial<Record<ServiceCategoryId, ResponsiveArtworkAsset>>;
 };
-export type HeroArtworkAsset =
-  | {
-      id: string;
-      kind: "placeholder";
-      status: "replaceable";
-      width: number;
-      height: number;
-      decorative: true;
-    }
-  | {
-      id: string;
-      kind: "image";
-      status: "approved";
-      src: string;
-      width: number;
-      height: number;
-      decorative: true;
-    };
-/** Asset replacement is configuration-only; final architectural artwork is not approved. */
+export type HeroArtworkAsset = ResponsiveArtworkAsset & {
+  kind: "scene";
+  status: "approved";
+  mobile: ResponsiveArtworkAsset;
+};
+/** Owner-supplied assets; generated manifests are the single responsive dimension source. */
 export const siteAssets = {
   homeHero: {
-    id: "home-hero-artwork",
-    kind: "placeholder",
-    status: "replaceable",
-    width: 1200,
-    height: 800,
+    id: "signature-hero",
+    kind: "scene",
+    status: "approved",
+    width: heroManifest.width,
+    height: heroManifest.height,
+    variants: heroManifest.variants,
     decorative: true,
+    mobile: {
+      id: "signature-hero-mobile",
+      width: heroManifest.mobile.width,
+      height: heroManifest.mobile.height,
+      variants: heroManifest.mobile.variants,
+      decorative: true,
+    },
   },
   expertise: {
     default: {

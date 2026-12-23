@@ -1,0 +1,179 @@
+{
+  "checks": [
+    {
+      "name": "actual supplied scene preserved and all six optimized dimensions valid",
+      "pass": true
+    },
+    {
+      "name": "SSR primary picture uses preload eager/high priority and one matched source",
+      "pass": true
+    },
+    {
+      "name": "spatial composition keeps artwork central and text/actions unobscured",
+      "pass": true
+    },
+    {
+      "name": "rendered artwork backdrop contrast beneath headline and supporting copy",
+      "pass": true
+    },
+    {
+      "name": "no-JavaScript primary artwork and full copy/actions remain available",
+      "pass": true
+    },
+    {
+      "name": "throttled cold loading: high request priority stable layout and zero WebGL",
+      "pass": true
+    },
+    {
+      "name": "combined desktop tablet mobile captures preserve approved expertise composition",
+      "pass": true
+    },
+    {
+      "name": "rebuilt production guard and artwork variant loading",
+      "pass": true
+    }
+  ],
+  "assets": [
+    {
+      "src": "/images/hero/signature-hero-768.webp",
+      "width": 768,
+      "height": 432,
+      "bytes": 26594
+    },
+    {
+      "src": "/images/hero/signature-hero-1280.webp",
+      "width": 1280,
+      "height": 720,
+      "bytes": 55998
+    },
+    {
+      "src": "/images/hero/signature-hero-1672.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 81884
+    },
+    {
+      "src": "/images/hero/signature-hero-mobile-480.webp",
+      "width": 480,
+      "height": 430,
+      "bytes": 19574
+    },
+    {
+      "src": "/images/hero/signature-hero-mobile-768.webp",
+      "width": 768,
+      "height": 688,
+      "bytes": 40090
+    },
+    {
+      "src": "/images/hero/signature-hero-mobile-1050.webp",
+      "width": 1050,
+      "height": 941,
+      "bytes": 61132
+    }
+  ],
+  "contrast": [
+    {
+      "width": 390,
+      "text": "Build better products.",
+      "minimum": 13.956048528416622
+    },
+    {
+      "width": 390,
+      "text": "Run smarter businesses.",
+      "minimum": 13.956048528416622
+    },
+    {
+      "width": 390,
+      "text": "We bring software engineering, AI, design and digital growth together to turn business challenges into opportunities.",
+      "minimum": 13.956048528416622
+    },
+    {
+      "width": 768,
+      "text": "Build better products.",
+      "minimum": 13.956048528416622
+    },
+    {
+      "width": 768,
+      "text": "Run smarter businesses.",
+      "minimum": 13.956048528416622
+    },
+    {
+      "width": 768,
+      "text": "We bring software engineering, AI, design and digital growth together to turn business challenges into opportunities.",
+      "minimum": 13.956048528416622
+    },
+    {
+      "width": 1024,
+      "text": "Build better products.",
+      "minimum": 13.738980396734727
+    },
+    {
+      "width": 1024,
+      "text": "Run smarter businesses.",
+      "minimum": 13.956048528416622
+    },
+    {
+      "width": 1024,
+      "text": "We bring software engineering, AI, design and digital growth together to turn business challenges into opportunities.",
+      "minimum": 13.956048528416622
+    },
+    {
+      "width": 1440,
+      "text": "Build better products.",
+      "minimum": 11.462890767800573
+    },
+    {
+      "width": 1440,
+      "text": "Run smarter businesses.",
+      "minimum": 13.644131781269072
+    },
+    {
+      "width": 1440,
+      "text": "We bring software engineering, AI, design and digital growth together to turn business challenges into opportunities.",
+      "minimum": 13.956048528416622
+    },
+    {
+      "width": 1920,
+      "text": "Build better products.",
+      "minimum": 11.455685807072234
+    },
+    {
+      "width": 1920,
+      "text": "Run smarter businesses.",
+      "minimum": 13.430291185478707
+    },
+    {
+      "width": 1920,
+      "text": "We bring software engineering, AI, design and digital growth together to turn business challenges into opportunities.",
+      "minimum": 13.956048528416622
+    }
+  ],
+  "performance": {
+    "cls": 0,
+    "lcp": 6396,
+    "webgl": 0,
+    "fcp": 6312,
+    "art": "http://127.0.0.1:3102/images/hero/signature-hero-mobile-480.webp",
+    "resources": [
+      {
+        "url": "http://127.0.0.1:3102/images/hero/signature-hero-mobile-480.webp",
+        "duration": 1076.300000000745,
+        "bytes": 19874
+      }
+    ],
+    "canvases": 0,
+    "priorities": [
+      {
+        "url": "http://127.0.0.1:3102/images/hero/signature-hero-mobile-480.webp",
+        "priority": "High"
+      }
+    ]
+  },
+  "originalHash": "33f02ada9d28eb1ebdcff5457fa246119e49e5ac44b6b7b92c8edcf0e28dc08e",
+  "mobileCrop": {
+    "width": 390,
+    "height": 253.5,
+    "naturalWidth": 389,
+    "naturalHeight": 349
+  }
+}

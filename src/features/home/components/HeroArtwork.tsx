@@ -1,58 +1,53 @@
-import Image from "next/image";
 import type { HeroArtworkAsset } from "@/config/assets";
 import styles from "./hero.module.css";
-/** Lightweight planar composition. Decorative placeholder, not a logo or final 3D asset. */
+/** Primary scene is statically discoverable, preloaded, eager and high priority. */
 export function HeroArtwork({ asset }: { asset: HeroArtworkAsset }) {
-  if (asset.kind === "image")
-    return (
-      <Image
-        src={asset.src}
-        width={asset.width}
-        height={asset.height}
-        alt=""
-        className={styles.artworkImage}
-        sizes="100vw"
-      />
-    );
+  const desktop = asset.variants
+    .map((item) => `${item.src} ${item.width}w`)
+    .join(", ");
+  const mobile = asset.mobile.variants
+    .map((item) => `${item.src} ${item.width}w`)
+    .join(", ");
   return (
-    <svg
-      className={styles.placeholder}
-      viewBox={`0 0 ${asset.width} ${asset.height}`}
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-      data-asset-id={asset.id}
-    >
-      <path
-        className={styles.artShadow}
-        d="M230 650 870 560 1170 690 510 790Z"
+    <>
+      <link
+        rel="preload"
+        as="image"
+        imageSrcSet={desktop}
+        imageSizes="100vw"
+        media="(min-width: 768px)"
+        fetchPriority="high"
       />
-      <path
-        className={styles.artMineral}
-        d="M180 290 790 130 1130 590 510 750Z"
+      <link
+        rel="preload"
+        as="image"
+        imageSrcSet={mobile}
+        imageSizes="100vw"
+        media="(max-width: 767px)"
+        fetchPriority="high"
       />
-      <path
-        className={styles.artJade}
-        d="M790 130 1130 590 1080 650 740 190Z"
-      />
-      <path
-        className={styles.artIvory}
-        fillRule="evenodd"
-        d="M300 80 920 0 1110 550 490 650ZM420 190 840 140 980 470 560 540Z"
-      />
-      <path
-        className={styles.artEdge}
-        d="M490 650 1110 550 1080 590 460 690Z"
-      />
-      <path
-        className={styles.artSurface}
-        fillRule="evenodd"
-        d="M300 80 920 0 1110 550 490 650ZM340 100 900 28 1074 530 510 620Z"
-      />
-      <path
-        className={styles.artLine}
-        d="M180 290 510 750 1130 590M420 190 560 540 980 470"
-      />
-    </svg>
+      <picture className={styles.picture}>
+        <source
+          media="(max-width: 767px)"
+          srcSet={mobile}
+          sizes="100vw"
+          width={asset.mobile.width}
+          height={asset.mobile.height}
+        />
+        {/* Pre-encoded art-directed sources preserve exact crop and responsive dimensions. */}
+        <img
+          src={asset.variants[1].src}
+          srcSet={desktop}
+          sizes="100vw"
+          width={asset.width}
+          height={asset.height}
+          alt=""
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className={styles.artworkImage}
+        />
+      </picture>
+    </>
   );
 }
