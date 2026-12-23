@@ -1,6 +1,6 @@
-# CubixByte — Development Architecture (Phase 01)
+# CubixByte — Development Architecture (Phases 01–02)
 
-Status: proposed implementation baseline, authorized for repository initialization only. The master design system follows in Phase 02. Do not design pages, tokens, UI primitives, graphics, motion, service routes or final copy during Phase 01.
+Status: Phase 01 approved and checkpointed. Phase 02 design foundation implementation is authorized; see the master design system and implementation guide. Production components, shell, graphics, motion, service routes and final copy remain outside the authorized scope.
 
 ## 1. Stack and setup
 - Next.js App Router + React + TypeScript (strict), with src/ directory and @/* alias pointing at src/.
@@ -89,3 +89,19 @@ This example must not be implemented in Phase 01. Use one minimal, semantic scaf
 7. Update PROJECT_STATUS.md honestly and stop at Ready for review. Provide concise change summary, exact verification, dependency choices, any blockers and a suggested Git checkpoint; do not commit unrelated changes or push/deploy.
 
 Phase 01 is complete only when the repository baseline is verified and the owner reviews it. Passing build does not authorize Phase 02.
+
+
+## 6. Phase 02 foundation ownership
+
+Authoritative visual baseline: `docs/CUBIXBYTE_MASTER_DESIGN_SYSTEM_V1.0.md`.
+Implementation contract and usage restrictions: `docs/DESIGN_SYSTEM_IMPLEMENTATION.md`.
+
+- `src/styles/tokens.css`: primitive values and foundation scales; the only raw color source.
+- `src/styles/themes.css`: scoped light/dark semantic roles, compatibility aliases, responsive layout bindings and Tailwind v4 integration. Queries reference the declared Tailwind breakpoint tokens through `@variant`.
+- `src/styles/fonts.ts`: single Next font-loader instance per family, consumed by root layout.
+- `src/styles/globals.css`: imports and global semantic/typographic/focus foundations; no feature styles.
+- `src/features/design-system-preview/`: temporary feature-owned technical fixtures; never import from production UI. The small TokenValues client boundary reads actual computed CSS rather than duplicating values.
+- `src/app/dev/design-system/page.tsx`: composition-only route with a development environment guard; production renders 404 without preview content. Root layout continues to own the only main landmark.
+- `scripts/verify-design-system.mjs`: development browser QA and screenshot capture. Results under `docs/qa/phase-02/` record coverage and limitations.
+
+No production shared primitives, navigation, homepage sections or motion are introduced by Phase 02. Promote components only when their later approved contracts exist.

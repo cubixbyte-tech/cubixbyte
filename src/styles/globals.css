@@ -1,1 +1,105 @@
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./themes.css";
+
+@layer base {
+  html {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: 100%;
+    line-height: var(--text-body--line-height);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-size: var(--text-body);
+  }
+  [data-theme] {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    @apply text-h1;
+  }
+  h2 {
+    @apply text-h2;
+  }
+  h3 {
+    @apply text-h3;
+  }
+  h4 {
+    @apply text-h4;
+  }
+  h5,
+  h6 {
+    @apply text-h5;
+  }
+  p,
+  li,
+  dd {
+    overflow-wrap: anywhere;
+  }
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+  a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: var(--border-emphasis);
+  }
+  a:hover {
+    color: var(--link-hover);
+  }
+  :focus-visible {
+    outline: var(--focus-width) solid var(--focus-ring);
+    outline-offset: var(--focus-offset);
+    box-shadow: 0 0 0 var(--focus-offset) var(--background);
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  img,
+  video,
+  svg {
+    max-inline-size: 100%;
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+/* Foundation utilities share the token source, with no component behavior. */
+@utility border-hairline {
+  border-width: var(--border-hairline);
+}
+@utility border-emphasis {
+  border-width: var(--border-emphasis);
+}
+@utility z-* {
+  z-index: --value(--z-*);
+}
+@utility measure-article {
+  max-inline-size: var(--measure-article);
+}
+@utility measure-narrative {
+  max-inline-size: var(--measure-narrative);
+}

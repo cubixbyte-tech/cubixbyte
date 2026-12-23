@@ -1,0 +1,138 @@
+/* Semantic roles are re-bound at EVERY explicit theme boundary. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --background: var(--primitive-ivory-50);
+  --foreground: var(--primitive-forest-800);
+  --surface: var(--primitive-white);
+  --surface-muted: var(--primitive-mineral-100);
+  --muted-foreground: var(--primitive-slate-600);
+  --border: var(--primitive-border-200);
+  --control-border: var(--primitive-slate-600);
+  --brand-accent: var(--primitive-jade-500);
+  --primary: var(--primitive-jade-700);
+  --primary-foreground: var(--primitive-white);
+  --primary-hover: var(--primitive-jade-800);
+  --primary-pressed: var(--primitive-jade-900);
+  --link: var(--primitive-jade-700);
+  --link-hover: var(--primitive-jade-800);
+  --focus-ring: var(--primitive-jade-700);
+  --success: var(--primitive-jade-700);
+  --warning: var(--primitive-amber-800);
+  --danger: var(--primitive-red-700);
+  --info: var(--primitive-blue-700);
+  --overlay: color-mix(
+    in srgb,
+    var(--primitive-forest-950) var(--opacity-overlay-light),
+    transparent
+  );
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: var(--primitive-forest-950);
+  --foreground: var(--primitive-white);
+  --surface: var(--primitive-forest-900);
+  --surface-muted: var(--primitive-forest-900);
+  --muted-foreground: var(--primitive-mineral-100);
+  --border: var(--primitive-forest-600);
+  --control-border: var(--primitive-mineral-100);
+  --brand-accent: var(--primitive-jade-500);
+  --primary: var(--primitive-jade-500);
+  --primary-foreground: var(--primitive-forest-950);
+  --primary-hover: var(--primitive-jade-300);
+  --primary-pressed: var(--primitive-jade-500);
+  --link: var(--primitive-jade-500);
+  --link-hover: var(--primitive-jade-300);
+  --focus-ring: var(--primitive-jade-300);
+  --success: var(--primitive-jade-500);
+  --warning: var(--primitive-amber-200);
+  --danger: var(--primitive-red-200);
+  --info: var(--primitive-blue-200);
+  --overlay: color-mix(
+    in srgb,
+    var(--primitive-forest-950) var(--opacity-overlay-dark),
+    transparent
+  );
+}
+
+/* Compatibility aliases reference roles, never a second palette. Declaring at
+   each boundary avoids inherited custom properties resolving in a parent theme. */
+:root,
+[data-theme] {
+  --muted: var(--surface-muted);
+  --ring: var(--focus-ring);
+  --destructive: var(--danger);
+}
+
+:root {
+  --layout-columns: var(--columns-mobile);
+  --layout-padding: var(--layout-padding-mobile);
+  --layout-gutter: var(--layout-gutter-mobile);
+  --layout-section: var(--layout-section-mobile);
+  --gap-block: var(--gap-block-small);
+}
+
+@variant md {
+  :root {
+    --layout-columns: var(--columns-tablet);
+    --layout-padding: var(--layout-padding-tablet);
+    --layout-gutter: var(--layout-gutter-tablet);
+    --layout-section: var(--layout-section-tablet);
+  }
+}
+
+@variant lg {
+  :root {
+    --layout-columns: var(--columns-desktop);
+    --layout-padding: var(--layout-padding-desktop);
+    --layout-gutter: var(--layout-gutter-desktop);
+    --layout-section: var(--layout-section-desktop);
+    --gap-block: var(--gap-block-large);
+  }
+}
+
+/* Tailwind v4 aliases inline the semantic var at the utility's use site so
+   nested section themes inherit correctly. No raw values belong here. */
+@theme inline {
+  --font-heading: var(--font-manrope), var(--font-inter), sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-control-border: var(--control-border);
+  --color-brand-accent: var(--brand-accent);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-focus-ring: var(--focus-ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-overlay: var(--overlay);
+  --color-muted: var(--muted);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --spacing-inline: var(--gap-inline);
+  --spacing-control-block: var(--padding-control-block);
+  --spacing-control-inline: var(--padding-control-inline);
+  --spacing-card: var(--gap-card);
+  --spacing-block: var(--gap-block);
+  --spacing-section: var(--layout-section);
+  --spacing-page: var(--layout-padding);
+  --spacing-gutter: var(--layout-gutter);
+  --container-content: var(--layout-max);
+  --radius-input: var(--radius-md);
+  --radius-media: var(--radius-lg);
+  --radius-action: var(--radius-full);
+  --radius-dialog: var(--radius-xl);
+}

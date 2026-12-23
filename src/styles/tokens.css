@@ -1,0 +1,177 @@
+/* Single source for primitive values and foundation scales. */
+:root {
+  --primitive-jade-500: #00b87a;
+  --primitive-jade-700: #007a53;
+  --primitive-forest-800: #122b24;
+  --primitive-forest-950: #0c211a;
+  --primitive-ivory-50: #f6f7f1;
+  --primitive-mineral-100: #dde6dc;
+  --primitive-white: #ffffff;
+  --primitive-slate-600: #52645b;
+  --primitive-border-200: #d5ddd6;
+  --primitive-forest-900: #16352a;
+  --primitive-forest-600: #456757;
+  --primitive-jade-800: #006544;
+  --primitive-jade-900: #005438;
+  --primitive-jade-300: #62dab0;
+  --primitive-red-700: #b42318;
+  --primitive-amber-800: #854d0e;
+  --primitive-blue-700: #175cd3;
+  --primitive-red-200: #fecaca;
+  --primitive-amber-200: #fde68a;
+  --primitive-blue-200: #bfdbfe;
+
+  --opacity-overlay-light: 48%;
+  --opacity-overlay-dark: 72%;
+  --opacity-shadow-raised: 8%;
+  --opacity-shadow-overlay: 16%;
+  --shadow-x: 0;
+  --shadow-raised-y: var(--spacing-2);
+  --shadow-raised-blur: var(--spacing-6);
+  --shadow-overlay-y: var(--spacing-4);
+  --shadow-overlay-blur: var(--spacing-12);
+
+  --border-hairline: 1px;
+  --border-emphasis: 2px;
+  --focus-width: var(--border-emphasis);
+  --focus-offset: var(--border-emphasis);
+  --measure-article: 65ch;
+  --measure-narrative: 55ch;
+  --columns-mobile: 4;
+  --columns-tablet: 8;
+  --columns-desktop: 12;
+  --layout-max: var(--breakpoint-2xl);
+  --layout-padding-mobile: 1.25rem;
+  --layout-padding-tablet: var(--spacing-8);
+  --layout-padding-desktop: var(--spacing-16);
+  --layout-gutter-mobile: var(--spacing-4);
+  --layout-gutter-tablet: 1.25rem;
+  --layout-gutter-desktop: var(--spacing-6);
+  --layout-section-mobile: var(--spacing-16);
+  --layout-section-tablet: var(--spacing-24);
+  --layout-section-desktop: var(--spacing-32);
+  --gap-inline: var(--spacing-2);
+  --padding-control-block: var(--spacing-3);
+  --padding-control-inline: var(--spacing-4);
+  --gap-card: var(--spacing-6);
+  --gap-block-small: var(--spacing-8);
+  --gap-block-large: var(--spacing-12);
+}
+
+/* Clear Tailwind's parallel visual scales; these are the approved scales only.
+   Breakpoints live here once; @variant consumes these same values in themes.css.
+   Fluid sizes interpolate 390–1440px; rem endpoints retain text zoom support. */
+@theme static {
+  --z-base: 0;
+  --z-scene: 10;
+  --z-sticky: 20;
+  --z-navigation: 30;
+  --z-popover: 40;
+  --z-overlay: 50;
+  --z-dialog: 60;
+  --z-toast: 70;
+
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --spacing-*: initial;
+  --spacing: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --breakpoint-*: initial;
+  --font-weight-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+
+  --breakpoint-xs: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 90rem;
+  --breakpoint-3xl: 120rem;
+
+  --spacing-0: 0;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+  --spacing-32: 8rem;
+  --spacing-40: 10rem;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --tracking-display: -0.04em;
+  --tracking-heading: -0.02em;
+  --tracking-body: normal;
+  --tracking-technical: 0.03em;
+
+  --text-display: clamp(3rem, calc(1.885714rem + 4.571429vw), 6rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: var(--tracking-display);
+  --text-display--font-weight: var(--font-weight-semibold);
+  --text-h1: clamp(2.5rem, calc(1.757143rem + 3.047619vw), 4.5rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: var(--tracking-heading);
+  --text-h1--font-weight: var(--font-weight-semibold);
+  --text-h2: clamp(2rem, calc(1.442857rem + 2.285714vw), 3.5rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: var(--tracking-heading);
+  --text-h2--font-weight: var(--font-weight-semibold);
+  --text-h3: clamp(1.75rem, calc(1.471429rem + 1.142857vw), 2.5rem);
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: var(--tracking-heading);
+  --text-h3--font-weight: var(--font-weight-semibold);
+  --text-h4: clamp(1.375rem, calc(1.235714rem + 0.571429vw), 1.75rem);
+  --text-h4--line-height: 1.2;
+  --text-h4--letter-spacing: var(--tracking-heading);
+  --text-h4--font-weight: var(--font-weight-semibold);
+  --text-h5: clamp(1.125rem, calc(1.032143rem + 0.380952vw), 1.375rem);
+  --text-h5--line-height: 1.25;
+  --text-h5--letter-spacing: var(--tracking-heading);
+  --text-h5--font-weight: var(--font-weight-medium);
+  --text-body-lg: clamp(1.125rem, calc(1.078571rem + 0.190476vw), 1.25rem);
+  --text-body-lg--line-height: 1.6;
+  --text-body-lg--font-weight: var(--font-weight-normal);
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-body--font-weight: var(--font-weight-normal);
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-small--font-weight: var(--font-weight-normal);
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--font-weight: var(--font-weight-medium);
+
+  --radius-none: 0;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  --shadow-none: none;
+  --shadow-raised: var(--shadow-x) var(--shadow-raised-y)
+    var(--shadow-raised-blur)
+    color-mix(
+      in srgb,
+      var(--primitive-forest-950) var(--opacity-shadow-raised),
+      transparent
+    );
+  --shadow-overlay: var(--shadow-x) var(--shadow-overlay-y)
+    var(--shadow-overlay-blur)
+    color-mix(
+      in srgb,
+      var(--primitive-forest-950) var(--opacity-shadow-overlay),
+      transparent
+    );
+}
