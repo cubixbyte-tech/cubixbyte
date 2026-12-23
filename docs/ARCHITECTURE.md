@@ -1,6 +1,6 @@
-# CubixByte — Development Architecture (Phases 01–03)
+# CubixByte — Development Architecture (Phases 01–04)
 
-Status: Phases 01 and 02 approved and checkpointed. Phase 03 reusable UI, typed information architecture and application shell are authorized. Homepage sections, advanced motion, service page content and later phases remain gated.
+Status: Phases 01–03 are checkpointed. Phase 04 motion foundations and a development-only procedural visual are authorized. Production homepage, service content and later phases remain gated.
 
 ## 1. Stack and setup
 - Next.js App Router + React + TypeScript (strict), with src/ directory and @/* alias pointing at src/.
@@ -120,3 +120,19 @@ No production shared primitives, navigation, homepage sections or motion are int
 - Component dimensions in `styles/component-tokens.css` are derived aliases of existing approved values. Palette/typography/spacing definitions are not changed. No motion engine, animate package, CMS or form endpoint is added.
 
 The public root URL remains `/`; no service/contact/policy/collection stub route is created. See `COMPONENT_REGISTRY.md`, the approved sitemap/shell specification and actual QA results for contracts and coverage.
+
+## 8. Phase 04 ownership
+
+`styles/motion.css` is the canonical motion-token source. `components/motion/` owns policy, DOM reveal wrappers, pure math and the scoped GSAP scroll adapter. `components/graphics/` owns the procedural model/settings, WebGL engine and GSAP controller. Neither layer imports preview features or routes. The model is independently CPU-testable; artwork scene units are local parameters, with colors read from existing primitives.
+
+`features/motion-preview/` composes technical fixtures. Guarded `/dev/motion` and `/dev/visual-capture` remain thin routes returning 404 in production. Static posters are original review assets; capture reuses the real model rather than maintaining another illustration.
+
+Motion owns DOM opacity/translation/clipping. GSAP owns model progression and native scroll reading. Three has no independent animation clock. Feature-scoped providers and dynamic opt-in keep the new runtime out of the public scaffold. No homepage integration. See MOTION_DESIGN_SYSTEM.md and COMPONENT_REGISTRY.md.
+
+## 9. Phase 05A homepage preview ownership
+
+`content/home.ts` owns typed copy and CTA route IDs; `config/assets.ts` owns typed artwork metadata. `features/home/components/` owns the server HomeHero section, replaceable decorative artwork and composition styles, importing shared/UI/motion foundations without modifying their data ownership. `features/home-preview/` assembles these with SiteShell. The thin `/dev/home` route guards before rendering; the production site layout/root is unchanged.
+
+Route metadata may supply a typed previewPath; the shared navigation resolver uses it only in development preview mode. Unavailable destinations continue to use the existing status inspector. Canonical URLs and publication/readiness requirements are unchanged. Content preview status is additionally enforced by HomeHero itself. No final artwork or production content is implied by a successful build.
+
+Only decorative artwork enters the existing small motion client boundary; text/actions are server-rendered. The hero does not import graphics, GSAP, Three or initialize canvas. See CONTENT_REGISTRY.md and COMPONENT_REGISTRY.md for exact content and APIs.

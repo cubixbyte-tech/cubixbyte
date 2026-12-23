@@ -11,12 +11,14 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "qa:design-system": "node scripts/verify-design-system.mjs",
-    "qa:phase03": "node scripts/verify-phase03.mjs"
+    "qa:phase03": "node scripts/verify-phase03.mjs",
+    "qa:phase05a": "node scripts/verify-phase05a.mjs"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "1.96.0",
+    "motion": "15.0.3",
     "next": "16.5.3",
     "radix-ui": "^1.9.1",
     "react": "19.3.1",

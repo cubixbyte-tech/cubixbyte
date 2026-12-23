@@ -1,0 +1,110 @@
+@reference "../../../styles/globals.css";
+/* Composition aliases consume foundations; geometry coordinates live only in the static artwork. */
+.hero {
+  background: var(--background);
+  color: var(--foreground);
+  overflow: clip;
+}
+.composition {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: start;
+  gap: var(--gap-block);
+  padding-block: var(--layout-section);
+  min-block-size: calc(100svh - var(--header-mobile));
+}
+.headline {
+  position: relative;
+  z-index: var(--z-scene);
+  font-family: var(--font-heading);
+  font-size: var(--text-display);
+  font-weight: var(--text-display--font-weight);
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--tracking-display);
+}
+.headline > span {
+  display: block;
+}
+.details {
+  position: relative;
+  z-index: var(--z-scene);
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-8);
+  max-inline-size: var(--measure-narrative);
+  min-inline-size: 0;
+}
+.supporting {
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg);
+  line-height: var(--text-body-lg--line-height);
+  max-inline-size: var(--measure-narrative);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-4) var(--spacing-8);
+}
+.artwork {
+  position: relative;
+  z-index: var(--z-base);
+  inline-size: calc(100% + var(--layout-padding) * 2);
+  margin-inline: calc(-1 * var(--layout-padding));
+  pointer-events: none;
+}
+.placeholder,
+.artworkImage {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+.artShadow {
+  fill: var(--foreground);
+  opacity: var(--opacity-shadow-raised);
+}
+.artMineral {
+  fill: var(--surface-muted);
+}
+.artJade {
+  fill: var(--brand-accent);
+}
+.artIvory {
+  fill: var(--background);
+  stroke: var(--border);
+  stroke-width: var(--border-hairline);
+}
+.artSurface {
+  fill: var(--surface);
+}
+.artEdge {
+  fill: var(--surface-muted);
+}
+.artLine {
+  stroke: var(--border);
+  stroke-width: var(--border-hairline);
+}
+@variant lg {
+  .composition {
+    min-block-size: calc(100svh - var(--header-desktop));
+    gap: var(--spacing-12);
+    padding-block: var(--spacing-24);
+  }
+  .details {
+    max-inline-size: calc(var(--spacing-40) * 3);
+  }
+  .artwork {
+    position: absolute;
+    inset-inline-end: calc(-1 * var(--layout-padding));
+    inset-block-end: 0;
+    inline-size: calc(100% / var(--columns-desktop) * 9);
+    margin: 0;
+  }
+}
+
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--control-md);
+}

@@ -1,6 +1,6 @@
 # CubixByte
 
-Phases 01 and 02 are approved, checkpointed locally as `0b5f455` and `9f77b90`. Phase 03 implements reusable UI and a guarded application-shell preview; owner review is pending. No production marketing pages are published.
+Phases 01–03 are checkpointed locally (`0b5f455`, `9f77b90`, `b07d175`). Phase 04 motion foundations and the original development-only visual are Ready for review. No production marketing pages are published.
 
 ## Development and checks
 
@@ -51,4 +51,19 @@ Read [AGENTS.md](AGENTS.md), [architecture](docs/ARCHITECTURE.md), [component re
 
 Primitive values must remain centralized. The prohibited light mineral/jade text pairing is avoided by foreground links and surfaced status components. Exact copy, route IDs and paths come from the typed planning sources. Do not activate a route until its real content and implementation are approved and verified.
 
-Phase 04, homepage sections, advanced motion, graphics, production content, contact endpoints, policies, logo assets and deployment remain separate approvals. Phase 03 changes are intentionally uncommitted for review.
+Phase 03 is checkpointed as `b07d175`. Phase 04 motion and development-only graphics are authorized; production homepage/content, contact endpoints, policies, logo assets and deployment remain separate gates. Phase 04 stays uncommitted for review.
+
+## Phase 04 preview
+
+Open `/dev/motion` on the development server. It defaults to a static poster with explicit desktop WebGL opt-in. Mobile, reduced motion, no JavaScript and failed/lost WebGL retain static fallback.
+
+```sh
+npm run test:motion
+npm run qa:phase04
+npm run demo:motion
+npm run assets:signature
+```
+
+The last commands record the focused demonstration and regenerate original posters from guarded `/dev/visual-capture`. Video recording uses Playwright's FFmpeg helper (`npx playwright install ffmpeg`). Both new routes must return 404 in production. See [motion API and ownership](docs/MOTION_DESIGN_SYSTEM.md) and [review evidence](docs/qa/phase-04/README.md). No production homepage is implemented.
+
+Phase 05A hero review: run `npm run dev` and open `/dev/home`. The exact-copy hero and replaceable static artwork are development-only; production remains the technical scaffold. `npm run qa:phase05a` expects development on port 3102 and production on port 3100 (override QA_BASE_URL / QA_PRODUCTION_URL as needed).

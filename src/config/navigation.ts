@@ -48,7 +48,9 @@ export function navEntry(
   if (!preview && !isPublished(route)) return null;
   const canonical = route.canonical + (anchor ? `#${anchor}` : "");
   const href = preview
-    ? `/dev/shell?route=${encodeURIComponent(id)}${anchor ? `&category=${encodeURIComponent(anchor)}` : ""}`
+    ? route.previewPath
+      ? route.previewPath + (anchor ? `#${anchor}` : "")
+      : `/dev/shell?route=${encodeURIComponent(id)}${anchor ? `&category=${encodeURIComponent(anchor)}` : ""}`
     : canonical;
   return { id, label: route.label, canonical, href, status: route.status };
 }

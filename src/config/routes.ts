@@ -13,6 +13,7 @@ export type RouteDefinition = {
   id: RouteId;
   label: string;
   canonical: string;
+  previewPath?: `/dev/${string}`;
   template: string;
   status: PublicationStatus;
   readiness: "metadata-only" | "technical-scaffold" | "approved-content";
@@ -22,6 +23,7 @@ const coreRoutes: readonly RouteDefinition[] = [
     id: "home",
     label: "Home",
     canonical: "/",
+    previewPath: "/dev/home",
     template: "Home",
     status: "draft",
     readiness: "technical-scaffold",

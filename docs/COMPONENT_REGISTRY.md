@@ -55,4 +55,36 @@ Public links require published status and approved content readiness. Future act
 
 The technical fixtures are `/dev/ui` and `/dev/shell`; the latter also supports an explicit inverse header. All previews return 404 in production. `npm run qa:phase03` generates browser evidence under `docs/qa/phase-03/`; `npm run qa:design-system` retains foundation regression coverage. Final exact outcomes and limitations are recorded in PROJECT_STATUS.md. These fixtures are equivalent visual examples for current reuse; Storybook is not added.
 
-No production forms, marketing page sections, animation presets, graphics, fabricated content or global state framework is part of this registry. Component review is pending owner approval.
+At the Phase 03 checkpoint, no motion or graphics had been introduced. Production forms, marketing sections, fabricated content and global state remain outside scope. Phase 04 contracts follow below.
+
+## Phase 04 motion and graphics
+
+Phase 03 checkpoint: `b07d175`. The three desktop service columns are calculated from existing ordered group data; labels, category records, canonical URLs and navigation configuration are unchanged.
+
+| Component / owner                    | API and purpose                                   | Behavior and lifecycle                                                                                                                       |
+| ------------------------------------ | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| MotionProvider / motion              | children; LazyMotion and MotionConfig             | Feature-scoped, respects preference; no public global animation                                                                              |
+| Reveal / motion                      | children, block/text/image kind, index, replayKey | Visible SSR baseline; finite intersection effect; capped delays; live preference setup restores visibility; cleanup disconnects/stops safely |
+| TextReveal / motion                  | text, replayKey                                   | Intact accessible phrase; no duplicate reader text                                                                                           |
+| Stagger / motion                     | fixed ordered React nodes, replayKey              | Shared reveal implementation; capped item delay; not a mutable-list FLIP API                                                                 |
+| ImageReveal / motion                 | children, replayKey                               | Clipping wrapper only; alt/dimensions retained; static under reduced motion                                                                  |
+| createScrollDriver / motion          | element, normalized callback, async disposer      | GSAP native scroll progression; no pinning or scroll interception                                                                            |
+| createSignatureModel / graphics      | palette; geometry/state/disposer                  | Original procedural lattice; CPU-testable without DOM/React/WebGL                                                                            |
+| createSignatureEngine / graphics     | host, palette, failure callback                   | Three rendering, physical materials/light/shadows; resize, demand/visibility rendering and disposal                                          |
+| createSignatureController / graphics | host, scroll target, palette, failure callback    | GSAP assembly/scroll; single writer of model state; scoped teardown                                                                          |
+| SignatureVisual / graphics           | static-first reusable graphic                     | Desktop opt-in; static mobile/reduced/no-JS/unavailable/lost-context fallback; named controls and image description                          |
+
+Motion values are defined only in `styles/motion.css`; JS reads them. Optical/geometry parameters belong to graphics and reuse existing color primitives. Motion owns DOM properties; GSAP owns model progression; Three renders. See MOTION_DESIGN_SYSTEM.md.
+
+Development-only `/dev/motion` composes the fixtures; `/dev/visual-capture` renders deterministic poster frames from the same model. Neither is a production page. Phase 04 visual review is pending.
+
+## Phase 05A homepage composition
+
+| Component / owner                   | API and purpose                                | Variants, states and ownership                                                                                                                                                        |
+| ----------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| HomeHero / features/home            | typed content, artwork, published/preview mode | Server section; guarded preview-only content; responsive editorial display, supporting copy and two shared links; semantic light theme; complete static/reduced/no-JS layout          |
+| HeroArtwork / features/home         | HeroArtworkAsset                               | Decorative placeholder or approved static image; dimensions reserved independently of asset presence; no interactive or WebGL state; replacement configuration owns dimensions/source |
+| HomePreview / features/home-preview | composition only                               | One SiteShell with active home; development route guard owns access                                                                                                                   |
+| TextLink / ui                       | existing props plus size from buttonVariants   | Action sizes reuse Button variants; default md unchanged; lg hero action and accessible inline secondary minimum target                                                               |
+
+`content/home.ts` owns exact hero copy and route IDs; `config/assets.ts` owns the replaceable artwork contract; `docs/CONTENT_REGISTRY.md` records the section brief and rationale. Home's optional `previewPath` is centralized in route metadata. Header, footer and hero keep using the same navigation resolver; canonical URLs and publication gates are unchanged. `/dev/home` is the only actual hero composition and returns 404 in production.

@@ -1,5 +1,22 @@
 # CubixByte — Decision Log
 
+## Phase 04 implementation decisions
+
+Owner authorized motion foundations and an original development-only spatial prototype. Phase 03 checkpoint was created first as `b07d175`, including the verified three-column refinement and no Phase 04 code.
+
+- One CSS source adopts the master motion durations/easings/stagger/distances. Motion reads values for DOM reveals; GSAP CustomEase reads the same curve for assembly. Motion owns DOM properties; GSAP owns normalized scroll/assembly; Three renders supplied state. No overlapping animation ownership.
+- SSR/no-JS content is visible. Desktop WebGL requires opt-in. Mobile/reduced/no-JS/unavailable/lost-context modes remain static. Existing public UI is not animated and no mandatory intro is added.
+- Runtime additions: Motion 15.0.3, GSAP 3.15.1, Three 0.188.0. Development: @types/three 0.188.0 and sharp 0.35.6. Lockfile records the tree. No R3F, Lenis or remote model asset.
+- Original 78-element connected lattice: porcelain frames/spines/ribs, jade glass shelves/fins, frosted screens, metal joints and curved loops. Optical settings and lighting are artwork parameters, not another UI palette. Three's procedural environment supplies reflections, not competitor geometry.
+- Posters are captured from the same deterministic model, separately framed for mobile. WebP captures: 40,954 bytes desktop, 23,862 bytes mobile. A focused 12.64-second WebM demonstrates assembly, forward/reverse scroll and reveals.
+- Bounded DPR/transmission/shadow/environment settings and demand rendering. Observer/visibility pauses, full renderer/model/context disposal, scoped tween/ScrollTrigger cleanup and asynchronous cancellation protect lifecycle. Failed controller initialization releases its engine.
+- Native scroll drives assembly then orientation without scroll interception or JavaScript pin spacers. Manual replay is finite and the next scroll update takes ownership again. No perpetual motion.
+- CPU tests exercise model/state/materials/disposal without WebGL. Browser QA uses reproducible software WebGL, not device performance certification. Owner visual review and later real-device validation remain pending.
+
+Final result: Ready for review. Lint, strict typecheck, formatting and optimized build passed. Three CPU tests and ten browser cases passed, including six widths, 200% text size, assembly/scroll, reduced motion, resource cleanup and unavailable/lost WebGL. Final production check returned root 200 with one main/no prototype; eight preview/planned requests returned 404 and both fallback assets returned 200. Exact evidence is in PROJECT_STATUS.md and the Phase 04 QA folder.
+
+Phase 04 remains uncommitted. No Phase 05, homepage, push or deployment. Owner visual review and real-device performance validation remain pending.
+
 ## Owner-approved direction (from the supplied planning documents)
 
 - Work in explicitly authorized phases; Phase 01 covers the repository foundation only.
@@ -118,3 +135,19 @@ Phase 03 owner approval and any future checkpoint remain pending. No Phase 03 co
 ## Phase 03 checkpoint and refinement approval
 
 Owner authorized Phase 03 checkpoint after the three-column menu refinement. Added a pure reusable contiguous balancing helper; no approved content/navigation configuration changed. Lint, typecheck, optimized build and full browser suite passed, including desktop three-column structure, enlarged text and menu behavior. Phase 04 is separately authorized by this request; no homepage or marketing content is authorized.
+
+## Phase 05A — Homepage hero preview
+
+Owner authorized the exact proposed headline, supporting copy and CTA labels for a development composition. This does not approve production publication. The content registry records the compact section brief, each copy decision and its source; no extra marketing labels or claims are added.
+
+HomeHero is a server-owned feature section. The route composes HomePreview, existing SiteShell, typed content and typed artwork configuration. Existing semantic colors, display/body typography, Container and buttons remain canonical. The large primary action adds a backwards-compatible TextLink size prop backed by the existing button variant source. A 44px minimum target is applied to the inline secondary action using the existing control token.
+
+The editorial display spans the scene above an offset architectural aperture. The original lightweight SVG is a disposable static placeholder, not final artwork, a logo or the Phase 04 sculpture. Its asset union supports replacement with a dimensioned approved image. No new dependencies, videos, models or WebGL initialization. Motion is limited to the existing decorative reveal; copy and CTAs are always statically present.
+
+The approved sitemap's Contact and Services IDs remain the CTA destinations. Until actual pages are published they resolve to the existing guarded inspector, which makes no successful-consultation claim. The centralized home previewPath allows shared Home links to reach `/dev/home`; canonical `/` remains draft and unchanged publicly.
+
+Client navigation testing found an existing Reveal teardown error: animation controls were updated after unmount. The shared cleanup now disconnects and stops only; live reduced-motion setup retains visible restoration. The complete hero suite covers client CTA navigation and return, reduced motion and no-JavaScript behavior with zero unhandled page errors.
+
+All ten browser cases passed: eleven widths 320–1920px; 200% text enlargement at four widths; actual font rendering; keyboard/focus; contrast minimum 5.37:1 for primary text and 5.83:1 across decorative headline surfaces; absent artwork; reduced motion; no-JS; production isolation. A cold-cache 6x CPU/1.6Mbps development observation recorded FCP/LCP 1.112s, CLS 0.014 and zero WebGL. This is not production performance certification. Evidence is under `docs/qa/phase-05a/`.
+
+Phase 05A is Ready for review, not approved. No subsequent sections, checkpoint, push or deployment. Existing Phase 04 changes remain uncommitted and preserved.

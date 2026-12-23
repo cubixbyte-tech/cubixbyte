@@ -1,0 +1,26 @@
+/* Canonical motion values, adopted from master design system section 8. */
+:root {
+  --motion-feedback: 100ms;
+  --motion-micro: 180ms;
+  --motion-component: 300ms;
+  --motion-reveal: 600ms;
+  --motion-page: 800ms;
+  --motion-signature: 1200ms;
+  --motion-stagger: 60ms;
+  --motion-stagger-max: 240ms;
+  --motion-distance: var(--spacing-4);
+  --motion-distance-large: var(--spacing-6);
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-linear: linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-motion] {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+}
