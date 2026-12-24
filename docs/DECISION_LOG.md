@@ -1,5 +1,16 @@
 # CubixByte — Decision Log
 
+## CI and branch strategy — 2026-12-24
+
+Owner-approved: use main as the sole default branch, a dedicated branch per page or infrastructure milestone, and one consolidated milestone commit rather than per-file commits. Review through pull requests before integrating into main. No deployment is authorized.
+
+Implementation decisions:
+
+- CI uses GitHub-hosted Ubuntu runners, the existing Node version in `.nvmrc`, npm 11.19.1 and `npm ci` for repeatable installs.
+- Required quality gate proposed: lint, typecheck, formatting, motion unit tests and production build in one job named Quality checks. Pull requests against main and changes merged into main trigger validation; stale runs are canceled.
+- The workflow has read-only repository permissions and no deployment credentials. Production publishing and screenshot clearance remain separate approvals. Private-media and browser visual tests remain manual for now.
+- Require the quality check on main after the first successful run; do not claim enforcement until repository settings are verified.
+
 ## Phase 04 implementation decisions
 
 Owner authorized motion foundations and an original development-only spatial prototype. Phase 03 checkpoint was created first as `b07d175`, including the verified three-column refinement and no Phase 04 code.

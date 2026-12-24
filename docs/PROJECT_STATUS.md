@@ -1,5 +1,20 @@
 # CubixByte — Project Status
 
+## CI foundation — 2026-12-24
+
+**Current state:** Ready for initial CI verification and owner review.
+**Branch:** `chore/setup-ci`; base `main` at `c3f3ddc`.
+
+- Main is the sole default branch; redundant master was removed after confirming identical history.
+- Added `.github/workflows/ci.yml`: a read-only Ubuntu job for pull requests targeting main, pushes to main, and manual runs. It uses the existing Node and npm versions, lockfile and quality scripts.
+- Automated steps: `npm ci`, lint, typecheck, format check, motion unit tests and production build. The browser-based editor cannot execute these locally; the first GitHub Actions run is the verification gate.
+- Browser QA requiring local private media and manual visual review remains separate. No deployment, homepage change, or approval to publish project assets.
+- Pending: successful CI run, review and merge, then require the quality check on main. Next development milestone remains the next approved homepage section.
+
+---
+
+## Historical Phase 05D handoff
+
 **Current phase:** Phase 05D — Selected Work
 **Current state:** Owner authorized checkpoint and push to main and master
 **Authorization:** Phase 05C owner approval recorded; existing checkpoint 0bb5cb9d027dca547837805cd6a73afd595d1e11 verified on main. No duplicate Phase 05C checkpoint created. Owner now authorized the Phase 05D checkpoint and synchronization of main and master. No deployment authorized.
