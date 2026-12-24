@@ -1,0 +1,31 @@
+.preview {
+  display: grid;
+  gap: var(--spacing-12);
+  padding-block: var(--spacing-12);
+}
+.preview header {
+  display: grid;
+  gap: var(--spacing-4);
+  max-inline-size: var(--measure-narrative);
+}
+.preview h1 {
+  font-size: var(--text-h2);
+}
+.specimens {
+  display: grid;
+  gap: var(--spacing-6);
+  padding-block: var(--spacing-12);
+  border-block-start: var(--border-hairline) solid var(--border);
+}
+.specimens > button {
+  justify-self: start;
+}
+.item {
+  border-block-end: var(--border-hairline) solid var(--border);
+  padding-block: var(--spacing-3);
+}
+.image {
+  inline-size: 100%;
+  max-inline-size: var(--breakpoint-md);
+  block-size: auto;
+}

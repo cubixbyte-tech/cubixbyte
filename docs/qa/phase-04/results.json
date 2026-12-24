@@ -1,0 +1,88 @@
+{
+  "browser": "159.0.4402.78",
+  "checks": [
+    {
+      "name": "static-first layout, mobile fallback and 200% text enlargement",
+      "pass": true
+    },
+    {
+      "name": "explicit enhancement, physical scene budget and assembly animation",
+      "pass": true
+    },
+    {
+      "name": "render-on-demand idle behavior",
+      "pass": true
+    },
+    {
+      "name": "native scroll-driven transform without pin spacers",
+      "pass": true
+    },
+    {
+      "name": "DOM reveal replay and offscreen rendering pause",
+      "pass": true
+    },
+    {
+      "name": "live reduced-motion disposes WebGL and reveals all content",
+      "pass": true
+    },
+    {
+      "name": "repeated opt-in cleanup and WebGL context-loss fallback",
+      "pass": true
+    },
+    {
+      "name": "reduced-motion and mobile never initialize 3D",
+      "pass": true
+    },
+    {
+      "name": "static fallback and text remain available without JavaScript",
+      "pass": true
+    },
+    {
+      "name": "unavailable WebGL keeps the static poster",
+      "pass": true
+    }
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "canvases": 0
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "canvases": 0
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "canvases": 0
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "canvases": 0
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "canvases": 0
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "canvases": 0
+    }
+  ],
+  "metrics": {
+    "testid": "webgl-host",
+    "visible": "true",
+    "ready": "true",
+    "progress": "0.600",
+    "drawCalls": "227",
+    "triangles": "70564",
+    "renders": "5",
+    "rendering": "visible",
+    "dpr": 1
+  }
+}

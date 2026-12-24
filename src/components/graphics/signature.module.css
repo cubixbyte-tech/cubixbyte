@@ -1,0 +1,60 @@
+@reference "../../styles/globals.css";
+.scene {
+  --signature-scroll-span: 240svh;
+  --signature-stage-height: 75svh;
+  position: relative;
+}
+.scene[data-active="true"] {
+  min-block-size: var(--signature-scroll-span);
+}
+.sticky {
+  position: sticky;
+  inset-block-start: var(--spacing-4);
+  display: grid;
+  gap: var(--spacing-4);
+}
+.viewport {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 4/5;
+  background: var(--background);
+  overflow: hidden;
+  border: var(--border-hairline) solid var(--border);
+}
+@variant md {
+  .viewport {
+    aspect-ratio: 4/3;
+    max-block-size: var(--signature-stage-height);
+  }
+}
+.poster {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.canvas[data-visible="true"] {
+  opacity: 1;
+}
+.canvas canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-2);
+  background: var(--background);
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    min-block-size: 0 !important;
+  }
+}

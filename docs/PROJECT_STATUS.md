@@ -4,6 +4,10 @@
 **Current state:** Owner authorized checkpoint and push to main and master
 **Authorization:** Phase 05C owner approval recorded; existing checkpoint 0bb5cb9d027dca547837805cd6a73afd595d1e11 verified on main. No duplicate Phase 05C checkpoint created. Owner now authorized the Phase 05D checkpoint and synchronization of main and master. No deployment authorized.
 
+## Phase 04 preservation checkpoint
+
+Owner authorized checkpointing the remaining Phase 04 prototype, posters, demonstration, tests, documentation and matching dependency lockfile, then syncing both GitHub branches. All three motion tests, ten browser checks, lint, strict typecheck, formatting and optimized build passed again. Regenerated Phase 02/03 QA files remain local and excluded. Private project images remain ignored. No new development phase or deployment.
+
 ## Delivered scope
 
 SelectedWork follows BusinessObjectives in the development homepage. Central typed project records preserve the three approved titles, categories and descriptions. Reusable featured/compact showcases maintain a compact editorial layout, with Unblok left and Safawells/Seyloq right on desktop, naturally stacked on small screens. Homepage composition remains clean. Three future case study records use planned canonical paths and remain inactive. Explore our work opens the existing guarded Work inspector.
