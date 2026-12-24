@@ -1,0 +1,90 @@
+@reference "../../styles/globals.css";
+.project {
+  min-inline-size: 0;
+}
+.gallery {
+  display: grid;
+  gap: var(--spacing-2);
+  min-inline-size: 0;
+}
+.shot {
+  margin: 0;
+  min-inline-size: 0;
+  overflow: clip;
+  border: var(--border-hairline) solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.shot > div {
+  block-size: 100%;
+}
+.image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  transition: transform var(--motion-component) var(--ease-standard);
+}
+@media (hover: hover) {
+  .shot:hover .image {
+    transform: translateY(calc(-1 * var(--spacing-1)));
+  }
+}
+.caption {
+  padding-block-start: var(--spacing-4);
+}
+.caption h3 {
+  margin: 0;
+}
+.category {
+  color: var(--muted-foreground);
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+  margin-block-start: var(--spacing-2);
+}
+.description {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  margin-block-start: var(--spacing-2);
+}
+.featured .shot {
+  aspect-ratio: 16 / 10;
+}
+.featured .image {
+  block-size: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.featured .shot + .shot {
+  position: relative;
+  inline-size: 80%;
+  justify-self: end;
+  margin-block-start: calc(-1 * var(--spacing-4));
+}
+.featured h3 {
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+}
+.compact {
+  display: grid;
+  gap: var(--spacing-4);
+}
+.compact h3 {
+  font-size: var(--text-h4);
+  line-height: var(--text-h4--line-height);
+}
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+    transform: none !important;
+  }
+}
+@variant md {
+  .compact {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: var(--spacing-6);
+  }
+  .compact .caption {
+    padding-block-start: 0;
+  }
+}

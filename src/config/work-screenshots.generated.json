@@ -1,0 +1,114 @@
+{
+  "assets": {
+    "unblok-issues": {
+      "width": 1440,
+      "height": 900,
+      "originalSha256": "4020835cdcc932d3d67d5e0cb7a21fda5a464d1fd96ede76408818a6e65803df",
+      "variants": [
+        {
+          "width": 480,
+          "height": 300,
+          "bytes": 11148
+        },
+        {
+          "width": 768,
+          "height": 480,
+          "bytes": 24326
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "bytes": 53956
+        }
+      ]
+    },
+    "unblok-roadmap": {
+      "width": 1440,
+      "height": 900,
+      "originalSha256": "4058d9549086ec6559b196d7a797669b4e5dbf44671e8b228d01ea43eb1e7a03",
+      "variants": [
+        {
+          "width": 480,
+          "height": 300,
+          "bytes": 8980
+        },
+        {
+          "width": 768,
+          "height": 480,
+          "bytes": 18962
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "bytes": 43374
+        }
+      ]
+    },
+    "safawells-search": {
+      "width": 1903,
+      "height": 716,
+      "originalSha256": "f8d22b0a6cebb5d0711968f76beb18ef6daef38b13ef64060999fda0f804fb1e",
+      "variants": [
+        {
+          "width": 480,
+          "height": 181,
+          "bytes": 13524
+        },
+        {
+          "width": 768,
+          "height": 289,
+          "bytes": 26588
+        },
+        {
+          "width": 1280,
+          "height": 482,
+          "bytes": 54222
+        }
+      ]
+    },
+    "safawells-destinations": {
+      "width": 1907,
+      "height": 434,
+      "originalSha256": "546ecae41ac53299fbee4528cdc5297c05f2cce172c831c871be16225254b54e",
+      "variants": [
+        {
+          "width": 480,
+          "height": 109,
+          "bytes": 6836
+        },
+        {
+          "width": 768,
+          "height": 175,
+          "bytes": 14372
+        },
+        {
+          "width": 1280,
+          "height": 291,
+          "bytes": 32724
+        }
+      ]
+    },
+    "seyloq-conversation": {
+      "width": 1440,
+      "height": 960,
+      "originalSha256": "1bc454506c455d97d2c71a18e4e5cd1597d3c75934cdf4bcd0679d5c10a957c2",
+      "variants": [
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 15464
+        },
+        {
+          "width": 768,
+          "height": 512,
+          "bytes": 33984
+        },
+        {
+          "width": 1280,
+          "height": 853,
+          "bytes": 70218
+        }
+      ]
+    }
+  }
+}

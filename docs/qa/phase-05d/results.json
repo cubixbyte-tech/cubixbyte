@@ -1,0 +1,777 @@
+{
+  "checks": [
+    {
+      "name": "authentic originals and fifteen optimized variants retained privately",
+      "pass": true
+    },
+    {
+      "name": "exact approved project copy, four displayed screenshot identities and four ordered sections",
+      "pass": true
+    },
+    {
+      "name": "development media allowlist, no-store delivery and image-proxy denial",
+      "pass": true
+    },
+    {
+      "name": "responsive composition 320–1920 with featured-left compact-right desktop layout",
+      "pass": true
+    },
+    {
+      "name": "200% text enlargement reflows captions and grows section naturally",
+      "pass": true
+    },
+    {
+      "name": "real image alternatives, safe keyboard CTA, unpublished case inactivity and contrast",
+      "pass": true
+    },
+    {
+      "name": "reduced motion, hover without fake links and complete no-JavaScript view",
+      "pass": true
+    },
+    {
+      "name": "private desktop tablet mobile review screenshots",
+      "pass": true
+    },
+    {
+      "name": "production blocks all pending-clearance screenshots, optimizer access and unpublished case pages",
+      "pass": true
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "height": 1507.53125,
+      "projects": [
+        {
+          "id": "unblok",
+          "left": 16,
+          "right": 304,
+          "top": 71.96875,
+          "bottom": 413.9375
+        },
+        {
+          "id": "safawells",
+          "left": 16,
+          "right": 304,
+          "top": 445.9375,
+          "bottom": 777.296875
+        },
+        {
+          "id": "seyloq",
+          "left": 16,
+          "right": 304,
+          "top": 809.296875,
+          "bottom": 1207.125
+        }
+      ],
+      "images": [
+        {
+          "id": "unblok-issues",
+          "width": 286,
+          "loaded": true
+        },
+        {
+          "id": "safawells-search",
+          "width": 286,
+          "loaded": true
+        },
+        {
+          "id": "safawells-destinations",
+          "width": 286,
+          "loaded": true
+        },
+        {
+          "id": "seyloq-conversation",
+          "width": 286,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "scroll": 360,
+      "height": 1514.578125,
+      "projects": [
+        {
+          "id": "unblok",
+          "left": 16,
+          "right": 344,
+          "top": 24.578125,
+          "bottom": 365.953125
+        },
+        {
+          "id": "safawells",
+          "left": 16,
+          "right": 344,
+          "top": 397.953125,
+          "bottom": 753.46875
+        },
+        {
+          "id": "seyloq",
+          "left": 16,
+          "right": 344,
+          "top": 785.46875,
+          "bottom": 1209.96875
+        }
+      ],
+      "images": [
+        {
+          "id": "unblok-issues",
+          "width": 326,
+          "loaded": true
+        },
+        {
+          "id": "safawells-search",
+          "width": 326,
+          "loaded": true
+        },
+        {
+          "id": "safawells-destinations",
+          "width": 326,
+          "loaded": true
+        },
+        {
+          "id": "seyloq-conversation",
+          "width": 326,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "height": 1545.859375,
+      "projects": [
+        {
+          "id": "unblok",
+          "left": 16,
+          "right": 374,
+          "top": 8.9375,
+          "bottom": 369.0625
+        },
+        {
+          "id": "safawells",
+          "left": 16,
+          "right": 374,
+          "top": 401.0625,
+          "bottom": 774.703125
+        },
+        {
+          "id": "seyloq",
+          "left": 16,
+          "right": 374,
+          "top": 806.703125,
+          "bottom": 1225.609375
+        }
+      ],
+      "images": [
+        {
+          "id": "unblok-issues",
+          "width": 356,
+          "loaded": true
+        },
+        {
+          "id": "safawells-search",
+          "width": 356,
+          "loaded": true
+        },
+        {
+          "id": "safawells-destinations",
+          "width": 356,
+          "loaded": true
+        },
+        {
+          "id": "seyloq-conversation",
+          "width": 356,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 480,
+      "scroll": 480,
+      "height": 1721.890625,
+      "projects": [
+        {
+          "id": "unblok",
+          "left": 16,
+          "right": 464,
+          "top": -76.046875,
+          "bottom": 341.515625
+        },
+        {
+          "id": "safawells",
+          "left": 16,
+          "right": 464,
+          "top": 373.515625,
+          "bottom": 802.15625
+        },
+        {
+          "id": "seyloq",
+          "left": 16,
+          "right": 464,
+          "top": 834.15625,
+          "bottom": 1313.6875
+        }
+      ],
+      "images": [
+        {
+          "id": "unblok-issues",
+          "width": 446,
+          "loaded": true
+        },
+        {
+          "id": "safawells-search",
+          "width": 446,
+          "loaded": true
+        },
+        {
+          "id": "safawells-destinations",
+          "width": 446,
+          "loaded": true
+        },
+        {
+          "id": "seyloq-conversation",
+          "width": 446,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 640,
+      "scroll": 640,
+      "height": 1923.9375,
+      "projects": [
+        {
+          "id": "unblok",
+          "left": 16,
+          "right": 624,
+          "top": -231.390625,
+          "bottom": 262.6875
+        },
+        {
+          "id": "safawells",
+          "left": 16,
+          "right": 624,
+          "top": 294.6875,
+          "bottom": 795.484375
+        },
+        {
+          "id": "seyloq",
+          "left": 16,
+          "right": 624,
+          "top": 827.484375,
+          "bottom": 1414.765625
+        }
+      ],
+      "images": [
+        {
+          "id": "unblok-issues",
+          "width": 606,
+          "loaded": true
+        },
+        {
+          "id": "safawells-search",
+          "width": 606,
+          "loaded": true
+        },
+        {
+          "id": "safawells-destinations",
+          "width": 606,
+          "loaded": true
+        },
+        {
+          "id": "seyloq-conversation",
+          "width": 606,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "height": 1485.84375,
+      "projects": [
+        {
+          "id": "unblok",
+          "left": 24,
+          "right": 744,
+          "top": -9.34375,
+          "bottom": 556.40625
+        },
+        {
+          "id": "safawells",
+          "left": 24,
+          "right": 744,
+          "top": 588.40625,
+          "bottom": 851.46875
+        },
+        {
+          "id": "seyloq",
+          "left": 24,
+          "right": 744,
+          "top": 883.46875,
+          "bottom": 1195.53125
+        }
+      ],
+      "images": [
+        {
+          "id": "unblok-issues",
+          "width": 718,
+          "loaded": true
+        },
+        {
+          "id": "safawells-search",
+          "width": 415.59375,
+          "loaded": true
+        },
+        {
+          "id": "safawells-destinations",
+          "width": 415.59375,
+          "loaded": true
+        },
+        {
+          "id": "seyloq-conversation",
+          "width": 415.59375,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 1023,
+      "scroll": 1023,
+      "height": 1849.40625,
+      "projects": [
+        {
+          "id": "unblok",
+          "left": 24,
+          "right": 999,
+          "top": -183.953125,
+          "bottom": 544.53125
+        },
+        {
+          "id": "safawells",
+          "left": 24,
+          "right": 999,
+          "top": 576.53125,
+          "bottom": 932.03125
+        },
+        {
+          "id": "seyloq",
+          "left": 24,
+          "right": 999,
+          "top": 964.03125,
+          "bottom": 1378.09375
+        }
+      ],
+      "images": [
+        {
+          "id": "unblok-issues",
+          "width": 973,
+          "loaded": true
+        },
+        {
+          "id": "safawells-search",
+          "width": 568.59375,
+          "loaded": true
+        },
+        {
+          "id": "safawells-destinations",
+          "width": 568.59375,
+          "loaded": true
+        },
+        {
+          "id": "seyloq-conversation",
+          "width": 568.59375,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "height": 724.578125,
+      "projects": [
+        {
+          "id": "unblok",
+          "left": 32,
+          "right": 500,
+          "top": 378.34375,
+          "bottom": 815.5625
+        },
+        {
+          "id": "safawells",
+          "left": 549,
+          "right": 992,
+          "top": 378.34375,
+          "bottom": 548.46875
+        },
+        {
+          "id": "seyloq",
+          "left": 549,
+          "right": 992,
+          "top": 580.46875,
+          "bottom": 809.1875
+        }
+      ],
+      "images": [
+        {
+          "id": "unblok-issues",
+          "width": 466,
+          "loaded": true
+        },
+        {
+          "id": "safawells-search",
+          "width": 249.390625,
+          "loaded": true
+        },
+        {
+          "id": "safawells-destinations",
+          "width": 249.390625,
+          "loaded": true
+        },
+        {
+          "id": "seyloq-conversation",
+          "width": 249.390625,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "scroll": 1280,
+      "height": 790.734375,
+      "projects": [
+        {
+          "id": "unblok",
+          "left": 32,
+          "right": 628,
+          "top": 353.390625,
+          "bottom": 848.375
+        },
+        {
+          "id": "safawells",
+          "left": 677,
+          "right": 1248,
+          "top": 353.390625,
+          "bottom": 562.4375
+        },
+        {
+          "id": "seyloq",
+          "left": 677,
+          "right": 1248,
+          "top": 594.4375,
+          "bottom": 846.890625
+        }
+      ],
+      "images": [
+        {
+          "id": "unblok-issues",
+          "width": 594,
+          "loaded": true
+        },
+        {
+          "id": "safawells-search",
+          "width": 326.1875,
+          "loaded": true
+        },
+        {
+          "id": "safawells-destinations",
+          "width": 326.1875,
+          "loaded": true
+        },
+        {
+          "id": "seyloq-conversation",
+          "width": 326.1875,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "height": 853.515625,
+      "projects": [
+        {
+          "id": "unblok",
+          "left": 32,
+          "right": 708,
+          "top": 325.65625,
+          "bottom": 880.171875
+        },
+        {
+          "id": "safawells",
+          "left": 757,
+          "right": 1408,
+          "top": 325.65625,
+          "bottom": 563.71875
+        },
+        {
+          "id": "seyloq",
+          "left": 757,
+          "right": 1408,
+          "top": 595.71875,
+          "bottom": 880.171875
+        }
+      ],
+      "images": [
+        {
+          "id": "unblok-issues",
+          "width": 674,
+          "loaded": true
+        },
+        {
+          "id": "safawells-search",
+          "width": 374.1875,
+          "loaded": true
+        },
+        {
+          "id": "safawells-destinations",
+          "width": 374.1875,
+          "loaded": true
+        },
+        {
+          "id": "seyloq-conversation",
+          "width": 374.1875,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "height": 853.5,
+      "projects": [
+        {
+          "id": "unblok",
+          "left": 272,
+          "right": 948,
+          "top": 325.65625,
+          "bottom": 880.15625
+        },
+        {
+          "id": "safawells",
+          "left": 997,
+          "right": 1648,
+          "top": 325.65625,
+          "bottom": 563.703125
+        },
+        {
+          "id": "seyloq",
+          "left": 997,
+          "right": 1648,
+          "top": 595.703125,
+          "bottom": 880.15625
+        }
+      ],
+      "images": [
+        {
+          "id": "unblok-issues",
+          "width": 674,
+          "loaded": true
+        },
+        {
+          "id": "safawells-search",
+          "width": 374.1875,
+          "loaded": true
+        },
+        {
+          "id": "safawells-destinations",
+          "width": 374.1875,
+          "loaded": true
+        },
+        {
+          "id": "seyloq-conversation",
+          "width": 374.1875,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "height": 1545.859375,
+      "projects": [
+        {
+          "id": "unblok",
+          "left": 16,
+          "right": 374,
+          "top": 8.9375,
+          "bottom": 369.0625
+        },
+        {
+          "id": "safawells",
+          "left": 16,
+          "right": 374,
+          "top": 401.0625,
+          "bottom": 774.703125
+        },
+        {
+          "id": "seyloq",
+          "left": 16,
+          "right": 374,
+          "top": 806.703125,
+          "bottom": 1225.609375
+        }
+      ],
+      "images": [
+        {
+          "id": "unblok-issues",
+          "width": 356,
+          "loaded": true
+        },
+        {
+          "id": "safawells-search",
+          "width": 356,
+          "loaded": true
+        },
+        {
+          "id": "safawells-destinations",
+          "width": 356,
+          "loaded": true
+        },
+        {
+          "id": "seyloq-conversation",
+          "width": 356,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "height": 853.515625,
+      "projects": [
+        {
+          "id": "unblok",
+          "left": 32,
+          "right": 708,
+          "top": 325.65625,
+          "bottom": 880.171875
+        },
+        {
+          "id": "safawells",
+          "left": 757,
+          "right": 1408,
+          "top": 325.65625,
+          "bottom": 563.71875
+        },
+        {
+          "id": "seyloq",
+          "left": 757,
+          "right": 1408,
+          "top": 595.71875,
+          "bottom": 880.171875
+        }
+      ],
+      "images": [
+        {
+          "id": "unblok-issues",
+          "width": 674,
+          "loaded": true
+        },
+        {
+          "id": "safawells-search",
+          "width": 374.1875,
+          "loaded": true
+        },
+        {
+          "id": "safawells-destinations",
+          "width": 374.1875,
+          "loaded": true
+        },
+        {
+          "id": "seyloq-conversation",
+          "width": 374.1875,
+          "loaded": true
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "unblok-issues",
+      "width": 1440,
+      "height": 900,
+      "variantCount": 3,
+      "clearance": "pending"
+    },
+    {
+      "id": "unblok-roadmap",
+      "width": 1440,
+      "height": 900,
+      "variantCount": 3,
+      "clearance": "pending"
+    },
+    {
+      "id": "safawells-search",
+      "width": 1903,
+      "height": 716,
+      "variantCount": 3,
+      "clearance": "pending"
+    },
+    {
+      "id": "safawells-destinations",
+      "width": 1907,
+      "height": 434,
+      "variantCount": 3,
+      "clearance": "pending"
+    },
+    {
+      "id": "seyloq-conversation",
+      "width": 1440,
+      "height": 960,
+      "variantCount": 3,
+      "clearance": "pending"
+    }
+  ],
+  "contrast": [
+    {
+      "text": "Ideas made real.",
+      "ratio": 13.956048528416622
+    },
+    {
+      "text": "Explore our work.",
+      "ratio": 4.987066340025847
+    },
+    {
+      "text": "Unblok",
+      "ratio": 13.956048528416622
+    },
+    {
+      "text": "Productivity SaaS",
+      "ratio": 5.849020994123246
+    },
+    {
+      "text": "Making blockers and dependencies visible so teams can keep work moving.",
+      "ratio": 13.956048528416622
+    },
+    {
+      "text": "Safawells",
+      "ratio": 13.956048528416622
+    },
+    {
+      "text": "TravelTech",
+      "ratio": 5.849020994123246
+    },
+    {
+      "text": "Simplifying travel discovery and booking through AI-assisted search.",
+      "ratio": 13.956048528416622
+    },
+    {
+      "text": "Seyloq",
+      "ratio": 13.956048528416622
+    },
+    {
+      "text": "Communication",
+      "ratio": 5.849020994123246
+    },
+    {
+      "text": "Bringing messaging, community and everyday collaboration into one experience.",
+      "ratio": 13.956048528416622
+    }
+  ],
+  "assetClearance": "Development-only; public use pending owner clearance",
+  "performance": "Deferred; no timing investigation run"
+}

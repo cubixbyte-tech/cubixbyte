@@ -69,16 +69,16 @@ try {
   );
   await load();
   await check(
-    "20 canonical routes, five categories, stable IDs and publication gates",
+    "23 canonical routes, five categories, stable IDs and publication gates",
     async () => {
       const data = JSON.parse(
         await page.locator("#route-contracts").textContent(),
       );
-      assert.equal(data.routes.length, 20);
+      assert.equal(data.routes.length, 23);
       assert.equal(data.categories.length, 5);
       assert.equal(data.patterns.length, 8);
-      assert.equal(new Set(data.routes.map((r) => r.id)).size, 20);
-      assert.equal(new Set(data.routes.map((r) => r.canonical)).size, 20);
+      assert.equal(new Set(data.routes.map((r) => r.id)).size, 23);
+      assert.equal(new Set(data.routes.map((r) => r.canonical)).size, 23);
       assert.equal(
         data.routes.filter((r) => r.template === "ServiceDetail").length,
         13,

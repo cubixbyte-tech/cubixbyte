@@ -106,3 +106,23 @@ Descriptions and objective-to-service ID arrays are authored once in the typed c
 The mineral workspace follows the approved silhouette and clustered selector / modular pathway / recommendation composition. Radio-group semantics fit exclusive goal choice; Launch a digital product defaults selected. Shared keyboard interaction, visible check and forest fill distinguish selection. Forest text and semantic control-border replace the reference's prohibited jade/mineral text and faint required boundaries. The Relevant expertise label visible only in the concept is omitted because the requested content already makes the service list clear.
 
 The connected pathway is lightweight original inline SVG with existing Code2/Layers3/Rocket icons; no external asset or 3D renderer. Active path opacity/fill changes and existing finite content reveal are suppressed for reduced motion. Tablet and mobile reorganize the workspace; no mandatory hover. All recommendations remain readable without JavaScript. Acceptance covers five states, exact relationships, safe navigation, keyboard/touch, reflow/enlargement, contrast, reduced/static layout and publication isolation. No SelectedWork or later section.
+
+## selected-work / Phase 05D
+
+Source and approval: owner Phase 05D request, five supplied authentic product screenshots and the supplied editorial layout concept. Canonical typed project records: src/content/projects.ts. Section headline is Ideas made real.; section CTA is Explore our work. These exact words supersede the concept's View all work wording. No illustrative-concept badge, client identity, launch status, testimonial, metric or business outcome is authored.
+
+| Stable project ID | Approved title/category    | Approved description                                                          |
+| ----------------- | -------------------------- | ----------------------------------------------------------------------------- |
+| unblok            | Unblok / Productivity SaaS | Making blockers and dependencies visible so teams can keep work moving.       |
+| safawells         | Safawells / TravelTech     | Simplifying travel discovery and booking through AI-assisted search.          |
+| seyloq            | Seyloq / Communication     | Bringing messaging, community and everyday collaboration into one experience. |
+
+Purpose: provide concrete product-interface evidence immediately after the goal explorer. Unblok is the primary feature; Safawells and Seyloq are compact supporting entries. Captions remain HTML; supplied product identities/colors/interfaces are preserved. The design uses an ivory editorial grid, thin jade/mineral rules and natural content height instead of generic enclosing cards or horizontal scrolling.
+
+Owner clarification during implementation: preserve the user's single Unblok issue screenshot and 16:10 framing. Four screenshots are displayed (Unblok issues, Safawells search/destinations, Seyloq conversation); the fifth Unblok roadmap remains private as an unused alternate. No source or optimized image is redacted, regenerated or redesigned.
+
+Screenshot inspection found account/team identities and internal workspace content in Unblok; inventory/coverage/review counts and price/cancellation/confirmation claims in Safawells; participants, chats and trip/payment details in Seyloq. These details are not independently cleared. The owner explicitly chose preservation in development only with public use held pending clearance. See docs/asset-reviews/selected-work.md. No in-image claim is repeated as website proof.
+
+Both source PNGs and fifteen responsive WebP derivatives remain under Git-ignored assets/private-work. Generated metadata contains dimensions/hash/variant descriptors only. An allowlisted development image route serves the files with private/no-store headers; production returns 404 before reading them. Next's public image optimizer is restricted to approved public collections so it cannot proxy/cache pending-clearance media. Review captures are also ignored by Git; legacy full-page hero QA hides this section's private images during its capture only.
+
+Future project URLs are centralized planned CaseStudyDetail records /work/unblok, /work/safawells and /work/seyloq. No case page exists or becomes clickable from the showcase. Project headings/images remain inactive until published readiness exists. The section CTA uses the existing Work inspector in development; public Work stays gated. Current delivery is preview-only, with public asset promotion and full case-study approval left to a later explicit decision.

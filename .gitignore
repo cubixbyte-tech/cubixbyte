@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local video capture intermediates
+/docs/qa/phase-04/recording/
+
+# Project screenshots await public-use clearance (including rendered review captures)
+/assets/private-work/
+/docs/qa/phase-05d/screenshots/

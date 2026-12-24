@@ -1,3 +1,4 @@
+import { projects, type ProjectId } from "@/content/projects";
 import { services, type ServiceId } from "@/content/services";
 export type PublicationStatus = "planned" | "draft" | "published";
 export type CoreRouteId =
@@ -8,7 +9,8 @@ export type CoreRouteId =
   | "company"
   | "insights"
   | "contact";
-export type RouteId = CoreRouteId | `service:${ServiceId}`;
+export type RouteId =
+  CoreRouteId | `service:${ServiceId}` | `project:${ProjectId}`;
 export type RouteDefinition = {
   id: RouteId;
   label: string;
@@ -79,6 +81,14 @@ const coreRoutes: readonly RouteDefinition[] = [
 ];
 export const routes: readonly RouteDefinition[] = [
   ...coreRoutes,
+  ...projects.map((project) => ({
+    id: `project:${project.id}` as const,
+    label: project.title,
+    canonical: `/work/${project.slug}`,
+    template: "CaseStudyDetail",
+    status: "planned" as const,
+    readiness: "metadata-only" as const,
+  })),
   ...services.map((service) => ({
     id: `service:${service.id}` as const,
     label: service.title,

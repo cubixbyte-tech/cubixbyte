@@ -75,3 +75,9 @@ Phase 05B creative refinement uses the supplied static sculpture with accessible
 Hero creative refinement: the same guarded `/dev/home` now uses the actual supplied architectural scene as eager/high-priority responsive artwork. `npm run assets:hero` regenerates the six WebP variants from the preserved original; `npm run qa:hero-refinement` verifies loading priority, mobile crop, rendered-backdrop contrast, stable static layout and combined hero/expertise screenshots. Actual development performance measurements and limits are documented in docs/qa/phase-05a-refinement.
 
 Phase 05C adds the guarded BusinessObjectives explorer after expertise at `/dev/home#business-objectives`. `npm run qa:phase05c` verifies the five approved goals, centralized service relationships, accessible selection and responsive/static behavior. The prior 4.50s development LCP is deferred; no further performance investigation belongs to this milestone. Use QA_SKIP_PERFORMANCE=1 for the functional hero regression and exclude the expertise cold-cache case as documented in docs/qa/phase-05c.
+
+## Selected Work development preview
+
+Phase 05D is available at http://localhost:3000/dev/home#selected-work. Run the development server on localhost to preserve same-origin hydration. Its project records support future Work-page reuse; unpublished case studies stay inactive.
+
+Project screenshots are pending public-use clearance. Originals and WebP derivatives live only in ignored assets/private-work and are served by an allowlisted, development-only endpoint with private/no-store responses. Fresh checkouts must restore the owner-supplied originals locally before running npm run assets:work. See docs/asset-reviews/selected-work.md and docs/qa/phase-05d/README.md. Never place these images in public/ or import them into production bundles.

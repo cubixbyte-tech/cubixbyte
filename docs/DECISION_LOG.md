@@ -219,3 +219,21 @@ Phase 05C final handoff: Ready for review. Nine explorer cases passed, with all 
 ## Phase 05C owner approval and GitHub checkpoint
 
 Owner authorized the Phase 05C implementation checkpoint and a normal push of the current master branch plus its completed ancestor checkpoints to https://github.com/cubixbyte-tech/cubixbyte.git. Scope excludes concurrent hero CSS edits and unrelated Phase 04 work/dependencies. Existing quality/functional verification is recorded above; no new development or performance investigation. Publication requires tracked/index/history checks for secrets, environment files, dependencies and build outputs before push. No force-push or deployment.
+
+## Phase 05D - Selected Work authorization and asset review
+
+Phase 05C approval/checkpoint already exists as 0bb5cb9 on main, with owner approval recorded inside the committed status document. It was verified before Phase 05D; no duplicate/empty checkpoint was created. Current milestone authorizes SelectedWork only, immediately after BusinessObjectives, without push or deployment. Existing unrelated Phase 04 work and user hero edits remain preserved.
+
+Use the approved editorial reference as layout direction, not as a background or source of invented projects. Exact site copy is Ideas made real. / Explore our work. and the three owner-provided project names, categories and descriptions. Unblok is featured; Safawells and Seyloq are compact. No client, launch, testimonial, statistic or business-outcome claims added. Typed project records and three planned case URLs extend the central route catalog to 23 metadata records while preserving the original 20 core/service entries and service/navigation data.
+
+Inspection found privacy-sensitive names/workspace/chat/payment information and unverified travel marketing counts/guarantees inside the supplied screenshots. Owner explicitly directed: preserve screenshots in development only; hold public use pending clearance. Therefore originals/optimized WebP remain Git-ignored and outside public, served through a width/ID allowlisted development-only handler. Production returns 404. The public Next image optimizer only accepts approved /images and /visuals collections, excluding development media and preventing proxy/cache exposure. Review screenshots are ignored too. No redaction, interface redesign, generation or claim substantiation is invented.
+
+A concurrent owner edit changed Unblok to one issue screenshot with 16:10 framing. Owner confirmed leave it as it is. Preserve that edit: four displayed screenshots; the supplied roadmap remains a private optimized alternate. The reusable featured/compact showcase architecture supports the approved composition and future Work previews. Unpublished case studies are text/images, not clickable placeholders. Explore our work. resolves the existing development inspector; real Work/case pages stay unavailable.
+
+Existing finite image reveals and lightweight hover motion are reused with reduced/static/no-JS behavior. No new dependency or rendering engine. Functional tests use localhost because the existing development-origin guard blocks 127.0.0.1 HMR; switching the test host restores hydration without weakening that guard. The restarted local development server remains on port 3000. Prior unhydrated runs are not treated as successful interactive verification.
+
+Public screenshot clearance and case narratives remain future gates. Development LCP optimization remains deferred; no new timing investigation is part of this milestone. Final verification and private review captures are recorded in PROJECT_STATUS.md and docs/qa/phase-05d.
+
+Phase 05D final verification: lint with zero warnings, strict typecheck, formatting and optimized build passed. Nine targeted cases plus 16 shell/UI and nine objectives regression cases passed. Private media paths remain ignored/untracked. Ready for review; no Phase 05D commit, push or deployment.
+
+Owner authorized the Phase 05D checkpoint and non-force push to both main and master. Commit includes Selected Work and the preserved owner hero adjustment; separate Phase 04 prototype changes and historical recaptures are excluded. Tracked-path and credential-pattern inspection found no .env, node_modules, build outputs, private project screenshots or matching credentials.

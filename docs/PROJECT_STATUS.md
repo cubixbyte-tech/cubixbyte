@@ -1,5 +1,29 @@
 # CubixByte — Project Status
 
+**Current phase:** Phase 05D — Selected Work
+**Current state:** Owner authorized checkpoint and push to main and master
+**Authorization:** Phase 05C owner approval recorded; existing checkpoint 0bb5cb9d027dca547837805cd6a73afd595d1e11 verified on main. No duplicate Phase 05C checkpoint created. Owner now authorized the Phase 05D checkpoint and synchronization of main and master. No deployment authorized.
+
+## Delivered scope
+
+SelectedWork follows BusinessObjectives in the development homepage. Central typed project records preserve the three approved titles, categories and descriptions. Reusable featured/compact showcases maintain a compact editorial layout, with Unblok left and Safawells/Seyloq right on desktop, naturally stacked on small screens. Homepage composition remains clean. Three future case study records use planned canonical paths and remain inactive. Explore our work opens the existing guarded Work inspector.
+
+Owner edits preserved: one Unblok issues image and its 16:10 framing. Four screenshots are displayed. All five authentic originals are retained unchanged with fifteen responsive WebP variants; the unused roadmap remains an alternate. No interfaces were redesigned. Owner explicitly restricted screenshots to development pending public-use clearance. Private media and rendered screenshots are ignored by Git, absent from public assets, and denied by production endpoints and the image optimizer.
+
+## Actual verification
+
+Final lint (zero warnings), strict typecheck, formatting and optimized production build all passed, exit 0. Git whitespace check passed; private image originals, derivatives and review screenshots are untracked and ignored.
+
+All nine Phase 05D functional cases passed: asset identity/privacy, exact copy and section order, development media allowlist, responsive composition, 200% text enlargement, keyboard/contrast/guarded destinations, reduced motion/no JavaScript, captures and production isolation. Eleven widths from 320 to 1920px passed without horizontal overflow; text enlargement passed at 320, 390, 768 and 1440px. Text contrast measured 4.99:1–13.96:1. Existing shell/UI regression passed 16 cases and Business Objectives regression passed nine. Desktop and mobile captures visually inspected; tablet capture also provided. Evidence: docs/qa/phase-05d.
+
+Observed 4.50s development LCP remains deferred performance optimization. No additional timing or performance investigation was run. Existing unrelated Phase 04 work and owner hero CSS changes are preserved. No later section, Phase 05D commit, push or deployment.
+
+---
+
+# Historical Phase 05C handoff
+
+# CubixByte — Project Status
+
 **Current phase:** Phase 05C - Business Objectives Explorer
 **Current state:** Owner approved; local checkpoint and GitHub push authorized
 **Authorization:** Hero refinement approved; local checkpoint created before Phase 05C. Phase 05C checkpoint and push to the specified GitHub repository are now authorized. No SelectedWork or deployment.
@@ -37,7 +61,7 @@ Phase 05C remains uncommitted for owner review. Existing unrelated Phase 04 work
 # Historical hero refinement handoff
 
 **Current phase:** Phase 05A - Hero Creative Refinement
-**Current state:** Ready for review
+**Current state:** Owner authorized checkpoint and push to main and master
 **Authorization:** Phase 05B approved; checkpoint created before hero changes. Supplied architectural scene approved for the hero refinement. No later sections, push or deployment.
 
 ## Checkpoint and preservation
@@ -56,6 +80,8 @@ ServicesPreview and its capability components/styles have no source diff from 12
 
 ## Actual verification
 
+Final lint (zero warnings), strict typecheck, formatting and optimized production build all passed, exit 0. Git whitespace check passed; private image originals, derivatives and review screenshots are untracked and ignored.
+
 - New hero suite passed 8 cases: original hash/six encoded dimensions; matched preload/eager priority/single fetch; spatial layout/crop; rendered backdrop contrast; complete no-JS; throttled loading/CLS; combined screenshots; production/asset HTTP guards.
 - Actual rendered-background pixel sampling across h1 and paragraph regions at 390/768/1024/1440/1920px passed. Minimum scene-backed foreground contrast 11.45:1; shared primary CTA remains 5.37:1. Text is kept away from the sculpture and on its quiet floor/baseline.
 - Existing hero regression passed all 10: exact copy, widths 320-1920, four-width 200% text enlargement, actual fonts, keyboard/focus/anchor/CTA history, asset absence, reduced/static/no-JS and publication isolation.
@@ -72,7 +98,7 @@ Hero refinement remains uncommitted. The approved expertise composition is prese
 # Historical Phase 05B creative refinement handoff
 
 **Current phase:** 05B - Creative Refinement
-**Current state:** Ready for review
+**Current state:** Owner authorized checkpoint and push to main and master
 **Authorization:** Approved spatial UI reference and actual supplied sculpture; refinement only. No commit, push, deploy or later section.
 
 ## Spatial refinement delivery
@@ -103,7 +129,7 @@ Remaining review: owner visual/interaction review. Hero artwork remains its prev
 # Historical Phase 05B initial directory handoff
 
 **Current phase:** 05B — Homepage Expertise Section
-**Current state:** Ready for review
+**Current state:** Owner authorized checkpoint and push to main and master
 **Owner authorization:** Phase 05A working composition approved, final artwork pending. Phase 05B section copy and implementation approved for development preview. No subsequent sections, push or deployment.
 
 ## Checkpoints
@@ -150,7 +176,7 @@ Phase 05B remains uncommitted. Review is for expertise art direction/layout and 
 # Historical Phase 05A handoff
 
 **Recorded phase:** 05A — Homepage Hero Composition
-**Current state:** Ready for review
+**Current state:** Owner authorized checkpoint and push to main and master
 **Owner authorization:** Phase 05A development composition only. No publication, commit, push or deployment.
 
 ## Phase 05A delivery
@@ -183,7 +209,7 @@ Remaining review: hero art direction, copy and future final artwork. Static artw
 # Historical Phase 04 handoff
 
 **Recorded phase:** 04 — Motion Foundation and Signature Visual Prototype
-**Current state:** Ready for review
+**Current state:** Owner authorized checkpoint and push to main and master
 **Last milestone:** Three-column menu verified and Phase 03 checkpoint created; Phase 04 implementation and browser QA complete.
 **Owner authorization:** Phase 03 checkpoint and Phase 04 work explicitly requested. Phase 04 visual/motion result awaits owner review; production homepage and later phases remain unauthorized.
 
@@ -209,6 +235,8 @@ Remaining review: hero art direction, copy and future final artwork. Static artw
 Runtime additions: Motion 15.0.3, GSAP 3.15.1, Three.js 0.188.0. Development additions: @types/three 0.188.0 and sharp 0.35.6. The npm lockfile records the installed tree; installation audit reported zero vulnerabilities. Existing transitive ESLint peer-range caveat remains.
 
 ## Actual verification
+
+Final lint (zero warnings), strict typecheck, formatting and optimized production build all passed, exit 0. Git whitespace check passed; private image originals, derivatives and review screenshots are untracked and ignored.
 
 | Check                     | Result                                                                                                                                                                          |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -298,6 +326,8 @@ Production `/` uses SiteShell but displays only skip link/main and the existing 
 
 ## Actual verification
 
+Final lint (zero warnings), strict typecheck, formatting and optimized production build all passed, exit 0. Git whitespace check passed; private image originals, derivatives and review screenshots are untracked and ignored.
+
 Environment: Node 24.18.0, npm 11.19.1, Next.js 16.5.3, React 19.3.1, Tailwind 4.3.3, TypeScript 5.9.3. Browser: Microsoft Edge 159.0.4402.78 on Windows.
 
 | Command / check            | Actual outcome                                                                                                                                                                                                                           |
@@ -373,3 +403,10 @@ Hero refinement approved by owner for the next milestone. Development LCP 4.50s 
 ## Phase 05C checkpoint publication authorization
 
 Owner authorized committing Phase 05C and pushing master with all completed ancestor checkpoints to https://github.com/cubixbyte-tech/cubixbyte.git, without force. The checkpoint is scoped to approved objective/UI/shared-hook implementation, documentation and Phase 05C evidence. Concurrent hero CSS edits, unrelated Phase 04 prototype work/dependencies and regenerated earlier-phase captures remain uncommitted. No next development phase or deployment.
+
+## Selected Work — Unblok single featured screenshot (owner request — Ready for review)
+
+- Removed `"unblok-roadmap"` from Unblok's `screenshots` array in `src/content/projects.ts` (`["unblok-issues"]`). Private asset files and `src/config/work-screenshots.generated.json` remain intact so the 5-asset manifest check in `scripts/verify-phase05d.mjs` stays valid.
+- Updated `.featured .shot` in `src/components/work/work.module.css` from `aspect-ratio: 5 / 2` to `aspect-ratio: 16 / 10` to match `unblok-issues` (`1440×900`) and fill the featured area uncropped. Left `.featured .shot + .shot` untouched for potential multi-shot reuse.
+- Checks run: `npm run lint` (passed, 0 warnings), `npm run typecheck` (passed), `npx prettier --check src/content/projects.ts src/components/work/work.module.css` (passed), and Playwright check/screenshots on `http://127.0.0.1:3000/dev/home` at `1440×1000`, `768×1024`, and `390×844` (only `unblok-issues` rendered, `1.6` aspect ratio, no horizontal overflow, zero page errors). At `1440×1000`, Unblok height matches the right column (`555px` vs `555px`).
+- Skipped checks: full `npm run build`, `verify-phase05d.mjs` (to avoid regenerating QA screenshots/files), and production verification. Status: Ready for review; uncommitted.

@@ -84,11 +84,13 @@ export type NavigationData = ReturnType<typeof navigation>;
 /** Breadcrumb consumers resolve this same route record; no extra label/URL inventory. */
 export function breadcrumbEntries(id: RouteId, mode: NavigationMode) {
   return (
-    id.startsWith("service:")
-      ? ["home", "services", id]
-      : id === "home"
-        ? [id]
-        : ["home", id]
+    id.startsWith("project:")
+      ? ["home", "work", id]
+      : id.startsWith("service:")
+        ? ["home", "services", id]
+        : id === "home"
+          ? [id]
+          : ["home", id]
   )
     .map((routeId) => navEntry(routeId as RouteId, mode))
     .filter((entry): entry is NavEntry => entry !== null);

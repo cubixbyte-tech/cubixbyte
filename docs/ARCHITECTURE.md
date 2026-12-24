@@ -165,3 +165,14 @@ src/content/business-objectives.ts owns exact objective copy, stable BusinessObj
 ObjectiveExplorer owns only radio selection/enhancement, using shared RadioGroup/Button behavior and useProgressiveSelection. ObjectiveNavigation owns the clustered choice presentation; ObjectivePathway owns decorative SVG coordinates and reduced-motion highlighting; feature CSS owns the mineral workspace silhouette. The shared hook is also consumed by CapabilityExperience with unchanged layout/copy. UI contrast roles are centralized in the shared variant source.
 
 HomePreview composes Hero, ServicesPreview, BusinessObjectives in that order. The route and public technical root remain unchanged. Contact CTA data reserves an objective ID without submission/persistence. Complete static SSR panels are progressively enhanced into one recommendation. No new asset, animation library, rendering engine or later section. Development performance optimization remains explicitly deferred.
+
+
+## 14. Phase 05D project showcase and restricted media ownership
+
+content/projects.ts owns approved project IDs/slugs/copy and screenshot references. routes.ts derives planned CaseStudyDetail records; navigation/breadcrumbs share these records. No Work/case page is generated. features/home/components/selected-work composes reusable components/work/ProjectShowcase and ProjectScreenshot in featured/compact variants, after BusinessObjectives in HomePreview. The route remains composition-only.
+
+Original PNGs and optimized WebP live under ignored assets/private-work, not public or static image imports. scripts/optimize-work-screenshots.mjs creates full-interface responsive encodings and a non-sensitive generated dimension/hash manifest. Restoring this private local source library is required for screenshot previews in another checkout; it is intentionally not pushed or bundled as public media. Current policy is development-only/pending public clearance.
+
+The thin /dev/work-assets/[assetId]/[width] handler delegates to lib/server/work-screenshot, which checks environment before params/files, then serves exact allowlisted variants with no-store/nosniff. Public Next image optimization accepts only existing approved /images/** and /visuals/** collections; /dev media cannot enter that proxy/cache. Production returns 404 for every pending media URL. Promotion to public delivery requires an explicit future clearance decision and implementation; current component reuse does not bypass the gate.
+
+ImageReveal/MotionProvider remain the only client motion boundaries; project layout/copy/media metadata are server-owned. Private review captures are ignored under docs/qa/phase-05d/screenshots. Captures made by unrelated legacy full-page hero QA hide SelectedWork's pending images via capture-only styles to avoid writing them into tracked historical captures. No continuous clock, WebGL, new dependency or later section.

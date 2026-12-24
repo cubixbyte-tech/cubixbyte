@@ -1,0 +1,61 @@
+@reference "../../../../styles/globals.css";
+.section {
+  background: var(--background);
+  color: var(--foreground);
+  padding-block: var(--spacing-16);
+}
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+  padding-block-end: var(--spacing-6);
+  border-block-end: var(--border-hairline) solid var(--primary);
+}
+.header h2 {
+  font-size: var(--text-h1);
+  line-height: var(--text-h1--line-height);
+  letter-spacing: var(--tracking-heading);
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  min-block-size: var(--control-md);
+}
+.composition {
+  display: grid;
+  gap: var(--spacing-8);
+  margin-block-start: var(--spacing-8);
+  padding-block-end: var(--spacing-8);
+  border-block-end: var(--border-hairline) solid var(--primary);
+}
+.supporting {
+  display: grid;
+  gap: var(--spacing-8);
+  align-content: start;
+}
+.supporting > article + article {
+  border-block-start: var(--border-hairline) solid var(--border);
+  padding-block-start: var(--spacing-8);
+}
+@variant lg {
+  .composition {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--spacing-6);
+  }
+  .supporting {
+    border-inline-start: var(--border-hairline) solid var(--border);
+    padding-inline-start: var(--spacing-6);
+  }
+}
+
+.header .action {
+  color: var(--link);
+  font-size: var(--text-body-lg);
+  line-height: var(--text-body-lg--line-height);
+}
+.header .action:hover {
+  color: var(--link-hover);
+}

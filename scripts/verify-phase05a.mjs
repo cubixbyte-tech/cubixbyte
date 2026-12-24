@@ -388,7 +388,11 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await load();
   await page.screenshot({ path: `${output}/mobile-hero.png` });
-  await page.screenshot({ path: `${output}/mobile-page.png`, fullPage: true });
+  await page.screenshot({
+    path: `${output}/mobile-page.png`,
+    fullPage: true,
+    style: '[data-testid="selected-work"] img { visibility:hidden!important; }',
+  });
   await check("production isolation and unpublished destinations", async () => {
     const root = await fetch(production);
     assert.equal(root.status, 200);

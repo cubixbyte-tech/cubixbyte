@@ -9,7 +9,7 @@ import {
 import { services } from "../src/content/services.ts";
 const base = process.env.QA_BASE_URL ?? "http://127.0.0.1:3102",
   prod = process.env.QA_PRODUCTION_URL ?? "http://127.0.0.1:3100",
-  out = "docs/qa/phase-05c";
+  out = process.env.QA_OUTPUT ?? "docs/qa/phase-05c";
 await mkdir(out, { recursive: true });
 const b = await chromium.launch({ channel: "msedge" }),
   p = await b.newPage({ viewport: { width: 1440, height: 1100 } }),
@@ -51,7 +51,7 @@ async function choose(index) {
 const canonical = (id) => "/services/" + services.find((s) => s.id === id).slug;
 try {
   await check(
-    "approved copy, five stable IDs and section follows expertise without later sections",
+    "approved copy, five stable IDs and section follows expertise before approved SelectedWork",
     async () => {
       await load();
       await expect(s.getByRole("heading", { level: 2 })).toHaveText(
@@ -81,7 +81,7 @@ try {
       assert.equal(await p.locator("h1").count(), 1);
       assert.equal(
         await p.locator("main > section, main > div > section").count(),
-        3,
+        4,
       );
       assert.equal(
         await s.evaluate(

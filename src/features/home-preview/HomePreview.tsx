@@ -1,3 +1,4 @@
+import { SelectedWork } from "@/features/home/components/selected-work/SelectedWork";
 import { BusinessObjectives } from "@/features/home/components/business-objectives/BusinessObjectives";
 import { businessObjectivesContent } from "@/content/business-objectives";
 import { SiteShell } from "@/components/shell/SiteShell";
@@ -15,6 +16,7 @@ export function HomePreview() {
       />
       <ServicesPreview content={servicesPreviewContent} mode="preview" />
       <BusinessObjectives content={businessObjectivesContent} mode="preview" />
+      <SelectedWork mode="preview" />
     </SiteShell>
   );
 }
